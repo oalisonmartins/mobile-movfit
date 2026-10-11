@@ -436,7 +436,7 @@ export function SegmentedTabs<T extends string>({
   fullWidth,
 }: {
   options: Option<T>[]
-  value: T
+  value?: T
   onChange: (v: T) => void
   size?: "sm" | "default"
   fullWidth?: boolean
