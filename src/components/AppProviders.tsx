@@ -1,20 +1,11 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { type ReactNode, useState } from "react"
+import { QueryClientProvider } from "@tanstack/react-query"
+import type { ReactNode } from "react"
 import { Toaster } from "sonner-native"
 
+import { queryClient } from "@/api/queryClient"
 import { ThemeProvider, useTheme } from "@/theme/ThemeProvider"
 
 export function AppProviders({ children }: { children: ReactNode }) {
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: { staleTime: 30_000, retry: 1 },
-          mutations: { retry: 0 },
-        },
-      }),
-  )
-
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
