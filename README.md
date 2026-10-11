@@ -1,56 +1,78 @@
-# Welcome to your Expo app 👋
+# Movfit Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App de acompanhamento fitness (dieta, treino, hidratação, peso e medidas) em React Native + Expo.
 
-## Get started
+**Stack:** Expo SDK 57 · expo-router · TypeScript strict · TanStack Query · axios · zustand · react-hook-form + zod · react-native-svg · sonner-native · Biome.
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+pnpm install
+cp .env.example .env   # ajuste EXPO_PUBLIC_API_URL
+pnpm start             # Expo dev server (a / i / w)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Algumas libs têm código nativo (secure-store, haptics, notifications, blur…). No Expo Go do SDK 57 elas já estão incluídas; para build próprio use `npx expo run:android` / `npx expo run:ios` ou EAS.
 
-### Other setup steps
+### Scripts
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Script | O que faz |
+|---|---|
+| `pnpm start` / `android` / `ios` / `web` | Dev server |
+| `pnpm typecheck` | `tsc --noEmit` |
+| `pnpm lint` / `pnpm lint:fix` | `biome check` (lint + format + imports) |
+| `pnpm format` | `biome format --write` |
 
-## Learn more
+## Variáveis de ambiente
 
-To learn more about developing your project with Expo, look at the following resources:
+| Variável | Exemplo | Descrição |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | `http://192.168.0.10:4949/v1` | URL do backend **com** o prefixo `/v1` |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Apontando para o backend local
 
-## Join the community
+O backend (`../backend`, NestJS) roda na porta **4949**.
 
-Join our community of developers creating universal apps.
+- **Emulador Android:** `EXPO_PUBLIC_API_URL=http://10.0.2.2:4949/v1`
+- **Simulador iOS / web:** `EXPO_PUBLIC_API_URL=http://localhost:4949/v1`
+- **Celular físico:** `EXPO_PUBLIC_API_URL=http://<IP-da-máquina>:4949/v1`. Atenção: o backend hoje faz `app.listen(PORT)` sem host, então só aceita conexões locais. Para o celular alcançá-lo, ele precisa escutar em `0.0.0.0` (`app.listen(PORT, "0.0.0.0")` em `backend/src/main.ts`).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Para o web (Expo Web), adicione a origem do Expo ao CORS do backend (`FRONTEND_URL`).
+
+## Estrutura
+
+```
+src/
+  app/                 rotas (expo-router)
+    (auth)/            login, signup, forgot-password
+    (onboarding)/      wizard (perfil → dieta → treino → medidas → resumo → pronto)
+    (tabs)/            dashboard, dieta, treino, hidratação + telas do "Mais" (peso, medidas,
+                       preferências, assinatura, configurações) — todas com a dock
+    dieta/nova, treino/novo, treino/executar   telas internas (sem dock, BackHeader)
+  api/                 client (auth/refresh/erros), types, keys, um arquivo por domínio com os hooks
+    mocks/             dados para os TODO(api)
+  components/          design system (Button, Panel, Inputs, Charts, Dock, BottomSheet…) e componentes de domínio
+  lib/                 formatação pt-BR/fuso, labels, options, validação zod, helpers
+  stores/              zustand: tema, sessão, preferências locais, notificações, treino em andamento
+  theme/               theme.ts (design system) + ThemeProvider (light/dark/system, reduce motion)
+docs/API_MAP.md        mapa completo endpoint ↔ tela
+```
+
+Convenções:
+- Telas nunca chamam a API direto, só hooks de `src/api/*`.
+- Nenhuma cor/tamanho/raio fixo nas telas: tudo vem de `useTheme()` (`src/theme/theme.ts`).
+- Dialogs são sempre `BottomSheet` / `ConfirmSheet`.
+- O guard de rotas fica em `src/app/_layout.tsx` (`Stack.Protected`): sem token → auth; onboarding incompleto → onboarding; senão → tabs.
+
+## API (resumo)
+
+Detalhes em [`docs/API_MAP.md`](docs/API_MAP.md).
+
+- Auth com JWT (access + refresh) no SecureStore, refresh automático no 401 `EXPIRED_JSON_WEB_TOKEN`.
+- Onboarding enviado de uma vez (`POST /onboarding`); metas da tela "Pronto" vêm de `/me/nutrition-logs/progress` e `/me/hydration-log/progress`.
+- Hidratação com atualização otimista; "remover" usa `PATCH` com 0 ml + "Desfazer" no toast.
+- Notificações em tempo real via SSE (`/notification/stream`).
+
+### TODO(api) pendentes
+
+Streak e histórico de treinos (salvos no aparelho), assinatura/checkout, esqueci a senha, troca de senha, excluir conta, exportar dados, preferências de notificação, lista de notificações/marcar como lida, push token, DELETE de hidratação/peso, geração automática de plano (o app sugere um plano a partir das preferências) e PATCH da preferência de treino.
