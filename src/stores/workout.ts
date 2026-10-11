@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
+import { useEffect, useState } from "react"
 import { create } from "zustand"
 import { createJSONStorage, persist } from "zustand/middleware"
 
@@ -50,3 +51,10 @@ export const useWorkoutRunStore = create<RunState>()(
     { name: "movfit:workout-run", storage: createJSONStorage(() => AsyncStorage) },
   ),
 )
+
+/** true quando a sessão salva já foi lida do AsyncStorage */
+export const useRunHydrated = () => {
+  const [hydrated, setHydrated] = useState(useWorkoutRunStore.persist.hasHydrated())
+  useEffect(() => useWorkoutRunStore.persist.onFinishHydration(() => setHydrated(true)), [])
+  return hydrated
+}
