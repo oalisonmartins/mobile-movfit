@@ -1,0 +1,111 @@
+import { PlusCircle } from "lucide-react-native"
+import { Pressable, View } from "react-native"
+
+import type { DietMeal, NutritionEntry } from "@/api/types"
+import { formatNumber, secondsToClock } from "@/lib/format"
+import { mealIcon } from "@/lib/meals"
+import { useTheme } from "@/theme/ThemeProvider"
+import { EmptyState } from "./Feedback"
+import { Panel } from "./Layout"
+import { Text } from "./Text"
+
+const g = (v: number | null) => `${formatNumber(v ?? 0, 1)}g`
+
+/** Card de refeição: nome, horário, kcal, itens registrados com macros e "Adicionar alimento" */
+export function MealCard({
+  meal,
+  entries,
+  onAddFood,
+}: {
+  meal: DietMeal
+  entries: NutritionEntry[]
+  onAddFood: () => void
+}) {
+  const { colors, spacing, radii, sizes } = useTheme()
+  const m = colors.meal
+  const Icon = mealIcon(meal.scheduledTimeInSeconds)
+  const kcal = entries.reduce((s, e) => s + e.macros.calories, 0)
+  const planned = meal.foods.reduce((s, f) => s + f.calories, 0)
+
+  return (
+    <Panel padding={sizes.panel.padding - 2}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
+        <View
+          style={{
+            width: 38,
+            height: 38,
+            borderRadius: radii.md,
+            backgroundColor: m.iconBackground,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Icon size={sizes.icon.md} color={m.icon} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text variant="panelTitle" accessibilityRole="header">
+            {meal.name}
+          </Text>
+          <Text variant="caption" tone="muted">
+            {secondsToClock(meal.scheduledTimeInSeconds)} · planejado {formatNumber(planned)} kcal
+          </Text>
+        </View>
+        <View
+          style={{
+            paddingHorizontal: spacing[2.5],
+            paddingVertical: spacing[1],
+            borderRadius: radii.full,
+            backgroundColor: m.kcalBackground,
+          }}
+        >
+          <Text variant="label" color={m.kcalText}>
+            {formatNumber(kcal)} kcal
+          </Text>
+        </View>
+      </View>
+
+      {entries.length === 0 ? (
+        <EmptyState variant="inline" icon={PlusCircle} title="Nenhum alimento registrado ainda nesta refeição" />
+      ) : (
+        <View>
+          {entries.map((e, i) => (
+            <View
+              key={e.id}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: spacing[3],
+                paddingVertical: spacing[2.5],
+                borderTopWidth: i === 0 ? 0 : 1,
+                borderTopColor: m.divider,
+              }}
+            >
+              <View style={{ flex: 1 }}>
+                <Text variant="bodyStrong" color={m.item} numberOfLines={1}>
+                  {e.food.name}
+                </Text>
+                <Text variant="caption" color={m.itemMeta}>
+                  {formatNumber(e.amountConsumedInGrams)} g · P {g(e.macros.proteinsInGrams)} · C{" "}
+                  {g(e.macros.carbohydratesInGrams)} · G {g(e.macros.fatsInGrams)}
+                </Text>
+              </View>
+              <Text variant="label">{formatNumber(e.macros.calories)} kcal</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
+      <Pressable
+        onPress={onAddFood}
+        accessibilityRole="button"
+        accessibilityLabel={`Adicionar alimento em ${meal.name}`}
+        style={{ flexDirection: "row", alignItems: "center", gap: spacing[1.5], minHeight: sizes.minTouch - 8 }}
+      >
+        <PlusCircle size={sizes.icon.sm} color={m.addText} />
+        <Text variant="label" color={m.addText}>
+          Adicionar alimento
+        </Text>
+      </Pressable>
+    </Panel>
+  )
+}
