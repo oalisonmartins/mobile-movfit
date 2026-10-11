@@ -134,6 +134,7 @@ export function Screen({
   contentStyle,
   refreshing,
   onRefresh,
+  extraBottom = 0,
   ...rest
 }: ScrollViewProps & {
   children: ReactNode
@@ -143,14 +144,18 @@ export function Screen({
   contentStyle?: StyleProp<ViewStyle>
   refreshing?: boolean
   onRefresh?: () => void
+  /** Espaço extra no fim (ex.: botão fixo acima da dock) */
+  extraBottom?: number
 }) {
   const { colors, sizes, spacing } = useTheme()
   const insets = useSafeAreaInsets()
-  const bottom = withDock
-    ? sizes.screen.contentBottomWithDock + insets.bottom
-    : footer
-      ? sizes.screen.contentBottomWithFooter + insets.bottom
-      : spacing[6] + insets.bottom
+  const bottom =
+    extraBottom +
+    (withDock
+      ? sizes.screen.contentBottomWithDock + insets.bottom
+      : footer
+        ? sizes.screen.contentBottomWithFooter + insets.bottom
+        : spacing[6] + insets.bottom)
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
       <ScrollView

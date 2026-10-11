@@ -1,5 +1,6 @@
-import { View } from "react-native"
+import { Redirect } from "expo-router"
 
-export default function MaisScreen() {
-  return <View />
+// "Mais" não é uma tela: o slot da dock abre o MoreSheet. Rota mantida só para o Tabs.
+export default function MoreScreen() {
+  return <Redirect href="/" />
 }

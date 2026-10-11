@@ -1,5 +1,231 @@
+import { Download, KeyRound, Save, Trash2 } from "lucide-react-native"
+import { useEffect, useState } from "react"
 import { View } from "react-native"
+import { toast } from "sonner-native"
 
-export default function ConfiguracoesScreen() {
-  return <View />
+import { useChangePassword, useDeleteAccount } from "@/api/auth"
+import { useMe, useUpdateProfile } from "@/api/profile"
+import { useExportData } from "@/api/settings"
+import type { UnitSystem } from "@/api/types"
+import { AppTopbar } from "@/components/AppTopbar"
+import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
+import { Button } from "@/components/Button"
+import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
+import { Combobox, Field, SegmentedTabs, Select, SwitchRow, TextField } from "@/components/Inputs"
+import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { setTimezone } from "@/lib/format"
+import { LANGUAGE_OPTIONS, languageFromLocale } from "@/lib/labels"
+import { timezoneOptions, UNIT_SYSTEM_OPTIONS } from "@/lib/options"
+import { PASSWORD_RULES } from "@/lib/validation"
+import { NOTIFICATION_OPTIONS, usePreferences } from "@/stores/preferences"
+import type { ThemeMode } from "@/stores/theme"
+import { useTheme } from "@/theme/ThemeProvider"
+
+const THEME_OPTIONS = [
+  { value: "light", label: "Claro" },
+  { value: "dark", label: "Escuro" },
+  { value: "system", label: "Sistema" },
+] as const
+
+const TIMEZONES = timezoneOptions()
+
+export default function SettingsScreen() {
+  const { mode, setMode, spacing } = useTheme()
+  const me = useMe()
+  const updateProfile = useUpdateProfile()
+  const exportData = useExportData()
+  const deleteAccount = useDeleteAccount()
+  const notifications = usePreferences(s => s.notifications)
+  const setNotifications = usePreferences(s => s.setNotifications)
+
+  const [options, setOptions] = useState<{ unitSystem: UnitSystem; locale: string; timezone: string } | null>(null)
+  const [notif, setNotif] = useState(notifications)
+  const [passwordOpen, setPasswordOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
+
+  useEffect(() => {
+    if (!me.data || options) return
+    const p = me.data.profile
+    setOptions({ unitSystem: p.unitSystem, locale: p.locale, timezone: p.timezone })
+  }, [me.data, options])
+
+  useEffect(() => setNotif(notifications), [notifications])
+
+  if (me.isPending || (me.data && !options)) {
+    return (
+      <Screen header={<AppTopbar />}>
+        <ScreenSkeleton cards={3} />
+      </Screen>
+    )
+  }
+  if (me.isError || !me.data || !options) {
+    return (
+      <Screen header={<AppTopbar />}>
+        <ErrorState message={me.error?.message} onRetry={() => me.refetch()} />
+      </Screen>
+    )
+  }
+
+  const save = () => {
+    setNotifications(notif)
+    updateProfile.mutate(
+      {
+        unitSystem: options.unitSystem,
+        locale: options.locale,
+        language: languageFromLocale(options.locale),
+        timezone: options.timezone,
+      },
+      {
+        onSuccess: () => {
+          setTimezone(options.timezone)
+          toast.success("Configurações salvas")
+        },
+        onError: e => toast.error(e.message),
+      },
+    )
+  }
+
+  return (
+    <Screen header={<AppTopbar />}>
+      <PageHeader eyebrow="Configurações" title="Sua conta" subtitle="Dados de acesso, notificações e opções do app." />
+
+      <Panel>
+        <PanelTitle title="Conta" />
+        <View>
+          <KeyValueRow first label="Nome" value={me.data.name} />
+          <KeyValueRow label="E-mail" value={me.data.email} />
+        </View>
+      </Panel>
+
+      <Panel>
+        <PanelTitle title="Senha" description="Use uma senha forte, com letras, números e símbolos." />
+        <Button label="Alterar senha" icon={KeyRound} variant="outline" onPress={() => setPasswordOpen(true)} />
+      </Panel>
+
+      <Panel>
+        <PanelTitle title="Notificações" />
+        <View>
+          {NOTIFICATION_OPTIONS.map((o, i) => (
+            <SwitchRow
+              key={o.id}
+              first={i === 0}
+              label={o.label}
+              description={o.description}
+              value={notif[o.id]}
+              onValueChange={v => setNotif({ ...notif, [o.id]: v })}
+            />
+          ))}
+        </View>
+      </Panel>
+
+      <Panel>
+        <PanelTitle title="Opções do app" />
+        <Field label="Tema">
+          <SegmentedTabs fullWidth options={[...THEME_OPTIONS]} value={mode} onChange={(v: ThemeMode) => setMode(v)} />
+        </Field>
+        <Select
+          label="Unidades"
+          options={UNIT_SYSTEM_OPTIONS}
+          value={options.unitSystem}
+          onChange={unitSystem => setOptions({ ...options, unitSystem })}
+        />
+        <Select
+          label="Idioma"
+          options={[...LANGUAGE_OPTIONS]}
+          value={options.locale}
+          onChange={locale => setOptions({ ...options, locale })}
+        />
+        <Combobox
+          label="Fuso horário"
+          sheetTitle="Escolha seu fuso horário"
+          options={TIMEZONES}
+          value={options.timezone}
+          onChange={timezone => setOptions({ ...options, timezone })}
+        />
+        <Button label="Salvar" icon={Save} onPress={save} loading={updateProfile.isPending} />
+      </Panel>
+
+      <Panel>
+        <PanelTitle title="Seus dados" />
+        <Button
+          label="Exportar meus dados"
+          icon={Download}
+          variant="outline"
+          loading={exportData.isPending}
+          onPress={() =>
+            exportData.mutate(undefined, {
+              onSuccess: () => toast.success("Enviaremos o arquivo para o seu e-mail."),
+            })
+          }
+        />
+        <View style={{ gap: spacing[2] }}>
+          <Button label="Excluir conta" icon={Trash2} variant="destructive" onPress={() => setDeleteOpen(true)} />
+        </View>
+      </Panel>
+
+      <PasswordSheet visible={passwordOpen} onClose={() => setPasswordOpen(false)} />
+      <ConfirmSheet
+        visible={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        title="Excluir sua conta?"
+        description="Todos os seus dados — treinos, dieta, peso e medidas — serão apagados. Essa ação não pode ser desfeita."
+        confirmLabel="Excluir definitivamente"
+        destructive
+        loading={deleteAccount.isPending}
+        onConfirm={() =>
+          deleteAccount.mutate(undefined, {
+            onSuccess: () => toast.success("Conta excluída"),
+          })
+        }
+      />
+    </Screen>
+  )
+}
+
+// TODO(api): não há endpoint de troca de senha (mock)
+function PasswordSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  const change = useChangePassword()
+  const [current, setCurrent] = useState("")
+  const [next, setNext] = useState("")
+  const [error, setError] = useState<string>()
+
+  const submit = () => {
+    if (!current) return setError("Informe a senha atual")
+    if (!PASSWORD_RULES.every(r => r.test(next))) return setError("A nova senha não atende aos requisitos")
+    setError(undefined)
+    change.mutate(
+      { currentPassword: current, newPassword: next },
+      {
+        onSuccess: () => {
+          toast.success("Senha alterada")
+          setCurrent("")
+          setNext("")
+          onClose()
+        },
+      },
+    )
+  }
+
+  return (
+    <BottomSheet visible={visible} onClose={onClose} title="Alterar senha">
+      <TextField
+        label="Senha atual"
+        secureTextEntry
+        value={current}
+        onChangeText={setCurrent}
+        autoComplete="current-password"
+      />
+      <TextField
+        label="Nova senha"
+        secureTextEntry
+        value={next}
+        onChangeText={setNext}
+        autoComplete="new-password"
+        hint="Mínimo de 8 caracteres, com maiúscula, minúscula, número e símbolo"
+        error={error}
+      />
+      <InfoNote tone="warning">A troca de senha ainda está em desenvolvimento.</InfoNote>
+      <Button label="Salvar nova senha" onPress={submit} loading={change.isPending} fullWidth />
+    </BottomSheet>
+  )
 }
