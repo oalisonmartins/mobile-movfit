@@ -11,11 +11,11 @@ import {
 } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { IconButton } from "./Button"
+import { DockFade } from "./DockFade"
 import { Text } from "./Text"
 
-/* Panel / Card */
 export function Panel({
   children,
   style,
@@ -84,7 +84,6 @@ export function PanelTitle({
   )
 }
 
-/* PageHeader — no mobile as ações ficam abaixo do título, em linha */
 export function PageHeader({
   eyebrow,
   title,
@@ -125,7 +124,6 @@ export function PageHeader({
   )
 }
 
-/* Screen — ScrollView com safe area, padding de tela e espaço para a dock */
 export function Screen({
   children,
   withDock = true,
@@ -144,7 +142,6 @@ export function Screen({
   contentStyle?: StyleProp<ViewStyle>
   refreshing?: boolean
   onRefresh?: () => void
-  /** Espaço extra no fim (ex.: botão fixo acima da dock) */
   extraBottom?: number
 }) {
   const { colors, sizes, spacing } = useTheme()
@@ -188,12 +185,12 @@ export function Screen({
           {children}
         </View>
       </ScrollView>
+      {withDock ? <DockFade extraHeight={extraBottom} /> : null}
       {footer}
     </View>
   )
 }
 
-/* Topbar mobile — avatar + saudação | tema + sino */
 export function Topbar({
   name,
   initials,
@@ -263,7 +260,6 @@ export function Topbar({
   )
 }
 
-/* Header de telas internas (sem dock) */
 export function BackHeader({ title, onBack, right }: { title: string; onBack: () => void; right?: ReactNode }) {
   const { colors, spacing } = useTheme()
   const insets = useSafeAreaInsets()
@@ -295,7 +291,6 @@ export function BackHeader({ title, onBack, right }: { title: string; onBack: ()
   )
 }
 
-/* Rodapé fixo (onboarding, formulários, execução de treino) */
 export function StickyFooter({ children, aboveDock }: { children: ReactNode; aboveDock?: boolean }) {
   const { colors, spacing, sizes, zIndex } = useTheme()
   const insets = useSafeAreaInsets()
@@ -312,7 +307,7 @@ export function StickyFooter({ children, aboveDock }: { children: ReactNode; abo
         paddingHorizontal: sizes.screen.paddingX,
         paddingTop: spacing[3],
         paddingBottom: aboveDock ? spacing[3] : Math.max(insets.bottom, spacing[4]),
-        backgroundColor: colors.surface.glass,
+        backgroundColor: aboveDock ? undefined : colors.surface.glass,
         borderTopWidth: aboveDock ? 0 : 1,
         borderTopColor: colors.surface.border,
         flexDirection: "row",
@@ -324,9 +319,9 @@ export function StickyFooter({ children, aboveDock }: { children: ReactNode; abo
   )
 }
 
-/* Linha chave/valor usada em resumos */
 export function KeyValueRow({ label, value, first }: { label: string; value: string; first?: boolean }) {
   const { colors, spacing } = useTheme()
+
   return (
     <View
       style={{

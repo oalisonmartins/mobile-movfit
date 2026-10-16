@@ -1,49 +1,207 @@
 import { BlurView } from "expo-blur"
-import { LinearGradient } from "expo-linear-gradient"
+import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect"
+import * as Haptics from "expo-haptics"
 import type { BottomTabBarProps } from "expo-router/tabs"
-import { Droplet, Dumbbell, LayoutDashboard, LayoutGrid, Salad } from "lucide-react-native"
-import { useEffect, useRef, useState } from "react"
-import { Animated, Pressable, View } from "react-native"
+import { BicepsFlexed, GlassWater, Home, Menu, UtensilsCrossed, X } from "lucide-react-native"
+import { type ReactNode, useEffect, useRef, useState } from "react"
+import { Platform, Pressable, useWindowDimensions, View, type ViewStyle } from "react-native"
+import Animated, {
+  type CSSTransitionProperties,
+  cubicBezier,
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { MoreSheet } from "./MoreSheet"
 import { type IconComponent, Text } from "./Text"
 
 const SLOTS: { name: string; label: string; icon: IconComponent; center?: boolean }[] = [
-  { name: "index", label: "Dashboard", icon: LayoutDashboard },
-  { name: "dieta", label: "Dieta", icon: Salad },
-  { name: "treino", label: "Treino", icon: Dumbbell, center: true },
-  { name: "hidratacao", label: "Hidratação", icon: Droplet },
-  { name: "mais", label: "Mais", icon: LayoutGrid },
+  { name: "index", label: "Início", icon: Home },
+  { name: "diet", label: "Dieta", icon: UtensilsCrossed },
+  { name: "workout", label: "Treino", icon: BicepsFlexed },
+  { name: "hydration", label: "Água", icon: GlassWater },
+  { name: "more", label: "Mais", icon: Menu },
 ]
 
-/** Telas abertas pelo "Mais" — mantêm o slot "Mais" ativo */
-export const MORE_ROUTES = ["peso", "medidas", "preferencias", "assinatura", "configuracoes"]
+export const MORE_ROUTES = ["weight", "body-measurements", "preferences", "subscription", "settings"]
 
-/** Dock flutuante (tabBar customizada) */
+const SUPPORTS_LIQUID_GLASS = Platform.OS === "ios" && isLiquidGlassAvailable() && isGlassEffectAPIAvailable()
+
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1)
+
+const PILL_SLIDE_SPRING = { duration: 400, dampingRatio: 0.8 }
+
+const PILL_SETTLE_SPRING = { duration: 350, dampingRatio: 0.7 }
+
+const PILL_STRETCH = 1.18
+
+const PRESS_TRANSITION = {
+  transitionProperty: "transform",
+  transitionDuration: "120ms",
+  transitionTimingFunction: cubicBezier(0.23, 1, 0.32, 1),
+} as const
+
+const TOGGLE_TRANSITION: CSSTransitionProperties = {
+  transitionProperty: ["transform", "opacity"],
+  transitionDuration: "220ms",
+  transitionTimingFunction: cubicBezier(0.77, 0, 0.175, 1),
+}
+
+const getSlotIndex = (name: string) => {
+  return SLOTS.findIndex(slot => slot.name === name && !slot.center)
+}
+
 export function Dock({ state, navigation }: BottomTabBarProps) {
-  const { colors, sizes, radii, shadows, zIndex } = useTheme()
-  const insets = useSafeAreaInsets()
+  const { colors, sizes, radii, shadows, zIndex, spacing, scheme, reduceMotion } = useTheme()
+
   const [moreOpen, setMoreOpen] = useState(false)
-  const d = colors.dock
+  const previousSlotIndex = useRef(-1)
+
+  const insets = useSafeAreaInsets()
+  const { width: screenWidth } = useWindowDimensions()
+
+  const dock = colors.dock
+  const availableItemWidth = (screenWidth - sizes.dock.sideGutter * 2 - sizes.dock.padding * 2) / SLOTS.length
+  const itemWidth = Math.min(sizes.dock.itemWidth, availableItemWidth)
+  const pillInset = spacing[0.5]
+  const pillWidth = itemWidth - pillInset * 2
+
+  const pillX = useSharedValue(0)
+  const pillScaleWidth = useSharedValue(pillWidth)
+  const pillOpacity = useSharedValue(0)
 
   const current = state.routes[state.index]?.name ?? "index"
-  const active = MORE_ROUTES.includes(current) ? "mais" : current
+  const active = moreOpen || MORE_ROUTES.includes(current) ? "more" : current
 
-  const go = (name: string) => {
-    if (name === "mais") {
-      setMoreOpen(true)
+  useEffect(() => {
+    const slotIndex = getSlotIndex(active)
+
+    if (slotIndex < 0) {
+      pillOpacity.set(withTiming(0, { duration: 150, easing: EASE_OUT }))
+      previousSlotIndex.current = slotIndex
       return
     }
+
+    const targetX = sizes.dock.padding + slotIndex * itemWidth + pillInset
+    const wasHidden = previousSlotIndex.current < 0
+
+    if (wasHidden || reduceMotion) {
+      pillX.set(targetX)
+      pillScaleWidth.set(pillWidth)
+    } else {
+      pillX.set(withSpring(targetX, PILL_SLIDE_SPRING))
+      pillScaleWidth.set(
+        withSequence(
+          withTiming(pillWidth * PILL_STRETCH, { duration: 140, easing: EASE_OUT }),
+          withSpring(pillWidth, PILL_SETTLE_SPRING),
+        ),
+      )
+    }
+
+    pillOpacity.set(withTiming(1, { duration: 150, easing: EASE_OUT }))
+    previousSlotIndex.current = slotIndex
+  }, [active, itemWidth, pillWidth, pillInset, sizes.dock.padding, reduceMotion, pillX, pillScaleWidth, pillOpacity])
+
+  const pillStyle = useAnimatedStyle(() => {
+    const width = pillScaleWidth.get()
+
+    return {
+      width,
+      opacity: pillOpacity.get(),
+      transform: [
+        {
+          translateX: pillX.get() - (width - pillWidth) / 2,
+        },
+      ],
+    }
+  })
+
+  const go = (name: string) => {
+    if (name === "more") {
+      Haptics.selectionAsync()
+      setMoreOpen(open => !open)
+      return
+    }
+
+    setMoreOpen(false)
+
     const route = state.routes.find(r => r.name === name)
-    if (!route) return
-    const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true })
-    if (!event.defaultPrevented) navigation.navigate(name)
+
+    if (!route) {
+      return
+    }
+
+    const event = navigation.emit({
+      type: "tabPress",
+      target: route.key,
+      canPreventDefault: true,
+    })
+
+    if (event.defaultPrevented) {
+      return
+    }
+
+    if (name !== current) {
+      Haptics.selectionAsync()
+    }
+
+    navigation.navigate(name)
   }
+
+  const barStyle: ViewStyle = {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: sizes.dock.padding,
+    borderRadius: radii.full,
+    borderWidth: 1,
+    borderColor: dock.border,
+  }
+
+  const items = (
+    <>
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          {
+            position: "absolute",
+            top: sizes.dock.padding,
+            left: 0,
+            height: sizes.dock.itemHeight,
+            borderRadius: radii.full,
+            backgroundColor: dock.itemActive.background,
+          },
+          pillStyle,
+        ]}
+      />
+      {SLOTS.map(slot =>
+        slot.center ? (
+          <View key={slot.name} style={{ width: itemWidth, height: sizes.dock.itemHeight }} />
+        ) : (
+          <DockItem
+            key={slot.name}
+            label={slot.label}
+            icon={slot.icon}
+            width={itemWidth}
+            active={active === slot.name}
+            toggled={slot.name === "more" && moreOpen}
+            toggledIcon={X}
+            toggledLabel="Fechar menu"
+            onPress={() => go(slot.name)}
+          />
+        ),
+      )}
+    </>
+  )
 
   return (
     <>
+      <MoreSheet visible={moreOpen} onClose={() => setMoreOpen(false)} />
       <View
         pointerEvents="box-none"
         style={{
@@ -55,153 +213,132 @@ export function Dock({ state, navigation }: BottomTabBarProps) {
           zIndex: zIndex.dock,
         }}
       >
-        <View style={[{ borderRadius: radii["4xl"] }, shadows.cardHover]}>
-          <View
-            accessibilityRole="tablist"
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              padding: sizes.dock.padding,
-              borderRadius: radii["4xl"],
-              borderWidth: 1,
-              borderColor: d.border,
-              overflow: "hidden",
-            }}
-          >
-            <BlurView
-              intensity={30}
-              tint={d.blurTint === "dark" ? "dark" : "light"}
-              style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
-            />
-            <View
-              style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: d.background }}
-            />
-            {SLOTS.map(slot =>
-              slot.center ? (
-                <View key={slot.name} style={{ width: sizes.dock.itemWidth, height: sizes.dock.itemHeight }} />
-              ) : (
-                <DockItem
-                  key={slot.name}
-                  label={slot.label}
-                  icon={slot.icon}
-                  active={active === slot.name}
-                  onPress={() => go(slot.name)}
-                />
-              ),
-            )}
-          </View>
-          <CenterButton active={active === "treino"} onPress={() => go("treino")} />
+        <View style={[{ borderRadius: radii.full }, shadows.cardHover]}>
+          <DockSurface style={barStyle} blurTint={dock.blurTint} background={dock.background} colorScheme={scheme}>
+            {items}
+          </DockSurface>
         </View>
       </View>
-      <MoreSheet visible={moreOpen} onClose={() => setMoreOpen(false)} />
     </>
+  )
+}
+
+function DockSurface({
+  style,
+  blurTint,
+  background,
+  colorScheme,
+  children,
+}: {
+  style: ViewStyle
+  blurTint: string
+  background: string
+  colorScheme: "light" | "dark"
+  children: ReactNode
+}) {
+  if (SUPPORTS_LIQUID_GLASS) {
+    return (
+      <GlassView
+        accessibilityRole="tablist"
+        glassEffectStyle="regular"
+        colorScheme={colorScheme}
+        isInteractive
+        style={style}
+      >
+        {children}
+      </GlassView>
+    )
+  }
+
+  return (
+    <View accessibilityRole="tablist" style={[style, { overflow: "hidden" }]}>
+      <BlurView
+        intensity={30}
+        tint={blurTint === "dark" ? "dark" : "light"}
+        style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+      />
+      <View style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: background }} />
+      {children}
+    </View>
   )
 }
 
 function DockItem({
   label,
   icon: Icon,
+  width,
   active,
+  toggled = false,
+  toggledIcon: ToggledIcon,
+  toggledLabel,
   onPress,
 }: {
   label: string
   icon: IconComponent
+  width: number
   active: boolean
+  toggled?: boolean
+  toggledIcon?: IconComponent
+  toggledLabel?: string
   onPress: () => void
 }) {
-  const { colors, sizes, radii, motion, reduceMotion, spacing } = useTheme()
+  const { colors, sizes, reduceMotion } = useTheme()
+  const [pressed, setPressed] = useState(false)
   const d = colors.dock
-  const pill = useRef(new Animated.Value(active ? 1 : 0)).current
-
-  useEffect(() => {
-    Animated.timing(pill, {
-      toValue: active ? 1 : 0,
-      duration: reduceMotion ? 0 : motion.base,
-      useNativeDriver: true,
-    }).start()
-  }, [active, pill, reduceMotion, motion.base])
-
   const fg = active ? d.itemActive.icon : d.item.icon
+  const strokeWidth = active ? 2.4 : 2
+  const scale = pressed && !reduceMotion ? sizes.dock.pressedScale : 1
+
+  const iconStyle = (visible: boolean, hiddenRotation: string) => {
+    if (reduceMotion) {
+      return { opacity: visible ? 1 : 0 }
+    }
+
+    return {
+      opacity: visible ? 1 : 0,
+      transform: [{ rotate: visible ? "0deg" : hiddenRotation }, { scale: visible ? 1 : 0.6 }],
+    }
+  }
+
   return (
     <Pressable
       onPress={onPress}
+      onPressIn={() => setPressed(true)}
+      onPressOut={() => setPressed(false)}
+      pressRetentionOffset={16}
       accessibilityRole="tab"
-      accessibilityLabel={label}
-      accessibilityState={{ selected: active }}
-      style={{
-        width: sizes.dock.itemWidth,
-        height: sizes.dock.itemHeight,
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 3,
-      }}
+      accessibilityLabel={toggled && toggledLabel ? toggledLabel : label}
+      accessibilityState={{ selected: active, expanded: ToggledIcon ? toggled : undefined }}
+      style={{ width, height: sizes.dock.itemHeight }}
     >
       <Animated.View
-        style={{
-          position: "absolute",
-          top: 0,
-          left: spacing[0.5],
-          right: spacing[0.5],
-          bottom: 0,
-          borderRadius: radii["3xl"],
-          backgroundColor: d.itemActive.background,
-          opacity: pill,
-        }}
-      />
-      <Icon size={sizes.dock.iconSize} color={fg} strokeWidth={active ? 2.4 : 2} />
-      <Text variant="dockLabel" color={active ? d.itemActive.label : d.item.label} numberOfLines={1}>
-        {label}
-      </Text>
-    </Pressable>
-  )
-}
-
-/** Botão central "Treino": círculo com gradiente, elevado acima da dock */
-function CenterButton({ active, onPress }: { active: boolean; onPress: () => void }) {
-  const { colors, sizes, gradients, shadows, motion } = useTheme()
-  const c = colors.dock.center
-  const size = sizes.dock.centerSize
-  const ring = sizes.dock.centerRing
-  // Posição do slot central (3º de 5)
-  const left = sizes.dock.padding + sizes.dock.itemWidth * 2 + (sizes.dock.itemWidth - size) / 2 - ring
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="tab"
-      accessibilityLabel="Treino"
-      accessibilityState={{ selected: active }}
-      style={({ pressed }) => ({
-        position: "absolute",
-        top: sizes.dock.padding - sizes.dock.centerLift,
-        left,
-        alignItems: "center",
-        transform: [{ scale: pressed ? motion.pressedScale : 1 }],
-      })}
-    >
-      <View
         style={[
           {
-            width: size + ring * 2,
-            height: size + ring * 2,
-            borderRadius: (size + ring * 2) / 2,
-            backgroundColor: c.ring,
-            padding: ring,
+            flex: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 3,
+            transform: [{ scale }],
           },
-          shadows.glow,
+          PRESS_TRANSITION,
         ]}
       >
-        <LinearGradient
-          colors={c.gradient}
-          start={gradients.brandAngle.start}
-          end={gradients.brandAngle.end}
-          style={{ width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center" }}
-        >
-          <Dumbbell size={sizes.dock.iconSize + 2} color={c.icon} strokeWidth={2.4} />
-        </LinearGradient>
-      </View>
-      <Text variant="dockLabel" color={active ? c.labelActive : c.label} style={{ marginTop: -6 }}>
-        Treino
-      </Text>
+        {ToggledIcon ? (
+          <View style={{ width: sizes.dock.iconSize, height: sizes.dock.iconSize }}>
+            <Animated.View style={[{ position: "absolute" }, iconStyle(!toggled, "90deg"), TOGGLE_TRANSITION]}>
+              <Icon size={sizes.dock.iconSize} color={fg} strokeWidth={strokeWidth} />
+            </Animated.View>
+            <Animated.View style={[{ position: "absolute" }, iconStyle(toggled, "-90deg"), TOGGLE_TRANSITION]}>
+              <ToggledIcon size={sizes.dock.iconSize} color={fg} strokeWidth={strokeWidth} />
+            </Animated.View>
+          </View>
+        ) : (
+          <Icon size={sizes.dock.iconSize} color={fg} strokeWidth={strokeWidth} />
+        )}
+        <Text variant="dockLabel" color={active ? d.itemActive.label : d.item.label} numberOfLines={1}>
+          {label}
+        </Text>
+      </Animated.View>
     </Pressable>
   )
 }
