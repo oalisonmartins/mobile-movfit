@@ -2,22 +2,20 @@ import type { ReactNode } from "react"
 import { useEffect, useRef } from "react"
 import { Animated, View } from "react-native"
 import Svg, { Circle, Path } from "react-native-svg"
-
-import { formatNumber } from "@/lib/format"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { clampProgress } from "@/utils/numbers/clamp-progress"
+import { formatNumber } from "@/utils/numbers/format-number"
 import { Text } from "./Text"
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle)
-const clamp = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0)
 
-/* ProgressTrack — barra simples sobre `track` */
 export function ProgressTrack({ value, color, height }: { value: number; color?: string; height?: number }) {
   const { colors, reduceMotion, motion, sizes } = useTheme()
   const h = height ?? sizes.progress.height
-  const w = useRef(new Animated.Value(clamp(value))).current
+  const w = useRef(new Animated.Value(clampProgress(value))).current
   useEffect(() => {
     Animated.timing(w, {
-      toValue: clamp(value),
+      toValue: clampProgress(value),
       duration: reduceMotion ? 0 : motion.progress,
       useNativeDriver: false,
     }).start()
@@ -25,7 +23,7 @@ export function ProgressTrack({ value, color, height }: { value: number; color?:
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(clamp(value) * 100) }}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(clampProgress(value) * 100) }}
       style={{ height: h, borderRadius: h / 2, backgroundColor: colors.progress.track, overflow: "hidden" }}
     >
       <Animated.View
@@ -40,7 +38,6 @@ export function ProgressTrack({ value, color, height }: { value: number; color?:
   )
 }
 
-/* MacroBar — rótulo + consumido/meta + barra */
 export function MacroBar({
   label,
   value,
@@ -55,6 +52,7 @@ export function MacroBar({
   color: string
 }) {
   const { fonts, spacing } = useTheme()
+
   return (
     <View style={{ gap: spacing[1.5] }}>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
@@ -73,7 +71,6 @@ export function MacroBar({
   )
 }
 
-/* RingProgress — anel circular com conteúdo central */
 export function RingProgress({
   size,
   strokeWidth,
@@ -94,10 +91,10 @@ export function RingProgress({
   const sw = strokeWidth ?? sizes.ring.smallStroke
   const r = (s - sw) / 2
   const C = 2 * Math.PI * r
-  const p = useRef(new Animated.Value(clamp(progress))).current
+  const p = useRef(new Animated.Value(clampProgress(progress))).current
   useEffect(() => {
     Animated.timing(p, {
-      toValue: clamp(progress),
+      toValue: clampProgress(progress),
       duration: reduceMotion ? 0 : motion.ring,
       useNativeDriver: false,
     }).start()
@@ -107,7 +104,7 @@ export function RingProgress({
     <View
       style={{ width: s, height: s }}
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(clamp(progress) * 100) }}
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(clampProgress(progress) * 100) }}
     >
       <Svg width={s} height={s} style={{ transform: [{ rotate: "-90deg" }] }}>
         <Circle
@@ -147,7 +144,6 @@ export function RingProgress({
   )
 }
 
-/* Helpers de path suave (Catmull-Rom → Bézier) — usados por Sparkline e Charts */
 export function scalePoints(
   values: number[],
   w: number,

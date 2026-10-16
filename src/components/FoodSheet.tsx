@@ -1,12 +1,13 @@
 import { ChevronLeft, Search, SearchX } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { ActivityIndicator, FlatList, Pressable, View } from "react-native"
-
-import { scaleMacros, useFoodSearch } from "@/api/foods"
-import type { DietMeal, Food } from "@/api/types"
-import { formatNumber, secondsToClock } from "@/lib/format"
-import { useDebounced } from "@/lib/useDebounced"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { useFoodSearch } from "@/hooks/queries/food/use-food-search"
+import { useDebouncedValue } from "@/hooks/use-debounced-value"
+import type { DietMeal, Food } from "@/types/diet"
+import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
+import { scaleMacros } from "@/utils/foods/scale-macros"
+import { formatNumber } from "@/utils/numbers/format-number"
 import { BottomSheet } from "./BottomSheet"
 import { Button } from "./Button"
 import { EmptyState } from "./Feedback"
@@ -19,10 +20,6 @@ export interface FoodSelection {
   mealId?: string
 }
 
-/**
- * Sheet de alimento: busca com debounce na API, escolha da refeição,
- * quantidade com stepper e preview de macros.
- */
 export function FoodSheet({
   visible,
   onClose,
@@ -35,7 +32,6 @@ export function FoodSheet({
   visible: boolean
   onClose: () => void
   onConfirm: (selection: FoodSelection) => void
-  /** Quando informado, mostra a escolha da refeição */
   meals?: DietMeal[]
   initialMealId?: string
   loading?: boolean
@@ -43,8 +39,8 @@ export function FoodSheet({
 }) {
   const { colors, spacing, sizes } = useTheme()
   const [term, setTerm] = useState("")
-  const debounced = useDebounced(term.trim(), 300)
-  const search = useFoodSearch(debounced)
+  const debouncedTerm = useDebouncedValue(term.trim())
+  const search = useFoodSearch(debouncedTerm)
   const [food, setFood] = useState<Food | null>(null)
   const [grams, setGrams] = useState(100)
   const [mealId, setMealId] = useState(initialMealId)
@@ -99,7 +95,7 @@ export function FoodSheet({
               options={meals.map(m => ({
                 value: m.id,
                 label: m.name,
-                description: secondsToClock(m.scheduledTimeInSeconds),
+                description: formatClockFromSeconds(m.scheduledTimeInSeconds),
               }))}
             />
           ) : null}
@@ -201,6 +197,7 @@ export function FoodSheet({
 
 function MacroPreview({ items }: { items: { label: string; value: string; color: string }[] }) {
   const { colors, spacing, radii } = useTheme()
+
   return (
     <View accessibilityLabel="Prévia de macros" style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2] }}>
       {items.map(item => (

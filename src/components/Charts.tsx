@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { type GestureResponderEvent, View } from "react-native"
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Rect, Stop, Text as SvgText } from "react-native-svg"
-
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { clamp } from "@/utils/numbers/clamp"
 import { scalePoints, smoothPath } from "./Progress"
 import { Text } from "./Text"
 
@@ -13,7 +13,6 @@ export interface ChartPoint {
 
 const PAD = { top: 12, bottom: 24, x: 8 }
 
-/** Largura medida via onLayout */
 function useWidth() {
   const [width, setWidth] = useState(0)
   return {
@@ -22,11 +21,10 @@ function useWidth() {
   }
 }
 
-/** Índice mais próximo do toque */
 const nearestIndex = (x: number, width: number, count: number) => {
   if (count <= 1) return 0
   const step = (width - PAD.x * 2) / (count - 1)
-  return Math.max(0, Math.min(count - 1, Math.round((x - PAD.x) / step)))
+  return clamp(Math.round((x - PAD.x) / step), 0, count - 1)
 }
 
 function Tooltip({
@@ -43,7 +41,7 @@ function Tooltip({
   const { colors, radii, spacing } = useTheme()
   const t = colors.chart.tooltip
   const w = 132
-  const left = Math.max(0, Math.min(width - w, x - w / 2))
+  const left = clamp(x - w / 2, 0, width - w)
   return (
     <View
       pointerEvents="none"
@@ -73,7 +71,6 @@ function Tooltip({
   )
 }
 
-/** Handlers de toque para mostrar tooltip */
 function useTouch(width: number, count: number) {
   const [active, setActive] = useState<number | null>(null)
   const handle = (e: GestureResponderEvent) => setActive(nearestIndex(e.nativeEvent.locationX, width, count))
@@ -90,7 +87,6 @@ function useTouch(width: number, count: number) {
   }
 }
 
-/* AreaChart — evolução do peso */
 export function AreaChart({
   data,
   height = 180,
@@ -181,7 +177,6 @@ export function AreaChart({
   )
 }
 
-/* BarChart — últimos 7 dias com linha de meta */
 export function BarChart({
   data,
   goal,
@@ -272,7 +267,6 @@ export function BarChart({
   )
 }
 
-/* LineChart multi-série — medidas corporais */
 export interface LineSeries {
   key: string
   label: string

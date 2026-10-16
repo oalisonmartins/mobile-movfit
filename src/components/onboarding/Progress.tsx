@@ -1,11 +1,10 @@
 import { View } from "react-native"
 
 import { Text } from "@/components/Text"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 
 export const WIZARD_STEPS = ["Perfil", "Dieta", "Treino", "Medidas", "Resumo"]
 
-/** Barra de 5 segmentos do wizard */
 export function WizardProgress({ current }: { current: number }) {
   const { colors, spacing, sizes, radii } = useTheme()
   const o = colors.onboarding

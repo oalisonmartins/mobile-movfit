@@ -1,8 +1,7 @@
 import type { ComponentType } from "react"
 import { Text as RNText, type TextProps } from "react-native"
-
-import { useTheme } from "@/theme/ThemeProvider"
-import type { typography } from "@/theme/theme"
+import type { typography } from "@/constants/theme"
+import { useTheme } from "@/contexts/theme"
 
 export type TypographyVariant = keyof typeof typography
 
@@ -52,5 +51,4 @@ export function Text({ variant = "body", tone = "primary", color, style, ...rest
   )
 }
 
-/** Tipo de ícone compatível com lucide-react-native */
 export type IconComponent = ComponentType<{ size?: number; color?: string; strokeWidth?: number }>

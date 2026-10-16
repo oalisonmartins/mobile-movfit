@@ -1,10 +1,9 @@
 import { BellOff, Droplet, Dumbbell, Scale } from "lucide-react-native"
 import { View } from "react-native"
-
-import type { AppNotification } from "@/api/types"
-import { formatRelative } from "@/lib/format"
+import { useTheme } from "@/contexts/theme"
 import { useNotificationsStore } from "@/stores/notifications"
-import { useTheme } from "@/theme/ThemeProvider"
+import type { AppNotification } from "@/types/notification"
+import { formatRelativeTime } from "@/utils/dates/format-relative-time"
 import { BottomSheet } from "./BottomSheet"
 import { Button } from "./Button"
 import { EmptyState } from "./Feedback"
@@ -57,7 +56,7 @@ export function NotificationsSheet({ visible, onClose }: { visible: boolean; onC
                   {item.message}
                 </Text>
                 <Text variant="caption" color={n.time}>
-                  {formatRelative(item.receivedAt)}
+                  {formatRelativeTime(item.receivedAt)}
                 </Text>
               </View>
               {!item.read ? (

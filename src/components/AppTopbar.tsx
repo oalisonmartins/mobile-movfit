@@ -1,25 +1,26 @@
 import { useState } from "react"
-
-import { useMe } from "@/api/profile"
-import { initials } from "@/lib/format"
+import { useTheme } from "@/contexts/theme"
+import { useMe } from "@/hooks/queries/user/use-me"
 import { useNotificationsStore } from "@/stores/notifications"
-import { useTheme } from "@/theme/ThemeProvider"
+import { getInitials } from "@/utils/get-initials"
 import { Topbar } from "./Layout"
 import { NotificationsSheet } from "./NotificationsSheet"
 
-/** Topbar das telas com dock: usuário logado, tema e notificações */
 export function AppTopbar() {
   const { toggle } = useTheme()
-  const { data: user } = useMe()
-  const unread = useNotificationsStore(s => s.items.filter(i => !i.read).length)
+  const { data: me } = useMe()
+
   const [open, setOpen] = useState(false)
-  const name = user?.name ?? ""
+
+  const unread = useNotificationsStore(s => s.items.filter(i => !i.read).length)
+
+  const name = me.name ?? ""
 
   return (
     <>
       <Topbar
         name={name}
-        initials={initials(name) || "·"}
+        initials={getInitials(name) || "·"}
         onToggleTheme={toggle}
         onNotifications={() => setOpen(true)}
         unread={unread}

@@ -1,10 +1,9 @@
 import { Droplet } from "lucide-react-native"
 import { Pressable } from "react-native"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { Text } from "./Text"
 
-/** Botão rápido de água (+200 ml, +500 ml…) */
 export function QuickWaterButton({
   label,
   onPress,

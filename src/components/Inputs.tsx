@@ -1,12 +1,12 @@
 import { Check, ChevronDown, ChevronsUpDown, Minus, Plus, Search } from "lucide-react-native"
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import { Animated, FlatList, Pressable, TextInput, type TextInputProps, View } from "react-native"
-
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { clamp } from "@/utils/numbers/clamp"
+import { parseInteger } from "@/utils/numbers/parse-integer"
 import { BottomSheet } from "./BottomSheet"
 import { type IconComponent, Text } from "./Text"
 
-/* Label + campo + erro/dica */
 export function Field({
   label,
   hint,
@@ -19,6 +19,7 @@ export function Field({
   children: ReactNode
 }) {
   const { colors, spacing } = useTheme()
+
   return (
     <View style={{ gap: spacing[1.5] }}>
       {label ? (
@@ -40,13 +41,11 @@ export function Field({
   )
 }
 
-/* TextInput / UnitInput / TextArea */
 export interface TextFieldProps extends TextInputProps {
   label?: string
   hint?: string
   error?: string
   icon?: IconComponent
-  /** UnitInput: kg, cm, ml, kcal, g */
   unit?: string
   subtle?: boolean
 }
@@ -124,9 +123,7 @@ export function TextField({
 }
 
 export const UnitInput = (p: TextFieldProps & { unit: string }) => <TextField keyboardType="decimal-pad" {...p} />
-export const TextArea = (p: TextFieldProps) => <TextField multiline {...p} />
 
-/* Stepper numérico (quantidade em gramas, séries…) */
 export function Stepper({
   value,
   onChange,
@@ -148,7 +145,7 @@ export function Stepper({
   const i = colors.input
   const btn = (Icon: IconComponent, next: number, a11y: string) => (
     <Pressable
-      onPress={() => onChange(Math.min(max, Math.max(min, next)))}
+      onPress={() => onChange(clamp(next, min, max))}
       accessibilityRole="button"
       accessibilityLabel={a11y}
       style={({ pressed }) => ({
@@ -183,10 +180,7 @@ export function Stepper({
         >
           <TextInput
             value={String(value)}
-            onChangeText={t => {
-              const n = Number(t.replace(/\D/g, ""))
-              onChange(Number.isFinite(n) ? Math.min(max, n) : min)
-            }}
+            onChangeText={t => onChange(Math.min(max, parseInteger(t)))}
             keyboardType="number-pad"
             accessibilityLabel={label ?? "Quantidade"}
             maxFontSizeMultiplier={1.4}
@@ -207,7 +201,6 @@ export function Stepper({
   )
 }
 
-/* Select / Combobox — campo que abre bottom sheet com lista (busca opcional) */
 export interface Option<T extends string = string> {
   value: T
   label: string
@@ -329,7 +322,6 @@ export function Combobox<T extends string>(p: Parameters<typeof Select<T>>[0]) {
   return <Select searchable {...p} />
 }
 
-/* Switch */
 export function Switch({
   value,
   onValueChange,
@@ -387,7 +379,6 @@ export function Switch({
   )
 }
 
-/* Linha com switch (Configurações > Notificações) */
 export function SwitchRow({
   label,
   description,
@@ -402,6 +393,7 @@ export function SwitchRow({
   first?: boolean
 }) {
   const { colors, spacing } = useTheme()
+
   return (
     <Pressable
       onPress={() => onValueChange(!value)}
@@ -427,7 +419,6 @@ export function SwitchRow({
   )
 }
 
-/* SegmentedTabs — períodos (7d / 30d / 90d), Mensal/Anual, tema… */
 export function SegmentedTabs<T extends string>({
   options,
   value,
@@ -488,7 +479,6 @@ export function SegmentedTabs<T extends string>({
   )
 }
 
-/* SingleChoice / MultiChoice — cards selecionáveis */
 export function ChoiceCard({
   label,
   description,
@@ -579,10 +569,11 @@ export function SingleChoice<T extends string>({
   columns?: 1 | 2
 }) {
   const { spacing } = useTheme()
+
   return (
     <View
       accessibilityRole="radiogroup"
-      style={{ flexDirection: columns === 2 ? "row" : "column", flexWrap: "wrap", gap: spacing[2] }}
+      style={columns === 2 ? { flexDirection: "row", flexWrap: "wrap", gap: spacing[2] } : { gap: spacing[2] }}
     >
       {options.map(o => (
         <View key={o.value} style={columns === 2 ? { width: "48.5%" } : undefined}>
@@ -598,7 +589,6 @@ export function SingleChoice<T extends string>({
   )
 }
 
-/* Pílula selecionável (preferências, restrições, foco muscular) */
 export function ChipToggle({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
   const { colors, sizes, radii, spacing } = useTheme()
   const t = colors.chip.toggle
@@ -640,6 +630,7 @@ export function MultiChoice<T extends string>({
   max?: number
 }) {
   const { spacing } = useTheme()
+
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2] }}>
       {options.map(o => {
@@ -661,7 +652,6 @@ export function MultiChoice<T extends string>({
   )
 }
 
-/* Pílulas numéricas: dias por semana / refeições por dia */
 export function NumberPicker({
   value,
   onChange,

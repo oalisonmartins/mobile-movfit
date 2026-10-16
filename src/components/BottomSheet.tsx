@@ -13,14 +13,10 @@ import {
 } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { Button, IconButton } from "./Button"
 import { Text } from "./Text"
 
-/**
- * Bottom sheet — substitui todos os dialogs.
- * Cantos superiores radius-3xl, handle e scrim que fecha ao tocar.
- */
 export function BottomSheet({
   visible,
   onClose,
@@ -36,7 +32,6 @@ export function BottomSheet({
   description?: string
   children: ReactNode
   showClose?: boolean
-  /** false quando o conteúdo já tem uma lista própria (FlatList) */
   scroll?: boolean
 }) {
   const { colors, shadows, radii, sizes, spacing, motion, reduceMotion } = useTheme()
@@ -153,7 +148,6 @@ export function BottomSheet({
   )
 }
 
-/** Sheet de confirmação (substitui AlertDialog) */
 export function ConfirmSheet({
   visible,
   onClose,
@@ -176,6 +170,7 @@ export function ConfirmSheet({
   children?: ReactNode
 }) {
   const { spacing } = useTheme()
+
   return (
     <BottomSheet visible={visible} onClose={onClose} title={title} description={description}>
       {children}

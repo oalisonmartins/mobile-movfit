@@ -2,15 +2,18 @@ import { QueryClientProvider } from "@tanstack/react-query"
 import type { ReactNode } from "react"
 import { Toaster } from "sonner-native"
 
-import { queryClient } from "@/api/queryClient"
-import { ThemeProvider, useTheme } from "@/theme/ThemeProvider"
+import { AuthProvider } from "@/contexts/auth"
+import { ThemeProvider, useTheme } from "@/contexts/theme"
+import { queryClient } from "@/lib/query/client"
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        {children}
-        <ThemedToaster />
+        <AuthProvider>
+          {children}
+          <ThemedToaster />
+        </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>
   )

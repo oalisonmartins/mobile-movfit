@@ -1,18 +1,19 @@
 import { CircleCheck } from "lucide-react-native"
 import { View } from "react-native"
 
-import { pickProgress, useNutritionProgress } from "@/api/goals"
-import { useHydrationProgress } from "@/api/water"
 import { ErrorState, Skeleton } from "@/components/Feedback"
 import { Panel } from "@/components/Layout"
 import { Text } from "@/components/Text"
-import { formatNumber, todayApiDay } from "@/lib/format"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
+import { pickProgress, useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { formatNumber } from "@/utils/numbers/format-number"
 
-/** Passo "Pronto": metas calculadas pela API */
 export function ReadyStep() {
   const { colors, spacing, radii, sizes } = useTheme()
-  const today = todayApiDay()
+  const today = toApiDate(nowInTimezone())
   const nutrition = useNutritionProgress(today)
   const water = useHydrationProgress(today)
   const r = colors.onboarding.readyIcon

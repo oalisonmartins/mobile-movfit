@@ -1,10 +1,8 @@
 import { View } from "react-native"
-
-import type { WorkoutExercise } from "@/api/types"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import type { WorkoutExercise } from "@/types/workout"
 import { Text } from "./Text"
 
-/** Item de exercício: índice, nome e séries × reps · descanso */
 export function ExerciseListItem({
   exercise,
   index,

@@ -1,11 +1,10 @@
 import { TrendingDown, TrendingUp } from "lucide-react-native"
 import { View } from "react-native"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { Sparkline } from "./Progress"
 import { Text } from "./Text"
 
-/* StatCard — rótulo, valor, chip de delta e sparkline */
 export function StatCard({
   label,
   value,

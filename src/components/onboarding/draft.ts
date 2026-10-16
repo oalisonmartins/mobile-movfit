@@ -1,22 +1,20 @@
 import { z } from "zod"
-
+import { SESSIONS_DURATION_SECONDS } from "@/constants/labels"
+import { DIET_GOALS, DIET_TYPES } from "@/enums/diet"
+import { ACTIVITY_LEVELS, BIOLOGICAL_SEXES } from "@/enums/profile"
 import {
-  ACTIVITY_LEVELS,
-  BIOLOGICAL_SEXES,
-  type CompleteOnboardingInput,
-  DIET_GOALS,
-  DIET_TYPES,
   EMPHASIZED_MUSCLES,
   type EmphasizedMuscle,
   EXPERIENCE_LEVELS,
   SESSIONS_DURATIONS,
   WORKOUT_GOALS,
-} from "@/api/types"
-import { getDeviceTimezone, parseDecimal, toApiDay } from "@/lib/format"
-import { SESSIONS_DURATION_SECONDS } from "@/lib/labels"
-import { birthDateText, heightText, measureText, parseBrDate, weightText } from "@/lib/validation"
-
-/* Rascunho do wizard (tudo é enviado de uma vez no final) */
+} from "@/enums/workout"
+import { birthDateText, heightText, measureText, weightText } from "@/schemas/profile"
+import { type CompleteOnboardingInput } from "@/types/onboarding"
+import { getDeviceTimezone } from "@/utils/dates/get-device-timezone"
+import { parseInputDate } from "@/utils/dates/parse-input-date"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 export const profileSchema = z.object({
   biologicalSex: z.enum(BIOLOGICAL_SEXES, "Selecione o sexo biológico"),
@@ -85,7 +83,6 @@ export const initialDraft = (): Draft => ({
   measures: {},
 })
 
-/** Erros de validação { campo: mensagem } */
 export type Errors = Record<string, string>
 
 export const validate = <S extends z.ZodType>(schema: S, value: unknown): Errors => {
@@ -99,7 +96,6 @@ export const validate = <S extends z.ZodType>(schema: S, value: unknown): Errors
   return errors
 }
 
-/** Monta o payload do POST /onboarding */
 export const toPayload = (draft: Draft): CompleteOnboardingInput => {
   const p = profileSchema.parse(draft.profile)
   const d = dietSchema.parse(draft.diet)
@@ -111,7 +107,7 @@ export const toPayload = (draft: Draft): CompleteOnboardingInput => {
   return {
     profile: {
       biologicalSex: p.biologicalSex,
-      birthDate: parseBrDate(draft.profile.birthDate ?? "") ?? "",
+      birthDate: parseInputDate(draft.profile.birthDate ?? "") ?? "",
       heightInCm: p.heightInCm,
       currentWeightInKg: p.currentWeightInKg,
       ...(p.targetWeightInKg.trim() ? { targetWeightInKg: parseDecimal(p.targetWeightInKg) } : {}),
@@ -133,6 +129,6 @@ export const toPayload = (draft: Draft): CompleteOnboardingInput => {
       ...w,
       availableTimePerDayInSeconds: SESSIONS_DURATION_SECONDS[w.sessionsDuration],
     },
-    bodyMeasurement: { date: toApiDay(new Date(), p.timezone), measurements },
+    bodyMeasurement: { date: toApiDate(new Date(), p.timezone), measurements },
   }
 }

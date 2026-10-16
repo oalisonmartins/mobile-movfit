@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient"
 import { ActivityIndicator, Pressable, type StyleProp, View, type ViewStyle } from "react-native"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { type IconComponent, Text } from "./Text"
 
 export type ButtonVariant = "primary" | "outline" | "ghost" | "destructive" | "glow" | "success"
@@ -147,7 +147,6 @@ export function Button({
   )
 }
 
-/** Botão circular de 44px (topbar: tema, sino, voltar) */
 export function IconButton({
   icon: Icon,
   onPress,

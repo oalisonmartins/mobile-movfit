@@ -1,12 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient"
 import { View } from "react-native"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { Text } from "./Text"
 
-/** Logo Movfit — losango com gradiente da marca + wordmark */
 export function Logo({ tone = "dark" }: { tone?: "light" | "dark" }) {
   const { colors, gradients, shadows, radii, spacing, fontSize } = useTheme()
+
   return (
     <View
       style={{ flexDirection: "row", alignItems: "center", gap: spacing[2.5] + 1 }}

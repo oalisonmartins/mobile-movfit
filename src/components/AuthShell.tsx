@@ -5,11 +5,10 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 import { Logo } from "./Logo"
 import { Text } from "./Text"
 
-/** Fundo das telas de auth: gradiente night + brilho roxo, formulário em card */
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   const { colors, radii, spacing, sizes, shadows } = useTheme()
   const a = colors.auth
@@ -77,9 +76,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
   )
 }
 
-/** Link "Não tem conta? Criar conta" / "Já tem conta? Entrar" */
-export function SwitchLink({ label, action, href }: { label: string; action: string; href: "/signup" | "/login" }) {
+export function SwitchLink({ label, action, href }: { label: string; action: string; href: "/signup" | "/signin" }) {
   const { spacing } = useTheme()
+
   return (
     <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: spacing[1.5] }}>
       <Text variant="sm" tone="muted">

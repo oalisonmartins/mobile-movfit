@@ -1,9 +1,6 @@
 import { Pencil } from "lucide-react-native"
 import { type ReactNode, useEffect } from "react"
 import { Pressable, View } from "react-native"
-
-import { useSuggestedMuscles } from "@/api/measures"
-import type { EmphasizedMuscle } from "@/api/types"
 import { InfoNote, Skeleton } from "@/components/Feedback"
 import {
   Combobox,
@@ -25,12 +22,11 @@ import {
   DIET_GOAL_LABELS,
   DIET_TYPE_LABELS,
   EXPERIENCE_LEVEL_LABELS,
-  joinLabels,
   LANGUAGE_OPTIONS,
   MUSCLE_LABELS,
   SESSIONS_DURATION_LABELS,
   WORKOUT_GOAL_LABELS,
-} from "@/lib/labels"
+} from "@/constants/labels"
 import {
   ACTIVITY_OPTIONS,
   ALLERGY_OPTIONS,
@@ -41,16 +37,18 @@ import {
   MUSCLE_OPTIONS,
   RESTRICTION_OPTIONS,
   SESSIONS_DURATION_OPTIONS,
-  timezoneOptions,
   WORKOUT_GOAL_OPTIONS,
-} from "@/lib/options"
-import { maskBrDate } from "@/lib/validation"
-import { useTheme } from "@/theme/ThemeProvider"
+} from "@/constants/options"
+import { useTheme } from "@/contexts/theme"
+import type { EmphasizedMuscle } from "@/enums/workout"
+import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
+import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
+import { joinLabels } from "@/utils/join-labels"
+import { maskInputDate } from "@/utils/masks/mask-input-date"
 import type { DietDraft, Draft, Errors, MeasuresDraft, ProfileDraft, WorkoutDraft } from "./draft"
 
-const TIMEZONES = timezoneOptions()
+const TIMEZONES = getTimezoneOptions()
 
-/** Título + descrição de cada passo */
 export function StepHeader({
   step,
   total,
@@ -63,6 +61,7 @@ export function StepHeader({
   description: string
 }) {
   const { spacing } = useTheme()
+
   return (
     <View style={{ gap: spacing[1.5] }}>
       {step ? (
@@ -77,8 +76,6 @@ export function StepHeader({
     </View>
   )
 }
-
-/* ───────────── Perfil ───────────── */
 
 export function ProfileStep({
   value,
@@ -106,7 +103,7 @@ export function ProfileStep({
         placeholder="DD/MM/AAAA"
         keyboardType="number-pad"
         value={value.birthDate}
-        onChangeText={t => set("birthDate", maskBrDate(t))}
+        onChangeText={t => set("birthDate", maskInputDate(t))}
         error={errors.birthDate}
         maxLength={10}
       />
@@ -158,8 +155,6 @@ export function ProfileStep({
   )
 }
 
-/* ───────────── Dieta ───────────── */
-
 export function DietStep({
   value,
   onChange,
@@ -202,8 +197,6 @@ export function DietStep({
     </View>
   )
 }
-
-/* ───────────── Treino ───────────── */
 
 export function WorkoutStep({
   value,
@@ -251,8 +244,6 @@ export function WorkoutStep({
   )
 }
 
-/* ───────────── Medidas (opcional) ───────────── */
-
 export function MeasuresStep({
   value,
   onChange,
@@ -268,7 +259,6 @@ export function MeasuresStep({
   const suggested = useSuggestedMuscles()
   const muscles = Object.keys(value) as EmphasizedMuscle[]
 
-  // Pré-seleciona o foco muscular + sugestões da API na primeira visita
   // biome-ignore lint/correctness/useExhaustiveDependencies: roda só quando as sugestões chegam
   useEffect(() => {
     if (muscles.length || suggested.isPending) return
@@ -314,10 +304,9 @@ export function MeasuresStep({
   )
 }
 
-/* ───────────── Resumo ───────────── */
-
 function SummarySection({ title, onEdit, children }: { title: string; onEdit: () => void; children: ReactNode }) {
   const { colors, spacing, sizes } = useTheme()
+
   return (
     <Panel>
       <PanelTitle

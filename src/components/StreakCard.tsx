@@ -1,14 +1,12 @@
 import { Flame } from "lucide-react-native"
 import { View } from "react-native"
-
-import type { WorkoutStreak } from "@/api/types"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import type { WorkoutStreak } from "@/types/workout"
 import { Panel } from "./Layout"
 import { Text } from "./Text"
 
 const DAYS = ["S", "T", "Q", "Q", "S", "S", "D"]
 
-/** Sequência de treinos (card night) — TODO(api): dados locais até existir endpoint */
 export function StreakCard({ streak }: { streak: WorkoutStreak }) {
   const { colors, spacing, radii, sizes } = useTheme()
   const s = colors.workout.streak

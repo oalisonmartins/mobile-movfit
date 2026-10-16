@@ -1,17 +1,17 @@
 import { PlusCircle } from "lucide-react-native"
 import { Pressable, View } from "react-native"
-
-import type { DietMeal, NutritionEntry } from "@/api/types"
-import { formatNumber, secondsToClock } from "@/lib/format"
-import { mealIcon } from "@/lib/meals"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import type { DietMeal } from "@/types/diet"
+import type { NutritionEntry } from "@/types/nutrition-entry"
+import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
+import { getMealIcon } from "@/utils/meals/get-meal-icon"
+import { formatNumber } from "@/utils/numbers/format-number"
 import { EmptyState } from "./Feedback"
 import { Panel } from "./Layout"
 import { Text } from "./Text"
 
 const g = (v: number | null) => `${formatNumber(v ?? 0, 1)}g`
 
-/** Card de refeição: nome, horário, kcal, itens registrados com macros e "Adicionar alimento" */
 export function MealCard({
   meal,
   entries,
@@ -23,7 +23,7 @@ export function MealCard({
 }) {
   const { colors, spacing, radii, sizes } = useTheme()
   const m = colors.meal
-  const Icon = mealIcon(meal.scheduledTimeInSeconds)
+  const Icon = getMealIcon(meal.scheduledTimeInSeconds)
   const kcal = entries.reduce((s, e) => s + e.macros.calories, 0)
   const planned = meal.foods.reduce((s, f) => s + f.calories, 0)
 
@@ -47,7 +47,7 @@ export function MealCard({
             {meal.name}
           </Text>
           <Text variant="caption" tone="muted">
-            {secondsToClock(meal.scheduledTimeInSeconds)} · planejado {formatNumber(planned)} kcal
+            {formatClockFromSeconds(meal.scheduledTimeInSeconds)} · planejado {formatNumber(planned)} kcal
           </Text>
         </View>
         <View

@@ -2,7 +2,6 @@ import { type Control, Controller, type FieldPath, type FieldValues } from "reac
 
 import { TextField, type TextFieldProps } from "./Inputs"
 
-/** TextField ligado ao react-hook-form */
 export function FormTextField<T extends FieldValues>({
   control,
   name,

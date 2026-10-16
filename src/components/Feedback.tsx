@@ -2,54 +2,13 @@ import { LinearGradient } from "expo-linear-gradient"
 import { CircleCheck, Info, RefreshCw, TriangleAlert } from "lucide-react-native"
 import { type ReactNode, useEffect, useRef } from "react"
 import { Animated, type DimensionValue, Easing, type StyleProp, View, type ViewStyle } from "react-native"
-import { useTheme } from "@/theme/ThemeProvider"
-import type { ToneName } from "@/theme/theme"
+import type { ToneName } from "@/constants/theme"
+import { useTheme } from "@/contexts/theme"
 import { Button } from "./Button"
 import { type IconComponent, Text } from "./Text"
 
 export type Tone = ToneName
 
-/* Chip — pílula de categoria / músculo / preferência */
-export function Chip({
-  label,
-  tone = "brand",
-  icon: Icon,
-  outline,
-  night,
-}: {
-  label: string
-  tone?: Tone
-  icon?: IconComponent
-  outline?: boolean
-  night?: boolean
-}) {
-  const { colors, radii, spacing, fonts, sizes } = useTheme()
-  const t = colors.chip[tone]
-  const fg = night ? colors.chip.night.text : outline ? colors.chip.outline.text : t.ink
-  return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        alignSelf: "flex-start",
-        gap: spacing[1],
-        paddingHorizontal: spacing[2.5],
-        paddingVertical: 5,
-        borderRadius: radii.full,
-        backgroundColor: outline || night ? colors.chip.outline.background : t.soft,
-        borderWidth: outline || night ? 1 : 0,
-        borderColor: night ? colors.chip.night.border : colors.chip.outline.border,
-      }}
-    >
-      {Icon ? <Icon size={sizes.icon.xs} color={fg} /> : null}
-      <Text variant="captionStrong" color={fg} style={{ fontFamily: fonts.bold }}>
-        {label}
-      </Text>
-    </View>
-  )
-}
-
-/* Badge — rótulo retangular pequeno (delta, "Plano atual") */
 export function Badge({ label, tone = "neutral", icon: Icon }: { label: string; tone?: Tone; icon?: IconComponent }) {
   const { colors, radii, fonts } = useTheme()
   const t = colors.badge[tone]
@@ -74,7 +33,6 @@ export function Badge({ label, tone = "neutral", icon: Icon }: { label: string; 
   )
 }
 
-/* InfoNote — tons info / warning / success */
 export function InfoNote({
   tone = "info",
   children,
@@ -105,7 +63,6 @@ export function InfoNote({
   )
 }
 
-/* EmptyState — hero (ícone grande + CTA) ou inline (tracejado) */
 export function EmptyState({
   variant = "hero",
   icon: Icon,
@@ -190,7 +147,6 @@ export function EmptyState({
   )
 }
 
-/* ErrorState — falha ao carregar, com "Tentar novamente" */
 export function ErrorState({
   message = "Não foi possível carregar os dados.",
   onRetry,
@@ -238,7 +194,6 @@ export function ErrorState({
   )
 }
 
-/* Skeleton — shimmer (estático com reduce motion) */
 export function Skeleton({
   width = "100%",
   height,
@@ -295,9 +250,9 @@ export function Skeleton({
   )
 }
 
-/** Skeleton genérico de tela: título + cards */
 export function ScreenSkeleton({ cards = 3 }: { cards?: number }) {
   const { sizes, spacing, radii } = useTheme()
+
   return (
     <View style={{ gap: sizes.screen.sectionGap }}>
       <View style={{ gap: spacing[2] }}>
@@ -313,7 +268,6 @@ export function ScreenSkeleton({ cards = 3 }: { cards?: number }) {
   )
 }
 
-/* Placeholder listrado para imagens (ex.: demonstração do exercício) */
 export function ImagePlaceholder({ label, height = 170 }: { label: string; height?: number }) {
   const { colors, radii, fonts, spacing } = useTheme()
   const p = colors.workout.run.imagePlaceholder
