@@ -1,0 +1,30 @@
+import { secondsToMinutes } from "date-fns"
+import { MAX_SUGGESTED_SESSION_MINUTES, WORKOUT_TEMPLATES } from "@/constants/workout-templates"
+import { WEEK_DAYS } from "@/enums/workout"
+import { WorkoutPreference } from "@/types/workout"
+import { DayDraft } from "@/types/workout-draft"
+import { pickTrainingDays } from "./pick-training-days"
+
+export const suggestWorkoutPlan = (preference: WorkoutPreference): DayDraft[] => {
+  const trainingDays = pickTrainingDays(preference.availableDaysPerWeek)
+  const availableMinutes = secondsToMinutes(preference.availableTimePerDayInSeconds)
+  const minutes = String(Math.min(MAX_SUGGESTED_SESSION_MINUTES, availableMinutes))
+
+  let templateIndex = 0
+
+  return WEEK_DAYS.map(weekDay => {
+    if (!trainingDays.includes(weekDay)) {
+      return { weekDay, isRest: true, name: "", minutes: "0", exercises: [] }
+    }
+
+    const template = WORKOUT_TEMPLATES[templateIndex++ % WORKOUT_TEMPLATES.length]
+
+    return {
+      weekDay,
+      isRest: false,
+      name: template.name,
+      minutes,
+      exercises: template.exercises.map(exercise => ({ ...exercise })),
+    }
+  })
+}
