@@ -1,0 +1,45 @@
+import { useMutation } from "@tanstack/react-query"
+import { toApiError } from "@/api/errors"
+import { WeekDay, WorkoutGoal } from "@/enums/workout"
+import { protectedApi } from "@/lib/axios/protected-api"
+import { invalidate } from "@/lib/query/optimistic/workout"
+import { WorkoutPlan } from "@/types/workout"
+
+interface Input {
+  name: string
+  goal: WorkoutGoal
+  workoutDays: {
+    name: string
+    isRest: boolean
+    estimatedDurationInSeconds: number
+    weekDay: WeekDay
+    exercises: {
+      name: string
+      order: number
+      reps: number
+      sets: number
+      restTimeInSeconds: number
+    }[]
+  }[]
+}
+
+interface ApiResponse {
+  workoutPlan: WorkoutPlan
+}
+
+export const useCreateWorkoutPlan = () => {
+  return useMutation({
+    mutationFn: async (input: Input) => {
+      try {
+        const {
+          data: { workoutPlan },
+        } = await protectedApi.post<ApiResponse>("/workout-plans", input)
+
+        return workoutPlan
+      } catch (err) {
+        throw toApiError(err)
+      }
+    },
+    onSuccess: invalidate,
+  })
+}

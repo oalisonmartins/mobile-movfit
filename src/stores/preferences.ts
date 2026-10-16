@@ -2,9 +2,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 import { create } from "zustand"
 import { createJSONStorage, persist } from "zustand/middleware"
 
-/* Preferências locais de UI/notificações.
-   TODO(api): não há endpoint de configurações de notificação nem de lembrete de pesagem. */
-
 export const NOTIFICATION_OPTIONS = [
   { id: "workout", label: "Lembrete de treino", description: "Avisa no horário do seu treino programado" },
   { id: "water", label: "Lembrete de hidratação", description: "Alerta se você estiver atrasado na meta de água" },
@@ -16,7 +13,6 @@ export type NotificationOptionId = (typeof NOTIFICATION_OPTIONS)[number]["id"]
 
 export interface WeightReminder {
   enabled: boolean
-  /** 0 = segunda … 6 = domingo */
   days: number[]
   time: string
 }

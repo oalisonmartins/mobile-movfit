@@ -1,6 +1,6 @@
-// Mocks tipados para funcionalidades sem endpoint no backend — TODO(api).
+// Mocks tipados para funcionalidades sem endpoint no backend — TODO.
 // Ver docs/API_MAP.md. Substituir pelas chamadas reais quando existirem.
-import type { Subscription } from "../types"
+import type { Subscription } from "@/types/subscription"
 
 export const mockDelay = <T>(value: T, ms = 400) => new Promise<T>(resolve => setTimeout(() => resolve(value), ms))
 

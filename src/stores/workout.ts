@@ -3,9 +3,8 @@ import { useEffect, useState } from "react"
 import { create } from "zustand"
 import { createJSONStorage, persist } from "zustand/middleware"
 
-import type { WorkoutHistoryItem } from "@/api/types"
+import type { WorkoutHistoryItem } from "@/types/workout"
 
-/* Histórico local de treinos concluídos — TODO(api): substituir por WorkoutSession */
 interface HistoryState {
   history: WorkoutHistoryItem[]
   add: (item: WorkoutHistoryItem) => void
@@ -21,14 +20,11 @@ export const useWorkoutHistoryStore = create<HistoryState>()(
   ),
 )
 
-/* Sessão em andamento — persiste para sobreviver ao app ser fechado */
 export interface WorkoutRun {
   workoutDayId: string
   exerciseIndex: number
-  /** exerciseId → séries concluídas */
   doneSets: Record<string, boolean[]>
   startedAt: number
-  /** timestamp em que o descanso termina (null = sem descanso) */
   restEndsAt: number | null
 }
 
@@ -52,7 +48,6 @@ export const useWorkoutRunStore = create<RunState>()(
   ),
 )
 
-/** true quando a sessão salva já foi lida do AsyncStorage */
 export const useRunHydrated = () => {
   const [hydrated, setHydrated] = useState(useWorkoutRunStore.persist.hasHydrated())
   useEffect(() => useWorkoutRunStore.persist.onFinishHydration(() => setHydrated(true)), [])
