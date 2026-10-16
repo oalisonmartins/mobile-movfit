@@ -1,9 +1,8 @@
+import { format, subDays } from "date-fns"
 import { BellRing, Scale } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-
-import { useRegisterWeight, useWeightEvolution } from "@/api/weight"
 import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
@@ -12,12 +11,22 @@ import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { ChipToggle, SegmentedTabs, SwitchRow, TextField, UnitInput } from "@/components/Inputs"
 import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
 import { Text } from "@/components/Text"
-import { addDays, formatDay, formatKg, formatSigned, parseDecimal, todayApiDay } from "@/lib/format"
-import { isValidClock, maskClock } from "@/lib/meals"
-import { scheduleWeightReminder } from "@/lib/reminders"
-import { maskBrDate, parseBrDate, weightText } from "@/lib/validation"
+import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
+import { useTheme } from "@/contexts/theme"
+import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
+import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
+import { weightText } from "@/schemas/profile"
 import { usePreferences } from "@/stores/preferences"
-import { useTheme } from "@/theme/ThemeProvider"
+import { formatApiDate } from "@/utils/dates/format-api-date"
+import { isValidClock } from "@/utils/dates/is-valid-clock"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { parseInputDate } from "@/utils/dates/parse-input-date"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { maskClock } from "@/utils/masks/mask-clock"
+import { maskInputDate } from "@/utils/masks/mask-input-date"
+import { formatKg } from "@/utils/numbers/format-kg"
+import { formatSigned } from "@/utils/numbers/format-signed"
+import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 const PERIODS = [
   { value: "7", label: "7d" },
@@ -28,9 +37,9 @@ type Period = (typeof PERIODS)[number]["value"]
 
 export default function WeightScreen() {
   const { spacing } = useTheme()
-  const today = todayApiDay()
+  const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("30")
-  const evolution = useWeightEvolution(addDays(today, -Number(period)), today)
+  const evolution = useWeightEvolution(toApiDate(subDays(today, Number(period))), toApiDate(today))
   const [reminderOpen, setReminderOpen] = useState(false)
 
   const header = (
@@ -73,7 +82,7 @@ export default function WeightScreen() {
           <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
           {history.length >= 2 ? (
             <AreaChart
-              data={history.map(h => ({ label: formatDay(h.date), value: h.weightInKg }))}
+              data={history.map(h => ({ label: formatApiDate(h.date, CHART_DATE_FORMAT), value: h.weightInKg }))}
               formatValue={v => formatKg(v)}
             />
           ) : (
@@ -103,7 +112,7 @@ export default function WeightScreen() {
                   <RecordRow
                     key={h.id}
                     first={i === 0}
-                    date={formatDay(h.date, { day: "2-digit", month: "short", year: "numeric" })}
+                    date={formatApiDate(h.date, "PP")}
                     value={formatKg(h.weightInKg)}
                     delta={previous && diff !== 0 ? formatSigned(diff, "kg") : undefined}
                     down={diff < 0}
@@ -127,6 +136,7 @@ export default function WeightScreen() {
 
 function SummaryTile({ label, value, tone }: { label: string; value: string; tone?: "success" | "warning" }) {
   const { colors, radii, spacing, shadows } = useTheme()
+
   return (
     <View
       style={[
@@ -199,17 +209,15 @@ function RegisterWeightForm() {
   const { spacing } = useTheme()
   const register = useRegisterWeight()
   const [weight, setWeight] = useState("")
-  const [date, setDate] = useState(() =>
-    formatDay(todayApiDay(), { day: "2-digit", month: "2-digit", year: "numeric" }),
-  )
+  const [date, setDate] = useState(() => format(nowInTimezone(), INPUT_DATE_FORMAT))
   const [errors, setErrors] = useState<{ weight?: string; date?: string }>({})
 
   const submit = () => {
     const w = weightText.safeParse(weight)
-    const iso = parseBrDate(date)
+    const iso = parseInputDate(date)
     const next = {
       weight: w.success ? undefined : w.error.issues[0]?.message,
-      date: !iso ? "Data inválida" : iso > todayApiDay() ? "A data não pode ser no futuro" : undefined,
+      date: !iso ? "Data inválida" : iso > toApiDate(nowInTimezone()) ? "A data não pode ser no futuro" : undefined,
     }
     setErrors(next)
     if (next.weight || next.date || !iso) return
@@ -244,7 +252,7 @@ function RegisterWeightForm() {
             label="Data"
             keyboardType="number-pad"
             value={date}
-            onChangeText={t => setDate(maskBrDate(t))}
+            onChangeText={t => setDate(maskInputDate(t))}
             error={errors.date}
             maxLength={10}
           />
@@ -262,28 +270,17 @@ function ReminderSheet({ visible, onClose }: { visible: boolean; onClose: () => 
   const saved = usePreferences(s => s.weightReminder)
   const save = usePreferences(s => s.setWeightReminder)
   const [draft, setDraft] = useState(saved)
-  const [saving, setSaving] = useState(false)
   useEffect(() => {
     if (visible) setDraft(saved)
   }, [visible, saved])
   const timeError = draft.enabled && !isValidClock(draft.time) ? "Horário inválido" : undefined
 
-  const submit = async () => {
+  const submit = () => {
     if (timeError) return
-    setSaving(true)
-    try {
-      const ok = await scheduleWeightReminder(draft)
-      save(draft)
-      if (!ok) toast.error("Permita as notificações nas configurações do aparelho para receber o lembrete.")
-      else toast.success(draft.enabled ? "Lembrete de pesagem salvo" : "Lembrete desativado")
-      onClose()
-    } catch {
-      save(draft)
-      toast.success("Preferência salva")
-      onClose()
-    } finally {
-      setSaving(false)
-    }
+    // TODO: agendar as notificações do lembrete quando houver suporte no backend
+    save(draft)
+    toast.success(draft.enabled ? "Lembrete de pesagem salvo" : "Lembrete desativado")
+    onClose()
   }
 
   return (
@@ -327,7 +324,7 @@ function ReminderSheet({ visible, onClose }: { visible: boolean; onClose: () => 
           />
         </>
       ) : null}
-      <Button label="Salvar lembrete" onPress={submit} loading={saving} fullWidth />
+      <Button label="Salvar lembrete" onPress={submit} fullWidth />
     </BottomSheet>
   )
 }

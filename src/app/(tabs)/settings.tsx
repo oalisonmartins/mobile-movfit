@@ -2,24 +2,27 @@ import { Download, KeyRound, Save, Trash2 } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-
-import { useChangePassword, useDeleteAccount } from "@/api/auth"
-import { useMe, useUpdateProfile } from "@/api/profile"
-import { useExportData } from "@/api/settings"
-import type { UnitSystem } from "@/api/types"
 import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { Combobox, Field, SegmentedTabs, Select, SwitchRow, TextField } from "@/components/Inputs"
 import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
-import { setTimezone } from "@/lib/format"
-import { LANGUAGE_OPTIONS, languageFromLocale } from "@/lib/labels"
-import { timezoneOptions, UNIT_SYSTEM_OPTIONS } from "@/lib/options"
-import { PASSWORD_RULES } from "@/lib/validation"
+import { LANGUAGE_OPTIONS } from "@/constants/labels"
+import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
+import { PASSWORD_RULES } from "@/constants/password-rules"
+import { useTheme } from "@/contexts/theme"
+import { UnitSystem } from "@/enums/profile"
+import { useChangePassword } from "@/hooks/mutations/auth/use-change-password"
+import { useDeleteAccount } from "@/hooks/mutations/auth/use-delete-account"
+import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
+import { useExportData } from "@/hooks/mutations/settings/use-export-data"
+import { useProfile } from "@/hooks/queries/profile/use-profile"
+import { useMe } from "@/hooks/queries/user/use-me"
 import { NOTIFICATION_OPTIONS, usePreferences } from "@/stores/preferences"
 import type { ThemeMode } from "@/stores/theme"
-import { useTheme } from "@/theme/ThemeProvider"
+import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
+import { languageFromLocale } from "@/utils/language-from-locale"
 
 const THEME_OPTIONS = [
   { value: "light", label: "Claro" },
@@ -27,41 +30,59 @@ const THEME_OPTIONS = [
   { value: "system", label: "Sistema" },
 ] as const
 
-const TIMEZONES = timezoneOptions()
+const TIMEZONES = getTimezoneOptions()
+
+type Options = {
+  unitSystem: UnitSystem
+  locale: string
+  language: string
+  timezone: string
+}
 
 export default function SettingsScreen() {
   const { mode, setMode, spacing } = useTheme()
-  const me = useMe()
+
+  const { data: user } = useMe()
+  const profile = useProfile(user.id)
+
   const updateProfile = useUpdateProfile()
   const exportData = useExportData()
   const deleteAccount = useDeleteAccount()
   const notifications = usePreferences(s => s.notifications)
   const setNotifications = usePreferences(s => s.setNotifications)
 
-  const [options, setOptions] = useState<{ unitSystem: UnitSystem; locale: string; timezone: string } | null>(null)
+  const [options, setOptions] = useState<Options | null>(null)
   const [notif, setNotif] = useState(notifications)
   const [passwordOpen, setPasswordOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
 
   useEffect(() => {
-    if (!me.data || options) return
-    const p = me.data.profile
-    setOptions({ unitSystem: p.unitSystem, locale: p.locale, timezone: p.timezone })
-  }, [me.data, options])
+    if (profile.data === undefined || options) {
+      return
+    }
+
+    setOptions({
+      unitSystem: profile.data.unitSystem,
+      locale: profile.data.locale,
+      language: profile.data.language,
+      timezone: profile.data.timezone,
+    })
+  }, [profile, options])
 
   useEffect(() => setNotif(notifications), [notifications])
 
-  if (me.isPending || (me.data && !options)) {
+  if (profile.isPending || (profile && !options)) {
     return (
       <Screen header={<AppTopbar />}>
         <ScreenSkeleton cards={3} />
       </Screen>
     )
   }
-  if (me.isError || !me.data || !options) {
+
+  if (profile.isError || !profile.data || !options) {
     return (
       <Screen header={<AppTopbar />}>
-        <ErrorState message={me.error?.message} onRetry={() => me.refetch()} />
+        <ErrorState message={profile.error?.message} onRetry={() => profile.refetch()} />
       </Screen>
     )
   }
@@ -77,7 +98,6 @@ export default function SettingsScreen() {
       },
       {
         onSuccess: () => {
-          setTimezone(options.timezone)
           toast.success("Configurações salvas")
         },
         onError: e => toast.error(e.message),
@@ -92,8 +112,8 @@ export default function SettingsScreen() {
       <Panel>
         <PanelTitle title="Conta" />
         <View>
-          <KeyValueRow first label="Nome" value={me.data.name} />
-          <KeyValueRow label="E-mail" value={me.data.email} />
+          <KeyValueRow first label="Nome" value={user.name} />
+          <KeyValueRow label="E-mail" value={user.email} />
         </View>
       </Panel>
 
@@ -182,7 +202,6 @@ export default function SettingsScreen() {
   )
 }
 
-// TODO(api): não há endpoint de troca de senha (mock)
 function PasswordSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const change = useChangePassword()
   const [current, setCurrent] = useState("")

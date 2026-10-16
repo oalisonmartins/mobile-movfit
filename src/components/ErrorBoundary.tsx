@@ -1,12 +1,20 @@
 import type { ErrorBoundaryProps } from "expo-router"
 import { View } from "react-native"
 
-import { useTheme } from "@/theme/ThemeProvider"
+import { ThemeProvider, useTheme } from "@/contexts/theme"
 import { ErrorState } from "./Feedback"
 
-/** Error boundary global (expo-router) */
-export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+export function ErrorBoundary(props: ErrorBoundaryProps) {
+  return (
+    <ThemeProvider>
+      <ErrorFallback {...props} />
+    </ThemeProvider>
+  )
+}
+
+function ErrorFallback({ error, retry }: ErrorBoundaryProps) {
   const { colors, sizes } = useTheme()
+
   return (
     <View
       style={{

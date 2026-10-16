@@ -3,10 +3,11 @@ import { View } from "react-native"
 
 import { Button } from "@/components/Button"
 import { Text } from "@/components/Text"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
 
 export default function NotFoundScreen() {
   const { colors, sizes, spacing } = useTheme()
+
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
@@ -23,12 +24,15 @@ export default function NotFoundScreen() {
         <Text variant="display" color={colors.status.notFound.code}>
           404
         </Text>
+
         <Text variant="sectionTitle" style={{ textAlign: "center" }}>
           Página não encontrada
         </Text>
+
         <Text tone="muted" style={{ textAlign: "center" }}>
           O endereço que você tentou abrir não existe ou foi movido.
         </Text>
+
         <Button label="Voltar ao início" onPress={() => router.replace("/")} style={{ marginTop: spacing[2] }} />
       </View>
     </>

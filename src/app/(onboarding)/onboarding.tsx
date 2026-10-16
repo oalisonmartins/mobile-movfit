@@ -2,9 +2,6 @@ import { useRef, useState } from "react"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-
-import { useSignout } from "@/api/auth"
-import { finishOnboarding, useCompleteOnboarding } from "@/api/profile"
 import { Button } from "@/components/Button"
 import { StickyFooter } from "@/components/Layout"
 import { Logo } from "@/components/Logo"
@@ -29,7 +26,10 @@ import {
   WorkoutStep,
 } from "@/components/onboarding/Steps"
 import { Text } from "@/components/Text"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useAuth } from "@/contexts/auth"
+import { useTheme } from "@/contexts/theme"
+import { useCompleteOnboarding } from "@/hooks/mutations/onboarding/use-complete-onboarding"
+import { useFinishOnboarding } from "@/hooks/mutations/onboarding/use-finish-onboarding"
 
 const COPY = [
   { title: "Sobre você", description: "Esses dados são a base de todo cálculo do app." },
@@ -54,13 +54,17 @@ const READY = 5
 
 export default function OnboardingScreen() {
   const { colors, sizes, spacing } = useTheme()
+  const { signout } = useAuth()
+
   const insets = useSafeAreaInsets()
   const scroll = useRef<ScrollView>(null)
+
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState(initialDraft)
   const [errors, setErrors] = useState<Errors>({})
+
   const complete = useCompleteOnboarding()
-  const signout = useSignout()
+  const finish = useFinishOnboarding()
 
   const goTo = (next: number) => {
     setErrors({})
@@ -80,7 +84,9 @@ export default function OnboardingScreen() {
 
   const next = () => {
     if (step === READY) {
-      finishOnboarding()
+      finish.mutate(undefined, {
+        onError: error => toast.error(error.message),
+      })
       return
     }
     if (step === 4) {
@@ -119,7 +125,7 @@ export default function OnboardingScreen() {
               variant="label"
               tone="muted"
               accessibilityRole="button"
-              onPress={() => signout.mutate()}
+              onPress={() => signout()}
               style={{ padding: spacing[2] }}
             >
               Sair
@@ -170,7 +176,7 @@ export default function OnboardingScreen() {
         {step > 0 && step < READY ? (
           <Button label="Voltar" variant="outline" onPress={() => goTo(step - 1)} disabled={complete.isPending} />
         ) : null}
-        <Button label={cta} onPress={next} loading={complete.isPending} style={{ flex: 1 }} />
+        <Button label={cta} onPress={next} loading={complete.isPending || finish.isPending} style={{ flex: 1 }} />
       </StickyFooter>
     </View>
   )

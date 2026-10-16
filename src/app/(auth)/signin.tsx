@@ -5,34 +5,36 @@ import { useForm } from "react-hook-form"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import type { z } from "zod"
-
-import { useSignin } from "@/api/auth"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
 import { FormTextField } from "@/components/Form"
 import { Text } from "@/components/Text"
-import { signinSchema } from "@/lib/validation"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useAuth } from "@/contexts/auth"
+import { useTheme } from "@/contexts/theme"
+import { signinSchema } from "@/schemas/auth"
 
 type FormValues = z.input<typeof signinSchema>
 
 export default function LoginScreen() {
   const { spacing } = useTheme()
-  const signin = useSignin()
+  const { signin, isLoading } = useAuth()
+
   const { control, handleSubmit } = useForm<FormValues>({
     resolver: zodResolver(signinSchema),
-    defaultValues: { email: "", password: "" },
+    defaultValues: {
+      email: "",
+      password: "",
+    },
   })
 
-  const onSubmit = handleSubmit(values =>
-    signin.mutate(
-      { email: values.email.trim().toLowerCase(), password: values.password },
-      {
-        onSuccess: () => toast.success("Bem-vindo de volta!"),
-        onError: error => toast.error(error.message),
-      },
-    ),
-  )
+  const onSubmit = async (values: FormValues) => {
+    try {
+      await signin(values)
+      toast.success("Bem-vindo de volta!")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Algo deu errado. Tente novamente.")
+    }
+  }
 
   return (
     <AuthShell title="Bem-vindo de volta" subtitle="Entre para ver seu treino de hoje, sua dieta e sua hidratação.">
@@ -42,13 +44,14 @@ export default function LoginScreen() {
           name="email"
           label="E-mail"
           icon={Mail}
-          placeholder="voce@email.com"
-          keyboardType="email-address"
+          placeholder="example@email.com"
           autoCapitalize="none"
           autoComplete="email"
+          keyboardType="email-address"
           textContentType="emailAddress"
           returnKeyType="next"
         />
+
         <FormTextField
           control={control}
           name="password"
@@ -59,8 +62,9 @@ export default function LoginScreen() {
           autoComplete="current-password"
           textContentType="password"
           returnKeyType="go"
-          onSubmitEditing={onSubmit}
+          onSubmitEditing={handleSubmit(onSubmit)}
         />
+
         <Link href="/forgot-password" asChild>
           <Text
             variant="label"
@@ -71,14 +75,16 @@ export default function LoginScreen() {
             Esqueci a senha
           </Text>
         </Link>
+
         <Button
-          label={signin.isPending ? "Entrando…" : "Entrar"}
-          onPress={onSubmit}
-          loading={signin.isPending}
+          label={isLoading ? "Entrando…" : "Entrar"}
+          onPress={handleSubmit(onSubmit)}
+          loading={isLoading}
           size="lg"
           fullWidth
         />
       </View>
+
       <SwitchLink label="Não tem conta?" action="Criar conta" href="/signup" />
     </AuthShell>
   )

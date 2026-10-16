@@ -2,10 +2,6 @@ import { router } from "expo-router"
 import { CheckCircle2, Dumbbell, History, Moon, Play, Plus } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, ScrollView, View } from "react-native"
-
-import { useWorkoutPreference } from "@/api/profile"
-import { WEEK_DAYS, type WeekDay } from "@/api/types"
-import { useActiveWorkoutPlan, useWorkoutHistory, useWorkoutStreak } from "@/api/workout"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { ExerciseListItem } from "@/components/ExerciseListItem"
@@ -13,18 +9,26 @@ import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
 import { StreakCard } from "@/components/StreakCard"
 import { Text } from "@/components/Text"
-import { formatRelative, secondsToDuration } from "@/lib/format"
 import {
   EXPERIENCE_LEVEL_LABELS,
-  joinLabels,
   MUSCLE_LABELS,
   SESSIONS_DURATION_LABELS,
   WEEK_DAY_LABELS,
   WEEK_DAY_SHORT_LABELS,
   WORKOUT_GOAL_LABELS,
-} from "@/lib/labels"
-import { describeWorkoutDay, findWorkoutDay, todayWeekDay } from "@/lib/workout"
-import { useTheme } from "@/theme/ThemeProvider"
+} from "@/constants/labels"
+import { useTheme } from "@/contexts/theme"
+import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
+import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import { useWorkoutHistory } from "@/hooks/use-workout-history"
+import { useWorkoutStreak } from "@/hooks/use-workout-streak"
+import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
+import { formatRelativeTime } from "@/utils/dates/format-relative-time"
+import { joinLabels } from "@/utils/join-labels"
+import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
+import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
+import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 
 export default function WorkoutScreen() {
   const { colors, spacing, radii, sizes } = useTheme()
@@ -32,7 +36,7 @@ export default function WorkoutScreen() {
   const preference = useWorkoutPreference()
   const history = useWorkoutHistory()
   const streak = useWorkoutStreak()
-  const today = todayWeekDay()
+  const today = getTodayWeekDay()
   const [selected, setSelected] = useState<WeekDay>(today)
 
   const refetch = () => {
@@ -66,7 +70,7 @@ export default function WorkoutScreen() {
           title="Você ainda não tem um plano de treino"
           description="Montamos a semana inteira a partir do seu nível, foco muscular e dias disponíveis."
           actionLabel="Gerar meu plano de treino"
-          onAction={() => router.navigate("/treino/novo")}
+          onAction={() => router.navigate("/workout/new")}
         />
       </Screen>
     )
@@ -78,7 +82,7 @@ export default function WorkoutScreen() {
   const isTraining = !!day && !day.isRest
   const d = colors.workout.day
 
-  const start = (id: string) => router.navigate({ pathname: "/treino/executar", params: { day: id } })
+  const start = (id: string) => router.navigate({ pathname: "/workout/execute", params: { day: id } })
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
@@ -93,7 +97,7 @@ export default function WorkoutScreen() {
               icon={Plus}
               variant="outline"
               size="sm"
-              onPress={() => router.navigate("/treino/novo")}
+              onPress={() => router.navigate("/workout/new")}
             />
             <Button
               label="Iniciar treino de hoje"
@@ -151,7 +155,7 @@ export default function WorkoutScreen() {
                 </Text>
                 {!rest && wd ? (
                   <Text variant="micro" color={on ? d.selectedTag : d.restText}>
-                    {secondsToDuration(wd.estimatedDurationInSeconds)}
+                    {formatDurationFromSeconds(wd.estimatedDurationInSeconds)}
                   </Text>
                 ) : null}
               </Pressable>
@@ -211,8 +215,8 @@ export default function WorkoutScreen() {
               <View style={{ flex: 1 }}>
                 <Text variant="bodyStrong">{h.name}</Text>
                 <Text variant="caption" tone="muted">
-                  {formatRelative(h.finishedAt)} · {secondsToDuration(h.durationInSeconds)} · {h.completedSets}/
-                  {h.totalSets} séries
+                  {formatRelativeTime(h.finishedAt)} · {formatDurationFromSeconds(h.durationInSeconds)} ·{" "}
+                  {h.completedSets}/{h.totalSets} séries
                 </Text>
               </View>
             </View>
@@ -224,9 +228,7 @@ export default function WorkoutScreen() {
         <Panel>
           <PanelTitle
             title="Preferências de treino"
-            action={
-              <Button label="Editar" variant="ghost" size="sm" onPress={() => router.navigate("/preferencias")} />
-            }
+            action={<Button label="Editar" variant="ghost" size="sm" onPress={() => router.navigate("/preferences")} />}
           />
           <View>
             <KeyValueRow first label="Objetivo" value={WORKOUT_GOAL_LABELS[preference.data.goal]} />

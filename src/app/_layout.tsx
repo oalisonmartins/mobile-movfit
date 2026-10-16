@@ -6,6 +6,7 @@ import {
   useFonts,
 } from "@expo-google-fonts/inter"
 import { JetBrainsMono_500Medium } from "@expo-google-fonts/jetbrains-mono"
+import { useQuery } from "@tanstack/react-query"
 import { Stack } from "expo-router"
 import * as SplashScreen from "expo-splash-screen"
 import { StatusBar } from "expo-status-bar"
@@ -13,13 +14,15 @@ import { useEffect } from "react"
 import { ActivityIndicator, View } from "react-native"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { SafeAreaProvider } from "react-native-safe-area-context"
-
-import { useNotificationStream } from "@/api/notifications"
-import { useMe, useOnboardingStatus } from "@/api/profile"
 import { AppProviders } from "@/components/AppProviders"
 import { ErrorState } from "@/components/Feedback"
+import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
+import { isIncompleteOnboarding, useAuth } from "@/contexts/auth"
+import { useTheme } from "@/contexts/theme"
+import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
+import { meOptions } from "@/hooks/queries/user/use-me"
+import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useSession } from "@/stores/session"
-import { useTheme } from "@/theme/ThemeProvider"
 
 SplashScreen.preventAutoHideAsync()
 
@@ -34,7 +37,9 @@ export default function RootLayout() {
     JetBrainsMono_500Medium,
   })
 
-  if (!fontsLoaded) return null
+  if (!fontsLoaded) {
+    return null
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -47,29 +52,32 @@ export default function RootLayout() {
   )
 }
 
-function RootStack() {
+const RootStack = () => {
   const { colors, scheme, sizes } = useTheme()
-  const status = useSession(s => s.status)
-  const bootstrap = useSession(s => s.bootstrap)
+
+  const { tokens } = useSession()
+  const { isRestoring } = useAuth()
+  const me = useQuery({
+    ...meOptions(),
+    enabled: tokens !== null,
+  })
+
+  const onboarding = useOnboardingStatus(tokens !== null)
+  const isSignedIn = tokens !== null
+  const isOnboardingIncomplete = me.isError && isIncompleteOnboarding(me.error)
+  const isAuthenticated = isSignedIn && (me.isSuccess || isOnboardingIncomplete)
+  const onboarded = !!me.data?.hasCompletedOnboarding
+  const isLoading = isRestoring || (isSignedIn && me.isPending)
+
+  useNotificationStream(IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded)
 
   useEffect(() => {
-    bootstrap()
-  }, [bootstrap])
+    if (!isLoading) {
+      SplashScreen.hideAsync()
+    }
+  }, [isLoading])
 
-  const signedIn = status === "signedIn"
-  const onboarding = useOnboardingStatus(signedIn)
-  const onboarded = !!onboarding.data?.isOnboardingCompleted
-  // Carrega o usuário (e o fuso) assim que o app é liberado
-  useMe(signedIn && onboarded)
-  useNotificationStream(signedIn && onboarded)
-
-  const loading = status === "loading" || (signedIn && onboarding.isPending)
-
-  useEffect(() => {
-    if (!loading) SplashScreen.hideAsync()
-  }, [loading])
-
-  if (loading) {
+  if (isLoading) {
     return (
       <View
         style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.surface.background }}
@@ -79,7 +87,22 @@ function RootStack() {
     )
   }
 
-  if (signedIn && onboarding.isError) {
+  if (isSignedIn && me.isError && !isOnboardingIncomplete) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          padding: sizes.screen.paddingX,
+          backgroundColor: colors.surface.background,
+        }}
+      >
+        <ErrorState message={me.error.message} onRetry={() => me.refetch()} />
+      </View>
+    )
+  }
+
+  if (tokens !== null && onboarding.isError) {
     return (
       <View
         style={{
@@ -98,17 +121,19 @@ function RootStack() {
     <>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface.background } }}>
-        <Stack.Protected guard={!signedIn}>
+        <Stack.Protected guard={tokens === null}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
-        <Stack.Protected guard={signedIn && !onboarded}>
+
+        <Stack.Protected guard={isAuthenticated && !onboarded}>
           <Stack.Screen name="(onboarding)" />
         </Stack.Protected>
-        <Stack.Protected guard={signedIn && onboarded}>
+
+        <Stack.Protected guard={isAuthenticated && onboarded}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="dieta/nova" />
-          <Stack.Screen name="treino/novo" />
-          <Stack.Screen name="treino/executar" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="diet/new" />
+          <Stack.Screen name="workout/new" />
+          <Stack.Screen name="workout/execute" options={{ gestureEnabled: false }} />
         </Stack.Protected>
       </Stack>
     </>

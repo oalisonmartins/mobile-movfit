@@ -5,17 +5,15 @@ import { useForm } from "react-hook-form"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { z } from "zod"
-
-import { useForgotPassword } from "@/api/auth"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
 import { InfoNote } from "@/components/Feedback"
 import { FormTextField } from "@/components/Form"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { useForgotPassword } from "@/hooks/mutations/auth/use-forgot-password"
 
 const schema = z.object({ email: z.email("Informe um e-mail válido") })
 
-// TODO(api): recuperação de senha ainda não existe no backend (mock)
 export default function ForgotPasswordScreen() {
   const { spacing } = useTheme()
   const forgot = useForgotPassword()
@@ -25,12 +23,15 @@ export default function ForgotPasswordScreen() {
   })
 
   const onSubmit = handleSubmit(({ email }) =>
-    forgot.mutate(email, {
-      onSuccess: () => {
-        toast.success("Se o e-mail existir, enviaremos um link para redefinir a senha.")
-        router.back()
+    forgot.mutate(
+      { email },
+      {
+        onSuccess: () => {
+          toast.success("Se o e-mail existir, enviaremos um link para redefinir a senha.")
+          router.back()
+        },
       },
-    }),
+    ),
   )
 
   return (
@@ -49,7 +50,7 @@ export default function ForgotPasswordScreen() {
         <InfoNote tone="warning">A recuperação de senha ainda está em desenvolvimento.</InfoNote>
         <Button label="Enviar link" onPress={onSubmit} loading={forgot.isPending} size="lg" fullWidth />
       </View>
-      <SwitchLink label="Lembrou a senha?" action="Entrar" href="/login" />
+      <SwitchLink label="Lembrou a senha?" action="Entrar" href="/signin" />
     </AuthShell>
   )
 }

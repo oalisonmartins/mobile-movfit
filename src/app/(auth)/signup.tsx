@@ -4,36 +4,41 @@ import { useForm, useWatch } from "react-hook-form"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import type { z } from "zod"
-
-import { useSignup } from "@/api/auth"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
 import { FormTextField } from "@/components/Form"
 import { Text } from "@/components/Text"
-import { PASSWORD_RULES, signupSchema } from "@/lib/validation"
-import { useTheme } from "@/theme/ThemeProvider"
+import { PASSWORD_RULES } from "@/constants/password-rules"
+import { useAuth } from "@/contexts/auth"
+import { useTheme } from "@/contexts/theme"
+import { signupSchema } from "@/schemas/auth"
 
 type FormValues = z.input<typeof signupSchema>
 
 export default function SignupScreen() {
   const { spacing } = useTheme()
-  const signup = useSignup()
+  const { signup, isLoading } = useAuth()
+
   const { control, handleSubmit } = useForm<FormValues>({
     resolver: zodResolver(signupSchema),
-    defaultValues: { name: "", email: "", password: "" },
     mode: "onTouched",
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
   })
+
   const password = useWatch({ control, name: "password" }) ?? ""
 
-  const onSubmit = handleSubmit(values =>
-    signup.mutate(
-      { name: values.name.trim(), email: values.email.trim().toLowerCase(), password: values.password },
-      {
-        onSuccess: () => toast.success("Conta criada! Vamos configurar seu perfil."),
-        onError: error => toast.error(error.message),
-      },
-    ),
-  )
+  const onSubmit = async (values: FormValues) => {
+    try {
+      await signup(values)
+      toast.success("Bem-vindo!")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Algo deu errado. Tente novamente.")
+    }
+  }
 
   return (
     <AuthShell title="Crie sua conta" subtitle="Em quatro passos calculamos suas calorias, macros e meta de água.">
@@ -48,6 +53,7 @@ export default function SignupScreen() {
           textContentType="name"
           autoCapitalize="words"
         />
+
         <FormTextField
           control={control}
           name="email"
@@ -59,6 +65,7 @@ export default function SignupScreen() {
           autoComplete="email"
           textContentType="emailAddress"
         />
+
         <FormTextField
           control={control}
           name="password"
@@ -69,21 +76,23 @@ export default function SignupScreen() {
           autoComplete="new-password"
           textContentType="newPassword"
         />
+
         <PasswordRules password={password} />
+
         <Button
-          label={signup.isPending ? "Criando conta…" : "Criar conta e continuar"}
-          onPress={onSubmit}
-          loading={signup.isPending}
+          label={isLoading ? "Criando conta…" : "Criar conta"}
+          onPress={handleSubmit(onSubmit)}
+          loading={isLoading}
           size="lg"
           fullWidth
         />
       </View>
-      <SwitchLink label="Já tem conta?" action="Entrar" href="/login" />
+
+      <SwitchLink label="Já tem conta?" action="Entrar" href="/signin" />
     </AuthShell>
   )
 }
 
-/** Checklist das regras de senha em tempo real */
 function PasswordRules({ password }: { password: string }) {
   const { colors, radii, spacing, sizes } = useTheme()
   const r = colors.auth.passwordRule

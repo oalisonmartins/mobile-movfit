@@ -1,24 +1,25 @@
+import { minutesToSeconds, secondsToMinutes } from "date-fns"
 import { router } from "expo-router"
 import { Plus, Sparkles, X } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { Pressable, ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-
-import { useWorkoutPreference } from "@/api/profile"
-import type { WorkoutGoal } from "@/api/types"
-import { useCreateWorkoutPlan } from "@/api/workout"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { Field, SegmentedTabs, SwitchRow, TextField, UnitInput } from "@/components/Inputs"
 import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
 import { Text } from "@/components/Text"
-import { WEEK_DAY_LABELS } from "@/lib/labels"
-import { WORKOUT_GOAL_OPTIONS } from "@/lib/options"
-import { type DayDraft, type ExerciseDraft, suggestPlan } from "@/lib/workoutTemplate"
-import { useTheme } from "@/theme/ThemeProvider"
-
-const toInt = (v: string) => Number.parseInt(v.replace(/\D/g, ""), 10) || 0
+import { WEEK_DAY_LABELS } from "@/constants/labels"
+import { WORKOUT_GOAL_OPTIONS } from "@/constants/options"
+import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
+import { useTheme } from "@/contexts/theme"
+import type { WorkoutGoal } from "@/enums/workout"
+import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
+import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import { type DayDraft, type ExerciseDraft } from "@/types/workout-draft"
+import { parseInteger } from "@/utils/numbers/parse-integer"
+import { suggestWorkoutPlan } from "@/utils/workouts/suggest-workout-plan"
 
 export default function NewWorkoutScreen() {
   const { colors, sizes, spacing } = useTheme()
@@ -30,14 +31,13 @@ export default function NewWorkoutScreen() {
   const [days, setDays] = useState<DayDraft[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
 
-  // Começa com uma sugestão montada a partir das preferências
   useEffect(() => {
     if (!preference.data || days.length) return
     setGoal(preference.data.goal)
-    setDays(suggestPlan(preference.data))
+    setDays(suggestWorkoutPlan(preference.data))
   }, [preference.data, days.length])
 
-  const maxMinutes = Math.floor((preference.data?.availableTimePerDayInSeconds ?? 0) / 60)
+  const maxMinutes = secondsToMinutes(preference.data?.availableTimePerDayInSeconds ?? 0)
   const maxDays = preference.data?.availableDaysPerWeek ?? 7
 
   const updateDay = (i: number, patch: Partial<DayDraft>) =>
@@ -55,12 +55,12 @@ export default function NewWorkoutScreen() {
     days.forEach((d, i) => {
       if (d.isRest) return
       if (!d.name.trim()) e[`${i}.name`] = "Dê um nome ao treino"
-      const min = toInt(d.minutes)
+      const min = parseInteger(d.minutes)
       if (min <= 0) e[`${i}.minutes`] = "Informe a duração"
       else if (maxMinutes && min > maxMinutes) e[`${i}.minutes`] = `Máximo de ${maxMinutes} min por sessão`
       if (!d.exercises.length) e[`${i}.exercises`] = "Adicione ao menos um exercício ou marque como descanso"
       d.exercises.forEach((x, j) => {
-        if (x.name.trim().length < 2 || toInt(x.sets) < 1 || toInt(x.reps) < 1)
+        if (x.name.trim().length < 2 || parseInteger(x.sets) < 1 || parseInteger(x.reps) < 1)
           e[`${i}.exercises`] = `Exercício ${j + 1}: informe nome, séries e repetições`
       })
     })
@@ -81,15 +81,15 @@ export default function NewWorkoutScreen() {
           weekDay: d.weekDay,
           isRest: d.isRest,
           name: d.isRest ? "Descanso" : d.name.trim(),
-          estimatedDurationInSeconds: d.isRest ? 0 : toInt(d.minutes) * 60,
+          estimatedDurationInSeconds: d.isRest ? 0 : minutesToSeconds(parseInteger(d.minutes)),
           exercises: d.isRest
             ? []
             : d.exercises.map((x, order) => ({
                 name: x.name.trim(),
                 order,
-                sets: toInt(x.sets),
-                reps: toInt(x.reps),
-                restTimeInSeconds: toInt(x.rest),
+                sets: parseInteger(x.sets),
+                reps: parseInteger(x.reps),
+                restTimeInSeconds: parseInteger(x.rest),
               })),
         })),
       },
@@ -147,7 +147,10 @@ export default function NewWorkoutScreen() {
                 onValueChange={on =>
                   updateDay(i, {
                     isRest: !on,
-                    minutes: on && toInt(day.minutes) === 0 ? String(Math.min(60, maxMinutes)) : day.minutes,
+                    minutes:
+                      on && parseInteger(day.minutes) === 0
+                        ? String(Math.min(MAX_SUGGESTED_SESSION_MINUTES, maxMinutes))
+                        : day.minutes,
                   })
                 }
               />

@@ -4,20 +4,24 @@ import { useEffect, useState } from "react"
 import { Pressable, ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-
-import { useCreateDiet, useDietPreference } from "@/api/diet"
-import { updateDietPreference } from "@/api/profile"
-import type { DietGoal, Food } from "@/api/types"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
 import { Field, SingleChoice, TextField } from "@/components/Inputs"
 import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
 import { Text } from "@/components/Text"
-import { clockToSeconds, formatNumber } from "@/lib/format"
-import { defaultMeals, isValidClock, maskClock } from "@/lib/meals"
-import { DIET_GOAL_OPTIONS } from "@/lib/options"
-import { useTheme } from "@/theme/ThemeProvider"
+import { DIET_GOAL_OPTIONS } from "@/constants/options"
+import { useTheme } from "@/contexts/theme"
+import type { DietGoal } from "@/enums/diet"
+import { useCreateDiet } from "@/hooks/mutations/diet/use-create-diet"
+import { useUpdateDietPreference } from "@/hooks/mutations/diet/use-update-diet-preference"
+import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import type { Food } from "@/types/diet"
+import { isValidClock } from "@/utils/dates/is-valid-clock"
+import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
+import { maskClock } from "@/utils/masks/mask-clock"
+import { getDefaultMeals } from "@/utils/meals/get-default-meals"
+import { formatNumber } from "@/utils/numbers/format-number"
 
 interface MealDraft {
   key: string
@@ -34,6 +38,7 @@ export default function NewDietScreen() {
   const insets = useSafeAreaInsets()
   const preference = useDietPreference()
   const createDiet = useCreateDiet()
+  const updateDietPreference = useUpdateDietPreference()
   const [name, setName] = useState("")
   const [goal, setGoal] = useState<DietGoal>()
   const [meals, setMeals] = useState<MealDraft[]>([])
@@ -41,11 +46,10 @@ export default function NewDietScreen() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
 
-  // Inicializa com o objetivo e as refeições da preferência
   useEffect(() => {
     if (!preference.data || meals.length) return
     setGoal(preference.data.goal)
-    setMeals(defaultMeals(preference.data.mealsPerDay).map(m => ({ key: newKey(), ...m, foods: [] })))
+    setMeals(getDefaultMeals(preference.data.mealsPerDay).map(m => ({ key: newKey(), ...m, foods: [] })))
   }, [preference.data, meals.length])
 
   const update = (key: string, patch: Partial<MealDraft>) =>
@@ -73,14 +77,14 @@ export default function NewDietScreen() {
     }
     setSaving(true)
     try {
-      // A API só aceita dieta manual quando a preferência está em MANUAL
-      if (preference.data?.generationType !== "MANUAL") await updateDietPreference({ generationType: "MANUAL" })
+      if (preference.data?.generationType !== "MANUAL")
+        await updateDietPreference.mutateAsync({ generationType: "MANUAL" })
       await createDiet.mutateAsync({
         ...(name.trim() ? { name: name.trim() } : {}),
         goal,
         meals: meals.map(m => ({
           name: m.name.trim(),
-          scheduledTimeInSeconds: clockToSeconds(m.time),
+          scheduledTimeInSeconds: parseClockToSeconds(m.time),
           foods: m.foods.map(f => ({ foodId: f.food.id, amountInGrams: f.grams })),
         })),
       })

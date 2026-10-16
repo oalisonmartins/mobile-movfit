@@ -5,16 +5,16 @@ import { Pressable, View } from "react-native"
 import { toast } from "sonner-native"
 
 import { FAQ } from "@/api/mocks"
-import { useSubscription } from "@/api/subscription"
-import type { Billing, SubscriptionPlan } from "@/api/types"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { SegmentedTabs } from "@/components/Inputs"
 import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
 import { Text } from "@/components/Text"
-import { formatCurrency } from "@/lib/format"
-import { useTheme } from "@/theme/ThemeProvider"
+import { useTheme } from "@/contexts/theme"
+import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
+import type { Billing, SubscriptionPlan } from "@/types/subscription"
+import { formatCurrency } from "@/utils/numbers/format-currency"
 
 const BILLING = [
   { value: "monthly", label: "Mensal" },
@@ -24,7 +24,6 @@ const BILLING = [
 const RECOMMENDED = "pro"
 const soon = () => toast("Pagamentos chegam em breve ao Movfit.")
 
-// TODO(api): planos, assinatura atual e checkout não existem no backend (dados mockados)
 export default function SubscriptionScreen() {
   const { colors, spacing, radii, sizes } = useTheme()
   const subscription = useSubscription()

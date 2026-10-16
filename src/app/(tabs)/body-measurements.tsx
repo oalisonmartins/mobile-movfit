@@ -1,16 +1,9 @@
+import { subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-
-import { ApiError } from "@/api/client"
-import {
-  useCreateMeasurement,
-  useLatestMeasurement,
-  useMeasurementEvolution,
-  useSuggestedMuscles,
-} from "@/api/measures"
-import type { EmphasizedMuscle } from "@/api/types"
+import { ApiError } from "@/api/errors"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { LineChart } from "@/components/Charts"
@@ -18,10 +11,22 @@ import { Badge, EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feed
 import { ChipToggle, SegmentedTabs, UnitInput } from "@/components/Inputs"
 import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
 import { Text } from "@/components/Text"
-import { addDays, formatCm, formatDay, formatDecimal, formatSigned, parseDecimal, todayApiDay } from "@/lib/format"
-import { MUSCLE_LABELS } from "@/lib/labels"
-import { measureText } from "@/lib/validation"
-import { useTheme } from "@/theme/ThemeProvider"
+import { CHART_DATE_FORMAT } from "@/constants/dates"
+import { MUSCLE_LABELS } from "@/constants/labels"
+import { useTheme } from "@/contexts/theme"
+import type { EmphasizedMuscle } from "@/enums/workout"
+import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
+import { useLatestMeasurement } from "@/hooks/queries/body-measurement/use-latest-measurement"
+import { useMeasurementEvolution } from "@/hooks/queries/body-measurement/use-measurement-evolution"
+import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
+import { measureText } from "@/schemas/profile"
+import { formatApiDate } from "@/utils/dates/format-api-date"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { formatCm } from "@/utils/numbers/format-cm"
+import { formatDecimal } from "@/utils/numbers/format-decimal"
+import { formatSigned } from "@/utils/numbers/format-signed"
+import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 const PERIODS = [
   { value: "30", label: "30d" },
@@ -32,13 +37,12 @@ type Period = (typeof PERIODS)[number]["value"]
 
 export default function MeasuresScreen() {
   const { colors, spacing } = useTheme()
-  const today = todayApiDay()
+  const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
   const [selected, setSelected] = useState<EmphasizedMuscle[]>([])
   const latest = useLatestMeasurement()
   const suggested = useSuggestedMuscles()
 
-  // Padrão: músculos da última medição (até 3) ou sugeridos
   useEffect(() => {
     if (selected.length || latest.isPending || suggested.isPending) return
     const fromLatest = latest.data?.measurements.map(m => m.muscle) ?? []
@@ -46,13 +50,12 @@ export default function MeasuresScreen() {
     if (initial.length) setSelected(initial)
   }, [latest.isPending, latest.data, suggested.isPending, suggested.data, selected.length])
 
-  const from = period === "all" ? undefined : addDays(today, -Number(period))
+  const from = period === "all" ? undefined : toApiDate(subDays(today, Number(period)))
   const evolution = useMeasurementEvolution(selected, from)
 
   const available = useMemo(() => {
     const all = suggested.data?.availableMuscles ?? (Object.keys(MUSCLE_LABELS) as EmphasizedMuscle[])
     const measured = new Set(latest.data?.measurements.map(m => m.muscle))
-    // Medidos primeiro
     return [...all].sort((a, b) => Number(measured.has(b)) - Number(measured.has(a)))
   }, [suggested.data, latest.data])
 
@@ -122,7 +125,11 @@ export default function MeasuresScreen() {
         ) : labels.length === 0 ? (
           <EmptyState variant="inline" icon={Ruler} title="Nenhuma medida registrada neste período." />
         ) : (
-          <LineChart labels={labels.map(d => formatDay(d))} series={series} formatValue={v => formatCm(v)} />
+          <LineChart
+            labels={labels.map(d => formatApiDate(d, CHART_DATE_FORMAT))}
+            series={series}
+            formatValue={v => formatCm(v)}
+          />
         )}
       </Panel>
 
@@ -174,9 +181,7 @@ export default function MeasuresScreen() {
       <Panel>
         <PanelTitle
           title="Última medição"
-          description={
-            latest.data ? formatDay(latest.data.date, { day: "2-digit", month: "long", year: "numeric" }) : undefined
-          }
+          description={latest.data ? formatApiDate(latest.data.date, "PPP") : undefined}
         />
         {latest.data?.measurements.length ? (
           <View>
@@ -219,7 +224,7 @@ function NewMeasurementForm({
     if (Object.keys(nextErrors).length) return
     create.mutate(
       {
-        date: todayApiDay(),
+        date: toApiDate(nowInTimezone()),
         measurements: filled.map(m => ({ muscle: m, valueInCm: parseDecimal(values[m] ?? "") })),
       },
       {
@@ -228,7 +233,6 @@ function NewMeasurementForm({
           setValues({})
         },
         onError: e =>
-          // O backend responde 500 quando o músculo já foi medido no dia
           toast.error(
             e instanceof ApiError && e.status >= 500 ? "Alguma dessas medidas já foi registrada hoje." : e.message,
           ),

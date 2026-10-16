@@ -3,16 +3,6 @@ import { PauseCircle, Plus, Salad, SlidersHorizontal } from "lucide-react-native
 import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-
-import {
-  useActiveDiet,
-  useAddNutritionEntry,
-  useDeactivateDiet,
-  useDietPreference,
-  useNutritionEntries,
-} from "@/api/diet"
-import { pickProgress, useNutritionProgress } from "@/api/goals"
-import type { NutritionProgressItem } from "@/api/types"
 import { AppTopbar } from "@/components/AppTopbar"
 import { ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
@@ -22,21 +12,35 @@ import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components
 import { MealCard } from "@/components/MealCard"
 import { MacroBar } from "@/components/Progress"
 import { Text } from "@/components/Text"
-import { formatNumber, todayApiDay } from "@/lib/format"
-import { DIET_GOAL_LABELS, DIET_TYPE_LABELS, joinLabels } from "@/lib/labels"
-import { useTheme } from "@/theme/ThemeProvider"
+import { DIET_GOAL_LABELS, DIET_TYPE_LABELS } from "@/constants/labels"
+import { useTheme } from "@/contexts/theme"
+import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
+import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
+import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
+import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import { useNutritionEntries } from "@/hooks/queries/nutrition/use-nutrition-entries"
+import {
+  NutritionProgressItem,
+  pickProgress,
+  useNutritionProgress,
+} from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { joinLabels } from "@/utils/join-labels"
+import { formatNumber } from "@/utils/numbers/format-number"
 
 const describe = (item: NutritionProgressItem | undefined) =>
   item ? `${formatNumber(item.consumed)}${item.unit} / ${formatNumber(item.target)}${item.unit}` : "—"
 
 export default function DietScreen() {
   const { colors, spacing } = useTheme()
-  const today = todayApiDay()
+  const today = toApiDate(nowInTimezone())
+
   const diet = useActiveDiet()
   const preference = useDietPreference()
   const progress = useNutritionProgress(today)
   const entries = useNutritionEntries(today)
-  const addEntry = useAddNutritionEntry()
+  const addEntry = useCreateNutritionEntry()
   const deactivate = useDeactivateDiet()
   const [food, setFood] = useState<{ open: boolean; mealId?: string }>({ open: false })
   const [confirmOpen, setConfirmOpen] = useState(false)
@@ -75,7 +79,7 @@ export default function DietScreen() {
           title="Monte sua dieta para acompanhar as refeições do dia"
           description="Suas metas já estão calculadas. Organize as refeições e os alimentos — o resto a gente acompanha."
           actionLabel="Configurar minha dieta"
-          onAction={() => router.navigate("/dieta/nova")}
+          onAction={() => router.navigate("/diet/new")}
         />
       </Screen>
     )
@@ -167,7 +171,7 @@ export default function DietScreen() {
               icon={SlidersHorizontal}
               variant="ghost"
               size="sm"
-              onPress={() => router.navigate("/preferencias")}
+              onPress={() => router.navigate("/preferences")}
             />
           }
         />

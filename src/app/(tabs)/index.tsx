@@ -2,13 +2,6 @@ import { router } from "expo-router"
 import { Dumbbell, Flame, Moon, Play, Plus, Salad, Scale, Utensils } from "lucide-react-native"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-
-import { useActiveDiet } from "@/api/diet"
-import { pickProgress, useNutritionProgress } from "@/api/goals"
-import { useMe } from "@/api/profile"
-import { lastSevenDays, useAddWater, useHydrationLogs, useHydrationProgress } from "@/api/water"
-import { useWeightEvolution } from "@/api/weight"
-import { useActiveWorkoutPlan } from "@/api/workout"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { AreaChart } from "@/components/Charts"
@@ -18,50 +11,43 @@ import { MacroBar, RingProgress } from "@/components/Progress"
 import { QuickWaterButton } from "@/components/QuickWaterButton"
 import { StatCard } from "@/components/StatCard"
 import { Text } from "@/components/Text"
-import {
-  addDays,
-  firstName,
-  formatDay,
-  formatKg,
-  formatLongToday,
-  formatMl,
-  formatNumber,
-  formatSigned,
-  greetingByHour,
-  todayApiDay,
-} from "@/lib/format"
-import { describeWaterRemaining } from "@/lib/water"
-import { describeWorkoutDay, findWorkoutDay } from "@/lib/workout"
-import { useTheme } from "@/theme/ThemeProvider"
-
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+import { CHART_DATE_FORMAT } from "@/constants/dates"
+import { useTheme } from "@/contexts/theme"
+import { pickProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useMe } from "@/hooks/queries/user/use-me"
+import { useDashboard } from "@/hooks/use-dashboard"
+import { capitalize } from "@/utils/capitalize"
+import { formatApiDate } from "@/utils/dates/format-api-date"
+import { formatAsFullDate } from "@/utils/dates/format-as-full-date"
+import { getGreetingByHour } from "@/utils/dates/get-greeting-by-hour"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { getFirstName } from "@/utils/get-first-name"
+import { describeHydrationRemaining } from "@/utils/hydration/describe-hydration-remaining"
+import { formatKg } from "@/utils/numbers/format-kg"
+import { formatMl } from "@/utils/numbers/format-ml"
+import { formatNumber } from "@/utils/numbers/format-number"
+import { formatSigned } from "@/utils/numbers/format-signed"
+import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
+import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
 
 export default function DashboardScreen() {
   const { colors, spacing, sizes } = useTheme()
-  const today = todayApiDay()
-  const week = lastSevenDays()
 
-  const me = useMe()
-  const nutrition = useNutritionProgress(today)
-  const water = useHydrationProgress(today)
-  const waterLogs = useHydrationLogs(week.from, week.to)
-  const weight = useWeightEvolution(addDays(today, -30), today)
-  const plan = useActiveWorkoutPlan()
-  const diet = useActiveDiet()
-  const addWater = useAddWater()
+  const { data: me } = useMe()
 
-  const queries = [me, nutrition, water, weight, plan, diet]
-  const loading = queries.some(q => q.isPending)
-  const failed = queries.find(q => q.isError)
-  const refreshing = queries.some(q => q.isRefetching)
-  const refetchAll = () => {
-    for (const q of [...queries, waterLogs]) q.refetch()
-  }
+  const {
+    queries,
+    addWater: { mutate: addWater },
+    refetchAll,
+    isError,
+    isPending,
+    isRefetching,
+  } = useDashboard()
 
   const header = (
     <PageHeader
-      eyebrow={capitalize(formatLongToday())}
-      title={`${greetingByHour()}, ${firstName(me.data?.name ?? "")} 👋`}
+      eyebrow={capitalize(formatAsFullDate(nowInTimezone(), me.profile.locale))}
+      title={`${getGreetingByHour()}, ${getFirstName(me.name ?? "")} 👋`}
       subtitle="Aqui está o seu dia — treino, dieta, água e peso, tudo num lugar."
       actions={
         <>
@@ -70,15 +56,15 @@ export default function DashboardScreen() {
             icon={Scale}
             variant="outline"
             size="sm"
-            onPress={() => router.navigate("/peso")}
+            onPress={() => router.navigate("/weight")}
           />
-          <Button label="Registrar refeição" icon={Plus} size="sm" onPress={() => router.navigate("/dieta")} />
+          <Button label="Registrar refeição" icon={Plus} size="sm" onPress={() => router.navigate("/diet")} />
         </>
       }
     />
   )
 
-  if (loading) {
+  if (isPending) {
     return (
       <Screen header={<AppTopbar />}>
         <ScreenSkeleton cards={4} />
@@ -86,32 +72,39 @@ export default function DashboardScreen() {
     )
   }
 
-  if (failed) {
+  if (isError) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={refreshing}>
+      <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={isRefetching}>
         {header}
-        <ErrorState message={failed.error?.message} onRetry={refetchAll} />
+        <ErrorState message={isError.error?.message} onRetry={refetchAll} />
       </Screen>
     )
   }
 
-  const kcal = pickProgress(nutrition.data, "calories")
-  const protein = pickProgress(nutrition.data, "proteins")
-  const consumedMl = water.data?.totalConsumed.inMl ?? 0
-  const targetMl = water.data?.targetConsumptionInMl ?? 0
-  const history = weight.data?.history ?? []
-  const summary = weight.data?.summary
-  const workoutDay = findWorkoutDay(plan.data)
-  const isEmpty = !plan.data && !diet.data && history.length <= 1 && consumedMl === 0
+  const kcal = pickProgress(queries.nutrition.data, "calories")
+  const protein = pickProgress(queries.nutrition.data, "proteins")
 
-  const add = (ml: number) =>
-    addWater.mutate(ml, {
-      onSuccess: () => toast.success(`${formatMl(ml)} registrados`),
-      onError: e => toast.error(e.message),
-    })
+  const consumedMl = queries.water.data?.totalConsumed.inMl ?? 0
+  const targetMl = queries.water.data?.targetConsumptionInMl ?? 0
+
+  const history = queries.weight.data?.history ?? []
+  const summary = queries.weight.data?.summary
+
+  const workoutDay = findWorkoutDay(queries.plan.data)
+  const isEmpty = !queries.plan.data && !queries.diet.data && history.length <= 1 && consumedMl === 0
+
+  const add = (ml: number) => {
+    return addWater(
+      { amountInMl: ml },
+      {
+        onSuccess: () => toast.success(`${formatMl(ml)} registrados`),
+        onError: error => toast.error(error.message),
+      },
+    )
+  }
 
   return (
-    <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={refreshing}>
+    <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={isRefetching}>
       {header}
 
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[3] }}>
@@ -132,7 +125,7 @@ export default function DashboardScreen() {
           value={formatNumber(consumedMl)}
           unit="ml"
           sub={`de ${formatMl(targetMl)}`}
-          spark={(waterLogs.data ?? []).map(l => l.totalConsumedInMl)}
+          spark={(queries.waterLogs.data ?? []).map(l => l.totalConsumedInMl)}
           sparkColor={colors.statCard.spark.water}
         />
         <StatCard
@@ -154,7 +147,7 @@ export default function DashboardScreen() {
             title="Você ainda não tem um plano de treino ativo"
             description="Geramos seu cronograma da semana a partir dos dias e do tempo que você tem."
             actionLabel="Criar plano de treino"
-            onAction={() => router.navigate("/treino/novo")}
+            onAction={() => router.navigate("/workout/new")}
           />
           <EmptyState
             icon={Salad}
@@ -162,20 +155,19 @@ export default function DashboardScreen() {
             title="Monte sua dieta"
             description="Suas metas de calorias e macros já estão calculadas — falta organizar as refeições."
             actionLabel="Configurar minha dieta"
-            onAction={() => router.navigate("/dieta/nova")}
+            onAction={() => router.navigate("/diet/new")}
           />
           <EmptyState
             icon={Scale}
             tone="pink"
             title="Registre seu peso para começar a ver sua evolução"
             actionLabel="Registrar peso"
-            onAction={() => router.navigate("/peso")}
+            onAction={() => router.navigate("/weight")}
           />
         </>
       ) : (
         <>
-          {/* Treino de hoje */}
-          {plan.data ? (
+          {queries.plan.data ? (
             <Panel tone="night">
               <Text variant="eyebrow" color={colors.panel.night.accent}>
                 Treino de hoje
@@ -194,7 +186,7 @@ export default function DashboardScreen() {
                     label="Iniciar"
                     icon={Play}
                     variant="glow"
-                    onPress={() => router.navigate({ pathname: "/treino/executar", params: { day: workoutDay.id } })}
+                    onPress={() => router.navigate({ pathname: "/workout/execute", params: { day: workoutDay.id } })}
                   />
                 </>
               ) : (
@@ -215,20 +207,24 @@ export default function DashboardScreen() {
             <Panel>
               <PanelTitle title="Treino de hoje" />
               <EmptyState variant="inline" icon={Dumbbell} title="Você ainda não tem um plano de treino ativo" />
-              <Button label="Criar plano de treino" variant="outline" onPress={() => router.navigate("/treino/novo")} />
+              <Button label="Criar plano de treino" variant="outline" onPress={() => router.navigate("/workout/new")} />
             </Panel>
           )}
 
-          {/* Hidratação */}
           <Panel>
             <PanelTitle
               title="Hidratação"
               description={targetMl ? `Meta calculada: ${formatMl(targetMl)}` : undefined}
-              action={<Button label="Ver" variant="ghost" size="sm" onPress={() => router.navigate("/hidratacao")} />}
+              action={<Button label="Ver" variant="ghost" size="sm" onPress={() => router.navigate("/hydration")} />}
             />
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[4] }}>
-              <RingProgress progress={water.data?.totalConsumed.inPercentage ?? 0} color={colors.progress.ring.water}>
-                <Text variant="panelTitle">{Math.round((water.data?.totalConsumed.inPercentage ?? 0) * 100)}%</Text>
+              <RingProgress
+                progress={queries.water.data?.totalConsumed.inPercentage ?? 0}
+                color={colors.progress.ring.water}
+              >
+                <Text variant="panelTitle">
+                  {Math.round((queries.water.data?.totalConsumed.inPercentage ?? 0) * 100)}%
+                </Text>
               </RingProgress>
               <View style={{ flex: 1, gap: spacing[2] }}>
                 <Text variant="value">
@@ -245,11 +241,10 @@ export default function DashboardScreen() {
               </View>
             </View>
             <Text variant="caption" tone="muted">
-              {describeWaterRemaining(consumedMl, targetMl)}
+              {describeHydrationRemaining(consumedMl, targetMl)}
             </Text>
           </Panel>
 
-          {/* Macros */}
           <Panel>
             <PanelTitle
               title="Macros de hoje"
@@ -259,7 +254,7 @@ export default function DashboardScreen() {
                   icon={Utensils}
                   variant="ghost"
                   size="sm"
-                  onPress={() => router.navigate("/dieta")}
+                  onPress={() => router.navigate("/diet")}
                 />
               }
             />
@@ -279,31 +274,30 @@ export default function DashboardScreen() {
             />
             <MacroBar
               label="Carboidratos"
-              value={pickProgress(nutrition.data, "carbohydrates")?.consumed ?? 0}
-              goal={pickProgress(nutrition.data, "carbohydrates")?.target ?? 0}
+              value={pickProgress(queries.nutrition.data, "carbohydrates")?.consumed ?? 0}
+              goal={pickProgress(queries.nutrition.data, "carbohydrates")?.target ?? 0}
               unit="g"
               color={colors.progress.macros.carbs}
             />
             <MacroBar
               label="Gorduras"
-              value={pickProgress(nutrition.data, "fats")?.consumed ?? 0}
-              goal={pickProgress(nutrition.data, "fats")?.target ?? 0}
+              value={pickProgress(queries.nutrition.data, "fats")?.consumed ?? 0}
+              goal={pickProgress(queries.nutrition.data, "fats")?.target ?? 0}
               unit="g"
               color={colors.progress.macros.fat}
             />
           </Panel>
 
-          {/* Peso */}
           <Panel>
             <PanelTitle
               title="Peso"
               description={summary ? `Atual: ${formatKg(summary.currentWeightInKg)}` : undefined}
-              action={<Button label="Ver" variant="ghost" size="sm" onPress={() => router.navigate("/peso")} />}
+              action={<Button label="Ver" variant="ghost" size="sm" onPress={() => router.navigate("/weight")} />}
             />
             {history.length >= 2 ? (
               <AreaChart
                 height={140}
-                data={history.map(h => ({ label: formatDay(h.date), value: h.weightInKg }))}
+                data={history.map(h => ({ label: formatApiDate(h.date, CHART_DATE_FORMAT), value: h.weightInKg }))}
                 formatValue={v => formatKg(v)}
               />
             ) : (

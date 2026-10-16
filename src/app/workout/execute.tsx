@@ -6,17 +6,16 @@ import { useEffect, useMemo, useState } from "react"
 import { Pressable, ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-
-import { useActiveWorkoutPlan } from "@/api/workout"
 import { ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { EmptyState, ErrorState, ImagePlaceholder, ScreenSkeleton } from "@/components/Feedback"
 import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
 import { ProgressTrack } from "@/components/Progress"
 import { Text } from "@/components/Text"
-import { formatTimer } from "@/lib/format"
+import { useTheme } from "@/contexts/theme"
+import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useRunHydrated, useWorkoutHistoryStore, useWorkoutRunStore } from "@/stores/workout"
-import { useTheme } from "@/theme/ThemeProvider"
+import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
 
 export default function RunWorkoutScreen() {
   useKeepAwake()
@@ -36,12 +35,10 @@ export default function RunWorkoutScreen() {
   const day = plan.data?.workoutDays.find(d => d.id === dayId)
   const exercises = useMemo(() => (day?.exercises ?? []).slice().sort((a, b) => a.order - b.order), [day])
 
-  // Retoma a sessão salva ou começa uma nova
   useEffect(() => {
     if (hydrated && day && run?.workoutDayId !== day.id) startRun(day.id)
   }, [hydrated, day, run?.workoutDayId, startRun])
 
-  // Relógio do descanso
   const resting = !!run?.restEndsAt && run.restEndsAt > now
   useEffect(() => {
     if (!run?.restEndsAt) return
@@ -171,7 +168,7 @@ export default function RunWorkoutScreen() {
               </Text>
             </View>
             <Text variant="display" color={r.restPanel.title} accessibilityLiveRegion="polite">
-              {formatTimer(restLeft)}
+              {formatTimerFromSeconds(restLeft)}
             </Text>
             <ProgressTrack
               value={exercise.restTimeInSeconds ? restLeft / exercise.restTimeInSeconds : 0}
