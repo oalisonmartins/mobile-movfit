@@ -1,0 +1,62 @@
+import axios from "axios"
+import { ApiError } from "@/api/errors"
+import { Tokens, useSession } from "@/stores/session"
+import { publicApi } from "./public-api"
+
+export const protectedApi = axios.create({
+  baseURL: process.env.EXPO_PUBLIC_API_URL,
+  timeout: 10_000,
+  withCredentials: true,
+  headers: {
+    Accept: "application/json",
+  },
+})
+
+protectedApi.interceptors.request.use(reqConfig => {
+  const accessToken = useSession.getState().tokens?.accessToken
+
+  if (!accessToken) {
+    throw new ApiError("Usuário não autenticado", 401, "UNAUTHENTICATED", "UNAUTHORIZED")
+  }
+
+  reqConfig.headers.Authorization = `Bearer ${accessToken}`
+  return reqConfig
+})
+
+let refreshPromise: Promise<Tokens> | null = null
+
+protectedApi.interceptors.response.use(
+  res => res,
+  async error => {
+    const original = error.config
+
+    if (error.response?.status === 401 && !original._retry) {
+      original._retry = true
+
+      const refreshToken = useSession.getState().tokens?.refreshToken
+
+      if (!refreshToken) {
+        useSession.getState().clearSession()
+        return Promise.reject(error)
+      }
+
+      try {
+        refreshPromise ??= publicApi
+          .post<Tokens>("/auth/refresh", { refreshToken })
+          .then(response => response.data)
+          .finally(() => (refreshPromise = null))
+
+        const tokens = await refreshPromise
+        useSession.getState().setTokens(tokens)
+
+        original.headers.Authorization = `Bearer ${tokens.accessToken}`
+        return protectedApi(original)
+      } catch (refreshError) {
+        useSession.getState().clearSession()
+        return Promise.reject(refreshError)
+      }
+    }
+
+    return Promise.reject(error)
+  },
+)
