@@ -1,8 +1,7 @@
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react"
 import { AccessibilityInfo, useColorScheme } from "react-native"
-
+import { getTheme, type Scheme, type Theme } from "@/constants/theme"
 import { type ThemeMode, useThemeStore } from "@/stores/theme"
-import { getTheme, type Scheme, type Theme } from "./theme"
 
 type ThemeContextValue = Theme & {
   mode: ThemeMode
@@ -13,11 +12,14 @@ type ThemeContextValue = Theme & {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+type ThemeProviderProps = {
+  children: ReactNode
+}
+
+export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const system = useColorScheme()
-  const mode = useThemeStore(s => s.mode)
-  const setMode = useThemeStore(s => s.setMode)
   const reduceMotion = useReducedMotion()
+  const { mode, setMode } = useThemeStore()
 
   const scheme: Scheme = mode === "system" ? (system === "dark" ? "dark" : "light") : mode
 
@@ -32,28 +34,29 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [scheme, mode, setMode, reduceMotion],
   )
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  return <ThemeContext value={value}>{children}</ThemeContext>
 }
 
 export function useTheme() {
   const ctx = useContext(ThemeContext)
-  if (!ctx) throw new Error("useTheme precisa estar dentro de <ThemeProvider>")
+
+  if (!ctx) {
+    throw new Error("useTheme precisa estar dentro de <ThemeProvider>")
+  }
+
   return ctx
 }
 
-/** Respeita "Reduzir movimento" do sistema */
 function useReducedMotion() {
   const [reduce, setReduce] = useState(false)
+
   useEffect(() => {
     AccessibilityInfo.isReduceMotionEnabled().then(setReduce)
+
     const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduce)
+
     return () => sub.remove()
   }, [])
-  return reduce
-}
 
-/** Duração de animação respeitando reduce motion */
-export function useDuration(ms: number) {
-  const { reduceMotion } = useTheme()
-  return reduceMotion ? 0 : ms
+  return reduce
 }
