@@ -1,17 +1,12 @@
-import type {
-  ActivityLevel,
-  BiologicalSex,
-  DietGoal,
-  DietType,
-  EmphasizedMuscle,
-  ExperienceLevel,
-  SessionsDuration,
-  UnitSystem,
-  WeekDay,
-  WorkoutGoal,
-} from "@/api/types"
+import { minutesToSeconds } from "date-fns"
+import type { DietGoal, DietType } from "@/enums/diet"
+import { ActivityLevel, BiologicalSex, UnitSystem } from "@/enums/profile"
+import type { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay, WorkoutGoal } from "@/enums/workout"
 
-export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = { MALE: "Masculino", FEMALE: "Feminino" }
+export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = {
+  MALE: "Masculino",
+  FEMALE: "Feminino",
+}
 
 export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
   SEDENTARY: "Sedentário",
@@ -77,9 +72,9 @@ export const SESSIONS_DURATION_LABELS: Record<SessionsDuration, string> = {
 }
 
 export const SESSIONS_DURATION_SECONDS: Record<SessionsDuration, number> = {
-  SHORT: 40 * 60,
-  MEDIUM: 70 * 60,
-  LONG: 100 * 60,
+  SHORT: minutesToSeconds(40),
+  MEDIUM: minutesToSeconds(70),
+  LONG: minutesToSeconds(100),
 }
 
 export const MUSCLE_LABELS: Record<EmphasizedMuscle, string> = {
@@ -118,13 +113,12 @@ export const WEEK_DAY_SHORT_LABELS: Record<WeekDay, string> = {
 }
 
 export const LANGUAGE_OPTIONS = [
-  { value: "pt-BR", label: "Português (BR)" },
-  { value: "en-US", label: "English (US)" },
+  {
+    value: "pt-BR",
+    label: "Português (BR)",
+  },
+  {
+    value: "en-US",
+    label: "English (US)",
+  },
 ] as const
-
-/** locale → chave de idioma dos alimentos ("pt" | "en" | "fr") */
-export const languageFromLocale = (locale: string) => (locale.startsWith("pt") ? "pt" : "en")
-
-export const joinLabels = (values: string[], empty = "Nenhuma") => (values.length ? values.join(", ") : empty)
-
-export const pluralExercises = (count: number) => `${count} ${count === 1 ? "exercício" : "exercícios"}`
