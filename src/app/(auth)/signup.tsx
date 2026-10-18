@@ -1,12 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Check, Circle, Lock, Mail, User } from "lucide-react-native"
-import { useForm, useWatch } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import type { z } from "zod"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
-import { FormInput } from "@/components/Form"
+import { Input } from "@/components/Input"
 import { Text } from "@/components/Text"
 import { PASSWORD_RULES } from "@/constants/password-rules"
 import { useAuth } from "@/contexts/auth"
@@ -19,9 +19,9 @@ export default function SignupScreen() {
   const { spacing } = useTheme()
   const { signup, isLoading } = useAuth()
 
-  const { control, handleSubmit } = useForm<FormValues>({
+  const { control, watch, handleSubmit, setFocus } = useForm<FormValues>({
     resolver: zodResolver(signupSchema),
-    mode: "onTouched",
+    mode: "onSubmit",
     defaultValues: {
       name: "",
       email: "",
@@ -29,7 +29,7 @@ export default function SignupScreen() {
     },
   })
 
-  const password = useWatch({ control, name: "password" }) ?? ""
+  const password = watch("password")
 
   const onSubmit = async (values: FormValues) => {
     try {
@@ -43,38 +43,75 @@ export default function SignupScreen() {
   return (
     <AuthShell title="Crie sua conta" subtitle="Em quatro passos calculamos suas calorias, macros e meta de água.">
       <View style={{ gap: spacing[3.5] }}>
-        <FormInput
-          control={control}
+        <Controller
           name="name"
-          label="Nome"
-          icon={User}
-          placeholder="Como podemos te chamar"
-          autoComplete="name"
-          textContentType="name"
-          autoCapitalize="words"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Input
+              label="Nome"
+              icon={User}
+              placeholder="Como podemos te chamar"
+              autoComplete="name"
+              textContentType="name"
+              autoCapitalize="words"
+              enterKeyHint="next"
+              error={fieldState.error?.message}
+              ref={field.ref}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              aria-disabled={field.disabled}
+              onSubmitEditing={() => setFocus("email")}
+            />
+          )}
         />
 
-        <FormInput
-          control={control}
+        <Controller
           name="email"
-          label="E-mail"
-          icon={Mail}
-          placeholder="voce@email.com"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoComplete="email"
-          textContentType="emailAddress"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Input
+              label="E-mail"
+              icon={Mail}
+              placeholder="example@email.com"
+              autoComplete="email"
+              textContentType="emailAddress"
+              autoCapitalize="none"
+              keyboardType="email-address"
+              enterKeyHint="next"
+              error={fieldState.error?.message}
+              ref={field.ref}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              aria-disabled={field.disabled}
+              onSubmitEditing={() => setFocus("password")}
+            />
+          )}
         />
 
-        <FormInput
-          control={control}
+        <Controller
           name="password"
-          label="Senha"
-          icon={Lock}
-          placeholder="••••••••"
-          secureTextEntry
-          autoComplete="new-password"
-          textContentType="newPassword"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Input
+              label="Senha"
+              icon={Lock}
+              placeholder="********"
+              autoComplete="new-password"
+              textContentType="newPassword"
+              autoCapitalize="none"
+              enterKeyHint="done"
+              secureTextEntry
+              error={fieldState.error?.message}
+              ref={field.ref}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              aria-disabled={field.disabled}
+              onSubmitEditing={e => e.target.blur()}
+            />
+          )}
         />
 
         <PasswordRules password={password} />

@@ -1,13 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link } from "expo-router"
 import { Lock, Mail } from "lucide-react-native"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import type { z } from "zod"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
-import { FormInput } from "@/components/Form"
+import { Input } from "@/components/Input"
 import { Text } from "@/components/Text"
 import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
@@ -19,7 +19,7 @@ export default function LoginScreen() {
   const { spacing } = useTheme()
   const { signin, isLoading } = useAuth()
 
-  const { control, handleSubmit } = useForm<FormValues>({
+  const { control, handleSubmit, setFocus } = useForm<FormValues>({
     resolver: zodResolver(signinSchema),
     defaultValues: {
       email: "",
@@ -39,30 +39,51 @@ export default function LoginScreen() {
   return (
     <AuthShell title="Bem-vindo de volta" subtitle="Entre para ver seu treino de hoje, sua dieta e sua hidratação.">
       <View style={{ gap: spacing[3.5] }}>
-        <FormInput
-          control={control}
+        <Controller
           name="email"
-          label="E-mail"
-          icon={Mail}
-          placeholder="example@email.com"
-          autoCapitalize="none"
-          autoComplete="email"
-          keyboardType="email-address"
-          textContentType="emailAddress"
-          returnKeyType="next"
+          control={control}
+          render={({ field, fieldState }) => (
+            <Input
+              placeholder="example@email.com"
+              autoCapitalize="none"
+              autoComplete="email"
+              keyboardType="email-address"
+              textContentType="emailAddress"
+              returnKeyType="next"
+              error={fieldState.error?.message}
+              icon={Mail}
+              label="E-mail"
+              ref={field.ref}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              aria-disabled={field.disabled}
+              onSubmitEditing={() => setFocus("password")}
+            />
+          )}
         />
 
-        <FormInput
-          control={control}
+        <Controller
           name="password"
-          label="Senha"
-          icon={Lock}
-          placeholder="••••••••"
-          secureTextEntry
-          autoComplete="current-password"
-          textContentType="password"
-          returnKeyType="go"
-          onSubmitEditing={handleSubmit(onSubmit)}
+          control={control}
+          render={({ field, fieldState }) => (
+            <Input
+              placeholder="********"
+              secureTextEntry
+              autoComplete="current-password"
+              textContentType="password"
+              returnKeyType="done"
+              label="Senha"
+              icon={Lock}
+              error={fieldState.error?.message}
+              ref={field.ref}
+              value={field.value}
+              onChangeText={field.onChange}
+              onBlur={field.onBlur}
+              aria-disabled={field.disabled}
+              onSubmitEditing={e => e.target.blur()}
+            />
+          )}
         />
 
         <Link href="/forgot-password" asChild>
