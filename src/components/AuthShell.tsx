@@ -38,7 +38,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
           }}
         >
           <View style={{ gap: spacing[4] }}>
-            <Logo tone="light" />
+            <Logo />
             <View style={{ gap: spacing[2] }}>
               <Text variant="eyebrow" color={a.eyebrow}>
                 Treino, dieta, água e peso

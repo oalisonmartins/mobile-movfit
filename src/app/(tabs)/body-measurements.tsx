@@ -15,6 +15,7 @@ import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { MUSCLE_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import type { EmphasizedMuscle } from "@/enums/workout"
+import { useColorSlots } from "@/hooks/charts/use-color-slots"
 import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
 import { useLatestMeasurement } from "@/hooks/queries/body-measurement/use-latest-measurement"
 import { useMeasurementEvolution } from "@/hooks/queries/body-measurement/use-measurement-evolution"
@@ -35,11 +36,12 @@ const PERIODS = [
 ] as const
 type Period = (typeof PERIODS)[number]["value"]
 
-export default function MeasuresScreen() {
+export default function BodyMeasurementScreen() {
   const { colors, spacing } = useTheme()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
-  const [selected, setSelected] = useState<EmphasizedMuscle[]>([])
+  const seriesColors = colors.chart.series
+  const { selected, isFull, slotOf, toggle, reset } = useColorSlots<EmphasizedMuscle>(seriesColors.length)
   const latest = useLatestMeasurement()
   const suggested = useSuggestedMuscles()
 
@@ -47,8 +49,8 @@ export default function MeasuresScreen() {
     if (selected.length || latest.isPending || suggested.isPending) return
     const fromLatest = latest.data?.measurements.map(m => m.muscle) ?? []
     const initial = (fromLatest.length ? fromLatest : (suggested.data?.suggestedMuscles ?? [])).slice(0, 3)
-    if (initial.length) setSelected(initial)
-  }, [latest.isPending, latest.data, suggested.isPending, suggested.data, selected.length])
+    if (initial.length) reset(initial)
+  }, [latest.isPending, latest.data, suggested.isPending, suggested.data, selected.length, reset])
 
   const from = period === "all" ? undefined : toApiDate(subDays(today, Number(period)))
   const evolution = useMeasurementEvolution(selected, from)
@@ -92,10 +94,10 @@ export default function MeasuresScreen() {
 
   const muscles = (evolution.data?.muscles ?? []).filter(m => m.history.length)
   const labels = [...new Set(muscles.flatMap(m => m.history.map(h => h.date.slice(0, 10))))].sort()
-  const series = muscles.map((m, i) => ({
+  const series = muscles.map(m => ({
     key: m.muscle,
     label: MUSCLE_LABELS[m.muscle],
-    color: colors.chart.series[i % colors.chart.series.length],
+    color: seriesColors[slotOf(m.muscle)],
     values: labels.map(day => m.history.find(h => h.date.slice(0, 10) === day)?.valueInCm ?? null),
   }))
 
@@ -112,7 +114,13 @@ export default function MeasuresScreen() {
               key={m}
               label={MUSCLE_LABELS[m]}
               selected={selected.includes(m)}
-              onPress={() => setSelected(s => (s.includes(m) ? s.filter(x => x !== m) : [...s, m]))}
+              onPress={() => {
+                if (isFull && !selected.includes(m)) {
+                  toast.error(`Compare até ${seriesColors.length} músculos por vez`)
+                  return
+                }
+                toggle(m)
+              }}
             />
           ))}
         </View>
@@ -154,7 +162,7 @@ export default function MeasuresScreen() {
                     width: 10,
                     height: 10,
                     borderRadius: 5,
-                    backgroundColor: colors.chart.series[i % colors.chart.series.length],
+                    backgroundColor: seriesColors[slotOf(m.muscle)],
                   }}
                 />
                 <View style={{ flex: 1 }}>

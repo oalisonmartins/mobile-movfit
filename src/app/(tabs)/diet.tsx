@@ -9,11 +9,10 @@ import { Button } from "@/components/Button"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
 import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { MacroSummary } from "@/components/MacroSummary"
 import { MealCard } from "@/components/MealCard"
-import { MacroBar } from "@/components/Progress"
 import { Text } from "@/components/Text"
 import { DIET_GOAL_LABELS, DIET_TYPE_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
 import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
@@ -33,7 +32,6 @@ const describe = (item: NutritionProgressItem | undefined) =>
   item ? `${formatNumber(item.consumed)}${item.unit} / ${formatNumber(item.target)}${item.unit}` : "—"
 
 export default function DietScreen() {
-  const { colors, spacing } = useTheme()
   const today = toApiDate(nowInTimezone())
 
   const diet = useActiveDiet()
@@ -86,8 +84,6 @@ export default function DietScreen() {
   }
 
   const activeDiet = diet.data
-  const kcal = pickProgress(progress.data, "calories")
-  const m = colors.progress.macros
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
@@ -111,38 +107,7 @@ export default function DietScreen() {
 
       <Panel>
         <PanelTitle title="Metas diárias" />
-        <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[2] }}>
-          <Text variant="price">{formatNumber(kcal?.consumed ?? 0)}</Text>
-          <Text variant="bodyStrong" tone="muted">
-            / {formatNumber(kcal?.target ?? 0)} kcal
-          </Text>
-        </View>
-        <MacroBar
-          label="Calorias"
-          value={kcal?.consumed ?? 0}
-          goal={kcal?.target ?? 0}
-          unit="kcal"
-          color={m.calories}
-        />
-        {(
-          [
-            ["proteins", "Proteína", m.protein],
-            ["carbohydrates", "Carboidratos", m.carbs],
-            ["fats", "Gordura", m.fat],
-          ] as const
-        ).map(([key, label, color]) => {
-          const item = pickProgress(progress.data, key)
-          return (
-            <MacroBar
-              key={key}
-              label={label}
-              value={item?.consumed ?? 0}
-              goal={item?.target ?? 0}
-              unit="g"
-              color={color}
-            />
-          )
-        })}
+        <MacroSummary progress={progress.data} />
         <View>
           <KeyValueRow first label="Fibras" value={describe(pickProgress(progress.data, "fibers"))} />
           <KeyValueRow label="Açúcares totais" value={describe(pickProgress(progress.data, "total_sugars"))} />

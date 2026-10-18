@@ -4,7 +4,7 @@ import { View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { Text } from "./Text"
 
-export function Logo({ tone = "dark" }: { tone?: "light" | "dark" }) {
+export function Logo() {
   const { colors, gradients, shadows, radii, spacing, fontSize } = useTheme()
 
   return (
@@ -24,7 +24,7 @@ export function Logo({ tone = "dark" }: { tone?: "light" | "dark" }) {
       </View>
       <Text
         variant="sectionTitle"
-        color={tone === "light" ? colors.auth.logoText : colors.text.primary}
+        color={colors.text.primary}
         style={{ fontSize: fontSize.xl + 1, letterSpacing: -0.4 }}
       >
         Movfit

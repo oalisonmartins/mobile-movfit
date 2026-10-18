@@ -12,7 +12,7 @@ export function StreakCard({ streak }: { streak: WorkoutStreak }) {
   const s = colors.workout.streak
   const days = streak.currentStreakInDays
   return (
-    <Panel tone="night">
+    <Panel tone="featured">
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{

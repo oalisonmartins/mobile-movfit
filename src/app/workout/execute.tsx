@@ -160,7 +160,7 @@ export default function RunWorkoutScreen() {
         <ImagePlaceholder label="demonstração do exercício" />
 
         {resting ? (
-          <Panel tone="night">
+          <Panel tone="featured">
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
               <Timer size={sizes.icon.md} color={r.restPanel.text} />
               <Text variant="label" color={r.restPanel.text}>

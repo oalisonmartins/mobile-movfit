@@ -37,7 +37,7 @@ export default function NewDietScreen() {
   const { colors, sizes, spacing } = useTheme()
   const insets = useSafeAreaInsets()
   const preference = useDietPreference()
-  const createDiet = useCreateDiet()
+  const { mutateAsync: createDiet } = useCreateDiet()
   const updateDietPreference = useUpdateDietPreference()
   const [name, setName] = useState("")
   const [goal, setGoal] = useState<DietGoal>()
@@ -75,11 +75,14 @@ export default function NewDietScreen() {
       toast.error("Revise os campos destacados")
       return
     }
+
     setSaving(true)
+
     try {
       if (preference.data?.generationType !== "MANUAL")
         await updateDietPreference.mutateAsync({ generationType: "MANUAL" })
-      await createDiet.mutateAsync({
+
+      await createDiet({
         ...(name.trim() ? { name: name.trim() } : {}),
         goal,
         meals: meals.map(m => ({

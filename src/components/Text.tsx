@@ -16,8 +16,6 @@ export type TextTone =
   | "warning"
   | "info"
   | "danger"
-  | "nightText"
-  | "nightAccent"
 
 export interface MTextProps extends TextProps {
   variant?: TypographyVariant
@@ -39,8 +37,6 @@ export function Text({ variant = "body", tone = "primary", color, style, ...rest
     warning: p.warningInk,
     info: p.infoInk,
     danger: c.text.danger,
-    nightText: p.nightText,
-    nightAccent: p.nightAccent,
   }
   return (
     <RNText

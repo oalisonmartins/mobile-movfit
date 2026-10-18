@@ -6,11 +6,10 @@ import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
-import { BarChart } from "@/components/Charts"
+import { BarChart, RingChart } from "@/components/Charts"
 import { EmptyState, ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { UnitInput } from "@/components/Inputs"
 import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
-import { RingProgress } from "@/components/Progress"
 import { QuickWaterButton } from "@/components/QuickWaterButton"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
@@ -33,7 +32,7 @@ import { parseInteger } from "@/utils/numbers/parse-integer"
 const QUICK = [250, 500, 600, 900]
 
 export default function HydrationScreen() {
-  const { colors, sizes, spacing } = useTheme()
+  const { colors, spacing } = useTheme()
 
   const [customOpen, setCustomOpen] = useState(false)
 
@@ -128,20 +127,14 @@ export default function HydrationScreen() {
       />
 
       <Panel style={{ alignItems: "center" }}>
-        <RingProgress
-          size={sizes.ring.large}
-          strokeWidth={sizes.ring.largeStroke}
-          progress={percent}
-          color={colors.water.ring}
-          trackColor={colors.water.ringTrack}
-        >
+        <RingChart size="large" progress={percent} color={colors.water.ring} trackColor={colors.water.ringTrack}>
           <Text variant="display" color={colors.progress.ring.text}>
             {Math.round(percent * 100)}%
           </Text>
           <Text variant="sm" color={colors.progress.ring.sub}>
             {formatNumber(consumed)} de {formatMl(target)}
           </Text>
-        </RingProgress>
+        </RingChart>
 
         <View style={{ flexDirection: "row", gap: spacing[2], alignSelf: "stretch" }}>
           {QUICK.map(ml => (
@@ -170,7 +163,7 @@ export default function HydrationScreen() {
 
       <Panel>
         <PanelTitle title="Últimos 7 dias" description={`Linha de meta: ${formatMl(target)}`} />
-        <BarChart data={chart} goal={target} formatValue={formatMl} />
+        <BarChart name="Consumo" data={chart} goal={target} formatValue={formatMl} />
       </Panel>
 
       <CustomAmountSheet

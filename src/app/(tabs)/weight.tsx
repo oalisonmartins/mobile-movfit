@@ -82,6 +82,7 @@ export default function WeightScreen() {
           <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
           {history.length >= 2 ? (
             <AreaChart
+              name="Peso"
               data={history.map(h => ({ label: formatApiDate(h.date, CHART_DATE_FORMAT), value: h.weightInKg }))}
               formatValue={v => formatKg(v)}
             />

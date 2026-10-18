@@ -26,23 +26,23 @@ export function Panel({
   children: ReactNode
   style?: StyleProp<ViewStyle>
   padding?: number
-  tone?: "card" | "night" | "subtle"
+  tone?: "card" | "featured" | "subtle"
   onPress?: () => void
 }) {
   const { colors, shadows, radii, sizes } = useTheme()
   const p = colors.panel
-  const bg = tone === "night" ? p.night.background : tone === "subtle" ? colors.surface.subtle : p.background
+  const bg = tone === "featured" ? p.featured.background : tone === "subtle" ? colors.surface.subtle : p.background
   const s: StyleProp<ViewStyle> = [
     {
       backgroundColor: bg,
       borderRadius: radii["2xl"],
       padding: padding ?? sizes.panel.padding,
       gap: sizes.panel.gap,
-      borderWidth: tone === "night" ? 0 : 1,
-      borderColor: p.border,
-      overflow: tone === "night" ? "hidden" : "visible",
+      borderWidth: 1,
+      borderColor: tone === "featured" ? p.featured.border : p.border,
+      overflow: tone === "featured" ? "hidden" : "visible",
     },
-    tone === "night" ? shadows.glow : tone === "card" ? shadows.card : null,
+    tone === "featured" ? shadows.glow : tone === "card" ? shadows.card : null,
     style,
   ]
   if (onPress)
@@ -58,23 +58,21 @@ export function PanelTitle({
   title,
   description,
   action,
-  night,
 }: {
   title: string
   description?: string
   action?: ReactNode
-  night?: boolean
 }) {
   const { colors, spacing } = useTheme()
   const p = colors.panel
   return (
     <View style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing[3] }}>
       <View style={{ flex: 1 }}>
-        <Text variant="panelTitle" color={night ? p.night.title : p.title} accessibilityRole="header">
+        <Text variant="panelTitle" color={p.title} accessibilityRole="header">
           {title}
         </Text>
         {description ? (
-          <Text variant="sm" color={night ? p.night.text : p.description} style={{ marginTop: 2 }}>
+          <Text variant="sm" color={p.description} style={{ marginTop: 2 }}>
             {description}
           </Text>
         ) : null}

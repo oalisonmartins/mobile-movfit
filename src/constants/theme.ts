@@ -21,10 +21,15 @@ const lightPalette = {
   brandLilac: "#c9c0f7",
   brandGlow: "#7c62ff",
   brandGlowEnd: "#4b32d4",
-  night: "#1b1640",
-  nightText: "#bdb6e8",
-  nightAccent: "#9b86ff",
-  nightLine: "#3b3470",
+  featured: "#efecfe",
+  featuredTitle: "#14142b",
+  featuredText: "#463c8f",
+  featuredAccent: "#5b45e0",
+  featuredLine: "#c9c0f7",
+  featuredGhost: "rgba(91,69,224,0.08)",
+  authFrom: "#efecfe",
+  authTo: "#f6f6fd",
+  authGlow: "rgba(124,98,255,0.22)",
   success: "#12b76a",
   successInk: "#067647",
   successSoft: "#e7f5ec",
@@ -42,6 +47,10 @@ const lightPalette = {
   dangerSoft: "#fef3f2",
   dockSurface: "rgba(255,255,255,0.88)",
   shadow: "#14142b",
+  chartGreen: "#12b76a",
+  chartBlue: "#2e90fa",
+  chartOrange: "#f79009",
+  chartPink: "#ec4899",
 }
 
 export type Palette = typeof lightPalette
@@ -69,10 +78,15 @@ const darkPalette: Palette = {
   brandLilac: "#4a3f9a",
   brandGlow: "#7c62ff",
   brandGlowEnd: "#4b32d4",
-  night: "#110e2a",
-  nightText: "#bdb6e8",
-  nightAccent: "#9b86ff",
-  nightLine: "#3b3470",
+  featured: "#110e2a",
+  featuredTitle: "#ffffff",
+  featuredText: "#bdb6e8",
+  featuredAccent: "#9b86ff",
+  featuredLine: "#3b3470",
+  featuredGhost: "rgba(255,255,255,0.12)",
+  authFrom: "#1b1640",
+  authTo: "#110e2a",
+  authGlow: "rgba(124,98,255,0.55)",
   success: "#34d399",
   successInk: "#6ee7b7",
   successSoft: "#0f2a20",
@@ -90,14 +104,17 @@ const darkPalette: Palette = {
   dangerSoft: "#2f1414",
   dockSurface: "rgba(21,18,46,0.88)",
   shadow: "#000000",
+  // Séries de gráfico mais escuras que os tons de status: no fundo escuro, as cores claras
+  // perdem distinção entre si (faixa de luminosidade OKLCH 0.48–0.67).
+  chartGreen: "#067647",
+  chartBlue: "#2e90fa",
+  chartOrange: "#b54708",
+  chartPink: "#ec4899",
 }
 
 export const gradients = {
   brand: ["#7c62ff", "#4b32d4"] as const,
   brandAngle: { start: { x: 0, y: 0 }, end: { x: 1, y: 1 } },
-  auth: ["#1b1640", "#110e2a"] as const,
-  authGlow: "rgba(124,98,255,0.55)",
-  nightGlow: "rgba(124,98,255,0.55)",
 }
 
 type Tone = { dot: string; ink: string; soft: string }
@@ -132,7 +149,6 @@ const surface = (p: Palette) => ({
   card: p.card,
   subtle: p.background,
   glass: p.glass,
-  night: p.night,
   scrim: p.scrim,
   border: p.line,
   borderStrong: p.line2,
@@ -219,7 +235,13 @@ const panel = (p: Palette) => ({
   title: p.ink,
   description: p.muted2,
   shadow: p.shadow,
-  night: { background: p.night, title: "#ffffff", text: p.nightText, accent: p.nightAccent, border: p.nightLine },
+  featured: {
+    background: p.featured,
+    title: p.featuredTitle,
+    text: p.featuredText,
+    accent: p.featuredAccent,
+    border: p.featuredLine,
+  },
 })
 
 const statCard = (p: Palette) => ({
@@ -239,7 +261,7 @@ const progress = (p: Palette) => ({
   fill: p.brand,
   macros: { calories: p.brand, protein: p.success, carbs: p.info, fat: p.warning },
   ring: { track: p.track, water: p.info, default: p.brand, text: p.ink, sub: p.muted2 },
-  restTimer: { track: p.nightLine, fill: p.nightAccent, text: "#ffffff" },
+  restTimer: { track: p.featuredLine, fill: p.featuredAccent, text: p.featuredTitle },
 })
 
 const segmented = (p: Palette) => ({
@@ -262,7 +284,6 @@ const chip = (p: Palette) => ({
     selectedBorder: p.brand,
     selectedText: p.brandText,
   },
-  night: { border: p.nightLine, text: p.nightText },
 })
 
 const badge = (p: Palette) => ({
@@ -330,7 +351,6 @@ const moreSheet = (p: Palette) => ({
     settings: { background: p.infoSoft, icon: p.info },
     logout: { background: p.dangerSoft, icon: p.danger, label: p.danger },
   },
-  promo: { background: p.night, title: "#ffffff", text: p.nightText, crown: "#fbbf24", glow: gradients.nightGlow },
 })
 
 const toast = (p: Palette) => ({
@@ -357,23 +377,21 @@ const notification = (p: Palette) => ({
 })
 
 const chart = (p: Palette) => ({
-  series: [p.brand, p.success, p.info, p.warning, p.pink],
+  series: [p.brand, p.chartGreen, p.chartBlue, p.chartOrange, p.chartPink],
   grid: p.line,
   axis: p.muted2,
-  zeroLine: p.line2,
+  pointer: p.muted2,
   area: { stroke: p.brand, fillFrom: p.brand, fillFromOpacity: 0.28, fillToOpacity: 0 },
-  bar: { default: p.brandSoft, goalReached: p.brandLilac, selected: p.brand, goalLine: p.info, goalLabel: p.infoInk },
-  point: { fill: p.card, stroke: p.brand },
-  tooltip: { background: p.night, title: "#ffffff", text: p.nightText },
-  measures: { chest: p.brand, waist: p.success, hips: p.info, arm: p.warning, thigh: p.pink },
+  bar: { default: p.brand, goalReached: p.success, goalLine: p.info, goalLabel: p.infoInk },
+  point: { ring: p.card },
+  tooltip: { background: p.featured, border: p.featuredLine, title: p.featuredTitle, text: p.featuredText },
 })
 
 const auth = (p: Palette) => ({
-  gradient: gradients.auth,
-  glow: gradients.authGlow,
-  logoText: "#ffffff",
-  eyebrow: p.nightAccent,
-  headline: "#ffffff",
+  gradient: [p.authFrom, p.authTo] as const,
+  glow: p.authGlow,
+  eyebrow: p.featuredAccent,
+  headline: p.featuredTitle,
   formBackground: p.card,
   formBorder: p.line,
   passwordRule: {
@@ -418,13 +436,13 @@ const workout = (p: Palette) => ({
   },
   rest: { background: p.track, icon: p.muted2 },
   streak: {
-    background: p.night,
-    title: "#ffffff",
-    text: p.nightText,
+    background: p.featured,
+    title: p.featuredTitle,
+    text: p.featuredText,
     flameBackground: "rgba(247,144,9,0.16)",
-    flame: "#fbbf24",
-    dayOn: p.nightAccent,
-    dayOff: p.nightLine,
+    flame: p.warning,
+    dayOn: p.featuredAccent,
+    dayOff: p.featuredLine,
   },
   run: {
     set: { background: p.card, border: p.line2, text: p.ink, check: p.placeholder },
@@ -436,11 +454,11 @@ const workout = (p: Palette) => ({
       check: "#ffffff",
     },
     restPanel: {
-      background: p.night,
-      text: p.nightText,
-      title: "#ffffff",
-      ghostBorder: p.nightLine,
-      ghostBackground: "rgba(255,255,255,0.12)",
+      background: p.featured,
+      text: p.featuredText,
+      title: p.featuredTitle,
+      ghostBorder: p.featuredLine,
+      ghostBackground: p.featuredGhost,
     },
     progress: { track: p.track, fill: p.brand },
     imagePlaceholder: { stripeA: p.track, stripeB: p.card, labelBackground: p.card, label: p.muted2 },
@@ -488,11 +506,11 @@ const plan = (p: Palette) => ({
     buttonText: p.muted2,
   },
   recommended: {
-    background: p.night,
-    border: p.nightLine,
-    title: "#ffffff",
-    text: p.nightText,
-    check: p.nightAccent,
+    background: p.featured,
+    border: p.featuredLine,
+    title: p.featuredTitle,
+    text: p.featuredText,
+    check: p.featuredAccent,
     buttonGradient: gradients.brand,
     buttonText: "#ffffff",
   },
@@ -649,7 +667,12 @@ export const sizes = {
   },
   topbar: { paddingLeft: 20, paddingRight: 14, paddingY: 8 },
   sheet: { handleWidth: 40, handleHeight: 5, paddingX: 20, maxHeightRatio: 0.88 },
-  ring: { small: 96, smallStroke: 10, large: 210, largeStroke: 16 },
+  // Traço em ~14% do diâmetro: faixa usual de anéis de progresso (12–15%), legível sem engolir o conteúdo central.
+  ring: {
+    small: { diameter: 96, stroke: 14 },
+    large: { diameter: 210, stroke: 28 },
+  },
+  donut: { diameter: 148 },
   progress: { height: 8, heightSm: 6 },
   switch: { width: 46, height: 26, thumb: 20 },
   emptyIcon: { box: 76, icon: 34, radius: 24 },

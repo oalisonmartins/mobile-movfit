@@ -2,7 +2,7 @@ import { TrendingDown, TrendingUp } from "lucide-react-native"
 import { View } from "react-native"
 
 import { useTheme } from "@/contexts/theme"
-import { Sparkline } from "./Progress"
+import { Sparkline } from "./Charts"
 import { Text } from "./Text"
 
 export function StatCard({
@@ -87,7 +87,9 @@ export function StatCard({
         ) : (
           <View style={{ flex: 1 }} />
         )}
-        {spark && spark.length > 1 ? <Sparkline data={spark} width={56} height={24} color={sparkColor} /> : null}
+        {spark && spark.length > 1 ? (
+          <Sparkline data={spark} width={56} height={24} color={sparkColor ?? colors.progress.fill} />
+        ) : null}
       </View>
     </View>
   )
