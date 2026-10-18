@@ -1,7 +1,8 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Check, Circle, Lock, Mail, User } from "lucide-react-native"
+import { useState } from "react"
 import { Controller, useForm } from "react-hook-form"
-import { View } from "react-native"
+import { View, ViewProps } from "react-native"
 import { toast } from "sonner-native"
 import type { z } from "zod"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
@@ -16,8 +17,9 @@ import { signupSchema } from "@/schemas/auth"
 type FormValues = z.input<typeof signupSchema>
 
 export default function SignupScreen() {
-  const { spacing } = useTheme()
+  const { spacing, sizes } = useTheme()
   const { signup, isLoading } = useAuth()
+  const [passwordRulesHeight, setPasswordRulesHeight] = useState(0)
 
   const { control, watch, handleSubmit, setFocus } = useForm<FormValues>({
     resolver: zodResolver(signupSchema),
@@ -41,7 +43,12 @@ export default function SignupScreen() {
   }
 
   return (
-    <AuthShell title="Crie sua conta" subtitle="Em quatro passos calculamos suas calorias, macros e meta de água.">
+    <AuthShell
+      title="Crie sua conta"
+      subtitle="Em quatro passos calculamos suas calorias, macros e meta de água."
+      // Do cursor (centro do campo) até o fim das regras de senha, que ficam logo abaixo dele.
+      keyboardBottomOffset={sizes.input.height / 2 + spacing[3.5] + passwordRulesHeight + spacing[4]}
+    >
       <View style={{ gap: spacing[3.5] }}>
         <Controller
           name="name"
@@ -114,7 +121,10 @@ export default function SignupScreen() {
           )}
         />
 
-        <PasswordRules password={password} />
+        <PasswordRules
+          password={password}
+          onLayout={event => setPasswordRulesHeight(event.nativeEvent.layout.height)}
+        />
 
         <Button
           label={isLoading ? "Criando conta…" : "Criar conta"}
@@ -130,11 +140,12 @@ export default function SignupScreen() {
   )
 }
 
-function PasswordRules({ password }: { password: string }) {
+function PasswordRules({ password, onLayout }: { password: string; onLayout: ViewProps["onLayout"] }) {
   const { colors, radii, spacing, sizes } = useTheme()
   const r = colors.auth.passwordRule
   return (
     <View
+      onLayout={onLayout}
       accessibilityLabel="Requisitos da senha"
       style={{ backgroundColor: r.background, borderRadius: radii.lg, padding: spacing[3], gap: spacing[1.5] }}
     >

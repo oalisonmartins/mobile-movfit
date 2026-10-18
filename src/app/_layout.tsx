@@ -13,6 +13,7 @@ import { StatusBar } from "expo-status-bar"
 import { useEffect } from "react"
 import { ActivityIndicator, View } from "react-native"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
+import { KeyboardProvider } from "react-native-keyboard-controller"
 import { SafeAreaProvider } from "react-native-safe-area-context"
 import { AppProviders } from "@/components/AppProviders"
 import { ErrorState } from "@/components/Feedback"
@@ -44,9 +45,11 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <AppProviders>
-          <RootStack />
-        </AppProviders>
+        <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
+          <AppProviders>
+            <RootStack />
+          </AppProviders>
+        </KeyboardProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   )
