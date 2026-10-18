@@ -6,7 +6,7 @@ import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Combobox, Field, SegmentedTabs, Select, SwitchRow, TextField } from "@/components/Inputs"
+import { Combobox, Field, Input, SegmentedTabs, Select, SwitchRow } from "@/components/Input"
 import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
 import { LANGUAGE_OPTIONS } from "@/constants/labels"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
@@ -227,14 +227,14 @@ function PasswordSheet({ visible, onClose }: { visible: boolean; onClose: () => 
 
   return (
     <BottomSheet visible={visible} onClose={onClose} title="Alterar senha">
-      <TextField
+      <Input
         label="Senha atual"
         secureTextEntry
         value={current}
         onChangeText={setCurrent}
         autoComplete="current-password"
       />
-      <TextField
+      <Input
         label="Nova senha"
         secureTextEntry
         value={next}

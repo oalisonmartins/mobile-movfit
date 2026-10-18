@@ -1,0 +1,110 @@
+import { Ref, useState } from "react"
+import { StyleSheet, TextInput, TextInputProps, View } from "react-native"
+import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
+import { useTheme } from "@/contexts/theme"
+import { IconComponent, Text } from "../Text"
+import { Field } from "./Field"
+
+export type InputProps = TextInputProps & {
+  ref?: Ref<TextInput>
+  label?: string
+  hint?: string
+  error?: string
+  icon?: IconComponent
+  unit?: string
+  subtle?: boolean
+}
+
+export const Input = ({
+  ref,
+  label,
+  hint,
+  error,
+  icon: Icon,
+  unit,
+  subtle,
+  multiline,
+  style,
+  onFocus,
+  onBlur,
+  ...props
+}: InputProps) => {
+  const {
+    colors: { input },
+  } = useTheme()
+
+  const [isFocused, setIsFocused] = useState(false)
+
+  return (
+    <Field label={label} hint={hint} error={error}>
+      <View
+        style={[
+          styles.container,
+          multiline && styles.containerMultiline,
+          {
+            borderWidth: isFocused ? 1.5 : 1,
+            borderColor: error ? input.borderError : isFocused ? input.borderFocus : input.border,
+            backgroundColor: subtle ? input.backgroundSubtle : input.background,
+          },
+        ]}
+      >
+        {Icon ? <Icon size={sizes.icon.sm} color={input.icon} /> : null}
+
+        <TextInput
+          ref={ref}
+          placeholderTextColor={input.placeholder}
+          selectionColor={input.selection}
+          maxFontSizeMultiplier={1.4}
+          textAlignVertical={multiline ? "top" : "center"}
+          accessibilityLabel={label}
+          multiline={multiline}
+          {...props}
+          onFocus={event => {
+            setIsFocused(true)
+            onFocus?.(event)
+          }}
+          onBlur={event => {
+            setIsFocused(false)
+            onBlur?.(event)
+          }}
+          style={[styles.input, multiline && styles.inputMultiline, { color: input.text }, style]}
+        />
+
+        {unit ? (
+          <Text variant="bodyStrong" color={input.unit} style={styles.unit}>
+            {unit}
+          </Text>
+        ) : null}
+      </View>
+    </Field>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[2.5],
+    minHeight: sizes.input.height,
+    paddingHorizontal: sizes.input.paddingX,
+    borderRadius: radii.lg,
+  },
+  containerMultiline: {
+    alignItems: "flex-start",
+    minHeight: sizes.input.textAreaMinHeight,
+    paddingVertical: spacing[3],
+  },
+  input: {
+    flex: 1,
+    minHeight: sizes.input.height - 2,
+    paddingVertical: 0,
+    fontFamily: fonts.medium,
+    fontSize: fontSize.md,
+  },
+  inputMultiline: {
+    minHeight: 72,
+  },
+  unit: {
+    fontFamily: fonts.semibold,
+  },
+})

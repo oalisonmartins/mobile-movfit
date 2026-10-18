@@ -11,7 +11,7 @@ import { formatNumber } from "@/utils/numbers/format-number"
 import { BottomSheet } from "./BottomSheet"
 import { Button } from "./Button"
 import { EmptyState } from "./Feedback"
-import { Select, Stepper, TextField } from "./Inputs"
+import { Input, Select, Stepper } from "./Input"
 import { Text } from "./Text"
 
 export interface FoodSelection {
@@ -130,7 +130,7 @@ export function FoodSheet({
         </>
       ) : (
         <>
-          <TextField
+          <Input
             subtle
             icon={Search}
             placeholder="Buscar alimento (ex.: arroz, frango)"

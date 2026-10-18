@@ -8,7 +8,7 @@ import { z } from "zod"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
 import { InfoNote } from "@/components/Feedback"
-import { FormTextField } from "@/components/Form"
+import { FormInput } from "@/components/Form"
 import { useTheme } from "@/contexts/theme"
 import { useForgotPassword } from "@/hooks/mutations/auth/use-forgot-password"
 
@@ -37,7 +37,7 @@ export default function ForgotPasswordScreen() {
   return (
     <AuthShell title="Esqueci a senha" subtitle="Informe seu e-mail e enviaremos um link para criar uma nova senha.">
       <View style={{ gap: spacing[3.5] }}>
-        <FormTextField
+        <FormInput
           control={control}
           name="email"
           label="E-mail"

@@ -1,4 +1,4 @@
-import type { Option } from "@/components/Inputs"
+import type { Option } from "@/components/Input"
 
 export const toOptions = <T extends string>(
   values: readonly T[],

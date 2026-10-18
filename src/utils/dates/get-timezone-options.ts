@@ -1,4 +1,4 @@
-import type { Option } from "@/components/Inputs"
+import type { Option } from "@/components/Input"
 import { COMMON_TIMEZONES } from "@/constants/timezones"
 import { getDeviceTimezone } from "./get-device-timezone"
 

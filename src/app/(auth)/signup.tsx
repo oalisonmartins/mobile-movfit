@@ -6,7 +6,7 @@ import { toast } from "sonner-native"
 import type { z } from "zod"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
-import { FormTextField } from "@/components/Form"
+import { FormInput } from "@/components/Form"
 import { Text } from "@/components/Text"
 import { PASSWORD_RULES } from "@/constants/password-rules"
 import { useAuth } from "@/contexts/auth"
@@ -43,7 +43,7 @@ export default function SignupScreen() {
   return (
     <AuthShell title="Crie sua conta" subtitle="Em quatro passos calculamos suas calorias, macros e meta de água.">
       <View style={{ gap: spacing[3.5] }}>
-        <FormTextField
+        <FormInput
           control={control}
           name="name"
           label="Nome"
@@ -54,7 +54,7 @@ export default function SignupScreen() {
           autoCapitalize="words"
         />
 
-        <FormTextField
+        <FormInput
           control={control}
           name="email"
           label="E-mail"
@@ -66,7 +66,7 @@ export default function SignupScreen() {
           textContentType="emailAddress"
         />
 
-        <FormTextField
+        <FormInput
           control={control}
           name="password"
           label="Senha"

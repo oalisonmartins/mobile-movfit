@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Field, SegmentedTabs, SwitchRow, TextField, UnitInput } from "@/components/Inputs"
+import { Field, Input, SegmentedTabs, SwitchRow, UnitInput } from "@/components/Input"
 import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
 import { Text } from "@/components/Text"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
@@ -127,7 +127,7 @@ export default function NewWorkoutScreen() {
             Montamos uma sugestão com {maxDays} dias de treino de até {maxMinutes} min, a partir das suas preferências.
             Ajuste como quiser antes de salvar.
           </InfoNote>
-          <TextField label="Nome do plano" value={name} onChangeText={setName} error={errors.name} maxLength={60} />
+          <Input label="Nome do plano" value={name} onChangeText={setName} error={errors.name} maxLength={60} />
           <Field label="Objetivo">
             <SegmentedTabs fullWidth options={WORKOUT_GOAL_OPTIONS} value={goal} onChange={setGoal} />
           </Field>
@@ -158,7 +158,7 @@ export default function NewWorkoutScreen() {
                 <>
                   <View style={{ flexDirection: "row", gap: spacing[3] }}>
                     <View style={{ flex: 2 }}>
-                      <TextField
+                      <Input
                         label="Treino"
                         placeholder="Ex.: Peito e tríceps"
                         value={day.name}
@@ -181,7 +181,7 @@ export default function NewWorkoutScreen() {
                     <View key={`${day.weekDay}-${String(j)}`} style={{ gap: spacing[2] }}>
                       <View style={{ flexDirection: "row", alignItems: "flex-end", gap: spacing[2] }}>
                         <View style={{ flex: 1 }}>
-                          <TextField
+                          <Input
                             label={`Exercício ${j + 1}`}
                             value={x.name}
                             onChangeText={t => updateExercise(i, j, { name: t })}

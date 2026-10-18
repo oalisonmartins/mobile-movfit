@@ -6,14 +6,14 @@ import {
   Combobox,
   DaysPerWeekPicker,
   Field,
+  Input,
   MultiChoice,
   NumberPicker,
   SegmentedTabs,
   Select,
   SingleChoice,
-  TextField,
   UnitInput,
-} from "@/components/Inputs"
+} from "@/components/Input"
 import { KeyValueRow, Panel, PanelTitle } from "@/components/Layout"
 import { Text } from "@/components/Text"
 import {
@@ -98,7 +98,7 @@ export function ProfileStep({
           onChange={v => set("biologicalSex", v)}
         />
       </Field>
-      <TextField
+      <Input
         label="Data de nascimento"
         placeholder="DD/MM/AAAA"
         keyboardType="number-pad"

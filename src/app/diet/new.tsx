@@ -7,7 +7,7 @@ import { toast } from "sonner-native"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
-import { Field, SingleChoice, TextField } from "@/components/Inputs"
+import { Field, Input, SingleChoice } from "@/components/Input"
 import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
 import { Text } from "@/components/Text"
 import { DIET_GOAL_OPTIONS } from "@/constants/options"
@@ -125,7 +125,7 @@ export default function NewDietScreen() {
             paddingBottom: sizes.screen.contentBottomWithFooter + insets.bottom,
           }}
         >
-          <TextField
+          <Input
             label="Nome da dieta"
             placeholder="Ex.: Cutting de verão"
             hint="Opcional"
@@ -158,7 +158,7 @@ export default function NewDietScreen() {
               </View>
               <View style={{ flexDirection: "row", gap: spacing[3] }}>
                 <View style={{ flex: 2 }}>
-                  <TextField
+                  <Input
                     label="Nome"
                     value={meal.name}
                     onChangeText={t => update(meal.key, { name: t })}
@@ -166,7 +166,7 @@ export default function NewDietScreen() {
                   />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <TextField
+                  <Input
                     label="Horário"
                     placeholder="07:00"
                     keyboardType="number-pad"

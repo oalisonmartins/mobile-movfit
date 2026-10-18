@@ -7,7 +7,7 @@ import { toast } from "sonner-native"
 import type { z } from "zod"
 import { AuthShell, SwitchLink } from "@/components/AuthShell"
 import { Button } from "@/components/Button"
-import { FormTextField } from "@/components/Form"
+import { FormInput } from "@/components/Form"
 import { Text } from "@/components/Text"
 import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
@@ -39,7 +39,7 @@ export default function LoginScreen() {
   return (
     <AuthShell title="Bem-vindo de volta" subtitle="Entre para ver seu treino de hoje, sua dieta e sua hidratação.">
       <View style={{ gap: spacing[3.5] }}>
-        <FormTextField
+        <FormInput
           control={control}
           name="email"
           label="E-mail"
@@ -52,7 +52,7 @@ export default function LoginScreen() {
           returnKeyType="next"
         />
 
-        <FormTextField
+        <FormInput
           control={control}
           name="password"
           label="Senha"

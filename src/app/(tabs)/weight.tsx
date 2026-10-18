@@ -8,7 +8,7 @@ import { BottomSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { AreaChart } from "@/components/Charts"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { ChipToggle, SegmentedTabs, SwitchRow, TextField, UnitInput } from "@/components/Inputs"
+import { ChipToggle, Input, SegmentedTabs, SwitchRow, UnitInput } from "@/components/Input"
 import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
@@ -249,7 +249,7 @@ function RegisterWeightForm() {
           />
         </View>
         <View style={{ flex: 1 }}>
-          <TextField
+          <Input
             label="Data"
             keyboardType="number-pad"
             value={date}
@@ -314,7 +314,7 @@ function ReminderSheet({ visible, onClose }: { visible: boolean; onClose: () => 
               />
             ))}
           </View>
-          <TextField
+          <Input
             label="Horário"
             keyboardType="number-pad"
             placeholder="07:00"

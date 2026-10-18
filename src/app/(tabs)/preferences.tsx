@@ -6,7 +6,7 @@ import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Field, MultiChoice, NumberPicker, Select, SingleChoice, UnitInput } from "@/components/Inputs"
+import { Field, MultiChoice, NumberPicker, Select, SingleChoice, UnitInput } from "@/components/Input"
 import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen, StickyFooter } from "@/components/Layout"
 import {
   EXPERIENCE_LEVEL_LABELS,

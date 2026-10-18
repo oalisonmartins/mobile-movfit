@@ -1,18 +1,18 @@
 import { type Control, Controller, type FieldPath, type FieldValues } from "react-hook-form"
 
-import { TextField, type TextFieldProps } from "./Inputs"
+import { Input, type InputProps } from "./Input"
 
-export function FormTextField<T extends FieldValues>({
+export function FormInput<T extends FieldValues>({
   control,
   name,
   ...props
-}: TextFieldProps & { control: Control<T>; name: FieldPath<T> }) {
+}: InputProps & { control: Control<T>; name: FieldPath<T> }) {
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <TextField
+        <Input
           {...props}
           value={field.value === undefined || field.value === null ? "" : String(field.value)}
           onChangeText={field.onChange}
