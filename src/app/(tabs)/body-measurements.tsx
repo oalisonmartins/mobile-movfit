@@ -2,32 +2,28 @@ import { subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
 import { View } from "react-native"
-import { toast } from "sonner-native"
-import { ApiError } from "@/api/errors"
 import { AppTopbar } from "@/components/AppTopbar"
-import { Button } from "@/components/Button"
+import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMeasurementForm"
 import { LineChart } from "@/components/Charts"
 import { Badge, EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { ChipToggle, SegmentedTabs, UnitInput } from "@/components/Input"
-import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { ChipGroup, SegmentedTabs } from "@/components/Input"
+import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
-import { MUSCLE_LABELS } from "@/constants/labels"
+import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
-import type { EmphasizedMuscle } from "@/enums/workout"
+import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
 import { useColorSlots } from "@/hooks/charts/use-color-slots"
-import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
-import { useLatestMeasurement } from "@/hooks/queries/body-measurement/use-latest-measurement"
-import { useMeasurementEvolution } from "@/hooks/queries/body-measurement/use-measurement-evolution"
+import { useBodyMeasurementsEvolution } from "@/hooks/queries/body-measurement/use-body-measurements-evolution"
+import { useLatestBodyMeasurementLog } from "@/hooks/queries/body-measurement/use-latest-body-measurement-log"
 import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
-import { measureText } from "@/schemas/profile"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatCm } from "@/utils/numbers/format-cm"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { formatSigned } from "@/utils/numbers/format-signed"
-import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 const PERIODS = [
   { value: "30", label: "30d" },
@@ -41,25 +37,30 @@ export default function BodyMeasurementScreen() {
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
   const seriesColors = colors.chart.series
-  const { selected, isFull, slotOf, toggle, reset } = useColorSlots<EmphasizedMuscle>(seriesColors.length)
-  const latest = useLatestMeasurement()
+  const { selected, slotOf, toggle, reset } = useColorSlots<BodyMeasurementSite>(seriesColors.length)
+  const latest = useLatestBodyMeasurementLog()
   const suggested = useSuggestedMuscles()
 
   useEffect(() => {
-    if (selected.length || latest.isPending || suggested.isPending) return
-    const fromLatest = latest.data?.measurements.map(m => m.muscle) ?? []
-    const initial = (fromLatest.length ? fromLatest : (suggested.data?.suggestedMuscles ?? [])).slice(0, 3)
-    if (initial.length) reset(initial)
+    if (selected.length || latest.isPending || suggested.isPending) {
+      return
+    }
+
+    const fromLatest = latest.data?.measurements.map(m => m.site) ?? []
+    const initial = (fromLatest.length ? fromLatest : (suggested.data ?? [])).slice(0, 3)
+
+    if (initial.length) {
+      reset(initial)
+    }
   }, [latest.isPending, latest.data, suggested.isPending, suggested.data, selected.length, reset])
 
   const from = period === "all" ? undefined : toApiDate(subDays(today, Number(period)))
-  const evolution = useMeasurementEvolution(selected, from)
+  const evolution = useBodyMeasurementsEvolution(selected, from)
 
   const available = useMemo(() => {
-    const all = suggested.data?.availableMuscles ?? (Object.keys(MUSCLE_LABELS) as EmphasizedMuscle[])
-    const measured = new Set(latest.data?.measurements.map(m => m.muscle))
-    return [...all].sort((a, b) => Number(measured.has(b)) - Number(measured.has(a)))
-  }, [suggested.data, latest.data])
+    const measured = new Set(latest.data?.measurements.map(m => m.site))
+    return [...BODY_MEASUREMENT_SITES].sort((a, b) => Number(measured.has(b)) - Number(measured.has(a)))
+  }, [latest.data])
 
   const refetch = () => {
     latest.refetch()
@@ -92,38 +93,34 @@ export default function BodyMeasurementScreen() {
     )
   }
 
-  const muscles = (evolution.data?.muscles ?? []).filter(m => m.history.length)
-  const labels = [...new Set(muscles.flatMap(m => m.history.map(h => h.date.slice(0, 10))))].sort()
-  const series = muscles.map(m => ({
-    key: m.muscle,
-    label: MUSCLE_LABELS[m.muscle],
-    color: seriesColors[slotOf(m.muscle)],
-    values: labels.map(day => m.history.find(h => h.date.slice(0, 10) === day)?.valueInCm ?? null),
+  const sites = (evolution.data?.sites ?? []).filter(site => site.history.length)
+
+  const labels = [...new Set(sites.flatMap(site => site.history.map(history => history.date.slice(0, 10))))].sort()
+
+  const series = sites.map(site => ({
+    key: site.site,
+    label: BODY_MEASUREMENT_SITE_LABELS[site.site],
+    color: seriesColors[slotOf(site.site)],
+    values: labels.map(day => site.history.find(history => history.date.slice(0, 10) === day)?.valueInCm ?? null),
   }))
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={latest.isRefetching || evolution.isRefetching}>
       {header}
 
-      <Panel>
-        <PanelTitle title="Evolução" />
+      <Panel.Container>
+        <Panel.Header title="Evolução" />
         <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2] }}>
-          {available.map(m => (
-            <ChipToggle
-              key={m}
-              label={MUSCLE_LABELS[m]}
-              selected={selected.includes(m)}
-              onPress={() => {
-                if (isFull && !selected.includes(m)) {
-                  toast.error(`Compare até ${seriesColors.length} músculos por vez`)
-                  return
-                }
-                toggle(m)
-              }}
-            />
-          ))}
-        </View>
+
+        <ChipGroup
+          label="Músculos para comparar"
+          itemsName="músculos"
+          options={available.map(site => ({ value: site, label: BODY_MEASUREMENT_SITE_LABELS[site] }))}
+          selected={selected}
+          onToggle={toggle}
+          max={seriesColors.length}
+        />
+
         {selected.length === 0 ? (
           <EmptyState variant="inline" icon={Ruler} title="Selecione ao menos um músculo para ver o gráfico." />
         ) : evolution.isPending ? (
@@ -139,15 +136,15 @@ export default function BodyMeasurementScreen() {
             formatValue={v => formatCm(v)}
           />
         )}
-      </Panel>
+      </Panel.Container>
 
-      {muscles.length ? (
-        <Panel>
-          <PanelTitle title="Resumo por músculo" description="Primeira → última medição do período" />
-          {muscles.map((m, i) =>
-            m.summary ? (
+      {sites.length ? (
+        <Panel.Container>
+          <Panel.Header title="Resumo por músculo" description="Primeira → última medição do período" />
+          {sites.map((site, i) =>
+            site.summary ? (
               <View
-                key={m.muscle}
+                key={site.site}
                 style={{
                   flexDirection: "row",
                   alignItems: "center",
@@ -162,110 +159,56 @@ export default function BodyMeasurementScreen() {
                     width: 10,
                     height: 10,
                     borderRadius: 5,
-                    backgroundColor: seriesColors[slotOf(m.muscle)],
+                    backgroundColor: seriesColors[slotOf(site.site)],
                   }}
                 />
                 <View style={{ flex: 1 }}>
-                  <Text variant="bodyStrong">{MUSCLE_LABELS[m.muscle]}</Text>
+                  <Text variant="bodyStrong">{BODY_MEASUREMENT_SITE_LABELS[site.site]}</Text>
                   <Text variant="caption" tone="muted">
-                    {formatDecimal(m.summary.initialValueInCm)} → {formatCm(m.summary.currentValueInCm)}
+                    {formatDecimal(site.summary.initialValueInCm)} → {formatCm(site.summary.currentValueInCm)}
                   </Text>
                 </View>
                 <Badge
-                  label={formatSigned(m.summary.differenceInCm, "cm")}
-                  tone={m.summary.differenceInCm === 0 ? "neutral" : m.summary.differenceInCm > 0 ? "brand" : "warning"}
+                  label={formatSigned(site.summary.differenceInCm, "cm")}
+                  tone={
+                    site.summary.differenceInCm === 0
+                      ? "neutral"
+                      : site.summary.differenceInCm > 0
+                        ? "brand"
+                        : "warning"
+                  }
                 />
               </View>
             ) : null,
           )}
-        </Panel>
+        </Panel.Container>
       ) : null}
 
-      <NewMeasurementForm
-        muscles={selected.length ? selected : available.slice(0, 4)}
-        previous={Object.fromEntries((latest.data?.measurements ?? []).map(m => [m.muscle, m.valueInCm]))}
+      <NewBodyMeasurementForm
+        sites={selected.length ? selected : available.slice(0, 4)}
+        olderBodyMeasurements={Object.fromEntries((latest.data?.measurements ?? []).map(m => [m.site, m.valueInCm]))}
       />
 
-      <Panel>
-        <PanelTitle
+      <Panel.Container>
+        <Panel.Header
           title="Última medição"
           description={latest.data ? formatApiDate(latest.data.date, "PPP") : undefined}
         />
         {latest.data?.measurements.length ? (
           <View>
             {latest.data.measurements.map((m, i) => (
-              <KeyValueRow key={m.id} first={i === 0} label={MUSCLE_LABELS[m.muscle]} value={formatCm(m.valueInCm)} />
+              <KeyValueRow
+                key={m.id}
+                first={i === 0}
+                label={BODY_MEASUREMENT_SITE_LABELS[m.site]}
+                value={formatCm(m.valueInCm)}
+              />
             ))}
           </View>
         ) : (
           <EmptyState variant="inline" icon={Ruler} title="Você ainda não registrou nenhuma medida." />
         )}
-      </Panel>
+      </Panel.Container>
     </Screen>
-  )
-}
-
-function NewMeasurementForm({
-  muscles,
-  previous,
-}: {
-  muscles: EmphasizedMuscle[]
-  previous: Partial<Record<EmphasizedMuscle, number>>
-}) {
-  const { spacing } = useTheme()
-  const create = useCreateMeasurement()
-  const [values, setValues] = useState<Partial<Record<EmphasizedMuscle, string>>>({})
-  const [errors, setErrors] = useState<Partial<Record<EmphasizedMuscle, string>>>({})
-
-  const submit = () => {
-    const filled = muscles.filter(m => values[m]?.trim())
-    const nextErrors: typeof errors = {}
-    for (const m of filled) {
-      const r = measureText.safeParse(values[m])
-      if (!r.success) nextErrors[m] = r.error.issues[0]?.message
-    }
-    setErrors(nextErrors)
-    if (!filled.length) {
-      toast.error("Informe ao menos uma medida")
-      return
-    }
-    if (Object.keys(nextErrors).length) return
-    create.mutate(
-      {
-        date: toApiDate(nowInTimezone()),
-        measurements: filled.map(m => ({ muscle: m, valueInCm: parseDecimal(values[m] ?? "") })),
-      },
-      {
-        onSuccess: () => {
-          toast.success("Medidas registradas")
-          setValues({})
-        },
-        onError: e =>
-          toast.error(
-            e instanceof ApiError && e.status >= 500 ? "Alguma dessas medidas já foi registrada hoje." : e.message,
-          ),
-      },
-    )
-  }
-
-  return (
-    <Panel>
-      <PanelTitle title="Nova medição" description="Os valores anteriores aparecem como referência." />
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[3] }}>
-        {muscles.map(m => (
-          <View key={m} style={{ width: "47.5%" }}>
-            <UnitInput
-              label={MUSCLE_LABELS[m]}
-              unit="cm"
-              placeholder={previous[m] !== undefined ? formatDecimal(previous[m]) : "0"}
-              value={values[m] ?? ""}
-              onChangeText={t => setValues(v => ({ ...v, [m]: t }))}
-              error={errors[m]}
-            />
-          </View>
-        ))}
-      </View>
-      <Button label="Salvar medição" onPress={submit} loading={create.isPending} fullWidth />
-    </Panel>
   )
 }
