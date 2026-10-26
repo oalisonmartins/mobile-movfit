@@ -5,12 +5,13 @@ import { Button } from "@/components/Button"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 
-export default function NotFoundScreen() {
+const NotFound = () => {
   const { colors, sizes, spacing } = useTheme()
 
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
+
       <View
         style={{
           flex: 1,
@@ -38,3 +39,5 @@ export default function NotFoundScreen() {
     </>
   )
 }
+
+export default NotFound

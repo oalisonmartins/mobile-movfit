@@ -1,0 +1,78 @@
+import { useQuery } from "@tanstack/react-query"
+import { SplashScreen, Stack } from "expo-router"
+import { StatusBar } from "expo-status-bar"
+import { useEffect, useMemo } from "react"
+import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
+import { isIncompleteOnboarding, useAuth } from "@/contexts/auth"
+import { useTheme } from "@/contexts/theme"
+import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
+import { meOptions } from "@/hooks/queries/user/use-me"
+import { useNotificationStream } from "@/hooks/use-notification-stream"
+import { useSession } from "@/stores/session"
+import { ErrorIndicator } from "../ErrorIndicator"
+import { LoadingIndicator } from "../LoadingIndicator"
+
+export const RootStack = () => {
+  const { colors, scheme } = useTheme()
+
+  const { tokens } = useSession()
+  const { isRestoring } = useAuth()
+  const me = useQuery({ ...meOptions(), enabled: tokens !== null })
+
+  const onboardingStatus = useOnboardingStatus(tokens !== null)
+
+  const isSignedIn = tokens !== null
+  const isOnboardingIncomplete = me.isError && isIncompleteOnboarding(me.error)
+  const isAuthenticated = isSignedIn && (me.isSuccess || isOnboardingIncomplete)
+  const onboarded = !!me.data?.hasCompletedOnboarding
+  const isLoading = isRestoring || (isSignedIn && me.isPending)
+
+  useNotificationStream(IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded)
+
+  useEffect(() => {
+    if (!isLoading) {
+      SplashScreen.hideAsync()
+    }
+  }, [isLoading])
+
+  const statusBarStyle = useMemo(() => {
+    return scheme === "dark" ? "light" : "dark"
+  }, [scheme])
+
+  if (isLoading) {
+    return <LoadingIndicator />
+  }
+
+  if (isSignedIn && me.isError && !isOnboardingIncomplete) {
+    return <ErrorIndicator errorMessage={me.error.message} refetchFn={me.refetch} />
+  }
+
+  if (tokens !== null && onboardingStatus.isError) {
+    return <ErrorIndicator errorMessage={onboardingStatus.error.message} refetchFn={onboardingStatus.refetch} />
+  }
+
+  return (
+    <>
+      <StatusBar style={statusBarStyle} />
+
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface.background } }}>
+        {/* Sem redirectTo, o router cai no primeiro filho acessível da raiz (o grupo (auth) sem index ou o
+            +not-found), e quem acaba de sair vai para a tela de 404. */}
+        <Stack.Protected guard={tokens === null} redirectTo={onboarded ? "/" : "/onboarding"}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+
+        <Stack.Protected guard={isAuthenticated && !onboarded} redirectTo={isSignedIn ? "/" : "/signin"}>
+          <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
+
+        <Stack.Protected guard={isAuthenticated && onboarded} redirectTo={isSignedIn ? "/onboarding" : "/signin"}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="diet/new" />
+          <Stack.Screen name="workout/new" />
+          <Stack.Screen name="workout/execute" />
+        </Stack.Protected>
+      </Stack>
+    </>
+  )
+}

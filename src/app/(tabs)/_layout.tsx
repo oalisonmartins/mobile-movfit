@@ -16,11 +16,11 @@ export default function TabsLayout() {
       <Tabs.Screen name="workout" options={{ title: "Treino" }} />
       <Tabs.Screen name="hydration" options={{ title: "Hidratação" }} />
       <Tabs.Screen name="more" options={{ title: "Mais" }} />
-      <Tabs.Screen name="weight" options={{ href: null }} />
-      <Tabs.Screen name="body-measurements" options={{ href: null }} />
-      <Tabs.Screen name="preferences" options={{ href: null }} />
-      <Tabs.Screen name="subscription" options={{ href: null }} />
-      <Tabs.Screen name="settings" options={{ href: null }} />
+      <Tabs.Screen name="weight" />
+      <Tabs.Screen name="body-measurements" />
+      <Tabs.Screen name="preferences" />
+      <Tabs.Screen name="subscription" />
+      <Tabs.Screen name="settings" />
     </Tabs>
   )
 }
