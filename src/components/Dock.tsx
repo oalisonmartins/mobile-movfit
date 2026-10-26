@@ -2,9 +2,9 @@ import { BlurView } from "expo-blur"
 import { GlassView, isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect"
 import * as Haptics from "expo-haptics"
 import type { BottomTabBarProps } from "expo-router/tabs"
-import { BicepsFlexed, GlassWater, Home, Menu, UtensilsCrossed, X } from "lucide-react-native"
+import { BicepsFlexed, GlassWater, Home, LucideIcon, Menu, UtensilsCrossed, X } from "lucide-react-native"
 import { type ReactNode, useEffect, useRef, useState } from "react"
-import { Platform, Pressable, useWindowDimensions, View, type ViewStyle } from "react-native"
+import { Platform, Pressable, StyleProp, useWindowDimensions, View, type ViewStyle } from "react-native"
 import Animated, {
   type CSSTransitionProperties,
   cubicBezier,
@@ -18,10 +18,10 @@ import Animated, {
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { useTheme } from "@/contexts/theme"
-import { MoreSheet } from "./MoreSheet"
-import { type IconComponent, Text } from "./Text"
+import { MORE_ITEMS, MoreSheet } from "./MoreSheet"
+import { Text } from "./Text"
 
-const SLOTS: { name: string; label: string; icon: IconComponent; center?: boolean }[] = [
+const SLOTS: { name: string; label: string; icon: LucideIcon; center?: boolean }[] = [
   { name: "index", label: "Início", icon: Home },
   { name: "diet", label: "Dieta", icon: UtensilsCrossed },
   { name: "workout", label: "Treino", icon: BicepsFlexed },
@@ -35,9 +35,9 @@ const SUPPORTS_LIQUID_GLASS = Platform.OS === "ios" && isLiquidGlassAvailable() 
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1)
 
-const PILL_SLIDE_SPRING = { duration: 400, dampingRatio: 0.8 }
+const PILL_SLIDE_SPRING = { duration: 500, dampingRatio: 0.8 }
 
-const PILL_SETTLE_SPRING = { duration: 350, dampingRatio: 0.7 }
+const PILL_SETTLE_SPRING = { duration: 450, dampingRatio: 0.7 }
 
 const PILL_STRETCH = 1.18
 
@@ -57,7 +57,7 @@ const getSlotIndex = (name: string) => {
   return SLOTS.findIndex(slot => slot.name === name && !slot.center)
 }
 
-export function Dock({ state, navigation }: BottomTabBarProps) {
+export function Dock({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { colors, sizes, radii, shadows, zIndex, spacing, scheme, reduceMotion } = useTheme()
 
   const [moreOpen, setMoreOpen] = useState(false)
@@ -137,7 +137,7 @@ export function Dock({ state, navigation }: BottomTabBarProps) {
       return
     }
 
-    const event = navigation.emit({
+    const event = emitter.emit({
       type: "tabPress",
       target: route.key,
       canPreventDefault: true,
@@ -151,7 +151,7 @@ export function Dock({ state, navigation }: BottomTabBarProps) {
       Haptics.selectionAsync()
     }
 
-    navigation.navigate(name)
+    navigateToTab(route.key)
   }
 
   const barStyle: ViewStyle = {
@@ -201,7 +201,14 @@ export function Dock({ state, navigation }: BottomTabBarProps) {
 
   return (
     <>
-      <MoreSheet visible={moreOpen} onClose={() => setMoreOpen(false)} />
+      <MoreSheet.Root visible={moreOpen} onClose={() => setMoreOpen(false)}>
+        <MoreSheet.Scrim />
+        <MoreSheet.Content>
+          <MoreSheet.Handle />
+          <MoreSheet.Title>Mais opções</MoreSheet.Title>
+          <MoreSheet.Grid items={MORE_ITEMS} />
+        </MoreSheet.Content>
+      </MoreSheet.Root>
       <View
         pointerEvents="box-none"
         style={{
@@ -230,7 +237,7 @@ function DockSurface({
   colorScheme,
   children,
 }: {
-  style: ViewStyle
+  style: StyleProp<ViewStyle>
   blurTint: string
   background: string
   colorScheme: "light" | "dark"
@@ -274,11 +281,11 @@ function DockItem({
   onPress,
 }: {
   label: string
-  icon: IconComponent
+  icon: LucideIcon
   width: number
   active: boolean
   toggled?: boolean
-  toggledIcon?: IconComponent
+  toggledIcon?: LucideIcon
   toggledLabel?: string
   onPress: () => void
 }) {

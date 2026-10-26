@@ -1,86 +1,12 @@
 import { Bell, ChevronLeft, Moon, Sun } from "lucide-react-native"
 import type { ReactNode } from "react"
-import {
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  type ScrollViewProps,
-  type StyleProp,
-  View,
-  type ViewStyle,
-} from "react-native"
+import { RefreshControl, ScrollView, type ScrollViewProps, type StyleProp, View, type ViewStyle } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { useTheme } from "@/contexts/theme"
 import { IconButton } from "./Button"
 import { DockFade } from "./DockFade"
 import { Text } from "./Text"
-
-export function Panel({
-  children,
-  style,
-  padding,
-  tone = "card",
-  onPress,
-}: {
-  children: ReactNode
-  style?: StyleProp<ViewStyle>
-  padding?: number
-  tone?: "card" | "featured" | "subtle"
-  onPress?: () => void
-}) {
-  const { colors, shadows, radii, sizes } = useTheme()
-  const p = colors.panel
-  const bg = tone === "featured" ? p.featured.background : tone === "subtle" ? colors.surface.subtle : p.background
-  const s: StyleProp<ViewStyle> = [
-    {
-      backgroundColor: bg,
-      borderRadius: radii["2xl"],
-      padding: padding ?? sizes.panel.padding,
-      gap: sizes.panel.gap,
-      borderWidth: 1,
-      borderColor: tone === "featured" ? p.featured.border : p.border,
-      overflow: tone === "featured" ? "hidden" : "visible",
-    },
-    tone === "featured" ? shadows.glow : tone === "card" ? shadows.card : null,
-    style,
-  ]
-  if (onPress)
-    return (
-      <Pressable onPress={onPress} style={({ pressed }) => [s, pressed && { opacity: 0.9 }]}>
-        {children}
-      </Pressable>
-    )
-  return <View style={s}>{children}</View>
-}
-
-export function PanelTitle({
-  title,
-  description,
-  action,
-}: {
-  title: string
-  description?: string
-  action?: ReactNode
-}) {
-  const { colors, spacing } = useTheme()
-  const p = colors.panel
-  return (
-    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing[3] }}>
-      <View style={{ flex: 1 }}>
-        <Text variant="panelTitle" color={p.title} accessibilityRole="header">
-          {title}
-        </Text>
-        {description ? (
-          <Text variant="sm" color={p.description} style={{ marginTop: 2 }}>
-            {description}
-          </Text>
-        ) : null}
-      </View>
-      {action}
-    </View>
-  )
-}
 
 export function PageHeader({
   eyebrow,
@@ -171,9 +97,8 @@ export function Screen({
         }
         {...rest}
       >
-        {header ? (
-          <View style={{ paddingTop: insets.top, backgroundColor: colors.surface.glass }}>{header}</View>
-        ) : null}
+        {header && <View style={{ paddingTop: insets.top, backgroundColor: colors.surface.glass }}>{header}</View>}
+
         <View
           style={[
             { paddingHorizontal: sizes.screen.paddingX, paddingTop: spacing[2], gap: sizes.screen.sectionGap },

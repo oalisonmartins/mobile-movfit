@@ -2,7 +2,7 @@ import { Flame } from "lucide-react-native"
 import { View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import type { WorkoutStreak } from "@/types/workout"
-import { Panel } from "./Layout"
+import { Panel } from "./Panel"
 import { Text } from "./Text"
 
 const DAYS = ["S", "T", "Q", "Q", "S", "S", "D"]
@@ -11,8 +11,9 @@ export function StreakCard({ streak }: { streak: WorkoutStreak }) {
   const { colors, spacing, radii, sizes } = useTheme()
   const s = colors.workout.streak
   const days = streak.currentStreakInDays
+
   return (
-    <Panel tone="featured">
+    <Panel.Container tone="featured">
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{
@@ -54,6 +55,6 @@ export function StreakCard({ streak }: { streak: WorkoutStreak }) {
           </View>
         ))}
       </View>
-    </Panel>
+    </Panel.Container>
   )
 }

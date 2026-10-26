@@ -7,7 +7,7 @@ import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { getMealIcon } from "@/utils/meals/get-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { EmptyState } from "./Feedback"
-import { Panel } from "./Layout"
+import { Panel } from "./Panel"
 import { Text } from "./Text"
 
 const g = (v: number | null) => `${formatNumber(v ?? 0, 1)}g`
@@ -28,7 +28,7 @@ export function MealCard({
   const planned = meal.foods.reduce((s, f) => s + f.calories, 0)
 
   return (
-    <Panel padding={sizes.panel.padding - 2}>
+    <Panel.Container padding={sizes.panel.padding - 2}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{
@@ -106,6 +106,6 @@ export function MealCard({
           Adicionar alimento
         </Text>
       </Pressable>
-    </Panel>
+    </Panel.Container>
   )
 }

@@ -1,8 +1,9 @@
+import { LucideIcon } from "lucide-react-native"
 import { Ref, useState } from "react"
 import { StyleSheet, TextInput, TextInputProps, View } from "react-native"
 import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
-import { IconComponent, Text } from "../Text"
+import { Text } from "../Text"
 import { Field } from "./Field"
 
 export type InputProps = TextInputProps & {
@@ -10,7 +11,7 @@ export type InputProps = TextInputProps & {
   label?: string
   hint?: string
   error?: string
-  icon?: IconComponent
+  icon?: LucideIcon
   unit?: string
   subtle?: boolean
 }
@@ -48,17 +49,17 @@ export const Input = ({
           },
         ]}
       >
-        {Icon ? <Icon size={sizes.icon.sm} color={input.icon} /> : null}
+        {Icon && <Icon size={sizes.icon.sm} color={input.icon} />}
 
         <TextInput
+          {...props}
           ref={ref}
           placeholderTextColor={input.placeholder}
           selectionColor={input.selection}
-          maxFontSizeMultiplier={1.4}
+          maxFontSizeMultiplier={1.3}
           textAlignVertical={multiline ? "top" : "center"}
           accessibilityLabel={label}
           multiline={multiline}
-          {...props}
           onFocus={event => {
             setIsFocused(true)
             onFocus?.(event)
@@ -70,11 +71,11 @@ export const Input = ({
           style={[styles.input, multiline && styles.inputMultiline, { color: input.text }, style]}
         />
 
-        {unit ? (
+        {unit && (
           <Text variant="bodyStrong" color={input.unit} style={styles.unit}>
             {unit}
           </Text>
-        ) : null}
+        )}
       </View>
     </Field>
   )
