@@ -9,7 +9,8 @@ import { Button } from "@/components/Button"
 import { AreaChart } from "@/components/Charts"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { ChipToggle, Input, SegmentedTabs, SwitchRow, UnitInput } from "@/components/Input"
-import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { PageHeader, Screen } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
 import { useTheme } from "@/contexts/theme"
@@ -46,7 +47,6 @@ export default function WeightScreen() {
     <PageHeader
       eyebrow="Peso"
       title="Sua evolução"
-      subtitle="Registre seu peso com frequência — suas metas são recalculadas a cada mudança."
       actions={
         <Button
           label="Lembrete de pesagem"
@@ -60,12 +60,19 @@ export default function WeightScreen() {
   )
 
   const body = () => {
-    if (evolution.isPending) return <ScreenSkeleton cards={2} />
-    if (evolution.isError) return <ErrorState message={evolution.error.message} onRetry={() => evolution.refetch()} />
+    if (evolution.isPending) {
+      return <ScreenSkeleton cards={2} />
+    }
+
+    if (evolution.isError) {
+      return <ErrorState message={evolution.error.message} onRetry={() => evolution.refetch()} />
+    }
+
     const { summary, history } = evolution.data
+
     return (
       <>
-        {summary ? (
+        {summary && (
           <View style={{ flexDirection: "row", gap: spacing[2.5] }}>
             <SummaryTile label="Inicial" value={formatKg(summary.initialWeightInKg)} />
             <SummaryTile label="Atual" value={formatKg(summary.currentWeightInKg)} />
@@ -75,11 +82,13 @@ export default function WeightScreen() {
               tone={summary.differenceInKg <= 0 ? "success" : "warning"}
             />
           </View>
-        ) : null}
+        )}
 
-        <Panel>
-          <PanelTitle title="Evolução" />
+        <Panel.Container>
+          <Panel.Header title="Evolução" />
+
           <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
+
           {history.length >= 2 ? (
             <AreaChart
               name="Peso"
@@ -93,12 +102,12 @@ export default function WeightScreen() {
               title="Registre pelo menos dois pesos neste período para ver o gráfico."
             />
           )}
-        </Panel>
+        </Panel.Container>
 
         <RegisterWeightForm />
 
-        <Panel>
-          <PanelTitle title="Registros recentes" />
+        <Panel.Container>
+          <Panel.Header title="Registros recentes" />
           {history.length === 0 ? (
             <EmptyState variant="inline" icon={Scale} title="Nenhum registro neste período." />
           ) : (
@@ -109,6 +118,7 @@ export default function WeightScreen() {
               .map((h, i, list) => {
                 const previous = list[i + 1]
                 const diff = previous ? h.weightInKg - previous.weightInKg : 0
+
                 return (
                   <RecordRow
                     key={h.id}
@@ -121,7 +131,7 @@ export default function WeightScreen() {
                 )
               })
           )}
-        </Panel>
+        </Panel.Container>
       </>
     )
   }
@@ -235,8 +245,8 @@ function RegisterWeightForm() {
   }
 
   return (
-    <Panel>
-      <PanelTitle title="Registrar peso" description="Um registro por dia — registrar de novo substitui o do dia." />
+    <Panel.Container>
+      <Panel.Header title="Registrar peso" description="Um registro por dia — registrar de novo substitui o do dia." />
       <View style={{ flexDirection: "row", gap: spacing[3] }}>
         <View style={{ flex: 1 }}>
           <UnitInput
@@ -260,7 +270,7 @@ function RegisterWeightForm() {
         </View>
       </View>
       <Button label="Registrar" onPress={submit} loading={register.isPending} fullWidth />
-    </Panel>
+    </Panel.Container>
   )
 }
 

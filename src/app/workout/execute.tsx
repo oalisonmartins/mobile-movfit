@@ -9,13 +9,15 @@ import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { EmptyState, ErrorState, ImagePlaceholder, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
+import { BackHeader, StickyFooter } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { ProgressTrack } from "@/components/Progress"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useRunHydrated, useWorkoutHistoryStore, useWorkoutRunStore } from "@/stores/workout"
 import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
+import { formatRepsRange } from "@/utils/workouts/format-reps-range"
 
 export default function RunWorkoutScreen() {
   useKeepAwake()
@@ -85,8 +87,8 @@ export default function RunWorkoutScreen() {
 
   const index = Math.min(run.exerciseIndex, exercises.length - 1)
   const exercise = exercises[index]
-  const done = run.doneSets[exercise.id] ?? Array.from({ length: exercise.sets }, () => false)
-  const totalSets = exercises.reduce((s, e) => s + e.sets, 0)
+  const done = run.doneSets[exercise.id] ?? Array.from({ length: exercise.targetSets }, () => false)
+  const totalSets = exercises.reduce((s, e) => s + e.targetSets, 0)
   const doneSets = exercises.reduce((s, e) => s + (run.doneSets[e.id]?.filter(Boolean).length ?? 0), 0)
   const isLast = index === exercises.length - 1
   const restLeft = resting && run.restEndsAt ? Math.ceil((run.restEndsAt - now) / 1000) : 0
@@ -153,14 +155,14 @@ export default function RunWorkoutScreen() {
             {exercise.name}
           </Text>
           <Text tone="muted">
-            {exercise.sets} séries × {exercise.reps} reps · descanso {exercise.restTimeInSeconds}s
+            {exercise.targetSets} séries × {formatRepsRange(exercise)} reps · descanso {exercise.restTimeInSeconds}s
           </Text>
         </View>
 
         <ImagePlaceholder label="demonstração do exercício" />
 
         {resting ? (
-          <Panel tone="featured">
+          <Panel.Container tone="featured">
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
               <Timer size={sizes.icon.md} color={r.restPanel.text} />
               <Text variant="label" color={r.restPanel.text}>
@@ -196,7 +198,7 @@ export default function RunWorkoutScreen() {
               </Pressable>
               <Button label="Pular" variant="glow" onPress={() => update({ restEndsAt: null })} style={{ flex: 1 }} />
             </View>
-          </Panel>
+          </Panel.Container>
         ) : null}
 
         <View style={{ gap: spacing[2] }} accessibilityRole="list">
@@ -209,7 +211,7 @@ export default function RunWorkoutScreen() {
                 onPress={() => toggleSet(i)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: isDone }}
-                accessibilityLabel={`Série ${i + 1}, ${exercise.reps} repetições`}
+                accessibilityLabel={`Série ${i + 1}, ${formatRepsRange(exercise)} repetições`}
                 style={{
                   flexDirection: "row",
                   alignItems: "center",
@@ -240,7 +242,7 @@ export default function RunWorkoutScreen() {
                   Série {i + 1}
                 </Text>
                 <Text variant="label" color={s.text}>
-                  {exercise.reps} reps
+                  {formatRepsRange(exercise)} reps
                 </Text>
               </Pressable>
             )

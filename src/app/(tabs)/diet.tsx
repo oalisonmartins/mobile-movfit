@@ -1,5 +1,5 @@
 import { router } from "expo-router"
-import { PauseCircle, Plus, Salad, SlidersHorizontal } from "lucide-react-native"
+import { Pause, Salad, SlidersHorizontal, UtensilsCrossed } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
@@ -8,10 +8,11 @@ import { ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
-import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
 import { MacroSummary } from "@/components/MacroSummary"
 import { MealCard } from "@/components/MealCard"
-import { DIET_GOAL_LABELS, DIET_TYPE_LABELS } from "@/constants/labels"
+import { Panel } from "@/components/Panel"
+import { DIET_TYPE_LABELS, GOAL_LABELS } from "@/constants/labels"
 import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
 import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
@@ -64,12 +65,12 @@ export default function DietScreen() {
   }
 
   const pref = preference.data
-  const subtitle = `Objetivo: ${DIET_GOAL_LABELS[pref.goal]} · ${pref.mealsPerDay} refeições por dia`
+  const mealsPerDay = `${pref.mealsPerDay} refeições por dia`
 
   if (!diet.data) {
     return (
       <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
-        <PageHeader eyebrow="Dieta" title="Sua dieta" subtitle={subtitle} />
+        <PageHeader eyebrow="Dieta" title="Sua dieta" subtitle={mealsPerDay} />
         <EmptyState
           icon={Salad}
           tone="success"
@@ -87,32 +88,28 @@ export default function DietScreen() {
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
       <PageHeader
-        eyebrow={`Plano ativo: ${activeDiet.name ?? "Minha dieta"}`}
-        title="Dieta"
-        subtitle={subtitle}
+        eyebrow="Dieta"
+        title={activeDiet.name || "Minha dieta"}
+        subtitle={`${GOAL_LABELS[activeDiet.goal]} · ${mealsPerDay}`}
         actions={
           <>
-            <Button
-              label="Desativar"
-              icon={PauseCircle}
-              variant="outline"
-              size="sm"
-              onPress={() => setConfirmOpen(true)}
-            />
-            <Button label="Adicionar alimento" icon={Plus} size="sm" onPress={() => setFood({ open: true })} />
+            <Button label="Desativar" icon={Pause} variant="outline" size="sm" onPress={() => setConfirmOpen(true)} />
+            <Button label="Novo alimento" icon={UtensilsCrossed} size="sm" onPress={() => setFood({ open: true })} />
           </>
         }
       />
 
-      <Panel>
-        <PanelTitle title="Metas diárias" />
+      <Panel.Container>
+        <Panel.Header title="Metas diárias" />
+
         <MacroSummary progress={progress.data} />
+
         <View>
           <KeyValueRow first label="Fibras" value={describe(pickProgress(progress.data, "fibers"))} />
           <KeyValueRow label="Açúcares totais" value={describe(pickProgress(progress.data, "total_sugars"))} />
           <KeyValueRow label="Açúcares adicionados" value={describe(pickProgress(progress.data, "added_sugars"))} />
         </View>
-      </Panel>
+      </Panel.Container>
 
       {activeDiet.meals
         .slice()
@@ -126,8 +123,8 @@ export default function DietScreen() {
           />
         ))}
 
-      <Panel>
-        <PanelTitle
+      <Panel.Container>
+        <Panel.Header
           title="Preferências da dieta"
           action={
             <Button
@@ -145,7 +142,7 @@ export default function DietScreen() {
           <KeyValueRow label="Restrições" value={joinLabels(pref.restrictions)} />
           <KeyValueRow label="Alergias" value={joinLabels(pref.allergies)} />
         </View>
-      </Panel>
+      </Panel.Container>
 
       <FoodSheet
         visible={food.open}

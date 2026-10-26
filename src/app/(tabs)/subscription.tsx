@@ -9,7 +9,8 @@ import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { SegmentedTabs } from "@/components/Input"
-import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { PageHeader, Screen } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
@@ -49,13 +50,9 @@ export default function SubscriptionScreen() {
 
   return (
     <Screen header={<AppTopbar />}>
-      <PageHeader
-        eyebrow="Assinatura"
-        title="Escolha seu plano"
-        subtitle="O cálculo das metas é o mesmo em todos os planos. O Pro desbloqueia o Movfit completo."
-      />
+      <PageHeader eyebrow="Assinatura" title="Escolha seu plano" />
 
-      <Panel>
+      <Panel.Container>
         <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
           <View
             style={{
@@ -77,7 +74,7 @@ export default function SubscriptionScreen() {
           </View>
         </View>
         <Button label="Gerenciar pagamento" icon={CreditCard} variant="outline" onPress={soon} />
-      </Panel>
+      </Panel.Container>
 
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <SegmentedTabs options={[...BILLING]} value={billing} onChange={setBilling} />
@@ -107,12 +104,13 @@ export default function SubscriptionScreen() {
 
       <InfoNote>Você pode cancelar quando quiser e mantém o acesso até o fim do período pago.</InfoNote>
 
-      <Panel>
-        <PanelTitle title="Perguntas frequentes" />
+      <Panel.Container>
+        <Panel.Header title="Perguntas frequentes" />
+
         {FAQ.map((item, i) => (
           <FaqItem key={item.question} question={item.question} answer={item.answer} first={i === 0} />
         ))}
-      </Panel>
+      </Panel.Container>
     </Screen>
   )
 }

@@ -7,14 +7,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Field, Input, SegmentedTabs, SwitchRow, UnitInput } from "@/components/Input"
-import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
+import { Input, SwitchRow, UnitInput } from "@/components/Input"
+import { BackHeader, StickyFooter } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
-import { WORKOUT_GOAL_OPTIONS } from "@/constants/options"
 import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
 import { useTheme } from "@/contexts/theme"
-import type { WorkoutGoal } from "@/enums/workout"
 import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { type DayDraft, type ExerciseDraft } from "@/types/workout-draft"
@@ -27,13 +26,11 @@ export default function NewWorkoutScreen() {
   const preference = useWorkoutPreference()
   const createPlan = useCreateWorkoutPlan()
   const [name, setName] = useState("Meu plano")
-  const [goal, setGoal] = useState<WorkoutGoal>("HYPERTROPHY")
   const [days, setDays] = useState<DayDraft[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   useEffect(() => {
     if (!preference.data || days.length) return
-    setGoal(preference.data.goal)
     setDays(suggestWorkoutPlan(preference.data))
   }, [preference.data, days.length])
 
@@ -76,7 +73,6 @@ export default function NewWorkoutScreen() {
     createPlan.mutate(
       {
         name: name.trim(),
-        goal,
         workoutDays: days.map(d => ({
           weekDay: d.weekDay,
           isRest: d.isRest,
@@ -87,8 +83,9 @@ export default function NewWorkoutScreen() {
             : d.exercises.map((x, order) => ({
                 name: x.name.trim(),
                 order,
-                sets: parseInteger(x.sets),
-                reps: parseInteger(x.reps),
+                targetSets: parseInteger(x.sets),
+                minReps: parseInteger(x.reps),
+                maxReps: parseInteger(x.reps),
                 restTimeInSeconds: parseInteger(x.rest),
               })),
         })),
@@ -128,9 +125,6 @@ export default function NewWorkoutScreen() {
             Ajuste como quiser antes de salvar.
           </InfoNote>
           <Input label="Nome do plano" value={name} onChangeText={setName} error={errors.name} maxLength={60} />
-          <Field label="Objetivo">
-            <SegmentedTabs fullWidth options={WORKOUT_GOAL_OPTIONS} value={goal} onChange={setGoal} />
-          </Field>
           {errors.days ? (
             <Text variant="caption" tone="danger">
               {errors.days}
@@ -138,7 +132,7 @@ export default function NewWorkoutScreen() {
           ) : null}
 
           {days.map((day, i) => (
-            <Panel key={day.weekDay}>
+            <Panel.Container key={day.weekDay}>
               <SwitchRow
                 first
                 label={WEEK_DAY_LABELS[day.weekDay]}
@@ -245,7 +239,7 @@ export default function NewWorkoutScreen() {
                   />
                 </>
               ) : null}
-            </Panel>
+            </Panel.Container>
           ))}
         </ScrollView>
       )}

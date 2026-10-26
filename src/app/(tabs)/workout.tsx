@@ -6,16 +6,17 @@ import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { ExerciseListItem } from "@/components/ExerciseListItem"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { StreakCard } from "@/components/StreakCard"
 import { Text } from "@/components/Text"
 import {
   EXPERIENCE_LEVEL_LABELS,
+  GOAL_LABELS,
   MUSCLE_LABELS,
   SESSIONS_DURATION_LABELS,
   WEEK_DAY_LABELS,
   WEEK_DAY_SHORT_LABELS,
-  WORKOUT_GOAL_LABELS,
 } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
@@ -88,8 +89,8 @@ export default function WorkoutScreen() {
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
       <PageHeader
         eyebrow="Treino"
-        title={p.name}
-        subtitle={`Plano ativo: ${p.name} · Objetivo: ${WORKOUT_GOAL_LABELS[p.goal]}`}
+        title={p.name || "Meu treino"}
+        subtitle={`${GOAL_LABELS[p.goal]}`}
         actions={
           <>
             <Button
@@ -110,8 +111,8 @@ export default function WorkoutScreen() {
         }
       />
 
-      <Panel>
-        <PanelTitle title="Cronograma da semana" />
+      <Panel.Container>
+        <Panel.Header title="Cronograma da semana" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing[2] }}>
           {WEEK_DAYS.map(weekDay => {
             const wd = findWorkoutDay(p, weekDay)
@@ -162,10 +163,10 @@ export default function WorkoutScreen() {
             )
           })}
         </ScrollView>
-      </Panel>
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle
+      <Panel.Container>
+        <Panel.Header
           title={isTraining ? day.name : "Descanso"}
           description={
             isTraining ? `${WEEK_DAY_LABELS[selected]} · ${describeWorkoutDay(day)}` : WEEK_DAY_LABELS[selected]
@@ -190,12 +191,12 @@ export default function WorkoutScreen() {
             title={`${selected === today ? "Hoje é dia de descanso" : "Dia de descanso"}. Seu corpo também treina quando recupera 🔥`}
           />
         )}
-      </Panel>
+      </Panel.Container>
 
       <StreakCard streak={streak} />
 
-      <Panel>
-        <PanelTitle title="Histórico" />
+      <Panel.Container>
+        <Panel.Header title="Histórico" />
         {history.length === 0 ? (
           <EmptyState variant="inline" icon={History} title="Seus treinos concluídos vão aparecer aqui" />
         ) : (
@@ -222,17 +223,16 @@ export default function WorkoutScreen() {
             </View>
           ))
         )}
-      </Panel>
+      </Panel.Container>
 
       {preference.data ? (
-        <Panel>
-          <PanelTitle
+        <Panel.Container>
+          <Panel.Header
             title="Preferências de treino"
             action={<Button label="Editar" variant="ghost" size="sm" onPress={() => router.navigate("/preferences")} />}
           />
           <View>
-            <KeyValueRow first label="Objetivo" value={WORKOUT_GOAL_LABELS[preference.data.goal]} />
-            <KeyValueRow label="Nível" value={EXPERIENCE_LEVEL_LABELS[preference.data.experienceLevel]} />
+            <KeyValueRow first label="Nível" value={EXPERIENCE_LEVEL_LABELS[preference.data.experienceLevel]} />
             <KeyValueRow label="Sessões" value={SESSIONS_DURATION_LABELS[preference.data.sessionsDuration]} />
             <KeyValueRow label="Dias por semana" value={String(preference.data.availableDaysPerWeek)} />
             <KeyValueRow
@@ -243,7 +243,7 @@ export default function WorkoutScreen() {
               )}
             />
           </View>
-        </Panel>
+        </Panel.Container>
       ) : null}
     </Screen>
   )

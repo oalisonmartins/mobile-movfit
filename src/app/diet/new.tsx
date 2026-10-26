@@ -7,14 +7,12 @@ import { toast } from "sonner-native"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
-import { Field, Input, SingleChoice } from "@/components/Input"
-import { BackHeader, Panel, StickyFooter } from "@/components/Layout"
+import { Input } from "@/components/Input"
+import { BackHeader, StickyFooter } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
-import { DIET_GOAL_OPTIONS } from "@/constants/options"
 import { useTheme } from "@/contexts/theme"
-import type { DietGoal } from "@/enums/diet"
 import { useCreateDiet } from "@/hooks/mutations/diet/use-create-diet"
-import { useUpdateDietPreference } from "@/hooks/mutations/diet/use-update-diet-preference"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import type { Food } from "@/types/diet"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
@@ -38,9 +36,7 @@ export default function NewDietScreen() {
   const insets = useSafeAreaInsets()
   const preference = useDietPreference()
   const { mutateAsync: createDiet } = useCreateDiet()
-  const updateDietPreference = useUpdateDietPreference()
   const [name, setName] = useState("")
-  const [goal, setGoal] = useState<DietGoal>()
   const [meals, setMeals] = useState<MealDraft[]>([])
   const [picker, setPicker] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -48,7 +44,6 @@ export default function NewDietScreen() {
 
   useEffect(() => {
     if (!preference.data || meals.length) return
-    setGoal(preference.data.goal)
     setMeals(getDefaultMeals(preference.data.mealsPerDay).map(m => ({ key: newKey(), ...m, foods: [] })))
   }, [preference.data, meals.length])
 
@@ -57,7 +52,6 @@ export default function NewDietScreen() {
 
   const validate = () => {
     const e: Record<string, string> = {}
-    if (!goal) e.goal = "Selecione um objetivo"
     if (!meals.length) e.meals = "Adicione ao menos uma refeição"
     const times = meals.map(m => m.time)
     for (const m of meals) {
@@ -71,7 +65,7 @@ export default function NewDietScreen() {
   }
 
   const submit = async () => {
-    if (!validate() || !goal) {
+    if (!validate()) {
       toast.error("Revise os campos destacados")
       return
     }
@@ -79,12 +73,8 @@ export default function NewDietScreen() {
     setSaving(true)
 
     try {
-      if (preference.data?.generationType !== "MANUAL")
-        await updateDietPreference.mutateAsync({ generationType: "MANUAL" })
-
       await createDiet({
         ...(name.trim() ? { name: name.trim() } : {}),
-        goal,
         meals: meals.map(m => ({
           name: m.name.trim(),
           scheduledTimeInSeconds: parseClockToSeconds(m.time),
@@ -133,13 +123,10 @@ export default function NewDietScreen() {
             onChangeText={setName}
             maxLength={60}
           />
-          <Field label="Objetivo" error={errors.goal}>
-            <SingleChoice options={DIET_GOAL_OPTIONS} value={goal} onChange={setGoal} />
-          </Field>
           <InfoNote>Total planejado: {formatNumber(totalKcal)} kcal por dia.</InfoNote>
 
           {meals.map((meal, index) => (
-            <Panel key={meal.key}>
+            <Panel.Container key={meal.key}>
               <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
                 <Text variant="panelTitle">Refeição {index + 1}</Text>
                 <Pressable
@@ -222,7 +209,7 @@ export default function NewDietScreen() {
                 size="sm"
                 onPress={() => setPicker(meal.key)}
               />
-            </Panel>
+            </Panel.Container>
           ))}
           {errors.meals ? (
             <Text variant="caption" tone="danger">

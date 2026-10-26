@@ -7,7 +7,8 @@ import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { Combobox, Field, Input, SegmentedTabs, Select, SwitchRow } from "@/components/Input"
-import { KeyValueRow, PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { LANGUAGE_OPTIONS } from "@/constants/labels"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { PASSWORD_RULES } from "@/constants/password-rules"
@@ -107,23 +108,23 @@ export default function SettingsScreen() {
 
   return (
     <Screen header={<AppTopbar />}>
-      <PageHeader eyebrow="Configurações" title="Sua conta" subtitle="Dados de acesso, notificações e opções do app." />
+      <PageHeader eyebrow="Sua conta" title="Configurações" />
 
-      <Panel>
-        <PanelTitle title="Conta" />
+      <Panel.Container>
+        <Panel.Header title="Conta" />
         <View>
           <KeyValueRow first label="Nome" value={user.name} />
           <KeyValueRow label="E-mail" value={user.email} />
         </View>
-      </Panel>
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle title="Senha" description="Use uma senha forte, com letras, números e símbolos." />
+      <Panel.Container>
+        <Panel.Header title="Senha" description="Use uma senha forte, com letras, números e símbolos." />
         <Button label="Alterar senha" icon={KeyRound} variant="outline" onPress={() => setPasswordOpen(true)} />
-      </Panel>
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle title="Notificações" />
+      <Panel.Container>
+        <Panel.Header title="Notificações" />
         <View>
           {NOTIFICATION_OPTIONS.map((o, i) => (
             <SwitchRow
@@ -136,10 +137,10 @@ export default function SettingsScreen() {
             />
           ))}
         </View>
-      </Panel>
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle title="Opções do app" />
+      <Panel.Container>
+        <Panel.Header title="Opções do app" />
         <Field label="Tema">
           <SegmentedTabs fullWidth options={[...THEME_OPTIONS]} value={mode} onChange={(v: ThemeMode) => setMode(v)} />
         </Field>
@@ -163,10 +164,10 @@ export default function SettingsScreen() {
           onChange={timezone => setOptions({ ...options, timezone })}
         />
         <Button label="Salvar" icon={Save} onPress={save} loading={updateProfile.isPending} />
-      </Panel>
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle title="Seus dados" />
+      <Panel.Container>
+        <Panel.Header title="Seus dados" />
         <Button
           label="Exportar meus dados"
           icon={Download}
@@ -181,7 +182,7 @@ export default function SettingsScreen() {
         <View style={{ gap: spacing[2] }}>
           <Button label="Excluir conta" icon={Trash2} variant="destructive" onPress={() => setDeleteOpen(true)} />
         </View>
-      </Panel>
+      </Panel.Container>
 
       <PasswordSheet visible={passwordOpen} onClose={() => setPasswordOpen(false)} />
       <ConfirmSheet

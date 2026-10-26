@@ -7,9 +7,10 @@ import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { BarChart, RingChart } from "@/components/Charts"
-import { EmptyState, ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { UnitInput } from "@/components/Input"
-import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { PageHeader, Screen } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { QuickWaterButton } from "@/components/QuickWaterButton"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
@@ -24,12 +25,11 @@ import { formatTime } from "@/utils/dates/format-time"
 import { getLast7DaysRange } from "@/utils/dates/get-last-7-days-range"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { describeHydrationRemaining } from "@/utils/hydration/describe-hydration-remaining"
 import { formatMl } from "@/utils/numbers/format-ml"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { parseInteger } from "@/utils/numbers/parse-integer"
 
-const QUICK = [250, 500, 600, 900]
+const QUICK = [250, 500, 600]
 
 export default function HydrationScreen() {
   const { colors, spacing } = useTheme()
@@ -120,13 +120,9 @@ export default function HydrationScreen() {
       onRefresh={refetch}
       refreshing={hydrationProgress.isRefetching || hydrationLogs.isRefetching}
     >
-      <PageHeader
-        eyebrow="Hidratação"
-        title={`Meta de hoje: ${formatMl(target)}`}
-        subtitle="Calculada a partir do seu peso e da sua rotina de treinos."
-      />
+      <PageHeader eyebrow="Hidratação" title={"Hidratação diária"} />
 
-      <Panel style={{ alignItems: "center" }}>
+      <Panel.Container style={{ alignItems: "center" }}>
         <RingChart size="large" progress={percent} color={colors.water.ring} trackColor={colors.water.ringTrack}>
           <Text variant="display" color={colors.progress.ring.text}>
             {Math.round(percent * 100)}%
@@ -143,12 +139,15 @@ export default function HydrationScreen() {
         </View>
 
         <Button label="Outro valor" icon={GlassWater} variant="outline" fullWidth onPress={() => setCustomOpen(true)} />
-      </Panel>
+      </Panel.Container>
 
-      <InfoNote>{describeHydrationRemaining(consumed, target)}</InfoNote>
+      <Panel.Container>
+        <Panel.Header title="Últimos 7 dias" description={`Linha de meta: ${formatMl(target)}`} />
+        <BarChart name="Consumo" data={chart} goal={target} formatValue={formatMl} />
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle
+      <Panel.Container>
+        <Panel.Header
           title="Histórico do dia"
           description={`${entries.length} registro${entries.length === 1 ? "" : "s"}`}
         />
@@ -159,12 +158,7 @@ export default function HydrationScreen() {
             <HistoryRow key={entry.id} entry={entry} first={i === 0} onRemove={() => remove(entry)} />
           ))
         )}
-      </Panel>
-
-      <Panel>
-        <PanelTitle title="Últimos 7 dias" description={`Linha de meta: ${formatMl(target)}`} />
-        <BarChart name="Consumo" data={chart} goal={target} formatValue={formatMl} />
-      </Panel>
+      </Panel.Container>
 
       <CustomAmountSheet
         visible={customOpen}
