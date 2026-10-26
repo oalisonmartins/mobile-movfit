@@ -1,15 +1,15 @@
 import { LinearGradient } from "expo-linear-gradient"
-import { CircleCheck, Info, RefreshCw, TriangleAlert } from "lucide-react-native"
+import { CircleCheck, Info, type LucideIcon, RefreshCw, TriangleAlert } from "lucide-react-native"
 import { type ReactNode, useEffect, useRef } from "react"
 import { Animated, type DimensionValue, Easing, type StyleProp, View, type ViewStyle } from "react-native"
 import type { ToneName } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { Button } from "./Button"
-import { type IconComponent, Text } from "./Text"
+import { Text } from "./Text"
 
 export type Tone = ToneName
 
-export function Badge({ label, tone = "neutral", icon: Icon }: { label: string; tone?: Tone; icon?: IconComponent }) {
+export function Badge({ label, tone = "neutral", icon: Icon }: { label: string; tone?: Tone; icon?: LucideIcon }) {
   const { colors, radii, fonts } = useTheme()
   const t = colors.badge[tone]
   return (
@@ -40,7 +40,7 @@ export function InfoNote({
 }: {
   tone?: "info" | "warning" | "success"
   children: ReactNode
-  icon?: IconComponent
+  icon?: LucideIcon
 }) {
   const { colors, spacing, radii, sizes } = useTheme()
   const t = colors.infoNote[tone]
@@ -73,7 +73,7 @@ export function EmptyState({
   tone = "brand",
 }: {
   variant?: "hero" | "inline"
-  icon: IconComponent
+  icon: LucideIcon
   title: string
   description?: string
   actionLabel?: string

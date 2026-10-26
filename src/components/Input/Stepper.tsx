@@ -1,10 +1,10 @@
-import { Minus, Plus } from "lucide-react-native"
+import { type LucideIcon, Minus, Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, TextInput, View } from "react-native"
 import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { clamp } from "@/utils/numbers/clamp"
 import { parseInteger } from "@/utils/numbers/parse-integer"
-import { IconComponent, Text } from "../Text"
+import { Text } from "../Text"
 import { Field } from "./Field"
 
 type StepperProps = {
@@ -18,7 +18,7 @@ type StepperProps = {
 }
 
 type StepperButtonProps = {
-  icon: IconComponent
+  icon: LucideIcon
   accessibilityLabel: string
   onPress: () => void
 }

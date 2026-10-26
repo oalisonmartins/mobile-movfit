@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react-native"
-import { Ref, useState } from "react"
+import { type ComponentProps, useState } from "react"
 import { StyleSheet, TextInput, TextInputProps, View } from "react-native"
 import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
@@ -7,7 +7,7 @@ import { Text } from "../Text"
 import { Field } from "./Field"
 
 export type InputProps = TextInputProps & {
-  ref?: Ref<TextInput>
+  ref?: ComponentProps<typeof TextInput>["ref"]
   label?: string
   hint?: string
   error?: string

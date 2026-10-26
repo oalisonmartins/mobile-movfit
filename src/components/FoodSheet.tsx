@@ -148,10 +148,10 @@ export function FoodSheet({
             ListHeaderComponent={
               search.isFetching ? (
                 <ActivityIndicator color={colors.status.activityIndicator} style={{ marginVertical: spacing[2] }} />
-              ) : null
+              ) : undefined
             }
             ListEmptyComponent={
-              search.isPending ? null : (
+              search.isPending ? undefined : (
                 <EmptyState
                   variant="inline"
                   icon={SearchX}

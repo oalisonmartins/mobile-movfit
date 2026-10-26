@@ -116,7 +116,6 @@ export default function SignupScreen() {
               onChangeText={field.onChange}
               onBlur={field.onBlur}
               aria-disabled={field.disabled}
-              onSubmitEditing={e => e.target.blur()}
             />
           )}
         />

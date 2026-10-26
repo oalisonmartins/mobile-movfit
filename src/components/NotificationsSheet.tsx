@@ -1,4 +1,4 @@
-import { BellOff, Droplet, Dumbbell, Scale } from "lucide-react-native"
+import { BellOff, Droplet, Dumbbell, type LucideIcon, Scale } from "lucide-react-native"
 import { View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { useNotificationsStore } from "@/stores/notifications"
@@ -7,9 +7,9 @@ import { formatRelativeTime } from "@/utils/dates/format-relative-time"
 import { BottomSheet } from "./BottomSheet"
 import { Button } from "./Button"
 import { EmptyState } from "./Feedback"
-import { type IconComponent, Text } from "./Text"
+import { Text } from "./Text"
 
-const ICONS: Record<AppNotification["type"], IconComponent> = { weight: Scale, water: Droplet, workout: Dumbbell }
+const ICONS: Record<AppNotification["type"], LucideIcon> = { weight: Scale, water: Droplet, workout: Dumbbell }
 
 export function NotificationsSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { colors, radii, spacing, sizes } = useTheme()

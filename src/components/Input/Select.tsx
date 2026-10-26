@@ -1,11 +1,11 @@
-import { Check, ChevronDown, ChevronsUpDown, Search } from "lucide-react-native"
+import { Check, ChevronDown, ChevronsUpDown, type LucideIcon, Search } from "lucide-react-native"
 import { useState } from "react"
 import { FlatList, Pressable, StyleSheet, View } from "react-native"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { normalizeText } from "@/utils/normalize-text"
 import { BottomSheet } from "../BottomSheet"
-import { IconComponent, Text } from "../Text"
+import { Text } from "../Text"
 import { Field } from "./Field"
 import { Input } from "./Input"
 import { Option } from "./types"
@@ -17,7 +17,7 @@ export type SelectProps<T extends string> = {
   onChange: (value: T) => void
   placeholder?: string
   searchable?: boolean
-  icon?: IconComponent
+  icon?: LucideIcon
   sheetTitle?: string
   error?: string
 }

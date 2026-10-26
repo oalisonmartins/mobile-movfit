@@ -1,8 +1,8 @@
 import { LinearGradient } from "expo-linear-gradient"
+import type { LucideIcon } from "lucide-react-native"
 import { ActivityIndicator, Pressable, type StyleProp, View, type ViewStyle } from "react-native"
-
 import { useTheme } from "@/contexts/theme"
-import { type IconComponent, Text } from "./Text"
+import { Text } from "./Text"
 
 export type ButtonVariant = "primary" | "outline" | "ghost" | "destructive" | "glow" | "success"
 export type ButtonSize = "sm" | "default" | "lg"
@@ -12,8 +12,8 @@ export interface ButtonProps {
   onPress?: () => void
   variant?: ButtonVariant
   size?: ButtonSize
-  icon?: IconComponent
-  iconRight?: IconComponent
+  icon?: LucideIcon
+  iconRight?: LucideIcon
   loading?: boolean
   disabled?: boolean
   fullWidth?: boolean
@@ -156,7 +156,7 @@ export function IconButton({
   tone = "card",
   iconColor,
 }: {
-  icon: IconComponent
+  icon: LucideIcon
   onPress?: () => void
   accessibilityLabel: string
   badge?: number
