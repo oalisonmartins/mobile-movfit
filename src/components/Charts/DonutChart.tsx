@@ -29,16 +29,18 @@ export const DonutChart = ({ data, accessibilityLabel, children }: DonutChartPro
           series: [
             {
               type: "pie",
-              // Folga no raio externo: com 100% as bordas arredondadas são cortadas pelo viewport do SVG.
-              radius: ["68%", "96%"],
+              radius: ["72%", "95%"],
               silent: true,
               padAngle: 2,
               avoidLabelOverlap: false,
               label: { show: false },
               labelLine: { show: false },
-              itemStyle: { borderRadius: 4 },
-              emptyCircleStyle: { color: colors.progress.ring.track },
-              // Sem fatias zeradas: com soma zero o ECharts dividiria o círculo em partes iguais.
+              itemStyle: {
+                borderRadius: 4,
+              },
+              emptyCircleStyle: {
+                color: colors.progress.ring.track,
+              },
               data: data
                 .filter(slice => slice.value > 0)
                 .map(slice => ({ name: slice.name, value: slice.value, itemStyle: { color: slice.color } })),

@@ -1,32 +1,27 @@
 import { router } from "expo-router"
-import { Flame, Moon, Play, Plus, Scale, Utensils } from "lucide-react-native"
+import { Flame, Moon, Play, Utensils } from "lucide-react-native"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { AreaChart, RingChart } from "@/components/Charts"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { PageHeader, Panel, PanelTitle, Screen } from "@/components/Layout"
+import { DashboardErrorIndicator } from "@/components/dashboard/ErrorIndicator"
+import { DashboardHeader } from "@/components/dashboard/Header"
+import { DashboardSkeleton } from "@/components/dashboard/Skeleton"
+import { EmptyState } from "@/components/Feedback"
+import { Screen } from "@/components/Layout"
 import { MacroSummary } from "@/components/MacroSummary"
+import { Panel } from "@/components/Panel"
 import { QuickWaterButton } from "@/components/QuickWaterButton"
-import { StatCard } from "@/components/StatCard"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { useTheme } from "@/contexts/theme"
-import { pickProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDashboard } from "@/hooks/use-dashboard"
-import { capitalize } from "@/utils/capitalize"
 import { formatApiDate } from "@/utils/dates/format-api-date"
-import { formatAsFullDate } from "@/utils/dates/format-as-full-date"
-import { getGreetingByHour } from "@/utils/dates/get-greeting-by-hour"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { getFirstName } from "@/utils/get-first-name"
-import { describeHydrationRemaining } from "@/utils/hydration/describe-hydration-remaining"
 import { formatKg } from "@/utils/numbers/format-kg"
 import { formatMl } from "@/utils/numbers/format-ml"
 import { formatNumber } from "@/utils/numbers/format-number"
-import { formatSigned } from "@/utils/numbers/format-signed"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
 
@@ -37,52 +32,28 @@ export default function DashboardScreen() {
 
   const {
     queries,
-    addWater: { mutate: addWater },
+    addWater: { mutateAsync: addWater },
     refetchAll,
     isError,
     isPending,
     isRefetching,
   } = useDashboard()
 
-  const header = (
-    <PageHeader
-      eyebrow={capitalize(formatAsFullDate(nowInTimezone(), me.profile.locale))}
-      title={`${getGreetingByHour()}, ${getFirstName(me.name ?? "")} 👋`}
-      subtitle="Aqui está o seu dia — treino, dieta, água e peso, tudo num lugar."
-      actions={
-        <>
-          <Button
-            label="Registrar peso"
-            icon={Scale}
-            variant="outline"
-            size="sm"
-            onPress={() => router.navigate("/weight")}
-          />
-          <Button label="Registrar refeição" icon={Plus} size="sm" onPress={() => router.navigate("/diet")} />
-        </>
-      }
-    />
-  )
-
   if (isPending) {
-    return (
-      <Screen header={<AppTopbar />}>
-        <ScreenSkeleton cards={4} />
-      </Screen>
-    )
+    return <DashboardSkeleton />
   }
 
   if (isError) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={isRefetching}>
-        {header}
-        <ErrorState message={isError.error?.message} onRetry={refetchAll} />
-      </Screen>
+      <DashboardErrorIndicator
+        refetchFn={refetchAll}
+        errorMessage={isError.error.message}
+        isRefetching={isRefetching}
+        userLocale={me.profile.locale}
+        userName={me.name}
+      />
     )
   }
-
-  const kcal = pickProgress(queries.nutrition.data, "calories")
-  const protein = pickProgress(queries.nutrition.data, "proteins")
 
   const consumedMl = queries.water.data?.totalConsumed.inMl ?? 0
   const targetMl = queries.water.data?.targetConsumptionInMl ?? 0
@@ -92,58 +63,36 @@ export default function DashboardScreen() {
 
   const workoutDay = findWorkoutDay(queries.plan.data)
 
-  const add = (ml: number) => {
-    return addWater(
-      { amountInMl: ml },
-      {
-        onSuccess: () => toast.success(`${formatMl(ml)} registrados`),
-        onError: error => toast.error(error.message),
-      },
-    )
+  const drinkWater = async (amountInMl: number) => {
+    try {
+      await addWater({ amountInMl })
+      toast.success(`${formatMl(amountInMl)} registrados`)
+    } catch (error) {
+      toast.error((error as Error).message)
+    }
   }
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={isRefetching}>
-      {header}
+      <DashboardHeader locale={me.profile.locale} userName={me.name} />
 
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[3] }}>
-        <StatCard
-          label="Calorias"
-          value={formatNumber(kcal?.consumed ?? 0)}
-          unit="kcal"
-          sub={kcal ? `de ${formatNumber(kcal.target)} kcal` : undefined}
+      <Panel.Container>
+        <Panel.Header
+          title="Macros de hoje"
+          action={
+            <Button label="Dieta" icon={Utensils} variant="ghost" size="sm" onPress={() => router.navigate("/diet")} />
+          }
         />
-        <StatCard
-          label="Proteínas"
-          value={formatNumber(protein?.consumed ?? 0)}
-          unit="g"
-          sub={protein ? `de ${formatNumber(protein.target)} g` : undefined}
-        />
-        <StatCard
-          label="Água"
-          value={formatNumber(consumedMl)}
-          unit="ml"
-          sub={`de ${formatMl(targetMl)}`}
-          spark={(queries.waterLogs.data ?? []).map(l => l.totalConsumedInMl)}
-          sparkColor={colors.statCard.spark.water}
-        />
-        <StatCard
-          label="Peso"
-          value={summary ? formatNumber(summary.currentWeightInKg, 1) : "—"}
-          unit="kg"
-          sub={summary ? "últimos 30 dias" : "Registre seu peso"}
-          delta={summary && summary.differenceInKg !== 0 ? formatSigned(summary.differenceInKg, "kg") : undefined}
-          deltaDirection={summary && summary.differenceInKg > 0 ? "up" : "down"}
-          spark={history.map(h => h.weightInKg)}
-          sparkColor={colors.statCard.spark.weight}
-        />
-      </View>
 
-      {queries.plan.data ? (
-        <Panel tone="featured">
+        <MacroSummary progress={queries.nutrition.data} />
+      </Panel.Container>
+
+      {queries.plan.data && (
+        <Panel.Container tone="featured">
           <Text variant="eyebrow" color={colors.panel.featured.accent}>
             Treino de hoje
           </Text>
+
           {workoutDay && !workoutDay.isRest ? (
             <>
               <View style={{ gap: spacing[1] }}>
@@ -174,11 +123,11 @@ export default function DashboardScreen() {
               </View>
             </View>
           )}
-        </Panel>
-      ) : null}
+        </Panel.Container>
+      )}
 
-      <Panel>
-        <PanelTitle
+      <Panel.Container>
+        <Panel.Header
           title="Hidratação"
           description={targetMl ? `Meta calculada: ${formatMl(targetMl)}` : undefined}
           action={<Button label="Ver" variant="ghost" size="sm" onPress={() => router.navigate("/hydration")} />}
@@ -195,29 +144,17 @@ export default function DashboardScreen() {
                 / {formatMl(targetMl)}
               </Text>
             </Text>
+
             <View style={{ flexDirection: "row", gap: spacing[2] }}>
-              <QuickWaterButton label="+250 ml" onPress={() => add(250)} />
-              <QuickWaterButton label="+500 ml" onPress={() => add(500)} />
+              <QuickWaterButton label="+250 ml" onPress={() => drinkWater(250)} />
+              <QuickWaterButton label="+500 ml" onPress={() => drinkWater(500)} />
             </View>
           </View>
         </View>
-        <Text variant="caption" tone="muted">
-          {describeHydrationRemaining(consumedMl, targetMl)}
-        </Text>
-      </Panel>
+      </Panel.Container>
 
-      <Panel>
-        <PanelTitle
-          title="Macros de hoje"
-          action={
-            <Button label="Dieta" icon={Utensils} variant="ghost" size="sm" onPress={() => router.navigate("/diet")} />
-          }
-        />
-        <MacroSummary progress={queries.nutrition.data} />
-      </Panel>
-
-      <Panel>
-        <PanelTitle
+      <Panel.Container>
+        <Panel.Header
           title="Peso"
           description={summary ? `Atual: ${formatKg(summary.currentWeightInKg)}` : undefined}
           action={<Button label="Ver" variant="ghost" size="sm" onPress={() => router.navigate("/weight")} />}
@@ -232,7 +169,7 @@ export default function DashboardScreen() {
         ) : (
           <EmptyState variant="inline" icon={Flame} title="Registre seu peso por alguns dias para ver a evolução." />
         )}
-      </Panel>
+      </Panel.Container>
     </Screen>
   )
 }
