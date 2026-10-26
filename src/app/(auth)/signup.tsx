@@ -142,16 +142,18 @@ export default function SignupScreen() {
 
 function PasswordRules({ password, onLayout }: { password: string; onLayout: ViewProps["onLayout"] }) {
   const { colors, radii, spacing, sizes } = useTheme()
-  const r = colors.auth.passwordRule
+  const ruleColors = colors.auth.passwordRule
+
   return (
     <View
       onLayout={onLayout}
       accessibilityLabel="Requisitos da senha"
-      style={{ backgroundColor: r.background, borderRadius: radii.lg, padding: spacing[3], gap: spacing[1.5] }}
+      style={{ backgroundColor: ruleColors.background, borderRadius: radii.lg, padding: spacing[3], gap: spacing[1.5] }}
     >
       {PASSWORD_RULES.map(rule => {
         const ok = rule.test(password)
         const Icon = ok ? Check : Circle
+
         return (
           <View
             key={rule.id}
@@ -159,8 +161,13 @@ function PasswordRules({ password, onLayout }: { password: string; onLayout: Vie
             accessibilityLabel={`${rule.label}: ${ok ? "atendido" : "pendente"}`}
             style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}
           >
-            <Icon size={sizes.icon.xs} color={ok ? r.okIcon : r.pendingIcon} strokeWidth={ok ? 3 : 2} />
-            <Text variant="caption" color={ok ? r.ok : r.pending}>
+            <Icon
+              size={sizes.icon.xs}
+              color={ok ? ruleColors.okIcon : ruleColors.pendingIcon}
+              strokeWidth={ok ? 3 : 2}
+            />
+
+            <Text variant="caption" color={ok ? ruleColors.ok : ruleColors.pending}>
               {rule.label}
             </Text>
           </View>

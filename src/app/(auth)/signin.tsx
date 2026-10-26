@@ -81,7 +81,6 @@ export default function LoginScreen() {
               onChangeText={field.onChange}
               onBlur={field.onBlur}
               aria-disabled={field.disabled}
-              onSubmitEditing={e => e.target.blur()}
             />
           )}
         />
