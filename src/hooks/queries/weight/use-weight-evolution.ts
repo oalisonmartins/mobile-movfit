@@ -15,7 +15,7 @@ export const useWeightEvolution = (from?: string, to?: string) => {
       try {
         const {
           data: { weightEvolution },
-        } = await protectedApi.get<ApiResponse>("/me/weight-logs/evolution", {
+        } = await protectedApi.get<ApiResponse>("/weight-logs/me/evolution", {
           params: { from, to },
         })
 

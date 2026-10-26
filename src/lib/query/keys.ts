@@ -20,12 +20,12 @@ export const keys = {
     streak: () => [...keys.workouts.all(), "streak"] as const,
     preference: () => [...keys.workouts.all(), "preference"] as const,
   },
-  measures: {
-    all: () => ["measures"] as const,
-    latest: () => [...keys.measures.all(), "latest"] as const,
-    suggested: () => [...keys.measures.all(), "suggested"] as const,
-    evolution: (muscles: string[], from: string = "") =>
-      [...keys.measures.all(), "evolution", ...muscles, from] as const,
+  bodyMeasurements: {
+    all: () => ["body-measurements"] as const,
+    latest: () => [...keys.bodyMeasurements.all(), "latest"] as const,
+    suggested: () => [...keys.bodyMeasurements.all(), "suggested"] as const,
+    evolution: (sites: string[], from: string = "") =>
+      [...keys.bodyMeasurements.all(), "evolution", ...sites, from] as const,
   },
   weights: {
     all: () => ["weights"] as const,

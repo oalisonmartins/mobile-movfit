@@ -8,14 +8,14 @@ interface ApiResponse {
   bodyMeasurementLog: BodyMeasurementLog
 }
 
-export const useLatestMeasurement = () => {
+export const useLatestBodyMeasurementLog = () => {
   return useQuery({
-    queryKey: keys.measures.latest(),
+    queryKey: keys.bodyMeasurements.latest(),
     queryFn: async () => {
       try {
         const {
           data: { bodyMeasurementLog },
-        } = await protectedApi.get<ApiResponse>("/me/body-measurement-logs/latest")
+        } = await protectedApi.get<ApiResponse>("/body-measurements/logs/me/latest")
 
         return bodyMeasurementLog
       } catch (err) {

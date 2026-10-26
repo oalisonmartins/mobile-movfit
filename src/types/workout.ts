@@ -1,4 +1,5 @@
-import { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay, WorkoutGoal } from "@/enums/workout"
+import { Goal } from "@/enums/profile"
+import { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay } from "@/enums/workout"
 
 export interface WorkoutPreference {
   id: string
@@ -7,7 +8,6 @@ export interface WorkoutPreference {
   emphasizedMuscles: EmphasizedMuscle[]
   availableDaysPerWeek: number
   availableTimePerDayInSeconds: number
-  goal: WorkoutGoal
 }
 
 export interface CreateWorkoutPreferenceInput {
@@ -15,7 +15,6 @@ export interface CreateWorkoutPreferenceInput {
   availableTimePerDayInSeconds: number
   emphasizedMuscles?: EmphasizedMuscle[]
   experienceLevel: ExperienceLevel
-  goal: WorkoutGoal
   sessionsDuration: SessionsDuration
 }
 
@@ -23,9 +22,14 @@ export interface WorkoutExercise {
   id: string
   name: string
   order: number
-  reps: number
-  sets: number
+  primaryMuscle: EmphasizedMuscle | null
+  isBodyweight: boolean
+  targetSets: number
+  minReps: number
+  maxReps: number
+  targetRepsInReserve: number
   restTimeInSeconds: number
+  weightIncrementInKg: number
 }
 
 export interface WorkoutDay {
@@ -41,9 +45,7 @@ export interface WorkoutDay {
 export interface WorkoutPlan {
   id: string
   name: string
-  goal: WorkoutGoal
-  createdAt: string
-  updatedAt: string
+  goal: Goal
   workoutDays: WorkoutDay[]
 }
 

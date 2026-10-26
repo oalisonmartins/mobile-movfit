@@ -6,12 +6,12 @@ import { SuggestedMuscles } from "@/types/body-measurement"
 
 export const useSuggestedMuscles = () => {
   return useQuery({
-    queryKey: keys.measures.suggested(),
+    queryKey: keys.bodyMeasurements.suggested(),
     queryFn: async () => {
       try {
-        const { data: suggestedMuscles } = await protectedApi.get<SuggestedMuscles>(
-          "/me/body-measurements/suggested-muscles",
-        )
+        const {
+          data: { suggestedMuscles },
+        } = await protectedApi.get<SuggestedMuscles>("/body-measurements/me/suggested-muscles")
 
         return suggestedMuscles
       } catch (err) {

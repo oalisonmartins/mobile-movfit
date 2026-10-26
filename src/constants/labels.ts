@@ -1,7 +1,8 @@
 import { minutesToSeconds } from "date-fns"
-import type { DietGoal, DietType } from "@/enums/diet"
-import { ActivityLevel, BiologicalSex, UnitSystem } from "@/enums/profile"
-import type { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay, WorkoutGoal } from "@/enums/workout"
+import type { BodyMeasurementSite } from "@/enums/body-measurement"
+import type { DietType } from "@/enums/diet"
+import { ActivityLevel, BiologicalSex, Goal, UnitSystem } from "@/enums/profile"
+import type { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay } from "@/enums/workout"
 
 export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = {
   MALE: "Masculino",
@@ -29,17 +30,17 @@ export const UNIT_SYSTEM_LABELS: Record<UnitSystem, string> = {
   IMPERIAL: "Imperial (lb, in, fl oz)",
 }
 
-export const DIET_GOAL_LABELS: Record<DietGoal, string> = {
-  BULKING: "Bulking",
-  CUTTING: "Cutting",
-  WEIGHT_LOSS: "Emagrecimento",
+export const GOAL_LABELS: Record<Goal, string> = {
+  LOSE_FAT: "Perder gordura",
+  GAIN_MUSCLE: "Ganhar massa muscular",
+  RECOMPOSITION: "Recomposição corporal",
   MAINTENANCE: "Manutenção",
 }
 
-export const DIET_GOAL_DESCRIPTIONS: Record<DietGoal, string> = {
-  BULKING: "Ganhar massa com superávit calórico controlado.",
-  CUTTING: "Perder gordura preservando músculo.",
-  WEIGHT_LOSS: "Reduzir o peso total com déficit moderado.",
+export const GOAL_DESCRIPTIONS: Record<Goal, string> = {
+  LOSE_FAT: "Reduzir gordura com déficit calórico, preservando músculo.",
+  GAIN_MUSCLE: "Ganhar massa com superávit calórico controlado.",
+  RECOMPOSITION: "Perder gordura e ganhar músculo ao mesmo tempo.",
   MAINTENANCE: "Manter o peso atual e a composição corporal.",
 }
 
@@ -51,12 +52,6 @@ export const DIET_TYPE_LABELS: Record<DietType, string> = {
   KETO: "Keto",
   LOW_CARB: "Low carb",
   MEDITERRANEAN: "Mediterrânea",
-}
-
-export const WORKOUT_GOAL_LABELS: Record<WorkoutGoal, string> = {
-  HYPERTROPHY: "Hipertrofia",
-  CUTTING: "Cutting",
-  FAT_LOSS: "Emagrecimento",
 }
 
 export const EXPERIENCE_LEVEL_LABELS: Record<ExperienceLevel, string> = {
@@ -90,6 +85,14 @@ export const MUSCLE_LABELS: Record<EmphasizedMuscle, string> = {
   HAMSTRINGS: "Posterior",
   CALVES: "Panturrilhas",
   LOWER_BACK: "Lombar",
+}
+
+export const BODY_MEASUREMENT_SITE_LABELS: Record<BodyMeasurementSite, string> = {
+  ...MUSCLE_LABELS,
+  NECK: "Pescoço",
+  ABDOMEN: "Abdômen",
+  WAIST: "Cintura",
+  HIPS: "Quadril",
 }
 
 export const WEEK_DAY_LABELS: Record<WeekDay, string> = {

@@ -1,10 +1,11 @@
-import { DietGoal, DietType, GenerationType } from "@/enums/diet"
+import { DietType } from "@/enums/diet"
 import { FoodSource } from "@/enums/food"
+import { Goal } from "@/enums/profile"
 
 export type Diet = {
   id: string
   name: string | null
-  goal: DietGoal
+  goal: Goal
   isActive: boolean
   macros: {
     totalCalories: number
@@ -23,12 +24,10 @@ export type ActiveDiet = Diet & {
 
 export type DietPreference = {
   id: string
-  goal: DietGoal
   allergies: string[]
   dietType: DietType
   mealsPerDay: number
   restrictions: string[]
-  generationType: GenerationType
 }
 
 export type DietMealFood = {
@@ -68,8 +67,6 @@ export type DietMeal = {
 
 export interface CreateDietPreferenceInput {
   dietType: DietType
-  generationType: GenerationType
-  goal: DietGoal
   mealsPerDay: number
   restrictions?: string[]
   allergies?: string[]

@@ -1,6 +1,7 @@
 import { View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import type { WorkoutExercise } from "@/types/workout"
+import { formatRepsRange } from "@/utils/workouts/format-reps-range"
 import { Text } from "./Text"
 
 export function ExerciseListItem({
@@ -17,7 +18,7 @@ export function ExerciseListItem({
   return (
     <View
       accessible
-      accessibilityLabel={`${exercise.name}: ${exercise.sets} séries de ${exercise.reps} repetições, descanso de ${exercise.restTimeInSeconds} segundos`}
+      accessibilityLabel={`${exercise.name}: ${exercise.targetSets} séries de ${formatRepsRange(exercise)} repetições, descanso de ${exercise.restTimeInSeconds} segundos`}
       style={{
         flexDirection: "row",
         alignItems: "center",
@@ -46,7 +47,7 @@ export function ExerciseListItem({
           {exercise.name}
         </Text>
         <Text variant="caption" color={e.meta}>
-          {exercise.sets} × {exercise.reps} · descanso {exercise.restTimeInSeconds}s
+          {exercise.targetSets} × {formatRepsRange(exercise)} · descanso {exercise.restTimeInSeconds}s
         </Text>
       </View>
     </View>

@@ -1,8 +1,9 @@
-import { EmphasizedMuscle } from "@/enums/workout"
+import type { BodyMeasurementSite } from "@/enums/body-measurement"
+import type { EmphasizedMuscle } from "@/enums/workout"
 
 export interface BodyMeasurement {
   id: string
-  muscle: EmphasizedMuscle
+  site: BodyMeasurementSite
   valueInCm: number
 }
 
@@ -16,16 +17,19 @@ export interface BodyMeasurementLog {
 
 export interface CreateBodyMeasurementLogInput {
   date?: string
-  measurements?: { muscle: EmphasizedMuscle; valueInCm: number }[]
+  measurements?: {
+    site: BodyMeasurementSite
+    valueInCm: number
+  }[]
 }
 
 export interface SuggestedMuscles {
   suggestedMuscles: EmphasizedMuscle[]
-  availableMuscles: EmphasizedMuscle[]
+  availableSites: BodyMeasurementSite[]
 }
 
-export interface MuscleEvolution {
-  muscle: EmphasizedMuscle
+export interface BodyMeasurementSiteEvolution {
+  site: BodyMeasurementSite
   totalMeasurements: number
   summary: {
     initialValueInCm: number
@@ -33,10 +37,14 @@ export interface MuscleEvolution {
     differenceInCm: number
     differenceInPercentage: number
   } | null
-  history: { id: string; date: string; valueInCm: number }[]
+  history: {
+    id: string
+    date: string
+    valueInCm: number
+  }[]
 }
 
-export interface BodyMeasurementEvolution {
-  totalMuscles: number
-  muscles: MuscleEvolution[]
+export interface BodyMeasurementsEvolution {
+  totalSites: number
+  sites: BodyMeasurementSiteEvolution[]
 }

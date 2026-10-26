@@ -15,7 +15,7 @@ export const useWorkoutPreference = () => {
       try {
         const {
           data: { workoutPreference },
-        } = await protectedApi.get<ApiResponse>("/me/workout-preference")
+        } = await protectedApi.get<ApiResponse>("/workouts/preferences/me")
 
         return workoutPreference
       } catch (err) {

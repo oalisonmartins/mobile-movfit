@@ -15,13 +15,13 @@ export const useCreateMeasurement = () => {
       try {
         const {
           data: { bodyMeasurementLog },
-        } = await protectedApi.post<ApiResponse>("/body-measurement-logs", input)
+        } = await protectedApi.post<ApiResponse>("/body-measurements/logs", input)
 
         return bodyMeasurementLog
       } catch (err) {
         throw toApiError(err)
       }
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.measures.all() }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: keys.bodyMeasurements.all() }),
   })
 }

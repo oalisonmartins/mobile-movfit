@@ -15,7 +15,7 @@ export const useActiveWorkoutPlan = () => {
       try {
         const {
           data: { workoutPlan },
-        } = await protectedApi.get<ApiResponse>("/workout-plans/active")
+        } = await protectedApi.get<ApiResponse>("/workouts/plans/me/active")
 
         return workoutPlan
       } catch (err) {
