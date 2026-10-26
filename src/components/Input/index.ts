@@ -1,3 +1,4 @@
+export { ChipGroup } from "./ChipGroup"
 export { ChipToggle } from "./ChipToggle"
 export { ChoiceCard } from "./ChoiceCard"
 export { Combobox } from "./Combobox"

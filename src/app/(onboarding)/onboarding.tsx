@@ -1,40 +1,38 @@
 import { useRef, useState } from "react"
-import { ScrollView, View } from "react-native"
+import { ScrollView, type ScrollViewInstance, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
 import { Button } from "@/components/Button"
 import { StickyFooter } from "@/components/Layout"
 import { Logo } from "@/components/Logo"
-import {
-  dietSchema,
-  type Errors,
-  initialDraft,
-  measuresSchema,
-  profileSchema,
-  toPayload,
-  validate,
-  workoutSchema,
-} from "@/components/onboarding/draft"
+import { type Errors, initialDraft, toPayload, validate } from "@/components/onboarding/draft"
 import { WIZARD_STEPS, WizardProgress } from "@/components/onboarding/Progress"
-import { ReadyStep } from "@/components/onboarding/Ready"
-import {
-  DietStep,
-  MeasuresStep,
-  ProfileStep,
-  StepHeader,
-  SummaryStep,
-  WorkoutStep,
-} from "@/components/onboarding/Steps"
+import { Steps } from "@/components/onboarding/Steps"
 import { Text } from "@/components/Text"
 import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
 import { useCompleteOnboarding } from "@/hooks/mutations/onboarding/use-complete-onboarding"
 import { useFinishOnboarding } from "@/hooks/mutations/onboarding/use-finish-onboarding"
+import {
+  bodyMeasurementsSchema,
+  dietPreferenceSchema,
+  profileSchema,
+  workoutPreferenceSchema,
+} from "@/schemas/onboarding"
 
 const COPY = [
-  { title: "Sobre você", description: "Esses dados são a base de todo cálculo do app." },
-  { title: "Seu objetivo com a dieta", description: "É o que define quantas calorias você recebe por dia." },
-  { title: "Seu treino", description: "Usamos isso pra montar o cronograma e ajustar sua meta de água." },
+  {
+    title: "Sobre você",
+    description: "Esses dados são a base de todo cálculo do app.",
+  },
+  {
+    title: "Sua alimentação",
+    description: "Usamos isso pra montar refeições que respeitam seu estilo, restrições e alergias.",
+  },
+  {
+    title: "Seu treino",
+    description: "Usamos isso pra montar o cronograma e ajustar sua meta de água.",
+  },
   {
     title: "Suas medidas",
     description:
@@ -56,52 +54,63 @@ export default function OnboardingScreen() {
   const { colors, sizes, spacing } = useTheme()
   const { signout } = useAuth()
 
-  const insets = useSafeAreaInsets()
-  const scroll = useRef<ScrollView>(null)
-
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState(initialDraft)
   const [errors, setErrors] = useState<Errors>({})
 
-  const complete = useCompleteOnboarding()
-  const finish = useFinishOnboarding()
+  const insets = useSafeAreaInsets()
+  const scroll = useRef<ScrollViewInstance>(null)
+
+  const { mutate: completeOnboarding, isPending: isCompletingOnboarding } = useCompleteOnboarding()
+  const { mutate: finishOnboarding, isPending: isFinishingOnboarding } = useFinishOnboarding()
 
   const goTo = (next: number) => {
     setErrors({})
     setStep(next)
-    scroll.current?.scrollTo({ y: 0, animated: false })
+
+    scroll.current?.scrollTo({
+      y: 0,
+      animated: false,
+    })
   }
 
   const validateStep = () => {
     const result = [
       () => validate(profileSchema, draft.profile),
-      () => validate(dietSchema, draft.diet),
-      () => validate(workoutSchema, draft.workout),
-      () => validate(measuresSchema, draft.measures),
+      () => validate(dietPreferenceSchema, draft.dietPreference),
+      () => validate(workoutPreferenceSchema, draft.workoutPreference),
+      () => validate(bodyMeasurementsSchema, draft.bodyMeasurements),
     ][step]?.()
+
     return result ?? {}
   }
 
   const next = () => {
     if (step === READY) {
-      finish.mutate(undefined, {
+      finishOnboarding(undefined, {
         onError: error => toast.error(error.message),
       })
+
       return
     }
+
     if (step === 4) {
-      complete.mutate(toPayload(draft), {
+      completeOnboarding(toPayload(draft), {
         onSuccess: () => goTo(READY),
         onError: error => toast.error(error.message),
       })
+
       return
     }
+
     const stepErrors = validateStep()
     setErrors(stepErrors)
+
     if (Object.keys(stepErrors).length) {
       toast.error("Revise os campos destacados")
       return
     }
+
     goTo(step + 1)
   }
 
@@ -120,7 +129,8 @@ export default function OnboardingScreen() {
       >
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
           <Logo />
-          {step < READY ? (
+
+          {step < READY && (
             <Text
               variant="label"
               tone="muted"
@@ -130,8 +140,9 @@ export default function OnboardingScreen() {
             >
               Sair
             </Text>
-          ) : null}
+          )}
         </View>
+
         <WizardProgress current={step} />
       </View>
 
@@ -145,38 +156,62 @@ export default function OnboardingScreen() {
           gap: spacing[5],
         }}
       >
-        <StepHeader
+        <Steps.Header
           step={step < READY ? step + 1 : undefined}
           total={WIZARD_STEPS.length}
           title={COPY[step].title}
           description={COPY[step].description}
         />
-        {step === 0 ? (
-          <ProfileStep value={draft.profile} onChange={profile => setDraft(d => ({ ...d, profile }))} errors={errors} />
-        ) : null}
-        {step === 1 ? (
-          <DietStep value={draft.diet} onChange={diet => setDraft(d => ({ ...d, diet }))} errors={errors} />
-        ) : null}
-        {step === 2 ? (
-          <WorkoutStep value={draft.workout} onChange={workout => setDraft(d => ({ ...d, workout }))} errors={errors} />
-        ) : null}
-        {step === 3 ? (
-          <MeasuresStep
-            value={draft.measures}
-            onChange={measures => setDraft(d => ({ ...d, measures }))}
+
+        {step === 0 && (
+          <Steps.Profile
+            value={draft.profile}
+            onChange={profile => setDraft(draft => ({ ...draft, profile }))}
             errors={errors}
-            emphasized={draft.workout.emphasizedMuscles}
           />
-        ) : null}
-        {step === 4 ? <SummaryStep draft={draft} onEdit={goTo} /> : null}
-        {step === READY ? <ReadyStep /> : null}
+        )}
+
+        {step === 1 && (
+          <Steps.Diet
+            value={draft.dietPreference}
+            onChange={dietPreference => setDraft(draft => ({ ...draft, dietPreference }))}
+            errors={errors}
+          />
+        )}
+
+        {step === 2 && (
+          <Steps.Workout
+            value={draft.workoutPreference}
+            onChange={workoutPreference => setDraft(draft => ({ ...draft, workoutPreference }))}
+            errors={errors}
+          />
+        )}
+
+        {step === 3 && (
+          <Steps.BodyMeasurements
+            value={draft.bodyMeasurements}
+            onChange={bodyMeasurements => setDraft(draft => ({ ...draft, bodyMeasurements }))}
+            errors={errors}
+            emphasizedMuscles={draft.workoutPreference.emphasizedMuscles}
+          />
+        )}
+
+        {step === 4 && <Steps.Summary draft={draft} onEdit={goTo} />}
+
+        {step === READY && <Steps.Ready />}
       </ScrollView>
 
       <StickyFooter>
-        {step > 0 && step < READY ? (
-          <Button label="Voltar" variant="outline" onPress={() => goTo(step - 1)} disabled={complete.isPending} />
-        ) : null}
-        <Button label={cta} onPress={next} loading={complete.isPending || finish.isPending} style={{ flex: 1 }} />
+        {step > 0 && step < READY && (
+          <Button label="Voltar" variant="outline" onPress={() => goTo(step - 1)} disabled={isCompletingOnboarding} />
+        )}
+
+        <Button
+          label={cta}
+          onPress={next}
+          loading={isCompletingOnboarding || isFinishingOnboarding}
+          style={{ flex: 1 }}
+        />
       </StickyFooter>
     </View>
   )

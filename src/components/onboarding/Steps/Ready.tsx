@@ -2,7 +2,7 @@ import { CircleCheck } from "lucide-react-native"
 import { View } from "react-native"
 
 import { ErrorState, Skeleton } from "@/components/Feedback"
-import { Panel } from "@/components/Layout"
+import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
@@ -11,13 +11,12 @@ import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatNumber } from "@/utils/numbers/format-number"
 
-export function ReadyStep() {
+export const Ready = () => {
   const { colors, spacing, radii, sizes } = useTheme()
+
   const today = toApiDate(nowInTimezone())
   const nutrition = useNutritionProgress(today)
   const water = useHydrationProgress(today)
-  const r = colors.onboarding.readyIcon
-  const m = colors.progress.macros
 
   if (nutrition.isError || water.isError) {
     return (
@@ -33,10 +32,30 @@ export function ReadyStep() {
 
   const kcal = pickProgress(nutrition.data, "calories")?.target
   const macros = [
-    { label: "Proteína", value: pickProgress(nutrition.data, "proteins")?.target, unit: "g", color: m.protein },
-    { label: "Carboidratos", value: pickProgress(nutrition.data, "carbohydrates")?.target, unit: "g", color: m.carbs },
-    { label: "Gordura", value: pickProgress(nutrition.data, "fats")?.target, unit: "g", color: m.fat },
-    { label: "Água", value: water.data?.targetConsumptionInMl, unit: "ml", color: colors.water.ring },
+    {
+      label: "Proteína",
+      value: pickProgress(nutrition.data, "proteins")?.target,
+      unit: "g",
+      color: colors.progress.macros.protein,
+    },
+    {
+      label: "Carboidratos",
+      value: pickProgress(nutrition.data, "carbohydrates")?.target,
+      unit: "g",
+      color: colors.progress.macros.carbs,
+    },
+    {
+      label: "Gordura",
+      value: pickProgress(nutrition.data, "fats")?.target,
+      unit: "g",
+      color: colors.progress.macros.fat,
+    },
+    {
+      label: "Água",
+      value: water.data?.targetConsumptionInMl,
+      unit: "ml",
+      color: colors.water.ring,
+    },
   ]
   const loading = nutrition.isPending || water.isPending
 
@@ -47,24 +66,27 @@ export function ReadyStep() {
           width: 64,
           height: 64,
           borderRadius: radii.xl,
-          backgroundColor: r.background,
+          backgroundColor: colors.onboarding.readyIcon.background,
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <CircleCheck size={sizes.icon.xl + 8} color={r.icon} />
+        <CircleCheck size={sizes.icon.xl + 8} color={colors.onboarding.readyIcon.icon} />
       </View>
-      <Panel>
+
+      <Panel.Container>
         <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[2] }}>
           {loading ? (
             <Skeleton width={140} height={48} />
           ) : (
             <Text variant="display">{kcal !== undefined ? formatNumber(kcal) : "—"}</Text>
           )}
+
           <Text variant="bodyStrong" tone="muted">
             kcal por dia
           </Text>
         </View>
+
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2.5] }}>
           {macros.map(item => (
             <View
@@ -79,10 +101,12 @@ export function ReadyStep() {
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[1.5] }}>
                 <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: item.color }} />
+
                 <Text variant="captionStrong" tone="muted">
                   {item.label}
                 </Text>
               </View>
+
               {loading ? (
                 <Skeleton width={70} height={24} />
               ) : (
@@ -97,7 +121,7 @@ export function ReadyStep() {
             </View>
           ))}
         </View>
-      </Panel>
+      </Panel.Container>
     </View>
   )
 }

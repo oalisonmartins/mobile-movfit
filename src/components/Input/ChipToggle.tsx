@@ -8,9 +8,10 @@ type ChipToggleProps = {
   label: string
   selected: boolean
   onPress: () => void
+  disabled?: boolean
 }
 
-export const ChipToggle = ({ label, selected, onPress }: ChipToggleProps) => {
+export const ChipToggle = ({ label, selected, onPress, disabled = false }: ChipToggleProps) => {
   const { colors } = useTheme()
   const { toggle } = colors.chip
   const Icon = selected ? Check : Plus
@@ -18,17 +19,19 @@ export const ChipToggle = ({ label, selected, onPress }: ChipToggleProps) => {
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: selected }}
+      accessibilityState={{ checked: selected, disabled }}
       style={[
         styles.container,
         {
           borderColor: selected ? toggle.selectedBorder : toggle.border,
           backgroundColor: selected ? toggle.selectedBackground : toggle.background,
+          opacity: disabled ? 0.45 : 1,
         },
       ]}
     >
-      <Icon size={sizes.icon.xs} color={selected ? toggle.selectedText : toggle.icon} strokeWidth={2.4} />
+      <Icon size={sizes.icon.xs} color={selected ? toggle.selectedText : toggle.icon} strokeWidth={3} />
       <Text variant="label" color={selected ? toggle.selectedText : toggle.text}>
         {label}
       </Text>
