@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
-import { toApiError } from "@/api/errors"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
+import { toApiError } from "@/utils/to-api-error"
 
 export const NUTRITION_PROGRESS_KEYS = [
   "calories",

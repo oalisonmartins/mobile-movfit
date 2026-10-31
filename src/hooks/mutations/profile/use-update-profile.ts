@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query"
-import { toApiError } from "@/api/errors"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/profile"
 import { Profile, UpdateProfileInput } from "@/types/profile"
+import { toApiError } from "@/utils/to-api-error"
 
 interface ApiResponse {
   profile: Profile

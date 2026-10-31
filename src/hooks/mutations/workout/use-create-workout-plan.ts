@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query"
-import { toApiError } from "@/api/errors"
 import { WeekDay } from "@/enums/workout"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/workout"
 import { WorkoutPlan } from "@/types/workout"
+import { toApiError } from "@/utils/to-api-error"
 
 interface Input {
   name: string

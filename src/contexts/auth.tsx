@@ -1,12 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { createContext, ReactNode, use, useEffect, useState } from "react"
-import { ApiError, toApiError } from "@/api/errors"
+import { ApiError } from "@/api/errors"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { publicApi } from "@/lib/axios/public-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
 import { Tokens, useSession } from "@/stores/session"
 import { User } from "@/types/user"
+import { toApiError } from "@/utils/to-api-error"
 
 interface MeApiResponse {
   user: User

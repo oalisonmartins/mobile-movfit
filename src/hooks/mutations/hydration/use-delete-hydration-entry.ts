@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query"
-import { toApiError } from "@/api/errors"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
 import { invalidate, patchProgress } from "@/lib/query/optimistic/hydration"
 import { rollback } from "@/lib/query/optimistic/rollback"
 import { HydrationEntry } from "@/types/hydration-entry"
+import { toApiError } from "@/utils/to-api-error"
 
 interface Input {
   hydrationEntry: HydrationEntry

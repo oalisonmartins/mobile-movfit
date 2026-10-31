@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
-import { toApiError } from "@/api/errors"
 import { BodyMeasurementSite } from "@/enums/body-measurement"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
 import { BodyMeasurementsEvolution } from "@/types/body-measurement"
+import { toApiError } from "@/utils/to-api-error"
 
 interface ApiResponse {
   bodyMeasurementEvolution: BodyMeasurementsEvolution

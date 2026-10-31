@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query"
-import { toApiError } from "@/api/errors"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/weight"
 import { WeightLog } from "@/types/weight"
+import { toApiError } from "@/utils/to-api-error"
 
 interface Input {
   weightInKg: number
