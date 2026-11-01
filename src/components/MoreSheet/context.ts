@@ -1,13 +1,20 @@
 import { createContext, use } from "react"
-import type { LayoutChangeEvent, ViewStyle } from "react-native"
-import type { AnimatedStyle } from "react-native-reanimated"
+import type { ViewStyle } from "react-native"
+import type { AnimatedStyle, SharedValue } from "react-native-reanimated"
+
+export type PeekedItem = {
+  label: string
+  index: number
+}
 
 type MoreSheetContextData = {
   visible: boolean
   onClose: () => void
+  progress: SharedValue<number>
   scrimStyle: AnimatedStyle<ViewStyle>
   sheetStyle: AnimatedStyle<ViewStyle>
-  onSheetLayout: (event: LayoutChangeEvent) => void
+  peekedItem: PeekedItem | null
+  setPeekedItem: (peekedItem: PeekedItem | null) => void
 }
 
 export const MoreSheetContext = createContext<MoreSheetContextData | null>(null)

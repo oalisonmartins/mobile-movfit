@@ -1,7 +1,7 @@
-import type { ReactNode } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import { StyleSheet, View } from "react-native"
 import { useTheme } from "@/contexts/theme"
-import { MoreSheetContext } from "./context"
+import { MoreSheetContext, type PeekedItem } from "./context"
 import { useSheetTransition } from "./use-sheet-transition"
 
 type RootProps = {
@@ -12,14 +12,21 @@ type RootProps = {
 
 export const Root = ({ visible, onClose, children }: RootProps) => {
   const { zIndex } = useTheme()
-  const { mounted, scrimStyle, sheetStyle, onSheetLayout } = useSheetTransition(visible, onClose)
+  const { mounted, progress, scrimStyle, sheetStyle } = useSheetTransition(visible, onClose)
+  const [peekedItem, setPeekedItem] = useState<PeekedItem | null>(null)
+
+  useEffect(() => {
+    if (!visible) {
+      setPeekedItem(null)
+    }
+  }, [visible])
 
   if (!mounted) {
     return null
   }
 
   return (
-    <MoreSheetContext value={{ visible, onClose, scrimStyle, sheetStyle, onSheetLayout }}>
+    <MoreSheetContext value={{ visible, onClose, progress, scrimStyle, sheetStyle, peekedItem, setPeekedItem }}>
       <View pointerEvents={visible ? "box-none" : "none"} style={[styles.container, { zIndex: zIndex.dockSheet }]}>
         {children}
       </View>

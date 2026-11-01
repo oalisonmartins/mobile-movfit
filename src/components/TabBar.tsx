@@ -50,9 +50,7 @@ export const TabBar = ({ state, emitter, navigateToTab }: BottomTabBarProps) => 
       <MoreSheet.Root visible={moreOpen} onClose={() => setMoreOpen(false)}>
         <MoreSheet.Scrim />
         <MoreSheet.Content>
-          <MoreSheet.Handle />
-          <MoreSheet.Title>Mais opções</MoreSheet.Title>
-          <MoreSheet.Grid items={MORE_ITEMS} />
+          <MoreSheet.List items={MORE_ITEMS} activeRouteName={current} />
         </MoreSheet.Content>
       </MoreSheet.Root>
 

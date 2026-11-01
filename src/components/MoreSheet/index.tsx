@@ -1,10 +1,9 @@
 import { Content } from "./Content"
-import { Grid } from "./Grid"
-import { Handle } from "./Handle"
+import { Item } from "./Item"
+import { Label } from "./Label"
+import { List } from "./List"
 import { Root } from "./Root"
 import { Scrim } from "./Scrim"
-import { Tile } from "./Tile"
-import { Title } from "./Title"
 
 export { MORE_ITEMS, type MoreItem, type MoreItemKey } from "./items"
 
@@ -12,8 +11,7 @@ export const MoreSheet = {
   Root,
   Scrim,
   Content,
-  Handle,
-  Title,
-  Grid,
-  Tile,
+  List,
+  Item,
+  Label,
 }

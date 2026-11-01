@@ -333,17 +333,6 @@ const sheet = (p: Palette) => ({
   closeButton: { background: p.track, icon: p.ink2 },
 })
 
-const moreSheet = (p: Palette) => ({
-  tile: {
-    background: p.card,
-    border: p.line2,
-    label: p.ink,
-    chevron: p.muted2,
-    iconBackground: p.brandSoft,
-    icon: p.brandText,
-  },
-})
-
 const toast = (p: Palette) => ({
   background: p.card,
   border: p.line,
@@ -551,7 +540,6 @@ const buildColors = (p: Palette) => ({
   emptyState: emptyState(p),
   skeleton: skeleton(p),
   sheet: sheet(p),
-  moreSheet: moreSheet(p),
   addButton: addButton(p),
   toast: toast(p),
   notification: notification(p),

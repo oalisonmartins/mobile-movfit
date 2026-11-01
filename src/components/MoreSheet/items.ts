@@ -8,11 +8,18 @@ export interface MoreItem {
   label: string
   icon: LucideIcon
   href: Href
+  routeName: string
 }
 
 export const MORE_ITEMS: MoreItem[] = [
-  { key: "hydration", label: "Hidratação", icon: GlassWater, href: "/hydration" },
-  { key: "preferences", label: "Preferências", icon: SlidersHorizontal, href: "/preferences" },
-  { key: "plans", label: "Assinatura", icon: Crown, href: "/subscription" },
-  { key: "settings", label: "Configurações", icon: Settings, href: "/settings" },
+  { key: "hydration", label: "Hidratação", icon: GlassWater, href: "/hydration", routeName: "hydration" },
+  {
+    key: "preferences",
+    label: "Preferências",
+    icon: SlidersHorizontal,
+    href: "/preferences",
+    routeName: "preferences",
+  },
+  { key: "plans", label: "Assinatura", icon: Crown, href: "/subscription", routeName: "subscription" },
+  { key: "settings", label: "Configurações", icon: Settings, href: "/settings", routeName: "settings" },
 ]
