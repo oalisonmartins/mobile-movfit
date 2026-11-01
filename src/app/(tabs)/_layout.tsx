@@ -1,9 +1,14 @@
 import { Tabs } from "expo-router"
 import { TabBar } from "@/components/TabBar"
 import { useTheme } from "@/contexts/theme"
+import { useNotificationEvents } from "@/hooks/use-notification-events"
+import { useWeightReminderSync } from "@/hooks/use-weight-reminder-sync"
 
 const TabsLayout = () => {
   const { colors } = useTheme()
+
+  useWeightReminderSync()
+  useNotificationEvents()
 
   return (
     <Tabs

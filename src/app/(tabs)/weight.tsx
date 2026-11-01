@@ -1,29 +1,26 @@
 import { format, subDays } from "date-fns"
 import { BellRing, Scale } from "lucide-react-native"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
-import { BottomSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { AreaChart } from "@/components/Charts"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { ChipToggle, Input, SegmentedTabs, SwitchRow, UnitInput } from "@/components/Input"
+import { Input, SegmentedTabs, UnitInput } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
+import { WeightReminderSheet } from "@/components/weight/ReminderSheet"
 import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
 import { useTheme } from "@/contexts/theme"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
 import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
 import { weightText } from "@/schemas/profile"
-import { usePreferences } from "@/stores/preferences"
 import { formatApiDate } from "@/utils/dates/format-api-date"
-import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { maskClock } from "@/utils/masks/mask-clock"
 import { maskInputDate } from "@/utils/masks/mask-input-date"
 import { formatKg } from "@/utils/numbers/format-kg"
 import { formatSigned } from "@/utils/numbers/format-signed"
@@ -140,7 +137,11 @@ export default function WeightScreen() {
     <Screen header={<AppTopbar />} onRefresh={() => evolution.refetch()} refreshing={evolution.isRefetching}>
       {header}
       {body()}
-      <ReminderSheet visible={reminderOpen} onClose={() => setReminderOpen(false)} />
+      <WeightReminderSheet.Root isVisible={reminderOpen} closeSheet={() => setReminderOpen(false)}>
+        <WeightReminderSheet.PermissionToggler />
+        <WeightReminderSheet.Config />
+        <WeightReminderSheet.SubmitButton />
+      </WeightReminderSheet.Root>
     </Screen>
   )
 }
@@ -154,7 +155,7 @@ function SummaryTile({ label, value, tone }: { label: string; value: string; ton
         {
           flex: 1,
           padding: spacing[3],
-          borderRadius: radii.xl,
+          borderRadius: radii.card,
           borderWidth: 1,
           borderColor: colors.statCard.border,
           backgroundColor: colors.statCard.background,
@@ -204,7 +205,7 @@ function RecordRow({
       </Text>
       {delta ? (
         <View
-          style={{ paddingHorizontal: 6, paddingVertical: 2, borderRadius: radii.xs, backgroundColor: d.background }}
+          style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radii.full, backgroundColor: d.background }}
         >
           <Text variant="micro" color={d.text}>
             {delta}
@@ -271,71 +272,5 @@ function RegisterWeightForm() {
       </View>
       <Button label="Registrar" onPress={submit} loading={register.isPending} fullWidth />
     </Panel.Container>
-  )
-}
-
-const WEEK = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
-
-function ReminderSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const { spacing } = useTheme()
-  const saved = usePreferences(s => s.weightReminder)
-  const save = usePreferences(s => s.setWeightReminder)
-  const [draft, setDraft] = useState(saved)
-  useEffect(() => {
-    if (visible) setDraft(saved)
-  }, [visible, saved])
-  const timeError = draft.enabled && !isValidClock(draft.time) ? "Horário inválido" : undefined
-
-  const submit = () => {
-    if (timeError) return
-    // TODO: agendar as notificações do lembrete quando houver suporte no backend
-    save(draft)
-    toast.success(draft.enabled ? "Lembrete de pesagem salvo" : "Lembrete desativado")
-    onClose()
-  }
-
-  return (
-    <BottomSheet
-      visible={visible}
-      onClose={onClose}
-      title="Lembrete de pesagem"
-      description="Escolha os dias e o horário para lembrarmos você."
-    >
-      <SwitchRow
-        first
-        label="Ativar lembrete"
-        value={draft.enabled}
-        onValueChange={enabled => setDraft({ ...draft, enabled })}
-      />
-      {draft.enabled ? (
-        <>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2] }}>
-            {WEEK.map((label, i) => (
-              <ChipToggle
-                key={label}
-                label={label}
-                selected={draft.days.includes(i)}
-                onPress={() =>
-                  setDraft({
-                    ...draft,
-                    days: draft.days.includes(i) ? draft.days.filter(d => d !== i) : [...draft.days, i].sort(),
-                  })
-                }
-              />
-            ))}
-          </View>
-          <Input
-            label="Horário"
-            keyboardType="number-pad"
-            placeholder="07:00"
-            value={draft.time}
-            onChangeText={t => setDraft({ ...draft, time: maskClock(t) })}
-            error={timeError}
-            maxLength={5}
-          />
-        </>
-      ) : null}
-      <Button label="Salvar lembrete" onPress={submit} fullWidth />
-    </BottomSheet>
   )
 }

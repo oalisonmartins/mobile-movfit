@@ -4,4 +4,5 @@ export interface AppNotification {
   message: string
   receivedAt: string
   read: boolean
+  sourceId?: string
 }

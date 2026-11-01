@@ -1,5 +1,10 @@
+import notifee from "@notifee/react-native"
+import { router } from "expo-router"
 import { BellOff, Droplet, Dumbbell, type LucideIcon, Scale } from "lucide-react-native"
-import { View } from "react-native"
+import { useState } from "react"
+import { Pressable, View } from "react-native"
+import { toast } from "sonner-native"
+import { NOTIFICATION_ROUTES } from "@/constants/notifications"
 import { useTheme } from "@/contexts/theme"
 import { useNotificationsStore } from "@/stores/notifications"
 import type { AppNotification } from "@/types/notification"
@@ -7,9 +12,12 @@ import { formatRelativeTime } from "@/utils/dates/format-relative-time"
 import { BottomSheet } from "./BottomSheet"
 import { Button } from "./Button"
 import { EmptyState } from "./Feedback"
+import { SegmentedTabs } from "./Input"
 import { Text } from "./Text"
 
 const ICONS: Record<AppNotification["type"], LucideIcon> = { weight: Scale, water: Droplet, workout: Dumbbell }
+
+type NotificationsFilter = "all" | "unread"
 
 export function NotificationsSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { colors, radii, spacing, sizes } = useTheme()
@@ -17,23 +25,61 @@ export function NotificationsSheet({ visible, onClose }: { visible: boolean; onC
   const items = useNotificationsStore(s => s.items)
   const markAllRead = useNotificationsStore(s => s.markAllRead)
   const hasUnread = items.some(i => !i.read)
+  const markAsRead = useNotificationsStore(state => state.markAsRead)
+  const [filter, setFilter] = useState<NotificationsFilter>("all")
+
+  const unreadItems = items.filter(item => !item.read)
+  const visibleItems = filter === "unread" ? unreadItems : items
+
+  const filterOptions = [
+    { value: "all", label: "Todas" },
+    { value: "unread", label: `Não lidas (${unreadItems.length})` },
+  ] satisfies { value: NotificationsFilter; label: string }[]
+
+  const openNotification = async (notification: AppNotification) => {
+    markAsRead(notification.id)
+    onClose()
+    router.navigate(NOTIFICATION_ROUTES[notification.type])
+
+    if (!notification.sourceId) return
+
+    try {
+      await notifee.cancelDisplayedNotification(notification.sourceId)
+    } catch {
+      toast.error("Não foi possível remover a notificação da bandeja")
+    }
+  }
 
   return (
     <BottomSheet visible={visible} onClose={onClose} title="Notificações" description="Lembretes e avisos do Movfit">
-      {items.length === 0 ? (
-        <EmptyState variant="inline" icon={BellOff} title="Nenhuma notificação por aqui ainda." />
+      {items.length > 0 ? (
+        <SegmentedTabs fullWidth options={filterOptions} value={filter} onChange={setFilter} />
+      ) : null}
+      {visibleItems.length === 0 ? (
+        <EmptyState
+          variant="inline"
+          icon={BellOff}
+          title={
+            filter === "unread" && items.length > 0
+              ? "Você leu todas as notificações."
+              : "Nenhuma notificação por aqui ainda."
+          }
+        />
       ) : (
-        items.map(item => {
+        visibleItems.map(item => {
           const Icon = ICONS[item.type]
           const t = n.types[item.type]
           return (
-            <View
+            <Pressable
               key={item.id}
+              onPress={() => openNotification(item)}
+              accessibilityRole="button"
+              accessibilityHint="Abre a tela relacionada e marca a notificação como lida"
               style={{
                 flexDirection: "row",
                 gap: spacing[3],
                 padding: spacing[3],
-                borderRadius: radii.lg,
+                borderRadius: radii.tile,
                 borderWidth: 1,
                 borderColor: n.itemBorder,
                 backgroundColor: n.itemBackground,
@@ -41,9 +87,9 @@ export function NotificationsSheet({ visible, onClose }: { visible: boolean; onC
             >
               <View
                 style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: radii.md,
+                  width: sizes.iconBox.md,
+                  height: sizes.iconBox.md,
+                  borderRadius: radii.lg,
                   backgroundColor: t.background,
                   alignItems: "center",
                   justifyContent: "center",
@@ -65,7 +111,7 @@ export function NotificationsSheet({ visible, onClose }: { visible: boolean; onC
                   style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: n.unreadDot, marginTop: 6 }}
                 />
               ) : null}
-            </View>
+            </Pressable>
           )
         })
       )}
