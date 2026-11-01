@@ -51,7 +51,7 @@ Implementados com mock tipado (`src/api/mocks/`) ou armazenamento local, sempre 
 | Funcionalidade | Como está no app | Onde |
 |---|---|---|
 | Sequência (streak) de treinos | Calculada a partir do histórico local | `api/workout.ts`, `components/StreakCard.tsx` |
-| Histórico / sessões de treino (`WorkoutSession` existe só no schema) | Salvo no aparelho ao concluir um treino | `stores/workout.ts` |
+| Sessões de treino (`WorkoutSession` / `WorkoutSet` / `WorkoutSetType` existem só no schema) | Sessão em andamento e histórico salvos no aparelho (AsyncStorage) com o mesmo formato do schema: séries com tipo, reps, carga, RIR e observação. Detalhe de cada sessão em `workout/session/[id]` | `stores/workout.ts`, `types/workout-session.ts`, `components/workout/Session`, `components/workout/SessionReport` |
 | Assinatura, planos e checkout | Planos mockados; botões mostram "em breve" | `api/subscription.ts`, `api/mocks` |
 | Esqueci a senha | Mock (sem envio) | `api/auth.ts` |
 | Troca de senha | Mock | `api/auth.ts`, Configurações |
@@ -67,8 +67,9 @@ Implementados com mock tipado (`src/api/mocks/`) ou armazenamento local, sempre 
 | Atualizar preferência de treino (não há PATCH) | Preferências mostra só o resumo | Preferências |
 | Atualizar nome / e-mail | Somente leitura | Configurações |
 | Catálogo de exercícios (`GET /exercises?name&muscle&limit&offset` → `{ exercises[] }`) | Mock em `api/mocks/exercises.ts`; trocar `USE_EXERCISE_MOCKS` para `false` quando o endpoint existir | `hooks/queries/exercise/use-exercise-search.ts`, Novo treino |
-| Tipo de série e observações por exercício do plano | Guardados só no rascunho do novo treino (`setTypeId`, `notes`); não são enviados no `POST /workouts/plans` | `components/workout/PlanBuilder`, Novo treino |
-| Tipos de série personalizados do usuário | Salvos localmente (AsyncStorage), com `id` estável para acompanhar a evolução por tipo | `stores/custom-set-types.ts` |
+| Faixa de repetições do plano (`minReps`/`maxReps` obrigatórios no `POST /workouts/plans`) | O plano pede só séries e descanso; o app envia uma faixa padrão pelo nível de experiência (`DEFAULT_REPS_RANGE_BY_EXPERIENCE`). As repetições reais são registradas por série na sessão | `constants/workout-templates.ts`, Novo treino |
+| Notificações do descanso entre séries | Locais (Notifee): contagem regressiva fixa no Android e aviso "Descanso concluído" com ações "Ir para a próxima série" e "+30s", agendados só com o app em segundo plano | `utils/notifications/rest-timer`, `hooks/use-rest-timer-notifications.ts` |
+| Tipos de série personalizados do usuário (`WorkoutSetType` com `userId`) | Salvos localmente (AsyncStorage), com `id` estável; contam como série válida (`isWorkingSet`) | `stores/custom-set-types.ts`, `hooks/use-set-type-options.ts` |
 
 ## Observações do backend
 

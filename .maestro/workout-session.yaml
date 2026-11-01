@@ -1,0 +1,57 @@
+appId: com.omartinsalison.movfit
+name: Sessão de treino com tipo, nota, descanso e resumo
+tags:
+  - workout
+---
+- runFlow:
+    when:
+      notVisible: "Ver exercícios"
+    commands:
+      - tapOn: "Treino"
+- runFlow:
+    when:
+      visible: "Continuar treino"
+    commands:
+      - tapOn: "Continuar treino"
+- runFlow:
+    when:
+      notVisible: "Ver exercícios"
+    commands:
+      - tapOn: "Segunda-feira.*"
+      - tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Ver exercícios"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ver orientações de .*"
+    direction: UP
+- takeScreenshot: ${SHOTS}/${SUFFIX}-session
+
+- scrollUntilVisible:
+    element: "Adicionar série"
+- tapOn: "Adicionar série"
+- tapOn: "Série .*, tipo Válida. Alterar tipo"
+- assertVisible: "Preparação"
+- assertVisible: "Séries válidas"
+- tapOn: "Aquecimento.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-type-changed
+
+- tapOn: "Ver exercícios"
+- assertVisible: "Exercícios do treino"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-exercise-list
+- tapOn: "Concluir treino"
+- runFlow:
+    when:
+      visible: "Concluir o treino agora?"
+    commands:
+      - tapOn: "Concluir treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 15000
+- assertVisible: "Treino concluído"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-summary
+- tapOn: "Fechar resumo"
+- tapOn: ".*séries válidas. Ver detalhes"
+- assertVisible: "Detalhes do treino"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-history-detail
+- back

@@ -8,6 +8,7 @@ import { useTheme } from "@/contexts/theme"
 import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
+import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
 import { useSession } from "@/stores/session"
 import { ErrorIndicator } from "../ErrorIndicator"
 import { LoadingIndicator } from "../LoadingIndicator"
@@ -28,6 +29,7 @@ export const RootStack = () => {
   const isLoading = isRestoring || (isSignedIn && me.isPending)
 
   useNotificationStream(IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded)
+  useRestTimerNotifications()
 
   useEffect(() => {
     if (!isLoading) {
@@ -71,6 +73,8 @@ export const RootStack = () => {
           <Stack.Screen name="diet/new" />
           <Stack.Screen name="workout/new" />
           <Stack.Screen name="workout/execute" />
+          <Stack.Screen name="workout/session/[id]" />
+          <Stack.Screen name="workout/history" />
         </Stack.Protected>
       </Stack>
     </>

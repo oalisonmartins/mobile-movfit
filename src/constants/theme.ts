@@ -279,12 +279,6 @@ const chip = (p: Palette) => ({
   },
 })
 
-const badge = (p: Palette) => ({
-  ...tones(p),
-  current: { background: p.brandSoft, text: p.brandInk },
-  recommended: { gradient: gradients.brand, text: "#ffffff" },
-})
-
 const choice = (p: Palette) => ({
   background: p.card,
   border: p.line2,
@@ -435,7 +429,7 @@ const workout = (p: Palette) => ({
     dayOff: p.line2,
   },
   run: {
-    set: { background: p.card, border: p.line2, text: p.ink, check: p.placeholder },
+    set: { background: p.card, border: p.line2, text: p.ink, check: p.placeholder, currentBorder: p.brand },
     setDone: {
       background: p.successSoft,
       border: "transparent",
@@ -452,6 +446,14 @@ const workout = (p: Palette) => ({
     },
     progress: { track: p.track, fill: p.brand },
     imagePlaceholder: { stripeA: p.track, stripeB: p.card, labelBackground: p.card, label: p.muted2 },
+  },
+  setType: {
+    WARM_UP: p.warningInk,
+    FEEDER: p.infoInk,
+    NORMAL: p.ink,
+    DROP_SET: p.pinkInk,
+    FAILURE: p.dangerInk,
+    custom: p.brandText,
   },
 })
 
@@ -535,7 +537,6 @@ const buildColors = (p: Palette) => ({
   progress: progress(p),
   segmented: segmented(p),
   chip: chip(p),
-  badge: badge(p),
   choice: choice(p),
   switch: switchColors(p),
   infoNote: infoNote(p),

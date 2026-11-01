@@ -153,6 +153,8 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 | --- | --- | --- |
 | `Disclosure` | `Root`, `Trigger`, `Content` | Conteúdo recolhível |
 | `WeekStrip` (`src/components/workout/WeekStrip/`) | `Root`, `Day` | Semana em 7 colunas que cabem na largura (sem rolagem horizontal), com hoje, selecionado, descanso e concluído |
+| `WorkoutSession` (`src/components/workout/Session/`) | `Root`, `Header`, `Content`, `Progress`, `Demo`, `ExerciseSummary`, `SetTable`, `Footer`, `SetTypeSheet`, `SetDetailsSheet`, `ExerciseList`, `GuideSheet` | Sessão de treino em foco por exercício (ver G14) |
+| `SessionReport` (`src/components/workout/SessionReport/`) | `Root`, `Summary`, `Exercise`, `SetRow` | Detalhe de uma sessão concluída no histórico |
 
 ### G11 — Paleta: neutros com tom de roxo
 
@@ -200,6 +202,15 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 - Referência: anéis de progresso diário do Apple Fitness e do Strava.
 
 ---
+
+### G14 — Fluxo de treino: plano simples, sessão completa
+
+- **Plano** (`workout/new`): por exercício, só **séries** e **descanso**, com arrastar para reordenar. Repetições, carga, tipo e notas ficam para a sessão; a faixa de repetições exigida pela API é enviada pelo nível de experiência.
+- **Sessão** (`workout/execute`): um exercício por vez (região da demonstração com "Orientações", nome, "Última vez", tabela de séries). As séries são arrastáveis, e a lista de exercícios (botão no cabeçalho) também.
+- **Linha da série**: `[alça] [sigla ▾] [kg] [reps] [✓]`. A sigla é o tipo (A aquecimento, P preparatória, número = válida, D drop-set, F falha) e abre o `SetTypeSheet`, uma lista agrupada em "Preparação" e "Séries válidas", com descrição. Abaixo da série atual e das concluídas aparece "Adicionar RIR ou nota", que abre o `SetDetailsSheet`. Os campos vazios mostram em cinza o valor da última sessão; concluir sem digitar reaproveita esses valores.
+- **Série atual**: a próxima série pendente tem borda na cor da marca.
+- **Descanso**: começa ao concluir a série (exceto antes de um drop-set) e aparece no rodapé, com +15s e Pular. Ao zerar, o rodapé mostra "Descanso concluído" com a próxima série e as ações "+30s" e "Ir para a próxima série". Com o app em segundo plano, o Android mostra uma notificação fixa com a contagem regressiva, e ao zerar chega a notificação "Descanso concluído" com as mesmas ações.
+- **Histórico**: cada sessão concluída abre `workout/session/[id]`, com duração, volume, séries válidas e descanso, e cada exercício com suas séries (tipo, carga × reps, RIR e nota) e a variação de volume (`Delta`) em relação à sessão anterior.
 
 ## 3. Mudanças por tela
 

@@ -116,16 +116,18 @@ export const WEEK_DAY_SHORT_LABELS: Record<WeekDay, string> = {
 }
 
 export const SET_TYPE_LABELS: Record<SetType, string> = {
-  NORMAL: "Normal",
   WARM_UP: "Aquecimento",
+  FEEDER: "Preparatória",
+  NORMAL: "Válida",
   DROP_SET: "Drop-set",
   FAILURE: "Até a falha",
 }
 
 export const SET_TYPE_DESCRIPTIONS: Record<SetType, string> = {
-  NORMAL: "Séries de trabalho padrão",
-  WARM_UP: "Carga leve para preparar",
-  DROP_SET: "Reduz a carga sem descanso",
+  WARM_UP: "Carga leve para aquecer a articulação",
+  FEEDER: "Aproximação da carga de trabalho, sem fadiga",
+  NORMAL: "Série de trabalho que conta para a evolução",
+  DROP_SET: "Reduz a carga logo após a série, sem descanso",
   FAILURE: "Repetições até não conseguir mais",
 }
 

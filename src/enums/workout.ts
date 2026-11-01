@@ -17,7 +17,7 @@ export const EMPHASIZED_MUSCLES = [
   "LOWER_BACK",
 ] as const
 
-export const SET_TYPES = ["NORMAL", "WARM_UP", "DROP_SET", "FAILURE"] as const
+export const SET_TYPES = ["WARM_UP", "FEEDER", "NORMAL", "DROP_SET", "FAILURE"] as const
 
 export const WEEK_DAYS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] as const
 

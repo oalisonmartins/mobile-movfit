@@ -9,30 +9,6 @@ import { Text } from "./Text"
 
 export type Tone = ToneName
 
-export function Badge({ label, tone = "neutral", icon: Icon }: { label: string; tone?: Tone; icon?: LucideIcon }) {
-  const { colors, radii, fonts } = useTheme()
-  const t = colors.badge[tone]
-  return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 3,
-        paddingHorizontal: 8,
-        paddingVertical: 3,
-        borderRadius: radii.full,
-        backgroundColor: t.soft,
-        alignSelf: "flex-start",
-      }}
-    >
-      {Icon ? <Icon size={11} color={t.ink} strokeWidth={2.4} /> : null}
-      <Text variant="micro" color={t.ink} style={{ fontFamily: fonts.extrabold }}>
-        {label}
-      </Text>
-    </View>
-  )
-}
-
 export function InfoNote({
   tone = "info",
   children,

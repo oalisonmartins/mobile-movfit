@@ -5,11 +5,21 @@ import { AppState } from "react-native"
 import { toast } from "sonner-native"
 import { NOTIFICATION_ROUTES } from "@/constants/notifications"
 import { handleNotificationEvent } from "@/utils/notifications/handle-notification-event"
+import {
+  handleRestTimerEvent,
+  shouldOpenSessionAfterRestTimerEvent,
+} from "@/utils/notifications/rest-timer/handle-rest-timer-event"
 import { syncDisplayedNotifications } from "@/utils/notifications/sync-displayed-notifications"
 
 const PRESS_EVENT_TYPES = [EventType.PRESS, EventType.ACTION_PRESS]
 
 const openNotificationRoute = async (event: Event) => {
+  if (await handleRestTimerEvent(event)) {
+    if (shouldOpenSessionAfterRestTimerEvent(event)) router.navigate("/workout/execute")
+
+    return
+  }
+
   const receivedNotification = await handleNotificationEvent(event)
 
   if (receivedNotification && PRESS_EVENT_TYPES.includes(event.type)) {

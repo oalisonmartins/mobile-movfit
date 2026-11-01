@@ -1,5 +1,5 @@
 import { router } from "expo-router"
-import { CheckCircle2, Dumbbell, History, Moon, Play, Plus, SlidersHorizontal } from "lucide-react-native"
+import { Dumbbell, History, Moon, Play, Plus, RotateCcw, SlidersHorizontal } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
 import { AppTopbar } from "@/components/AppTopbar"
@@ -10,6 +10,7 @@ import { ListRow, PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { StreakCard } from "@/components/StreakCard"
 import { Text } from "@/components/Text"
+import { SessionHistoryItem } from "@/components/workout/SessionHistoryItem"
 import { WeekStrip } from "@/components/workout/WeekStrip"
 import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
@@ -17,17 +18,19 @@ import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
-import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
-import { formatRelativeTime } from "@/utils/dates/format-relative-time"
+import { useWorkoutSessionStore } from "@/stores/workout"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
 import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 
+const HISTORY_PREVIEW_LIMIT = 3
+
 export default function WorkoutScreen() {
-  const { colors, spacing, sizes } = useTheme()
+  const { colors, spacing } = useTheme()
   const plan = useActiveWorkoutPlan()
   const history = useWorkoutHistory()
   const streak = useWorkoutStreak()
+  const activeSession = useWorkoutSessionStore(state => state.session)
   const today = getTodayWeekDay()
   const [selected, setSelected] = useState<WeekDay>(today)
 
@@ -73,6 +76,10 @@ export default function WorkoutScreen() {
   const isSelectedToday = selected === today
   const trainingDaysCount = activePlan.workoutDays.filter(workoutDay => !workoutDay.isRest).length
 
+  const activeSets = activeSession?.exercises.flatMap(exercise => exercise.sets) ?? []
+  const activeTotalSets = activeSets.length
+  const activeCompletedSets = activeSets.filter(workoutSet => workoutSet.completedAt !== null).length
+
   const startWorkout = (workoutDayId: string) =>
     router.navigate({ pathname: "/workout/execute", params: { day: workoutDayId } })
 
@@ -82,6 +89,29 @@ export default function WorkoutScreen() {
         title={activePlan.name || "Meu treino"}
         subtitle={`${trainingDaysCount} ${trainingDaysCount === 1 ? "treino" : "treinos"} por semana`}
       />
+
+      {activeSession ? (
+        <Panel.Root tone="featured">
+          <View style={{ gap: spacing[1] }}>
+            <Text variant="overline" color={colors.panel.featured.accent}>
+              Treino em andamento
+            </Text>
+            <Text variant="panelTitle" color={colors.panel.featured.title}>
+              {activeSession.name}
+            </Text>
+            <Text variant="sm" color={colors.panel.featured.text}>
+              {activeCompletedSets} de {activeTotalSets} séries concluídas
+            </Text>
+          </View>
+          <Button
+            label="Continuar treino"
+            icon={RotateCcw}
+            variant="glow"
+            fullWidth
+            onPress={() => startWorkout(activeSession.workoutDayId)}
+          />
+        </Panel.Root>
+      ) : null}
 
       <Panel.Root>
         <WeekStrip.Root>
@@ -130,13 +160,15 @@ export default function WorkoutScreen() {
                   />
                 ))}
             </View>
-            <Button
-              label={isSelectedToday ? "Iniciar treino de hoje" : "Iniciar este treino"}
-              icon={Play}
-              variant={isSelectedToday ? "primary" : "outline"}
-              fullWidth
-              onPress={() => startWorkout(selectedDay.id)}
-            />
+            {activeSession ? null : (
+              <Button
+                label={isSelectedToday ? "Iniciar treino de hoje" : "Iniciar este treino"}
+                icon={Play}
+                variant={isSelectedToday ? "primary" : "outline"}
+                fullWidth
+                onPress={() => startWorkout(selectedDay.id)}
+              />
+            )}
           </>
         ) : (
           <EmptyState variant="inline" icon={Moon} title="Seu corpo também treina quando recupera." />
@@ -146,33 +178,25 @@ export default function WorkoutScreen() {
       <StreakCard streak={streak} />
 
       <Panel.Root>
-        <Panel.Header title="Histórico" />
+        <Panel.Header
+          title="Histórico"
+          action={
+            history.length > HISTORY_PREVIEW_LIMIT ? (
+              <Panel.Link
+                accessibilityLabel="Ver histórico completo"
+                onPress={() => router.navigate("/workout/history")}
+              />
+            ) : undefined
+          }
+        />
         {history.length === 0 ? (
           <EmptyState variant="inline" icon={History} title="Seus treinos concluídos vão aparecer aqui" />
         ) : (
-          history.slice(0, 5).map((historyItem, historyIndex) => (
-            <View
-              key={historyItem.id}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: spacing[3],
-                paddingTop: historyIndex === 0 ? 0 : spacing[3],
-                borderTopWidth: historyIndex === 0 ? 0 : 1,
-                borderTopColor: colors.surface.divider,
-              }}
-            >
-              <CheckCircle2 size={sizes.icon.lg} color={colors.palette.success} />
-              <View style={{ flex: 1 }}>
-                <Text variant="bodyStrong">{historyItem.name}</Text>
-                <Text variant="caption" tone="muted">
-                  {formatRelativeTime(historyItem.finishedAt)} ·{" "}
-                  {formatDurationFromSeconds(historyItem.durationInSeconds)} · {historyItem.completedSets}/
-                  {historyItem.totalSets} séries
-                </Text>
-              </View>
-            </View>
-          ))
+          <View>
+            {history.slice(0, HISTORY_PREVIEW_LIMIT).map((session, sessionIndex) => (
+              <SessionHistoryItem key={session.id} session={session} isFirst={sessionIndex === 0} />
+            ))}
+          </View>
         )}
       </Panel.Root>
 

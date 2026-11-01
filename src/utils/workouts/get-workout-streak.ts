@@ -1,12 +1,13 @@
 import { addDays, startOfWeek, subDays } from "date-fns"
-import { WorkoutHistoryItem, WorkoutStreak } from "@/types/workout"
+import { WorkoutStreak } from "@/types/workout"
+import type { WorkoutSession } from "@/types/workout-session"
 import { nowInTimezone } from "../dates/now-in-timezone"
 import { toApiDate } from "../dates/to-api-date"
 
 const DAYS_IN_WEEK = 7
 
-export const getWorkoutStreak = (history: WorkoutHistoryItem[], today = nowInTimezone()): WorkoutStreak => {
-  const workoutDays = new Set(history.map(workout => toApiDate(new Date(workout.finishedAt))))
+export const getWorkoutStreak = (sessions: WorkoutSession[], today = nowInTimezone()): WorkoutStreak => {
+  const workoutDays = new Set(sessions.map(session => toApiDate(new Date(session.completedAt ?? session.startedAt))))
   const hasWorkout = (date: Date) => workoutDays.has(toApiDate(date))
 
   let cursor = hasWorkout(today) ? today : subDays(today, 1)

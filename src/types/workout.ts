@@ -55,13 +55,3 @@ export interface WorkoutStreak {
   bestStreakInDays: number
   week: boolean[]
 }
-
-// TODO: substituir pelo modelo WorkoutSession quando houver rota no backend
-export interface WorkoutHistoryItem {
-  id: string
-  name: string
-  finishedAt: string
-  durationInSeconds: number
-  completedSets: number
-  totalSets: number
-}

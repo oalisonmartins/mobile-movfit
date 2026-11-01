@@ -11,7 +11,7 @@ import { EMPHASIZED_MUSCLES, type EmphasizedMuscle } from "@/enums/workout"
 import { useExerciseSearch } from "@/hooks/queries/exercise/use-exercise-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import type { Exercise } from "@/types/exercise"
-import { ChoiceChip } from "./ChoiceChip"
+import { ChoiceChip } from "../ChoiceChip"
 
 const LIST_MAX_HEIGHT = 380
 const ICON_BOX_SIZE = 40

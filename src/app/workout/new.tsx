@@ -14,7 +14,7 @@ import { Panel } from "@/components/Panel"
 import { SortableList } from "@/components/SortableList"
 import { Text } from "@/components/Text"
 import { PlanBuilder } from "@/components/workout/PlanBuilder"
-import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
+import { DEFAULT_REPS_RANGE_BY_EXPERIENCE, MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
 import { useTheme } from "@/contexts/theme"
 import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
@@ -34,7 +34,6 @@ export default function NewWorkoutScreen() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [selectedDayIndex, setSelectedDayIndex] = useState(0)
   const [isExerciseSheetOpen, setIsExerciseSheetOpen] = useState(false)
-  const [detailsExerciseIndex, setDetailsExerciseIndex] = useState<number | null>(null)
 
   useEffect(() => {
     if (!preference.data || days.length) return
@@ -64,8 +63,8 @@ export default function NewWorkoutScreen() {
       else if (maxMinutes && min > maxMinutes) e[`${i}.minutes`] = `Máximo de ${maxMinutes} min por sessão`
       if (!d.exercises.length) e[`${i}.exercises`] = "Adicione ao menos um exercício ou marque como descanso"
       d.exercises.forEach((x, j) => {
-        if (x.name.trim().length < 2 || parseInteger(x.sets) < 1 || parseInteger(x.reps) < 1)
-          e[`${i}.exercises`] = `Exercício ${j + 1}: informe nome, séries e repetições`
+        if (x.name.trim().length < 2 || parseInteger(x.sets) < 1)
+          e[`${i}.exercises`] = `Exercício ${j + 1}: informe ao menos 1 série`
       })
     })
     setErrors(e)
@@ -73,10 +72,11 @@ export default function NewWorkoutScreen() {
   }
 
   const submit = () => {
-    if (!validate()) {
+    if (!validate() || !preference.data) {
       toast.error("Revise os campos destacados")
       return
     }
+    const repsRange = DEFAULT_REPS_RANGE_BY_EXPERIENCE[preference.data.experienceLevel]
     createPlan.mutate(
       {
         name: name.trim(),
@@ -92,8 +92,8 @@ export default function NewWorkoutScreen() {
                 name: x.name.trim(),
                 order,
                 targetSets: parseInteger(x.sets),
-                minReps: parseInteger(x.reps),
-                maxReps: parseInteger(x.reps),
+                minReps: repsRange.minReps,
+                maxReps: repsRange.maxReps,
                 restTimeInSeconds: parseInteger(x.rest),
               })),
         })),
@@ -170,7 +170,8 @@ export default function NewWorkoutScreen() {
           }}
         >
           <InfoNote icon={Sparkles}>
-            Sugestão com {maxDays} dias de treino de até {maxMinutes} min. Ajuste como quiser antes de salvar.
+            Sugestão com {maxDays} dias de treino de até {maxMinutes} min. Aqui você define só séries e descanso; carga,
+            repetições e tipo de cada série ficam para a hora do treino.
           </InfoNote>
 
           <Input label="Nome do plano" value={name} onChangeText={setName} error={errors.name} maxLength={60} />
@@ -244,7 +245,7 @@ export default function NewWorkoutScreen() {
                           exercise={exercise}
                           isFirst={exerciseIndex === 0}
                           onChange={patch => updateExercise(selectedDayIndex, exerciseIndex, patch)}
-                          onOpenDetails={() => setDetailsExerciseIndex(exerciseIndex)}
+                          onRemove={() => removeExercise(selectedDayIndex, exerciseIndex)}
                         />
                       </SortableList.Item>
                     ))}
@@ -276,13 +277,6 @@ export default function NewWorkoutScreen() {
         }
         onClose={() => setIsExerciseSheetOpen(false)}
         onSelect={addExercise}
-      />
-
-      <PlanBuilder.ExerciseDetailsSheet
-        exercise={detailsExerciseIndex === null ? undefined : selectedDay?.exercises[detailsExerciseIndex]}
-        onClose={() => setDetailsExerciseIndex(null)}
-        onSave={patch => detailsExerciseIndex !== null && updateExercise(selectedDayIndex, detailsExerciseIndex, patch)}
-        onRemove={() => detailsExerciseIndex !== null && removeExercise(selectedDayIndex, detailsExerciseIndex)}
       />
     </View>
   )

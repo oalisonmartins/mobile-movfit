@@ -1,11 +1,8 @@
-import { MessageSquareText, SlidersHorizontal } from "lucide-react-native"
+import { X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
-import { Badge } from "@/components/Feedback"
 import { SortableList } from "@/components/SortableList"
 import { Text } from "@/components/Text"
-import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
 import { useTheme } from "@/contexts/theme"
-import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import type { ExerciseDraft } from "@/types/workout-draft"
 import { MetricInput } from "./MetricInput"
 
@@ -13,16 +10,11 @@ interface ExerciseProps {
   exercise: ExerciseDraft
   isFirst: boolean
   onChange: (patch: Partial<ExerciseDraft>) => void
-  onOpenDetails: () => void
+  onRemove: () => void
 }
 
-export const Exercise = ({ exercise, isFirst, onChange, onOpenDetails }: ExerciseProps) => {
+export const Exercise = ({ exercise, isFirst, onChange, onRemove }: ExerciseProps) => {
   const { colors, radii, spacing, sizes } = useTheme()
-  const setTypeOptions = useSetTypeOptions()
-  const setType =
-    exercise.setTypeId && exercise.setTypeId !== DEFAULT_SET_TYPE_ID
-      ? setTypeOptions.find(option => option.id === exercise.setTypeId)
-      : undefined
 
   return (
     <View
@@ -37,36 +29,21 @@ export const Exercise = ({ exercise, isFirst, onChange, onOpenDetails }: Exercis
       <View style={[styles.row, { gap: spacing[2] }]}>
         <SortableList.Handle accessibilityLabel={`Reordenar ${exercise.name}`} />
 
-        <View style={[styles.texts, { gap: spacing[1] }]}>
-          <Text variant="bodyStrong" numberOfLines={2}>
-            {exercise.name}
-          </Text>
-          {(setType || exercise.notes) && (
-            <View style={[styles.meta, { gap: spacing[1.5] }]}>
-              {setType && <Badge label={setType.label} tone="brand" />}
-              {exercise.notes && (
-                <View style={[styles.meta, styles.notes, { gap: spacing[1] }]}>
-                  <MessageSquareText size={sizes.icon.xs} color={colors.text.muted} />
-                  <Text variant="caption" tone="muted" numberOfLines={1} style={styles.notesText}>
-                    {exercise.notes}
-                  </Text>
-                </View>
-              )}
-            </View>
-          )}
-        </View>
+        <Text variant="bodyStrong" numberOfLines={2} style={styles.name}>
+          {exercise.name}
+        </Text>
 
         <Pressable
-          onPress={onOpenDetails}
+          onPress={onRemove}
           accessibilityRole="button"
-          accessibilityLabel={`Ajustes de ${exercise.name}`}
+          accessibilityLabel={`Remover ${exercise.name}`}
           hitSlop={spacing[1.5]}
           style={({ pressed }) => [
             styles.action,
             { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : "transparent" },
           ]}
         >
-          <SlidersHorizontal size={sizes.icon.sm} color={colors.text.muted} />
+          <X size={sizes.icon.sm} color={colors.text.muted} />
         </Pressable>
       </View>
 
@@ -78,15 +55,9 @@ export const Exercise = ({ exercise, isFirst, onChange, onOpenDetails }: Exercis
           onChangeText={sets => onChange({ sets })}
         />
         <MetricInput
-          value={exercise.reps}
-          unit="reps"
-          accessibilityLabel={`Repetições de ${exercise.name}`}
-          onChangeText={reps => onChange({ reps })}
-        />
-        <MetricInput
           value={exercise.rest}
-          unit="s"
-          accessibilityLabel={`Pausa em segundos de ${exercise.name}`}
+          unit="s descanso"
+          accessibilityLabel={`Descanso em segundos de ${exercise.name}`}
           onChangeText={rest => onChange({ rest })}
         />
       </View>
@@ -99,17 +70,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
   },
-  texts: {
-    flex: 1,
-  },
-  meta: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  notes: {
-    flex: 1,
-  },
-  notesText: {
+  name: {
     flex: 1,
   },
   action: {

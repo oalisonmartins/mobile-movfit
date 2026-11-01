@@ -13,6 +13,8 @@ export const useSetTypeOptions = () => {
         id: item.id,
         label: item.label,
         description: CUSTOM_SET_TYPE_DESCRIPTION,
+        shortLabel: item.label.charAt(0).toUpperCase(),
+        isWorkingSet: true,
         isCustom: true,
       })),
     ],
