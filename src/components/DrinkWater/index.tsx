@@ -1,0 +1,11 @@
+import { CustomButton } from "./CustomButton"
+import { CustomSuggestions } from "./CustomSuggestions"
+import { QuickButtons } from "./QuickButtons"
+import { Root } from "./Root"
+
+export const DrinkWater = {
+  Root,
+  QuickButtons,
+  CustomButton,
+  CustomSuggestions,
+}

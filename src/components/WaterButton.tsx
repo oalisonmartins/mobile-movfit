@@ -1,27 +1,24 @@
 import { Droplet, type LucideIcon } from "lucide-react-native"
-import { Pressable } from "react-native"
-
+import { Pressable, PressableProps } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { Text } from "./Text"
 
-export function QuickWaterButton({
-  label,
-  onPress,
-  disabled,
-  icon: Icon = Droplet,
-  accessibilityLabel,
-}: {
+type Props = PressableProps & {
   label: string
-  onPress: () => void
   disabled?: boolean
   icon?: LucideIcon
   accessibilityLabel?: string
-}) {
+}
+
+export const WaterButton = ({ label, disabled, icon: Icon = Droplet, accessibilityLabel, ...props }: Props) => {
   const { colors, radii, sizes, spacing } = useTheme()
+
   const quickButtonColors = colors.water.quickButton
+
   return (
     <Pressable
-      onPress={onPress}
+      {...props}
+      onPress={props.onPress}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? `Adicionar ${label}`}
