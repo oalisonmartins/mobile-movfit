@@ -103,7 +103,7 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 
 `src/components/Charts/RingChart.tsx`
 
-- Substitui o gauge do ECharts por SVG (`react-native-svg`) animado com Reanimated (`useAnimatedProps` em `strokeDashoffset`).
+- Anel em SVG (`react-native-svg`) animado com Reanimated (`useAnimatedProps` em `strokeDashoffset`).
 - Traço mais fino: `sizes.ring.medium.stroke = 12` (antes 16) e `sizes.ring.large.stroke = 16` (antes 28).
 - Trilho na própria cor do anel com 16% de opacidade (antes `track` cinza, quase invisível no escuro) e arco com degradê.
 - Quando a meta é atingida, a tela passa `color={colors.palette.success}`.
@@ -112,8 +112,32 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 ### G9 — Chips como legenda de gráfico
 
 - `ChipToggle` aceita `accentColor`; `ChipGroup` aceita `getAccentColor(value)`.
-- Chip selecionado com cor = bolinha da cor da série + borda na mesma cor. Ele passa a ser a legenda; a legenda do ECharts é desligada (`LineChart showLegend={false}`).
+- Chip selecionado com cor = bolinha da cor da série + borda na mesma cor. Ele é a legenda: o gráfico não desenha legenda própria.
 - O gráfico vem **antes** do seletor, para o dado aparecer sem rolagem.
+
+### G9.1 — Gráficos cartesianos (`Chart`)
+
+`src/components/Charts/Chart/`: SVG puro (`react-native-svg` + `d3-shape` para as curvas), animações no UI thread com Reanimated. Não usar ECharts nem outra lib de gráficos pesada.
+
+```tsx
+<Chart.Root labels={labels} values={values} accessibilityLabel="Gráfico de peso com 7 registros">
+  <Chart.Plot>
+    <Chart.Grid />
+    <Chart.XAxis />
+    <Chart.Area values={values} color={area.fillFrom} fromOpacity={area.fillFromOpacity} toOpacity={area.fillToOpacity} />
+    <Chart.Cursor />
+    <Chart.Line values={values} color={area.stroke} />
+    <Chart.Marker values={values} color={area.stroke} />
+  </Chart.Plot>
+  <Chart.Tooltip series={[{ label: "Peso", color: area.stroke, values }]} formatValue={formatKg} />
+</Chart.Root>
+```
+
+- **Pouca tinta**: 3 linhas de grade sólidas e suaves, valores à direita; sem bolinha em todos os pontos.
+- **Ponto atual em destaque**: `Chart.Marker` marca o último valor (ou o tocado) com halo.
+- **Detalhe sob demanda**: tocar ou arrastar mostra `Chart.Tooltip` como uma pílula acima do cursor.
+- **Barras**: `Chart.Root scale="zero" hasBoundaryGap` + `Chart.Bars`. Cápsulas com trilho de fundo; o dia atual (ou o tocado) fica em cor cheia e os demais atenuados; meta batida usa `chart.bar.goalReached`. `Chart.GoalLine` desenha a meta pontilhada.
+- `Sparkline` e `DonutChart` são componentes folha em SVG, sem eixos nem gestos.
 
 ### G10 — Componentes compostos novos
 

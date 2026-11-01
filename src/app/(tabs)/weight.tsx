@@ -5,7 +5,7 @@ import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button, IconButton } from "@/components/Button"
-import { AreaChart } from "@/components/Charts"
+import { Chart } from "@/components/Charts"
 import { Badge, EmptyState, ErrorState, ScreenSkeleton, type Tone } from "@/components/Feedback"
 import { Input, SegmentedTabs, UnitInput } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
@@ -37,7 +37,7 @@ const PERIODS = [
 type Period = (typeof PERIODS)[number]["value"]
 
 export default function WeightScreen() {
-  const { spacing } = useTheme()
+  const { colors, spacing } = useTheme()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("30")
   const evolution = useWeightEvolution(toApiDate(subDays(today, Number(period))), toApiDate(today))
@@ -58,6 +58,9 @@ export default function WeightScreen() {
 
     const { summary, history } = evolution.data
     const firstRecord = history[0]
+    const chartLabels = history.map(record => formatApiDate(record.date, CHART_DATE_FORMAT))
+    const chartValues = history.map(record => record.weightInKg)
+    const { area } = colors.chart
 
     return (
       <>
@@ -86,14 +89,29 @@ export default function WeightScreen() {
           <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
 
           {history.length >= 2 ? (
-            <AreaChart
-              name="Peso"
-              data={history.map(record => ({
-                label: formatApiDate(record.date, CHART_DATE_FORMAT),
-                value: record.weightInKg,
-              }))}
-              formatValue={value => formatKg(value)}
-            />
+            <Chart.Root
+              labels={chartLabels}
+              values={chartValues}
+              accessibilityLabel={`Gráfico de peso com ${history.length} registros`}
+            >
+              <Chart.Plot>
+                <Chart.Grid />
+                <Chart.XAxis />
+                <Chart.Area
+                  values={chartValues}
+                  color={area.fillFrom}
+                  fromOpacity={area.fillFromOpacity}
+                  toOpacity={area.fillToOpacity}
+                />
+                <Chart.Cursor />
+                <Chart.Line values={chartValues} color={area.stroke} />
+                <Chart.Marker values={chartValues} color={area.stroke} />
+              </Chart.Plot>
+              <Chart.Tooltip
+                series={[{ label: "Peso", color: area.stroke, values: chartValues }]}
+                formatValue={value => formatKg(value)}
+              />
+            </Chart.Root>
           ) : (
             <EmptyState
               variant="inline"

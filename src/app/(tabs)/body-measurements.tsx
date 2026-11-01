@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { View } from "react-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMeasurementForm"
-import { LineChart } from "@/components/Charts"
+import { Chart } from "@/components/Charts"
 import { Badge, EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { ChipGroup, SegmentedTabs } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
@@ -120,12 +120,25 @@ export default function BodyMeasurementScreen() {
         ) : labels.length === 0 ? (
           <EmptyState variant="inline" icon={Ruler} title="Nenhuma medida registrada neste período." />
         ) : (
-          <LineChart
+          <Chart.Root
+            height={240}
             labels={labels.map(day => formatApiDate(day, CHART_DATE_FORMAT))}
-            series={series}
-            formatValue={value => formatCm(value)}
-            showLegend={false}
-          />
+            values={series.flatMap(item => item.values)}
+            accessibilityLabel={`Gráfico de medidas com ${series.length} séries`}
+          >
+            <Chart.Plot>
+              <Chart.Grid />
+              <Chart.XAxis />
+              <Chart.Cursor />
+              {series.map(item => (
+                <Chart.Line key={item.key} values={item.values} color={item.color} />
+              ))}
+              {series.map(item => (
+                <Chart.Marker key={item.key} values={item.values} color={item.color} />
+              ))}
+            </Chart.Plot>
+            <Chart.Tooltip series={series} formatValue={value => formatCm(value)} />
+          </Chart.Root>
         )}
 
         <ChipGroup

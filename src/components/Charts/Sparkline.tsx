@@ -1,7 +1,13 @@
-import { View } from "react-native"
-import { Chart } from "./Chart"
+import { curveMonotoneX, line } from "d3-shape"
+import Svg, { Circle, Path } from "react-native-svg"
 
-type SparklineProps = {
+const PADDING = 3
+const STROKE_WIDTH = 2
+const END_DOT_RADIUS = 2.5
+
+const buildSparklinePath = line().curve(curveMonotoneX)
+
+interface SparklineProps {
   data: number[]
   color: string
   width: number
@@ -9,28 +15,29 @@ type SparklineProps = {
 }
 
 export const Sparkline = ({ data, color, width, height }: SparklineProps) => {
+  const lowestValue = Math.min(...data)
+  const valueRange = Math.max(...data) - lowestValue || 1
+  const stepX = (width - PADDING * 2) / Math.max(data.length - 1, 1)
+  const drawableHeight = height - PADDING * 2
+
+  const points = data.map((value, index): [number, number] => [
+    PADDING + stepX * index,
+    PADDING + drawableHeight * (1 - (value - lowestValue) / valueRange),
+  ])
+
+  const lastPoint = points.at(-1)
+
   return (
-    <View style={{ width }}>
-      <Chart
-        height={height}
-        interactive={false}
-        accessibilityLabel={`Tendência com ${data.length} registros`}
-        option={{
-          grid: { top: 3, right: 3, bottom: 3, left: 3, outerBoundsMode: "none" },
-          xAxis: { type: "category", show: false, boundaryGap: false },
-          yAxis: { type: "value", show: false, scale: true },
-          series: [
-            {
-              type: "line",
-              data,
-              color,
-              silent: true,
-              showSymbol: false,
-              lineStyle: { width: 2 },
-            },
-          ],
-        }}
+    <Svg width={width} height={height} accessible accessibilityLabel={`Tendência com ${data.length} registros`}>
+      <Path
+        d={buildSparklinePath(points) ?? ""}
+        fill="none"
+        stroke={color}
+        strokeWidth={STROKE_WIDTH}
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-    </View>
+      {lastPoint ? <Circle cx={lastPoint[0]} cy={lastPoint[1]} r={END_DOT_RADIUS} fill={color} /> : null}
+    </Svg>
   )
 }

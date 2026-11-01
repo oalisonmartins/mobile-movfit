@@ -1,0 +1,42 @@
+appId: com.omartinsalison.movfit
+name: Gráficos das telas principais
+tags:
+  - charts
+---
+- tapOn: "Início"
+- extendedWaitUntil:
+    visible: "Macros de hoje"
+    timeout: 15000
+- assertVisible: ".*quilocalorias.*"
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/${SUFFIX}-dashboard
+
+- tapOn: "Ver hidratação"
+- extendedWaitUntil:
+    visible: "Gráfico de consumo com 7 dias"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Gráfico de consumo com 7 dias"
+    centerElement: true
+- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration
+- tapOn: "Gráfico de consumo com 7 dias"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration-tooltip
+- back
+
+- tapOn: "Peso"
+- scrollUntilVisible:
+    element: "Gráfico de peso com .* registros"
+    centerElement: true
+- takeScreenshot: ${SHOTS}/${SUFFIX}-weight
+- tapOn: "Gráfico de peso com .* registros"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-weight-tooltip
+
+- tapOn: "Medidas"
+- scrollUntilVisible:
+    element: "Gráfico de medidas com .* séries"
+    centerElement: true
+- takeScreenshot: ${SHOTS}/${SUFFIX}-measurements
+- tapOn: "Gráfico de medidas com .* séries"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-measurements-tooltip
+
+- tapOn: "Início"

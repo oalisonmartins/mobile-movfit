@@ -2,7 +2,7 @@ import { format, subDays } from "date-fns"
 import { useState } from "react"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
-import { BarChart, RingChart } from "@/components/Charts"
+import { Chart, RingChart } from "@/components/Charts"
 import { DrinkWater } from "@/components/DrinkWater"
 import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { CustomAmountSheet } from "@/components/hydration/CustomAmountSheet"
@@ -21,6 +21,8 @@ import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatMl } from "@/utils/numbers/format-ml"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { formatPercent } from "@/utils/numbers/format-percent"
+
+const CHART_VALUE_HEADROOM = 1.15
 
 const HydrationScreen = () => {
   const { colors } = useTheme()
@@ -86,6 +88,10 @@ const HydrationScreen = () => {
     }
   })
 
+  const chartLabels = chart.map(day => day.label)
+  const chartValues = chart.map(day => day.value)
+  const chartMaximum = Math.max(...chartValues, target) * CHART_VALUE_HEADROOM
+
   const toggleSheetVisibility = () => {
     setCustomOpen(visibility => !visibility)
   }
@@ -117,7 +123,26 @@ const HydrationScreen = () => {
 
       <Panel.Root>
         <Panel.Header title="Últimos 7 dias" />
-        <BarChart name="Consumo" data={chart} goal={target} color={colors.water.ring} formatValue={formatMl} />
+        <Chart.Root
+          labels={chartLabels}
+          values={chartValues}
+          scale="zero"
+          maximum={chartMaximum}
+          hasBoundaryGap
+          accessibilityLabel={`Gráfico de consumo com ${chart.length} dias`}
+        >
+          <Chart.Plot>
+            <Chart.Grid />
+            <Chart.XAxis showAllLabels />
+            <Chart.Cursor />
+            <Chart.Bars values={chartValues} goal={target} color={colors.water.ring} />
+            {target > 0 ? <Chart.GoalLine value={target} /> : null}
+          </Chart.Plot>
+          <Chart.Tooltip
+            series={[{ label: "Consumo", color: colors.water.ring, values: chartValues }]}
+            formatValue={formatMl}
+          />
+        </Chart.Root>
       </Panel.Root>
 
       <Panel.Root>

@@ -719,6 +719,7 @@ export const motion = {
   sheet: 240,
   progress: 300,
   ring: 400,
+  chart: 700,
   shimmer: 1600,
   toast: 2400,
   easeOut: [0.2, 0.8, 0.2, 1] as const,
