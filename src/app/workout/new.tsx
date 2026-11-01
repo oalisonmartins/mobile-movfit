@@ -88,7 +88,6 @@ export default function NewWorkoutScreen() {
           exercises: d.isRest
             ? []
             : d.exercises.map((x, order) => ({
-                exerciseId: x.exerciseId,
                 name: x.name.trim(),
                 order,
                 targetSets: parseInteger(x.sets),
