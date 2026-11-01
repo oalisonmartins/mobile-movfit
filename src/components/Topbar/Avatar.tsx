@@ -1,41 +1,27 @@
-import { LinearGradient } from "expo-linear-gradient"
 import { Pressable, StyleSheet, View } from "react-native"
+import { RingChart } from "@/components/Charts"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 
-const RING_WIDTH = 2
-const RING_GAP = 2
-
 interface AvatarProps {
   initials: string
+  progress: number
   onPress: () => void
 }
 
-export const Avatar = ({ initials, onPress }: AvatarProps) => {
-  const { colors, sizes, gradients, fonts } = useTheme()
+export const Avatar = ({ initials, progress, onPress }: AvatarProps) => {
+  const { colors, sizes, fonts } = useTheme()
   const topbar = colors.topbar
-  const outerSize = sizes.avatar + (RING_WIDTH + RING_GAP) * 2
-  const innerSize = sizes.avatar + RING_GAP * 2
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel="Abrir sua conta"
+      accessibilityLabel={`Abrir sua conta. ${Math.round(progress * 100)}% do dia concluído`}
       style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
     >
-      <LinearGradient
-        colors={gradients.brand}
-        start={gradients.brandAngle.start}
-        end={gradients.brandAngle.end}
-        style={[styles.center, { width: outerSize, height: outerSize, borderRadius: outerSize / 2 }]}
-      >
-        <View
-          style={[
-            styles.center,
-            { width: innerSize, height: innerSize, borderRadius: innerSize / 2, backgroundColor: topbar.avatarRing },
-          ]}
-        >
+      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <RingChart size="avatar" progress={progress} color={colors.palette.brand}>
           <View
             style={[
               styles.center,
@@ -51,8 +37,8 @@ export const Avatar = ({ initials, onPress }: AvatarProps) => {
               {initials}
             </Text>
           </View>
-        </View>
-      </LinearGradient>
+        </RingChart>
+      </View>
     </Pressable>
   )
 }

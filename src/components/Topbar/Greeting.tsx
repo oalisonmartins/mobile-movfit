@@ -9,9 +9,10 @@ import { getFirstName } from "@/utils/get-first-name"
 
 interface GreetingProps {
   name: string
+  summary?: string
 }
 
-export const Greeting = ({ name }: GreetingProps) => {
+export const Greeting = ({ name, summary }: GreetingProps) => {
   const { colors } = useTheme()
   const now = nowInTimezone()
   const firstName = getFirstName(name)
@@ -24,6 +25,11 @@ export const Greeting = ({ name }: GreetingProps) => {
       <Text variant="panelTitle" color={colors.topbar.greeting} numberOfLines={1} accessibilityRole="header">
         {firstName ? `${getGreetingByHour(now)}, ${firstName}` : getGreetingByHour(now)}
       </Text>
+      {summary ? (
+        <Text variant="captionStrong" color={colors.topbar.summary} numberOfLines={1}>
+          {summary}
+        </Text>
+      ) : null}
     </View>
   )
 }

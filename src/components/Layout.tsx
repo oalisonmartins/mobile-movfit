@@ -1,3 +1,4 @@
+import { LinearGradient } from "expo-linear-gradient"
 import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react-native"
 import type { ReactNode } from "react"
 import {
@@ -6,6 +7,7 @@ import {
   ScrollView,
   type ScrollViewProps,
   type StyleProp,
+  StyleSheet,
   View,
   type ViewStyle,
 } from "react-native"
@@ -109,6 +111,13 @@ export function Screen({
       >
         {header && (
           <View style={{ paddingTop: insets.top, backgroundColor: colors.surface.background }}>
+            <LinearGradient
+              pointerEvents="none"
+              colors={[colors.topbar.glow, colors.topbar.glowEnd]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 0, y: 1 }}
+              style={StyleSheet.absoluteFill}
+            />
             {header}
             <HeaderFade />
           </View>

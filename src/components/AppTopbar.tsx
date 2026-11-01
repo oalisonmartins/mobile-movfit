@@ -4,14 +4,17 @@ import { useState } from "react"
 import { StyleSheet, View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
+import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useNotificationsStore } from "@/stores/notifications"
 import { getInitials } from "@/utils/get-initials"
+import { formatPercent } from "@/utils/numbers/format-percent"
 import { NotificationsSheet } from "./NotificationsSheet"
 import { Topbar } from "./Topbar"
 
 export function AppTopbar({ showGreeting = false }: { showGreeting?: boolean }) {
   const { toggle, scheme } = useTheme()
   const { data: me } = useMe()
+  const dailyProgress = useDailyProgress()
 
   const [open, setOpen] = useState(false)
 
@@ -19,11 +22,19 @@ export function AppTopbar({ showGreeting = false }: { showGreeting?: boolean }) 
 
   const name = me.name ?? ""
 
+  const summary = dailyProgress.hasData
+    ? `${formatPercent(dailyProgress.progress)} do dia · ${dailyProgress.goalsReached} de ${dailyProgress.goalsCount} metas`
+    : undefined
+
   return (
     <>
       <Topbar.Root>
-        <Topbar.Avatar initials={getInitials(name) || "·"} onPress={() => router.navigate("/settings")} />
-        {showGreeting ? <Topbar.Greeting name={name} /> : <View style={styles.spacer} />}
+        <Topbar.Avatar
+          initials={getInitials(name) || "·"}
+          progress={dailyProgress.progress}
+          onPress={() => router.navigate("/settings")}
+        />
+        {showGreeting ? <Topbar.Greeting name={name} summary={summary} /> : <View style={styles.spacer} />}
         <Topbar.Actions>
           <Topbar.Action
             icon={scheme === "dark" ? Sun : Moon}

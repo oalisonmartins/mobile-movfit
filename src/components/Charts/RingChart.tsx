@@ -16,7 +16,7 @@ const GRADIENT_START_OPACITY = 0.7
 
 type RingChartProps = {
   progress: number
-  size?: "medium" | "large"
+  size?: "avatar" | "medium" | "large"
   color?: string
   trackColor?: string
   children?: ReactNode

@@ -174,6 +174,9 @@ const topbar = (p: Palette) => ({
   avatarBackground: p.brandSoft,
   avatarText: p.brandText,
   avatarRing: p.background,
+  glow: p === darkPalette ? "rgba(106,82,242,0.2)" : "rgba(91,69,224,0.09)",
+  glowEnd: p === darkPalette ? "rgba(106,82,242,0)" : "rgba(91,69,224,0)",
+  summary: p.brandText,
   date: p.muted2,
   greeting: p.ink,
   actions: { background: p.card, border: p.line },
@@ -662,6 +665,7 @@ export const sizes = {
   topbar: { paddingLeft: 16, paddingRight: 12, paddingY: 8, fadeHeight: 24 },
   sheet: { handleWidth: 40, handleHeight: 5, paddingX: 20, maxHeightRatio: 0.88 },
   ring: {
+    avatar: { diameter: 52, stroke: 3 },
     medium: { diameter: 136, stroke: 12 },
     large: { diameter: 210, stroke: 16 },
   },
