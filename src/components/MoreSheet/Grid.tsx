@@ -1,7 +1,6 @@
 import { router } from "expo-router"
 import { StyleSheet, View } from "react-native"
 import { useTheme } from "@/contexts/theme"
-import { useSignout } from "@/hooks/mutations/auth/use-signout"
 import { useMoreSheet } from "./context"
 import type { MoreItem } from "./items"
 import { Tile } from "./Tile"
@@ -15,7 +14,6 @@ type GridProps = {
 export const Grid = ({ items }: GridProps) => {
   const { spacing } = useTheme()
   const { onClose } = useMoreSheet()
-  const signout = useSignout()
 
   const rows = Array.from({ length: Math.ceil(items.length / COLUMNS) }, (_, rowIndex) => {
     return items.slice(rowIndex * COLUMNS, rowIndex * COLUMNS + COLUMNS)
@@ -23,13 +21,7 @@ export const Grid = ({ items }: GridProps) => {
 
   const pressItem = (item: MoreItem) => {
     onClose()
-
-    if (item.href) {
-      router.navigate(item.href)
-      return
-    }
-
-    signout.mutate()
+    router.navigate(item.href)
   }
 
   return (
@@ -39,6 +31,8 @@ export const Grid = ({ items }: GridProps) => {
           {row.map(item => (
             <Tile key={item.key} item={item} onPress={() => pressItem(item)} />
           ))}
+
+          {row.length < COLUMNS ? <View style={{ flex: COLUMNS - row.length }} /> : null}
         </View>
       ))}
     </View>

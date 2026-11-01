@@ -6,13 +6,13 @@ import { Chart } from "./Chart"
 
 type RingChartProps = {
   progress: number
-  size?: "small" | "large"
+  size?: "medium" | "large"
   color?: string
   trackColor?: string
   children?: ReactNode
 }
 
-export const RingChart = ({ progress, size = "small", color, trackColor, children }: RingChartProps) => {
+export const RingChart = ({ progress, size = "medium", color, trackColor, children }: RingChartProps) => {
   const { colors, sizes } = useTheme()
   const { diameter, stroke } = sizes.ring[size]
   const value = clampProgress(progress)
@@ -48,7 +48,7 @@ export const RingChart = ({ progress, size = "small", color, trackColor, childre
                 show: true,
                 roundCap: true,
                 width: stroke,
-                itemStyle: { color: color ?? colors.progress.ring.default },
+                itemStyle: { color: value > 0 ? (color ?? colors.progress.ring.default) : "transparent" },
               },
               data: [{ value }],
             },

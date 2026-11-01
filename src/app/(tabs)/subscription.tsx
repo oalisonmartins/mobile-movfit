@@ -56,8 +56,8 @@ export default function SubscriptionScreen() {
         <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
           <View
             style={{
-              width: 44,
-              height: 44,
+              width: sizes.iconBox.md,
+              height: sizes.iconBox.md,
               borderRadius: radii.lg,
               backgroundColor: colors.badge.current.background,
               alignItems: "center",
@@ -82,7 +82,7 @@ export default function SubscriptionScreen() {
           style={{
             paddingHorizontal: spacing[2],
             paddingVertical: spacing[1],
-            borderRadius: radii.xs,
+            borderRadius: radii.full,
             backgroundColor: colors.plan.discountBadge.background,
           }}
         >
@@ -153,7 +153,7 @@ function PlanCard({
             style={{
               paddingHorizontal: spacing[2],
               paddingVertical: 3,
-              borderRadius: radii.xs,
+              borderRadius: radii.full,
               backgroundColor: colors.badge.current.background,
             }}
           >
@@ -166,7 +166,7 @@ function PlanCard({
             colors={colors.badge.recommended.gradient}
             start={gradients.brandAngle.start}
             end={gradients.brandAngle.end}
-            style={{ paddingHorizontal: spacing[2], paddingVertical: 3, borderRadius: radii.xs }}
+            style={{ paddingHorizontal: spacing[2], paddingVertical: 3, borderRadius: radii.full }}
           >
             <Text variant="micro" color={colors.badge.recommended.text}>
               {plan.badge ?? "Recomendado"}
@@ -177,13 +177,20 @@ function PlanCard({
       <Text variant="sm" color={p.text}>
         {plan.tagline}
       </Text>
-      <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[1] }}>
-        <Text variant="price" color={p.title}>
-          {price === 0 ? "Grátis" : formatCurrency(price)}
-        </Text>
-        {price > 0 ? (
-          <Text variant="sm" color={p.text}>
-            /mês{billing === "annual" ? ", cobrado anualmente" : ""}
+      <View>
+        <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[1] }}>
+          <Text variant="price" color={p.title}>
+            {price === 0 ? "Grátis" : formatCurrency(price)}
+          </Text>
+          {price > 0 ? (
+            <Text variant="sm" color={p.text}>
+              /mês
+            </Text>
+          ) : null}
+        </View>
+        {price > 0 && billing === "annual" ? (
+          <Text variant="caption" color={p.text}>
+            Cobrado anualmente
           </Text>
         ) : null}
       </View>
@@ -201,7 +208,7 @@ function PlanCard({
         <View
           style={{
             height: sizes.button.default,
-            borderRadius: radii.lg,
+            borderRadius: radii.card,
             backgroundColor: colors.plan.current.buttonBackground,
             alignItems: "center",
             justifyContent: "center",

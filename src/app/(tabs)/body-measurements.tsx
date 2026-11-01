@@ -33,7 +33,7 @@ const PERIODS = [
 type Period = (typeof PERIODS)[number]["value"]
 
 export default function BodyMeasurementScreen() {
-  const { colors, spacing } = useTheme()
+  const { colors, spacing, radii } = useTheme()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
   const seriesColors = colors.chart.series
@@ -68,13 +68,7 @@ export default function BodyMeasurementScreen() {
     evolution.refetch()
   }
 
-  const header = (
-    <PageHeader
-      eyebrow="Medidas corporais"
-      title="Suas medidas"
-      subtitle="Acompanhe a evolução de cada músculo. Meça sempre no mesmo horário, sem apertar a fita."
-    />
-  )
+  const header = <PageHeader eyebrow="Medidas corporais" title="Suas medidas" />
 
   if (latest.isPending || suggested.isPending) {
     return (
@@ -158,7 +152,7 @@ export default function BodyMeasurementScreen() {
                   style={{
                     width: 10,
                     height: 10,
-                    borderRadius: 5,
+                    borderRadius: radii.full,
                     backgroundColor: seriesColors[slotOf(site.site)],
                   }}
                 />

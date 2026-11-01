@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing[1.5],
-    height: sizes.minTouch,
+    height: sizes.button.sm,
     paddingHorizontal: spacing[3.5],
     borderRadius: radii.full,
     borderWidth: 1.5,

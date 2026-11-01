@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     gap: spacing[2],
     height: sizes.input.height,
     paddingHorizontal: sizes.input.paddingX,
-    borderRadius: radii.lg,
+    borderRadius: radii.field,
     borderWidth: 1,
   },
   value: {

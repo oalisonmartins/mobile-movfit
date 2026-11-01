@@ -78,7 +78,7 @@ export function Button({
 
   const iconSize = size === "sm" ? sizes.icon.sm : sizes.icon.md
   const isDisabled = !!(disabled || loading)
-  const radius = size === "sm" ? radii.md : radii.lg
+  const radius = radii.control
 
   const content = (
     <View
@@ -161,7 +161,7 @@ export function IconButton({
   accessibilityLabel: string
   badge?: number
   size?: number
-  tone?: "card" | "track"
+  tone?: "card" | "track" | "ghost"
   iconColor?: string
 }) {
   const { colors, sizes, spacing, fontSize } = useTheme()
@@ -179,7 +179,8 @@ export function IconButton({
         borderRadius: s / 2,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: tone === "card" ? ib.background : colors.sheet.closeButton.background,
+        backgroundColor:
+          tone === "card" ? ib.background : tone === "track" ? colors.sheet.closeButton.background : "transparent",
         borderWidth: tone === "card" ? 1 : 0,
         borderColor: ib.border,
         opacity: pressed ? 0.7 : 1,

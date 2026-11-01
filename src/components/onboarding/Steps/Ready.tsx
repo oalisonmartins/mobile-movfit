@@ -65,7 +65,7 @@ export const Ready = () => {
         style={{
           width: 64,
           height: 64,
-          borderRadius: radii.xl,
+          borderRadius: radii.card,
           backgroundColor: colors.onboarding.readyIcon.background,
           alignItems: "center",
           justifyContent: "center",
@@ -94,7 +94,7 @@ export const Ready = () => {
               style={{
                 width: "48%",
                 padding: spacing[3],
-                borderRadius: radii.lg,
+                borderRadius: radii.field,
                 backgroundColor: colors.surface.subtle,
                 gap: spacing[1],
               }}

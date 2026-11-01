@@ -1,11 +1,12 @@
-import { Bell, ChevronLeft, Moon, Sun } from "lucide-react-native"
+import { ChevronLeft } from "lucide-react-native"
 import type { ReactNode } from "react"
 import { RefreshControl, ScrollView, type ScrollViewProps, type StyleProp, View, type ViewStyle } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-
 import { useTheme } from "@/contexts/theme"
 import { IconButton } from "./Button"
+import { useDockMetrics } from "./Dock"
 import { DockFade } from "./DockFade"
+import { HeaderFade } from "./HeaderFade"
 import { Text } from "./Text"
 
 export function PageHeader({
@@ -70,10 +71,11 @@ export function Screen({
 }) {
   const { colors, sizes, spacing } = useTheme()
   const insets = useSafeAreaInsets()
+  const dockMetrics = useDockMetrics()
   const bottom =
     extraBottom +
     (withDock
-      ? sizes.screen.contentBottomWithDock + insets.bottom
+      ? dockMetrics.bottom + dockMetrics.height + sizes.screen.contentGapAboveDock
       : footer
         ? sizes.screen.contentBottomWithFooter + insets.bottom
         : spacing[6] + insets.bottom)
@@ -97,7 +99,12 @@ export function Screen({
         }
         {...rest}
       >
-        {header && <View style={{ paddingTop: insets.top, backgroundColor: colors.surface.glass }}>{header}</View>}
+        {header && (
+          <View style={{ paddingTop: insets.top, backgroundColor: colors.surface.background }}>
+            {header}
+            <HeaderFade />
+          </View>
+        )}
 
         <View
           style={[
@@ -110,75 +117,6 @@ export function Screen({
       </ScrollView>
       {withDock ? <DockFade extraHeight={extraBottom} /> : null}
       {footer}
-    </View>
-  )
-}
-
-export function Topbar({
-  name,
-  initials,
-  onToggleTheme,
-  onNotifications,
-  unread = 0,
-}: {
-  name: string
-  initials: string
-  onToggleTheme: () => void
-  onNotifications: () => void
-  unread?: number
-}) {
-  const { colors, sizes, spacing, fonts, fontSize, scheme } = useTheme()
-  const t = colors.topbar
-  return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: spacing[2.5],
-        paddingLeft: sizes.topbar.paddingLeft,
-        paddingRight: sizes.topbar.paddingRight,
-        paddingVertical: sizes.topbar.paddingY,
-        backgroundColor: t.background,
-      }}
-    >
-      <View
-        style={{
-          width: sizes.avatar,
-          height: sizes.avatar,
-          borderRadius: sizes.avatar / 2,
-          backgroundColor: t.avatarBackground,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Text variant="bodyStrong" color={t.avatarText} style={{ fontFamily: fonts.extrabold }}>
-          {initials}
-        </Text>
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text variant="captionStrong" color={t.greeting}>
-          Olá,
-        </Text>
-        <Text
-          variant="bodyStrong"
-          color={t.name}
-          numberOfLines={1}
-          style={{ fontSize: fontSize.md, fontFamily: fonts.extrabold }}
-        >
-          {name}
-        </Text>
-      </View>
-      <IconButton
-        icon={scheme === "dark" ? Sun : Moon}
-        onPress={onToggleTheme}
-        accessibilityLabel={scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
-      />
-      <IconButton
-        icon={Bell}
-        onPress={onNotifications}
-        accessibilityLabel={`Notificações, ${unread} não lidas`}
-        badge={unread}
-      />
     </View>
   )
 }
@@ -217,15 +155,14 @@ export function BackHeader({ title, onBack, right }: { title: string; onBack: ()
 export function StickyFooter({ children, aboveDock }: { children: ReactNode; aboveDock?: boolean }) {
   const { colors, spacing, sizes, zIndex } = useTheme()
   const insets = useSafeAreaInsets()
+  const dockMetrics = useDockMetrics()
   return (
     <View
       style={{
         position: "absolute",
         left: 0,
         right: 0,
-        bottom: aboveDock
-          ? sizes.dock.itemHeight + sizes.dock.padding * 2 + sizes.dock.bottomOffset + insets.bottom
-          : 0,
+        bottom: aboveDock ? dockMetrics.height + dockMetrics.bottom : 0,
         zIndex: zIndex.footer,
         paddingHorizontal: sizes.screen.paddingX,
         paddingTop: spacing[3],

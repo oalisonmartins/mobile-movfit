@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, StyleSheet, View } from "react-native"
 import Animated, { cubicBezier } from "react-native-reanimated"
@@ -20,10 +21,8 @@ export const Tile = ({ item, onPress }: TileProps) => {
   const { colors, radii, spacing, sizes, motion, reduceMotion } = useTheme()
   const [pressed, setPressed] = useState(false)
 
-  const { tile, items } = colors.moreSheet
-  const tone = items[item.key]
+  const { tile } = colors.moreSheet
   const Icon = item.icon
-  const labelColor = item.key === "logout" ? items.logout.label : tile.label
   const scale = pressed && !reduceMotion ? motion.pressedScale : 1
 
   return (
@@ -40,10 +39,9 @@ export const Tile = ({ item, onPress }: TileProps) => {
         style={[
           styles.container,
           {
-            minHeight: sizes.button.lg + spacing[3],
-            gap: spacing[3],
-            padding: spacing[3],
-            borderRadius: radii.xl,
+            gap: spacing[2.5],
+            padding: spacing[3.5],
+            borderRadius: radii.tile,
             borderColor: tile.border,
             backgroundColor: tile.background,
             transform: [{ scale }],
@@ -51,11 +49,14 @@ export const Tile = ({ item, onPress }: TileProps) => {
           PRESS_TRANSITION,
         ]}
       >
-        <View style={[styles.iconBox, { borderRadius: radii.lg, backgroundColor: tone.background }]}>
-          <Icon size={sizes.icon.lg - 2} color={tone.icon} />
+        <View style={styles.top}>
+          <View style={[styles.iconBox, { borderRadius: radii.lg, backgroundColor: tile.iconBackground }]}>
+            <Icon size={sizes.icon.md} color={tile.icon} />
+          </View>
+          <ChevronRight size={sizes.icon.sm} color={tile.chevron} />
         </View>
 
-        <Text variant="bodyStrong" color={labelColor} numberOfLines={1} style={styles.label}>
+        <Text variant="bodyStrong" color={tile.label} numberOfLines={1} style={styles.label}>
           {item.label}
         </Text>
       </Animated.View>
@@ -68,9 +69,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
-    flexDirection: "row",
-    alignItems: "center",
     borderWidth: 1,
+  },
+  top: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
   },
   iconBox: {
     width: 40,

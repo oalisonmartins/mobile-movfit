@@ -1,14 +1,13 @@
 import { Tabs } from "expo-router"
-
-import { Dock } from "@/components/Dock"
+import { TabBar } from "@/components/TabBar"
 import { useTheme } from "@/contexts/theme"
 
-export default function TabsLayout() {
+const TabsLayout = () => {
   const { colors } = useTheme()
 
   return (
     <Tabs
-      tabBar={props => <Dock {...props} />}
+      tabBar={props => <TabBar {...props} />}
       screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.surface.background } }}
     >
       <Tabs.Screen name="index" options={{ title: "Dashboard" }} />
@@ -24,3 +23,5 @@ export default function TabsLayout() {
     </Tabs>
   )
 }
+
+export default TabsLayout

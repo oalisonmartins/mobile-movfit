@@ -120,7 +120,7 @@ export default function HydrationScreen() {
       onRefresh={refetch}
       refreshing={hydrationProgress.isRefetching || hydrationLogs.isRefetching}
     >
-      <PageHeader eyebrow="Hidratação" title={"Hidratação diária"} />
+      <PageHeader eyebrow="Hidratação" title="Seu consumo" />
 
       <Panel.Container style={{ alignItems: "center" }}>
         <RingChart size="large" progress={percent} color={colors.water.ring} trackColor={colors.water.ringTrack}>
@@ -134,7 +134,7 @@ export default function HydrationScreen() {
 
         <View style={{ flexDirection: "row", gap: spacing[2], alignSelf: "stretch" }}>
           {QUICK.map(ml => (
-            <QuickWaterButton key={ml} label={`${ml} ml`} onPress={() => add(ml)} />
+            <QuickWaterButton key={ml} label={`+${ml} ml`} onPress={() => add(ml)} />
           ))}
         </View>
 
@@ -142,8 +142,8 @@ export default function HydrationScreen() {
       </Panel.Container>
 
       <Panel.Container>
-        <Panel.Header title="Últimos 7 dias" description={`Linha de meta: ${formatMl(target)}`} />
-        <BarChart name="Consumo" data={chart} goal={target} formatValue={formatMl} />
+        <Panel.Header title="Últimos 7 dias" />
+        <BarChart name="Consumo" data={chart} goal={target} color={colors.water.ring} formatValue={formatMl} />
       </Panel.Container>
 
       <Panel.Container>
@@ -188,9 +188,9 @@ function HistoryRow({ entry, first, onRemove }: { entry: HydrationEntry; first: 
     >
       <View
         style={{
-          width: 36,
-          height: 36,
-          borderRadius: radii.md,
+          width: sizes.iconBox.md,
+          height: sizes.iconBox.md,
+          borderRadius: radii.lg,
           backgroundColor: w.historyIcon.background,
           alignItems: "center",
           justifyContent: "center",

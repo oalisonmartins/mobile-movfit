@@ -17,7 +17,9 @@ type DonutChartProps = {
 
 export const DonutChart = ({ data, accessibilityLabel, children }: DonutChartProps) => {
   const { colors, sizes } = useTheme()
-  const { diameter } = sizes.donut
+  const { diameter, stroke } = sizes.ring.medium
+  const radius = diameter / 2
+  const innerRadiusInPercent = ((radius - stroke) / radius) * 100
 
   return (
     <View style={{ width: diameter, height: diameter }}>
@@ -29,7 +31,7 @@ export const DonutChart = ({ data, accessibilityLabel, children }: DonutChartPro
           series: [
             {
               type: "pie",
-              radius: ["72%", "95%"],
+              radius: [`${innerRadiusInPercent}%`, "100%"],
               silent: true,
               padAngle: 2,
               avoidLabelOverlap: false,

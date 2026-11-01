@@ -100,13 +100,9 @@ export default function WorkoutScreen() {
               size="sm"
               onPress={() => router.navigate("/workout/new")}
             />
-            <Button
-              label="Iniciar treino de hoje"
-              icon={Play}
-              size="sm"
-              disabled={!todayDay || todayDay.isRest}
-              onPress={() => todayDay && start(todayDay.id)}
-            />
+            {todayDay && !todayDay.isRest && (
+              <Button label="Iniciar treino de hoje" icon={Play} size="sm" onPress={() => start(todayDay.id)} />
+            )}
           </>
         }
       />
@@ -130,7 +126,7 @@ export default function WorkoutScreen() {
                   minHeight: 88,
                   padding: spacing[3],
                   gap: spacing[1],
-                  borderRadius: radii.xl,
+                  borderRadius: radii.tile,
                   borderWidth: 1.5,
                   borderColor: on ? d.selectedBackground : d.border,
                   backgroundColor: on ? d.selectedBackground : rest ? d.restBackground : d.background,
@@ -151,7 +147,13 @@ export default function WorkoutScreen() {
                     />
                   ) : null}
                 </View>
-                <Text variant="label" color={on ? d.selectedText : rest ? d.restText : d.text} numberOfLines={2}>
+                <Text
+                  variant="label"
+                  color={on ? d.selectedText : rest ? d.restText : d.text}
+                  numberOfLines={rest ? 1 : 2}
+                  adjustsFontSizeToFit={rest}
+                  minimumFontScale={0.85}
+                >
                   {rest ? "Descanso" : wd?.name}
                 </Text>
                 {!rest && wd ? (
@@ -188,7 +190,7 @@ export default function WorkoutScreen() {
           <EmptyState
             variant="inline"
             icon={Moon}
-            title={`${selected === today ? "Hoje é dia de descanso" : "Dia de descanso"}. Seu corpo também treina quando recupera 🔥`}
+            title={`${selected === today ? "Hoje é dia de descanso" : "Dia de descanso"}. Seu corpo também treina quando recupera.`}
           />
         )}
       </Panel.Container>
@@ -229,7 +231,12 @@ export default function WorkoutScreen() {
         <Panel.Container>
           <Panel.Header
             title="Preferências de treino"
-            action={<Button label="Editar" variant="ghost" size="sm" onPress={() => router.navigate("/preferences")} />}
+            action={
+              <Panel.Link
+                accessibilityLabel="Editar preferências de treino"
+                onPress={() => router.navigate("/preferences")}
+              />
+            }
           />
           <View>
             <KeyValueRow first label="Nível" value={EXPERIENCE_LEVEL_LABELS[preference.data.experienceLevel]} />

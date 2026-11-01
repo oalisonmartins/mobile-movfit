@@ -1,30 +1,43 @@
+import { router } from "expo-router"
+import { Bell, Moon, Sun } from "lucide-react-native"
 import { useState } from "react"
 import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useNotificationsStore } from "@/stores/notifications"
 import { getInitials } from "@/utils/get-initials"
-import { Topbar } from "./Layout"
 import { NotificationsSheet } from "./NotificationsSheet"
+import { Topbar } from "./Topbar"
 
 export function AppTopbar() {
-  const { toggle } = useTheme()
+  const { toggle, scheme } = useTheme()
   const { data: me } = useMe()
 
   const [open, setOpen] = useState(false)
 
-  const unread = useNotificationsStore(s => s.items.filter(i => !i.read).length)
+  const unreadNotificationsCount = useNotificationsStore(state => state.items.filter(item => !item.read).length)
 
   const name = me.name ?? ""
 
   return (
     <>
-      <Topbar
-        name={name}
-        initials={getInitials(name) || "·"}
-        onToggleTheme={toggle}
-        onNotifications={() => setOpen(true)}
-        unread={unread}
-      />
+      <Topbar.Root>
+        <Topbar.Avatar initials={getInitials(name) || "·"} onPress={() => router.navigate("/settings")} />
+        <Topbar.Greeting name={name} />
+        <Topbar.Actions>
+          <Topbar.Action
+            icon={scheme === "dark" ? Sun : Moon}
+            onPress={toggle}
+            accessibilityLabel={scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+          />
+          <Topbar.Action
+            icon={Bell}
+            onPress={() => setOpen(true)}
+            accessibilityLabel={`Notificações, ${unreadNotificationsCount} não lidas`}
+            badge={unreadNotificationsCount}
+          />
+        </Topbar.Actions>
+      </Topbar.Root>
+
       <NotificationsSheet visible={open} onClose={() => setOpen(false)} />
     </>
   )

@@ -1,5 +1,5 @@
-import { TrendingDown, TrendingUp } from "lucide-react-native"
-import { View } from "react-native"
+import { ChevronRight, TrendingDown, TrendingUp } from "lucide-react-native"
+import { Pressable, View } from "react-native"
 
 import { useTheme } from "@/contexts/theme"
 import { Sparkline } from "./Charts"
@@ -14,6 +14,7 @@ export function StatCard({
   deltaDirection = "up",
   spark,
   sparkColor,
+  onPress,
 }: {
   label: string
   value: string
@@ -23,21 +24,24 @@ export function StatCard({
   deltaDirection?: "up" | "down"
   spark?: number[]
   sparkColor?: string
+  onPress?: () => void
 }) {
-  const { colors, shadows, radii, spacing, fonts } = useTheme()
+  const { colors, shadows, radii, spacing, fonts, sizes } = useTheme()
   const s = colors.statCard
   const d = deltaDirection === "up" ? s.deltaUp : s.deltaDown
   const DeltaIcon = deltaDirection === "up" ? TrendingUp : TrendingDown
-  return (
+  const accessibilityLabel = `${label}: ${value}${unit ? ` ${unit}` : ""}${sub ? `, ${sub}` : ""}`
+
+  const card = (
     <View
-      accessible
-      accessibilityLabel={`${label}: ${value}${unit ? ` ${unit}` : ""}${sub ? `, ${sub}` : ""}`}
+      accessible={!onPress}
+      accessibilityLabel={onPress ? undefined : accessibilityLabel}
       style={[
         {
           flex: 1,
-          minWidth: "45%",
+          minWidth: onPress ? undefined : "45%",
           backgroundColor: s.background,
-          borderRadius: radii.xl,
+          borderRadius: radii.card,
           borderWidth: 1,
           borderColor: s.border,
           padding: spacing[3.5],
@@ -58,7 +62,7 @@ export function StatCard({
               gap: 2,
               paddingHorizontal: 6,
               paddingVertical: 2,
-              borderRadius: radii.xs,
+              borderRadius: radii.full,
               backgroundColor: d.background,
             }}
           >
@@ -67,6 +71,8 @@ export function StatCard({
               {delta}
             </Text>
           </View>
+        ) : onPress ? (
+          <ChevronRight size={sizes.icon.sm} color={s.label} />
         ) : null}
       </View>
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[1] }}>
@@ -92,5 +98,18 @@ export function StatCard({
         ) : null}
       </View>
     </View>
+  )
+
+  if (!onPress) return card
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => ({ flex: 1, minWidth: "45%", opacity: pressed ? 0.85 : 1 })}
+    >
+      {card}
+    </Pressable>
   )
 }

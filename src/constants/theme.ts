@@ -162,30 +162,21 @@ const dock = (p: Palette) => ({
   blurTint: p === darkPalette ? "dark" : "light",
   item: {
     icon: p.muted2,
-    label: p.muted2,
     background: "transparent",
   },
   itemActive: {
     icon: p.brandText,
-    label: p.brandText,
     background: p.brandTint,
-  },
-  center: {
-    gradient: gradients.brand,
-    icon: "#ffffff",
-    ring: p.card,
-    shadow: p.brandGlow,
-    label: p.muted2,
-    labelActive: p.brandText,
   },
 })
 
 const topbar = (p: Palette) => ({
-  background: p.glass,
   avatarBackground: p.brandSoft,
   avatarText: p.brandText,
-  greeting: p.muted2,
-  name: p.ink,
+  avatarRing: p.background,
+  date: p.muted2,
+  greeting: p.ink,
+  actions: { background: p.card, border: p.line },
   iconButton: { background: p.card, border: p.line, icon: p.ink2 },
   badge: { background: p.danger, text: "#ffffff", border: p.card },
 })
@@ -235,6 +226,7 @@ const panel = (p: Palette) => ({
   title: p.ink,
   description: p.muted2,
   shadow: p.shadow,
+  link: { icon: p.muted2, pressed: p.track },
   featured: {
     background: p.featured,
     title: p.featuredTitle,
@@ -342,14 +334,13 @@ const sheet = (p: Palette) => ({
 })
 
 const moreSheet = (p: Palette) => ({
-  tile: { background: p.background, border: p.line, label: p.ink },
-  items: {
-    weight: { background: p.pinkSoft, icon: p.pink },
-    measures: { background: p.successSoft, icon: p.success },
-    preferences: { background: p.brandSoft, icon: p.brandText },
-    plans: { background: p.warningSoft, icon: p.warning },
-    settings: { background: p.infoSoft, icon: p.info },
-    logout: { background: p.dangerSoft, icon: p.danger, label: p.danger },
+  tile: {
+    background: p.card,
+    border: p.line2,
+    label: p.ink,
+    chevron: p.muted2,
+    iconBackground: p.brandSoft,
+    icon: p.brandText,
   },
 })
 
@@ -360,6 +351,7 @@ const toast = (p: Palette) => ({
   success: { iconBackground: p.successSoft, icon: p.success },
   error: { iconBackground: p.dangerSoft, icon: p.danger },
   info: { iconBackground: p.infoSoft, icon: p.info },
+  action: { background: p.brandSoft, text: p.brandText },
 })
 
 const notification = (p: Palette) => ({
@@ -435,14 +427,22 @@ const workout = (p: Palette) => ({
     muscleText: p.ink2,
   },
   rest: { background: p.track, icon: p.muted2 },
+  builder: {
+    day: { background: p.card, border: p.line, label: p.muted2, name: p.ink },
+    dayActive: { background: p.brand, border: p.brand, label: "rgba(255,255,255,0.8)", name: "#ffffff" },
+    training: p.brand,
+    trainingActive: "#ffffff",
+    rest: p.line2,
+    invalid: p.danger,
+  },
+  today: { background: p.brandSoft, icon: p.brandText },
   streak: {
-    background: p.featured,
-    title: p.featuredTitle,
-    text: p.featuredText,
-    flameBackground: "rgba(247,144,9,0.16)",
+    title: p.ink,
+    text: p.muted2,
+    flameBackground: p.warningSoft,
     flame: p.warning,
-    dayOn: p.featuredAccent,
-    dayOff: p.featuredLine,
+    dayOn: p.brand,
+    dayOff: p.line2,
   },
   run: {
     set: { background: p.card, border: p.line2, text: p.ink, check: p.placeholder },
@@ -465,6 +465,11 @@ const workout = (p: Palette) => ({
   },
 })
 
+const addButton = (p: Palette) => ({
+  border: p.line2,
+  text: p.brandText,
+})
+
 const meal = (p: Palette) => ({
   iconBackground: p.brandSoft,
   icon: p.brandText,
@@ -480,7 +485,7 @@ const meal = (p: Palette) => ({
 const water = (p: Palette) => ({
   ring: p.info,
   ringTrack: p.track,
-  quickButton: { background: p.infoSoft, border: p.line2, text: p.infoInk },
+  quickButton: { background: p.infoSoft, border: `${p.info}40`, text: p.infoInk },
   historyIcon: { background: p.infoSoft, icon: p.info },
   removeIcon: p.muted2,
 })
@@ -547,6 +552,7 @@ const buildColors = (p: Palette) => ({
   skeleton: skeleton(p),
   sheet: sheet(p),
   moreSheet: moreSheet(p),
+  addButton: addButton(p),
   toast: toast(p),
   notification: notification(p),
   chart: chart(p),
@@ -591,7 +597,7 @@ export const fontSize = {
 export const typography = {
   display: { fontFamily: fonts.extrabold, fontSize: 44, lineHeight: 48, letterSpacing: -1.3 },
   price: { fontFamily: fonts.extrabold, fontSize: 32, lineHeight: 36, letterSpacing: -0.8 },
-  pageTitle: { fontFamily: fonts.extrabold, fontSize: 30, lineHeight: 34, letterSpacing: -0.75 },
+  pageTitle: { fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 31, letterSpacing: -0.6 },
   value: { fontFamily: fonts.extrabold, fontSize: 24, lineHeight: 28, letterSpacing: -0.5 },
   sectionTitle: { fontFamily: fonts.extrabold, fontSize: 19, lineHeight: 24, letterSpacing: -0.2 },
   panelTitle: { fontFamily: fonts.extrabold, fontSize: 16, lineHeight: 20, letterSpacing: -0.16 },
@@ -604,7 +610,6 @@ export const typography = {
   captionStrong: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16 },
   caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16 },
   micro: { fontFamily: fonts.semibold, fontSize: 11, lineHeight: 14 },
-  dockLabel: { fontFamily: fonts.semibold, fontSize: 10.5, lineHeight: 13 },
   overline: {
     fontFamily: fonts.extrabold,
     fontSize: 11,
@@ -624,6 +629,10 @@ export const radii = {
   "3xl": 26,
   "4xl": 32,
   full: 999,
+  control: 999,
+  field: 16,
+  tile: 18,
+  card: 22,
 } as const
 
 export const spacing = {
@@ -645,37 +654,34 @@ export const spacing = {
 
 export const sizes = {
   minTouch: 44,
-  screen: { paddingX: 20, sectionGap: 16, contentBottomWithDock: 118, contentBottomWithFooter: 120 },
+  screen: { paddingX: 20, sectionGap: 16, contentGapAboveDock: 30, contentBottomWithFooter: 120 },
   panel: { padding: 20, gap: 14 },
-  button: { sm: 36, default: 48, lg: 52, paddingX: { sm: 12, default: 18, lg: 20 } },
+  button: { sm: 40, default: 48, lg: 52, paddingX: { sm: 16, default: 22, lg: 24 } },
   iconButton: 44,
+  iconBox: { sm: 32, md: 40 },
   input: { height: 48, paddingX: 14, textAreaMinHeight: 96 },
   icon: { xs: 14, sm: 16, md: 18, lg: 22, xl: 24 },
   avatar: 40,
   dock: {
     padding: 7,
     itemWidth: 68,
-    itemHeight: 58,
+    itemHeight: 48,
     iconSize: 22,
-    centerSize: 60,
-    centerLift: 28,
-    centerRing: 4,
     bottomOffset: 16,
     sideGutter: 12,
     pressedScale: 0.94,
     fadeHeight: 56,
   },
-  topbar: { paddingLeft: 20, paddingRight: 14, paddingY: 8 },
+  topbar: { paddingLeft: 20, paddingRight: 14, paddingY: 8, fadeHeight: 24 },
   sheet: { handleWidth: 40, handleHeight: 5, paddingX: 20, maxHeightRatio: 0.88 },
   // Traço em ~14% do diâmetro: faixa usual de anéis de progresso (12–15%), legível sem engolir o conteúdo central.
   ring: {
-    small: { diameter: 96, stroke: 14 },
+    medium: { diameter: 136, stroke: 16 },
     large: { diameter: 210, stroke: 28 },
   },
-  donut: { diameter: 148 },
   progress: { height: 8, heightSm: 6 },
   switch: { width: 46, height: 26, thumb: 20 },
-  emptyIcon: { box: 76, icon: 34, radius: 24 },
+  emptyIcon: { box: 64, icon: 28, radius: 20 },
   skeleton: { line: 14, title: 30, card: 128 },
 } as const
 

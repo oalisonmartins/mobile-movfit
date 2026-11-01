@@ -18,9 +18,9 @@ export function Badge({ label, tone = "neutral", icon: Icon }: { label: string; 
         flexDirection: "row",
         alignItems: "center",
         gap: 3,
-        paddingHorizontal: 7,
+        paddingHorizontal: 8,
         paddingVertical: 3,
-        borderRadius: radii.xs,
+        borderRadius: radii.full,
         backgroundColor: t.soft,
         alignSelf: "flex-start",
       }}
@@ -51,7 +51,7 @@ export function InfoNote({
         flexDirection: "row",
         gap: spacing[2.5],
         padding: spacing[3.5],
-        borderRadius: radii.lg,
+        borderRadius: radii.field,
         backgroundColor: t.background,
       }}
     >
@@ -90,7 +90,7 @@ export function EmptyState({
           alignItems: "center",
           gap: spacing[2.5],
           padding: spacing[3.5],
-          borderRadius: radii.lg,
+          borderRadius: radii.field,
           borderWidth: 1,
           borderStyle: "dashed",
           borderColor: e.inline.border,
@@ -175,7 +175,7 @@ export function ErrorState({
         style={{
           width: 56,
           height: 56,
-          borderRadius: radii.xl,
+          borderRadius: radii.card,
           backgroundColor: e.iconBackground,
           alignItems: "center",
           justifyContent: "center",

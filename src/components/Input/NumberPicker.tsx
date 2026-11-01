@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from "react-native"
-import { fontSize, radii, spacing } from "@/constants/theme"
+import { fontSize, radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { Text } from "../Text"
 
@@ -59,8 +59,8 @@ const styles = StyleSheet.create({
   },
   item: {
     flex: 1,
-    height: 52,
-    borderRadius: radii.lg,
+    height: sizes.button.default,
+    borderRadius: radii.field,
     borderWidth: 1.5,
     alignItems: "center",
     justifyContent: "center",

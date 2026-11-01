@@ -45,7 +45,7 @@ export const buildChartTheme = (colors: Colors) => {
     },
     legend: {
       bottom: 0,
-      icon: "roundRect",
+      icon: "circle",
       itemWidth: 10,
       itemHeight: 10,
       itemGap: 16,

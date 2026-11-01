@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     minHeight: 56,
     paddingHorizontal: spacing[3.5],
     paddingVertical: spacing[2.5],
-    borderRadius: radii.lg,
+    borderRadius: radii.field,
     borderWidth: 1.5,
   },
   text: {

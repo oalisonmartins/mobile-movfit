@@ -13,22 +13,22 @@ export function StreakCard({ streak }: { streak: WorkoutStreak }) {
   const days = streak.currentStreakInDays
 
   return (
-    <Panel.Container tone="featured">
+    <Panel.Container>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{
-            width: 48,
-            height: 48,
+            width: sizes.iconBox.md,
+            height: sizes.iconBox.md,
             borderRadius: radii.lg,
             backgroundColor: s.flameBackground,
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Flame size={sizes.icon.xl} color={s.flame} />
+          <Flame size={sizes.icon.lg} color={s.flame} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text variant="sectionTitle" color={s.title}>
+          <Text variant="panelTitle" color={s.title}>
             {days === 0 ? "Comece sua sequência" : `${days} ${days === 1 ? "dia" : "dias"} seguidos`}
           </Text>
           <Text variant="sm" color={s.text}>

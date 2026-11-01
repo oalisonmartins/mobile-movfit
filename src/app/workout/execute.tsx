@@ -121,7 +121,7 @@ export default function RunWorkoutScreen() {
     })
     clearRun()
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-    toast.success("Treino concluído! 💪")
+    toast.success("Treino concluído!")
     router.back()
   }
 
@@ -184,7 +184,7 @@ export default function RunWorkoutScreen() {
                 style={{
                   flex: 1,
                   height: sizes.button.default,
-                  borderRadius: radii.lg,
+                  borderRadius: radii.field,
                   borderWidth: 1,
                   borderColor: r.restPanel.ghostBorder,
                   backgroundColor: r.restPanel.ghostBackground,
@@ -218,7 +218,7 @@ export default function RunWorkoutScreen() {
                   gap: spacing[3],
                   minHeight: 56,
                   paddingHorizontal: spacing[4],
-                  borderRadius: radii.lg,
+                  borderRadius: radii.field,
                   borderWidth: 1.5,
                   borderColor: s.border,
                   backgroundColor: s.background,

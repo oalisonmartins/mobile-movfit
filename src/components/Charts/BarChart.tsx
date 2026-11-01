@@ -11,10 +11,11 @@ type BarChartProps = {
   name: string
   goal?: number
   height?: number
+  color?: string
   formatValue: FormatValue
 }
 
-export const BarChart = ({ data, name, goal, height = 200, formatValue }: BarChartProps) => {
+export const BarChart = ({ data, name, goal, height = 200, color, formatValue }: BarChartProps) => {
   const { colors } = useTheme()
   const { bar } = colors.chart
 
@@ -37,7 +38,7 @@ export const BarChart = ({ data, name, goal, height = 200, formatValue }: BarCha
           {
             type: "bar",
             name,
-            color: bar.default,
+            color: color ?? bar.default,
             data: data.map(d => ({
               value: d.value,
               itemStyle: goal && d.value >= goal ? { color: bar.goalReached } : undefined,

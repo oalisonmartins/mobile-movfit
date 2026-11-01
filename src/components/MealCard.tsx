@@ -6,7 +6,6 @@ import type { NutritionEntry } from "@/types/nutrition-entry"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { getMealIcon } from "@/utils/meals/get-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
-import { EmptyState } from "./Feedback"
 import { Panel } from "./Panel"
 import { Text } from "./Text"
 
@@ -32,9 +31,9 @@ export function MealCard({
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{
-            width: 38,
-            height: 38,
-            borderRadius: radii.md,
+            width: sizes.iconBox.md,
+            height: sizes.iconBox.md,
+            borderRadius: radii.lg,
             backgroundColor: m.iconBackground,
             alignItems: "center",
             justifyContent: "center",
@@ -64,9 +63,7 @@ export function MealCard({
         </View>
       </View>
 
-      {entries.length === 0 ? (
-        <EmptyState variant="inline" icon={PlusCircle} title="Nenhum alimento registrado ainda nesta refeição" />
-      ) : (
+      {entries.length > 0 && (
         <View>
           {entries.map((e, i) => (
             <View

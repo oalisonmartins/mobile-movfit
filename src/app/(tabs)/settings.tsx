@@ -1,4 +1,4 @@
-import { Download, KeyRound, Save, Trash2 } from "lucide-react-native"
+import { Download, KeyRound, LogOut, Save, Trash2 } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
@@ -16,6 +16,7 @@ import { useTheme } from "@/contexts/theme"
 import { UnitSystem } from "@/enums/profile"
 import { useChangePassword } from "@/hooks/mutations/auth/use-change-password"
 import { useDeleteAccount } from "@/hooks/mutations/auth/use-delete-account"
+import { useSignout } from "@/hooks/mutations/auth/use-signout"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
 import { useExportData } from "@/hooks/mutations/settings/use-export-data"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
@@ -49,6 +50,7 @@ export default function SettingsScreen() {
   const updateProfile = useUpdateProfile()
   const exportData = useExportData()
   const deleteAccount = useDeleteAccount()
+  const signout = useSignout()
   const notifications = usePreferences(s => s.notifications)
   const setNotifications = usePreferences(s => s.setNotifications)
 
@@ -56,6 +58,7 @@ export default function SettingsScreen() {
   const [notif, setNotif] = useState(notifications)
   const [passwordOpen, setPasswordOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [signoutOpen, setSignoutOpen] = useState(false)
 
   useEffect(() => {
     if (profile.data === undefined || options) {
@@ -116,6 +119,7 @@ export default function SettingsScreen() {
           <KeyValueRow first label="Nome" value={user.name} />
           <KeyValueRow label="E-mail" value={user.email} />
         </View>
+        <Button label="Sair da conta" icon={LogOut} variant="outline" onPress={() => setSignoutOpen(true)} />
       </Panel.Container>
 
       <Panel.Container>
@@ -185,6 +189,15 @@ export default function SettingsScreen() {
       </Panel.Container>
 
       <PasswordSheet visible={passwordOpen} onClose={() => setPasswordOpen(false)} />
+      <ConfirmSheet
+        visible={signoutOpen}
+        onClose={() => setSignoutOpen(false)}
+        title="Sair da sua conta?"
+        description="Você precisará entrar novamente com seu e-mail e senha para acessar o Movfit."
+        confirmLabel="Sair"
+        loading={signout.isPending}
+        onConfirm={() => signout.mutate()}
+      />
       <ConfirmSheet
         visible={deleteOpen}
         onClose={() => setDeleteOpen(false)}

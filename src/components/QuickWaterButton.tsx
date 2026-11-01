@@ -23,13 +23,13 @@ export function QuickWaterButton({
       accessibilityLabel={`Adicionar ${label}`}
       style={({ pressed }) => ({
         flex: 1,
-        minHeight: sizes.minTouch,
+        height: sizes.button.sm,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "center",
         gap: spacing[1],
         paddingHorizontal: spacing[2],
-        borderRadius: radii.lg,
+        borderRadius: radii.control,
         borderWidth: 1,
         borderColor: q.border,
         backgroundColor: q.background,

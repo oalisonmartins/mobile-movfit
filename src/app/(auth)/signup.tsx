@@ -147,7 +147,12 @@ function PasswordRules({ password, onLayout }: { password: string; onLayout: Vie
     <View
       onLayout={onLayout}
       accessibilityLabel="Requisitos da senha"
-      style={{ backgroundColor: ruleColors.background, borderRadius: radii.lg, padding: spacing[3], gap: spacing[1.5] }}
+      style={{
+        backgroundColor: ruleColors.background,
+        borderRadius: radii.field,
+        padding: spacing[3],
+        gap: spacing[1.5],
+      }}
     >
       {PASSWORD_RULES.map(rule => {
         const ok = rule.test(password)

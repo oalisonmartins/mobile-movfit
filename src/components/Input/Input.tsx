@@ -72,7 +72,7 @@ export const Input = ({
         />
 
         {unit && (
-          <Text variant="bodyStrong" color={input.unit} style={styles.unit}>
+          <Text variant="bodyStrong" color={input.unit} numberOfLines={1} style={styles.unit}>
             {unit}
           </Text>
         )}
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     gap: spacing[2.5],
     minHeight: sizes.input.height,
     paddingHorizontal: sizes.input.paddingX,
-    borderRadius: radii.lg,
+    borderRadius: radii.field,
   },
   containerMultiline: {
     alignItems: "flex-start",
@@ -97,6 +97,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    minWidth: spacing[8],
     minHeight: sizes.input.height - 2,
     paddingVertical: 0,
     fontFamily: fonts.medium,
@@ -106,6 +107,7 @@ const styles = StyleSheet.create({
     minHeight: 72,
   },
   unit: {
+    flexShrink: 1,
     fontFamily: fonts.semibold,
   },
 })

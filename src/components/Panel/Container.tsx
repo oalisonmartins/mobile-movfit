@@ -24,13 +24,13 @@ export const Container = ({ children, style, padding, tone = "card", onPress }: 
   const styles: StyleProp<ViewStyle> = [
     {
       backgroundColor,
-      borderRadius: radii["2xl"],
+      borderRadius: radii.card,
       padding: padding ?? sizes.panel.padding,
       gap: sizes.panel.gap,
       borderWidth: 1,
       borderColor: tone === "featured" ? panel.featured.border : panel.border,
       overflow: tone === "featured" ? "hidden" : "visible",
-      ...(tone === "featured" ? shadows.glow : tone === "card" ? shadows.card : null),
+      ...(tone === "subtle" ? null : shadows.card),
     },
     style,
   ]

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { StyleSheet } from "react-native"
 import Animated from "react-native-reanimated"
-import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useTheme } from "@/contexts/theme"
+import { useDockMetrics } from "../Dock"
 import { useMoreSheet } from "./context"
 
 type ContentProps = {
@@ -12,11 +12,9 @@ type ContentProps = {
 export const Content = ({ children }: ContentProps) => {
   const { colors, radii, spacing, sizes, shadows } = useTheme()
   const { sheetStyle, onSheetLayout } = useMoreSheet()
-  const insets = useSafeAreaInsets()
+  const dockMetrics = useDockMetrics()
 
-  // O sheet abre acima do Dock: o espaço inferior acompanha a altura total da barra.
-  const dockClearance =
-    insets.bottom + sizes.dock.bottomOffset + sizes.dock.itemHeight + sizes.dock.padding * 2 + spacing[3]
+  const dockClearance = dockMetrics.bottom + dockMetrics.height + spacing[3]
 
   return (
     <Animated.View

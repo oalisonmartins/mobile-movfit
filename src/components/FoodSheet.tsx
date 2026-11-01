@@ -206,7 +206,7 @@ function MacroPreview({ items }: { items: { label: string; value: string; color:
           style={{
             width: "48.5%",
             padding: spacing[3],
-            borderRadius: radii.lg,
+            borderRadius: radii.field,
             backgroundColor: colors.surface.subtle,
             gap: 2,
           }}
