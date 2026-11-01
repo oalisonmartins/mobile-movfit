@@ -6,7 +6,8 @@ import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button, IconButton } from "@/components/Button"
 import { Chart } from "@/components/Charts"
-import { Badge, EmptyState, ErrorState, ScreenSkeleton, type Tone } from "@/components/Feedback"
+import { Delta } from "@/components/Delta"
+import { EmptyState, ErrorState, ScreenSkeleton, type Tone } from "@/components/Feedback"
 import { Input, SegmentedTabs, UnitInput } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
@@ -25,7 +26,6 @@ import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { maskInputDate } from "@/utils/masks/mask-input-date"
 import { formatKg } from "@/utils/numbers/format-kg"
-import { formatSigned } from "@/utils/numbers/format-signed"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
@@ -71,8 +71,9 @@ export default function WeightScreen() {
                 <Text variant="pageTitle" accessibilityRole="summary">
                   {formatKg(summary.currentWeightInKg)}
                 </Text>
-                <Badge
-                  label={formatSigned(summary.differenceInKg, "kg")}
+                <Delta
+                  value={summary.differenceInKg}
+                  unit="kg"
                   tone={getDeltaTone({ goal, difference: summary.differenceInKg, kind: "weight" })}
                 />
               </View>
@@ -142,7 +143,7 @@ export default function WeightScreen() {
                     isFirst={recordIndex === 0}
                     date={formatApiDate(record.date, "PP")}
                     value={formatKg(record.weightInKg)}
-                    delta={previous && difference !== 0 ? formatSigned(difference, "kg") : undefined}
+                    delta={previous && difference !== 0 ? difference : undefined}
                     tone={getDeltaTone({ goal, difference, kind: "weight" })}
                   />
                 )
@@ -175,7 +176,7 @@ function RecordRow({
 }: {
   date: string
   value: string
-  delta?: string
+  delta?: number
   tone: Tone
   isFirst: boolean
 }) {
@@ -195,12 +196,10 @@ function RecordRow({
       <Text tone="muted" style={{ flex: 1 }}>
         {date}
       </Text>
-      {delta ? (
-        <View>
-          <Badge label={delta} tone={tone} />
-        </View>
-      ) : null}
-      <Text variant="bodyStrong">{value}</Text>
+      {delta ? <Delta value={delta} unit="kg" tone={tone} /> : null}
+      <Text variant="bodyStrong" style={{ fontVariant: ["tabular-nums"] }}>
+        {value}
+      </Text>
     </View>
   )
 }

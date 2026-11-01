@@ -246,8 +246,6 @@ const statCard = (p: Palette) => ({
   value: p.ink,
   unit: p.muted2,
   sub: p.muted2,
-  deltaUp: { background: p.successSoft, text: p.successInk },
-  deltaDown: { background: p.warningSoft, text: p.warningInk },
   spark: { calories: p.brand, protein: p.success, water: p.info, weight: p.pink },
 })
 
@@ -465,7 +463,6 @@ const addButton = (p: Palette) => ({
 const meal = (p: Palette) => ({
   iconBackground: p.brandSoft,
   icon: p.brandText,
-  kcalBackground: p.brandTint,
   kcalText: p.brandText,
   item: p.ink,
   itemMeta: p.muted2,
@@ -487,6 +484,7 @@ const plan = (p: Palette) => ({
     border: p.line,
     title: p.ink,
     text: p.muted2,
+    eyebrow: p.brandText,
     check: p.success,
     buttonBackground: p.card,
     buttonBorder: p.line2,
@@ -497,6 +495,7 @@ const plan = (p: Palette) => ({
     border: p.brand,
     title: p.ink,
     text: p.muted2,
+    eyebrow: p.brandText,
     check: p.success,
     buttonBackground: p.track,
     buttonText: p.muted2,
@@ -506,11 +505,12 @@ const plan = (p: Palette) => ({
     border: p.featuredLine,
     title: p.featuredTitle,
     text: p.featuredText,
+    eyebrow: p.featuredAccent,
     check: p.featuredAccent,
     buttonGradient: gradients.brand,
     buttonText: "#ffffff",
   },
-  discountBadge: { background: p.successSoft, text: p.successInk },
+  discount: p.successInk,
   faq: { question: p.ink, answer: p.muted2, chevron: p.muted2, divider: p.line },
 })
 

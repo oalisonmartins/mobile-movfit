@@ -1,4 +1,4 @@
-import { ChevronRight, TrendingDown, TrendingUp } from "lucide-react-native"
+import { ChevronRight } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 
 import { useTheme } from "@/contexts/theme"
@@ -10,8 +10,6 @@ export function StatCard({
   value,
   unit,
   sub,
-  delta,
-  deltaDirection = "up",
   spark,
   sparkColor,
   onPress,
@@ -20,16 +18,12 @@ export function StatCard({
   value: string
   unit?: string
   sub?: string
-  delta?: string
-  deltaDirection?: "up" | "down"
   spark?: number[]
   sparkColor?: string
   onPress?: () => void
 }) {
-  const { colors, shadows, radii, spacing, fonts, sizes } = useTheme()
+  const { colors, shadows, radii, spacing, sizes } = useTheme()
   const s = colors.statCard
-  const d = deltaDirection === "up" ? s.deltaUp : s.deltaDown
-  const DeltaIcon = deltaDirection === "up" ? TrendingUp : TrendingDown
   const accessibilityLabel = `${label}: ${value}${unit ? ` ${unit}` : ""}${sub ? `, ${sub}` : ""}`
 
   const card = (
@@ -54,26 +48,7 @@ export function StatCard({
         <Text variant="captionStrong" color={s.label} numberOfLines={1} style={{ flexShrink: 1 }}>
           {label}
         </Text>
-        {delta ? (
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 2,
-              paddingHorizontal: 6,
-              paddingVertical: 2,
-              borderRadius: radii.full,
-              backgroundColor: d.background,
-            }}
-          >
-            <DeltaIcon size={11} color={d.text} />
-            <Text variant="micro" color={d.text} style={{ fontFamily: fonts.extrabold }}>
-              {delta}
-            </Text>
-          </View>
-        ) : onPress ? (
-          <ChevronRight size={sizes.icon.sm} color={s.label} />
-        ) : null}
+        {onPress ? <ChevronRight size={sizes.icon.sm} color={s.label} /> : null}
       </View>
       <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[1] }}>
         <Text variant="value" color={s.value} numberOfLines={1} adjustsFontSizeToFit>

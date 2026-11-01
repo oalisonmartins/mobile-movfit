@@ -5,7 +5,8 @@ import { View } from "react-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMeasurementForm"
 import { Chart } from "@/components/Charts"
-import { Badge, EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
+import { Delta } from "@/components/Delta"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { ChipGroup, SegmentedTabs } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
@@ -25,7 +26,6 @@ import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatCm } from "@/utils/numbers/format-cm"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
-import { formatSigned } from "@/utils/numbers/format-signed"
 import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
 const PERIODS = [
@@ -183,8 +183,9 @@ export default function BodyMeasurementScreen() {
                     {formatDecimal(site.summary.initialValueInCm)} → {formatCm(site.summary.currentValueInCm)}
                   </Text>
                 </View>
-                <Badge
-                  label={formatSigned(site.summary.differenceInCm, "cm")}
+                <Delta
+                  value={site.summary.differenceInCm}
+                  unit="cm"
                   tone={getDeltaTone({
                     goal: profile.data?.goal,
                     difference: site.summary.differenceInCm,

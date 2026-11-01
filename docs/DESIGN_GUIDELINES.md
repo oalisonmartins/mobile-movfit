@@ -57,7 +57,15 @@ getDeltaTone({ goal, difference, kind: "measurement", site })
 | `RECOMPOSITION` | neutral | queda = success | alta = success |
 | `MAINTENANCE` | neutral | neutral | neutral |
 
-Use com `Badge` (`tone={getDeltaTone(...)}`). Nunca usar `warning`/vermelho para variação de corpo — não é erro.
+Use com `Delta` (`value`, `unit`, `tone={getDeltaTone(...)}`): seta + valor absoluto na cor do tom, sem fundo. Nunca usar `warning`/vermelho para variação de corpo — não é erro.
+
+### G3.1 — Indicadores sem badge
+O app não usa badges/pílulas coloridas para dados. Seguindo Apple Health, WHOOP e MacroFactor, o dado é tipografia:
+- **Variação**: `Delta` (seta + número colorido). A direção vem da seta, não só da cor.
+- **Consumido × planejado**: número em destaque + `/ meta unidade` em tom secundário, com `ProgressTrack` fino (`sizes.progress.heightSm`) quando há meta. Meta batida pinta o número e a barra de `success`.
+- **Status e rótulos** (tipo de série, plano atual, plano recomendado, desconto): texto colorido — `captionStrong` com ícone opcional, ou `overline` acima do título. Nunca texto sobre fundo `soft` em `radii.full`.
+- Chips continuam existindo apenas como **controle** (seleção/filtro), nunca para exibir dado.
+- Números que se comparam em coluna usam `fontVariant: ["tabular-nums"]`.
 
 ### G4 — Constantes de hidratação
 
@@ -107,7 +115,7 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 - Traço mais fino: `sizes.ring.medium.stroke = 12` (antes 16) e `sizes.ring.large.stroke = 16` (antes 28).
 - Trilho na própria cor do anel com 16% de opacidade (antes `track` cinza, quase invisível no escuro) e arco com degradê.
 - Quando a meta é atingida, a tela passa `color={colors.palette.success}`.
-- Centro: **valor absoluto em destaque**, percentual como detalhe (`1.650` / `de 2.884 ml · 57%`), e um `Badge` abaixo com o que falta ou "Meta do dia batida".
+- Centro: **valor absoluto em destaque**, percentual como detalhe (`1.650` / `de 2.884 ml · 57%`), e um texto abaixo com o que falta ou "Meta do dia batida".
 
 ### G9 — Chips como legenda de gráfico
 
@@ -212,7 +220,7 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 | Eyebrow "Dieta" + título + "Recomposição corporal · 3 refeições por dia" | Título com nome da dieta + "3 refeições · 2.476 kcal por dia" | Objetivo pertence a Preferências; meta calórica é o contexto útil |
 | Ações "Desativar" e "Novo alimento" lado a lado no topo | Só "Registrar alimento" no topo; "Desativar dieta" como `ListRow` danger no fim | Ação destrutiva com mesmo peso da principal |
 | Fibras/açúcares sempre visíveis | Atrás de "Ver mais nutrientes" (G7) | Informação secundária |
-| Card de refeição: "07:00 · planejado 394 kcal" + badge "383 kcal" | "07:00" + badge "383 / 394 kcal", verde a partir de 90% | Relação consumido × planejado explícita |
+| Card de refeição: "07:00 · planejado 394 kcal" + badge "383 kcal" | "07:00" + "**383** / 394 kcal" e barra fina de progresso, verde a partir de 90% (G3.1) | Relação consumido × planejado explícita, sem badge |
 | Macros do alimento sem unidade ("P 5,5g") | "P 5,5 g · C 82 g · G 3,3 g" | Consistência de unidades |
 | Painel "Preferências da dieta" | `ListRow` "Ajustar preferências da dieta" | Duplicava Preferências |
 
@@ -232,7 +240,7 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 | Antes | Depois | Motivo |
 | --- | --- | --- |
 | Eyebrow "Hidratação" + "Seu consumo" | "Hidratação" | Título duplicado |
-| Anel grosso com "57%" em destaque | Anel SVG (G8) com "1.650" em destaque, "de 2.884 ml · 57%" e badge "Faltam…" / "Meta do dia batida" | Valor absoluto é o que o usuário age sobre |
+| Anel grosso com "57%" em destaque | Anel SVG (G8) com "1.650" em destaque, "de 2.884 ml · 57%" e texto "Faltam…" / "Meta do dia batida" | Valor absoluto é o que o usuário age sobre |
 | +250/+500/+600 e botão "Outro valor" em largura total | +250/+500/+750 e chip "Outro" na mesma fileira | O botão extra competia com as ações rápidas |
 | "Histórico do dia · 3 registros" | "Histórico do dia" | A lista já mostra a contagem |
 
@@ -241,7 +249,7 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 | Antes | Depois | Motivo |
 | --- | --- | --- |
 | Eyebrow + "Sua evolução" + botão "Lembrete de pesagem" | "Peso"; lembrete como ícone no painel de registro | Ação secundária perdia menos espaço |
-| 3 blocos iguais Inicial / Atual / Variação | Destaque: peso atual grande + badge de variação (G3) + "desde 61,0 kg em 10/10" | Hierarquia: o atual é o dado principal |
+| 3 blocos iguais Inicial / Atual / Variação | Destaque: peso atual grande + `Delta` (G3) + "desde 61,0 kg em 10/10" | Hierarquia: o atual é o dado principal |
 | Variações sempre verde (queda) / amarelo (alta) | Cor conforme objetivo (G3) | Mensagem errada para quem quer ganhar massa |
 | Descrição longa no formulário | Dica curta abaixo do botão | Menos texto antes da ação |
 
@@ -268,7 +276,7 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 | Antes | Depois | Motivo |
 | --- | --- | --- |
 | Eyebrow + "Escolha seu plano" | "Assinatura" | Título duplicado |
-| Painel "Plano atual: Gratuito" + badge "Plano atual" + botão "Seu plano" no card | Só o badge no card | Mesma informação três vezes |
+| Painel "Plano atual: Gratuito" + badge "Plano atual" + botão "Seu plano" no card | Só "✓ Plano atual" em texto no card (G3.1) | Mesma informação três vezes |
 | "Gerenciar pagamento" sempre visível | `ListRow` no fim, só para plano pago | Não faz sentido no gratuito |
 | "Cobrado anualmente" | "R$ 238,80 cobrados por ano" | Total explícito |
 | `InfoNote` de cancelamento | Legenda curta abaixo dos planos | Menos peso visual |
@@ -301,7 +309,7 @@ Ao criar ou revisar uma tela, verifique:
 - [ ] Ajustes salvam ao mudar e confirmam com toast.
 - [ ] Gráficos aparecem antes dos seus filtros; se houver chips de seleção, eles carregam a cor da série.
 - [ ] Valores fixos (quantidades, limites) estão em `src/constants/`.
-- [ ] `Badge` dentro de containers centralizados ou em linha é envolvido por `View` (o `Badge` usa `alignSelf: "flex-start"`).
+- [ ] Nenhum dado é exibido em badge/pílula; variações usam `Delta` e status usam texto colorido (G3.1).
 
 ### Telas candidatas
 

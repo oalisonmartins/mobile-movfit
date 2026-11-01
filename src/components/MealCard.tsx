@@ -7,6 +7,7 @@ import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { getMealIcon } from "@/utils/meals/get-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { Panel } from "./Panel"
+import { ProgressTrack } from "./Progress"
 import { Text } from "./Text"
 
 const g = (v: number | null) => `${formatNumber(v ?? 0, 1)} g`
@@ -53,20 +54,26 @@ export function MealCard({
           </Text>
         </View>
         <View
+          accessible
           accessibilityLabel={`${formatNumber(kcal)} de ${formatNumber(planned)} quilocalorias planejadas`}
-          style={{
-            paddingHorizontal: spacing[2.5],
-            paddingVertical: spacing[1],
-            borderRadius: radii.full,
-            backgroundColor: isOnTarget ? colors.badge.success.soft : m.kcalBackground,
-          }}
+          style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[1] }}
         >
-          <Text variant="label" color={isOnTarget ? colors.badge.success.ink : m.kcalText}>
+          <Text variant="bodyStrong" color={isOnTarget ? colors.tones.success.ink : m.item}>
             {formatNumber(kcal)}
-            {planned > 0 ? ` / ${formatNumber(planned)}` : ""} kcal
+          </Text>
+          <Text variant="caption" color={m.itemMeta}>
+            {planned > 0 ? `/ ${formatNumber(planned)} kcal` : "kcal"}
           </Text>
         </View>
       </View>
+
+      {planned > 0 && (
+        <ProgressTrack
+          value={kcal / planned}
+          height={sizes.progress.heightSm}
+          color={isOnTarget ? colors.tones.success.dot : m.icon}
+        />
+      )}
 
       {entries.length > 0 && (
         <View>

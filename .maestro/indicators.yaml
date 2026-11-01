@@ -1,0 +1,44 @@
+appId: com.omartinsalison.movfit
+name: Indicadores de kcal, variação e planos
+tags:
+  - indicators
+---
+- tapOn: "Dieta"
+- extendedWaitUntil:
+    visible: ".*quilocalorias planejadas"
+    timeout: 15000
+- scrollUntilVisible:
+    element: ".*quilocalorias planejadas"
+    centerElement: true
+- waitForAnimationToEnd
+- takeScreenshot: ${SHOTS}/${SUFFIX}-diet
+
+- tapOn: "Peso"
+- extendedWaitUntil:
+    visible: "(Aumento|Redução) de .* kg"
+    timeout: 15000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-weight
+- scrollUntilVisible:
+    element: "Registros recentes"
+- scroll
+- takeScreenshot: ${SHOTS}/${SUFFIX}-weight-history
+
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "(Aumento|Redução|Sem variação,) .* cm"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "(Aumento|Redução|Sem variação,) .* cm"
+    centerElement: true
+- takeScreenshot: ${SHOTS}/${SUFFIX}-measurements
+
+- tapOn: "Abrir mais opções"
+- tapOn: "Assinatura"
+- extendedWaitUntil:
+    visible: "Até 33% off no anual"
+    timeout: 15000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-subscription
+- scroll
+- takeScreenshot: ${SHOTS}/${SUFFIX}-subscription-plans
+
+- tapOn: "Início"

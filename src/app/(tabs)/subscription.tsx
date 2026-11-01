@@ -1,5 +1,4 @@
-import { LinearGradient } from "expo-linear-gradient"
-import { Check, ChevronDown, CreditCard } from "lucide-react-native"
+import { Check, ChevronDown, CircleCheck, CreditCard } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import { toast } from "sonner-native"
@@ -27,7 +26,7 @@ const MONTHS_IN_YEAR = 12
 const soon = () => toast("Pagamentos chegam em breve ao Movfit.")
 
 export default function SubscriptionScreen() {
-  const { colors, spacing, radii } = useTheme()
+  const { colors, spacing } = useTheme()
   const subscription = useSubscription()
   const [billing, setBilling] = useState<Billing>("annual")
 
@@ -56,18 +55,9 @@ export default function SubscriptionScreen() {
 
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <SegmentedTabs options={[...BILLING]} value={billing} onChange={setBilling} />
-        <View
-          style={{
-            paddingHorizontal: spacing[2],
-            paddingVertical: spacing[1],
-            borderRadius: radii.full,
-            backgroundColor: colors.plan.discountBadge.background,
-          }}
-        >
-          <Text variant="micro" color={colors.plan.discountBadge.text}>
-            até 33% off no anual
-          </Text>
-        </View>
+        <Text variant="captionStrong" color={colors.plan.discount} style={{ flexShrink: 1 }}>
+          Até 33% off no anual
+        </Text>
       </View>
 
       {plans.map(plan => (
@@ -114,7 +104,7 @@ function PlanCard({
   current: boolean
   recommended: boolean
 }) {
-  const { colors, radii, spacing, sizes, shadows, gradients } = useTheme()
+  const { colors, radii, spacing, sizes, shadows } = useTheme()
   const p = recommended ? colors.plan.recommended : current ? colors.plan.current : colors.plan.default
   const price = plan.price[billing]
 
@@ -132,35 +122,25 @@ function PlanCard({
         recommended ? shadows.glow : shadows.card,
       ]}
     >
-      <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2] }}>
-        <Text variant="sectionTitle" color={p.title}>
-          {plan.name}
-        </Text>
-        {current ? (
-          <View
-            style={{
-              paddingHorizontal: spacing[2],
-              paddingVertical: 3,
-              borderRadius: radii.full,
-              backgroundColor: colors.badge.current.background,
-            }}
-          >
-            <Text variant="micro" color={colors.badge.current.text}>
-              Plano atual
-            </Text>
-          </View>
-        ) : recommended ? (
-          <LinearGradient
-            colors={colors.badge.recommended.gradient}
-            start={gradients.brandAngle.start}
-            end={gradients.brandAngle.end}
-            style={{ paddingHorizontal: spacing[2], paddingVertical: 3, borderRadius: radii.full }}
-          >
-            <Text variant="micro" color={colors.badge.recommended.text}>
-              {plan.badge ?? "Recomendado"}
-            </Text>
-          </LinearGradient>
+      <View style={{ gap: spacing[0.5] }}>
+        {recommended ? (
+          <Text variant="overline" color={p.eyebrow}>
+            {plan.badge ?? "Recomendado"}
+          </Text>
         ) : null}
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2] }}>
+          <Text variant="sectionTitle" color={p.title}>
+            {plan.name}
+          </Text>
+          {current ? (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[1] }}>
+              <CircleCheck size={sizes.icon.sm} color={p.eyebrow} />
+              <Text variant="captionStrong" color={p.eyebrow}>
+                Plano atual
+              </Text>
+            </View>
+          ) : null}
+        </View>
       </View>
       <Text variant="sm" color={p.text}>
         {plan.tagline}
