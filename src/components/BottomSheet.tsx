@@ -1,16 +1,7 @@
 import { X } from "lucide-react-native"
 import { type ReactNode, useEffect, useRef, useState } from "react"
-import {
-  Animated,
-  Easing,
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  useWindowDimensions,
-  View,
-} from "react-native"
+import { Animated, Easing, Modal, Pressable, useWindowDimensions, View } from "react-native"
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { useTheme } from "@/contexts/theme"
@@ -74,14 +65,22 @@ export function BottomSheet({
       >
         <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityRole="button" accessibilityLabel="Fechar" />
       </Animated.View>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={{ position: "absolute", left: 0, right: 0, bottom: 0 }}
+      <View
+        style={{
+          position: "absolute",
+          top: insets.top,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          justifyContent: "flex-end",
+          pointerEvents: "box-none",
+        }}
       >
         <Animated.View
           accessibilityViewIsModal
           style={[
             {
+              flexShrink: 1,
               maxHeight: height * sizes.sheet.maxHeightRatio,
               backgroundColor: s.background,
               borderTopLeftRadius: radii["3xl"],
@@ -131,19 +130,21 @@ export function BottomSheet({
             </View>
           ) : null}
           {scroll ? (
-            <ScrollView
+            <KeyboardAwareScrollView
+              mode="layout"
+              bottomOffset={spacing[4]}
               bounces={false}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ gap: spacing[3.5] }}
             >
               {children}
-            </ScrollView>
+            </KeyboardAwareScrollView>
           ) : (
             <View style={{ gap: spacing[3.5], flexShrink: 1 }}>{children}</View>
           )}
         </Animated.View>
-      </KeyboardAvoidingView>
+      </View>
     </Modal>
   )
 }
