@@ -6,13 +6,13 @@ import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
+import { Disclosure } from "@/components/Disclosure"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
-import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
+import { KeyValueRow, ListRow, PageHeader, Screen } from "@/components/Layout"
 import { MacroSummary } from "@/components/MacroSummary"
 import { MealCard } from "@/components/MealCard"
 import { Panel } from "@/components/Panel"
-import { DIET_TYPE_LABELS, GOAL_LABELS } from "@/constants/labels"
 import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
 import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
@@ -25,7 +25,6 @@ import {
 } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { joinLabels } from "@/utils/join-labels"
 import { formatNumber } from "@/utils/numbers/format-number"
 
 const describe = (item: NutritionProgressItem | undefined) =>
@@ -64,13 +63,12 @@ export default function DietScreen() {
     )
   }
 
-  const pref = preference.data
-  const mealsPerDay = `${pref.mealsPerDay} refeições por dia`
+  const mealsPerDay = `${preference.data.mealsPerDay} refeições por dia`
 
   if (!diet.data) {
     return (
       <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
-        <PageHeader eyebrow="Dieta" title="Sua dieta" subtitle={mealsPerDay} />
+        <PageHeader title="Dieta" subtitle={mealsPerDay} />
         <EmptyState
           icon={Salad}
           tone="success"
@@ -84,18 +82,17 @@ export default function DietScreen() {
   }
 
   const activeDiet = diet.data
+  const caloriesTarget = pickProgress(progress.data, "calories")?.target
+  const mealsCount = `${activeDiet.meals.length} ${activeDiet.meals.length === 1 ? "refeição" : "refeições"}`
+  const dietSummary = caloriesTarget ? `${mealsCount} · ${formatNumber(caloriesTarget)} kcal por dia` : mealsCount
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
       <PageHeader
-        eyebrow="Dieta"
         title={activeDiet.name || "Minha dieta"}
-        subtitle={`${GOAL_LABELS[activeDiet.goal]} · ${mealsPerDay}`}
+        subtitle={dietSummary}
         actions={
-          <>
-            <Button label="Desativar" icon={Pause} variant="outline" size="sm" onPress={() => setConfirmOpen(true)} />
-            <Button label="Novo alimento" icon={UtensilsCrossed} size="sm" onPress={() => setFood({ open: true })} />
-          </>
+          <Button label="Registrar alimento" icon={UtensilsCrossed} size="sm" onPress={() => setFood({ open: true })} />
         }
       />
 
@@ -104,11 +101,14 @@ export default function DietScreen() {
 
         <MacroSummary progress={progress.data} />
 
-        <View>
-          <KeyValueRow first label="Fibras" value={describe(pickProgress(progress.data, "fibers"))} />
-          <KeyValueRow label="Açúcares totais" value={describe(pickProgress(progress.data, "total_sugars"))} />
-          <KeyValueRow label="Açúcares adicionados" value={describe(pickProgress(progress.data, "added_sugars"))} />
-        </View>
+        <Disclosure.Root>
+          <Disclosure.Trigger openLabel="Ver mais nutrientes" closeLabel="Ocultar nutrientes" />
+          <Disclosure.Content>
+            <KeyValueRow first label="Fibras" value={describe(pickProgress(progress.data, "fibers"))} />
+            <KeyValueRow label="Açúcares totais" value={describe(pickProgress(progress.data, "total_sugars"))} />
+            <KeyValueRow label="Açúcares adicionados" value={describe(pickProgress(progress.data, "added_sugars"))} />
+          </Disclosure.Content>
+        </Disclosure.Root>
       </Panel.Container>
 
       {activeDiet.meals
@@ -124,23 +124,14 @@ export default function DietScreen() {
         ))}
 
       <Panel.Container>
-        <Panel.Header
-          title="Preferências da dieta"
-          action={
-            <Button
-              label="Editar"
-              icon={SlidersHorizontal}
-              variant="ghost"
-              size="sm"
-              onPress={() => router.navigate("/preferences")}
-            />
-          }
-        />
         <View>
-          <KeyValueRow first label="Tipo de dieta" value={DIET_TYPE_LABELS[pref.dietType]} />
-          <KeyValueRow label="Refeições por dia" value={String(pref.mealsPerDay)} />
-          <KeyValueRow label="Restrições" value={joinLabels(pref.restrictions)} />
-          <KeyValueRow label="Alergias" value={joinLabels(pref.allergies)} />
+          <ListRow
+            isFirst
+            icon={SlidersHorizontal}
+            label="Ajustar preferências da dieta"
+            onPress={() => router.navigate("/preferences")}
+          />
+          <ListRow icon={Pause} label="Desativar dieta" tone="danger" onPress={() => setConfirmOpen(true)} />
         </View>
       </Panel.Container>
 

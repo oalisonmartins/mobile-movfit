@@ -1,6 +1,7 @@
 import { router } from "expo-router"
 import { Bell, Moon, Sun } from "lucide-react-native"
 import { useState } from "react"
+import { StyleSheet, View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useNotificationsStore } from "@/stores/notifications"
@@ -8,7 +9,7 @@ import { getInitials } from "@/utils/get-initials"
 import { NotificationsSheet } from "./NotificationsSheet"
 import { Topbar } from "./Topbar"
 
-export function AppTopbar() {
+export function AppTopbar({ showGreeting = false }: { showGreeting?: boolean }) {
   const { toggle, scheme } = useTheme()
   const { data: me } = useMe()
 
@@ -22,7 +23,7 @@ export function AppTopbar() {
     <>
       <Topbar.Root>
         <Topbar.Avatar initials={getInitials(name) || "·"} onPress={() => router.navigate("/settings")} />
-        <Topbar.Greeting name={name} />
+        {showGreeting ? <Topbar.Greeting name={name} /> : <View style={styles.spacer} />}
         <Topbar.Actions>
           <Topbar.Action
             icon={scheme === "dark" ? Sun : Moon}
@@ -42,3 +43,9 @@ export function AppTopbar() {
     </>
   )
 }
+
+const styles = StyleSheet.create({
+  spacer: {
+    flex: 1,
+  },
+})

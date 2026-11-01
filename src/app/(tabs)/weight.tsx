@@ -4,9 +4,9 @@ import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
-import { Button } from "@/components/Button"
+import { Button, IconButton } from "@/components/Button"
 import { AreaChart } from "@/components/Charts"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
+import { Badge, EmptyState, ErrorState, ScreenSkeleton, type Tone } from "@/components/Feedback"
 import { Input, SegmentedTabs, UnitInput } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
@@ -15,6 +15,8 @@ import { WeightReminderSheet } from "@/components/weight/ReminderSheet"
 import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
 import { useTheme } from "@/contexts/theme"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
+import { useProfile } from "@/hooks/queries/profile/use-profile"
+import { useMe } from "@/hooks/queries/user/use-me"
 import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
 import { weightText } from "@/schemas/profile"
 import { formatApiDate } from "@/utils/dates/format-api-date"
@@ -25,6 +27,7 @@ import { maskInputDate } from "@/utils/masks/mask-input-date"
 import { formatKg } from "@/utils/numbers/format-kg"
 import { formatSigned } from "@/utils/numbers/format-signed"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
+import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
 const PERIODS = [
   { value: "7", label: "7d" },
@@ -38,23 +41,11 @@ export default function WeightScreen() {
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("30")
   const evolution = useWeightEvolution(toApiDate(subDays(today, Number(period))), toApiDate(today))
+  const { data: me } = useMe()
+  const profile = useProfile(me.id)
   const [reminderOpen, setReminderOpen] = useState(false)
 
-  const header = (
-    <PageHeader
-      eyebrow="Peso"
-      title="Sua evolução"
-      actions={
-        <Button
-          label="Lembrete de pesagem"
-          icon={BellRing}
-          variant="outline"
-          size="sm"
-          onPress={() => setReminderOpen(true)}
-        />
-      }
-    />
-  )
+  const goal = profile.data?.goal
 
   const body = () => {
     if (evolution.isPending) {
@@ -66,31 +57,42 @@ export default function WeightScreen() {
     }
 
     const { summary, history } = evolution.data
+    const firstRecord = history[0]
 
     return (
       <>
-        {summary && (
-          <View style={{ flexDirection: "row", gap: spacing[2.5] }}>
-            <SummaryTile label="Inicial" value={formatKg(summary.initialWeightInKg)} />
-            <SummaryTile label="Atual" value={formatKg(summary.currentWeightInKg)} />
-            <SummaryTile
-              label="Variação"
-              value={formatSigned(summary.differenceInKg, "kg")}
-              tone={summary.differenceInKg <= 0 ? "success" : "warning"}
-            />
-          </View>
-        )}
-
         <Panel.Container>
-          <Panel.Header title="Evolução" />
+          {summary ? (
+            <View style={{ gap: spacing[1] }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2.5] }}>
+                <Text variant="pageTitle" accessibilityRole="summary">
+                  {formatKg(summary.currentWeightInKg)}
+                </Text>
+                <Badge
+                  label={formatSigned(summary.differenceInKg, "kg")}
+                  tone={getDeltaTone({ goal, difference: summary.differenceInKg, kind: "weight" })}
+                />
+              </View>
+              {firstRecord ? (
+                <Text variant="sm" tone="muted">
+                  desde {formatKg(summary.initialWeightInKg)} em {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
+                </Text>
+              ) : null}
+            </View>
+          ) : (
+            <Panel.Header title="Evolução" />
+          )}
 
           <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
 
           {history.length >= 2 ? (
             <AreaChart
               name="Peso"
-              data={history.map(h => ({ label: formatApiDate(h.date, CHART_DATE_FORMAT), value: h.weightInKg }))}
-              formatValue={v => formatKg(v)}
+              data={history.map(record => ({
+                label: formatApiDate(record.date, CHART_DATE_FORMAT),
+                value: record.weightInKg,
+              }))}
+              formatValue={value => formatKg(value)}
             />
           ) : (
             <EmptyState
@@ -101,7 +103,7 @@ export default function WeightScreen() {
           )}
         </Panel.Container>
 
-        <RegisterWeightForm />
+        <RegisterWeightForm onOpenReminder={() => setReminderOpen(true)} />
 
         <Panel.Container>
           <Panel.Header title="Registros recentes" />
@@ -112,18 +114,18 @@ export default function WeightScreen() {
               .slice()
               .reverse()
               .slice(0, 10)
-              .map((h, i, list) => {
-                const previous = list[i + 1]
-                const diff = previous ? h.weightInKg - previous.weightInKg : 0
+              .map((record, recordIndex, records) => {
+                const previous = records[recordIndex + 1]
+                const difference = previous ? record.weightInKg - previous.weightInKg : 0
 
                 return (
                   <RecordRow
-                    key={h.id}
-                    first={i === 0}
-                    date={formatApiDate(h.date, "PP")}
-                    value={formatKg(h.weightInKg)}
-                    delta={previous && diff !== 0 ? formatSigned(diff, "kg") : undefined}
-                    down={diff < 0}
+                    key={record.id}
+                    isFirst={recordIndex === 0}
+                    date={formatApiDate(record.date, "PP")}
+                    value={formatKg(record.weightInKg)}
+                    delta={previous && difference !== 0 ? formatSigned(difference, "kg") : undefined}
+                    tone={getDeltaTone({ goal, difference, kind: "weight" })}
                   />
                 )
               })
@@ -135,7 +137,7 @@ export default function WeightScreen() {
 
   return (
     <Screen header={<AppTopbar />} onRefresh={() => evolution.refetch()} refreshing={evolution.isRefetching}>
-      {header}
+      <PageHeader title="Peso" />
       {body()}
       <WeightReminderSheet.Root isVisible={reminderOpen} closeSheet={() => setReminderOpen(false)}>
         <WeightReminderSheet.PermissionToggler />
@@ -146,57 +148,29 @@ export default function WeightScreen() {
   )
 }
 
-function SummaryTile({ label, value, tone }: { label: string; value: string; tone?: "success" | "warning" }) {
-  const { colors, radii, spacing, shadows } = useTheme()
-
-  return (
-    <View
-      style={[
-        {
-          flex: 1,
-          padding: spacing[3],
-          borderRadius: radii.card,
-          borderWidth: 1,
-          borderColor: colors.statCard.border,
-          backgroundColor: colors.statCard.background,
-          gap: 2,
-        },
-        shadows.card,
-      ]}
-    >
-      <Text variant="captionStrong" tone="muted">
-        {label}
-      </Text>
-      <Text variant="panelTitle" tone={tone ?? "primary"} numberOfLines={1} adjustsFontSizeToFit>
-        {value}
-      </Text>
-    </View>
-  )
-}
-
 function RecordRow({
   date,
   value,
   delta,
-  down,
-  first,
+  tone,
+  isFirst,
 }: {
   date: string
   value: string
   delta?: string
-  down: boolean
-  first: boolean
+  tone: Tone
+  isFirst: boolean
 }) {
-  const { colors, spacing, radii } = useTheme()
-  const d = down ? colors.statCard.deltaUp : colors.statCard.deltaDown
+  const { colors, spacing } = useTheme()
+
   return (
     <View
       style={{
         flexDirection: "row",
         alignItems: "center",
         gap: spacing[3],
-        paddingTop: first ? 0 : spacing[3],
-        borderTopWidth: first ? 0 : 1,
+        paddingTop: isFirst ? 0 : spacing[3],
+        borderTopWidth: isFirst ? 0 : 1,
         borderTopColor: colors.surface.divider,
       }}
     >
@@ -204,12 +178,8 @@ function RecordRow({
         {date}
       </Text>
       {delta ? (
-        <View
-          style={{ paddingHorizontal: 8, paddingVertical: 2, borderRadius: radii.full, backgroundColor: d.background }}
-        >
-          <Text variant="micro" color={d.text}>
-            {delta}
-          </Text>
+        <View>
+          <Badge label={delta} tone={tone} />
         </View>
       ) : null}
       <Text variant="bodyStrong">{value}</Text>
@@ -217,7 +187,7 @@ function RecordRow({
   )
 }
 
-function RegisterWeightForm() {
+function RegisterWeightForm({ onOpenReminder }: { onOpenReminder: () => void }) {
   const { spacing } = useTheme()
   const register = useRegisterWeight()
   const [weight, setWeight] = useState("")
@@ -247,7 +217,17 @@ function RegisterWeightForm() {
 
   return (
     <Panel.Container>
-      <Panel.Header title="Registrar peso" description="Um registro por dia — registrar de novo substitui o do dia." />
+      <Panel.Header
+        title="Registrar peso"
+        action={
+          <IconButton
+            icon={BellRing}
+            tone="track"
+            accessibilityLabel="Configurar lembrete de pesagem"
+            onPress={onOpenReminder}
+          />
+        }
+      />
       <View style={{ flexDirection: "row", gap: spacing[3] }}>
         <View style={{ flex: 1 }}>
           <UnitInput
@@ -271,6 +251,9 @@ function RegisterWeightForm() {
         </View>
       </View>
       <Button label="Registrar" onPress={submit} loading={register.isPending} fullWidth />
+      <Text variant="caption" tone="muted" style={{ textAlign: "center" }}>
+        Registrar de novo no mesmo dia substitui o valor.
+      </Text>
     </Panel.Container>
   )
 }

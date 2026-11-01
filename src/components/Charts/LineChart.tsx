@@ -7,16 +7,17 @@ type LineChartProps = {
   series: LineSeries[]
   height?: number
   formatValue: FormatValue
+  showLegend?: boolean
 }
 
-export const LineChart = ({ labels, series, height = 240, formatValue }: LineChartProps) => {
+export const LineChart = ({ labels, series, height = 240, formatValue, showLegend = true }: LineChartProps) => {
   return (
     <Chart
       height={height}
       accessibilityLabel={`Gráfico de medidas com ${series.length} séries`}
       option={{
-        grid: { outerBounds: { bottom: 28 } },
-        legend: {},
+        grid: showLegend ? { outerBounds: { bottom: 28 } } : {},
+        legend: { show: showLegend },
         tooltip: { valueFormatter: createValueFormatter(formatValue) },
         xAxis: { type: "category", boundaryGap: false, data: labels },
         yAxis: { type: "value", scale: true },

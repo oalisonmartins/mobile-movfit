@@ -4,7 +4,7 @@ import { Screen } from "@/components/Layout"
 
 export const DashboardSkeleton = () => {
   return (
-    <Screen header={<AppTopbar />}>
+    <Screen header={<AppTopbar showGreeting />}>
       <ScreenSkeleton cards={4} />
     </Screen>
   )

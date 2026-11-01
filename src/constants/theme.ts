@@ -473,7 +473,6 @@ const meal = (p: Palette) => ({
 
 const water = (p: Palette) => ({
   ring: p.info,
-  ringTrack: p.track,
   quickButton: { background: p.infoSoft, border: `${p.info}40`, text: p.infoInk },
   historyIcon: { background: p.infoSoft, icon: p.info },
   removeIcon: p.muted2,
@@ -662,10 +661,9 @@ export const sizes = {
   },
   topbar: { paddingLeft: 20, paddingRight: 14, paddingY: 8, fadeHeight: 24 },
   sheet: { handleWidth: 40, handleHeight: 5, paddingX: 20, maxHeightRatio: 0.88 },
-  // Traço em ~14% do diâmetro: faixa usual de anéis de progresso (12–15%), legível sem engolir o conteúdo central.
   ring: {
-    medium: { diameter: 136, stroke: 16 },
-    large: { diameter: 210, stroke: 28 },
+    medium: { diameter: 136, stroke: 12 },
+    large: { diameter: 210, stroke: 16 },
   },
   progress: { height: 8, heightSm: 6 },
   switch: { width: 46, height: 26, thumb: 20 },

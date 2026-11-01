@@ -12,22 +12,22 @@ import { Panel } from "@/components/Panel"
 import { QuickWaterButton } from "@/components/QuickWaterButton"
 import { StatCard } from "@/components/StatCard"
 import { Text } from "@/components/Text"
+import { DASHBOARD_QUICK_WATER_AMOUNTS_IN_ML } from "@/constants/hydration"
 import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDashboard } from "@/hooks/use-dashboard"
+import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { formatMl } from "@/utils/numbers/format-ml"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { formatPercent } from "@/utils/numbers/format-percent"
 import { formatSigned } from "@/utils/numbers/format-signed"
 
-const WEEK_LENGTH_IN_DAYS = 7
-const QUICK_WATER_AMOUNTS_IN_ML = [250, 500] as const
-
 export default function DashboardScreen() {
   const { colors, spacing } = useTheme()
 
   const { data: me } = useMe()
+  const streak = useWorkoutStreak()
 
   const {
     queries,
@@ -62,13 +62,8 @@ export default function DashboardScreen() {
   const history = queries.weight.data?.history ?? []
   const summary = queries.weight.data?.summary
 
-  const waterLogs = queries.waterLogs.data ?? []
-  const daysOnWaterGoal = waterLogs.filter(
-    log => log.targetConsumptionInMl > 0 && log.totalConsumedInMl >= log.targetConsumptionInMl,
-  ).length
-  const waterTrend = [...waterLogs]
-    .sort((first, second) => first.date.localeCompare(second.date))
-    .map(log => log.totalConsumedInMl)
+  const completedWorkoutsThisWeek = streak.week.filter(Boolean).length
+  const plannedWorkoutsPerWeek = queries.plan.data?.workoutDays.filter(workoutDay => !workoutDay.isRest).length ?? 0
 
   const drinkWater = async (amountInMl: number) => {
     try {
@@ -80,7 +75,7 @@ export default function DashboardScreen() {
   }
 
   return (
-    <Screen header={<AppTopbar />} onRefresh={refetchAll} refreshing={isRefetching}>
+    <Screen header={<AppTopbar showGreeting />} onRefresh={refetchAll} refreshing={isRefetching}>
       {queries.plan.data && (
         <TodayWorkout.Root plan={queries.plan.data}>
           <TodayWorkout.Header />
@@ -105,17 +100,14 @@ export default function DashboardScreen() {
         />
 
         <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[4] }}>
-          <RingChart progress={waterProgress} color={colors.progress.ring.water}>
+          <RingChart
+            progress={waterProgress}
+            color={targetMl > 0 && remainingMl === 0 ? colors.palette.success : colors.progress.ring.water}
+          >
             <Text variant="value">{formatPercent(waterProgress)}</Text>
-            <Text variant="caption" tone="muted">
-              da meta
-            </Text>
           </RingChart>
 
           <View style={{ flex: 1, gap: spacing[1] }}>
-            <Text variant="caption" tone="muted">
-              Consumido hoje
-            </Text>
             <Text variant="value" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
               {formatNumber(consumedMl)}
               <Text variant="sm" tone="muted">
@@ -130,7 +122,7 @@ export default function DashboardScreen() {
         </View>
 
         <View style={{ flexDirection: "row", gap: spacing[2] }}>
-          {QUICK_WATER_AMOUNTS_IN_ML.map(amountInMl => (
+          {DASHBOARD_QUICK_WATER_AMOUNTS_IN_ML.map(amountInMl => (
             <QuickWaterButton key={amountInMl} label={`+${amountInMl} ml`} onPress={() => drinkWater(amountInMl)} />
           ))}
         </View>
@@ -148,13 +140,11 @@ export default function DashboardScreen() {
         />
 
         <StatCard
-          label="Água · 7 dias"
-          value={formatNumber(daysOnWaterGoal)}
-          unit={`/ ${WEEK_LENGTH_IN_DAYS} dias`}
-          sub="Na meta diária"
-          spark={waterTrend}
-          sparkColor={colors.statCard.spark.water}
-          onPress={() => router.navigate("/hydration")}
+          label="Treinos"
+          value={formatNumber(completedWorkoutsThisWeek)}
+          unit={plannedWorkoutsPerWeek ? `/ ${plannedWorkoutsPerWeek}` : undefined}
+          sub="Nesta semana"
+          onPress={() => router.navigate("/workout")}
         />
       </View>
     </Screen>

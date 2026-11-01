@@ -1,0 +1,9 @@
+export const DASHBOARD_QUICK_WATER_AMOUNTS_IN_ML = [250, 500] as const
+
+export const QUICK_WATER_AMOUNTS_IN_ML = [250, 500, 750] as const
+
+export const CUSTOM_WATER_SUGGESTIONS_IN_ML = [150, 350, 1000] as const
+
+export const MIN_CUSTOM_WATER_AMOUNT_IN_ML = 10
+
+export const MAX_CUSTOM_WATER_AMOUNT_IN_ML = 3000

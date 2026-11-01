@@ -1,40 +1,31 @@
 import { router } from "expo-router"
-import { CheckCircle2, Dumbbell, History, Moon, Play, Plus } from "lucide-react-native"
+import { CheckCircle2, Dumbbell, History, Moon, Play, Plus, SlidersHorizontal } from "lucide-react-native"
 import { useState } from "react"
-import { Pressable, ScrollView, View } from "react-native"
+import { View } from "react-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
 import { ExerciseListItem } from "@/components/ExerciseListItem"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
+import { ListRow, PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { StreakCard } from "@/components/StreakCard"
 import { Text } from "@/components/Text"
-import {
-  EXPERIENCE_LEVEL_LABELS,
-  GOAL_LABELS,
-  MUSCLE_LABELS,
-  SESSIONS_DURATION_LABELS,
-  WEEK_DAY_LABELS,
-  WEEK_DAY_SHORT_LABELS,
-} from "@/constants/labels"
+import { WeekStrip } from "@/components/workout/WeekStrip"
+import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
-import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
 import { formatRelativeTime } from "@/utils/dates/format-relative-time"
-import { joinLabels } from "@/utils/join-labels"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
 import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 
 export default function WorkoutScreen() {
-  const { colors, spacing, radii, sizes } = useTheme()
+  const { colors, spacing, sizes } = useTheme()
   const plan = useActiveWorkoutPlan()
-  const preference = useWorkoutPreference()
   const history = useWorkoutHistory()
   const streak = useWorkoutStreak()
   const today = getTodayWeekDay()
@@ -42,9 +33,8 @@ export default function WorkoutScreen() {
 
   const refetch = () => {
     plan.refetch()
-    preference.refetch()
   }
-  const refreshing = plan.isRefetching || preference.isRefetching
+  const refreshing = plan.isRefetching
 
   if (plan.isPending) {
     return (
@@ -65,7 +55,7 @@ export default function WorkoutScreen() {
   if (!plan.data) {
     return (
       <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
-        <PageHeader eyebrow="Treino" title="Seu treino" subtitle="Nenhum plano ativo" />
+        <PageHeader title="Treino" />
         <EmptyState
           icon={Dumbbell}
           title="Você ainda não tem um plano de treino"
@@ -77,121 +67,79 @@ export default function WorkoutScreen() {
     )
   }
 
-  const p = plan.data
-  const todayDay = findWorkoutDay(p, today)
-  const day = findWorkoutDay(p, selected)
-  const isTraining = !!day && !day.isRest
-  const d = colors.workout.day
+  const activePlan = plan.data
+  const selectedDay = findWorkoutDay(activePlan, selected)
+  const isTraining = !!selectedDay && !selectedDay.isRest
+  const isSelectedToday = selected === today
+  const trainingDaysCount = activePlan.workoutDays.filter(workoutDay => !workoutDay.isRest).length
 
-  const start = (id: string) => router.navigate({ pathname: "/workout/execute", params: { day: id } })
+  const startWorkout = (workoutDayId: string) =>
+    router.navigate({ pathname: "/workout/execute", params: { day: workoutDayId } })
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
       <PageHeader
-        eyebrow="Treino"
-        title={p.name || "Meu treino"}
-        subtitle={`${GOAL_LABELS[p.goal]}`}
-        actions={
-          <>
-            <Button
-              label="Novo plano"
-              icon={Plus}
-              variant="outline"
-              size="sm"
-              onPress={() => router.navigate("/workout/new")}
-            />
-            {todayDay && !todayDay.isRest && (
-              <Button label="Iniciar treino de hoje" icon={Play} size="sm" onPress={() => start(todayDay.id)} />
-            )}
-          </>
-        }
+        title={activePlan.name || "Meu treino"}
+        subtitle={`${trainingDaysCount} ${trainingDaysCount === 1 ? "treino" : "treinos"} por semana`}
       />
 
       <Panel.Container>
-        <Panel.Header title="Cronograma da semana" />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing[2] }}>
-          {WEEK_DAYS.map(weekDay => {
-            const wd = findWorkoutDay(p, weekDay)
-            const rest = !wd || wd.isRest
-            const on = weekDay === selected
+        <WeekStrip.Root>
+          {WEEK_DAYS.map((weekDay, weekDayIndex) => {
+            const workoutDay = findWorkoutDay(activePlan, weekDay)
+            const isRest = !workoutDay || workoutDay.isRest
+
             return (
-              <Pressable
+              <WeekStrip.Day
                 key={weekDay}
+                label={WEEK_DAY_SHORT_LABELS[weekDay]}
+                accessibilityLabel={`${WEEK_DAY_LABELS[weekDay]}: ${isRest ? "descanso" : workoutDay?.name}`}
+                isSelected={weekDay === selected}
+                isToday={weekDay === today}
+                isRest={isRest}
+                isCompleted={streak.week[weekDayIndex] ?? false}
                 onPress={() => setSelected(weekDay)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: on }}
-                accessibilityLabel={`${WEEK_DAY_LABELS[weekDay]}: ${rest ? "descanso" : wd?.name}`}
-                style={{
-                  width: 92,
-                  minHeight: 88,
-                  padding: spacing[3],
-                  gap: spacing[1],
-                  borderRadius: radii.tile,
-                  borderWidth: 1.5,
-                  borderColor: on ? d.selectedBackground : d.border,
-                  backgroundColor: on ? d.selectedBackground : rest ? d.restBackground : d.background,
-                }}
-              >
-                <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-                  <Text variant="micro" color={on ? d.selectedTag : d.tag}>
-                    {WEEK_DAY_SHORT_LABELS[weekDay]}
-                  </Text>
-                  {weekDay === today ? (
-                    <View
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: 3,
-                        backgroundColor: on ? d.selectedText : d.todayDot,
-                      }}
-                    />
-                  ) : null}
-                </View>
-                <Text
-                  variant="label"
-                  color={on ? d.selectedText : rest ? d.restText : d.text}
-                  numberOfLines={rest ? 1 : 2}
-                  adjustsFontSizeToFit={rest}
-                  minimumFontScale={0.85}
-                >
-                  {rest ? "Descanso" : wd?.name}
-                </Text>
-                {!rest && wd ? (
-                  <Text variant="micro" color={on ? d.selectedTag : d.restText}>
-                    {formatDurationFromSeconds(wd.estimatedDurationInSeconds)}
-                  </Text>
-                ) : null}
-              </Pressable>
+              />
             )
           })}
-        </ScrollView>
-      </Panel.Container>
+        </WeekStrip.Root>
 
-      <Panel.Container>
         <Panel.Header
-          title={isTraining ? day.name : "Descanso"}
+          title={isTraining ? selectedDay.name : "Descanso"}
           description={
-            isTraining ? `${WEEK_DAY_LABELS[selected]} · ${describeWorkoutDay(day)}` : WEEK_DAY_LABELS[selected]
-          }
-          action={
-            isTraining ? <Button label="Iniciar" variant="outline" size="sm" onPress={() => start(day.id)} /> : null
+            isTraining
+              ? `${isSelectedToday ? "Hoje" : WEEK_DAY_LABELS[selected]} · ${describeWorkoutDay(selectedDay)}`
+              : isSelectedToday
+                ? "Hoje"
+                : WEEK_DAY_LABELS[selected]
           }
         />
+
         {isTraining ? (
-          <View>
-            {day.exercises
-              .slice()
-              .sort((a, b) => a.order - b.order)
-              .map((exercise, i) => (
-                <ExerciseListItem key={exercise.id} exercise={exercise} index={i} first={i === 0} />
-              ))}
-          </View>
+          <>
+            <View>
+              {selectedDay.exercises
+                .slice()
+                .sort((first, second) => first.order - second.order)
+                .map((exercise, exerciseIndex) => (
+                  <ExerciseListItem
+                    key={exercise.id}
+                    exercise={exercise}
+                    index={exerciseIndex}
+                    first={exerciseIndex === 0}
+                  />
+                ))}
+            </View>
+            <Button
+              label={isSelectedToday ? "Iniciar treino de hoje" : "Iniciar este treino"}
+              icon={Play}
+              variant={isSelectedToday ? "primary" : "outline"}
+              fullWidth
+              onPress={() => startWorkout(selectedDay.id)}
+            />
+          </>
         ) : (
-          <EmptyState
-            variant="inline"
-            icon={Moon}
-            title={`${selected === today ? "Hoje é dia de descanso" : "Dia de descanso"}. Seu corpo também treina quando recupera.`}
-          />
+          <EmptyState variant="inline" icon={Moon} title="Seu corpo também treina quando recupera." />
         )}
       </Panel.Container>
 
@@ -202,24 +150,25 @@ export default function WorkoutScreen() {
         {history.length === 0 ? (
           <EmptyState variant="inline" icon={History} title="Seus treinos concluídos vão aparecer aqui" />
         ) : (
-          history.slice(0, 5).map((h, i) => (
+          history.slice(0, 5).map((historyItem, historyIndex) => (
             <View
-              key={h.id}
+              key={historyItem.id}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
                 gap: spacing[3],
-                paddingTop: i === 0 ? 0 : spacing[3],
-                borderTopWidth: i === 0 ? 0 : 1,
+                paddingTop: historyIndex === 0 ? 0 : spacing[3],
+                borderTopWidth: historyIndex === 0 ? 0 : 1,
                 borderTopColor: colors.surface.divider,
               }}
             >
               <CheckCircle2 size={sizes.icon.lg} color={colors.palette.success} />
               <View style={{ flex: 1 }}>
-                <Text variant="bodyStrong">{h.name}</Text>
+                <Text variant="bodyStrong">{historyItem.name}</Text>
                 <Text variant="caption" tone="muted">
-                  {formatRelativeTime(h.finishedAt)} · {formatDurationFromSeconds(h.durationInSeconds)} ·{" "}
-                  {h.completedSets}/{h.totalSets} séries
+                  {formatRelativeTime(historyItem.finishedAt)} ·{" "}
+                  {formatDurationFromSeconds(historyItem.durationInSeconds)} · {historyItem.completedSets}/
+                  {historyItem.totalSets} séries
                 </Text>
               </View>
             </View>
@@ -227,31 +176,17 @@ export default function WorkoutScreen() {
         )}
       </Panel.Container>
 
-      {preference.data ? (
-        <Panel.Container>
-          <Panel.Header
-            title="Preferências de treino"
-            action={
-              <Panel.Link
-                accessibilityLabel="Editar preferências de treino"
-                onPress={() => router.navigate("/preferences")}
-              />
-            }
+      <Panel.Container>
+        <View>
+          <ListRow
+            isFirst
+            icon={SlidersHorizontal}
+            label="Ajustar preferências de treino"
+            onPress={() => router.navigate("/preferences")}
           />
-          <View>
-            <KeyValueRow first label="Nível" value={EXPERIENCE_LEVEL_LABELS[preference.data.experienceLevel]} />
-            <KeyValueRow label="Sessões" value={SESSIONS_DURATION_LABELS[preference.data.sessionsDuration]} />
-            <KeyValueRow label="Dias por semana" value={String(preference.data.availableDaysPerWeek)} />
-            <KeyValueRow
-              label="Foco muscular"
-              value={joinLabels(
-                preference.data.emphasizedMuscles.map(m => MUSCLE_LABELS[m]),
-                "Nenhum",
-              )}
-            />
-          </View>
-        </Panel.Container>
-      ) : null}
+          <ListRow icon={Plus} label="Gerar novo plano" onPress={() => router.navigate("/workout/new")} />
+        </View>
+      </Panel.Container>
     </Screen>
   )
 }

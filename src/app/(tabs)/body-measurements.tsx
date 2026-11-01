@@ -7,7 +7,7 @@ import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMea
 import { LineChart } from "@/components/Charts"
 import { Badge, EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { ChipGroup, SegmentedTabs } from "@/components/Input"
-import { KeyValueRow, PageHeader, Screen } from "@/components/Layout"
+import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
@@ -18,12 +18,15 @@ import { useColorSlots } from "@/hooks/charts/use-color-slots"
 import { useBodyMeasurementsEvolution } from "@/hooks/queries/body-measurement/use-body-measurements-evolution"
 import { useLatestBodyMeasurementLog } from "@/hooks/queries/body-measurement/use-latest-body-measurement-log"
 import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
+import { useProfile } from "@/hooks/queries/profile/use-profile"
+import { useMe } from "@/hooks/queries/user/use-me"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatCm } from "@/utils/numbers/format-cm"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { formatSigned } from "@/utils/numbers/format-signed"
+import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
 const PERIODS = [
   { value: "30", label: "30d" },
@@ -40,6 +43,8 @@ export default function BodyMeasurementScreen() {
   const { selected, slotOf, toggle, reset } = useColorSlots<BodyMeasurementSite>(seriesColors.length)
   const latest = useLatestBodyMeasurementLog()
   const suggested = useSuggestedMuscles()
+  const { data: me } = useMe()
+  const profile = useProfile(me.id)
 
   useEffect(() => {
     if (selected.length || latest.isPending || suggested.isPending) {
@@ -68,7 +73,7 @@ export default function BodyMeasurementScreen() {
     evolution.refetch()
   }
 
-  const header = <PageHeader eyebrow="Medidas corporais" title="Suas medidas" />
+  const header = <PageHeader title="Medidas" />
 
   if (latest.isPending || suggested.isPending) {
     return (
@@ -106,15 +111,6 @@ export default function BodyMeasurementScreen() {
         <Panel.Header title="Evolução" />
         <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
 
-        <ChipGroup
-          label="Músculos para comparar"
-          itemsName="músculos"
-          options={available.map(site => ({ value: site, label: BODY_MEASUREMENT_SITE_LABELS[site] }))}
-          selected={selected}
-          onToggle={toggle}
-          max={seriesColors.length}
-        />
-
         {selected.length === 0 ? (
           <EmptyState variant="inline" icon={Ruler} title="Selecione ao menos um músculo para ver o gráfico." />
         ) : evolution.isPending ? (
@@ -125,16 +121,28 @@ export default function BodyMeasurementScreen() {
           <EmptyState variant="inline" icon={Ruler} title="Nenhuma medida registrada neste período." />
         ) : (
           <LineChart
-            labels={labels.map(d => formatApiDate(d, CHART_DATE_FORMAT))}
+            labels={labels.map(day => formatApiDate(day, CHART_DATE_FORMAT))}
             series={series}
-            formatValue={v => formatCm(v)}
+            formatValue={value => formatCm(value)}
+            showLegend={false}
           />
         )}
+
+        <ChipGroup
+          label="Comparar"
+          itemsName="músculos"
+          options={available.map(site => ({ value: site, label: BODY_MEASUREMENT_SITE_LABELS[site] }))}
+          selected={selected}
+          onToggle={toggle}
+          max={seriesColors.length}
+          collapsedCount={4}
+          getAccentColor={site => (selected.includes(site) ? seriesColors[slotOf(site)] : undefined)}
+        />
       </Panel.Container>
 
       {sites.length ? (
         <Panel.Container>
-          <Panel.Header title="Resumo por músculo" description="Primeira → última medição do período" />
+          <Panel.Header title="Resumo por músculo" description="No período selecionado" />
           {sites.map((site, i) =>
             site.summary ? (
               <View
@@ -164,13 +172,12 @@ export default function BodyMeasurementScreen() {
                 </View>
                 <Badge
                   label={formatSigned(site.summary.differenceInCm, "cm")}
-                  tone={
-                    site.summary.differenceInCm === 0
-                      ? "neutral"
-                      : site.summary.differenceInCm > 0
-                        ? "brand"
-                        : "warning"
-                  }
+                  tone={getDeltaTone({
+                    goal: profile.data?.goal,
+                    difference: site.summary.differenceInCm,
+                    kind: "measurement",
+                    site: site.site,
+                  })}
                 />
               </View>
             ) : null,
@@ -180,29 +187,11 @@ export default function BodyMeasurementScreen() {
 
       <NewBodyMeasurementForm
         sites={selected.length ? selected : available.slice(0, 4)}
-        olderBodyMeasurements={Object.fromEntries((latest.data?.measurements ?? []).map(m => [m.site, m.valueInCm]))}
-      />
-
-      <Panel.Container>
-        <Panel.Header
-          title="Última medição"
-          description={latest.data ? formatApiDate(latest.data.date, "PPP") : undefined}
-        />
-        {latest.data?.measurements.length ? (
-          <View>
-            {latest.data.measurements.map((m, i) => (
-              <KeyValueRow
-                key={m.id}
-                first={i === 0}
-                label={BODY_MEASUREMENT_SITE_LABELS[m.site]}
-                value={formatCm(m.valueInCm)}
-              />
-            ))}
-          </View>
-        ) : (
-          <EmptyState variant="inline" icon={Ruler} title="Você ainda não registrou nenhuma medida." />
+        olderBodyMeasurements={Object.fromEntries(
+          (latest.data?.measurements ?? []).map(measurement => [measurement.site, measurement.valueInCm]),
         )}
-      </Panel.Container>
+        lastMeasuredAt={latest.data ? formatApiDate(latest.data.date, CHART_DATE_FORMAT) : undefined}
+      />
     </Screen>
   )
 }

@@ -17,9 +17,14 @@ import { parseDecimal } from "@/utils/numbers/parse-decimal"
 type NewBodyMeasurementFormProps = {
   sites: BodyMeasurementSite[]
   olderBodyMeasurements: Partial<Record<BodyMeasurementSite, number>>
+  lastMeasuredAt?: string
 }
 
-export const NewBodyMeasurementForm = ({ sites, olderBodyMeasurements }: NewBodyMeasurementFormProps) => {
+export const NewBodyMeasurementForm = ({
+  sites,
+  olderBodyMeasurements,
+  lastMeasuredAt,
+}: NewBodyMeasurementFormProps) => {
   const { spacing } = useTheme()
 
   const [values, setValues] = useState<Partial<Record<BodyMeasurementSite, string>>>({})
@@ -67,7 +72,14 @@ export const NewBodyMeasurementForm = ({ sites, olderBodyMeasurements }: NewBody
 
   return (
     <Panel.Container>
-      <Panel.Header title="Nova medição" description="Os valores anteriores aparecem como referência." />
+      <Panel.Header
+        title="Nova medição"
+        description={
+          lastMeasuredAt
+            ? `Última em ${lastMeasuredAt} · valores anteriores como referência`
+            : "Registre suas primeiras medidas"
+        }
+      />
 
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[3] }}>
         {sites.map(site => (

@@ -1,4 +1,4 @@
-import { Droplet } from "lucide-react-native"
+import { Droplet, type LucideIcon } from "lucide-react-native"
 import { Pressable } from "react-native"
 
 import { useTheme } from "@/contexts/theme"
@@ -8,19 +8,23 @@ export function QuickWaterButton({
   label,
   onPress,
   disabled,
+  icon: Icon = Droplet,
+  accessibilityLabel,
 }: {
   label: string
   onPress: () => void
   disabled?: boolean
+  icon?: LucideIcon
+  accessibilityLabel?: string
 }) {
   const { colors, radii, sizes, spacing } = useTheme()
-  const q = colors.water.quickButton
+  const quickButtonColors = colors.water.quickButton
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={`Adicionar ${label}`}
+      accessibilityLabel={accessibilityLabel ?? `Adicionar ${label}`}
       style={({ pressed }) => ({
         flex: 1,
         height: sizes.button.sm,
@@ -31,13 +35,13 @@ export function QuickWaterButton({
         paddingHorizontal: spacing[2],
         borderRadius: radii.control,
         borderWidth: 1,
-        borderColor: q.border,
-        backgroundColor: q.background,
+        borderColor: quickButtonColors.border,
+        backgroundColor: quickButtonColors.background,
         opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
       })}
     >
-      <Droplet size={sizes.icon.xs} color={q.text} />
-      <Text variant="label" color={q.text} numberOfLines={1}>
+      <Icon size={sizes.icon.xs} color={quickButtonColors.text} />
+      <Text variant="label" color={quickButtonColors.text} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>

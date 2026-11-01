@@ -143,7 +143,7 @@ export default function PreferencesScreen() {
         </StickyFooter>
       }
     >
-      <PageHeader eyebrow="Perfil e objetivos" title="Preferências" />
+      <PageHeader title="Preferências" />
 
       <Panel.Container>
         <Panel.Header title="Perfil" />
@@ -217,7 +217,6 @@ export default function PreferencesScreen() {
       <Panel.Container>
         <Panel.Header
           title="Treino"
-          description="Resumo das suas preferências de treino"
           action={
             <Button label="Novo plano" variant="ghost" size="sm" onPress={() => router.navigate("/workout/new")} />
           }
@@ -237,7 +236,7 @@ export default function PreferencesScreen() {
         </View>
       </Panel.Container>
 
-      <InfoNote>Ao salvar, suas metas de calorias, macros e água são atualizadas a partir destes dados.</InfoNote>
+      <InfoNote>Ao salvar, recalculamos suas metas de calorias, macros e água.</InfoNote>
     </Screen>
   )
 }

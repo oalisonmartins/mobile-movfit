@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient"
-import { Check, ChevronDown, CreditCard, Crown } from "lucide-react-native"
+import { Check, ChevronDown, CreditCard } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import { toast } from "sonner-native"
@@ -7,9 +7,9 @@ import { toast } from "sonner-native"
 import { FAQ } from "@/api/mocks"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
-import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
+import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { SegmentedTabs } from "@/components/Input"
-import { PageHeader, Screen } from "@/components/Layout"
+import { ListRow, PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
@@ -23,10 +23,11 @@ const BILLING = [
 ] as const
 
 const RECOMMENDED = "pro"
+const MONTHS_IN_YEAR = 12
 const soon = () => toast("Pagamentos chegam em breve ao Movfit.")
 
 export default function SubscriptionScreen() {
-  const { colors, spacing, radii, sizes } = useTheme()
+  const { colors, spacing, radii } = useTheme()
   const subscription = useSubscription()
   const [billing, setBilling] = useState<Billing>("annual")
 
@@ -46,35 +47,12 @@ export default function SubscriptionScreen() {
   }
 
   const { plans, currentPlanId } = subscription.data
-  const current = plans.find(p => p.id === currentPlanId)
+  const currentPlan = plans.find(plan => plan.id === currentPlanId)
+  const isPaidPlan = !!currentPlan && currentPlan.price.monthly > 0
 
   return (
     <Screen header={<AppTopbar />}>
-      <PageHeader eyebrow="Assinatura" title="Escolha seu plano" />
-
-      <Panel.Container>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
-          <View
-            style={{
-              width: sizes.iconBox.md,
-              height: sizes.iconBox.md,
-              borderRadius: radii.lg,
-              backgroundColor: colors.badge.current.background,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Crown size={sizes.icon.lg} color={colors.badge.current.text} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text variant="captionStrong" tone="muted">
-              Plano atual
-            </Text>
-            <Text variant="panelTitle">{current?.name ?? "Gratuito"}</Text>
-          </View>
-        </View>
-        <Button label="Gerenciar pagamento" icon={CreditCard} variant="outline" onPress={soon} />
-      </Panel.Container>
+      <PageHeader title="Assinatura" />
 
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <SegmentedTabs options={[...BILLING]} value={billing} onChange={setBilling} />
@@ -102,7 +80,17 @@ export default function SubscriptionScreen() {
         />
       ))}
 
-      <InfoNote>Você pode cancelar quando quiser e mantém o acesso até o fim do período pago.</InfoNote>
+      <Text variant="caption" tone="muted" style={{ textAlign: "center" }}>
+        Cancele quando quiser e mantenha o acesso até o fim do período pago.
+      </Text>
+
+      {isPaidPlan ? (
+        <Panel.Container>
+          <View>
+            <ListRow isFirst icon={CreditCard} label="Gerenciar pagamento" onPress={soon} />
+          </View>
+        </Panel.Container>
+      ) : null}
 
       <Panel.Container>
         <Panel.Header title="Perguntas frequentes" />
@@ -190,7 +178,7 @@ function PlanCard({
         </View>
         {price > 0 && billing === "annual" ? (
           <Text variant="caption" color={p.text}>
-            Cobrado anualmente
+            {formatCurrency(price * MONTHS_IN_YEAR)} cobrados por ano
           </Text>
         ) : null}
       </View>
@@ -204,21 +192,7 @@ function PlanCard({
           </View>
         ))}
       </View>
-      {current ? (
-        <View
-          style={{
-            height: sizes.button.default,
-            borderRadius: radii.card,
-            backgroundColor: colors.plan.current.buttonBackground,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Text variant="bodyStrong" color={colors.plan.current.buttonText}>
-            Seu plano
-          </Text>
-        </View>
-      ) : recommended ? (
+      {current ? null : recommended ? (
         <Button label={`Assinar ${plan.name}`} variant="glow" onPress={soon} />
       ) : (
         <Button label={`Assinar ${plan.name}`} variant="outline" onPress={soon} />

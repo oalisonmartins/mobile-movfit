@@ -1,6 +1,6 @@
 import SvgChart, { SVGRenderer } from "@wuba/react-native-echarts/svgChart"
 import { EChartsOption } from "echarts"
-import { BarChart, GaugeChart, LineChart, PieChart } from "echarts/charts"
+import { BarChart, LineChart, PieChart } from "echarts/charts"
 import { GridComponent, LegendComponent, MarkLineComponent, TooltipComponent } from "echarts/components"
 import * as echarts from "echarts/core"
 import { ComponentRef, useEffect, useRef, useState } from "react"
@@ -21,7 +21,6 @@ type ChartProps = {
 echarts.use([
   SVGRenderer,
   BarChart,
-  GaugeChart,
   LineChart,
   PieChart,
   GridComponent,

@@ -16,6 +16,7 @@ type ChipGroupProps<T extends string> = {
   max?: number
   collapsedCount?: number
   itemsName?: string
+  getAccentColor?: (value: T) => string | undefined
 }
 
 export const ChipGroup = <T extends string>({
@@ -26,6 +27,7 @@ export const ChipGroup = <T extends string>({
   max,
   collapsedCount = 6,
   itemsName = "opções",
+  getAccentColor,
 }: ChipGroupProps<T>) => {
   const { colors, reduceMotion } = useTheme()
   const [expanded, setExpanded] = useState(false)
@@ -73,6 +75,7 @@ export const ChipGroup = <T extends string>({
                 label={option.label}
                 selected={isSelected}
                 disabled={isFull && !isSelected}
+                accentColor={getAccentColor?.(option.value)}
                 onPress={() => onToggle(option.value)}
               />
             </Animated.View>

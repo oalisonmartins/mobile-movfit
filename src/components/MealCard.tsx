@@ -9,7 +9,9 @@ import { formatNumber } from "@/utils/numbers/format-number"
 import { Panel } from "./Panel"
 import { Text } from "./Text"
 
-const g = (v: number | null) => `${formatNumber(v ?? 0, 1)}g`
+const g = (v: number | null) => `${formatNumber(v ?? 0, 1)} g`
+
+const ON_TARGET_RATIO = 0.9
 
 export function MealCard({
   meal,
@@ -25,6 +27,7 @@ export function MealCard({
   const Icon = getMealIcon(meal.scheduledTimeInSeconds)
   const kcal = entries.reduce((s, e) => s + e.macros.calories, 0)
   const planned = meal.foods.reduce((s, f) => s + f.calories, 0)
+  const isOnTarget = planned > 0 && kcal >= planned * ON_TARGET_RATIO
 
   return (
     <Panel.Container padding={sizes.panel.padding - 2}>
@@ -46,19 +49,21 @@ export function MealCard({
             {meal.name}
           </Text>
           <Text variant="caption" tone="muted">
-            {formatClockFromSeconds(meal.scheduledTimeInSeconds)} · planejado {formatNumber(planned)} kcal
+            {formatClockFromSeconds(meal.scheduledTimeInSeconds)}
           </Text>
         </View>
         <View
+          accessibilityLabel={`${formatNumber(kcal)} de ${formatNumber(planned)} quilocalorias planejadas`}
           style={{
             paddingHorizontal: spacing[2.5],
             paddingVertical: spacing[1],
             borderRadius: radii.full,
-            backgroundColor: m.kcalBackground,
+            backgroundColor: isOnTarget ? colors.badge.success.soft : m.kcalBackground,
           }}
         >
-          <Text variant="label" color={m.kcalText}>
-            {formatNumber(kcal)} kcal
+          <Text variant="label" color={isOnTarget ? colors.badge.success.ink : m.kcalText}>
+            {formatNumber(kcal)}
+            {planned > 0 ? ` / ${formatNumber(planned)}` : ""} kcal
           </Text>
         </View>
       </View>

@@ -2,8 +2,8 @@ import { View } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { NutritionProgressItem, pickProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { formatNumber } from "@/utils/numbers/format-number"
-import { formatPercent } from "@/utils/numbers/format-percent"
 import { DonutChart } from "./Charts"
+import { ProgressTrack } from "./Progress"
 import { Text } from "./Text"
 
 // Fatores de Atwater: quantas kcal cada grama do macro fornece.
@@ -14,50 +14,60 @@ type MacroSummaryProps = {
 }
 
 export const MacroSummary = ({ progress }: MacroSummaryProps) => {
-  const { colors, radii, spacing } = useTheme()
-  const m = colors.progress.macros
-  const kcal = pickProgress(progress, "calories")
+  const { colors, sizes, spacing } = useTheme()
+  const macroColors = colors.progress.macros
+  const calories = pickProgress(progress, "calories")
 
-  const macroKcal = (
+  const macros = (
     [
-      ["proteins", "Proteína", m.protein],
-      ["carbohydrates", "Carboidratos", m.carbs],
-      ["fats", "Gordura", m.fat],
+      ["proteins", "Proteína", macroColors.protein],
+      ["carbohydrates", "Carboidratos", macroColors.carbs],
+      ["fats", "Gordura", macroColors.fat],
     ] as const
   ).map(([key, label, color]) => {
     const item = pickProgress(progress, key)
-    return { key, label, color, item, kcal: (item?.consumed ?? 0) * KCAL_PER_GRAM[key] }
+    const consumed = item?.consumed ?? 0
+    const target = item?.target ?? 0
+
+    return { key, label, color, consumed, target, calories: consumed * KCAL_PER_GRAM[key] }
   })
-  const totalMacroKcal = macroKcal.reduce((total, macro) => total + macro.kcal, 0)
-  const macros = macroKcal.map(macro => ({ ...macro, share: totalMacroKcal ? macro.kcal / totalMacroKcal : 0 }))
+
+  const describeMacro = (macro: (typeof macros)[number]) =>
+    `${macro.label} ${formatNumber(macro.consumed)} de ${formatNumber(macro.target)} gramas`
 
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[4] }}>
       <DonutChart
-        data={macros.map(macro => ({ name: macro.label, value: macro.kcal, color: macro.color }))}
-        accessibilityLabel={`Calorias por macro: ${macros.map(macro => `${macro.label} ${formatPercent(macro.share)}`).join(", ")}`}
+        data={macros.map(macro => ({ name: macro.label, value: macro.calories, color: macro.color }))}
+        accessibilityLabel={`${formatNumber(calories?.consumed ?? 0)} de ${formatNumber(calories?.target ?? 0)} quilocalorias. ${macros.map(describeMacro).join(", ")}`}
       >
-        <Text variant="value">{formatNumber(kcal?.consumed ?? 0)}</Text>
+        <Text variant="value">{formatNumber(calories?.consumed ?? 0)}</Text>
         <Text variant="caption" tone="muted">
-          de {formatNumber(kcal?.target ?? 0)} kcal
+          de {formatNumber(calories?.target ?? 0)} kcal
         </Text>
       </DonutChart>
 
       <View style={{ flex: 1, gap: spacing[3] }}>
         {macros.map(macro => (
-          <View key={macro.key} style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
-            <View style={{ width: 8, height: 8, borderRadius: radii.full, backgroundColor: macro.color }} />
-            <Text
-              variant="sm"
-              tone="secondary"
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.85}
-              style={{ flex: 1 }}
-            >
+          <View key={macro.key} style={{ gap: spacing[1] }}>
+            <Text variant="captionStrong" tone="secondary" numberOfLines={1}>
               {macro.label}
             </Text>
-            <Text variant="captionStrong">{formatPercent(macro.share)}</Text>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
+              <View style={{ flex: 1 }}>
+                <ProgressTrack
+                  value={macro.target > 0 ? macro.consumed / macro.target : 0}
+                  color={macro.color}
+                  height={sizes.progress.heightSm}
+                />
+              </View>
+              <Text variant="captionStrong">
+                {formatNumber(macro.consumed)}
+                <Text variant="caption" tone="muted">
+                  /{formatNumber(macro.target)} g
+                </Text>
+              </Text>
+            </View>
           </View>
         ))}
       </View>

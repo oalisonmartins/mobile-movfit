@@ -1,5 +1,5 @@
 import { format, subDays } from "date-fns"
-import { Droplet, GlassWater, X } from "lucide-react-native"
+import { Check, Droplet, Plus, X } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import { toast } from "sonner-native"
@@ -7,13 +7,19 @@ import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { BarChart, RingChart } from "@/components/Charts"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
+import { Badge, EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { UnitInput } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { QuickWaterButton } from "@/components/QuickWaterButton"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
+import {
+  CUSTOM_WATER_SUGGESTIONS_IN_ML,
+  MAX_CUSTOM_WATER_AMOUNT_IN_ML,
+  MIN_CUSTOM_WATER_AMOUNT_IN_ML,
+  QUICK_WATER_AMOUNTS_IN_ML,
+} from "@/constants/hydration"
 import { useTheme } from "@/contexts/theme"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useDeleteHydrationEntry } from "@/hooks/mutations/hydration/use-delete-hydration-entry"
@@ -27,9 +33,8 @@ import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatMl } from "@/utils/numbers/format-ml"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { formatPercent } from "@/utils/numbers/format-percent"
 import { parseInteger } from "@/utils/numbers/parse-integer"
-
-const QUICK = [250, 500, 600]
 
 export default function HydrationScreen() {
   const { colors, spacing } = useTheme()
@@ -69,6 +74,7 @@ export default function HydrationScreen() {
   const target = hydrationProgress.data.targetConsumptionInMl
   const consumed = hydrationProgress.data.totalConsumed.inMl
   const percent = hydrationProgress.data.totalConsumed.inPercentage
+  const isGoalReached = target > 0 && consumed >= target
   const todayLog = hydrationLogs.data?.find(l => l.date.slice(0, 10) === week.end)
   const entries = [...(todayLog?.hydrationEntries ?? [])].sort((a, b) => b.consumedAt.localeCompare(a.consumedAt))
 
@@ -120,25 +126,37 @@ export default function HydrationScreen() {
       onRefresh={refetch}
       refreshing={hydrationProgress.isRefetching || hydrationLogs.isRefetching}
     >
-      <PageHeader eyebrow="Hidratação" title="Seu consumo" />
+      <PageHeader title="Hidratação" />
 
       <Panel.Container style={{ alignItems: "center" }}>
-        <RingChart size="large" progress={percent} color={colors.water.ring} trackColor={colors.water.ringTrack}>
+        <RingChart size="large" progress={percent} color={isGoalReached ? colors.palette.success : colors.water.ring}>
           <Text variant="display" color={colors.progress.ring.text}>
-            {Math.round(percent * 100)}%
+            {formatNumber(consumed)}
           </Text>
           <Text variant="sm" color={colors.progress.ring.sub}>
-            {formatNumber(consumed)} de {formatMl(target)}
+            de {formatMl(target)} · {formatPercent(percent)}
           </Text>
         </RingChart>
 
-        <View style={{ flexDirection: "row", gap: spacing[2], alignSelf: "stretch" }}>
-          {QUICK.map(ml => (
-            <QuickWaterButton key={ml} label={`+${ml} ml`} onPress={() => add(ml)} />
-          ))}
+        <View>
+          <Badge
+            label={isGoalReached ? "Meta do dia batida" : `Faltam ${formatMl(target - consumed)}`}
+            tone={isGoalReached ? "success" : "info"}
+            icon={isGoalReached ? Check : Droplet}
+          />
         </View>
 
-        <Button label="Outro valor" icon={GlassWater} variant="outline" fullWidth onPress={() => setCustomOpen(true)} />
+        <View style={{ flexDirection: "row", gap: spacing[2], alignSelf: "stretch" }}>
+          {QUICK_WATER_AMOUNTS_IN_ML.map(amountInMl => (
+            <QuickWaterButton key={amountInMl} label={`+${amountInMl}`} onPress={() => add(amountInMl)} />
+          ))}
+          <QuickWaterButton
+            label="Outro"
+            icon={Plus}
+            accessibilityLabel="Registrar outro valor"
+            onPress={() => setCustomOpen(true)}
+          />
+        </View>
       </Panel.Container>
 
       <Panel.Container>
@@ -147,10 +165,7 @@ export default function HydrationScreen() {
       </Panel.Container>
 
       <Panel.Container>
-        <Panel.Header
-          title="Histórico do dia"
-          description={`${entries.length} registro${entries.length === 1 ? "" : "s"}`}
-        />
+        <Panel.Header title="Histórico do dia" />
         {entries.length === 0 ? (
           <EmptyState variant="inline" icon={Droplet} title="Nenhum registro hoje. Comece com um copo d'água!" />
         ) : (
@@ -230,8 +245,10 @@ function CustomAmountSheet({
   const [error, setError] = useState<string>()
   const submit = () => {
     const ml = parseInteger(value)
-    if (!ml || ml < 10 || ml > 3000) {
-      setError("Informe um valor entre 10 e 3.000 ml")
+    if (!ml || ml < MIN_CUSTOM_WATER_AMOUNT_IN_ML || ml > MAX_CUSTOM_WATER_AMOUNT_IN_ML) {
+      setError(
+        `Informe um valor entre ${formatNumber(MIN_CUSTOM_WATER_AMOUNT_IN_ML)} e ${formatMl(MAX_CUSTOM_WATER_AMOUNT_IN_ML)}`,
+      )
       return
     }
     setValue("")
@@ -252,8 +269,13 @@ function CustomAmountSheet({
         onSubmitEditing={submit}
       />
       <View style={{ flexDirection: "row", gap: spacing[2] }}>
-        {[150, 250, 750].map(ml => (
-          <QuickWaterButton key={ml} label={`${ml} ml`} onPress={() => setValue(String(ml))} />
+        {CUSTOM_WATER_SUGGESTIONS_IN_ML.map(amountInMl => (
+          <QuickWaterButton
+            key={amountInMl}
+            label={formatMl(amountInMl)}
+            accessibilityLabel={`Preencher ${formatMl(amountInMl)}`}
+            onPress={() => setValue(String(amountInMl))}
+          />
         ))}
       </View>
       <Button label="Registrar" onPress={submit} fullWidth />
