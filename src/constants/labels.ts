@@ -2,7 +2,7 @@ import { minutesToSeconds } from "date-fns"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import type { DietType } from "@/enums/diet"
 import { ActivityLevel, BiologicalSex, Goal, UnitSystem } from "@/enums/profile"
-import type { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay } from "@/enums/workout"
+import type { EmphasizedMuscle, ExperienceLevel, SessionsDuration, SetType, WeekDay } from "@/enums/workout"
 
 export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = {
   MALE: "Masculino",
@@ -113,6 +113,20 @@ export const WEEK_DAY_SHORT_LABELS: Record<WeekDay, string> = {
   FRIDAY: "SEX",
   SATURDAY: "SÁB",
   SUNDAY: "DOM",
+}
+
+export const SET_TYPE_LABELS: Record<SetType, string> = {
+  NORMAL: "Normal",
+  WARM_UP: "Aquecimento",
+  DROP_SET: "Drop-set",
+  FAILURE: "Até a falha",
+}
+
+export const SET_TYPE_DESCRIPTIONS: Record<SetType, string> = {
+  NORMAL: "Séries de trabalho padrão",
+  WARM_UP: "Carga leve para preparar",
+  DROP_SET: "Reduz a carga sem descanso",
+  FAILURE: "Repetições até não conseguir mais",
 }
 
 export const LANGUAGE_OPTIONS = [

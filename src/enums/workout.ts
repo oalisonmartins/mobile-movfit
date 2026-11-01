@@ -17,9 +17,12 @@ export const EMPHASIZED_MUSCLES = [
   "LOWER_BACK",
 ] as const
 
+export const SET_TYPES = ["NORMAL", "WARM_UP", "DROP_SET", "FAILURE"] as const
+
 export const WEEK_DAYS = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] as const
 
 export type ExperienceLevel = (typeof EXPERIENCE_LEVELS)[number]
 export type SessionsDuration = (typeof SESSIONS_DURATIONS)[number]
 export type EmphasizedMuscle = (typeof EMPHASIZED_MUSCLES)[number]
 export type WeekDay = (typeof WEEK_DAYS)[number]
+export type SetType = (typeof SET_TYPES)[number]

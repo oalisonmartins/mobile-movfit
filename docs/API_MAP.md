@@ -66,6 +66,9 @@ Implementados com mock tipado (`src/api/mocks/`) ou armazenamento local, sempre 
 | Geração automática de plano de treino / dieta (`AUTO`) | Sugestão montada no app a partir das preferências, salva via `POST /workout-plans` | `lib/workoutTemplate.ts` |
 | Atualizar preferência de treino (não há PATCH) | Preferências mostra só o resumo | Preferências |
 | Atualizar nome / e-mail | Somente leitura | Configurações |
+| Catálogo de exercícios (`GET /exercises?name&muscle&limit&offset` → `{ exercises[] }`) | Mock em `api/mocks/exercises.ts`; trocar `USE_EXERCISE_MOCKS` para `false` quando o endpoint existir | `hooks/queries/exercise/use-exercise-search.ts`, Novo treino |
+| Tipo de série e observações por exercício do plano | Guardados só no rascunho do novo treino (`setTypeId`, `notes`); não são enviados no `POST /workouts/plans` | `components/workout/PlanBuilder`, Novo treino |
+| Tipos de série personalizados do usuário | Salvos localmente (AsyncStorage), com `id` estável para acompanhar a evolução por tipo | `stores/custom-set-types.ts` |
 
 ## Observações do backend
 

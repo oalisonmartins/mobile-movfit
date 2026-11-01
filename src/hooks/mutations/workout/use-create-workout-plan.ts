@@ -13,6 +13,7 @@ interface Input {
     estimatedDurationInSeconds: number
     weekDay: WeekDay
     exercises: {
+      exerciseId?: string
       name: string
       order: number
       targetSets: number

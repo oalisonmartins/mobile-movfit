@@ -43,6 +43,10 @@ export const keys = {
   foods: {
     search: (term: string) => ["foods", term] as const,
   },
+  exercises: {
+    all: () => ["exercises"] as const,
+    search: (term: string, muscle: string = "") => [...keys.exercises.all(), "search", term, muscle] as const,
+  },
   subscriptions: {
     all: () => ["subscriptions"] as const,
   },

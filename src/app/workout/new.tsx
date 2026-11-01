@@ -1,23 +1,27 @@
 import { minutesToSeconds, secondsToMinutes } from "date-fns"
 import { router } from "expo-router"
-import { Plus, Sparkles, X } from "lucide-react-native"
+import { Moon, Sparkles } from "lucide-react-native"
 import { useEffect, useState } from "react"
-import { Pressable, ScrollView, View } from "react-native"
+import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
+import { AddButton } from "@/components/AddButton"
 import { Button } from "@/components/Button"
-import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Input, SwitchRow, UnitInput } from "@/components/Input"
+import { EmptyState, ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
+import { Input } from "@/components/Input"
 import { BackHeader, StickyFooter } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
+import { SortableList } from "@/components/SortableList"
 import { Text } from "@/components/Text"
-import { WEEK_DAY_LABELS } from "@/constants/labels"
+import { PlanBuilder } from "@/components/workout/PlanBuilder"
 import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
 import { useTheme } from "@/contexts/theme"
 import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import type { Exercise } from "@/types/exercise"
 import { type DayDraft, type ExerciseDraft } from "@/types/workout-draft"
 import { parseInteger } from "@/utils/numbers/parse-integer"
+import { createExerciseDraftFromCatalog } from "@/utils/workouts/create-exercise-draft-from-catalog"
 import { suggestWorkoutPlan } from "@/utils/workouts/suggest-workout-plan"
 
 export default function NewWorkoutScreen() {
@@ -28,6 +32,9 @@ export default function NewWorkoutScreen() {
   const [name, setName] = useState("Meu plano")
   const [days, setDays] = useState<DayDraft[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [selectedDayIndex, setSelectedDayIndex] = useState(0)
+  const [isExerciseSheetOpen, setIsExerciseSheetOpen] = useState(false)
+  const [detailsExerciseIndex, setDetailsExerciseIndex] = useState<number | null>(null)
 
   useEffect(() => {
     if (!preference.data || days.length) return
@@ -81,6 +88,7 @@ export default function NewWorkoutScreen() {
           exercises: d.isRest
             ? []
             : d.exercises.map((x, order) => ({
+                exerciseId: x.exerciseId,
                 name: x.name.trim(),
                 order,
                 targetSets: parseInteger(x.sets),
@@ -98,6 +106,47 @@ export default function NewWorkoutScreen() {
         onError: e => toast.error(e.message),
       },
     )
+  }
+
+  const invalidDayIndexes = days
+    .map((_, index) => index)
+    .filter(index => Object.keys(errors).some(key => key.startsWith(`${index}.`)))
+  const selectedDay = days[selectedDayIndex]
+
+  const toggleTraining = (index: number, isTraining: boolean) => {
+    const day = days[index]
+
+    updateDay(index, {
+      isRest: !isTraining,
+      minutes:
+        isTraining && parseInteger(day.minutes) === 0
+          ? String(Math.min(MAX_SUGGESTED_SESSION_MINUTES, maxMinutes))
+          : day.minutes,
+    })
+  }
+
+  const moveExercise = (dayIndex: number, from: number, to: number) => {
+    const exercises = [...days[dayIndex].exercises]
+    const [moved] = exercises.splice(from, 1)
+
+    if (!moved) {
+      return
+    }
+
+    exercises.splice(to, 0, moved)
+    updateDay(dayIndex, { exercises })
+  }
+
+  const removeExercise = (dayIndex: number, exerciseIndex: number) => {
+    updateDay(dayIndex, { exercises: days[dayIndex].exercises.filter((_, index) => index !== exerciseIndex) })
+  }
+
+  const addExercise = (exercise: Exercise) => {
+    if (!selectedDay) {
+      return
+    }
+
+    updateDay(selectedDayIndex, { exercises: [...selectedDay.exercises, createExerciseDraftFromCatalog(exercise)] })
   }
 
   return (
@@ -121,132 +170,120 @@ export default function NewWorkoutScreen() {
           }}
         >
           <InfoNote icon={Sparkles}>
-            Montamos uma sugestão com {maxDays} dias de treino de até {maxMinutes} min, a partir das suas preferências.
-            Ajuste como quiser antes de salvar.
+            Sugestão com {maxDays} dias de treino de até {maxMinutes} min. Ajuste como quiser antes de salvar.
           </InfoNote>
-          <Input label="Nome do plano" value={name} onChangeText={setName} error={errors.name} maxLength={60} />
-          {errors.days ? (
-            <Text variant="caption" tone="danger">
-              {errors.days}
-            </Text>
-          ) : null}
 
-          {days.map((day, i) => (
-            <Panel.Container key={day.weekDay}>
-              <SwitchRow
-                first
-                label={WEEK_DAY_LABELS[day.weekDay]}
-                description={day.isRest ? "Dia de descanso" : "Dia de treino"}
-                value={!day.isRest}
-                onValueChange={on =>
-                  updateDay(i, {
-                    isRest: !on,
-                    minutes:
-                      on && parseInteger(day.minutes) === 0
-                        ? String(Math.min(MAX_SUGGESTED_SESSION_MINUTES, maxMinutes))
-                        : day.minutes,
-                  })
-                }
+          <Input label="Nome do plano" value={name} onChangeText={setName} error={errors.name} maxLength={60} />
+
+          <View style={{ gap: spacing[2] }}>
+            <Text variant="label" tone="secondary">
+              Semana
+            </Text>
+            <PlanBuilder.WeekPicker
+              days={days}
+              selectedIndex={selectedDayIndex}
+              invalidIndexes={invalidDayIndexes}
+              onSelect={setSelectedDayIndex}
+            />
+            {errors.days ? (
+              <Text variant="caption" tone="danger">
+                {errors.days}
+              </Text>
+            ) : invalidDayIndexes.length > 0 ? (
+              <Text variant="caption" tone="danger">
+                Revise os dias marcados em vermelho
+              </Text>
+            ) : null}
+          </View>
+
+          {selectedDay && (
+            <Panel.Container>
+              <PlanBuilder.DayHeader
+                weekDay={selectedDay.weekDay}
+                isRest={selectedDay.isRest}
+                onToggleTraining={isTraining => toggleTraining(selectedDayIndex, isTraining)}
               />
-              {!day.isRest ? (
+
+              {selectedDay.isRest ? (
+                <EmptyState
+                  variant="inline"
+                  icon={Moon}
+                  title="Dia de descanso. Ative o treino para montar os exercícios."
+                />
+              ) : (
                 <>
                   <View style={{ flexDirection: "row", gap: spacing[3] }}>
-                    <View style={{ flex: 2 }}>
+                    <View style={{ flex: 3 }}>
                       <Input
                         label="Treino"
                         placeholder="Ex.: Peito e tríceps"
-                        value={day.name}
-                        onChangeText={t => updateDay(i, { name: t })}
-                        error={errors[`${i}.name`]}
+                        value={selectedDay.name}
+                        onChangeText={text => updateDay(selectedDayIndex, { name: text })}
+                        error={errors[`${selectedDayIndex}.name`]}
                       />
                     </View>
-                    <View style={{ flex: 1 }}>
-                      <UnitInput
-                        label="Duração"
-                        unit="min"
+                    <View style={{ flex: 2 }}>
+                      <Input
+                        label="Duração (min)"
                         keyboardType="number-pad"
-                        value={day.minutes}
-                        onChangeText={t => updateDay(i, { minutes: t })}
-                        error={errors[`${i}.minutes`]}
+                        value={selectedDay.minutes}
+                        onChangeText={text => updateDay(selectedDayIndex, { minutes: text })}
+                        error={errors[`${selectedDayIndex}.minutes`]}
                       />
                     </View>
                   </View>
-                  {day.exercises.map((x, j) => (
-                    <View key={`${day.weekDay}-${String(j)}`} style={{ gap: spacing[2] }}>
-                      <View style={{ flexDirection: "row", alignItems: "flex-end", gap: spacing[2] }}>
-                        <View style={{ flex: 1 }}>
-                          <Input
-                            label={`Exercício ${j + 1}`}
-                            value={x.name}
-                            onChangeText={t => updateExercise(i, j, { name: t })}
-                          />
-                        </View>
-                        <Pressable
-                          onPress={() => updateDay(i, { exercises: day.exercises.filter((_, idx) => idx !== j) })}
-                          accessibilityRole="button"
-                          accessibilityLabel={`Remover exercício ${j + 1}`}
-                          style={{
-                            width: sizes.minTouch,
-                            height: sizes.input.height,
-                            alignItems: "center",
-                            justifyContent: "center",
-                          }}
-                        >
-                          <X size={sizes.icon.md} color={colors.text.muted} />
-                        </Pressable>
-                      </View>
-                      <View style={{ flexDirection: "row", gap: spacing[2] }}>
-                        <View style={{ flex: 1 }}>
-                          <UnitInput
-                            unit="séries"
-                            keyboardType="number-pad"
-                            value={x.sets}
-                            onChangeText={t => updateExercise(i, j, { sets: t })}
-                          />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                          <UnitInput
-                            unit="reps"
-                            keyboardType="number-pad"
-                            value={x.reps}
-                            onChangeText={t => updateExercise(i, j, { reps: t })}
-                          />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                          <UnitInput
-                            unit="s"
-                            keyboardType="number-pad"
-                            value={x.rest}
-                            onChangeText={t => updateExercise(i, j, { rest: t })}
-                          />
-                        </View>
-                      </View>
-                    </View>
-                  ))}
-                  {errors[`${i}.exercises`] ? (
+
+                  <Text variant="label" tone="secondary">
+                    Exercícios · {selectedDay.exercises.length}
+                  </Text>
+
+                  <SortableList.Root onReorder={(from, to) => moveExercise(selectedDayIndex, from, to)}>
+                    {selectedDay.exercises.map((exercise, exerciseIndex) => (
+                      <SortableList.Item key={`${selectedDay.weekDay}-${String(exerciseIndex)}`} index={exerciseIndex}>
+                        <PlanBuilder.Exercise
+                          exercise={exercise}
+                          isFirst={exerciseIndex === 0}
+                          onChange={patch => updateExercise(selectedDayIndex, exerciseIndex, patch)}
+                          onOpenDetails={() => setDetailsExerciseIndex(exerciseIndex)}
+                        />
+                      </SortableList.Item>
+                    ))}
+                  </SortableList.Root>
+
+                  {errors[`${selectedDayIndex}.exercises`] ? (
                     <Text variant="caption" tone="danger">
-                      {errors[`${i}.exercises`]}
+                      {errors[`${selectedDayIndex}.exercises`]}
                     </Text>
                   ) : null}
-                  <Button
-                    label="Adicionar exercício"
-                    icon={Plus}
-                    variant="outline"
-                    size="sm"
-                    onPress={() =>
-                      updateDay(i, { exercises: [...day.exercises, { name: "", sets: "3", reps: "12", rest: "60" }] })
-                    }
-                  />
+
+                  <AddButton label="Adicionar exercício" onPress={() => setIsExerciseSheetOpen(true)} />
                 </>
-              ) : null}
+              )}
             </Panel.Container>
-          ))}
+          )}
         </ScrollView>
       )}
       <StickyFooter>
         <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
         <Button label="Salvar plano" onPress={submit} loading={createPlan.isPending} style={{ flex: 1 }} />
       </StickyFooter>
+
+      <PlanBuilder.ExerciseSheet
+        visible={isExerciseSheetOpen}
+        selectedIds={
+          selectedDay?.exercises.map(exercise => exercise.exerciseId).filter(exerciseId => exerciseId !== undefined) ??
+          []
+        }
+        onClose={() => setIsExerciseSheetOpen(false)}
+        onSelect={addExercise}
+      />
+
+      <PlanBuilder.ExerciseDetailsSheet
+        exercise={detailsExerciseIndex === null ? undefined : selectedDay?.exercises[detailsExerciseIndex]}
+        onClose={() => setDetailsExerciseIndex(null)}
+        onSave={patch => detailsExerciseIndex !== null && updateExercise(selectedDayIndex, detailsExerciseIndex, patch)}
+        onRemove={() => detailsExerciseIndex !== null && removeExercise(selectedDayIndex, detailsExerciseIndex)}
+      />
     </View>
   )
 }

@@ -1,10 +1,13 @@
 import { WeekDay } from "@/enums/workout"
 
 export interface ExerciseDraft {
+  exerciseId?: string
   name: string
   sets: string
   reps: string
   rest: string
+  setTypeId?: string
+  notes?: string
 }
 
 export interface DayDraft {
