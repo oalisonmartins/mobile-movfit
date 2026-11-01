@@ -1,28 +1,36 @@
 import { router } from "expo-router"
-import { Plus, Trash2, X } from "lucide-react-native"
 import { useEffect, useState } from "react"
-import { Pressable, ScrollView, View } from "react-native"
+import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
+import { AddButton } from "@/components/AddButton"
 import { Button } from "@/components/Button"
-import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
+import { DietBuilder } from "@/components/diet/DietBuilder"
+import { MealTypePicker } from "@/components/diet/MealTypePicker"
+import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { FoodSheet } from "@/components/FoodSheet"
 import { Input } from "@/components/Input"
 import { BackHeader, StickyFooter } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
+import { StatCard } from "@/components/StatCard"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 import { useCreateDiet } from "@/hooks/mutations/diet/use-create-diet"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
+import { useCustomMealTypes } from "@/stores/custom-meal-types"
 import type { Food } from "@/types/diet"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 import { maskClock } from "@/utils/masks/mask-clock"
-import { getDefaultMeals } from "@/utils/meals/get-default-meals"
+import { getSuggestedMealTypeIds } from "@/utils/meals/get-suggested-meal-type-ids"
 import { formatNumber } from "@/utils/numbers/format-number"
+
+type Step = "types" | "builder"
 
 interface MealDraft {
   key: string
+  typeId?: string
   name: string
   time: string
   foods: { food: Food; grams: number }[]
@@ -41,11 +49,49 @@ export default function NewDietScreen() {
   const [picker, setPicker] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
+  const [step, setStep] = useState<Step>("types")
+  const [selectedTypeIds, setSelectedTypeIds] = useState<string[]>([])
+  const [hasSuggestedTypes, setHasSuggestedTypes] = useState(false)
+  const [isCreatingMealType, setIsCreatingMealType] = useState(false)
+  const mealTypeOptions = useMealTypeOptions()
+  const addCustomMealType = useCustomMealTypes(state => state.add)
+  const removeCustomMealType = useCustomMealTypes(state => state.remove)
 
   useEffect(() => {
-    if (!preference.data || meals.length) return
-    setMeals(getDefaultMeals(preference.data.mealsPerDay).map(m => ({ key: newKey(), ...m, foods: [] })))
-  }, [preference.data, meals.length])
+    if (!preference.data || hasSuggestedTypes) {
+      return
+    }
+
+    setSelectedTypeIds(getSuggestedMealTypeIds({ mealsPerDay: preference.data.mealsPerDay, options: mealTypeOptions }))
+    setHasSuggestedTypes(true)
+  }, [preference.data, hasSuggestedTypes, mealTypeOptions])
+
+  const toggleMealType = (typeId: string) => {
+    setSelectedTypeIds(ids => (ids.includes(typeId) ? ids.filter(id => id !== typeId) : [...ids, typeId]))
+  }
+
+  const removeCustomMealTypeOption = (typeId: string) => {
+    removeCustomMealType(typeId)
+    setSelectedTypeIds(ids => ids.filter(id => id !== typeId))
+  }
+
+  const continueToBuilder = () => {
+    const selectedOptions = mealTypeOptions
+      .filter(option => selectedTypeIds.includes(option.id))
+      .sort((first, second) => first.defaultTime.localeCompare(second.defaultTime))
+
+    setMeals(currentMeals => {
+      const mealsFromTypes = selectedOptions.map(option => {
+        const existing = currentMeals.find(meal => meal.typeId === option.id)
+
+        return existing ?? { key: newKey(), typeId: option.id, name: option.name, time: option.defaultTime, foods: [] }
+      })
+
+      return mealsFromTypes
+    })
+    setErrors({})
+    setStep("builder")
+  }
 
   const update = (key: string, patch: Partial<MealDraft>) =>
     setMeals(ms => ms.map(m => (m.key === key ? { ...m, ...patch } : m)))
@@ -97,7 +143,10 @@ export default function NewDietScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
-      <BackHeader title="Nova dieta" onBack={() => router.back()} />
+      <BackHeader
+        title={step === "types" ? "Nova dieta · Refeições" : "Nova dieta · Alimentos"}
+        onBack={() => (step === "builder" ? setStep("types") : router.back())}
+      />
       {preference.isPending ? (
         <View style={{ padding: sizes.screen.paddingX }}>
           <ScreenSkeleton />
@@ -106,6 +155,38 @@ export default function NewDietScreen() {
         <View style={{ padding: sizes.screen.paddingX }}>
           <ErrorState message={preference.error.message} onRetry={() => preference.refetch()} />
         </View>
+      ) : step === "types" ? (
+        <ScrollView
+          contentContainerStyle={{
+            padding: sizes.screen.paddingX,
+            gap: sizes.screen.sectionGap,
+            paddingBottom: sizes.screen.contentBottomWithFooter + insets.bottom,
+          }}
+        >
+          <View style={{ gap: spacing[1] }}>
+            <Text variant="sectionTitle" accessibilityRole="header">
+              Quais refeições você faz?
+            </Text>
+            <Text variant="sm" tone="muted">
+              Marcamos {preference.data?.mealsPerDay ?? ""} sugestões pela sua preferência. Você ajusta horários e
+              alimentos no próximo passo.
+            </Text>
+          </View>
+
+          <View style={{ gap: spacing[2] }}>
+            {mealTypeOptions.map(option => (
+              <MealTypePicker.Option
+                key={option.id}
+                option={option}
+                isSelected={selectedTypeIds.includes(option.id)}
+                onToggle={() => toggleMealType(option.id)}
+                onRemove={() => removeCustomMealTypeOption(option.id)}
+              />
+            ))}
+          </View>
+
+          <AddButton label="Criar outra refeição" onPress={() => setIsCreatingMealType(true)} />
+        </ScrollView>
       ) : (
         <ScrollView
           keyboardShouldPersistTaps="handled"
@@ -123,36 +204,33 @@ export default function NewDietScreen() {
             onChangeText={setName}
             maxLength={60}
           />
-          <InfoNote>Total planejado: {formatNumber(totalKcal)} kcal por dia.</InfoNote>
 
-          {meals.map((meal, index) => (
-            <Panel.Container key={meal.key}>
-              <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-                <Text variant="panelTitle">Refeição {index + 1}</Text>
-                <Pressable
-                  onPress={() => setMeals(ms => ms.filter(m => m.key !== meal.key))}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Remover refeição ${index + 1}`}
-                  style={{
-                    width: sizes.minTouch,
-                    height: sizes.minTouch,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Trash2 size={sizes.icon.md} color={colors.text.danger} />
-                </Pressable>
-              </View>
-              <View style={{ flexDirection: "row", gap: spacing[3] }}>
-                <View style={{ flex: 2 }}>
-                  <Input
-                    label="Nome"
-                    value={meal.name}
-                    onChangeText={t => update(meal.key, { name: t })}
-                    error={errors[`${meal.key}.name`]}
-                  />
-                </View>
-                <View style={{ flex: 1 }}>
+          <View style={{ flexDirection: "row", gap: spacing[2.5] }}>
+            <StatCard label="Total planejado" value={formatNumber(totalKcal)} unit="kcal" sub="por dia" />
+            <StatCard
+              label="Refeições"
+              value={formatNumber(meals.length)}
+              sub={preference.data ? `Preferência: ${preference.data.mealsPerDay}` : undefined}
+            />
+          </View>
+
+          {meals.map((meal, index) => {
+            const mealTitle = meal.name.trim() || `Refeição ${index + 1}`
+            const mealCalories = meal.foods.reduce(
+              (total, item) => total + (item.food.macros.caloriesPer100g * item.grams) / 100,
+              0,
+            )
+
+            return (
+              <Panel.Container key={meal.key}>
+                <DietBuilder.MealHeader
+                  title={mealTitle}
+                  time={meal.time}
+                  calories={mealCalories}
+                  onRemove={() => setMeals(ms => ms.filter(m => m.key !== meal.key))}
+                />
+
+                <View style={{ width: "50%" }}>
                   <Input
                     label="Horário"
                     placeholder="07:00"
@@ -163,72 +241,70 @@ export default function NewDietScreen() {
                     maxLength={5}
                   />
                 </View>
-              </View>
-              {meal.foods.map(f => (
-                <View
-                  key={f.food.id}
-                  style={{
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: spacing[2],
-                    paddingVertical: spacing[1],
-                  }}
-                >
-                  <View style={{ flex: 1 }}>
-                    <Text variant="bodyStrong" numberOfLines={1}>
-                      {f.food.name}
-                    </Text>
-                    <Text variant="caption" tone="muted">
-                      {f.grams} g · {formatNumber((f.food.macros.caloriesPer100g * f.grams) / 100)} kcal
-                    </Text>
+
+                {meal.foods.length > 0 && (
+                  <View>
+                    {meal.foods.map((item, foodIndex) => (
+                      <DietBuilder.FoodRow
+                        key={item.food.id}
+                        name={item.food.name}
+                        grams={item.grams}
+                        calories={(item.food.macros.caloriesPer100g * item.grams) / 100}
+                        isFirst={foodIndex === 0}
+                        onRemove={() => update(meal.key, { foods: meal.foods.filter(x => x.food.id !== item.food.id) })}
+                      />
+                    ))}
                   </View>
-                  <Pressable
-                    onPress={() => update(meal.key, { foods: meal.foods.filter(x => x.food.id !== f.food.id) })}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Remover ${f.food.name}`}
-                    style={{
-                      width: sizes.minTouch,
-                      height: sizes.minTouch,
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <X size={sizes.icon.md} color={colors.text.muted} />
-                  </Pressable>
-                </View>
-              ))}
-              {errors[`${meal.key}.foods`] ? (
-                <Text variant="caption" tone="danger">
-                  {errors[`${meal.key}.foods`]}
-                </Text>
-              ) : null}
-              <Button
-                label="Adicionar alimento"
-                icon={Plus}
-                variant="outline"
-                size="sm"
-                onPress={() => setPicker(meal.key)}
-              />
-            </Panel.Container>
-          ))}
+                )}
+
+                {errors[`${meal.key}.foods`] ? (
+                  <Text variant="caption" tone="danger">
+                    {errors[`${meal.key}.foods`]}
+                  </Text>
+                ) : null}
+
+                <DietBuilder.AddFoodLink mealName={mealTitle} onPress={() => setPicker(meal.key)} />
+              </Panel.Container>
+            )
+          })}
+
           {errors.meals ? (
             <Text variant="caption" tone="danger">
               {errors.meals}
             </Text>
           ) : null}
-          <Button
-            label="Adicionar refeição"
-            icon={Plus}
-            variant="ghost"
-            onPress={() => setMeals(ms => [...ms, { key: newKey(), name: "", time: "", foods: [] }])}
-          />
+
+          <AddButton label="Escolher refeições" onPress={() => setStep("types")} />
         </ScrollView>
       )}
 
       <StickyFooter>
-        <Button label="Cancelar" variant="outline" onPress={() => router.back()} />
-        <Button label="Salvar dieta" onPress={submit} loading={saving} style={{ flex: 1 }} />
+        {step === "types" ? (
+          <Button
+            label={selectedTypeIds.length ? `Continuar com ${selectedTypeIds.length}` : "Selecione ao menos uma"}
+            disabled={!selectedTypeIds.length}
+            onPress={continueToBuilder}
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <>
+            <Button label="Refeições" variant="outline" onPress={() => setStep("types")} />
+            <Button label="Salvar dieta" onPress={submit} loading={saving} style={{ flex: 1 }} />
+          </>
+        )}
       </StickyFooter>
+
+      <MealTypePicker.CreateSheet
+        visible={isCreatingMealType}
+        options={mealTypeOptions}
+        onClose={() => setIsCreatingMealType(false)}
+        onCreate={input => {
+          const created = addCustomMealType(input)
+
+          setSelectedTypeIds(ids => [...ids, created.id])
+          setIsCreatingMealType(false)
+        }}
+      />
 
       <FoodSheet
         visible={picker !== null}

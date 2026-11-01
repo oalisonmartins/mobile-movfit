@@ -15,7 +15,7 @@ export const MEAL_TEMPLATES: Record<number, MealTemplate[]> = {
   4: [
     { name: "Café da manhã", time: "07:00" },
     { name: "Almoço", time: "12:00" },
-    { name: "Lanche", time: "16:00" },
+    { name: "Lanche da tarde", time: "16:00" },
     { name: "Jantar", time: "20:00" },
   ],
   5: [
