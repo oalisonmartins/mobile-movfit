@@ -30,7 +30,7 @@ export function MealCard({
   const isOnTarget = planned > 0 && kcal >= planned * ON_TARGET_RATIO
 
   return (
-    <Panel.Container padding={sizes.panel.padding - 2}>
+    <Panel.Root padding={sizes.panel.padding - 2}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{
@@ -108,6 +108,6 @@ export function MealCard({
           Adicionar alimento
         </Text>
       </Pressable>
-    </Panel.Container>
+    </Panel.Root>
   )
 }

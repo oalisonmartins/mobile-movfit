@@ -11,7 +11,7 @@ export function StreakCard({ streak }: { streak: WorkoutStreak }) {
   const days = streak.currentStreakInDays
 
   return (
-    <Panel.Container>
+    <Panel.Root>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
         <View
           style={{
@@ -34,6 +34,6 @@ export function StreakCard({ streak }: { streak: WorkoutStreak }) {
           </Text>
         </View>
       </View>
-    </Panel.Container>
+    </Panel.Root>
   )
 }

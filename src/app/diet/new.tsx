@@ -222,7 +222,7 @@ export default function NewDietScreen() {
             )
 
             return (
-              <Panel.Container key={meal.key}>
+              <Panel.Root key={meal.key}>
                 <DietBuilder.MealHeader
                   title={mealTitle}
                   time={meal.time}
@@ -264,7 +264,7 @@ export default function NewDietScreen() {
                 ) : null}
 
                 <DietBuilder.AddFoodLink mealName={mealTitle} onPress={() => setPicker(meal.key)} />
-              </Panel.Container>
+              </Panel.Root>
             )
           })}
 

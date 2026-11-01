@@ -162,7 +162,7 @@ export default function RunWorkoutScreen() {
         <ImagePlaceholder label="demonstração do exercício" />
 
         {resting ? (
-          <Panel.Container tone="featured">
+          <Panel.Root tone="featured">
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
               <Timer size={sizes.icon.md} color={r.restPanel.text} />
               <Text variant="label" color={r.restPanel.text}>
@@ -198,7 +198,7 @@ export default function RunWorkoutScreen() {
               </Pressable>
               <Button label="Pular" variant="glow" onPress={() => update({ restEndsAt: null })} style={{ flex: 1 }} />
             </View>
-          </Panel.Container>
+          </Panel.Root>
         ) : null}
 
         <View style={{ gap: spacing[2] }} accessibilityRole="list">

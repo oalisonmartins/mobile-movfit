@@ -85,20 +85,20 @@ export default function SubscriptionScreen() {
       </Text>
 
       {isPaidPlan ? (
-        <Panel.Container>
+        <Panel.Root>
           <View>
             <ListRow isFirst icon={CreditCard} label="Gerenciar pagamento" onPress={soon} />
           </View>
-        </Panel.Container>
+        </Panel.Root>
       ) : null}
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Perguntas frequentes" />
 
         {FAQ.map((item, i) => (
           <FaqItem key={item.question} question={item.question} answer={item.answer} first={i === 0} />
         ))}
-      </Panel.Container>
+      </Panel.Root>
     </Screen>
   )
 }

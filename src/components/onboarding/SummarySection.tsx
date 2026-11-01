@@ -15,7 +15,7 @@ export const SummarySection = ({ title, onEdit, children }: SummarySectionProps)
   const { colors, spacing, sizes } = useTheme()
 
   return (
-    <Panel.Container>
+    <Panel.Root>
       <Panel.Header
         title={title}
         action={
@@ -36,6 +36,6 @@ export const SummarySection = ({ title, onEdit, children }: SummarySectionProps)
       />
 
       <View>{children}</View>
-    </Panel.Container>
+    </Panel.Root>
   )
 }

@@ -197,7 +197,7 @@ export default function NewWorkoutScreen() {
           </View>
 
           {selectedDay && (
-            <Panel.Container>
+            <Panel.Root>
               <PlanBuilder.DayHeader
                 weekDay={selectedDay.weekDay}
                 isRest={selectedDay.isRest}
@@ -259,7 +259,7 @@ export default function NewWorkoutScreen() {
                   <AddButton label="Adicionar exercício" onPress={() => setIsExerciseSheetOpen(true)} />
                 </>
               )}
-            </Panel.Container>
+            </Panel.Root>
           )}
         </ScrollView>
       )}

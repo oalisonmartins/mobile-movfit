@@ -96,7 +96,7 @@ export default function DietScreen() {
         }
       />
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Metas diárias" />
 
         <MacroSummary progress={progress.data} />
@@ -109,7 +109,7 @@ export default function DietScreen() {
             <KeyValueRow label="Açúcares adicionados" value={describe(pickProgress(progress.data, "added_sugars"))} />
           </Disclosure.Content>
         </Disclosure.Root>
-      </Panel.Container>
+      </Panel.Root>
 
       {activeDiet.meals
         .slice()
@@ -123,7 +123,7 @@ export default function DietScreen() {
           />
         ))}
 
-      <Panel.Container>
+      <Panel.Root>
         <View>
           <ListRow
             isFirst
@@ -133,7 +133,7 @@ export default function DietScreen() {
           />
           <ListRow icon={Pause} label="Desativar dieta" tone="danger" onPress={() => setConfirmOpen(true)} />
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
       <FoodSheet
         visible={food.open}

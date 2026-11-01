@@ -61,7 +61,7 @@ export default function WeightScreen() {
 
     return (
       <>
-        <Panel.Container>
+        <Panel.Root>
           {summary ? (
             <View style={{ gap: spacing[1] }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2.5] }}>
@@ -101,11 +101,11 @@ export default function WeightScreen() {
               title="Registre pelo menos dois pesos neste período para ver o gráfico."
             />
           )}
-        </Panel.Container>
+        </Panel.Root>
 
         <RegisterWeightForm onOpenReminder={() => setReminderOpen(true)} />
 
-        <Panel.Container>
+        <Panel.Root>
           <Panel.Header title="Registros recentes" />
           {history.length === 0 ? (
             <EmptyState variant="inline" icon={Scale} title="Nenhum registro neste período." />
@@ -130,7 +130,7 @@ export default function WeightScreen() {
                 )
               })
           )}
-        </Panel.Container>
+        </Panel.Root>
       </>
     )
   }
@@ -216,7 +216,7 @@ function RegisterWeightForm({ onOpenReminder }: { onOpenReminder: () => void }) 
   }
 
   return (
-    <Panel.Container>
+    <Panel.Root>
       <Panel.Header
         title="Registrar peso"
         action={
@@ -254,6 +254,6 @@ function RegisterWeightForm({ onOpenReminder }: { onOpenReminder: () => void }) 
       <Text variant="caption" tone="muted" style={{ textAlign: "center" }}>
         Registrar de novo no mesmo dia substitui o valor.
       </Text>
-    </Panel.Container>
+    </Panel.Root>
   )
 }

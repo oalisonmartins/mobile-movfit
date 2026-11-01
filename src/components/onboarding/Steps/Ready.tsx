@@ -74,7 +74,7 @@ export const Ready = () => {
         <CircleCheck size={sizes.icon.xl + 8} color={colors.onboarding.readyIcon.icon} />
       </View>
 
-      <Panel.Container>
+      <Panel.Root>
         <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[2] }}>
           {loading ? (
             <Skeleton width={140} height={48} />
@@ -121,7 +121,7 @@ export const Ready = () => {
             </View>
           ))}
         </View>
-      </Panel.Container>
+      </Panel.Root>
     </View>
   )
 }

@@ -68,12 +68,12 @@ Use com `Badge` (`tone={getDeltaTone(...)}`). Nunca usar `warning`/vermelho para
 `src/components/Layout.tsx`
 
 ```tsx
-<Panel.Container>
+<Panel.Root>
   <View>
     <ListRow isFirst icon={SlidersHorizontal} label="Ajustar preferências da dieta" onPress={...} />
     <ListRow icon={Pause} label="Desativar dieta" tone="danger" onPress={...} />
   </View>
-</Panel.Container>
+</Panel.Root>
 ```
 
 - Props: `label`, `value?`, `icon?`, `tone?: "default" | "danger"`, `isFirst?`, `isLoading?`, `onPress`.

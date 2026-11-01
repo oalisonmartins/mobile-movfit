@@ -2,7 +2,7 @@ import { ReactNode } from "react"
 import { Pressable, StyleProp, View, ViewStyle } from "react-native"
 import { useTheme } from "@/contexts/theme"
 
-type ContainerProps = {
+type Props = {
   children: ReactNode
   style?: StyleProp<ViewStyle>
   padding?: number
@@ -10,7 +10,7 @@ type ContainerProps = {
   onPress?: () => void
 }
 
-export const Container = ({ children, style, padding, tone = "card", onPress }: ContainerProps) => {
+export const Root = ({ children, style, padding, tone = "card", onPress }: Props) => {
   const {
     colors: { panel, surface },
     shadows,

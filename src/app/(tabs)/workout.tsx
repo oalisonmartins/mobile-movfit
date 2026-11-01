@@ -83,7 +83,7 @@ export default function WorkoutScreen() {
         subtitle={`${trainingDaysCount} ${trainingDaysCount === 1 ? "treino" : "treinos"} por semana`}
       />
 
-      <Panel.Container>
+      <Panel.Root>
         <WeekStrip.Root>
           {WEEK_DAYS.map((weekDay, weekDayIndex) => {
             const workoutDay = findWorkoutDay(activePlan, weekDay)
@@ -141,11 +141,11 @@ export default function WorkoutScreen() {
         ) : (
           <EmptyState variant="inline" icon={Moon} title="Seu corpo também treina quando recupera." />
         )}
-      </Panel.Container>
+      </Panel.Root>
 
       <StreakCard streak={streak} />
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Histórico" />
         {history.length === 0 ? (
           <EmptyState variant="inline" icon={History} title="Seus treinos concluídos vão aparecer aqui" />
@@ -174,9 +174,9 @@ export default function WorkoutScreen() {
             </View>
           ))
         )}
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <View>
           <ListRow
             isFirst
@@ -186,7 +186,7 @@ export default function WorkoutScreen() {
           />
           <ListRow icon={Plus} label="Gerar novo plano" onPress={() => router.navigate("/workout/new")} />
         </View>
-      </Panel.Container>
+      </Panel.Root>
     </Screen>
   )
 }

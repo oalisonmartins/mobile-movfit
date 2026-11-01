@@ -117,16 +117,16 @@ export default function SettingsScreen() {
     <Screen header={<AppTopbar />}>
       <PageHeader title="Configurações" />
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Conta" />
         <View>
           <KeyValueRow first label="Nome" value={user.name} />
           <KeyValueRow label="E-mail" value={user.email} />
           <ListRow icon={KeyRound} label="Alterar senha" onPress={() => setPasswordOpen(true)} />
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Notificações" />
         <View>
           {NOTIFICATION_OPTIONS.map((option, optionIndex) => (
@@ -140,9 +140,9 @@ export default function SettingsScreen() {
             />
           ))}
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Opções do app" />
         <Field label="Tema">
           <SegmentedTabs
@@ -171,9 +171,9 @@ export default function SettingsScreen() {
           value={options.timezone}
           onChange={timezone => saveOptions({ ...options, timezone })}
         />
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Seus dados" />
         <View>
           <ListRow
@@ -190,7 +190,7 @@ export default function SettingsScreen() {
           />
           <ListRow icon={Trash2} label="Excluir conta" tone="danger" onPress={() => setDeleteOpen(true)} />
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
       <View style={{ paddingTop: spacing[2] }}>
         <Button label="Sair da conta" icon={LogOut} variant="outline" onPress={() => setSignoutOpen(true)} />

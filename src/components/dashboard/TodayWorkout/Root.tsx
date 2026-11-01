@@ -17,7 +17,7 @@ export const Root = ({ plan, children }: RootProps) => {
 
   return (
     <TodayWorkoutContext.Provider value={{ plan, today, workoutDay, isRestDay }}>
-      <Panel.Container>{children}</Panel.Container>
+      <Panel.Root>{children}</Panel.Root>
     </TodayWorkoutContext.Provider>
   )
 }

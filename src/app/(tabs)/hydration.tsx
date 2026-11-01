@@ -128,7 +128,7 @@ export default function HydrationScreen() {
     >
       <PageHeader title="Hidratação" />
 
-      <Panel.Container style={{ alignItems: "center" }}>
+      <Panel.Root style={{ alignItems: "center" }}>
         <RingChart size="large" progress={percent} color={isGoalReached ? colors.palette.success : colors.water.ring}>
           <Text variant="display" color={colors.progress.ring.text}>
             {formatNumber(consumed)}
@@ -157,14 +157,14 @@ export default function HydrationScreen() {
             onPress={() => setCustomOpen(true)}
           />
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Últimos 7 dias" />
         <BarChart name="Consumo" data={chart} goal={target} color={colors.water.ring} formatValue={formatMl} />
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Histórico do dia" />
         {entries.length === 0 ? (
           <EmptyState variant="inline" icon={Droplet} title="Nenhum registro hoje. Comece com um copo d'água!" />
@@ -173,7 +173,7 @@ export default function HydrationScreen() {
             <HistoryRow key={entry.id} entry={entry} first={i === 0} onRemove={() => remove(entry)} />
           ))
         )}
-      </Panel.Container>
+      </Panel.Root>
 
       <CustomAmountSheet
         visible={customOpen}

@@ -71,7 +71,7 @@ export const NewBodyMeasurementForm = ({
   }
 
   return (
-    <Panel.Container>
+    <Panel.Root>
       <Panel.Header
         title="Nova medição"
         description={
@@ -97,6 +97,6 @@ export const NewBodyMeasurementForm = ({
       </View>
 
       <Button label="Salvar medição" onPress={submit} loading={isCreatingBodyMeasurement} fullWidth />
-    </Panel.Container>
+    </Panel.Root>
   )
 }

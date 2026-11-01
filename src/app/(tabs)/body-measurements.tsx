@@ -107,7 +107,7 @@ export default function BodyMeasurementScreen() {
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={latest.isRefetching || evolution.isRefetching}>
       {header}
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Evolução" />
         <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
 
@@ -138,10 +138,10 @@ export default function BodyMeasurementScreen() {
           collapsedCount={4}
           getAccentColor={site => (selected.includes(site) ? seriesColors[slotOf(site)] : undefined)}
         />
-      </Panel.Container>
+      </Panel.Root>
 
       {sites.length ? (
-        <Panel.Container>
+        <Panel.Root>
           <Panel.Header title="Resumo por músculo" description="No período selecionado" />
           {sites.map((site, i) =>
             site.summary ? (
@@ -182,7 +182,7 @@ export default function BodyMeasurementScreen() {
               </View>
             ) : null,
           )}
-        </Panel.Container>
+        </Panel.Root>
       ) : null}
 
       <NewBodyMeasurementForm

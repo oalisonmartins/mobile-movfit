@@ -84,16 +84,16 @@ export default function DashboardScreen() {
         </TodayWorkout.Root>
       )}
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header
           title="Macros de hoje"
           action={<Panel.Link accessibilityLabel="Ver dieta" onPress={() => router.navigate("/diet")} />}
         />
 
         <MacroSummary progress={queries.nutrition.data} />
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header
           title="Hidratação"
           action={<Panel.Link accessibilityLabel="Ver hidratação" onPress={() => router.navigate("/hydration")} />}
@@ -126,7 +126,7 @@ export default function DashboardScreen() {
             <QuickWaterButton key={amountInMl} label={`+${amountInMl} ml`} onPress={() => drinkWater(amountInMl)} />
           ))}
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
       <View style={{ flexDirection: "row", gap: spacing[2.5] }}>
         <StatCard

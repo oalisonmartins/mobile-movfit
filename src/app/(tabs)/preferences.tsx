@@ -145,7 +145,7 @@ export default function PreferencesScreen() {
     >
       <PageHeader title="Preferências" />
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Perfil" />
 
         <Field label="Objetivo">
@@ -187,9 +187,9 @@ export default function PreferencesScreen() {
           value={form.activityLevel}
           onChange={v => set("activityLevel", v)}
         />
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header title="Dieta" />
         <Select
           label="Tipo de dieta"
@@ -212,9 +212,9 @@ export default function PreferencesScreen() {
         <Field label="Alergias">
           <MultiChoice options={ALLERGY_OPTIONS} value={form.allergies} onChange={v => set("allergies", v)} />
         </Field>
-      </Panel.Container>
+      </Panel.Root>
 
-      <Panel.Container>
+      <Panel.Root>
         <Panel.Header
           title="Treino"
           action={
@@ -234,7 +234,7 @@ export default function PreferencesScreen() {
             )}
           />
         </View>
-      </Panel.Container>
+      </Panel.Root>
 
       <InfoNote>Ao salvar, recalculamos suas metas de calorias, macros e água.</InfoNote>
     </Screen>
