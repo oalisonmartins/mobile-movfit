@@ -50,7 +50,11 @@ export const BarChart = ({ data, name, goal, height = 200, color, formatValue }:
                   symbol: "none",
                   data: [{ yAxis: goal }],
                   lineStyle: { color: bar.goalLine, width: 1.5, type: [5, 4] },
-                  label: { formatter: "Meta", position: "insideEndTop", color: bar.goalLabel },
+                  label: {
+                    formatter: "Meta",
+                    position: "insideEndTop",
+                    color: bar.goalLabel,
+                  },
                 }
               : undefined,
           },
