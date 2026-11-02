@@ -22,6 +22,19 @@ export type ActiveDiet = Diet & {
   meals: DietMeal[]
 }
 
+export interface DietSummary {
+  id: string
+  name: string | null
+  goal: Goal
+  isActive: boolean
+  totalCalories: number
+  totalProteinsInGrams: number
+  totalCarbohydratesInGrams: number
+  totalFatsInGrams: number
+  // TODO: backend ainda não retorna createdAt no DietPresenter (o campo existe no schema Prisma)
+  createdAt?: string
+}
+
 export type DietPreference = {
   id: string
   allergies: string[]

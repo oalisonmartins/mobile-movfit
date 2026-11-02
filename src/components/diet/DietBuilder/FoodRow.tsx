@@ -9,7 +9,7 @@ interface FoodRowProps {
   grams: number
   calories: number
   isFirst: boolean
-  onRemove: () => void
+  onRemove?: () => void
 }
 
 export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: FoodRowProps) => {
@@ -37,15 +37,17 @@ export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: FoodRowPro
         </Text>
       </View>
 
-      <Pressable
-        onPress={onRemove}
-        accessibilityRole="button"
-        accessibilityLabel={`Remover ${name}`}
-        hitSlop={spacing[1.5]}
-        style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.6 : 1 }]}
-      >
-        <X size={sizes.icon.sm} color={colors.text.muted} />
-      </Pressable>
+      {onRemove ? (
+        <Pressable
+          onPress={onRemove}
+          accessibilityRole="button"
+          accessibilityLabel={`Remover ${name}`}
+          hitSlop={spacing[1.5]}
+          style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.6 : 1 }]}
+        >
+          <X size={sizes.icon.sm} color={colors.text.muted} />
+        </Pressable>
+      ) : null}
     </View>
   )
 }

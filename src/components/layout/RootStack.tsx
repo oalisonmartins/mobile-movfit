@@ -71,6 +71,9 @@ export const RootStack = () => {
         <Stack.Protected guard={isAuthenticated && onboarded} redirectTo={isSignedIn ? "/onboarding" : "/welcome"}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="diet/new" />
+          <Stack.Screen name="diet/edit" />
+          <Stack.Screen name="diet/history" />
+          <Stack.Screen name="diet/[id]" />
           <Stack.Screen name="workout/new" />
           <Stack.Screen name="workout/execute" />
           <Stack.Screen name="workout/session/[id]" />

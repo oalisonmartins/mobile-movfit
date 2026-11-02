@@ -13,7 +13,7 @@ interface MealHeaderProps {
   title: string
   time: string
   calories: number
-  onRemove: () => void
+  onRemove?: () => void
 }
 
 export const MealHeader = ({ title, time, calories, onRemove }: MealHeaderProps) => {
@@ -36,18 +36,20 @@ export const MealHeader = ({ title, time, calories, onRemove }: MealHeaderProps)
         </Text>
       </View>
 
-      <Pressable
-        onPress={onRemove}
-        accessibilityRole="button"
-        accessibilityLabel={`Remover ${title}`}
-        hitSlop={spacing[1.5]}
-        style={({ pressed }) => [
-          styles.remove,
-          { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : "transparent" },
-        ]}
-      >
-        <Trash2 size={sizes.icon.sm} color={colors.text.muted} />
-      </Pressable>
+      {onRemove ? (
+        <Pressable
+          onPress={onRemove}
+          accessibilityRole="button"
+          accessibilityLabel={`Remover ${title}`}
+          hitSlop={spacing[1.5]}
+          style={({ pressed }) => [
+            styles.remove,
+            { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : "transparent" },
+          ]}
+        >
+          <Trash2 size={sizes.icon.sm} color={colors.text.muted} />
+        </Pressable>
+      ) : null}
     </View>
   )
 }

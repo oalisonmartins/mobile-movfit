@@ -1,0 +1,77 @@
+import { router } from "expo-router"
+import { View } from "react-native"
+import { toast } from "sonner-native"
+import { DietEditor } from "@/components/diet/DietEditor"
+import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
+import { BackHeader } from "@/components/Layout"
+import { useTheme } from "@/contexts/theme"
+import { useUpdateDiet } from "@/hooks/mutations/diet/use-update-diet"
+import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
+import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
+import type { DietInput } from "@/types/diet-input"
+import { createMealDraftsFromDiet } from "@/utils/diets/create-meal-drafts-from-diet"
+
+const SCREEN_TITLE = "Editar dieta"
+
+export default function EditDietScreen() {
+  const { colors, sizes } = useTheme()
+  const preference = useDietPreference()
+  const diet = useActiveDiet()
+  const updateDiet = useUpdateDiet()
+  const mealTypeOptions = useMealTypeOptions()
+
+  const saveDiet = (dietId: string, input: DietInput) => {
+    updateDiet.mutate(
+      { dietId, diet: input },
+      {
+        onSuccess: () => {
+          toast.success("Dieta atualizada")
+          router.back()
+        },
+        onError: error => toast.error(error.message),
+      },
+    )
+  }
+
+  if (preference.isPending || diet.isPending || preference.isError || diet.isError || !diet.data) {
+    const error = preference.error ?? diet.error
+
+    return (
+      <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
+        <BackHeader title={SCREEN_TITLE} onBack={() => router.back()} />
+        <View style={{ padding: sizes.screen.paddingX }}>
+          {preference.isPending || diet.isPending ? (
+            <ScreenSkeleton />
+          ) : (
+            <ErrorState
+              message={error?.message ?? "Você não tem uma dieta ativa para editar"}
+              onRetry={() => {
+                preference.refetch()
+                diet.refetch()
+              }}
+            />
+          )}
+        </View>
+      </View>
+    )
+  }
+
+  const activeDiet = diet.data
+  const initialMeals = createMealDraftsFromDiet({ diet: activeDiet, mealTypeOptions })
+
+  return (
+    <DietEditor
+      title={SCREEN_TITLE}
+      initialName={activeDiet.name ?? ""}
+      initialMeals={initialMeals}
+      initialTypeIds={initialMeals.map(meal => meal.typeId).filter(typeId => typeId !== undefined)}
+      initialStep="builder"
+      mealsPerDay={preference.data.mealsPerDay}
+      submitLabel="Salvar alterações"
+      isSubmitting={updateDiet.isPending}
+      onCancel={() => router.back()}
+      onSubmit={input => saveDiet(activeDiet.id, input)}
+    />
+  )
+}
