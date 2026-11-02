@@ -1,5 +1,15 @@
 import { router } from "expo-router"
-import { Dumbbell, History, Moon, PencilLine, Play, Plus, RotateCcw, SlidersHorizontal } from "lucide-react-native"
+import {
+  ClipboardList,
+  Dumbbell,
+  History,
+  Moon,
+  PencilLine,
+  Play,
+  Plus,
+  RotateCcw,
+  SlidersHorizontal,
+} from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
 import { AppTopbar } from "@/components/AppTopbar"
@@ -66,6 +76,16 @@ export default function WorkoutScreen() {
           actionLabel="Gerar meu plano de treino"
           onAction={() => router.navigate("/workout/new")}
         />
+        <Panel.Root>
+          <View>
+            <ListRow
+              isFirst
+              icon={ClipboardList}
+              label="Meus planos de treino"
+              onPress={() => router.navigate("/workout/plans")}
+            />
+          </View>
+        </Panel.Root>
       </Screen>
     )
   }
@@ -207,6 +227,11 @@ export default function WorkoutScreen() {
             icon={PencilLine}
             label="Editar plano atual"
             onPress={() => router.navigate("/workout/edit")}
+          />
+          <ListRow
+            icon={ClipboardList}
+            label="Meus planos de treino"
+            onPress={() => router.navigate("/workout/plans")}
           />
           <ListRow icon={Plus} label="Gerar novo plano" onPress={() => router.navigate("/workout/new")} />
           <ListRow

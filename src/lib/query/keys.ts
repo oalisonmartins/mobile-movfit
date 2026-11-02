@@ -17,6 +17,8 @@ export const keys = {
   workouts: {
     all: () => ["workouts"] as const,
     plan: () => [...keys.workouts.all(), "plan"] as const,
+    plans: () => [...keys.workouts.all(), "plans"] as const,
+    planDetail: (workoutPlanId: string) => [...keys.workouts.plans(), workoutPlanId] as const,
     streak: () => [...keys.workouts.all(), "streak"] as const,
     preference: () => [...keys.workouts.all(), "preference"] as const,
     setTypes: () => [...keys.workouts.all(), "set-types"] as const,
