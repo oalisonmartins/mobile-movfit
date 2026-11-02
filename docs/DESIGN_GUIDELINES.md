@@ -338,6 +338,10 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 | Badges +cm em roxo, −cm em amarelo | Cor conforme objetivo e região do corpo (G3) | Significado correto |
 | Painel "Última medição" | Data da última medição na descrição de "Nova medição" | Repetia os valores já exibidos como placeholder |
 | "Primeira → última medição do período" | "No período selecionado" | Texto mais curto |
+| Gráfico de linhas com todas as séries juntas + painel "Resumo por músculo" | Um bloco por músculo (`MeasurementTrend`): nome + `Delta` e barras com a medida real; só a barra em destaque (a última, ou a tocada) mostra valor e data, e o `Delta` vai do início até ela | Leitura sem conhecimento de gráfico: cada músculo tem a própria escala e o resumo deixa de ser repetido |
+| Até 5 músculos comparados | Até 3 (`MEASUREMENT_COMPARISON_LIMIT`), sem aviso extra além do contador "3 de 3" | Menos informação ao mesmo tempo |
+| Gráfico sem interpretação | Uma frase curta acima dos músculos (`describeMeasurementProgress`), ex.: "2 de 3 avançaram no objetivo de…"; some sem objetivo ou em manutenção | "Traduzir antes de visualizar": o leigo entende o que o número significa para ele |
+| Formulário sem orientação | "Como medir" (`Disclosure`, aberto na primeira medição) com dicas gerais e o ponto de cada músculo; descrição mostra só a próxima medição (a cada 14 dias) | Medida feita do mesmo jeito é comparável; o usuário sabe quando voltar |
 
 ### Preferências (`preferences.tsx`)
 
