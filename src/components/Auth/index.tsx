@@ -1,0 +1,17 @@
+import { Form } from "./Form"
+import { Header } from "./Header"
+import { Panel } from "./Panel"
+import { PasswordRules } from "./PasswordRules"
+import { Root } from "./Root"
+import { SwitchLink } from "./SwitchLink"
+import { Tiles } from "./Tiles"
+
+export const Auth = {
+  Root,
+  Header,
+  Panel,
+  Form,
+  PasswordRules,
+  SwitchLink,
+  Tiles,
+}

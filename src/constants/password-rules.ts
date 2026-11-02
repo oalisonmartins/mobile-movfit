@@ -1,7 +1,7 @@
 export const PASSWORD_RULES = [
   {
     id: "length",
-    label: "Mínimo de 8 caracteres",
+    label: "8 ou mais caracteres",
     test: (value: string) => value.length >= 8,
   },
   {

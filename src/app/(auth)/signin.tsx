@@ -1,13 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link } from "expo-router"
-import { Lock, Mail } from "lucide-react-native"
+import { Mail } from "lucide-react-native"
 import { Controller, useForm } from "react-hook-form"
-import { View } from "react-native"
 import { toast } from "sonner-native"
 import type { z } from "zod"
-import { AuthShell, SwitchLink } from "@/components/AuthShell"
+import { Auth } from "@/components/Auth"
 import { Button } from "@/components/Button"
-import { Input } from "@/components/Input"
+import { Input, PasswordInput } from "@/components/Input"
 import { Text } from "@/components/Text"
 import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
@@ -15,7 +14,7 @@ import { signinSchema } from "@/schemas/auth"
 
 type FormValues = z.input<typeof signinSchema>
 
-export default function LoginScreen() {
+export default function SigninScreen() {
   const { spacing } = useTheme()
   const { signin, isLoading } = useAuth()
 
@@ -30,82 +29,84 @@ export default function LoginScreen() {
   const onSubmit = async (values: FormValues) => {
     try {
       await signin(values)
-      toast.success("Bem-vindo de volta!")
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Algo deu errado. Tente novamente.")
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Algo deu errado. Tente novamente.")
     }
   }
 
   return (
-    <AuthShell title="Bem-vindo de volta" subtitle="Entre para ver seu treino de hoje, sua dieta e sua hidratação.">
-      <View style={{ gap: spacing[3.5] }}>
-        <Controller
-          name="email"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Input
-              placeholder="example@email.com"
-              autoCapitalize="none"
-              autoComplete="email"
-              keyboardType="email-address"
-              textContentType="emailAddress"
-              returnKeyType="next"
-              error={fieldState.error?.message}
-              icon={Mail}
-              label="E-mail"
-              ref={field.ref}
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              aria-disabled={field.disabled}
-              onSubmitEditing={() => setFocus("password")}
-            />
-          )}
-        />
+    <Auth.Root>
+      <Auth.Header title="Que bom te ver de novo" subtitle="Entre para continuar de onde parou." />
 
-        <Controller
-          name="password"
-          control={control}
-          render={({ field, fieldState }) => (
-            <Input
-              placeholder="********"
-              secureTextEntry
-              autoComplete="current-password"
-              textContentType="password"
-              returnKeyType="done"
-              label="Senha"
-              icon={Lock}
-              error={fieldState.error?.message}
-              ref={field.ref}
-              value={field.value}
-              onChangeText={field.onChange}
-              onBlur={field.onBlur}
-              aria-disabled={field.disabled}
-            />
-          )}
-        />
+      <Auth.Panel>
+        <Auth.Form>
+          <Controller
+            name="email"
+            control={control}
+            render={({ field, fieldState }) => (
+              <Input
+                label="E-mail"
+                icon={Mail}
+                placeholder="voce@email.com"
+                autoCapitalize="none"
+                autoComplete="email"
+                keyboardType="email-address"
+                textContentType="emailAddress"
+                enterKeyHint="next"
+                error={fieldState.error?.message}
+                ref={field.ref}
+                value={field.value}
+                onChangeText={field.onChange}
+                onBlur={field.onBlur}
+                aria-disabled={field.disabled}
+                onSubmitEditing={() => setFocus("password")}
+              />
+            )}
+          />
 
-        <Link href="/forgot-password" asChild>
-          <Text
-            variant="label"
-            tone="brand"
-            accessibilityRole="link"
-            style={{ alignSelf: "flex-end", paddingVertical: spacing[1] }}
-          >
-            Esqueci a senha
-          </Text>
-        </Link>
+          <Controller
+            name="password"
+            control={control}
+            render={({ field, fieldState }) => (
+              <PasswordInput
+                label="Senha"
+                placeholder="Sua senha"
+                autoComplete="current-password"
+                textContentType="password"
+                enterKeyHint="go"
+                error={fieldState.error?.message}
+                ref={field.ref}
+                value={field.value}
+                onChangeText={field.onChange}
+                onBlur={field.onBlur}
+                aria-disabled={field.disabled}
+                onSubmitEditing={() => handleSubmit(onSubmit)()}
+              />
+            )}
+          />
 
-        <Button
-          label={isLoading ? "Entrando…" : "Entrar"}
-          onPress={handleSubmit(onSubmit)}
-          loading={isLoading}
-          size="lg"
-          fullWidth
-        />
-      </View>
+          <Link href="/forgot-password" asChild>
+            <Text
+              variant="label"
+              tone="brand"
+              accessibilityRole="link"
+              style={{ alignSelf: "flex-end", paddingVertical: spacing[1] }}
+            >
+              Esqueci a senha
+            </Text>
+          </Link>
 
-      <SwitchLink label="Não tem conta?" action="Criar conta" href="/signup" />
-    </AuthShell>
+          <Button
+            label={isLoading ? "Entrando…" : "Entrar"}
+            onPress={handleSubmit(onSubmit)}
+            loading={isLoading}
+            size="lg"
+            fullWidth
+          />
+        </Auth.Form>
+
+        <Auth.SwitchLink label="Ainda não tem conta?" action="Criar conta" href="/signup" />
+      </Auth.Panel>
+    </Auth.Root>
   )
 }

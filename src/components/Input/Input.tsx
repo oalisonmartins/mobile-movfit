@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react-native"
-import { type ComponentProps, useState } from "react"
+import { type ComponentProps, type ReactNode, useState } from "react"
 import { StyleSheet, TextInput, TextInputProps, View } from "react-native"
 import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
@@ -14,6 +14,7 @@ export type InputProps = TextInputProps & {
   icon?: LucideIcon
   unit?: string
   subtle?: boolean
+  trailing?: ReactNode
 }
 
 export const Input = ({
@@ -24,6 +25,7 @@ export const Input = ({
   icon: Icon,
   unit,
   subtle,
+  trailing,
   multiline,
   style,
   onFocus,
@@ -76,6 +78,8 @@ export const Input = ({
             {unit}
           </Text>
         )}
+
+        {trailing}
       </View>
     </Field>
   )

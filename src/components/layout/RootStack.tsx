@@ -64,11 +64,11 @@ export const RootStack = () => {
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={isAuthenticated && !onboarded} redirectTo={isSignedIn ? "/" : "/signin"}>
+        <Stack.Protected guard={isAuthenticated && !onboarded} redirectTo={isSignedIn ? "/" : "/welcome"}>
           <Stack.Screen name="(onboarding)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={isAuthenticated && onboarded} redirectTo={isSignedIn ? "/onboarding" : "/signin"}>
+        <Stack.Protected guard={isAuthenticated && onboarded} redirectTo={isSignedIn ? "/onboarding" : "/welcome"}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="diet/new" />
           <Stack.Screen name="workout/new" />

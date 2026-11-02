@@ -364,18 +364,12 @@ const chart = (p: Palette) => ({
 })
 
 const auth = (p: Palette) => ({
-  gradient: [p.authFrom, p.authTo] as const,
-  glow: p.authGlow,
-  eyebrow: p.featuredAccent,
-  headline: p.featuredTitle,
-  formBackground: p.card,
-  formBorder: p.line,
+  panel: { background: p.card, border: p.line },
   passwordRule: {
     ok: p.successInk,
     okIcon: p.success,
     pending: p.muted2,
     pendingIcon: p.placeholder,
-    background: p.background,
   },
 })
 

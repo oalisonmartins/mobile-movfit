@@ -1,0 +1,59 @@
+import { router } from "expo-router"
+import { ScrollView, StyleSheet, View } from "react-native"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { Auth } from "@/components/Auth"
+import { Button } from "@/components/Button"
+import { Logo } from "@/components/Logo"
+import { Text } from "@/components/Text"
+import { useTheme } from "@/contexts/theme"
+
+export default function WelcomeScreen() {
+  const { colors, sizes, spacing } = useTheme()
+  const insets = useSafeAreaInsets()
+
+  return (
+    <View style={[styles.container, { backgroundColor: colors.surface.background }]}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          flexGrow: 1,
+          gap: spacing[6],
+          paddingTop: insets.top + spacing[4],
+          paddingBottom: Math.max(insets.bottom, spacing[4]),
+          paddingHorizontal: sizes.screen.paddingX,
+        }}
+      >
+        <Logo />
+
+        <View style={styles.hero}>
+          <Auth.Tiles variant="hero" />
+        </View>
+
+        <View style={{ gap: spacing[3] }}>
+          <Text variant="price" accessibilityRole="header">
+            Treino, dieta, água e peso. Tudo no mesmo lugar.
+          </Text>
+          <Text variant="bodyLg" tone="muted">
+            Responda algumas perguntas e receba metas calculadas para o seu corpo e o seu objetivo.
+          </Text>
+        </View>
+
+        <View style={{ gap: spacing[2] }}>
+          <Button label="Começar" size="lg" fullWidth onPress={() => router.push("/signup")} />
+          <Button label="Já tenho conta" variant="ghost" size="lg" fullWidth onPress={() => router.push("/signin")} />
+        </View>
+      </ScrollView>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  hero: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})
