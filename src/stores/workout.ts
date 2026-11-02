@@ -122,7 +122,7 @@ export const useWorkoutSessionStore = create<SessionState>()(
               exerciseIndex,
               update: exercise => ({
                 ...exercise,
-                sets: [...exercise.sets, createSessionSet(exercise.sets.at(-1)?.typeId)],
+                sets: [...exercise.sets, createSessionSet({ typeId: exercise.sets.at(-1)?.typeId })],
               }),
             }),
           }

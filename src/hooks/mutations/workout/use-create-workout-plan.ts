@@ -1,27 +1,9 @@
 import { useMutation } from "@tanstack/react-query"
-import { WeekDay } from "@/enums/workout"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/workout"
 import { WorkoutPlan } from "@/types/workout"
+import type { WorkoutPlanInput } from "@/types/workout-plan-input"
 import { toApiError } from "@/utils/to-api-error"
-
-interface Input {
-  name: string
-  workoutDays: {
-    name: string
-    isRest: boolean
-    estimatedDurationInSeconds: number
-    weekDay: WeekDay
-    exercises: {
-      name: string
-      order: number
-      targetSets: number
-      minReps: number
-      maxReps: number
-      restTimeInSeconds: number
-    }[]
-  }[]
-}
 
 interface ApiResponse {
   workoutPlan: WorkoutPlan
@@ -29,7 +11,7 @@ interface ApiResponse {
 
 export const useCreateWorkoutPlan = () => {
   return useMutation({
-    mutationFn: async (input: Input) => {
+    mutationFn: async (input: WorkoutPlanInput) => {
       try {
         const {
           data: { workoutPlan },

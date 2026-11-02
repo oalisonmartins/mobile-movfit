@@ -26,6 +26,9 @@ tags:
     element: "Ver orientações de .*"
     direction: UP
 - takeScreenshot: ${SHOTS}/${SUFFIX}-session
+- scrollUntilVisible:
+    element: "Meta de hoje.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-progression
 
 - scrollUntilVisible:
     element: "Adicionar série"

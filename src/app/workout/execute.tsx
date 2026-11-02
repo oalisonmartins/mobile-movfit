@@ -12,6 +12,7 @@ import { BackHeader } from "@/components/Layout"
 import { WorkoutSession } from "@/components/workout/Session"
 import { useTheme } from "@/contexts/theme"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useSessionHydrated, useWorkoutSessionStore } from "@/stores/workout"
 import { requestNotificationPermission } from "@/utils/notifications/request-notification-permission"
 import { createSessionFromDay } from "@/utils/workouts/sessions/create-session-from-day"
@@ -30,7 +31,9 @@ export default function WorkoutSessionScreen() {
   const startSession = useWorkoutSessionStore(state => state.start)
   const finishSession = useWorkoutSessionStore(state => state.finish)
   const discardSession = useWorkoutSessionStore(state => state.discard)
-  const isHydrated = useSessionHydrated()
+  const isSessionHydrated = useSessionHydrated()
+  const workoutSetTypes = useWorkoutSetTypes()
+  const isHydrated = isSessionHydrated && !workoutSetTypes.isPending
   const [isExitOpen, setIsExitOpen] = useState(false)
   const [isFinishOpen, setIsFinishOpen] = useState(false)
   const [isLeaving, setIsLeaving] = useState(false)
@@ -41,9 +44,11 @@ export default function WorkoutSessionScreen() {
   useEffect(() => {
     if (isLeaving || !isHydrated || session || !plan.data || !workoutDay || !canStart) return
 
-    startSession(createSessionFromDay(plan.data.id, workoutDay))
+    startSession(
+      createSessionFromDay({ workoutPlanId: plan.data.id, workoutDay, workoutSetTypes: workoutSetTypes.data ?? [] }),
+    )
     askNotificationPermission()
-  }, [isLeaving, isHydrated, session, plan.data, workoutDay, canStart, startSession])
+  }, [isLeaving, isHydrated, session, plan.data, workoutDay, canStart, startSession, workoutSetTypes.data])
 
   if (isLeaving || !isHydrated || (!session && (plan.isPending || canStart))) {
     return (
@@ -116,6 +121,7 @@ export default function WorkoutSessionScreen() {
         <WorkoutSession.Progress />
         <WorkoutSession.Demo />
         <WorkoutSession.ExerciseSummary />
+        <WorkoutSession.Progression />
         <WorkoutSession.SetTable />
       </WorkoutSession.Content>
 

@@ -1,4 +1,5 @@
 import type { WorkoutSession, WorkoutSessionExercise } from "@/types/workout-session"
+import { findExerciseHistory } from "./find-exercise-history"
 
 interface FindPreviousExerciseInput {
   sessions: WorkoutSession[]
@@ -6,19 +7,5 @@ interface FindPreviousExerciseInput {
   beforeSessionId?: string
 }
 
-export const findPreviousExercise = ({ sessions, exercise, beforeSessionId }: FindPreviousExerciseInput) => {
-  const startIndex = beforeSessionId ? sessions.findIndex(session => session.id === beforeSessionId) + 1 : 0
-  const normalizedName = exercise.name.trim().toLowerCase()
-
-  for (const session of sessions.slice(startIndex)) {
-    const match = session.exercises.find(
-      sessionExercise =>
-        sessionExercise.workoutExerciseId === exercise.workoutExerciseId ||
-        sessionExercise.name.trim().toLowerCase() === normalizedName,
-    )
-
-    if (match) return match
-  }
-
-  return undefined
-}
+export const findPreviousExercise = (input: FindPreviousExerciseInput) =>
+  findExerciseHistory({ ...input, limit: 1 }).at(0)

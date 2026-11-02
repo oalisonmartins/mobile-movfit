@@ -1,14 +1,20 @@
 import { secondsToMinutes } from "date-fns"
-import { MAX_SUGGESTED_SESSION_MINUTES, WORKOUT_TEMPLATES } from "@/constants/workout-templates"
+import {
+  DEFAULT_REPS_RANGE_BY_EXPERIENCE,
+  MAX_SUGGESTED_SESSION_MINUTES,
+  WORKOUT_TEMPLATES,
+} from "@/constants/workout-templates"
 import { WEEK_DAYS } from "@/enums/workout"
 import { WorkoutPreference } from "@/types/workout"
 import { DayDraft } from "@/types/workout-draft"
+import { createLocalId } from "@/utils/create-local-id"
 import { pickTrainingDays } from "./pick-training-days"
 
 export const suggestWorkoutPlan = (preference: WorkoutPreference): DayDraft[] => {
   const trainingDays = pickTrainingDays(preference.availableDaysPerWeek)
   const availableMinutes = secondsToMinutes(preference.availableTimePerDayInSeconds)
   const minutes = String(Math.min(MAX_SUGGESTED_SESSION_MINUTES, availableMinutes))
+  const repsRange = DEFAULT_REPS_RANGE_BY_EXPERIENCE[preference.experienceLevel]
 
   let templateIndex = 0
 
@@ -24,7 +30,12 @@ export const suggestWorkoutPlan = (preference: WorkoutPreference): DayDraft[] =>
       isRest: false,
       name: template.name,
       minutes,
-      exercises: template.exercises.map(exercise => ({ ...exercise })),
+      exercises: template.exercises.map(exercise => ({
+        ...exercise,
+        key: createLocalId("exercise"),
+        minReps: String(repsRange.minReps),
+        maxReps: String(repsRange.maxReps),
+      })),
     }
   })
 }

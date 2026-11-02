@@ -1,0 +1,18 @@
+import type { ProgressionRule } from "@/types/progression"
+
+export const USE_PROGRESSION_MOCKS = true
+
+export const DEFAULT_PROGRESSION_RULE: ProgressionRule = {
+  minReps: 8,
+  maxReps: 12,
+  targetRepsInReserve: 2,
+  weightIncrementInKg: 2.5,
+}
+
+export const DELOAD_RATIO = 0.9
+
+export const PROGRESSION_HISTORY_LIMIT = 2
+
+export const BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG = 2.5
+
+export const RECENT_PERFORMANCES_LIMIT = 3

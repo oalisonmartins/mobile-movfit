@@ -1,7 +1,10 @@
 import type { SetTypeOption } from "@/types/set-type"
-import type { WorkoutSessionSet } from "@/types/workout-session"
 
-export const getSetLabels = (sets: WorkoutSessionSet[], options: SetTypeOption[]) => {
+interface SetTypeReference {
+  typeId: string
+}
+
+export const getSetLabels = (sets: SetTypeReference[], options: SetTypeOption[]) => {
   let workingSetNumber = 0
 
   return sets.map(workoutSet => {

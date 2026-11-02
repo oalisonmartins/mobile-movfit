@@ -78,7 +78,7 @@ export const SetDetailsSheet = () => {
     >
       <Field
         label="Quantas repetições ainda caberiam?"
-        hint="RIR (reps na reserva). Opcional: ajuda a calibrar a carga"
+        hint="RIR: repetições na reserva. Nas séries válidas, o ideal costuma ficar entre 1 e 3"
       >
         <View style={[styles.chips, { gap: spacing[1.5] }]} accessibilityRole="radiogroup">
           {REPS_IN_RESERVE_OPTIONS.map(option => (

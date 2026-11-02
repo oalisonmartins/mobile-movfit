@@ -1,23 +1,25 @@
 import { useMemo } from "react"
-import { CUSTOM_SET_TYPE_DESCRIPTION, DEFAULT_SET_TYPE_OPTIONS } from "@/constants/set-types"
-import { useCustomSetTypes } from "@/stores/custom-set-types"
+import { CUSTOM_SET_TYPE_CATEGORY, CUSTOM_SET_TYPE_DESCRIPTION, DEFAULT_SET_TYPE_OPTIONS } from "@/constants/set-types"
+import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import type { SetTypeOption } from "@/types/set-type"
 
 export const useSetTypeOptions = () => {
-  const customSetTypes = useCustomSetTypes(state => state.items)
+  const { data: workoutSetTypes } = useWorkoutSetTypes()
 
   return useMemo<SetTypeOption[]>(
     () => [
       ...DEFAULT_SET_TYPE_OPTIONS,
-      ...customSetTypes.map(item => ({
-        id: item.id,
-        label: item.label,
-        description: CUSTOM_SET_TYPE_DESCRIPTION,
-        shortLabel: item.label.charAt(0).toUpperCase(),
-        isWorkingSet: true,
-        isCustom: true,
-      })),
+      ...(workoutSetTypes ?? [])
+        .filter(workoutSetType => workoutSetType.isCustom)
+        .map(workoutSetType => ({
+          id: workoutSetType.id,
+          label: workoutSetType.name,
+          description: CUSTOM_SET_TYPE_DESCRIPTION,
+          shortLabel: workoutSetType.name.charAt(0).toUpperCase(),
+          category: CUSTOM_SET_TYPE_CATEGORY,
+          isCustom: true,
+        })),
     ],
-    [customSetTypes],
+    [workoutSetTypes],
   )
 }

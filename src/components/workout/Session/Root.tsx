@@ -1,12 +1,15 @@
 import { type ReactNode, useState } from "react"
 import { StyleSheet, View } from "react-native"
+import { PROGRESSION_HISTORY_LIMIT, RECENT_PERFORMANCES_LIMIT } from "@/constants/progression"
 import { useTheme } from "@/contexts/theme"
+import { useExerciseProgression } from "@/hooks/queries/workout/use-exercise-progression"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WorkoutSession } from "@/types/workout-session"
+import { findExerciseHistory } from "@/utils/workouts/sessions/find-exercise-history"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
-import { findPreviousExercise } from "@/utils/workouts/sessions/find-previous-exercise"
+import { findRecentExercisePerformances } from "@/utils/workouts/sessions/find-recent-exercise-performances"
 import { type SetEditor, WorkoutSessionContext } from "./context"
 
 interface RootProps {
@@ -25,7 +28,9 @@ export const Root = ({ session, children }: RootProps) => {
 
   const exerciseIndex = Math.min(currentExerciseIndex, session.exercises.length - 1)
   const exercise = session.exercises[exerciseIndex]
-  const previousExercise = findPreviousExercise({ sessions, exercise })
+  const history = findExerciseHistory({ sessions, exercise, limit: PROGRESSION_HISTORY_LIMIT })
+  const workingTypeIds = setTypeOptions.filter(option => option.category === "working").map(option => option.id)
+  const progression = useExerciseProgression({ exercise, history, workingTypeIds })
   const nextPendingSet = findNextPendingSet(session, exerciseIndex)
 
   return (
@@ -34,7 +39,9 @@ export const Root = ({ session, children }: RootProps) => {
         session,
         exercise,
         exerciseIndex,
-        previousExercise,
+        previousExercise: history.at(0),
+        recentPerformances: findRecentExercisePerformances({ sessions, exercise, limit: RECENT_PERFORMANCES_LIMIT }),
+        progression: progression.data,
         setTypeOptions,
         nextPendingSetId: nextPendingSet?.workoutSet.id ?? null,
         setEditor,

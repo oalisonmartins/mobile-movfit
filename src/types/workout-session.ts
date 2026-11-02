@@ -1,6 +1,9 @@
+import type { ProgressionRule } from "./progression"
+
 export interface WorkoutSessionSet {
   id: string
   typeId: string
+  isPlanned: boolean
   reps: number | null
   weightInKg: number | null
   repsInReserve: number | null
@@ -13,6 +16,7 @@ export interface WorkoutSessionExercise {
   name: string
   isBodyweight: boolean
   restTimeInSeconds: number
+  progression?: ProgressionRule
   sets: WorkoutSessionSet[]
 }
 

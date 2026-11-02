@@ -18,6 +18,11 @@ export interface CreateWorkoutPreferenceInput {
   sessionsDuration: SessionsDuration
 }
 
+export interface WorkoutPlannedSet {
+  order: number
+  typeId: string
+}
+
 export interface WorkoutExercise {
   id: string
   name: string
@@ -27,9 +32,10 @@ export interface WorkoutExercise {
   targetSets: number
   minReps: number
   maxReps: number
-  targetRepsInReserve: number
+  targetRepsInReserve: number | null
   restTimeInSeconds: number
   weightIncrementInKg: number
+  sets: WorkoutPlannedSet[]
 }
 
 export interface WorkoutDay {
@@ -47,6 +53,22 @@ export interface WorkoutPlan {
   name: string
   goal: Goal
   workoutDays: WorkoutDay[]
+}
+
+// TODO: backend ainda não retorna isActive e createdAt no WorkoutPlanPresenter (os campos existem no schema Prisma)
+export interface WorkoutPlanDetail extends WorkoutPlan {
+  isActive: boolean
+  createdAt: string
+}
+
+// TODO: contrato proposto para GET /workouts/plans/me, que ainda não existe no backend
+export interface WorkoutPlanSummary {
+  id: string
+  name: string
+  goal: Goal
+  isActive: boolean
+  createdAt: string
+  trainingDaysCount: number
 }
 
 // TODO: não há endpoint de histórico/streak de treinos no backend (dados locais em stores/workout.ts)

@@ -6,6 +6,7 @@ import { Footer } from "./Footer"
 import { GuideSheet } from "./GuideSheet"
 import { Header } from "./Header"
 import { Progress } from "./Progress"
+import { Progression } from "./Progression"
 import { Root } from "./Root"
 import { SetDetailsSheet } from "./SetDetailsSheet"
 import { SetTable } from "./SetTable"
@@ -18,6 +19,7 @@ export const WorkoutSession = {
   Progress,
   Demo,
   ExerciseSummary,
+  Progression,
   SetTable,
   Footer,
   SetTypeSheet,

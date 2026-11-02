@@ -1,13 +1,20 @@
-export interface CustomSetType {
+import type { SetType } from "@/enums/workout"
+
+export interface WorkoutSetType {
   id: string
-  label: string
+  key: SetType | null
+  name: string
+  isWorkingSet: boolean
+  isCustom: boolean
 }
+
+export type SetTypeCategory = "preparation" | "working" | "technique"
 
 export interface SetTypeOption {
   id: string
   label: string
   description: string
   shortLabel: string
-  isWorkingSet: boolean
+  category: SetTypeCategory
   isCustom: boolean
 }

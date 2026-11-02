@@ -1,9 +1,9 @@
-import { Check, Dumbbell, Plus, Search, SearchX } from "lucide-react-native"
+import { SearchX } from "lucide-react-native"
 import { useEffect, useState } from "react"
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, View } from "react-native"
+import { ActivityIndicator, FlatList, ScrollView, StyleSheet, View } from "react-native"
 import { BottomSheet } from "@/components/BottomSheet"
 import { EmptyState } from "@/components/Feedback"
-import { Input } from "@/components/Input"
+import { SearchField } from "@/components/SearchField"
 import { Text } from "@/components/Text"
 import { MUSCLE_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
@@ -12,9 +12,9 @@ import { useExerciseSearch } from "@/hooks/queries/exercise/use-exercise-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import type { Exercise } from "@/types/exercise"
 import { ChoiceChip } from "../ChoiceChip"
+import { ExerciseTile } from "./ExerciseTile"
 
-const LIST_MAX_HEIGHT = 380
-const ICON_BOX_SIZE = 40
+const LIST_HEIGHT = 420
 
 interface ExerciseSheetProps {
   visible: boolean
@@ -23,17 +23,24 @@ interface ExerciseSheetProps {
   onSelect: (exercise: Exercise) => void
 }
 
+const describeResults = (term: string, muscle: EmphasizedMuscle | undefined) => {
+  if (term) return `Resultados para “${term}”`
+  if (muscle) return `Exercícios de ${MUSCLE_LABELS[muscle].toLowerCase()}`
+
+  return "Exercícios populares"
+}
+
 export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: ExerciseSheetProps) => {
   const { colors, spacing } = useTheme()
   const [term, setTerm] = useState("")
   const [muscle, setMuscle] = useState<EmphasizedMuscle>()
   const debouncedTerm = useDebouncedValue(term.trim())
   const search = useExerciseSearch({ term: debouncedTerm, muscle })
+  const results = search.data ?? []
+  const selectedCount = selectedIds.length
 
   useEffect(() => {
-    if (visible) {
-      return
-    }
+    if (visible) return
 
     setTerm("")
     setMuscle(undefined)
@@ -44,25 +51,28 @@ export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Exerc
       visible={visible}
       onClose={onClose}
       title="Adicionar exercício"
-      description="Busque por nome ou filtre pelo músculo"
+      description={
+        selectedCount > 0
+          ? `${selectedCount} ${selectedCount === 1 ? "exercício" : "exercícios"} neste dia · toque para adicionar mais`
+          : "Busque por nome ou filtre pelo músculo"
+      }
       scroll={false}
     >
-      <Input
-        subtle
-        icon={Search}
-        placeholder="Buscar exercício (ex.: supino)"
+      <SearchField
         value={term}
-        onChangeText={setTerm}
-        autoCorrect={false}
-        returnKeyType="search"
+        placeholder="Supino, agachamento, remada…"
         accessibilityLabel="Buscar exercício"
+        onChangeText={setTerm}
       />
 
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Filtrar por músculo"
         contentContainerStyle={{ gap: spacing[1.5] }}
+        style={styles.chips}
       >
         <ChoiceChip label="Todos" isSelected={!muscle} onPress={() => setMuscle(undefined)} />
         {EMPHASIZED_MUSCLES.map(item => (
@@ -76,14 +86,25 @@ export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Exerc
       </ScrollView>
 
       <FlatList
-        data={search.data ?? []}
+        data={results}
         keyExtractor={exercise => exercise.id}
-        style={{ maxHeight: LIST_MAX_HEIGHT }}
+        style={styles.list}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        ItemSeparatorComponent={() => <View style={{ height: spacing[2] }} />}
         ListHeaderComponent={
-          search.isFetching ? (
-            <ActivityIndicator color={colors.status.activityIndicator} style={{ marginVertical: spacing[2] }} />
-          ) : undefined
+          <View style={[styles.header, { gap: spacing[2], marginBottom: spacing[2] }]}>
+            <Text variant="overline" tone="muted" style={styles.grow}>
+              {describeResults(debouncedTerm, muscle)}
+            </Text>
+            {search.isFetching ? (
+              <ActivityIndicator size="small" color={colors.status.activityIndicator} />
+            ) : results.length > 0 ? (
+              <Text variant="caption" tone="muted">
+                {results.length}
+              </Text>
+            ) : null}
+          </View>
         }
         ListEmptyComponent={
           search.isPending ? undefined : (
@@ -95,82 +116,26 @@ export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Exerc
           )
         }
         renderItem={({ item }) => (
-          <ExerciseOption exercise={item} isSelected={selectedIds.includes(item.id)} onPress={() => onSelect(item)} />
+          <ExerciseTile exercise={item} isSelected={selectedIds.includes(item.id)} onPress={() => onSelect(item)} />
         )}
       />
     </BottomSheet>
   )
 }
 
-interface ExerciseOptionProps {
-  exercise: Exercise
-  isSelected: boolean
-  onPress: () => void
-}
-
-const ExerciseOption = ({ exercise, isSelected, onPress }: ExerciseOptionProps) => {
-  const { colors, radii, spacing, sizes } = useTheme()
-  const tone = colors.workout.today
-  const details = [
-    exercise.primaryMuscle ? MUSCLE_LABELS[exercise.primaryMuscle] : null,
-    exercise.isBodyweight ? "Peso corporal" : null,
-  ].filter(detail => detail !== null)
-
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={isSelected}
-      accessibilityRole="button"
-      accessibilityState={{ disabled: isSelected }}
-      accessibilityLabel={`${exercise.name}${isSelected ? ", já adicionado" : ""}`}
-      style={({ pressed }) => [
-        styles.option,
-        {
-          gap: spacing[3],
-          paddingVertical: spacing[2.5],
-          borderBottomColor: colors.surface.divider,
-          opacity: isSelected ? 0.5 : pressed ? 0.7 : 1,
-        },
-      ]}
-    >
-      <View style={[styles.iconBox, { borderRadius: radii.lg, backgroundColor: tone.background }]}>
-        <Dumbbell size={sizes.icon.md} color={tone.icon} />
-      </View>
-
-      <View style={styles.texts}>
-        <Text variant="bodyStrong" numberOfLines={2}>
-          {exercise.name}
-        </Text>
-        {details.length > 0 && (
-          <Text variant="caption" tone="muted">
-            {details.join(" · ")}
-          </Text>
-        )}
-      </View>
-
-      {isSelected ? (
-        <Check size={sizes.icon.md} color={colors.text.muted} />
-      ) : (
-        <Plus size={sizes.icon.md} color={colors.text.brand} />
-      )}
-    </Pressable>
-  )
-}
-
 const styles = StyleSheet.create({
-  option: {
+  chips: {
+    flexGrow: 0,
+  },
+  list: {
+    height: LIST_HEIGHT,
+    flexShrink: 1,
+  },
+  header: {
     flexDirection: "row",
     alignItems: "center",
-    borderBottomWidth: 1,
   },
-  iconBox: {
-    width: ICON_BOX_SIZE,
-    height: ICON_BOX_SIZE,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  texts: {
+  grow: {
     flex: 1,
-    gap: 2,
   },
 })

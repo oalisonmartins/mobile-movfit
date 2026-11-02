@@ -30,11 +30,9 @@ export const SetTypeOptionRow = ({ option, isSelected, onSelect, onRemove }: Set
           styles.option,
           {
             gap: spacing[3],
-            paddingVertical: spacing[2.5],
+            minHeight: sizes.minTouch,
             paddingHorizontal: spacing[3],
-            borderRadius: radii.field,
-            borderWidth: 1.5,
-            borderColor: isSelected ? toggle.selectedBorder : "transparent",
+            borderRadius: radii.control,
             backgroundColor: isSelected
               ? toggle.selectedBackground
               : pressed
@@ -46,15 +44,15 @@ export const SetTypeOptionRow = ({ option, isSelected, onSelect, onRemove }: Set
         <Text variant="bodyStrong" color={getSetTypeColor(colors, option.id)} style={styles.code}>
           {option.shortLabel || WORKING_SET_CODE}
         </Text>
-        <View style={styles.texts}>
-          <Text variant="bodyStrong" color={isSelected ? toggle.selectedText : colors.text.primary}>
-            {option.label}
-          </Text>
-          <Text variant="caption" tone="muted">
-            {option.description}
-          </Text>
-        </View>
-        {isSelected ? <Check size={sizes.icon.md} color={toggle.selectedText} strokeWidth={2.6} /> : null}
+        <Text
+          variant={isSelected ? "bodyStrong" : "body"}
+          color={isSelected ? toggle.selectedText : colors.text.primary}
+          numberOfLines={1}
+          style={styles.label}
+        >
+          {option.label}
+        </Text>
+        {isSelected ? <Check size={sizes.icon.sm} color={toggle.selectedText} strokeWidth={2.6} /> : null}
       </Pressable>
 
       {onRemove ? (
@@ -86,7 +84,7 @@ const styles = StyleSheet.create({
     width: CODE_WIDTH,
     textAlign: "center",
   },
-  texts: {
+  label: {
     flex: 1,
   },
   remove: {

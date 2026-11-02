@@ -1,6 +1,7 @@
 import { DayHeader } from "./DayHeader"
 import { Exercise } from "./Exercise"
 import { ExerciseSheet } from "./ExerciseSheet"
+import { SetTypeSheet } from "./SetTypeSheet"
 import { WeekPicker } from "./WeekPicker"
 
 export const PlanBuilder = {
@@ -8,4 +9,5 @@ export const PlanBuilder = {
   DayHeader,
   Exercise,
   ExerciseSheet,
+  SetTypeSheet,
 }

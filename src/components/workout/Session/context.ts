@@ -1,6 +1,8 @@
 import { createContext, useContext } from "react"
+import type { ExerciseProgression } from "@/types/progression"
 import type { SetTypeOption } from "@/types/set-type"
 import type { WorkoutSession, WorkoutSessionExercise } from "@/types/workout-session"
+import type { ExercisePerformance } from "@/utils/workouts/sessions/find-recent-exercise-performances"
 
 export type SetEditorMode = "type" | "details"
 
@@ -14,6 +16,8 @@ interface WorkoutSessionContextValue {
   exercise: WorkoutSessionExercise
   exerciseIndex: number
   previousExercise: WorkoutSessionExercise | undefined
+  recentPerformances: ExercisePerformance[]
+  progression: ExerciseProgression | undefined
   setTypeOptions: SetTypeOption[]
   nextPendingSetId: string | null
   setEditor: SetEditor | null

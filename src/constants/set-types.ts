@@ -1,5 +1,5 @@
 import { SET_TYPES, type SetType } from "@/enums/workout"
-import type { SetTypeOption } from "@/types/set-type"
+import type { SetTypeCategory, SetTypeOption } from "@/types/set-type"
 import { SET_TYPE_DESCRIPTIONS, SET_TYPE_LABELS } from "./labels"
 
 export const DEFAULT_SET_TYPE_ID: SetType = "NORMAL"
@@ -16,13 +16,21 @@ export const SET_TYPE_SHORT_LABELS: Record<SetType, string> = {
   FAILURE: "F",
 }
 
-export const WORKING_SET_TYPES: SetType[] = ["NORMAL", "DROP_SET", "FAILURE"]
+export const SET_TYPE_CATEGORIES: Record<SetType, SetTypeCategory> = {
+  WARM_UP: "preparation",
+  FEEDER: "preparation",
+  NORMAL: "working",
+  DROP_SET: "technique",
+  FAILURE: "technique",
+}
+
+export const CUSTOM_SET_TYPE_CATEGORY: SetTypeCategory = "technique"
 
 export const DEFAULT_SET_TYPE_OPTIONS: SetTypeOption[] = SET_TYPES.map(type => ({
   id: type,
   label: SET_TYPE_LABELS[type],
   description: SET_TYPE_DESCRIPTIONS[type],
   shortLabel: SET_TYPE_SHORT_LABELS[type],
-  isWorkingSet: WORKING_SET_TYPES.includes(type),
+  category: SET_TYPE_CATEGORIES[type],
   isCustom: false,
 }))

@@ -1,7 +1,14 @@
 import type { Exercise } from "@/types/exercise"
-import type { ExerciseDraft } from "@/types/workout-draft"
+import type { ExerciseDraft, RepsRange } from "@/types/workout-draft"
 import { createExerciseDraft } from "./create-exercise-draft"
 
-export const createExerciseDraftFromCatalog = (exercise: Exercise): ExerciseDraft => {
-  return { ...createExerciseDraft(exercise.name), exerciseId: exercise.id }
+export const createExerciseDraftFromCatalog = (exercise: Exercise, repsRange: RepsRange): ExerciseDraft => {
+  return {
+    ...createExerciseDraft(exercise.name),
+    exerciseId: exercise.id,
+    primaryMuscle: exercise.primaryMuscle,
+    isBodyweight: exercise.isBodyweight,
+    minReps: String(repsRange.minReps),
+    maxReps: String(repsRange.maxReps),
+  }
 }

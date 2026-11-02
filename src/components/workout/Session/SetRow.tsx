@@ -27,7 +27,7 @@ const formatPlaceholder = (value: number | null | undefined) =>
 
 export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
   const { colors, radii, sizes, spacing } = useTheme()
-  const { exercise, exerciseIndex, previousExercise, setTypeOptions, nextPendingSetId, openSetEditor } =
+  const { exercise, exerciseIndex, previousExercise, progression, setTypeOptions, nextPendingSetId, openSetEditor } =
     useWorkoutSession()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
   const startRest = useWorkoutSessionStore(state => state.startRest)
@@ -38,6 +38,10 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
   const isCurrent = workoutSet.id === nextPendingSetId
   const previousSet = previousExercise?.sets[setIndex]
   const option = findSetTypeOption(setTypeOptions, workoutSet.typeId)
+  const isProgressionSet = option?.category === "working"
+  const target = isProgressionSet ? progression?.target : undefined
+  const suggestedWeightInKg = target ? target.weightInKg : (previousSet?.weightInKg ?? null)
+  const suggestedReps = target?.reps ?? previousSet?.reps ?? null
   const typeColor = isCompleted ? run.setDone.text : getSetTypeColor(colors, workoutSet.typeId)
   const details = [
     workoutSet.repsInReserve === null ? null : `RIR ${workoutSet.repsInReserve}`,
@@ -45,6 +49,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
   ].filter(detail => detail !== null)
   const hasDetails = details.length > 0
   const canAddDetails = isCompleted || isCurrent
+  const canChangeType = !workoutSet.isPlanned
 
   const toggleCompleted = () => {
     if (isCompleted) {
@@ -52,8 +57,8 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
       return
     }
 
-    const reps = workoutSet.reps ?? previousSet?.reps ?? null
-    const weightInKg = workoutSet.weightInKg ?? previousSet?.weightInKg ?? null
+    const reps = workoutSet.reps ?? suggestedReps
+    const weightInKg = workoutSet.weightInKg ?? suggestedWeightInKg
 
     if (reps === null) {
       toast.error("Informe as repetições da série")
@@ -95,30 +100,42 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
       <View style={[styles.row, { gap: spacing[1.5] }]}>
         <SortableList.Handle accessibilityLabel={`Reordenar série ${label}`} />
 
-        <Pressable
-          onPress={() => openSetEditor({ setId: workoutSet.id, mode: "type" })}
-          accessibilityRole="button"
-          accessibilityLabel={`Série ${label}, tipo ${option?.label ?? ""}. Alterar tipo`}
-          hitSlop={spacing[1]}
-          style={({ pressed }) => [
-            styles.label,
-            {
-              width: SET_ROW_LABEL_WIDTH,
-              gap: spacing[0.5],
-              borderRadius: radii.control,
-              backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
-            },
-          ]}
-        >
-          <Text variant="bodyStrong" color={typeColor}>
-            {label}
-          </Text>
-          <ChevronDown size={sizes.icon.xs - 2} color={typeColor} strokeWidth={2.6} />
-        </Pressable>
+        {canChangeType ? (
+          <Pressable
+            onPress={() => openSetEditor({ setId: workoutSet.id, mode: "type" })}
+            accessibilityRole="button"
+            accessibilityLabel={`Série ${label}, tipo ${option?.label ?? ""}. Alterar tipo`}
+            hitSlop={spacing[1]}
+            style={({ pressed }) => [
+              styles.label,
+              {
+                width: SET_ROW_LABEL_WIDTH,
+                gap: spacing[0.5],
+                borderRadius: radii.control,
+                backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+              },
+            ]}
+          >
+            <Text variant="bodyStrong" color={typeColor}>
+              {label}
+            </Text>
+            <ChevronDown size={sizes.icon.xs - 2} color={typeColor} strokeWidth={2.6} />
+          </Pressable>
+        ) : (
+          <View
+            accessible
+            accessibilityLabel={`Série ${label}, tipo ${option?.label ?? ""}`}
+            style={[styles.label, { width: SET_ROW_LABEL_WIDTH }]}
+          >
+            <Text variant="bodyStrong" color={typeColor}>
+              {label}
+            </Text>
+          </View>
+        )}
 
         <SetInput
           value={workoutSet.weightInKg}
-          placeholder={formatPlaceholder(previousSet?.weightInKg)}
+          placeholder={formatPlaceholder(suggestedWeightInKg)}
           isDecimal
           isDisabled={isCompleted}
           accessibilityLabel={`Carga da série ${label} em quilos`}
@@ -127,7 +144,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
 
         <SetInput
           value={workoutSet.reps}
-          placeholder={formatPlaceholder(previousSet?.reps)}
+          placeholder={formatPlaceholder(suggestedReps)}
           isDisabled={isCompleted}
           accessibilityLabel={`Repetições da série ${label}`}
           onCommit={reps => updateSet({ exerciseIndex, setId: workoutSet.id, patch: { reps } })}
