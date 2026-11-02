@@ -7,12 +7,14 @@ import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMea
 import { Chart } from "@/components/Charts"
 import { Delta } from "@/components/Delta"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
+import { HistoryHint } from "@/components/HistoryHint"
 import { ChipGroup, SegmentedTabs } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
+import { CHART_MIN_RECORDS } from "@/constants/progress-history"
 import { useTheme } from "@/contexts/theme"
 import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
 import { useColorSlots } from "@/hooks/charts/use-color-slots"
@@ -117,8 +119,29 @@ export default function BodyMeasurementScreen() {
           <ScreenSkeleton cards={1} />
         ) : evolution.isError ? (
           <ErrorState message={evolution.error.message} onRetry={() => evolution.refetch()} />
+        ) : labels.length === 0 && !latest.data ? (
+          <HistoryHint.Root icon={Ruler}>
+            <HistoryHint.Title>Acompanhe suas medidas</HistoryHint.Title>
+            <HistoryHint.Description>
+              Registre suas medidas logo abaixo. Repita a cada 2 a 4 semanas para ver o que mudou em cada músculo.
+            </HistoryHint.Description>
+            <HistoryHint.Count current={0} goal={CHART_MIN_RECORDS} itemsName="medições" />
+          </HistoryHint.Root>
         ) : labels.length === 0 ? (
-          <EmptyState variant="inline" icon={Ruler} title="Nenhuma medida registrada neste período." />
+          <HistoryHint.Root icon={Ruler} tone="neutral">
+            <HistoryHint.Title>Nenhuma medição neste período</HistoryHint.Title>
+            <HistoryHint.Description>
+              Escolha um período maior acima ou registre novas medidas logo abaixo.
+            </HistoryHint.Description>
+          </HistoryHint.Root>
+        ) : labels.length < CHART_MIN_RECORDS ? (
+          <HistoryHint.Root icon={Ruler}>
+            <HistoryHint.Title>Falta só mais uma medição</HistoryHint.Title>
+            <HistoryHint.Description>
+              {`Você mediu em ${formatApiDate(labels[0], CHART_DATE_FORMAT)}. Meça de novo daqui a 2 a 4 semanas, no mesmo horário, para comparar.`}
+            </HistoryHint.Description>
+            <HistoryHint.Count current={labels.length} goal={CHART_MIN_RECORDS} itemsName="medições" />
+          </HistoryHint.Root>
         ) : (
           <Chart.Root
             height={240}
@@ -153,7 +176,7 @@ export default function BodyMeasurementScreen() {
         />
       </Panel.Root>
 
-      {sites.length ? (
+      {sites.length && labels.length >= CHART_MIN_RECORDS ? (
         <Panel.Root>
           <Panel.Header title="Resumo por músculo" description="No período selecionado" />
           {sites.map((site, i) =>

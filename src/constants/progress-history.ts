@@ -1,0 +1,3 @@
+export const CHART_MIN_RECORDS = 2
+
+export const WEIGHT_RELIABLE_TREND_RECORDS = 4

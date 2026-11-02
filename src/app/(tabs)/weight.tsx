@@ -8,12 +8,14 @@ import { Button, IconButton } from "@/components/Button"
 import { Chart } from "@/components/Charts"
 import { Delta } from "@/components/Delta"
 import { EmptyState, ErrorState, ScreenSkeleton, type Tone } from "@/components/Feedback"
+import { HistoryHint } from "@/components/HistoryHint"
 import { Input, SegmentedTabs, UnitInput } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
 import { WeightReminderSheet } from "@/components/weight/ReminderSheet"
 import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
+import { CHART_MIN_RECORDS, WEIGHT_RELIABLE_TREND_RECORDS } from "@/constants/progress-history"
 import { useTheme } from "@/contexts/theme"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
@@ -77,9 +79,13 @@ export default function WeightScreen() {
                   tone={getDeltaTone({ goal, difference: summary.differenceInKg, kind: "weight" })}
                 />
               </View>
-              {firstRecord ? (
+              {firstRecord && history.length >= CHART_MIN_RECORDS ? (
                 <Text variant="sm" tone="muted">
                   desde {formatKg(summary.initialWeightInKg)} em {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
+                </Text>
+              ) : firstRecord ? (
+                <Text variant="sm" tone="muted">
+                  Primeiro registro do período, em {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
                 </Text>
               ) : null}
             </View>
@@ -113,13 +119,38 @@ export default function WeightScreen() {
                 formatValue={value => formatKg(value)}
               />
             </Chart.Root>
+          ) : history.length === 1 ? (
+            <HistoryHint.Root icon={Scale}>
+              <HistoryHint.Title>Falta só mais um registro</HistoryHint.Title>
+              <HistoryHint.Description>
+                Registre seu peso de novo nos próximos dias para ver a linha da sua evolução.
+              </HistoryHint.Description>
+              <HistoryHint.Count current={1} goal={CHART_MIN_RECORDS} itemsName="registros" />
+            </HistoryHint.Root>
+          ) : summary ? (
+            <HistoryHint.Root icon={Scale} tone="neutral">
+              <HistoryHint.Title>Nenhuma pesagem neste período</HistoryHint.Title>
+              <HistoryHint.Description>
+                Escolha um período maior acima ou registre seu peso de hoje logo abaixo.
+              </HistoryHint.Description>
+            </HistoryHint.Root>
           ) : (
-            <EmptyState
-              variant="inline"
-              icon={Scale}
-              title="Registre pelo menos dois pesos neste período para ver o gráfico."
-            />
+            <HistoryHint.Root icon={Scale}>
+              <HistoryHint.Title>Seu gráfico aparece aqui</HistoryHint.Title>
+              <HistoryHint.Description>
+                Registre seu peso logo abaixo. A partir do segundo registro, você começa a ver como ele muda com o
+                tempo.
+              </HistoryHint.Description>
+              <HistoryHint.Count current={0} goal={CHART_MIN_RECORDS} itemsName="registros" />
+            </HistoryHint.Root>
           )}
+
+          {history.length >= CHART_MIN_RECORDS && history.length < WEIGHT_RELIABLE_TREND_RECORDS ? (
+            <Text variant="caption" tone="muted">
+              Ainda são poucos registros, então a linha pode oscilar. Pese-se 2 ou 3 vezes por semana, no mesmo horário,
+              para ver uma tendência mais fiel.
+            </Text>
+          ) : null}
         </Panel.Root>
 
         <RegisterWeightForm onOpenReminder={() => setReminderOpen(true)} />
@@ -127,7 +158,7 @@ export default function WeightScreen() {
         <Panel.Root>
           <Panel.Header title="Registros recentes" />
           {history.length === 0 ? (
-            <EmptyState variant="inline" icon={Scale} title="Nenhum registro neste período." />
+            <EmptyState variant="inline" icon={Scale} title="Seus registros vão aparecer aqui." />
           ) : (
             history
               .slice()
