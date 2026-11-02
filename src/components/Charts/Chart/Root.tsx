@@ -18,6 +18,8 @@ interface RootProps {
   scale?: ChartScale
   maximum?: number
   hasBoundaryGap?: boolean
+  activeIndex?: number | null
+  onActiveIndexChange?: (index: number | null) => void
   children: ReactNode
 }
 
@@ -29,11 +31,21 @@ export const Root = ({
   scale = "fit",
   maximum,
   hasBoundaryGap = false,
+  activeIndex: controlledActiveIndex,
+  onActiveIndexChange,
   children,
 }: RootProps) => {
   const { width, onLayout } = useWidth()
 
-  const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  const [internalActiveIndex, setInternalActiveIndex] = useState<number | null>(null)
+  const isControlled = controlledActiveIndex !== undefined
+  const activeIndex = isControlled ? controlledActiveIndex : internalActiveIndex
+
+  const setActiveIndex = (index: number | null) => {
+    if (index === activeIndex) return
+    if (!isControlled) setInternalActiveIndex(index)
+    onActiveIndexChange?.(index)
+  }
 
   const definedValues = values.filter((value): value is number => value !== null)
   const revealProgress = useChartReveal(`${labels.join("|")}#${definedValues.join("|")}`)
@@ -47,7 +59,7 @@ export const Root = ({
   const toggleIndexAt = (positionX: number) => {
     const index = layout.getIndexAt(positionX)
 
-    setActiveIndex(currentIndex => (currentIndex === index ? null : index))
+    setActiveIndex(activeIndex === index ? null : index)
   }
 
   const tap = useTapGesture({
@@ -64,13 +76,15 @@ export const Root = ({
 
   const gesture = useCompetingGestures(pan, tap)
 
+  const plot = (
+    <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
+      {width > 0 ? children : null}
+    </View>
+  )
+
   return (
     <ChartContext.Provider value={{ labels, width, height, layout, hasBoundaryGap, activeIndex, revealProgress }}>
-      <GestureDetector gesture={gesture}>
-        <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
-          {width > 0 ? children : null}
-        </View>
-      </GestureDetector>
+      <GestureDetector gesture={gesture}>{plot}</GestureDetector>
     </ChartContext.Provider>
   )
 }

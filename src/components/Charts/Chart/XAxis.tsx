@@ -6,13 +6,18 @@ import { useChart } from "./context"
 
 interface XAxisProps {
   showAllLabels?: boolean
+  onlyActive?: boolean
 }
 
-export const XAxis = ({ showAllLabels = false }: XAxisProps) => {
+export const XAxis = ({ showAllLabels = false, onlyActive = false }: XAxisProps) => {
   const { colors } = useTheme()
-  const { labels, layout } = useChart()
+  const { labels, layout, activeIndex } = useChart()
 
-  const isLabelVisible = (index: number) => showAllLabels || index % layout.categoryLabelInterval === 0
+  const isLabelVisible = (index: number) => {
+    if (onlyActive) return index === (activeIndex ?? labels.length - 1)
+
+    return showAllLabels || index % layout.categoryLabelInterval === 0
+  }
 
   return (
     <G>

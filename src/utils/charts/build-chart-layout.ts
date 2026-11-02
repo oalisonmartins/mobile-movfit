@@ -54,6 +54,7 @@ export const buildChartLayout = ({
 }: ChartLayoutInput): ChartLayout => {
   const domain = getValueDomain({ values, scale, maximum, tickCount: TICK_COUNT })
   const valueLabelWidth = Math.max(
+    0,
     ...domain.ticks.map(tick => estimateTextWidth(formatTick(tick), CHART_AXIS_FONT_SIZE)),
   )
   const firstLabelWidth = estimateTextWidth(labels[0] ?? "", CHART_AXIS_FONT_SIZE)
@@ -61,7 +62,8 @@ export const buildChartLayout = ({
   const widestLabelWidth = Math.max(0, ...labels.map(label => estimateTextWidth(label, CHART_AXIS_FONT_SIZE)))
 
   const left = hasBoundaryGap ? 0 : firstLabelWidth / 2
-  const right = width - Math.max(valueLabelWidth + VALUE_LABEL_MARGIN, hasBoundaryGap ? 0 : lastLabelWidth / 2)
+  const valueLabelSpace = valueLabelWidth > 0 ? valueLabelWidth + VALUE_LABEL_MARGIN : 0
+  const right = width - Math.max(valueLabelSpace, hasBoundaryGap ? 0 : lastLabelWidth / 2)
   const bottom = height - CATEGORY_LABEL_MARGIN - CHART_AXIS_FONT_SIZE * 1.4
   const plotWidth = Math.max(right - left, 1)
   const categoryCount = Math.max(labels.length, 1)
