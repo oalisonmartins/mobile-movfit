@@ -45,7 +45,7 @@ export const GOAL_DESCRIPTIONS: Record<Goal, string> = {
 }
 
 export const DIET_TYPE_LABELS: Record<DietType, string> = {
-  STANDARD: "Padrão",
+  STANDARD: "Clássica",
   VEGETARIAN: "Vegetariana",
   VEGAN: "Vegana",
   PESCATARIAN: "Pescetariana",

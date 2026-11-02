@@ -10,20 +10,30 @@ type ChipToggleProps = {
   onPress: () => void
   disabled?: boolean
   accentColor?: string
+  mode?: "toggle" | "radio"
 }
 
-export const ChipToggle = ({ label, selected, onPress, disabled = false, accentColor }: ChipToggleProps) => {
+export const ChipToggle = ({
+  label,
+  selected,
+  onPress,
+  disabled = false,
+  accentColor,
+  mode = "toggle",
+}: ChipToggleProps) => {
   const { colors } = useTheme()
   const { toggle } = colors.chip
   const Icon = selected ? Check : Plus
   const hasAccent = selected && accentColor !== undefined
+  const isRadio = mode === "radio"
+  const hasIcon = !isRadio || selected
 
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: selected, disabled }}
+      accessibilityRole={isRadio ? "radio" : "checkbox"}
+      accessibilityState={isRadio ? { selected, disabled } : { checked: selected, disabled }}
       style={[
         styles.container,
         {
@@ -35,9 +45,9 @@ export const ChipToggle = ({ label, selected, onPress, disabled = false, accentC
     >
       {hasAccent ? (
         <View style={[styles.accentDot, { backgroundColor: accentColor }]} />
-      ) : (
+      ) : hasIcon ? (
         <Icon size={sizes.icon.xs} color={selected ? toggle.selectedText : toggle.icon} strokeWidth={3} />
-      )}
+      ) : null}
       <Text variant="label" color={selected ? toggle.selectedText : toggle.text}>
         {label}
       </Text>

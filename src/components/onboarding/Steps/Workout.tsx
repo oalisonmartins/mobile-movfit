@@ -1,7 +1,6 @@
-import { View } from "react-native"
-import { DaysPerWeekPicker, Field, MultiChoice, SegmentedTabs, SingleChoice } from "@/components/Input"
+import { ChipChoice, DaysPerWeekPicker, Field, MultiChoice, SingleChoice } from "@/components/Input"
+import { Settings } from "@/components/Settings"
 import { EXPERIENCE_LEVEL_OPTIONS, MUSCLE_OPTIONS, SESSIONS_DURATION_OPTIONS } from "@/constants/options"
-import { useTheme } from "@/contexts/theme"
 import { WorkoutPreferenceDraft } from "@/schemas/onboarding"
 import { Errors } from "../draft"
 
@@ -12,41 +11,54 @@ type WorkoutProps = {
 }
 
 export const Workout = ({ value, onChange, errors }: WorkoutProps) => {
-  const { spacing } = useTheme()
-  const set = <K extends keyof WorkoutPreferenceDraft>(key: K, v: WorkoutPreferenceDraft[K]) =>
-    onChange({ ...value, [key]: v })
+  const set = <K extends keyof WorkoutPreferenceDraft>(key: K, fieldValue: WorkoutPreferenceDraft[K]) =>
+    onChange({ ...value, [key]: fieldValue })
 
   return (
-    <View style={{ gap: spacing[4] }}>
-      <Field label="Nível de experiência" error={errors.experienceLevel}>
-        <SegmentedTabs
-          fullWidth
-          options={EXPERIENCE_LEVEL_OPTIONS}
-          value={value.experienceLevel}
-          onChange={value => set("experienceLevel", value)}
-        />
-      </Field>
+    <>
+      <Settings.Section title="Experiência com musculação" variant="plain">
+        <Field error={errors.experienceLevel}>
+          <ChipChoice
+            options={EXPERIENCE_LEVEL_OPTIONS}
+            value={value.experienceLevel}
+            onChange={experienceLevel => set("experienceLevel", experienceLevel)}
+          />
+        </Field>
+      </Settings.Section>
 
-      <Field label="Foco muscular" hint="Escolha até 2 grupos" error={errors.emphasizedMuscles}>
-        <MultiChoice
-          max={2}
-          options={MUSCLE_OPTIONS}
-          value={value.emphasizedMuscles}
-          onChange={value => set("emphasizedMuscles", value)}
-        />
-      </Field>
+      <Settings.Section title="Dias por semana" variant="plain">
+        <Field error={errors.availableDaysPerWeek}>
+          <DaysPerWeekPicker
+            value={value.availableDaysPerWeek}
+            onChange={availableDaysPerWeek => set("availableDaysPerWeek", availableDaysPerWeek)}
+          />
+        </Field>
+      </Settings.Section>
 
-      <Field label="Dias disponíveis por semana" error={errors.availableDaysPerWeek}>
-        <DaysPerWeekPicker value={value.availableDaysPerWeek} onChange={value => set("availableDaysPerWeek", value)} />
-      </Field>
+      <Settings.Section title="Duração das sessões" variant="plain">
+        <Field error={errors.sessionsDuration}>
+          <SingleChoice
+            options={SESSIONS_DURATION_OPTIONS}
+            value={value.sessionsDuration}
+            onChange={sessionsDuration => set("sessionsDuration", sessionsDuration)}
+          />
+        </Field>
+      </Settings.Section>
 
-      <Field label="Duração das sessões" error={errors.sessionsDuration}>
-        <SingleChoice
-          options={SESSIONS_DURATION_OPTIONS}
-          value={value.sessionsDuration}
-          onChange={value => set("sessionsDuration", value)}
-        />
-      </Field>
-    </View>
+      <Settings.Section
+        title="Foco muscular"
+        footer="Opcional. Escolha até 2 grupos para priorizar no seu plano."
+        variant="plain"
+      >
+        <Field error={errors.emphasizedMuscles}>
+          <MultiChoice
+            max={2}
+            options={MUSCLE_OPTIONS}
+            value={value.emphasizedMuscles}
+            onChange={emphasizedMuscles => set("emphasizedMuscles", emphasizedMuscles)}
+          />
+        </Field>
+      </Settings.Section>
+    </>
   )
 }

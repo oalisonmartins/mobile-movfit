@@ -1,127 +1,134 @@
-import { CircleCheck } from "lucide-react-native"
-import { View } from "react-native"
-
+import { CalendarDays, CircleCheck, Salad, Target } from "lucide-react-native"
+import { StyleSheet, View } from "react-native"
 import { ErrorState, Skeleton } from "@/components/Feedback"
-import { Panel } from "@/components/Panel"
-import { Text } from "@/components/Text"
+import { Settings } from "@/components/Settings"
+import { DIET_TYPE_LABELS, GOAL_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { pickProgress, useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { Draft } from "../draft"
+import { Header } from "./Header"
 
-export const Ready = () => {
-  const { colors, spacing, radii, sizes } = useTheme()
+type ReadyProps = {
+  draft: Draft
+}
+
+type NutritionKey = "calories" | "proteins" | "carbohydrates" | "fats"
+
+export const Ready = ({ draft }: ReadyProps) => {
+  const { colors, radii, sizes, spacing } = useTheme()
 
   const today = toApiDate(nowInTimezone())
   const nutrition = useNutritionProgress(today)
   const water = useHydrationProgress(today)
 
-  if (nutrition.isError || water.isError) {
-    return (
-      <ErrorState
-        message="Não conseguimos carregar suas metas agora."
-        onRetry={() => {
-          nutrition.refetch()
-          water.refetch()
-        }}
-      />
-    )
+  const { profile, dietPreference, workoutPreference } = draft
+  const macroColors = colors.progress.macros
+  const isLoading = nutrition.isPending || water.isPending
+
+  const describeTarget = (key: NutritionKey) => {
+    const target = pickProgress(nutrition.data, key)?.target
+    return target !== undefined ? formatNumber(target) : "—"
   }
 
-  const kcal = pickProgress(nutrition.data, "calories")?.target
-  const macros = [
-    {
-      label: "Proteína",
-      value: pickProgress(nutrition.data, "proteins")?.target,
-      unit: "g",
-      color: colors.progress.macros.protein,
-    },
-    {
-      label: "Carboidratos",
-      value: pickProgress(nutrition.data, "carbohydrates")?.target,
-      unit: "g",
-      color: colors.progress.macros.carbs,
-    },
-    {
-      label: "Gordura",
-      value: pickProgress(nutrition.data, "fats")?.target,
-      unit: "g",
-      color: colors.progress.macros.fat,
-    },
-    {
-      label: "Água",
-      value: water.data?.targetConsumptionInMl,
-      unit: "ml",
-      color: colors.water.ring,
-    },
-  ]
-  const loading = nutrition.isPending || water.isPending
+  const waterTarget = water.data?.targetConsumptionInMl
 
   return (
-    <View style={{ gap: spacing[4] }}>
-      <View
-        style={{
-          width: 64,
-          height: 64,
-          borderRadius: radii.card,
-          backgroundColor: colors.onboarding.readyIcon.background,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <CircleCheck size={sizes.icon.xl + 8} color={colors.onboarding.readyIcon.icon} />
+    <>
+      <View style={{ gap: spacing[4] }}>
+        <View
+          style={[
+            styles.icon,
+            {
+              width: sizes.emptyIcon.box,
+              height: sizes.emptyIcon.box,
+              borderRadius: radii.card,
+              backgroundColor: colors.onboarding.readyIcon.background,
+            },
+          ]}
+        >
+          <CircleCheck size={sizes.emptyIcon.icon} color={colors.onboarding.readyIcon.icon} />
+        </View>
+
+        <Header
+          title="Seu plano está pronto"
+          description="Calculamos suas metas a partir do seu peso, altura, idade, objetivo e rotina de treino."
+        />
       </View>
 
-      <Panel.Root>
-        <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[2] }}>
-          {loading ? (
-            <Skeleton width={140} height={48} />
+      {nutrition.isError || water.isError ? (
+        <ErrorState
+          message="Não conseguimos carregar suas metas agora."
+          onRetry={() => {
+            nutrition.refetch()
+            water.refetch()
+          }}
+        />
+      ) : (
+        <Settings.Section title="Suas metas diárias" variant="form">
+          {isLoading ? (
+            <Skeleton height={sizes.skeleton.card} />
           ) : (
-            <Text variant="display">{kcal !== undefined ? formatNumber(kcal) : "—"}</Text>
+            <Settings.Stats
+              items={[
+                {
+                  label: "Calorias",
+                  value: describeTarget("calories"),
+                  unit: "kcal por dia",
+                  color: macroColors.calories,
+                  isWide: true,
+                },
+                { label: "Proteína", value: describeTarget("proteins"), unit: "g", color: macroColors.protein },
+                {
+                  label: "Carboidratos",
+                  value: describeTarget("carbohydrates"),
+                  unit: "g",
+                  color: macroColors.carbs,
+                },
+                { label: "Gordura", value: describeTarget("fats"), unit: "g", color: macroColors.fat },
+                {
+                  label: "Água",
+                  value: waterTarget !== undefined ? formatNumber(waterTarget) : "—",
+                  unit: "ml",
+                  color: colors.water.ring,
+                },
+              ]}
+            />
           )}
+        </Settings.Section>
+      )}
 
-          <Text variant="bodyStrong" tone="muted">
-            kcal por dia
-          </Text>
-        </View>
-
-        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2.5] }}>
-          {macros.map(item => (
-            <View
-              key={item.label}
-              style={{
-                width: "48%",
-                padding: spacing[3],
-                borderRadius: radii.field,
-                backgroundColor: colors.surface.subtle,
-                gap: spacing[1],
-              }}
-            >
-              <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[1.5] }}>
-                <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: item.color }} />
-
-                <Text variant="captionStrong" tone="muted">
-                  {item.label}
-                </Text>
-              </View>
-
-              {loading ? (
-                <Skeleton width={70} height={24} />
-              ) : (
-                <Text variant="value">
-                  {item.value !== undefined ? formatNumber(item.value) : "—"}
-                  <Text variant="sm" tone="muted">
-                    {" "}
-                    {item.unit}
-                  </Text>
-                </Text>
-              )}
-            </View>
-          ))}
-        </View>
-      </Panel.Root>
-    </View>
+      <Settings.Section title="Seu plano" footer="Você pode ajustar tudo depois em Preferências.">
+        <Settings.Row
+          isFirst
+          icon={Target}
+          tone="brand"
+          label="Objetivo"
+          value={profile.goal ? GOAL_LABELS[profile.goal] : "—"}
+        />
+        <Settings.Row
+          icon={CalendarDays}
+          tone="success"
+          label="Treino"
+          value={`${workoutPreference.availableDaysPerWeek} dias por semana`}
+        />
+        <Settings.Row
+          icon={Salad}
+          tone="info"
+          label="Dieta"
+          value={`${dietPreference.dietType ? DIET_TYPE_LABELS[dietPreference.dietType] : "—"} · ${dietPreference.mealsPerDay} refeições`}
+        />
+      </Settings.Section>
+    </>
   )
 }
+
+const styles = StyleSheet.create({
+  icon: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})

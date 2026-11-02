@@ -3,7 +3,6 @@ import { Diet } from "./Diet"
 import { Header } from "./Header"
 import { Profile } from "./Profile"
 import { Ready } from "./Ready"
-import { Summary } from "./Summary"
 import { Workout } from "./Workout"
 
 export const Steps = {
@@ -12,6 +11,5 @@ export const Steps = {
   Diet,
   Workout,
   BodyMeasurements,
-  Summary,
   Ready,
 }
