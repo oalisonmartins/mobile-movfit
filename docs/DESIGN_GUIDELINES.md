@@ -155,6 +155,10 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 | `WeekStrip` (`src/components/workout/WeekStrip/`) | `Root`, `Day` | Semana em 7 colunas que cabem na largura (sem rolagem horizontal), com hoje, selecionado, descanso e concluído |
 | `WorkoutSession` (`src/components/workout/Session/`) | `Root`, `Header`, `Content`, `Progress`, `Demo`, `ExerciseSummary`, `SetTable`, `Footer`, `SetTypeSheet`, `SetDetailsSheet`, `ExerciseList`, `GuideSheet` | Sessão de treino em foco por exercício (ver G14) |
 | `SessionReport` (`src/components/workout/SessionReport/`) | `Root`, `Summary`, `Exercise`, `SetRow` | Detalhe de uma sessão concluída no histórico |
+| `DayPicker` (`src/components/diet/DayPicker/`) | `Root`, `Day` | Últimos 7 dias da dieta, com dia da semana, número e ponto em hoje |
+| `CalorieBudget` (`src/components/diet/CalorieBudget/`) | `Root`, `Summary`, `Macros`, `Nutrients` | Resumo do dia: kcal restantes no anel, macros com "Faltam X g" e nutrientes secundários (ver G15) |
+| `Meal` (`src/components/diet/Meal/`) | `Root`, `Header`, `Entries`, `Planned`, `AddFood` | Refeição com status, itens registrados e itens do plano com registro rápido |
+| `Settings` (`src/components/Settings/`) | `Profile`, `Section`, `Row`, `SwitchRow`, `SelectRow`, `Stats` | Telas de ajustes em lista agrupada (ver G16) |
 
 ### G11 — Paleta: neutros com tom de roxo
 
@@ -175,6 +179,31 @@ Regras:
 - Roxo saturado só em **destaques**: botão principal, item ativo do Dock, seleção, anéis, links.
 - Superfícies (fundo, card, linhas) usam os neutros com tom de roxo, nunca o roxo da marca.
 - Não criar cores fora de `src/constants/theme.ts`. O fundo da splash (`app.json`) usa `#110f1a`, igual ao `background` escuro. Mudanças nele só aparecem após um novo build nativo.
+
+#### Cores de status e de gráfico (revisão de novembro de 2026)
+
+As cores de status vinham de dois kits prontos (Tailwind no escuro, Untitled UI no claro). Cada uma tinha luminosidade e saturação diferentes (luminosidade OKLCH de 0,50 a 0,84), e o azul ficava a só 29° do roxo da marca, competindo com ele. Agora todas são geradas em OKLCH, com **a mesma luminosidade e o mesmo croma por modo** e matizes escolhidos em torno do violeta. Esse é o método de paletas perceptualmente uniformes ([Evil Martians — OKLCH in CSS](https://evilmartians.com/chronicles/oklch-in-css-why-quit-hsl-hsv)), também usado pela Radix.
+
+| Papel | Matiz | Ideia | Uso |
+| --- | --- | --- | --- |
+| `success` | 152° | verde fresco | proteína, metas batidas, check |
+| `warning` | 72° | âmbar | gordura, sequência, acima da meta |
+| `info` | 222° | azul-água | água, carboidrato, linha de meta |
+| `pink` | 342° | orquídea, análoga ao violeta | peso |
+| `danger` | 24° | coral-vermelho, separado da orquídea | erros, ações destrutivas |
+
+| Nível | Escuro (L / C) | Claro (L / C) | Contraste mínimo verificado |
+| --- | --- | --- | --- |
+| ponto/ícone (`success`…) | 0,78 / 0,135 (âmbar 0,83, azul 0,12) | 0,62 / 0,16 (âmbar 0,67, coral 0,55) | ≥ 3:1 sobre o card (WCAG 1.4.11) |
+| texto (`*Ink`) | 0,88 / 0,075 | 0,47 / 0,13 | ≥ 4,5:1 sobre o card e sobre o `*Soft` |
+| fundo (`*Soft`) | 0,255 / 0,04 | 0,965 / 0,022 | — |
+| preenchido com texto branco (`successStrong`, `dangerStrong`) | 0,54 / 0,15 | 0,54 / 0,16 | ≥ 4,5:1 com `#ffffff` |
+| séries de gráfico (`chart*`) | 0,68 / 0,15 | 0,62 / 0,16 | ≥ 3:1 sobre o card |
+
+Regras:
+- Botões e selos preenchidos com texto branco (`button.success`, `button.destructive`, `topbar.badge`) usam os tons `*Strong`. O tom de ponto no escuro é claro demais para texto branco.
+- Texto colorido usa sempre `*Ink`, nunca o tom de ponto.
+- Nova cor de status: mesmo L/C da tabela, matiz a pelo menos 40° das vizinhas e do roxo (283°).
 
 ### G12 — Espaçamento
 
@@ -197,7 +226,8 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
   - água: meta batida em 100%;
   - treino: conta só em dia de treino, e é batida quando há treino concluído hoje.
 - **Resumo na saudação (só no Início):** terceira linha, na cor da marca, por exemplo "37% do dia · 0 de 2 metas".
-- **Brilho da marca:** degradê vertical do roxo (`colors.topbar.glow` → `glowEnd`), aplicado atrás do cabeçalho fixo de todas as telas pelo `Screen`. Termina transparente para não criar emenda com o conteúdo.
+- **Brilho da marca:** degradê vertical do roxo (`colors.topbar.glow` → `glowEnd`), aplicado atrás do cabeçalho fixo de todas as telas pelo `Screen`. Termina transparente para não criar emenda com o conteúdo. A intensidade vem da paleta (`headerGlow` + `headerGlowOpacity`): 8% no claro e 6% no escuro. No fundo escuro o mesmo roxo aparece bem mais, por isso o escuro usa opacidade menor.
+- **Fade do cabeçalho:** o `HeaderFade` usa as paradas `headerFadeStart` / `headerFadeMiddle` (claro 1 / 0,6, escuro 0,9 / 0,35), para que o conteúdo passando por baixo do cabeçalho não forme uma faixa escura marcada.
 - O avatar anuncia o progresso no leitor de tela ("Abrir sua conta. 37% do dia concluído").
 - Referência: anéis de progresso diário do Apple Fitness e do Strava.
 
@@ -206,11 +236,46 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 ### G14 — Fluxo de treino: plano simples, sessão completa
 
 - **Plano** (`workout/new`): por exercício, só **séries** e **descanso**, com arrastar para reordenar. Repetições, carga, tipo e notas ficam para a sessão; a faixa de repetições exigida pela API é enviada pelo nível de experiência.
-- **Sessão** (`workout/execute`): um exercício por vez (região da demonstração com "Orientações", nome, "Última vez", tabela de séries). As séries são arrastáveis, e a lista de exercícios (botão no cabeçalho) também.
+- **Sessão** (`workout/execute`): um exercício por vez (região da demonstração com "Orientações", nome, painel "Meta de hoje" com a última vez, tabela de séries). As séries são arrastáveis, e a lista de exercícios (botão no cabeçalho) também.
 - **Linha da série**: `[alça] [sigla ▾] [kg] [reps] [✓]`. A sigla é o tipo (A aquecimento, P preparatória, número = válida, D drop-set, F falha) e abre o `SetTypeSheet`, uma lista agrupada em "Preparação" e "Séries válidas", com descrição. Abaixo da série atual e das concluídas aparece "Adicionar RIR ou nota", que abre o `SetDetailsSheet`. Os campos vazios mostram em cinza o valor da última sessão; concluir sem digitar reaproveita esses valores.
 - **Série atual**: a próxima série pendente tem borda na cor da marca.
 - **Descanso**: começa ao concluir a série (exceto antes de um drop-set) e aparece no rodapé, com +15s e Pular. Ao zerar, o rodapé mostra "Descanso concluído" com a próxima série e as ações "+30s" e "Ir para a próxima série". Com o app em segundo plano, o Android mostra uma notificação fixa com a contagem regressiva, e ao zerar chega a notificação "Descanso concluído" com as mesmas ações.
 - **Histórico**: cada sessão concluída abre `workout/session/[id]`, com duração, volume, séries válidas e descanso, e cada exercício com suas séries (tipo, carga × reps, RIR e nota) e a variação de volume (`Delta`) em relação à sessão anterior.
+
+### G15 — Dieta: diário do dia e registro rápido
+
+- **Dia**: `DayPicker` com os últimos 7 dias; o subtítulo mostra "Hoje · Domingo, 1 de novembro". Em dia anterior, o registro usa o horário da refeição naquele dia.
+- **Resumo** (`CalorieBudget`): anel com **kcal restantes** em destaque (como o "Restante" do MyFitnessPal), meta, consumido e refeições registradas ao lado. Acima da meta, o anel fica amarelo e mostra "kcal acima"; a partir de 90% da meta, verde. Macros em três colunas com "Faltam X g"; açúcares tratados como limite.
+- **Refeições** (`Meal`): status em texto colorido ao lado do horário — Concluída, Em andamento, Agora (até 2 h após o horário), Próxima, Não registrada. A refeição "Agora" ganha borda na cor da marca. Os alimentos do plano ainda não registrados aparecem em "Do seu plano", cada um com "+" e, havendo mais de um, "Registrar tudo".
+- **Busca de alimento** (`FoodSheet`): chips da refeição, campo arredondado com limpar, "Recentes" (últimos 8 com a última quantidade) e resultados em cards com inicial colorida ou foto, marca e fonte, macros com pontos coloridos, kcal da porção e "+" para adicionar direto. No detalhe, atalhos de 50/100/150/200 g. A lista tem altura fixa para o campo continuar visível com o teclado aberto.
+- **Busca de exercício** (`PlanBuilder.ExerciseSheet`): mesmo padrão de cards, miniatura na cor do grupo muscular (`MUSCLE_TONES`), ícone de halter ou de pessoa para peso corporal, filtro por músculo e estado "Adicionado".
+- Referências: MacroFactor (busca com adicionar direto e porção lembrada), Lifesum e MyFitnessPal (orçamento calórico).
+
+### G16 — Configurações e Preferências em lista agrupada
+
+- Seções com título em `overline` fora do cartão e nota de rodapé opcional, como nos Ajustes do iOS e nas diretrizes do Material.
+- Cada linha tem um ícone em quadrado colorido (`IconTile`, tons do tema), rótulo, valor atual à direita e chevron. Escolhas abrem uma lista (`SelectRow`); interruptores usam `SwitchRow`. Ações destrutivas ficam no último grupo, em vermelho e sem chevron.
+- Configurações: cartão do perfil no topo → Conta → Aparência e região → Notificações → Dados e privacidade → Sair/Excluir → versão do app.
+- Preferências: "Suas metas diárias" (`Settings.Stats`) no topo, seguidas de Objetivo, Corpo e rotina, Alimentação e Treino. O botão "Salvar preferências" só aparece quando há alteração.
+
+### G17 — Progressão de carga
+
+- Faixa "Meta de hoje" (`WorkoutSession.Progression`), recolhida por padrão: escadinha de carga (até 3 sessões anteriores em cinza e hoje na cor da marca, que cresce uma vez ao abrir o exercício), meta e `Delta` da carga (verde só quando sobe). Um toque expande o motivo e as últimas sessões ("Ontem  22,5 kg × 10, 10"). Sem ícone em quadrado nem cor por ação.
+- Panorama do treino na lista de exercícios (`WorkoutSession.ExerciseList`): cada exercício mostra seta + diferença da melhor série válida em relação à última vez (verde acima, neutro igual ou abaixo) e, antes de começar, "antes 22,5 kg × 10, 10". A descrição resume "Em relação à última vez: 2 acima · 1 igual · 0 abaixo".
+- Com carga: progressão dupla dentro de `minReps`–`maxReps`; ao bater o topo em todas as séries, soma `weightIncrementInKg` e volta para `minReps`; duas sessões abaixo de `minReps` com a mesma carga reduzem ~10%.
+- Peso corporal: soma repetições; no topo sugere a variação mais difícil ou +2,5 kg de carga extra; abaixo de `minReps` sugere a variação mais fácil.
+- Os placeholders das séries válidas mostram a meta; concluir sem digitar registra a meta.
+
+### G18 — Autenticação e onboarding
+
+- **Sem brilho**: as telas de `(auth)` usam o fundo neutro liso. O brilho do cabeçalho (`topbar.glow`) continua só nas telas internas.
+- **Elemento da marca**: blocos inclinados como o logo, um por área do app (Treino em degradê da marca, Dieta, Água e Peso nos tons do Dock). `Auth.Tiles variant="hero"` na boas-vindas e `variant="compact"` na linha do voltar das demais telas. Posições em `src/constants/auth-tiles.ts`. Entram uma vez com mola (`ZoomIn`), sem animação contínua.
+- **Boas-vindas** (`(auth)/welcome`): logo, composição de blocos, título, uma linha de apoio, "Começar" (`primary`) e "Já tenho conta" (`ghost`). É o destino do guard para quem não está logado.
+- **Login, cadastro e senha** (`Auth` em `src/components/Auth/`: `Root`, `Header`, `Panel`, `Form`, `PasswordRules`, `SwitchLink`, `Tiles`): cabeçalho com voltar e blocos, título e subtítulo; formulário num painel preso à base com cantos superiores arredondados; link para alternar entre login e cadastro no fim do painel. Senha com `PasswordInput` (mostrar/ocultar) e requisitos em duas colunas. "Esqueci a senha" mostra a confirmação na própria tela, com "Reenviar link".
+- **Onboarding em 3 passos** (antes 5): Sobre você → Alimentação → Treino. Fuso e idioma vêm do aparelho e ficam numa lista editável no passo 1; as medidas iniciais são uma seção opcional recolhida (`Disclosure`) no fim do passo Treino. A revisão separada saiu: tudo é editável depois em Preferências.
+- **Topbar do onboarding**: voltar (a partir do passo 2), barra segmentada e "Sair". Rodapé com um único botão: "Continuar", "Criar meu plano" no último passo e "Começar a usar o Movfit" na tela final.
+- **Seções**: escolhas (cards de objetivo e duração, chips) usam `Settings.Section variant="plain"`, sem card em volta, para não empilhar card dentro de card; campos de texto continuam em `variant="form"`. Escolha única em chips usa `ChipChoice` (sem "+", com ✓ no selecionado).
+- **Tela final**: metas calculadas pela API com `Settings.Stats` (o mesmo de Preferências) e o resumo do plano (objetivo, dias de treino, dieta).
 
 ## 3. Mudanças por tela
 
@@ -326,8 +391,6 @@ Ao criar ou revisar uma tela, verifique:
 
 | Área | Pontos a revisar |
 | --- | --- |
-| `(auth)` | Título único por tela; um CTA principal; links secundários como `ghost`. |
-| `(onboarding)` | Progresso claro; resumo final (`Steps/Summary.tsx`) com `KeyValueRow` e atalhos para editar cada passo. |
 | `diet/new` | Cabeçalho sem eyebrow; `StatCard` "Refeições" repete a contagem visível nos painéis — avaliar remover; ação "Escolher refeições" duplicada no rodapé e no corpo. |
 | `workout/new`, `workout/execute` | Reaproveitar `WeekStrip`; um CTA por passo. |
 | Preferências | O campo "Peso atual" duplica o registro da tela Peso — avaliar tirar daqui ou torná-lo só leitura com atalho. |
