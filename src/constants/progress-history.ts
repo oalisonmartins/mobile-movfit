@@ -1,3 +1,6 @@
 export const CHART_MIN_RECORDS = 2
 
 export const WEIGHT_RELIABLE_TREND_RECORDS = 4
+
+export const MEASUREMENT_COMPARISON_LIMIT = 3
+export const MEASUREMENT_TREND_MAX_BARS = 5

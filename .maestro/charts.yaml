@@ -32,11 +32,10 @@ tags:
 - takeScreenshot: ${SHOTS}/${SUFFIX}-weight-tooltip
 
 - tapOn: "Medidas"
-- scrollUntilVisible:
-    element: "Gráfico de medidas com .* séries"
-    centerElement: true
+- extendedWaitUntil:
+    visible: "Quanto cada músculo mudou, em cm"
+    timeout: 15000
+- assertVisible: ".*: .* cm em .*"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-measurements
-- tapOn: "Gráfico de medidas com .* séries"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-measurements-tooltip
 
 - tapOn: "Início"

@@ -1,20 +1,24 @@
-import { subDays } from "date-fns"
+import { addDays, subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
-import { View } from "react-native"
 import { AppTopbar } from "@/components/AppTopbar"
+import { MeasurementInsight } from "@/components/body-measurement/MeasurementInsight"
+import { MeasurementTrend } from "@/components/body-measurement/MeasurementTrend"
 import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMeasurementForm"
-import { Chart } from "@/components/Charts"
-import { Delta } from "@/components/Delta"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { HistoryHint } from "@/components/HistoryHint"
 import { ChipGroup, SegmentedTabs } from "@/components/Input"
 import { PageHeader, Screen } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
 import { Text } from "@/components/Text"
+import { MEASUREMENT_INTERVAL_DAYS } from "@/constants/body-measurement-guide"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
-import { CHART_MIN_RECORDS } from "@/constants/progress-history"
+import {
+  CHART_MIN_RECORDS,
+  MEASUREMENT_COMPARISON_LIMIT,
+  MEASUREMENT_TREND_MAX_BARS,
+} from "@/constants/progress-history"
 import { useTheme } from "@/contexts/theme"
 import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
 import { useColorSlots } from "@/hooks/charts/use-color-slots"
@@ -24,10 +28,11 @@ import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-sugges
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { formatApiDate } from "@/utils/dates/format-api-date"
+import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { formatCm } from "@/utils/numbers/format-cm"
-import { formatDecimal } from "@/utils/numbers/format-decimal"
+import { describeMeasurementProgress } from "@/utils/progress/describe-measurement-progress"
 import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
 const PERIODS = [
@@ -38,11 +43,11 @@ const PERIODS = [
 type Period = (typeof PERIODS)[number]["value"]
 
 export default function BodyMeasurementScreen() {
-  const { colors, spacing, radii } = useTheme()
+  const { colors } = useTheme()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
   const seriesColors = colors.chart.series
-  const { selected, slotOf, toggle, reset } = useColorSlots<BodyMeasurementSite>(seriesColors.length)
+  const { selected, slotOf, toggle, reset } = useColorSlots<BodyMeasurementSite>(MEASUREMENT_COMPARISON_LIMIT)
   const latest = useLatestBodyMeasurementLog()
   const suggested = useSuggestedMuscles()
   const { data: me } = useMe()
@@ -54,7 +59,7 @@ export default function BodyMeasurementScreen() {
     }
 
     const fromLatest = latest.data?.measurements.map(m => m.site) ?? []
-    const initial = (fromLatest.length ? fromLatest : (suggested.data ?? [])).slice(0, 3)
+    const initial = (fromLatest.length ? fromLatest : (suggested.data ?? [])).slice(0, MEASUREMENT_COMPARISON_LIMIT)
 
     if (initial.length) {
       reset(initial)
@@ -98,12 +103,41 @@ export default function BodyMeasurementScreen() {
 
   const labels = [...new Set(sites.flatMap(site => site.history.map(history => history.date.slice(0, 10))))].sort()
 
-  const series = sites.map(site => ({
-    key: site.site,
-    label: BODY_MEASUREMENT_SITE_LABELS[site.site],
-    color: seriesColors[slotOf(site.site)],
-    values: labels.map(day => site.history.find(history => history.date.slice(0, 10) === day)?.valueInCm ?? null),
-  }))
+  const hasChart = labels.length >= CHART_MIN_RECORDS
+
+  const trends = sites.map(site => {
+    const valuesByDay = new Map(site.history.map(history => [history.date.slice(0, 10), history.valueInCm]))
+    const days = [...valuesByDay.keys()].sort().slice(-MEASUREMENT_TREND_MAX_BARS)
+    const values = days.map(day => valuesByDay.get(day) ?? 0)
+    const difference = values.length > 1 ? Number((values[values.length - 1] - values[0]).toFixed(1)) : null
+
+    return {
+      site: site.site,
+      label: BODY_MEASUREMENT_SITE_LABELS[site.site],
+      color: seriesColors[slotOf(site.site)],
+      dates: days.map(day => formatApiDate(day, CHART_DATE_FORMAT)),
+      values,
+      difference,
+      isTruncated: valuesByDay.size > days.length,
+    }
+  })
+
+  const insight = describeMeasurementProgress({
+    goal: profile.data?.goal,
+    changes: trends.flatMap(trend =>
+      trend.difference === null ? [] : [{ site: trend.site, difference: trend.difference }],
+    ),
+  })
+
+  const getNextMeasurementHint = () => {
+    if (!latest.data) return undefined
+
+    const nextMeasurementDate = addDays(parseApiDate(latest.data.date), MEASUREMENT_INTERVAL_DAYS)
+
+    if (nextMeasurementDate <= today) return "Você já pode medir de novo"
+
+    return `Próxima medição a partir de ${formatInTimezone(nextMeasurementDate, CHART_DATE_FORMAT)}`
+  }
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={latest.isRefetching || evolution.isRefetching}>
@@ -134,7 +168,7 @@ export default function BodyMeasurementScreen() {
               Escolha um período maior acima ou registre novas medidas logo abaixo.
             </HistoryHint.Description>
           </HistoryHint.Root>
-        ) : labels.length < CHART_MIN_RECORDS ? (
+        ) : !hasChart ? (
           <HistoryHint.Root icon={Ruler}>
             <HistoryHint.Title>Falta só mais uma medição</HistoryHint.Title>
             <HistoryHint.Description>
@@ -143,25 +177,31 @@ export default function BodyMeasurementScreen() {
             <HistoryHint.Count current={labels.length} goal={CHART_MIN_RECORDS} itemsName="medições" />
           </HistoryHint.Root>
         ) : (
-          <Chart.Root
-            height={240}
-            labels={labels.map(day => formatApiDate(day, CHART_DATE_FORMAT))}
-            values={series.flatMap(item => item.values)}
-            accessibilityLabel={`Gráfico de medidas com ${series.length} séries`}
-          >
-            <Chart.Plot>
-              <Chart.Grid />
-              <Chart.XAxis />
-              <Chart.Cursor />
-              {series.map(item => (
-                <Chart.Line key={item.key} values={item.values} color={item.color} />
-              ))}
-              {series.map(item => (
-                <Chart.Marker key={item.key} values={item.values} color={item.color} />
-              ))}
-            </Chart.Plot>
-            <Chart.Tooltip series={series} formatValue={value => formatCm(value)} />
-          </Chart.Root>
+          <>
+            {insight ? <MeasurementInsight message={insight.message} hasProgress={insight.hasProgress} /> : null}
+            {trends.map((trend, index) => (
+              <MeasurementTrend.Root
+                key={`${trend.site}-${period}`}
+                isFirst={index === 0}
+                label={trend.label}
+                color={trend.color}
+                dates={trend.dates}
+                values={trend.values}
+              >
+                <MeasurementTrend.Header
+                  getTone={difference =>
+                    getDeltaTone({ goal: profile.data?.goal, difference, kind: "measurement", site: trend.site })
+                  }
+                />
+                <MeasurementTrend.Bars />
+              </MeasurementTrend.Root>
+            ))}
+            {trends.some(trend => trend.isTruncated) ? (
+              <Text variant="caption" tone="muted">
+                {`Mostrando as últimas ${MEASUREMENT_TREND_MAX_BARS} medições de cada músculo.`}
+              </Text>
+            ) : null}
+          </>
         )}
 
         <ChipGroup
@@ -170,57 +210,11 @@ export default function BodyMeasurementScreen() {
           options={available.map(site => ({ value: site, label: BODY_MEASUREMENT_SITE_LABELS[site] }))}
           selected={selected}
           onToggle={toggle}
-          max={seriesColors.length}
+          max={MEASUREMENT_COMPARISON_LIMIT}
           collapsedCount={4}
           getAccentColor={site => (selected.includes(site) ? seriesColors[slotOf(site)] : undefined)}
         />
       </Panel.Root>
-
-      {sites.length && labels.length >= CHART_MIN_RECORDS ? (
-        <Panel.Root>
-          <Panel.Header title="Resumo por músculo" description="No período selecionado" />
-          {sites.map((site, i) =>
-            site.summary ? (
-              <View
-                key={site.site}
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: spacing[3],
-                  paddingTop: i === 0 ? 0 : spacing[3],
-                  borderTopWidth: i === 0 ? 0 : 1,
-                  borderTopColor: colors.surface.divider,
-                }}
-              >
-                <View
-                  style={{
-                    width: 10,
-                    height: 10,
-                    borderRadius: radii.full,
-                    backgroundColor: seriesColors[slotOf(site.site)],
-                  }}
-                />
-                <View style={{ flex: 1 }}>
-                  <Text variant="bodyStrong">{BODY_MEASUREMENT_SITE_LABELS[site.site]}</Text>
-                  <Text variant="caption" tone="muted">
-                    {formatDecimal(site.summary.initialValueInCm)} → {formatCm(site.summary.currentValueInCm)}
-                  </Text>
-                </View>
-                <Delta
-                  value={site.summary.differenceInCm}
-                  unit="cm"
-                  tone={getDeltaTone({
-                    goal: profile.data?.goal,
-                    difference: site.summary.differenceInCm,
-                    kind: "measurement",
-                    site: site.site,
-                  })}
-                />
-              </View>
-            ) : null,
-          )}
-        </Panel.Root>
-      ) : null}
 
       <NewBodyMeasurementForm
         sites={selected.length ? selected : available.slice(0, 4)}
@@ -228,6 +222,7 @@ export default function BodyMeasurementScreen() {
           (latest.data?.measurements ?? []).map(measurement => [measurement.site, measurement.valueInCm]),
         )}
         lastMeasuredAt={latest.data ? formatApiDate(latest.data.date, CHART_DATE_FORMAT) : undefined}
+        nextMeasurementHint={getNextMeasurementHint()}
       />
     </Screen>
   )

@@ -98,12 +98,6 @@ export const ChipGroup = <T extends string>({
           </Pressable>
         ) : null}
       </View>
-
-      {isFull ? (
-        <Text variant="caption" tone="muted">
-          Limite de {max} atingido. Desmarque um para escolher outro.
-        </Text>
-      ) : null}
     </View>
   )
 }
