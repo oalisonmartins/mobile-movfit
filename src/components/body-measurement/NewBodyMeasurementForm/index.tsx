@@ -2,8 +2,11 @@ import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { Button } from "@/components/Button"
+import { Disclosure } from "@/components/Disclosure"
 import { UnitInput } from "@/components/Input"
 import { Panel } from "@/components/Panel"
+import { Text } from "@/components/Text"
+import { BODY_MEASUREMENT_GENERAL_TIPS, BODY_MEASUREMENT_SITE_TIPS } from "@/constants/body-measurement-guide"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
@@ -18,12 +21,14 @@ type NewBodyMeasurementFormProps = {
   sites: BodyMeasurementSite[]
   olderBodyMeasurements: Partial<Record<BodyMeasurementSite, number>>
   lastMeasuredAt?: string
+  nextMeasurementHint?: string
 }
 
 export const NewBodyMeasurementForm = ({
   sites,
   olderBodyMeasurements,
   lastMeasuredAt,
+  nextMeasurementHint,
 }: NewBodyMeasurementFormProps) => {
   const { spacing } = useTheme()
 
@@ -74,11 +79,7 @@ export const NewBodyMeasurementForm = ({
     <Panel.Root>
       <Panel.Header
         title="Nova medição"
-        description={
-          lastMeasuredAt
-            ? `Última em ${lastMeasuredAt} · valores anteriores como referência`
-            : "Registre suas primeiras medidas"
-        }
+        description={lastMeasuredAt && nextMeasurementHint ? nextMeasurementHint : "Registre suas primeiras medidas"}
       />
 
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[3] }}>
@@ -95,6 +96,29 @@ export const NewBodyMeasurementForm = ({
           </View>
         ))}
       </View>
+
+      <Disclosure.Root defaultOpen={!lastMeasuredAt}>
+        <Disclosure.Trigger openLabel="Como medir" closeLabel="Ocultar dicas" />
+        <Disclosure.Content>
+          <View style={{ gap: spacing[3] }}>
+            <View style={{ gap: spacing[1] }}>
+              {BODY_MEASUREMENT_GENERAL_TIPS.map(tip => (
+                <Text key={tip} variant="sm" tone="secondary">
+                  {`• ${tip}`}
+                </Text>
+              ))}
+            </View>
+            <View style={{ gap: spacing[2] }}>
+              {sites.map(site => (
+                <Text key={site} variant="sm" tone="secondary">
+                  <Text variant="label">{`${BODY_MEASUREMENT_SITE_LABELS[site]}: `}</Text>
+                  {BODY_MEASUREMENT_SITE_TIPS[site]}
+                </Text>
+              ))}
+            </View>
+          </View>
+        </Disclosure.Content>
+      </Disclosure.Root>
 
       <Button label="Salvar medição" onPress={submit} loading={isCreatingBodyMeasurement} fullWidth />
     </Panel.Root>
