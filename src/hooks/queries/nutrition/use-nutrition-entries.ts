@@ -25,7 +25,7 @@ export const useNutritionEntries = (day: string) => {
           },
         })
 
-        return nutritionEntries.filter(entry => entry.date.slice(0, 10) === day)
+        return nutritionEntries.filter(entry => toApiDate(new Date(entry.date)) === day)
       } catch (err) {
         throw toApiError(err)
       }

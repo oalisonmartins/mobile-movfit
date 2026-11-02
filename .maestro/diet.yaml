@@ -1,0 +1,29 @@
+appId: com.omartinsalison.movfit
+name: Dieta com dia, resumo, refeições e busca de alimento
+tags:
+  - diet
+---
+- tapOn: "Dieta"
+- scrollUntilVisible:
+    element: "Registrar alimento"
+    direction: UP
+- assertVisible: ".*kcal restantes.*|.*kcal acima.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-diet-today
+
+- tapOn: ".*Sábado.*|.*Sexta-feira.*|.*Quinta-feira.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-diet-past-day
+
+- scrollUntilVisible:
+    element: "Registrar alimento"
+    direction: UP
+- tapOn: "Registrar alimento"
+- assertVisible: "Registrando em .*"
+- assertVisible: "SUGESTÕES|Sugestões|RECENTES|Recentes"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-food-search
+- tapOn: ".*quilocalorias em .*Ver detalhes"
+- assertVisible: "100 gramas"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-food-detail
+- tapOn: "Voltar à busca"
+- tapOn:
+    text: "Fechar"
+    index: 1

@@ -475,6 +475,47 @@ const meal = (p: Palette) => ({
   addText: p.brandText,
 })
 
+const diet = (p: Palette) => ({
+  day: {
+    background: p.card,
+    border: p.line,
+    text: p.ink,
+    muted: p.muted2,
+    selectedBackground: p.brand,
+    selectedText: "#ffffff",
+    selectedMuted: "rgba(255,255,255,0.78)",
+    todayDot: p.brand,
+  },
+  budget: {
+    ring: p.brand,
+    onTarget: p.success,
+    over: p.warning,
+    label: p.muted2,
+    value: p.ink,
+    divider: p.line,
+  },
+  planned: {
+    background: p.background,
+    border: p.line2,
+    title: p.muted2,
+    action: p.brandText,
+    actionBackground: p.brandSoft,
+  },
+  currentBorder: p.brand,
+  mealChip: { background: p.card, border: p.line2, text: p.ink2 },
+  mealChipActive: { background: p.brandTint, border: p.brand, text: p.brandText },
+})
+
+const searchResult = (p: Palette) => ({
+  background: p.card,
+  border: p.line,
+  pressed: p.track,
+  value: p.ink,
+  unit: p.muted2,
+  addBackground: p.brand,
+  addIcon: "#ffffff",
+})
+
 const water = (p: Palette) => ({
   ring: p.info,
   quickButton: { background: p.infoSoft, border: `${p.info}40`, text: p.infoInk },
@@ -553,6 +594,8 @@ const buildColors = (p: Palette) => ({
   onboarding: onboarding(p),
   workout: workout(p),
   meal: meal(p),
+  diet: diet(p),
+  searchResult: searchResult(p),
   water: water(p),
   plan: plan(p),
   status: status(p),
