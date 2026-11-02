@@ -1,17 +1,36 @@
-import { Download, KeyRound, LogOut, Trash2 } from "lucide-react-native"
+import Constants from "expo-constants"
+import { router } from "expo-router"
+import {
+  CalendarDays,
+  Crown,
+  Download,
+  Dumbbell,
+  GlassWater,
+  Globe,
+  KeyRound,
+  Languages,
+  LogOut,
+  type LucideIcon,
+  Palette,
+  Ruler,
+  Target,
+  Trash2,
+  Utensils,
+} from "lucide-react-native"
 import { useEffect, useState } from "react"
-import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Combobox, Field, Input, SegmentedTabs, Select, SwitchRow } from "@/components/Input"
-import { KeyValueRow, ListRow, PageHeader, Screen } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
-import { LANGUAGE_OPTIONS } from "@/constants/labels"
+import { Input } from "@/components/Input"
+import { PageHeader, Screen } from "@/components/Layout"
+import { Settings } from "@/components/Settings"
+import { Text } from "@/components/Text"
+import { GOAL_LABELS, LANGUAGE_OPTIONS } from "@/constants/labels"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { PASSWORD_RULES } from "@/constants/password-rules"
+import type { ToneName } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { UnitSystem } from "@/enums/profile"
 import { useChangePassword } from "@/hooks/mutations/auth/use-change-password"
@@ -20,21 +39,34 @@ import { useSignout } from "@/hooks/mutations/auth/use-signout"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
 import { useExportData } from "@/hooks/mutations/settings/use-export-data"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
+import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { NOTIFICATION_OPTIONS, type NotificationOptionId, usePreferences } from "@/stores/preferences"
 import type { ThemeMode } from "@/stores/theme"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { languageFromLocale } from "@/utils/language-from-locale"
 
-const THEME_OPTIONS = [
+const THEME_OPTIONS: { value: ThemeMode; label: string }[] = [
   { value: "light", label: "Claro" },
   { value: "dark", label: "Escuro" },
-  { value: "system", label: "Sistema" },
-] as const
+  { value: "system", label: "Igual ao sistema" },
+]
 
 const TIMEZONES = getTimezoneOptions()
 
-type Options = {
+interface NotificationVisual {
+  icon: LucideIcon
+  tone: ToneName
+}
+
+const NOTIFICATION_VISUALS: Record<NotificationOptionId, NotificationVisual> = {
+  workout: { icon: Dumbbell, tone: "brand" },
+  water: { icon: GlassWater, tone: "info" },
+  meals: { icon: Utensils, tone: "success" },
+  weekly: { icon: CalendarDays, tone: "pink" },
+}
+
+interface Options {
   unitSystem: UnitSystem
   locale: string
   language: string
@@ -46,6 +78,7 @@ export default function SettingsScreen() {
 
   const { data: user } = useMe()
   const profile = useProfile(user.id)
+  const subscription = useSubscription()
 
   const updateProfile = useUpdateProfile()
   const exportData = useExportData()
@@ -55,14 +88,12 @@ export default function SettingsScreen() {
   const setNotifications = usePreferences(state => state.setNotifications)
 
   const [options, setOptions] = useState<Options | null>(null)
-  const [passwordOpen, setPasswordOpen] = useState(false)
-  const [deleteOpen, setDeleteOpen] = useState(false)
-  const [signoutOpen, setSignoutOpen] = useState(false)
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false)
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false)
+  const [isSignoutOpen, setIsSignoutOpen] = useState(false)
 
   useEffect(() => {
-    if (profile.data === undefined || options) {
-      return
-    }
+    if (profile.data === undefined || options) return
 
     setOptions({
       unitSystem: profile.data.unitSystem,
@@ -87,6 +118,9 @@ export default function SettingsScreen() {
       </Screen>
     )
   }
+
+  const currentPlan = subscription.data?.plans.find(plan => plan.id === subscription.data?.currentPlanId)
+  const appVersion = Constants.expoConfig?.version
 
   const saveOptions = (nextOptions: Options) => {
     const previousOptions = options
@@ -117,89 +151,112 @@ export default function SettingsScreen() {
     <Screen header={<AppTopbar />}>
       <PageHeader title="Configurações" />
 
-      <Panel.Root>
-        <Panel.Header title="Conta" />
-        <View>
-          <KeyValueRow first label="Nome" value={user.name} />
-          <KeyValueRow label="E-mail" value={user.email} />
-          <ListRow icon={KeyRound} label="Alterar senha" onPress={() => setPasswordOpen(true)} />
-        </View>
-      </Panel.Root>
+      <Settings.Profile name={user.name} email={user.email} onPress={() => router.navigate("/preferences")} />
 
-      <Panel.Root>
-        <Panel.Header title="Notificações" />
-        <View>
-          {NOTIFICATION_OPTIONS.map((option, optionIndex) => (
-            <SwitchRow
-              key={option.id}
-              first={optionIndex === 0}
-              label={option.label}
-              description={option.description}
-              value={notifications[option.id]}
-              onValueChange={isEnabled => toggleNotification(option.id, isEnabled)}
-            />
-          ))}
-        </View>
-      </Panel.Root>
+      <Settings.Section title="Conta">
+        <Settings.Row
+          isFirst
+          icon={Target}
+          tone="brand"
+          label="Perfil e metas"
+          value={GOAL_LABELS[profile.data.goal]}
+          onPress={() => router.navigate("/preferences")}
+        />
+        <Settings.Row
+          icon={Crown}
+          tone="warning"
+          label="Assinatura"
+          value={currentPlan?.name}
+          onPress={() => router.navigate("/subscription")}
+        />
+        <Settings.Row icon={KeyRound} label="Alterar senha" onPress={() => setIsPasswordOpen(true)} />
+      </Settings.Section>
 
-      <Panel.Root>
-        <Panel.Header title="Opções do app" />
-        <Field label="Tema">
-          <SegmentedTabs
-            fullWidth
-            options={[...THEME_OPTIONS]}
-            value={mode}
-            onChange={(value: ThemeMode) => setMode(value)}
-          />
-        </Field>
-        <Select
+      <Settings.Section title="Aparência e região">
+        <Settings.SelectRow
+          isFirst
+          icon={Palette}
+          tone="pink"
+          label="Tema"
+          value={mode}
+          options={THEME_OPTIONS}
+          onChange={setMode}
+        />
+        <Settings.SelectRow
+          icon={Ruler}
+          tone="info"
           label="Unidades"
-          options={UNIT_SYSTEM_OPTIONS}
           value={options.unitSystem}
+          options={UNIT_SYSTEM_OPTIONS}
           onChange={unitSystem => saveOptions({ ...options, unitSystem })}
         />
-        <Select
+        <Settings.SelectRow
+          icon={Languages}
+          tone="success"
           label="Idioma"
-          options={[...LANGUAGE_OPTIONS]}
           value={options.locale}
+          options={[...LANGUAGE_OPTIONS]}
           onChange={locale => saveOptions({ ...options, locale })}
         />
-        <Combobox
+        <Settings.SelectRow
+          icon={Globe}
+          tone="neutral"
           label="Fuso horário"
           sheetTitle="Escolha seu fuso horário"
-          options={TIMEZONES}
+          isSearchable
           value={options.timezone}
+          options={TIMEZONES}
           onChange={timezone => saveOptions({ ...options, timezone })}
         />
-      </Panel.Root>
+      </Settings.Section>
 
-      <Panel.Root>
-        <Panel.Header title="Seus dados" />
-        <View>
-          <ListRow
-            isFirst
-            icon={Download}
-            label="Exportar meus dados"
-            isLoading={exportData.isPending}
-            onPress={() =>
-              exportData.mutate(undefined, {
-                onSuccess: () => toast.success("Enviaremos o arquivo para o seu e-mail."),
-                onError: error => toast.error(error.message),
-              })
-            }
+      <Settings.Section title="Notificações" footer="Os lembretes usam as notificações do aparelho.">
+        {NOTIFICATION_OPTIONS.map((option, optionIndex) => (
+          <Settings.SwitchRow
+            key={option.id}
+            isFirst={optionIndex === 0}
+            icon={NOTIFICATION_VISUALS[option.id].icon}
+            tone={NOTIFICATION_VISUALS[option.id].tone}
+            label={option.label}
+            description={option.description}
+            value={notifications[option.id]}
+            onValueChange={isEnabled => toggleNotification(option.id, isEnabled)}
           />
-          <ListRow icon={Trash2} label="Excluir conta" tone="danger" onPress={() => setDeleteOpen(true)} />
-        </View>
-      </Panel.Root>
+        ))}
+      </Settings.Section>
 
-      <View style={{ paddingTop: spacing[2] }}>
-        <Button label="Sair da conta" icon={LogOut} variant="outline" onPress={() => setSignoutOpen(true)} />
-      </View>
+      <Settings.Section title="Dados e privacidade">
+        <Settings.Row
+          isFirst
+          icon={Download}
+          tone="info"
+          label="Exportar meus dados"
+          description="Enviamos um arquivo para o seu e-mail"
+          isLoading={exportData.isPending}
+          onPress={() =>
+            exportData.mutate(undefined, {
+              onSuccess: () => toast.success("Enviaremos o arquivo para o seu e-mail."),
+              onError: error => toast.error(error.message),
+            })
+          }
+        />
+      </Settings.Section>
 
-      <PasswordSheet visible={passwordOpen} onClose={() => setPasswordOpen(false)} />
+      <Settings.Section>
+        <Settings.Row isFirst icon={LogOut} label="Sair da conta" onPress={() => setIsSignoutOpen(true)} />
+        <Settings.Row icon={Trash2} label="Excluir conta" isDestructive onPress={() => setIsDeleteOpen(true)} />
+      </Settings.Section>
+
+      {appVersion ? (
+        <Text variant="caption" tone="muted" style={{ textAlign: "center", paddingTop: spacing[1] }}>
+          Movfit {appVersion}
+        </Text>
+      ) : null}
+
+      <PasswordSheet visible={isPasswordOpen} onClose={() => setIsPasswordOpen(false)} />
       <ConfirmSheet
-        visible={signoutOpen}
-        onClose={() => setSignoutOpen(false)}
+        visible={isSignoutOpen}
+        onClose={() => setIsSignoutOpen(false)}
         title="Sair da sua conta?"
         description="Você precisará entrar novamente com seu e-mail e senha para acessar o Movfit."
         confirmLabel="Sair"
@@ -207,8 +264,8 @@ export default function SettingsScreen() {
         onConfirm={() => signout.mutate()}
       />
       <ConfirmSheet
-        visible={deleteOpen}
-        onClose={() => setDeleteOpen(false)}
+        visible={isDeleteOpen}
+        onClose={() => setIsDeleteOpen(false)}
         title="Excluir sua conta?"
         description="Todos os seus dados — treinos, dieta, peso e medidas — serão apagados. Essa ação não pode ser desfeita."
         confirmLabel="Excluir definitivamente"

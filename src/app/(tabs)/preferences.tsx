@@ -1,14 +1,14 @@
 import { router } from "expo-router"
-import { Save } from "lucide-react-native"
+import { CalendarDays, Gauge, RefreshCw, Save, Target, Timer } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { Button } from "@/components/Button"
-import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
+import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { Field, MultiChoice, NumberPicker, Select, SingleChoice, UnitInput } from "@/components/Input"
-import { KeyValueRow, PageHeader, Screen, StickyFooter } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
+import { PageHeader, Screen, StickyFooter } from "@/components/Layout"
+import { Settings } from "@/components/Settings"
 import { EXPERIENCE_LEVEL_LABELS, MUSCLE_LABELS, SESSIONS_DURATION_LABELS } from "@/constants/labels"
 import {
   ACTIVITY_OPTIONS,
@@ -22,12 +22,17 @@ import { DietType } from "@/enums/diet"
 import { ActivityLevel, Goal } from "@/enums/profile"
 import { useSavePreferences } from "@/hooks/mutations/profile/use-save-preferences"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
+import { pickProgress, useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { heightText, weightText } from "@/schemas/profile"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { toApiDate } from "@/utils/dates/to-api-date"
 import { joinLabels } from "@/utils/join-labels"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
+import { formatNumber } from "@/utils/numbers/format-number"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 interface FormState {
@@ -43,22 +48,26 @@ interface FormState {
 }
 
 export default function PreferencesScreen() {
-  const { spacing, sizes } = useTheme()
+  const { colors, spacing, sizes } = useTheme()
+  const today = toApiDate(nowInTimezone())
 
   const [form, setForm] = useState<FormState | null>(null)
+  const [savedForm, setSavedForm] = useState<FormState | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   const me = useMe()
   const profile = useProfile(me.data.id)
   const dietPreference = useDietPreference()
   const workoutPreference = useWorkoutPreference()
+  const nutritionProgress = useNutritionProgress(today)
+  const hydrationProgress = useHydrationProgress(today)
 
   const save = useSavePreferences()
 
   useEffect(() => {
     if (!me.data || !workoutPreference.data || !dietPreference.data || !profile.data || form) return
 
-    setForm({
+    const initialForm: FormState = {
       goal: profile.data.goal,
       heightInCm: String(profile.data.heightInCm),
       currentWeightInKg: formatDecimal(profile.data.currentWeightInKg),
@@ -68,7 +77,10 @@ export default function PreferencesScreen() {
       mealsPerDay: dietPreference.data.mealsPerDay,
       restrictions: dietPreference.data.restrictions,
       allergies: dietPreference.data.allergies,
-    })
+    }
+
+    setForm(initialForm)
+    setSavedForm(initialForm)
   }, [me.data, form, dietPreference.data, profile.data, workoutPreference.data])
 
   if (me.isPending || (me.data && !form)) {
@@ -88,22 +100,29 @@ export default function PreferencesScreen() {
   }
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm({ ...form, [key]: value })
+  const isDirty = JSON.stringify(form) !== JSON.stringify(savedForm)
+  const workout = workoutPreference.data
+  const macroColors = colors.progress.macros
+  const describeTarget = (key: "calories" | "proteins" | "carbohydrates" | "fats") =>
+    formatNumber(pickProgress(nutritionProgress.data, key)?.target ?? 0)
 
   const submit = () => {
-    const e: Record<string, string> = {}
-    const h = heightText.safeParse(form.heightInCm)
-    if (!h.success) e.heightInCm = h.error.issues[0]?.message ?? ""
-    const cw = weightText.safeParse(form.currentWeightInKg)
-    if (!cw.success) e.currentWeightInKg = cw.error.issues[0]?.message ?? ""
-    if (form.targetWeightInKg.trim()) {
-      const tw = weightText.safeParse(form.targetWeightInKg)
-      if (!tw.success) e.targetWeightInKg = tw.error.issues[0]?.message ?? ""
-    }
-    setErrors(e)
-    if (Object.keys(e).length) {
+    const nextErrors: Record<string, string> = {}
+    const height = heightText.safeParse(form.heightInCm)
+    const currentWeight = weightText.safeParse(form.currentWeightInKg)
+    const targetWeight = form.targetWeightInKg.trim() ? weightText.safeParse(form.targetWeightInKg) : null
+
+    if (!height.success) nextErrors.heightInCm = height.error.issues[0]?.message ?? ""
+    if (!currentWeight.success) nextErrors.currentWeightInKg = currentWeight.error.issues[0]?.message ?? ""
+    if (targetWeight && !targetWeight.success) nextErrors.targetWeightInKg = targetWeight.error.issues[0]?.message ?? ""
+
+    setErrors(nextErrors)
+
+    if (Object.keys(nextErrors).length > 0) {
       toast.error("Revise os campos destacados")
       return
     }
+
     save.mutate(
       {
         profile: {
@@ -121,8 +140,11 @@ export default function PreferencesScreen() {
         },
       },
       {
-        onSuccess: () => toast.success("Preferências salvas"),
-        onError: err => toast.error(err.message),
+        onSuccess: () => {
+          setSavedForm(form)
+          toast.success("Preferências salvas e metas recalculadas")
+        },
+        onError: error => toast.error(error.message),
       },
     )
   }
@@ -130,28 +152,51 @@ export default function PreferencesScreen() {
   return (
     <Screen
       header={<AppTopbar />}
-      extraBottom={sizes.button.default + spacing[6]}
+      extraBottom={isDirty ? sizes.button.default + spacing[6] : 0}
       footer={
-        <StickyFooter aboveDock>
-          <Button
-            label="Salvar preferências"
-            icon={Save}
-            onPress={submit}
-            loading={save.isPending}
-            style={{ flex: 1 }}
-          />
-        </StickyFooter>
+        isDirty ? (
+          <StickyFooter aboveDock>
+            <Button
+              label="Salvar preferências"
+              icon={Save}
+              onPress={submit}
+              loading={save.isPending}
+              style={{ flex: 1 }}
+            />
+          </StickyFooter>
+        ) : undefined
       }
     >
-      <PageHeader title="Preferências" />
+      <PageHeader title="Preferências" subtitle="Seu objetivo e seus hábitos definem as metas do app" />
 
-      <Panel.Root>
-        <Panel.Header title="Perfil" />
+      <Settings.Section title="Suas metas diárias" footer="Recalculadas sempre que você salva alterações nesta tela.">
+        <Settings.Stats
+          items={[
+            {
+              label: "Calorias",
+              value: describeTarget("calories"),
+              unit: "kcal por dia",
+              color: macroColors.calories,
+              isWide: true,
+            },
+            { label: "Proteína", value: describeTarget("proteins"), unit: "g", color: macroColors.protein },
+            { label: "Carboidratos", value: describeTarget("carbohydrates"), unit: "g", color: macroColors.carbs },
+            { label: "Gordura", value: describeTarget("fats"), unit: "g", color: macroColors.fat },
+            {
+              label: "Água",
+              value: formatNumber(hydrationProgress.data?.targetConsumptionInMl ?? 0),
+              unit: "ml",
+              color: colors.water.ring,
+            },
+          ]}
+        />
+      </Settings.Section>
 
-        <Field label="Objetivo">
-          <SingleChoice options={GOAL_OPTIONS} value={form.goal} onChange={v => set("goal", v)} />
-        </Field>
+      <Settings.Section title="Objetivo" variant="form">
+        <SingleChoice options={GOAL_OPTIONS} value={form.goal} onChange={goal => set("goal", goal)} />
+      </Settings.Section>
 
+      <Settings.Section title="Corpo e rotina" variant="form">
         <View style={{ flexDirection: "row", gap: spacing[3] }}>
           <View style={{ flex: 1 }}>
             <UnitInput
@@ -159,7 +204,7 @@ export default function PreferencesScreen() {
               unit="cm"
               keyboardType="number-pad"
               value={form.heightInCm}
-              onChangeText={t => set("heightInCm", t)}
+              onChangeText={heightInCm => set("heightInCm", heightInCm)}
               error={errors.heightInCm}
             />
           </View>
@@ -168,7 +213,7 @@ export default function PreferencesScreen() {
               label="Peso atual"
               unit="kg"
               value={form.currentWeightInKg}
-              onChangeText={t => set("currentWeightInKg", t)}
+              onChangeText={currentWeightInKg => set("currentWeightInKg", currentWeightInKg)}
               error={errors.currentWeightInKg}
             />
           </View>
@@ -178,65 +223,87 @@ export default function PreferencesScreen() {
           unit="kg"
           hint="Opcional"
           value={form.targetWeightInKg}
-          onChangeText={t => set("targetWeightInKg", t)}
+          onChangeText={targetWeightInKg => set("targetWeightInKg", targetWeightInKg)}
           error={errors.targetWeightInKg}
         />
         <Select
           label="Nível de atividade"
           options={ACTIVITY_OPTIONS}
           value={form.activityLevel}
-          onChange={v => set("activityLevel", v)}
+          onChange={activityLevel => set("activityLevel", activityLevel)}
         />
-      </Panel.Root>
+      </Settings.Section>
 
-      <Panel.Root>
-        <Panel.Header title="Dieta" />
+      <Settings.Section title="Alimentação" variant="form">
         <Select
           label="Tipo de dieta"
           options={DIET_TYPE_OPTIONS}
           value={form.dietType}
-          onChange={v => set("dietType", v)}
+          onChange={dietType => set("dietType", dietType)}
         />
         <Field label="Refeições por dia">
           <NumberPicker
             min={3}
             max={6}
             value={form.mealsPerDay}
-            onChange={v => set("mealsPerDay", v)}
+            onChange={mealsPerDay => set("mealsPerDay", mealsPerDay)}
             a11ySuffix="refeições por dia"
           />
         </Field>
         <Field label="Restrições">
-          <MultiChoice options={RESTRICTION_OPTIONS} value={form.restrictions} onChange={v => set("restrictions", v)} />
+          <MultiChoice
+            options={RESTRICTION_OPTIONS}
+            value={form.restrictions}
+            onChange={restrictions => set("restrictions", restrictions)}
+          />
         </Field>
         <Field label="Alergias">
-          <MultiChoice options={ALLERGY_OPTIONS} value={form.allergies} onChange={v => set("allergies", v)} />
+          <MultiChoice
+            options={ALLERGY_OPTIONS}
+            value={form.allergies}
+            onChange={allergies => set("allergies", allergies)}
+          />
         </Field>
-      </Panel.Root>
+      </Settings.Section>
 
-      <Panel.Root>
-        <Panel.Header
-          title="Treino"
-          action={
-            <Button label="Novo plano" variant="ghost" size="sm" onPress={() => router.navigate("/workout/new")} />
-          }
-        />
-
-        <View>
-          <KeyValueRow first label="Nível" value={EXPERIENCE_LEVEL_LABELS[workoutPreference.data!.experienceLevel]} />
-          <KeyValueRow label="Sessões" value={SESSIONS_DURATION_LABELS[workoutPreference.data!.sessionsDuration]} />
-          <KeyValueRow label="Dias por semana" value={String(workoutPreference.data!.availableDaysPerWeek)} />
-          <KeyValueRow
+      {workout ? (
+        <Settings.Section title="Treino" footer="Para mudar estas preferências, gere um novo plano de treino.">
+          <Settings.Row
+            isFirst
+            icon={Gauge}
+            tone="brand"
+            label="Nível"
+            value={EXPERIENCE_LEVEL_LABELS[workout.experienceLevel]}
+          />
+          <Settings.Row
+            icon={Timer}
+            tone="info"
+            label="Sessões"
+            value={SESSIONS_DURATION_LABELS[workout.sessionsDuration]}
+          />
+          <Settings.Row
+            icon={CalendarDays}
+            tone="success"
+            label="Dias por semana"
+            value={String(workout.availableDaysPerWeek)}
+          />
+          <Settings.Row
+            icon={Target}
+            tone="pink"
             label="Foco muscular"
             value={joinLabels(
-              workoutPreference.data!.emphasizedMuscles.map(muscle => MUSCLE_LABELS[muscle]),
+              workout.emphasizedMuscles.map(muscle => MUSCLE_LABELS[muscle]),
               "Nenhum",
             )}
           />
-        </View>
-      </Panel.Root>
-
-      <InfoNote>Ao salvar, recalculamos suas metas de calorias, macros e água.</InfoNote>
+          <Settings.Row
+            icon={RefreshCw}
+            tone="neutral"
+            label="Gerar novo plano"
+            onPress={() => router.navigate("/workout/new")}
+          />
+        </Settings.Section>
+      ) : null}
     </Screen>
   )
 }

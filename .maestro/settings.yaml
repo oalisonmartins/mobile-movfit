@@ -1,0 +1,28 @@
+appId: com.omartinsalison.movfit
+name: Configurações e Preferências em lista agrupada
+tags:
+  - settings
+---
+- tapOn:
+    point: "88%,92%"
+- tapOn: "Configurações"
+- assertVisible: "Perfil e metas.*"
+- assertVisible: "Tema.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-settings
+- tapOn: "Tema.*"
+- assertVisible: "Igual ao sistema"
+- tapOn:
+    text: "Fechar"
+    index: 1
+- scrollUntilVisible:
+    element: "Excluir conta"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-settings-bottom
+
+- scrollUntilVisible:
+    element: "Perfil e metas.*"
+    direction: UP
+    centerElement: true
+- tapOn: "Perfil e metas.*"
+- assertVisible: "SUAS METAS DIÁRIAS|Suas metas diárias"
+- assertNotVisible: "Salvar preferências"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-preferences

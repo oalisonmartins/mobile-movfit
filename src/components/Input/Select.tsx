@@ -28,7 +28,7 @@ type SelectOptionProps = {
   onPress: () => void
 }
 
-const SelectOption = ({ option, selected, onPress }: SelectOptionProps) => {
+export const SelectOption = ({ option, selected, onPress }: SelectOptionProps) => {
   const { colors } = useTheme()
 
   return (
