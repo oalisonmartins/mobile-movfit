@@ -2,7 +2,10 @@ import { Check, Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
+import { withAlpha } from "@/utils/colors/with-alpha"
 import { Text } from "../Text"
+
+const ACCENT_BACKGROUND_OPACITY = 0.14
 
 type ChipToggleProps = {
   label: string
@@ -28,6 +31,22 @@ export const ChipToggle = ({
   const isRadio = mode === "radio"
   const hasIcon = !isRadio || selected
 
+  const getBorderColor = () => {
+    if (hasAccent) return accentColor
+    if (selected) return toggle.selectedBorder
+
+    return toggle.border
+  }
+
+  const getBackgroundColor = () => {
+    if (hasAccent) return withAlpha(accentColor, ACCENT_BACKGROUND_OPACITY)
+    if (selected) return toggle.selectedBackground
+
+    return toggle.background
+  }
+
+  const textColor = selected && !hasAccent ? toggle.selectedText : toggle.text
+
   return (
     <Pressable
       onPress={onPress}
@@ -37,8 +56,8 @@ export const ChipToggle = ({
       style={[
         styles.container,
         {
-          borderColor: hasAccent ? accentColor : selected ? toggle.selectedBorder : toggle.border,
-          backgroundColor: selected ? toggle.selectedBackground : toggle.background,
+          borderColor: getBorderColor(),
+          backgroundColor: getBackgroundColor(),
           opacity: disabled ? 0.45 : 1,
         },
       ]}
@@ -48,7 +67,7 @@ export const ChipToggle = ({
       ) : hasIcon ? (
         <Icon size={sizes.icon.xs} color={selected ? toggle.selectedText : toggle.icon} strokeWidth={3} />
       ) : null}
-      <Text variant="label" color={selected ? toggle.selectedText : toggle.text}>
+      <Text variant="label" color={textColor}>
         {label}
       </Text>
     </Pressable>
