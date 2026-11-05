@@ -83,11 +83,7 @@ export const AuthProvider = ({ children }: ProviderProps) => {
 
       queryClient.setQueryData(keys.users.me(), me)
       useSession.getState().setSession({ tokens })
-    } catch (err) {
-      const error = toApiError(err)
-
-      if (!isIncompleteOnboardingError(error)) throw error
-
+    } catch {
       useSession.getState().setTokens(tokens)
     }
   }
