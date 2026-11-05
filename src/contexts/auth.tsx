@@ -33,7 +33,7 @@ interface ContextData {
 
 export const AuthContext = createContext<ContextData>({} as ContextData)
 
-interface ProviderProps {
+type ProviderProps = {
   children: ReactNode
 }
 

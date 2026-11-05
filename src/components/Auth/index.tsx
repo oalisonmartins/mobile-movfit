@@ -1,11 +1,11 @@
-import { ForgotPasswordControllers } from "./ForgotPasswordControllers"
+import { ForgotPasswordFields } from "./ForgotPasswordFields"
 import { Form } from "./Form"
 import { Header } from "./Header"
 import { Panel } from "./Panel"
 import { PasswordRules } from "./PasswordRules"
 import { Root } from "./Root"
-import { SigninControllers } from "./SigninControllers"
-import { SignupControllers } from "./SignupControllers"
+import { SigninFields } from "./SigninFields"
+import { SignupFields } from "./SignupFields"
 import { SwitchLink } from "./SwitchLink"
 import { Tiles } from "./Tiles"
 
@@ -17,7 +17,7 @@ export const Auth = {
   PasswordRules,
   SwitchLink,
   Tiles,
-  SignupControllers,
-  SigninControllers,
-  ForgotPasswordControllers,
+  SignupFields,
+  SigninFields,
+  ForgotPasswordFields,
 }

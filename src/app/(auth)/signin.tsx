@@ -36,7 +36,7 @@ const SigninScreen = () => {
 
       <Auth.Panel>
         <Auth.Form>
-          <Auth.SigninControllers control={control} setFocus={setFocus} />
+          <Auth.SigninFields control={control} setFocus={setFocus} />
 
           <Link href="/(auth)/forgot-password" asChild>
             <Text

@@ -42,7 +42,7 @@ const SignupScreen = () => {
 
       <Auth.Panel>
         <Auth.Form>
-          <Auth.SignupControllers control={control} setFocus={setFocus} />
+          <Auth.SignupFields control={control} setFocus={setFocus} />
 
           <Auth.PasswordRules
             password={password}
