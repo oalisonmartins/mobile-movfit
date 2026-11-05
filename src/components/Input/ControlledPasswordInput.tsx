@@ -1,9 +1,8 @@
 import { FieldPath, FieldValues, UseControllerProps, useController } from "react-hook-form"
-import { InputProps } from "./Input"
-import { PasswordInput } from "./PasswordInput"
+import { PasswordInput, PasswordInputProps } from "./PasswordInput"
 
 type Props<TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>> = Omit<
-  InputProps,
+  PasswordInputProps,
   "value" | "defaultValue"
 > &
   UseControllerProps<TFieldValues, TName>

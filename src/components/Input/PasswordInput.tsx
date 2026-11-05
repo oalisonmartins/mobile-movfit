@@ -4,7 +4,7 @@ import { Pressable } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { Input, type InputProps } from "./Input"
 
-type PasswordInputProps = Omit<InputProps, "secureTextEntry" | "trailing">
+export type PasswordInputProps = Omit<InputProps, "secureTextEntry" | "trailing">
 
 export const PasswordInput = (props: PasswordInputProps) => {
   const { colors, sizes, spacing } = useTheme()
