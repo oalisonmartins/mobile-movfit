@@ -47,11 +47,10 @@ const StepButton = ({ icon: Icon, accessibilityLabel, isDisabled, onPress }: Ste
           width: sizes.minTouch,
           borderRadius: radii.control,
           backgroundColor: pressed ? colors.button.outline.backgroundPressed : "transparent",
-          opacity: isDisabled ? 0.35 : 1,
         },
       ]}
     >
-      <Icon size={sizes.icon.sm} color={colors.input.text} strokeWidth={2.5} />
+      <Icon size={sizes.icon.sm} color={isDisabled ? colors.disabled.icon : colors.input.text} strokeWidth={2.5} />
     </Pressable>
   )
 }

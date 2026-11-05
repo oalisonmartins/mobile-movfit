@@ -10,7 +10,7 @@ interface GramPresetsProps {
 }
 
 export const GramPresets = ({ value, onChange }: GramPresetsProps) => {
-  const { colors, radii, spacing } = useTheme()
+  const { colors, radii, sizes, spacing, motion } = useTheme()
   const chip = colors.chip.toggle
 
   return (
@@ -28,11 +28,11 @@ export const GramPresets = ({ value, onChange }: GramPresetsProps) => {
             style={({ pressed }) => [
               styles.chip,
               {
-                paddingVertical: spacing[2],
+                height: sizes.button.sm,
                 borderRadius: radii.full,
                 borderColor: isSelected ? chip.selectedBorder : chip.border,
                 backgroundColor: isSelected ? chip.selectedBackground : "transparent",
-                opacity: pressed ? 0.7 : 1,
+                opacity: pressed ? motion.pressedOpacity : 1,
               },
             ]}
           >
@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
   chip: {
     flex: 1,
     alignItems: "center",
+    justifyContent: "center",
     borderWidth: 1,
   },
 })

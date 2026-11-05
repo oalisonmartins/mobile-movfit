@@ -173,7 +173,7 @@ function PlanCard({
         ))}
       </View>
       {current ? null : recommended ? (
-        <Button label={`Assinar ${plan.name}`} variant="glow" onPress={soon} />
+        <Button label={`Assinar ${plan.name}`} onPress={soon} />
       ) : (
         <Button label={`Assinar ${plan.name}`} variant="outline" onPress={soon} />
       )}

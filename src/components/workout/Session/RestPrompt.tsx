@@ -79,16 +79,10 @@ export const RestPrompt = ({ onFinish }: RestPromptProps) => {
               size="sm"
               onPress={() => startRest(EXTRA_REST_IN_SECONDS)}
             />
-            <Button
-              label="Ir para a próxima série"
-              size="sm"
-              variant="glow"
-              onPress={goToNextSet}
-              style={styles.primary}
-            />
+            <Button label="Ir para a próxima série" size="sm" onPress={goToNextSet} style={styles.primary} />
           </>
         ) : (
-          <Button label="Concluir treino" size="sm" variant="success" onPress={onFinish} style={styles.primary} />
+          <Button label="Concluir treino" size="sm" onPress={onFinish} style={styles.primary} />
         )}
       </View>
     </View>

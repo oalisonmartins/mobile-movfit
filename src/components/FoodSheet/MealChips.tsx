@@ -10,7 +10,7 @@ interface MealChipsProps {
 }
 
 export const MealChips = ({ meals, value, onChange }: MealChipsProps) => {
-  const { colors, radii, spacing } = useTheme()
+  const { colors, radii, sizes, spacing, motion } = useTheme()
   const diet = colors.diet
 
   return (
@@ -33,13 +33,14 @@ export const MealChips = ({ meals, value, onChange }: MealChipsProps) => {
             accessibilityState={{ selected: isSelected }}
             accessibilityLabel={`Registrar em ${meal.name}`}
             style={({ pressed }) => ({
+              height: sizes.button.sm,
+              justifyContent: "center",
               paddingHorizontal: spacing[3],
-              paddingVertical: spacing[1.5],
               borderRadius: radii.full,
               borderWidth: 1,
               borderColor: chip.border,
               backgroundColor: chip.background,
-              opacity: pressed ? 0.7 : 1,
+              opacity: pressed ? motion.pressedOpacity : 1,
             })}
           >
             <Text variant="label" color={chip.text}>

@@ -1,127 +1,148 @@
+// Paleta gerada em OKLCH a partir do Violeta da marca (#6a2cf0, matiz 287,3°).
+// Todo token que carrega texto ou delimita um controle foi resolvido por
+// contraste-alvo, não escolhido a olho, e verificado par a par (WCAG 2.1 + APCA)
+// nos 80 pares de uso real do app, nos dois modos. Ver `docs/IDENTIDADE.md`.
+
 import { withAlpha } from "@/utils/colors/with-alpha"
 
 const lightPalette = {
-  background: "#f8f7fb",
-  card: "#ffffff",
-  glass: "rgba(248,247,251,0.86)",
-  scrim: "rgba(28,26,36,0.42)",
-  ink: "#1c1a24",
-  ink2: "#45424f",
-  muted2: "#6e6a7c",
-  placeholder: "#a3a0b0",
+  background: "#f8f7fc", // fundo da tela
+  card: "#ffffff", // superfície de painel
+  glass: "rgba(248,247,252,0.86)",
+  scrim: "rgba(40,40,51,0.45)",
+  ink: "#2c2b34", // título — 13:1 no fundo da tela
+  ink2: "#46454e", // corpo secundário — 7,5:1 no trilho
+  muted2: "#5d5d66", // auxiliar — 5,2:1 no trilho
+  placeholder: "#66656d", // placeholder também é texto: 4,6:1 (WCAG 1.4.3)
   onBrand: "#ffffff",
-  line: "#eceaf1",
-  line2: "#e3e0ea",
-  track: "#f0eef5",
-  brand: "#5b45e0",
-  brandHover: "#4a37c9",
-  brandText: "#5b45e0",
-  brandSoft: "#efecfe",
-  brandTint: "#f3f1fe",
-  brandInk: "#463c8f",
-  brandDeep: "#2f2470",
-  brandLilac: "#c9c0f7",
-  brandGlow: "#7c62ff",
-  brandGlowEnd: "#4b32d4",
-  featured: "#efecfe",
-  featuredTitle: "#1c1a24",
-  featuredText: "#463c8f",
-  featuredAccent: "#5b45e0",
-  featuredLine: "#c9c0f7",
-  featuredGhost: "rgba(91,69,224,0.08)",
+  line: "#c6c5cf", // divisória e borda de painel — 1,7:1
+  line2: "#8e8d98", // borda de controle: campo, switch, outline — 3:1 (WCAG 1.4.11)
+  track: "#e6e5ed", // degrau de superfície — 1,25:1
+  shimmer: "#c7c6d0", // varredura do esqueleto sobre o trilho
+  brand: "#6a2cf0", // Violeta da marca; preenchimento com texto branco — 6,5:1
+  brandBar: "#6a2cf0", // barras, anéis e série 1 do gráfico — 3:1 contra o card
+  brandHover: "#5824cd",
+  brandText: "#6039cf", // texto e ícone da marca
+  brandSoft: "#dad5fe",
+  brandTint: "#ebe8fc",
+  brandInk: "#451ea6",
+  brandDeep: "#331a7b",
+  brandLilac: "#bcb2ff",
+  brandGlow: "#7240f5",
+  brandGlowEnd: "#5824cd",
+  featured: "#d3cdff",
+  featuredTitle: "#2c2b34",
+  featuredText: "#451ea6",
+  featuredAccent: "#6a2cf0",
+  featuredLine: "#7a5fe9", // contorno do painel em destaque — 3:1 contra o próprio painel
+  featuredTrack: "#b3a8fc", // trilho do cronômetro de descanso dentro do painel
+  featuredGhost: "rgba(106,44,240,0.08)",
   success: "#0ea053",
-  successInk: "#046d36",
-  successSoft: "#e9f8ec",
-  successStrong: "#008542",
-  warning: "#ca8407",
-  warningInk: "#7d5002",
-  warningSoft: "#fdf1e4",
-  info: "#0395b7",
-  infoInk: "#03657d",
-  infoSoft: "#e4f7fe",
-  pink: "#c459a1",
+  successInk: "#006e35",
+  successSoft: "#e8f8eb",
+  successStrong: "#008542", // preenchido com texto branco (check, botão)
+  warning: "#ca8400",
+  warningInk: "#7d5000",
+  warningSoft: "#fdf1e2",
+  warningStrong: "#976200",
+  info: "#0095b7",
+  infoInk: "#00657e",
+  infoSoft: "#e2f7ff",
+  pink: "#c14f9c",
   pinkInk: "#89386f",
-  pinkSoft: "#ffeef8",
-  danger: "#bd4141",
+  pinkSoft: "#ffedf7",
+  danger: "#c63c3e",
   dangerInk: "#963635",
-  dangerSoft: "#fef0ee",
+  dangerSoft: "#ffeeed",
   dangerStrong: "#ba3e3e",
-  dockSurface: "rgba(255,255,255,0.88)",
-  headerGlow: "#5b45e0",
+  dangerHover: "#9a3938", // pressionado do destrutivo — mesmo degrau que brand → brandHover
+  dockSurface: "rgba(251,251,254,0.9)",
+  headerGlow: "#6a2cf0",
   headerGlowOpacity: 0.08,
   headerFadeStart: 1,
   headerFadeMiddle: 0.6,
-  shadow: "#1c1a24",
-  chartGreen: "#0ea053",
-  chartBlue: "#0395b7",
-  chartOrange: "#c66b01",
-  chartPink: "#c459a1",
+  shadow: "#1a1a26",
+  chartGreen: "#00aa56", // séries escalonadas em luminosidade (daltonismo)
+  chartBlue: "#00a0c5",
+  chartOrange: "#935a00",
+  chartPink: "#b02a83",
 }
 
 export type Palette = typeof lightPalette
 
 const darkPalette: Palette = {
-  background: "#110f1a",
-  card: "#1a1725",
-  glass: "rgba(17,15,26,0.86)",
-  scrim: "rgba(5,4,10,0.6)",
-  ink: "#efedf5",
-  ink2: "#d0cddd",
-  muted2: "#9f9bb0",
-  placeholder: "#6c687c",
+  background: "#12111e", // fundo da tela
+  card: "#1a1a26", // superfície de painel
+  glass: "rgba(18,17,30,0.86)",
+  scrim: "rgba(10,7,31,0.62)",
+  ink: "#e0dfea", // título — 13:1 no fundo da tela
+  ink2: "#bfbfca", // corpo secundário — 7,5:1 no trilho
+  muted2: "#9f9ea9", // auxiliar — 5,2:1 no trilho
+  placeholder: "#95959f", // placeholder também é texto: 4,6:1 (WCAG 1.4.3)
   onBrand: "#ffffff",
-  line: "#2a2637",
-  line2: "#332e43",
-  track: "#242031",
-  brand: "#6a52f2",
-  brandHover: "#7c66ff",
-  brandText: "#a897ff",
-  brandSoft: "#2a2152",
-  brandTint: "#221b40",
-  brandInk: "#c9c0f7",
-  brandDeep: "#c9c0f7",
-  brandLilac: "#4a3f9a",
-  brandGlow: "#7c62ff",
-  brandGlowEnd: "#4b32d4",
-  featured: "#1a1630",
+  line: "#41414c", // divisória e borda de painel — 1,7:1
+  line2: "#676673", // borda de controle: campo, switch, outline — 3:1 (WCAG 1.4.11)
+  track: "#2c2c39", // degrau de superfície — 1,25:1
+  shimmer: "#41404c", // varredura do esqueleto sobre o trilho
+  brand: "#7240f5", // Violeta da marca; preenchimento com texto branco — 6,5:1
+  brandBar: "#8b6fff", // barras, anéis e série 1 do gráfico — 3:1 contra o card
+  brandHover: "#5824cd",
+  brandText: "#ada0ff", // texto e ícone da marca
+  brandSoft: "#352b6c",
+  brandTint: "#292451",
+  brandInk: "#bcb2ff",
+  brandDeep: "#bcb2ff",
+  brandLilac: "#451ea6",
+  brandGlow: "#7240f5",
+  brandGlowEnd: "#451ea6",
+  featured: "#3d2c84",
   featuredTitle: "#ffffff",
-  featuredText: "#bdb7d6",
-  featuredAccent: "#9b86ff",
-  featuredLine: "#352f55",
+  featuredText: "#bcb2ff",
+  featuredAccent: "#ada0ff",
+  featuredLine: "#857ad1", // contorno do painel em destaque — 3:1 contra o próprio painel
+  featuredTrack: "#594f9c", // trilho do cronômetro de descanso dentro do painel
   featuredGhost: "rgba(255,255,255,0.1)",
   success: "#6ed08c",
   successInk: "#b3e6bf",
-  successSoft: "#132819",
-  successStrong: "#008542",
-  warning: "#fdb85b",
+  successSoft: "#122d1a",
+  successStrong: "#008542", // preenchido com texto branco (check, botão)
+  warning: "#fbb961",
   warningInk: "#f7d0a1",
-  warningSoft: "#2f1f0b",
+  warningSoft: "#342208",
+  warningStrong: "#976200",
   info: "#4cc8ee",
   infoInk: "#a0e3fb",
-  infoSoft: "#082731",
+  infoSoft: "#022b37",
   pink: "#f293d0",
   pinkInk: "#fbc5e5",
-  pinkSoft: "#301b28",
-  danger: "#fe968f",
+  pinkSoft: "#361c2c",
+  danger: "#ff958f",
   dangerInk: "#ffc8c3",
-  dangerSoft: "#341b19",
+  dangerSoft: "#3a1c1a",
   dangerStrong: "#b64242",
-  dockSurface: "rgba(26,23,37,0.88)",
-  headerGlow: "#7c62ff",
-  headerGlowOpacity: 0.06,
+  dangerHover: "#963d3b", // pressionado do destrutivo — mesmo degrau que brand → brandHover
+  dockSurface: "rgba(26,26,38,0.9)",
+  headerGlow: "#7240f5",
+  headerGlowOpacity: 0.1,
   headerFadeStart: 0.9,
   headerFadeMiddle: 0.35,
   shadow: "#000000",
-  chartGreen: "#3eb268",
-  chartBlue: "#0ca8cf",
-  chartOrange: "#db7d24",
-  chartPink: "#d56fb2",
+  chartGreen: "#56dc85", // séries escalonadas em luminosidade (daltonismo)
+  chartBlue: "#2ecaf5",
+  chartOrange: "#bf7600",
+  chartPink: "#c64998",
 }
 
-export const gradients = {
-  brand: ["#7c62ff", "#4b32d4"] as const,
-  brandAngle: { start: { x: 0, y: 0 }, end: { x: 1, y: 1 } },
-}
+const brandAngle = { start: { x: 0, y: 0 }, end: { x: 1, y: 1 } } as const
+
+// O degradê começa em brandGlow e termina em brandGlowEnd: as duas pontas passam
+// 4,5:1 com o texto branco, então o rótulo é legível em qualquer ponto do botão.
+const brandGradient = (p: Palette) => ({
+  brand: [p.brandGlow, p.brandGlowEnd] as [string, string],
+  brandAngle,
+})
+
+export const gradients = brandGradient(lightPalette)
 
 type Tone = { dot: string; ink: string; soft: string }
 
@@ -198,25 +219,30 @@ const header = (p: Palette) => ({
   backButton: { background: p.card, border: p.line, icon: p.ink },
 })
 
+// Quatro variantes e nada mais, uma por nível de ênfase. Todas têm as mesmas
+// quatro chaves, então o Button não precisa de caso especial para nenhuma: o que
+// muda de uma para outra é a cor, nunca a estrutura.
+//
+// `glow` (degradê + sombra colorida) e `success` (verde preenchido) saíram. O
+// primeiro era um segundo botão principal com outra pele — duas aparências para o
+// mesmo papel; o segundo pintava de verde uma ação que é só a principal do bloco,
+// e sem `backgroundPressed` não dava retorno ao toque. O degradê da marca
+// continua onde é fundo (`gradients.brand`, em Auth/Tiles), não em controle.
 const button = (p: Palette) => ({
   primary: {
     background: p.brand,
     backgroundPressed: p.brandHover,
     text: "#ffffff",
     border: "transparent",
-    shadow: p.brand,
   },
   outline: { background: p.card, backgroundPressed: p.track, text: p.ink, border: p.line2 },
   ghost: { background: "transparent", backgroundPressed: p.brandTint, text: p.brandText, border: "transparent" },
   destructive: {
     background: p.dangerStrong,
-    backgroundPressed: p.dangerStrong,
+    backgroundPressed: p.dangerHover,
     text: "#ffffff",
     border: "transparent",
   },
-  glow: { gradient: gradients.brand, text: "#ffffff", shadow: p.brandGlow },
-  success: { background: p.successStrong, text: "#ffffff" },
-  disabledOpacity: 0.5,
 })
 
 const input = (p: Palette) => ({
@@ -258,15 +284,15 @@ const statCard = (p: Palette) => ({
   value: p.ink,
   unit: p.muted2,
   sub: p.muted2,
-  spark: { calories: p.brand, protein: p.success, water: p.info, weight: p.pink },
+  spark: { calories: p.brandBar, protein: p.success, water: p.info, weight: p.pink },
 })
 
 const progress = (p: Palette) => ({
   track: p.track,
-  fill: p.brand,
-  macros: { calories: p.brand, protein: p.success, carbs: p.info, fat: p.warning },
-  ring: { track: p.track, water: p.info, default: p.brand, text: p.ink, sub: p.muted2 },
-  restTimer: { track: p.featuredLine, fill: p.featuredAccent, text: p.featuredTitle },
+  fill: p.brandBar,
+  macros: { calories: p.brandBar, protein: p.success, carbs: p.info, fat: p.warning },
+  ring: { track: p.track, water: p.info, default: p.brandBar, text: p.ink, sub: p.muted2 },
+  restTimer: { track: p.featuredTrack, fill: p.featuredAccent, text: p.featuredTitle },
 })
 
 const segmented = (p: Palette) => ({
@@ -305,6 +331,18 @@ const choice = (p: Palette) => ({
   pill: { background: p.card, text: p.ink2, selectedBackground: p.brand, selectedText: "#ffffff" },
 })
 
+// Desativado não é opacidade. Opacidade no botão inteiro compõe o rótulo e o
+// preenchimento sobre o fundo da tela ao mesmo tempo, e o texto branco do botão
+// principal cai para 2,45:1 no claro. Aqui o estado vem da família neutra: o
+// rótulo continua legível (5,2:1 nos dois modos) e quem diz "inerte" é a cor,
+// não a transparência.
+const disabled = (p: Palette) => ({
+  background: p.track,
+  text: p.muted2,
+  border: p.line,
+  icon: p.muted2,
+})
+
 const switchColors = (p: Palette) => ({
   trackOff: p.line2,
   trackOn: p.brand,
@@ -328,7 +366,7 @@ const emptyState = (p: Palette) => ({
 
 const skeleton = (p: Palette) => ({
   base: p.track,
-  highlight: p.line2,
+  highlight: p.shimmer,
 })
 
 const sheet = (p: Palette) => ({
@@ -356,7 +394,7 @@ const notification = (p: Palette) => ({
   title: p.ink,
   text: p.muted2,
   time: p.muted2,
-  unreadDot: p.brand,
+  unreadDot: p.brandBar,
   types: {
     weight: { background: p.pinkSoft, icon: p.pink },
     water: { background: p.infoSoft, icon: p.info },
@@ -365,12 +403,12 @@ const notification = (p: Palette) => ({
 })
 
 const chart = (p: Palette) => ({
-  series: [p.brand, p.chartGreen, p.chartBlue, p.chartOrange, p.chartPink],
+  series: [p.brandBar, p.chartGreen, p.chartBlue, p.chartOrange, p.chartPink],
   grid: p.line,
   axis: p.muted2,
   pointer: p.muted2,
-  area: { stroke: p.brand, fillFrom: p.brand, fillFromOpacity: 0.28, fillToOpacity: 0 },
-  bar: { default: p.brand, goalReached: p.success, goalLine: p.info, goalLabel: p.infoInk },
+  area: { stroke: p.brandBar, fillFrom: p.brandBar, fillFromOpacity: 0.28, fillToOpacity: 0 },
+  bar: { default: p.brandBar, goalReached: p.success, goalLine: p.info, goalLabel: p.infoInk },
   point: { ring: p.card },
   tooltip: { background: p.featured, border: p.featuredLine, title: p.featuredTitle, text: p.featuredText },
 })
@@ -402,7 +440,7 @@ const workout = (p: Palette) => ({
     selectedTag: "rgba(255,255,255,0.85)",
     restBackground: p.track,
     restText: p.muted2,
-    todayDot: p.brand,
+    todayDot: p.brandBar,
   },
   exercise: {
     indexBackground: p.brandTint,
@@ -436,7 +474,7 @@ const workout = (p: Palette) => ({
       background: p.successSoft,
       border: "transparent",
       text: p.successInk,
-      checkBackground: p.success,
+      checkBackground: p.successStrong,
       check: "#ffffff",
     },
     restPanel: {
@@ -446,7 +484,7 @@ const workout = (p: Palette) => ({
       ghostBorder: p.featuredLine,
       ghostBackground: p.featuredGhost,
     },
-    progress: { track: p.track, fill: p.brand },
+    progress: { track: p.track, fill: p.brandBar },
     imagePlaceholder: { stripeA: p.track, stripeB: p.card, labelBackground: p.card, label: p.muted2 },
   },
   setType: {
@@ -487,7 +525,7 @@ const diet = (p: Palette) => ({
     todayDot: p.brand,
   },
   budget: {
-    ring: p.brand,
+    ring: p.brandBar,
     onTarget: p.success,
     over: p.warning,
     label: p.muted2,
@@ -552,7 +590,7 @@ const plan = (p: Palette) => ({
     text: p.featuredText,
     eyebrow: p.featuredAccent,
     check: p.featuredAccent,
-    buttonGradient: gradients.brand,
+    buttonGradient: brandGradient(p).brand,
     buttonText: "#ffffff",
   },
   discount: p.successInk,
@@ -562,7 +600,7 @@ const plan = (p: Palette) => ({
 const status = (p: Palette) => ({
   error: { iconBackground: p.dangerSoft, icon: p.danger },
   notFound: { code: p.brandText },
-  activityIndicator: p.brand,
+  activityIndicator: p.brandBar,
 })
 
 const buildColors = (p: Palette) => ({
@@ -582,6 +620,7 @@ const buildColors = (p: Palette) => ({
   chip: chip(p),
   choice: choice(p),
   switch: switchColors(p),
+  disabled: disabled(p),
   infoNote: infoNote(p),
   emptyState: emptyState(p),
   skeleton: skeleton(p),
@@ -770,14 +809,30 @@ export const motion = {
   toast: 2400,
   easeOut: [0.2, 0.8, 0.2, 1] as const,
   pressedScale: 0.98,
+  // Retorno ao toque dos controles que não trocam de cor ao ser pressionados
+  // (botão de ícone, chip, atalho). Um valor só: antes havia 0,6 / 0,7 / 0,8 / 0,85
+  // / 0,9 espalhados pelos componentes.
+  pressedOpacity: 0.7,
 } as const
 
 export const zIndex = { topbar: 20, dockFade: 25, footer: 30, dockSheet: 38, dock: 40, sheet: 60, toast: 80 } as const
 
-const base = { gradients, fonts, fontSize, typography, radii, spacing, sizes, motion, zIndex }
+const base = { fonts, fontSize, typography, radii, spacing, sizes, motion, zIndex }
 
-export const lightTheme = { scheme: "light" as const, colors: colors.light, shadows: shadows.light, ...base }
-export const darkTheme = { scheme: "dark" as const, colors: colors.dark, shadows: shadows.dark, ...base }
+export const lightTheme = {
+  scheme: "light" as const,
+  colors: colors.light,
+  shadows: shadows.light,
+  gradients: brandGradient(lightPalette),
+  ...base,
+}
+export const darkTheme = {
+  scheme: "dark" as const,
+  colors: colors.dark,
+  shadows: shadows.dark,
+  gradients: brandGradient(darkPalette),
+  ...base,
+}
 
 export type Theme = typeof lightTheme | typeof darkTheme
 export type Scheme = Theme["scheme"]
