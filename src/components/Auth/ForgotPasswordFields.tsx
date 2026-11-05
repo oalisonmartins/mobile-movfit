@@ -1,7 +1,7 @@
 import { Mail } from "lucide-react-native"
 import { Control } from "react-hook-form"
 import { ForgotPasswordSchema } from "@/schemas/auth"
-import { ControlledInput } from "../Input/ControlledInput"
+import { ControlledInput } from "../Input"
 
 type Props = {
   control: Control<ForgotPasswordSchema>

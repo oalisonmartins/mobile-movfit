@@ -17,6 +17,7 @@ const ForgotPasswordScreen = () => {
 
   const { control, handleSubmit, getValues } = useForm<ForgotPasswordSchema>({
     resolver: zodResolver(forgotPasswordSchema),
+    reValidateMode: "onChange",
     mode: "onSubmit",
     defaultValues: {
       email: "",

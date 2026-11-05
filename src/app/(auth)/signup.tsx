@@ -15,6 +15,7 @@ const SignupScreen = () => {
 
   const { control, watch, handleSubmit, setFocus } = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
+    reValidateMode: "onChange",
     mode: "onSubmit",
     defaultValues: {
       name: "",

@@ -15,6 +15,7 @@ const SigninScreen = () => {
 
   const { control, handleSubmit, setFocus } = useForm<SigninSchema>({
     resolver: zodResolver(signinSchema),
+    reValidateMode: "onChange",
     mode: "onSubmit",
     defaultValues: {
       email: "",
