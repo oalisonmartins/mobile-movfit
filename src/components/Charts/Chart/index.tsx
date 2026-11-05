@@ -3,6 +3,7 @@ import { Bars } from "./Bars"
 import { Cursor } from "./Cursor"
 import { GoalLine } from "./GoalLine"
 import { Grid } from "./Grid"
+import { GroupedBars } from "./GroupedBars"
 import { Line } from "./Line"
 import { Marker } from "./Marker"
 import { Plot } from "./Plot"
@@ -19,6 +20,7 @@ export const Chart = {
   Line,
   Marker,
   Bars,
+  GroupedBars,
   GoalLine,
   Cursor,
   Tooltip,
