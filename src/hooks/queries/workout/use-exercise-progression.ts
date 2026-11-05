@@ -6,6 +6,7 @@ import { keys } from "@/lib/query/keys"
 import type { ExerciseProgression } from "@/types/progression"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
 import { toApiError } from "@/utils/to-api-error"
+import { toHistoryKey } from "@/utils/workouts/to-history-key"
 
 interface ApiResponse {
   progression: ExerciseProgression
@@ -16,9 +17,6 @@ interface UseExerciseProgressionInput {
   history: WorkoutSessionExercise[]
   workingTypeIds: string[]
 }
-
-const toHistoryKey = (history: WorkoutSessionExercise[]) =>
-  history.map(item => item.sets.map(workoutSet => `${workoutSet.weightInKg}x${workoutSet.reps}`).join(",")).join("|")
 
 export const useExerciseProgression = ({ exercise, history, workingTypeIds }: UseExerciseProgressionInput) => {
   return useQuery({
