@@ -2,8 +2,8 @@ import { addDays, subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
 import { AppTopbar } from "@/components/AppTopbar"
+import { MeasurementComparison } from "@/components/body-measurement/MeasurementComparison"
 import { MeasurementInsight } from "@/components/body-measurement/MeasurementInsight"
-import { MeasurementTrend } from "@/components/body-measurement/MeasurementTrend"
 import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMeasurementForm"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
 import { HistoryHint } from "@/components/HistoryHint"
@@ -17,7 +17,7 @@ import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import {
   CHART_MIN_RECORDS,
   MEASUREMENT_COMPARISON_LIMIT,
-  MEASUREMENT_TREND_MAX_BARS,
+  MEASUREMENT_COMPARISON_MAX_GROUPS,
 } from "@/constants/progress-history"
 import { useTheme } from "@/contexts/theme"
 import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
@@ -105,28 +105,33 @@ export default function BodyMeasurementScreen() {
 
   const hasChart = labels.length >= CHART_MIN_RECORDS
 
-  const trends = sites.map(site => {
+  const comparedDays = labels.slice(-MEASUREMENT_COMPARISON_MAX_GROUPS)
+  const comparedDates = comparedDays.map(day => formatApiDate(day, CHART_DATE_FORMAT))
+  const isTruncated = labels.length > comparedDays.length
+
+  const comparisonSeries = sites.map(site => {
     const valuesByDay = new Map(site.history.map(history => [history.date.slice(0, 10), history.valueInCm]))
-    const days = [...valuesByDay.keys()].sort().slice(-MEASUREMENT_TREND_MAX_BARS)
-    const values = days.map(day => valuesByDay.get(day) ?? 0)
-    const difference = values.length > 1 ? Number((values[values.length - 1] - values[0]).toFixed(1)) : null
+    const valuesInCm = comparedDays.map(day => valuesByDay.get(day) ?? null)
+    const baseline = valuesInCm.find(value => value !== null) ?? null
 
     return {
       site: site.site,
       label: BODY_MEASUREMENT_SITE_LABELS[site.site],
       color: seriesColors[slotOf(site.site)],
-      dates: days.map(day => formatApiDate(day, CHART_DATE_FORMAT)),
-      values,
-      difference,
-      isTruncated: valuesByDay.size > days.length,
+      valuesInCm,
+      variationsInCm: valuesInCm.map(value =>
+        value === null || baseline === null ? null : Number((value - baseline).toFixed(1)),
+      ),
     }
   })
 
   const insight = describeMeasurementProgress({
     goal: profile.data?.goal,
-    changes: trends.flatMap(trend =>
-      trend.difference === null ? [] : [{ site: trend.site, difference: trend.difference }],
-    ),
+    changes: comparisonSeries.flatMap(item => {
+      const difference = item.variationsInCm.filter(variation => variation !== null).at(-1)
+
+      return difference === undefined || difference === 0 ? [] : [{ site: item.site, difference }]
+    }),
   })
 
   const getNextMeasurementHint = () => {
@@ -144,7 +149,7 @@ export default function BodyMeasurementScreen() {
       {header}
 
       <Panel.Root>
-        <Panel.Header title="Evolução" />
+        <Panel.Header title="Evolução" description="Quanto cada músculo mudou, em cm" />
         <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
 
         {selected.length === 0 ? (
@@ -179,26 +184,17 @@ export default function BodyMeasurementScreen() {
         ) : (
           <>
             {insight ? <MeasurementInsight message={insight.message} hasProgress={insight.hasProgress} /> : null}
-            {trends.map((trend, index) => (
-              <MeasurementTrend.Root
-                key={`${trend.site}-${period}`}
-                isFirst={index === 0}
-                label={trend.label}
-                color={trend.color}
-                dates={trend.dates}
-                values={trend.values}
-              >
-                <MeasurementTrend.Header
-                  getTone={difference =>
-                    getDeltaTone({ goal: profile.data?.goal, difference, kind: "measurement", site: trend.site })
-                  }
-                />
-                <MeasurementTrend.Bars />
-              </MeasurementTrend.Root>
-            ))}
-            {trends.some(trend => trend.isTruncated) ? (
+            <MeasurementComparison.Root key={period} dates={comparedDates} series={comparisonSeries}>
+              <MeasurementComparison.Bars />
+              <MeasurementComparison.Legend
+                getTone={({ site, difference }) =>
+                  getDeltaTone({ goal: profile.data?.goal, difference, kind: "measurement", site })
+                }
+              />
+            </MeasurementComparison.Root>
+            {isTruncated ? (
               <Text variant="caption" tone="muted">
-                {`Mostrando as últimas ${MEASUREMENT_TREND_MAX_BARS} medições de cada músculo.`}
+                {`Comparando as últimas ${MEASUREMENT_COMPARISON_MAX_GROUPS} medições do período.`}
               </Text>
             ) : null}
           </>
