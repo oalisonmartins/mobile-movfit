@@ -1,19 +1,8 @@
 import { useQuery } from "@tanstack/react-query"
+import { NutritionProgressKey } from "@/enums/nutrition"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
 import { toApiError } from "@/utils/to-api-error"
-
-export const NUTRITION_PROGRESS_KEYS = [
-  "calories",
-  "proteins",
-  "carbohydrates",
-  "fats",
-  "fibers",
-  "added_sugars",
-  "total_sugars",
-] as const
-
-export type NutritionProgressKey = (typeof NUTRITION_PROGRESS_KEYS)[number]
 
 export interface NutritionProgressItem {
   key: NutritionProgressKey
@@ -45,8 +34,4 @@ export const useNutritionProgress = (date: string) => {
       }
     },
   })
-}
-
-export const pickProgress = (items: NutritionProgressItem[] | undefined, key: NutritionProgressKey) => {
-  return items?.find(item => item.key === key)
 }

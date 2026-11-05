@@ -1,7 +1,7 @@
 import { View } from "react-native"
 import { MACRO_KEYS, MACRO_LABELS, type MacroKey } from "@/constants/nutrients"
 import { useTheme } from "@/contexts/theme"
-import { pickProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { usePlanTotals } from "./context"
 import { Row } from "./Row"
 
