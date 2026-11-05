@@ -1,34 +1,30 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link } from "expo-router"
-import { Mail } from "lucide-react-native"
-import { Controller, useForm } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import { toast } from "sonner-native"
-import type { z } from "zod"
 import { Auth } from "@/components/Auth"
 import { Button } from "@/components/Button"
-import { Input, PasswordInput } from "@/components/Input"
 import { Text } from "@/components/Text"
 import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
-import { signinSchema } from "@/schemas/auth"
+import { SigninSchema, signinSchema } from "@/schemas/auth"
 
-type FormValues = z.input<typeof signinSchema>
-
-export default function SigninScreen() {
+const SigninScreen = () => {
   const { spacing } = useTheme()
   const { signin, isLoading } = useAuth()
 
-  const { control, handleSubmit, setFocus } = useForm<FormValues>({
+  const { control, handleSubmit, setFocus } = useForm<SigninSchema>({
     resolver: zodResolver(signinSchema),
+    mode: "onSubmit",
     defaultValues: {
       email: "",
       password: "",
     },
   })
 
-  const onSubmit = async (values: FormValues) => {
+  const onSubmit = async (data: SigninSchema) => {
     try {
-      await signin(values)
+      await signin(data)
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Algo deu errado. Tente novamente.")
     }
@@ -40,52 +36,9 @@ export default function SigninScreen() {
 
       <Auth.Panel>
         <Auth.Form>
-          <Controller
-            name="email"
-            control={control}
-            render={({ field, fieldState }) => (
-              <Input
-                label="E-mail"
-                icon={Mail}
-                placeholder="voce@email.com"
-                autoCapitalize="none"
-                autoComplete="email"
-                keyboardType="email-address"
-                textContentType="emailAddress"
-                enterKeyHint="next"
-                error={fieldState.error?.message}
-                ref={field.ref}
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                aria-disabled={field.disabled}
-                onSubmitEditing={() => setFocus("password")}
-              />
-            )}
-          />
+          <Auth.SigninControllers control={control} setFocus={setFocus} />
 
-          <Controller
-            name="password"
-            control={control}
-            render={({ field, fieldState }) => (
-              <PasswordInput
-                label="Senha"
-                placeholder="Sua senha"
-                autoComplete="current-password"
-                textContentType="password"
-                enterKeyHint="go"
-                error={fieldState.error?.message}
-                ref={field.ref}
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                aria-disabled={field.disabled}
-                onSubmitEditing={() => handleSubmit(onSubmit)()}
-              />
-            )}
-          />
-
-          <Link href="/forgot-password" asChild>
+          <Link href="/(auth)/forgot-password" asChild>
             <Text
               variant="label"
               tone="brand"
@@ -96,17 +49,13 @@ export default function SigninScreen() {
             </Text>
           </Link>
 
-          <Button
-            label={isLoading ? "Entrando…" : "Entrar"}
-            onPress={handleSubmit(onSubmit)}
-            loading={isLoading}
-            size="lg"
-            fullWidth
-          />
+          <Button label="Entrar" size="lg" fullWidth loading={isLoading} onPress={handleSubmit(onSubmit)} />
         </Auth.Form>
 
-        <Auth.SwitchLink label="Ainda não tem conta?" action="Criar conta" href="/signup" />
+        <Auth.SwitchLink label="Ainda não tem conta?" action="Criar conta" href="/(auth)/signup" />
       </Auth.Panel>
     </Auth.Root>
   )
 }
+
+export default SigninScreen

@@ -15,3 +15,11 @@ export const signupSchema = z.object({
   email: z.email("Informe um e-mail válido"),
   password: strongPassword,
 })
+
+export const forgotPasswordSchema = z.object({
+  email: z.email("Informe um e-mail válido"),
+})
+
+export type SigninSchema = z.infer<typeof signinSchema>
+export type SignupSchema = z.infer<typeof signupSchema>
+export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>

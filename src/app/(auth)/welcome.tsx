@@ -7,9 +7,12 @@ import { Logo } from "@/components/Logo"
 import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 
-export default function WelcomeScreen() {
+const WelcomeScreen = () => {
   const { colors, sizes, spacing } = useTheme()
   const insets = useSafeAreaInsets()
+
+  const goToSignup = () => router.push("/(auth)/signup")
+  const goToSignin = () => router.push("/(auth)/signin")
 
   return (
     <View style={[styles.container, { backgroundColor: colors.surface.background }]}>
@@ -39,8 +42,8 @@ export default function WelcomeScreen() {
         </View>
 
         <View style={{ gap: spacing[2] }}>
-          <Button label="Começar" size="lg" fullWidth onPress={() => router.push("/signup")} />
-          <Button label="Já tenho conta" variant="ghost" size="lg" fullWidth onPress={() => router.push("/signin")} />
+          <Button label="Entrar" size="lg" fullWidth onPress={goToSignin} />
+          <Button label="Não tenho conta" variant="ghost" size="lg" fullWidth onPress={goToSignup} />
         </View>
       </ScrollView>
     </View>
@@ -57,3 +60,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 })
+
+export default WelcomeScreen

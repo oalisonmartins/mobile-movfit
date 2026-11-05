@@ -3,13 +3,14 @@ import { SplashScreen, Stack } from "expo-router"
 import { StatusBar } from "expo-status-bar"
 import { useEffect, useMemo } from "react"
 import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
-import { isIncompleteOnboarding, useAuth } from "@/contexts/auth"
+import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
 import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
 import { useSession } from "@/stores/session"
+import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
 import { ErrorIndicator } from "../ErrorIndicator"
 import { LoadingIndicator } from "../LoadingIndicator"
 
@@ -23,7 +24,7 @@ export const RootStack = () => {
   const onboardingStatus = useOnboardingStatus(tokens !== null)
 
   const isSignedIn = tokens !== null
-  const isOnboardingIncomplete = me.isError && isIncompleteOnboarding(me.error)
+  const isOnboardingIncomplete = me.isError && isIncompleteOnboardingError(me.error)
   const isAuthenticated = isSignedIn && (me.isSuccess || isOnboardingIncomplete)
   const onboarded = !!me.data?.hasCompletedOnboarding
   const isLoading = isRestoring || (isSignedIn && me.isPending)

@@ -9,7 +9,7 @@ import {
   COMPACT_TILES_SIZE,
   HERO_TILES,
   HERO_TILES_SIZE,
-} from "@/constants/auth-tiles"
+} from "@/constants/auth/tiles"
 import { useTheme } from "@/contexts/theme"
 import { withAlpha } from "@/utils/colors/with-alpha"
 import { Text } from "../Text"

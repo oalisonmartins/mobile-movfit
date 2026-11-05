@@ -1,28 +1,29 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { createContext, ReactNode, use, useEffect, useState } from "react"
-import { ApiError } from "@/api/errors"
+import { authTokensKeys } from "@/constants/auth/tokens-keys"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { publicApi } from "@/lib/axios/public-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
 import { Tokens, useSession } from "@/stores/session"
 import { User } from "@/types/user"
+import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
 import { toApiError } from "@/utils/to-api-error"
 
 interface MeApiResponse {
   user: User
 }
 
-type SigninInput = {
+interface SigninInput {
   email: string
   password: string
 }
 
-type SignupInput = SigninInput & {
+interface SignupInput extends SigninInput {
   name: string
 }
 
-type AuthContextData = {
+interface ContextData {
   signup: (input: SignupInput) => Promise<void>
   signin: (input: SigninInput) => Promise<void>
   signout: () => Promise<void>
@@ -30,22 +31,18 @@ type AuthContextData = {
   isRestoring: boolean
 }
 
-export const AuthContext = createContext<AuthContextData>({} as AuthContextData)
+export const AuthContext = createContext<ContextData>({} as ContextData)
 
-type AuthProviderProps = {
+interface ProviderProps {
   children: ReactNode
 }
 
-export const isIncompleteOnboarding = (error: unknown) => {
-  return error instanceof ApiError && error.code === "INCOMPLETE_ONBOARDING"
-}
-
-export const AuthProvider = ({ children }: AuthProviderProps) => {
+export const AuthProvider = ({ children }: ProviderProps) => {
   const [isRestoring, setIsRestoring] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
-    const restore = async () => {
+    const restoreSession = async () => {
       const { tokens, clearSession } = useSession.getState()
 
       try {
@@ -57,28 +54,27 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           queryClient.setQueryData(keys.users.me(), me)
         }
       } catch (err) {
-        if (!isIncompleteOnboarding(toApiError(err))) {
-          clearSession()
-        }
+        if (!isIncompleteOnboardingError(toApiError(err))) clearSession()
       } finally {
         setIsRestoring(false)
       }
     }
 
     if (useSession.persist.hasHydrated()) {
-      restore()
+      restoreSession()
     } else {
-      return useSession.persist.onFinishHydration(restore)
+      return useSession.persist.onFinishHydration(restoreSession)
     }
   }, [])
 
   const startSession = async (tokens: Tokens) => {
     await Promise.all([
-      AsyncStorage.setItem("@movfit:accessToken", tokens.accessToken),
-      AsyncStorage.setItem("@movfit:refreshToken", tokens.refreshToken),
+      AsyncStorage.setItem(authTokensKeys.accessToken, tokens.accessToken),
+      AsyncStorage.setItem(authTokensKeys.refreshToken, tokens.refreshToken),
     ])
 
     try {
+      // Ao iniciar a sessão, protectedApi não pode ser usada pois useSession ainda não possui nenhum dado de sessão.
       const {
         data: { user: me },
       } = await publicApi.get<MeApiResponse>("/users/me", {
@@ -90,9 +86,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch (err) {
       const error = toApiError(err)
 
-      if (!isIncompleteOnboarding(error)) {
-        throw error
-      }
+      if (!isIncompleteOnboardingError(error)) throw error
 
       useSession.getState().setTokens(tokens)
     }
@@ -111,6 +105,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       await startSession(tokens)
     } catch (err) {
       useSession.getState().clearSession()
+
       throw toApiError(err)
     } finally {
       setIsLoading(false)
@@ -129,6 +124,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       await startSession(tokens)
     } catch (err) {
       useSession.getState().clearSession()
+
       throw toApiError(err)
     } finally {
       setIsLoading(false)
@@ -144,11 +140,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch {
     } finally {
       await Promise.all([
-        AsyncStorage.removeItem("@movfit:accessToken"),
-        AsyncStorage.removeItem("@movfit:refreshToken"),
+        AsyncStorage.removeItem(authTokensKeys.accessToken),
+        AsyncStorage.removeItem(authTokensKeys.refreshToken),
       ])
+
       useSession.getState().clearSession()
       queryClient.clear()
+
       setIsLoading(false)
     }
   }

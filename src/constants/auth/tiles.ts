@@ -1,5 +1,5 @@
 import { Dumbbell, GlassWater, type LucideIcon, Salad, Scale } from "lucide-react-native"
-import type { ToneName } from "./theme"
+import type { ToneName } from "../theme"
 
 export interface AuthTile {
   key: string

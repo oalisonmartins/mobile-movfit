@@ -1,36 +1,36 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { router } from "expo-router"
-import { Mail } from "lucide-react-native"
 import { useState } from "react"
-import { Controller, useForm } from "react-hook-form"
+import { useForm } from "react-hook-form"
 import { toast } from "sonner-native"
-import { z } from "zod"
 import { Auth } from "@/components/Auth"
 import { Button } from "@/components/Button"
 import { InfoNote } from "@/components/Feedback"
-import { Input } from "@/components/Input"
 import { Text } from "@/components/Text"
 import { useForgotPassword } from "@/hooks/mutations/auth/use-forgot-password"
-
-const schema = z.object({ email: z.email("Informe um e-mail válido") })
-type Schema = z.infer<typeof schema>
+import { ForgotPasswordSchema, forgotPasswordSchema } from "@/schemas/auth"
 
 const ForgotPasswordScreen = () => {
   const [sentEmail, setSentEmail] = useState<string | null>(null)
+
   const { mutateAsync: forgotPassword, isPending } = useForgotPassword()
 
-  const { control, handleSubmit, getValues } = useForm<Schema>({
-    resolver: zodResolver(schema),
+  const { control, handleSubmit, getValues } = useForm<ForgotPasswordSchema>({
+    resolver: zodResolver(forgotPasswordSchema),
     reValidateMode: "onSubmit",
     defaultValues: {
       email: "",
     },
   })
 
-  const sendLink = async ({ email }: Schema) => {
+  const sendLink = async (data: ForgotPasswordSchema) => {
     try {
-      await forgotPassword({ email })
-      setSentEmail(email)
+      await forgotPassword({
+        email: data.email,
+      })
+
+      setSentEmail(data.email)
+
       return true
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Algo deu errado. Tente novamente.")
@@ -39,18 +39,15 @@ const ForgotPasswordScreen = () => {
   }
 
   const resendLink = async () => {
-    const isSent = await sendLink({ email: getValues("email") })
+    const isSent = await sendLink({
+      email: getValues("email"),
+    })
 
-    if (isSent) {
-      toast.success("Enviamos o link novamente")
-    }
+    if (isSent) toast.success("Enviamos o link novamente")
   }
 
-  const goToSignin = () => {
-    if (router.canGoBack()) {
-      router.back()
-      return
-    }
+  const backToSignin = () => {
+    if (router.canGoBack()) return router.back()
 
     router.replace("/signin")
   }
@@ -65,14 +62,15 @@ const ForgotPasswordScreen = () => {
 
         <Auth.Panel>
           <Auth.Form>
-            <Button label="Voltar para o login" onPress={goToSignin} size="lg" fullWidth />
+            <Button label="Voltar para o login" size="lg" fullWidth onPress={backToSignin} />
+
             <Button
               label="Reenviar link"
               variant="ghost"
-              onPress={resendLink}
-              loading={isPending}
               size="lg"
               fullWidth
+              onPress={resendLink}
+              loading={isPending}
             />
           </Auth.Form>
 
@@ -93,36 +91,14 @@ const ForgotPasswordScreen = () => {
 
       <Auth.Panel>
         <Auth.Form>
-          <Controller
-            control={control}
-            name="email"
-            render={({ field, fieldState }) => (
-              <Input
-                label="E-mail"
-                icon={Mail}
-                placeholder="voce@email.com"
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                textContentType="emailAddress"
-                enterKeyHint="send"
-                ref={field.ref}
-                aria-disabled={field.disabled}
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                onSubmitEditing={() => handleSubmit(sendLink)()}
-                error={fieldState.error?.message}
-              />
-            )}
-          />
+          <Auth.ForgotPasswordControllers control={control} />
 
           <InfoNote tone="warning">A recuperação de senha ainda está em desenvolvimento.</InfoNote>
 
-          <Button label="Enviar link" onPress={handleSubmit(sendLink)} loading={isPending} size="lg" fullWidth />
+          <Button label="Enviar link" size="lg" fullWidth loading={isPending} onPress={handleSubmit(sendLink)} />
         </Auth.Form>
 
-        <Auth.SwitchLink label="Lembrou a senha?" action="Entrar" href="/signin" />
+        <Auth.SwitchLink label="Lembrou a senha?" action="Entrar" href="/(auth)/signin" />
       </Auth.Panel>
     </Auth.Root>
   )
