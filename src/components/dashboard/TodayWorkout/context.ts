@@ -4,6 +4,7 @@ import type { WorkoutDay, WorkoutPlan } from "@/types/workout"
 
 interface TodayWorkoutContextValue {
   plan: WorkoutPlan
+  workoutDays: WorkoutDay[]
   today: WeekDay
   workoutDay: WorkoutDay | undefined
   isRestDay: boolean

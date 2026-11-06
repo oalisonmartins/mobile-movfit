@@ -1,9 +1,10 @@
 import { useMutation } from "@tanstack/react-query"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/workout"
-import type { WorkoutPlan } from "@/types/workout"
+import type { SerializedWorkoutPlan } from "@/types/workout"
 import type { UpdateWorkoutPlanInput } from "@/types/workout-plan-input"
 import { toApiError } from "@/utils/to-api-error"
+import { parseWorkoutPlan } from "@/utils/workouts/parse-workout-plan"
 
 interface UpdateWorkoutPlanParams {
   workoutPlanId: string
@@ -11,7 +12,7 @@ interface UpdateWorkoutPlanParams {
 }
 
 interface ApiResponse {
-  workoutPlan: WorkoutPlan
+  workoutPlan: SerializedWorkoutPlan
 }
 
 export const useUpdateWorkoutPlan = () => {
@@ -20,9 +21,9 @@ export const useUpdateWorkoutPlan = () => {
       try {
         const {
           data: { workoutPlan: updatedWorkoutPlan },
-        } = await protectedApi.put<ApiResponse>(`/workouts/plans/${workoutPlanId}`, workoutPlan)
+        } = await protectedApi.put<ApiResponse>(`/workouts/plans/me/${workoutPlanId}`, workoutPlan)
 
-        return updatedWorkoutPlan
+        return parseWorkoutPlan(updatedWorkoutPlan)
       } catch (error) {
         throw toApiError(error)
       }

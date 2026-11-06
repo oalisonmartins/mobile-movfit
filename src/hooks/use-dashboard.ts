@@ -1,5 +1,6 @@
 import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { getLast30DaysRange } from "@/utils/dates/get-last-30-days-range"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
@@ -17,11 +18,13 @@ export const useDashboard = () => {
 
   const weight = useWeightEvolution(month.start, month.end)
   const plan = useActiveWorkoutPlan()
+  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const addWater = useCreateHydrationEntry()
 
-  const queries = [nutrition, water, weight, plan]
+  const queries = [nutrition, water, weight, plan, planDays]
 
-  const isPending = queries.some(query => query.isPending)
+  // `planDays` fica desabilitada até o plano ativo chegar, e uma query desabilitada permanece `isPending`.
+  const isPending = queries.some(query => query.isLoading)
   const isError = queries.find(query => query.isError)
   const isRefetching = queries.some(query => query.isRefetching)
 
@@ -42,6 +45,7 @@ export const useDashboard = () => {
       water,
       weight,
       plan,
+      planDays,
     },
   }
 }

@@ -2,6 +2,7 @@ import { WEEK_DAYS } from "@/enums/workout"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
@@ -31,6 +32,7 @@ export const useDailyProgress = (): DailyProgress => {
   const nutrition = useNutritionProgress(today)
   const hydration = useHydrationProgress(today)
   const plan = useActiveWorkoutPlan()
+  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const streak = useWorkoutStreak()
 
   const goals: DailyGoal[] = []
@@ -52,7 +54,7 @@ export const useDailyProgress = (): DailyProgress => {
     goals.push({ progress: clampProgress(waterProgress), isReached: waterProgress >= 1 })
   }
 
-  const todayWorkoutDay = findWorkoutDay(plan.data, todayWeekDay)
+  const todayWorkoutDay = findWorkoutDay(planDays.data, todayWeekDay)
 
   if (todayWorkoutDay && !todayWorkoutDay.isRest) {
     const hasTrainedToday = streak.week[WEEK_DAYS.indexOf(todayWeekDay)] ?? false

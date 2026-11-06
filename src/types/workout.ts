@@ -48,28 +48,16 @@ export interface WorkoutDay {
   exercises: WorkoutExercise[]
 }
 
+/** O plano não carrega os dias: eles vêm de `GET /workouts/plans/me/:workoutPlanId/days`. */
 export interface WorkoutPlan {
   id: string
   name: string
   goal: Goal
-  workoutDays: WorkoutDay[]
+  isActive: boolean
+  createdAt: Date
 }
 
-// TODO: backend ainda não retorna isActive e createdAt no WorkoutPlanPresenter (os campos existem no schema Prisma)
-export interface WorkoutPlanDetail extends WorkoutPlan {
-  isActive: boolean
-  createdAt: string
-}
-
-// TODO: contrato proposto para GET /workouts/plans/me, que ainda não existe no backend
-export interface WorkoutPlanSummary {
-  id: string
-  name: string
-  goal: Goal
-  isActive: boolean
-  createdAt: string
-  trainingDaysCount: number
-}
+export type SerializedWorkoutPlan = Omit<WorkoutPlan, "createdAt"> & { createdAt: string }
 
 // TODO: não há endpoint de histórico/streak de treinos no backend (dados locais em stores/workout.ts)
 export interface WorkoutStreak {

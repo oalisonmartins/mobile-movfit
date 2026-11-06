@@ -7,14 +7,14 @@ import { BackHeader } from "@/components/Layout"
 import { Settings } from "@/components/Settings"
 import { useTheme } from "@/contexts/theme"
 import { useWorkoutPlans } from "@/hooks/queries/workout/use-workout-plans"
-import type { WorkoutPlanSummary } from "@/types/workout"
+import type { WorkoutPlan } from "@/types/workout"
 import { describePlanSummary } from "@/utils/workouts/describe-plan-summary"
 
 const openPlan = (workoutPlanId: string) =>
   router.navigate({ pathname: "/workout/plans/[id]", params: { id: workoutPlanId } })
 
-const sortByNewest = (plans: WorkoutPlanSummary[]) =>
-  plans.slice().sort((first, second) => second.createdAt.localeCompare(first.createdAt))
+const sortByNewest = (plans: WorkoutPlan[]) =>
+  plans.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
 
 export default function WorkoutPlansScreen() {
   const { colors, sizes } = useTheme()

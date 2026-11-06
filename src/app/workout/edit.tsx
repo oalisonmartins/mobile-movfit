@@ -7,9 +7,10 @@ import { PlanEditor } from "@/components/workout/PlanEditor"
 import { useTheme } from "@/contexts/theme"
 import { useUpdateWorkoutPlan } from "@/hooks/mutations/workout/use-update-workout-plan"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
-import type { WorkoutPlan } from "@/types/workout"
+import type { WorkoutDay, WorkoutPlan } from "@/types/workout"
 import type { WorkoutPlanSubmission } from "@/types/workout-plan-input"
 import { buildUpdateWorkoutPlanInput } from "@/utils/workouts/build-update-workout-plan-input"
 import { createDayDraftsFromPlan } from "@/utils/workouts/create-day-drafts-from-plan"
@@ -20,12 +21,20 @@ export default function EditWorkoutScreen() {
   const { colors, sizes } = useTheme()
   const preference = useWorkoutPreference()
   const plan = useActiveWorkoutPlan()
+  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const updatePlan = useUpdateWorkoutPlan()
   const workoutSetTypes = useWorkoutSetTypes()
 
-  const saveWorkoutPlan = (workoutPlan: WorkoutPlan, { input, days }: WorkoutPlanSubmission) => {
+  const saveWorkoutPlan = (
+    workoutPlan: WorkoutPlan,
+    planWorkoutDays: WorkoutDay[],
+    { input, days }: WorkoutPlanSubmission,
+  ) => {
     updatePlan.mutate(
-      { workoutPlanId: workoutPlan.id, workoutPlan: buildUpdateWorkoutPlanInput({ plan: workoutPlan, input, days }) },
+      {
+        workoutPlanId: workoutPlan.id,
+        workoutPlan: buildUpdateWorkoutPlanInput({ planWorkoutDays, input, days }),
+      },
       {
         onSuccess: () => {
           toast.success("Plano de treino atualizado")
@@ -39,18 +48,21 @@ export default function EditWorkoutScreen() {
   if (
     workoutSetTypes.isPending ||
     preference.isPending ||
-    plan.isPending ||
+    plan.isLoading ||
+    planDays.isLoading ||
     preference.isError ||
     plan.isError ||
-    !plan.data
+    planDays.isError ||
+    !plan.data ||
+    !planDays.data
   ) {
-    const error = preference.error ?? plan.error
+    const error = preference.error ?? plan.error ?? planDays.error
 
     return (
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title={SCREEN_TITLE} onBack={() => router.back()} />
         <View style={{ padding: sizes.screen.paddingX }}>
-          {workoutSetTypes.isPending || preference.isPending || plan.isPending ? (
+          {workoutSetTypes.isPending || preference.isPending || plan.isLoading || planDays.isLoading ? (
             <ScreenSkeleton />
           ) : (
             <ErrorState
@@ -58,6 +70,7 @@ export default function EditWorkoutScreen() {
               onRetry={() => {
                 preference.refetch()
                 plan.refetch()
+                planDays.refetch()
               }}
             />
           )}
@@ -67,17 +80,18 @@ export default function EditWorkoutScreen() {
   }
 
   const activePlan = plan.data
+  const activePlanDays = planDays.data
 
   return (
     <PlanEditor
       title={SCREEN_TITLE}
       initialName={activePlan.name}
-      initialDays={createDayDraftsFromPlan(activePlan, workoutSetTypes.data ?? [])}
+      initialDays={createDayDraftsFromPlan(activePlanDays, workoutSetTypes.data ?? [])}
       preference={preference.data}
       submitLabel="Salvar alterações"
       isSubmitting={updatePlan.isPending}
       onCancel={() => router.back()}
-      onSubmit={submission => saveWorkoutPlan(activePlan, submission)}
+      onSubmit={submission => saveWorkoutPlan(activePlan, activePlanDays, submission)}
     />
   )
 }

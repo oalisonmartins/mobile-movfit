@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
-import type { WorkoutPlanDetail } from "@/types/workout"
+import type { SerializedWorkoutPlan } from "@/types/workout"
 import { toApiError } from "@/utils/to-api-error"
+import { parseWorkoutPlan } from "@/utils/workouts/parse-workout-plan"
 
 interface ApiResponse {
-  workoutPlan: WorkoutPlanDetail
+  workoutPlan: SerializedWorkoutPlan
 }
 
 export const useWorkoutPlan = (workoutPlanId: string) => {
@@ -14,12 +15,11 @@ export const useWorkoutPlan = (workoutPlanId: string) => {
     enabled: workoutPlanId.length > 0,
     queryFn: async () => {
       try {
-        // TODO: endpoint GET /workouts/plans/:id ainda não existe no backend
         const {
           data: { workoutPlan },
-        } = await protectedApi.get<ApiResponse>(`/workouts/plans/${workoutPlanId}`)
+        } = await protectedApi.get<ApiResponse>(`/workouts/plans/me/${workoutPlanId}`)
 
-        return workoutPlan
+        return parseWorkoutPlan(workoutPlan)
       } catch (error) {
         throw toApiError(error)
       }

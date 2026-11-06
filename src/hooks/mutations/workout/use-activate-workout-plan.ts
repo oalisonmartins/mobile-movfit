@@ -7,8 +7,7 @@ export const useActivateWorkoutPlan = () => {
   return useMutation({
     mutationFn: async (workoutPlanId: string) => {
       try {
-        // TODO: endpoint PATCH /workouts/plans/:id/activate ainda não existe no backend (desativa o plano atual)
-        await protectedApi.patch<void>(`/workouts/plans/${workoutPlanId}/activate`)
+        await protectedApi.patch<void>(`/workouts/plans/me/${workoutPlanId}/activate`)
       } catch (error) {
         throw toApiError(error)
       }

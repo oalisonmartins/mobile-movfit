@@ -54,12 +54,12 @@ export default function DashboardScreen() {
   const summary = queries.weight.data?.summary
 
   const completedWorkoutsThisWeek = streak.week.filter(Boolean).length
-  const plannedWorkoutsPerWeek = queries.plan.data?.workoutDays.filter(workoutDay => !workoutDay.isRest).length ?? 0
+  const plannedWorkoutsPerWeek = queries.planDays.data?.filter(workoutDay => !workoutDay.isRest).length ?? 0
 
   return (
     <Screen header={<AppTopbar showGreeting />} onRefresh={refetchAll} refreshing={isRefetching}>
       {queries.plan.data && (
-        <TodayWorkout.Root plan={queries.plan.data}>
+        <TodayWorkout.Root plan={queries.plan.data} workoutDays={queries.planDays.data ?? []}>
           <TodayWorkout.Header />
           <TodayWorkout.Summary />
           <TodayWorkout.StartButton />

@@ -15,6 +15,7 @@ import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS } from "@/enums/workout"
 import { useActivateWorkoutPlan } from "@/hooks/mutations/workout/use-activate-workout-plan"
 import { useWorkoutPlan } from "@/hooks/queries/workout/use-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 
@@ -23,6 +24,7 @@ export default function WorkoutPlanDetailScreen() {
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
   const plan = useWorkoutPlan(id ?? "")
+  const planDays = useWorkoutPlanDays(id ?? "")
   const activatePlan = useActivateWorkoutPlan()
   const [isActivateOpen, setIsActivateOpen] = useState(false)
 
@@ -37,15 +39,21 @@ export default function WorkoutPlanDetailScreen() {
     })
   }
 
-  if (plan.isPending || plan.isError) {
+  if (plan.isLoading || planDays.isLoading || plan.isError || planDays.isError || !plan.data) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title="Plano de treino" onBack={() => router.back()} />
         <View style={{ padding: sizes.screen.paddingX }}>
-          {plan.isPending ? (
+          {plan.isLoading || planDays.isLoading ? (
             <ScreenSkeleton />
           ) : (
-            <ErrorState message={plan.error.message} onRetry={() => plan.refetch()} />
+            <ErrorState
+              message={(plan.error ?? planDays.error)?.message ?? "Plano de treino não encontrado"}
+              onRetry={() => {
+                plan.refetch()
+                planDays.refetch()
+              }}
+            />
           )}
         </View>
       </View>
@@ -53,10 +61,10 @@ export default function WorkoutPlanDetailScreen() {
   }
 
   const workoutPlan = plan.data
-  const trainingDays = workoutPlan.workoutDays
+  const trainingDays = (planDays.data ?? [])
     .filter(day => !day.isRest)
     .sort((first, second) => WEEK_DAYS.indexOf(first.weekDay) - WEEK_DAYS.indexOf(second.weekDay))
-  const createdAtLabel = formatInTimezone(new Date(workoutPlan.createdAt), "d 'de' MMMM 'de' yyyy")
+  const createdAtLabel = formatInTimezone(workoutPlan.createdAt, "d 'de' MMMM 'de' yyyy")
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -70,11 +78,9 @@ export default function WorkoutPlanDetailScreen() {
       >
         <PageHeader
           title={workoutPlan.name}
-          subtitle={
-            workoutPlan.isActive
-              ? `Em uso · criado em ${createdAtLabel}`
-              : `Criado em ${createdAtLabel} · não está em uso`
-          }
+          subtitle={`${workoutPlan.isActive ? "Em uso" : "Não está em uso"} · ${trainingDays.length} ${
+            trainingDays.length === 1 ? "treino" : "treinos"
+          } por semana · criado em ${createdAtLabel}`}
         />
 
         {trainingDays.length === 0 ? (

@@ -12,6 +12,7 @@ import { BackHeader } from "@/components/Layout"
 import { WorkoutSession } from "@/components/workout/Session"
 import { useTheme } from "@/contexts/theme"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useSessionHydrated, useWorkoutSessionStore } from "@/stores/workout"
 import { requestNotificationPermission } from "@/utils/notifications/request-notification-permission"
@@ -26,6 +27,7 @@ export default function WorkoutSessionScreen() {
   const { colors, sizes } = useTheme()
   const { day: dayId } = useLocalSearchParams<{ day: string }>()
   const plan = useActiveWorkoutPlan()
+  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const session = useWorkoutSessionStore(state => state.session)
   const currentExerciseIndex = useWorkoutSessionStore(state => state.currentExerciseIndex)
   const startSession = useWorkoutSessionStore(state => state.start)
@@ -38,7 +40,7 @@ export default function WorkoutSessionScreen() {
   const [isFinishOpen, setIsFinishOpen] = useState(false)
   const [isLeaving, setIsLeaving] = useState(false)
 
-  const workoutDay = plan.data?.workoutDays.find(item => item.id === dayId)
+  const workoutDay = planDays.data?.find(item => item.id === dayId)
   const canStart = !!plan.data && !!workoutDay && !workoutDay.isRest && workoutDay.exercises.length > 0
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export default function WorkoutSessionScreen() {
     askNotificationPermission()
   }, [isLeaving, isHydrated, session, plan.data, workoutDay, canStart, startSession, workoutSetTypes.data])
 
-  if (isLeaving || !isHydrated || (!session && (plan.isPending || canStart))) {
+  if (isLeaving || !isHydrated || (!session && (plan.isLoading || planDays.isLoading || canStart))) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title="Treino" onBack={() => router.back()} />

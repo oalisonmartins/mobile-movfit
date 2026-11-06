@@ -9,10 +9,10 @@ import { useTodayWorkout } from "./context"
 
 export const Summary = () => {
   const { colors, radii, spacing, sizes } = useTheme()
-  const { plan, today, workoutDay, isRestDay } = useTodayWorkout()
+  const { workoutDays, today, workoutDay, isRestDay } = useTodayWorkout()
   const tone = isRestDay ? colors.workout.rest : colors.workout.today
   const Icon = isRestDay ? BedSingle : Dumbbell
-  const nextWorkoutDay = isRestDay ? findNextWorkoutDay(plan, today) : undefined
+  const nextWorkoutDay = isRestDay ? findNextWorkoutDay(workoutDays, today) : undefined
 
   const title = isRestDay || !workoutDay ? "Dia de descanso" : workoutDay.name
   const description = nextWorkoutDay

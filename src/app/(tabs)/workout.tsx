@@ -26,6 +26,7 @@ import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { useWorkoutSessionStore } from "@/stores/workout"
@@ -38,6 +39,7 @@ const HISTORY_PREVIEW_LIMIT = 3
 export default function WorkoutScreen() {
   const { colors, spacing } = useTheme()
   const plan = useActiveWorkoutPlan()
+  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const history = useWorkoutHistory()
   const streak = useWorkoutStreak()
   const activeSession = useWorkoutSessionStore(state => state.session)
@@ -46,10 +48,12 @@ export default function WorkoutScreen() {
 
   const refetch = () => {
     plan.refetch()
+    planDays.refetch()
   }
-  const refreshing = plan.isRefetching
+  const refreshing = plan.isRefetching || planDays.isRefetching
 
-  if (plan.isPending) {
+  // `planDays` só é habilitada depois que o plano ativo chega, por isso `isLoading` em vez de `isPending`.
+  if (plan.isLoading || planDays.isLoading) {
     return (
       <Screen header={<AppTopbar />}>
         <ScreenSkeleton cards={3} />
@@ -57,10 +61,10 @@ export default function WorkoutScreen() {
     )
   }
 
-  if (plan.isError) {
+  if (plan.isError || planDays.isError) {
     return (
       <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
-        <ErrorState message={plan.error.message} onRetry={refetch} />
+        <ErrorState message={(plan.error ?? planDays.error)?.message} onRetry={refetch} />
       </Screen>
     )
   }
@@ -91,10 +95,11 @@ export default function WorkoutScreen() {
   }
 
   const activePlan = plan.data
-  const selectedDay = findWorkoutDay(activePlan, selected)
+  const activePlanDays = planDays.data ?? []
+  const selectedDay = findWorkoutDay(activePlanDays, selected)
   const isTraining = !!selectedDay && !selectedDay.isRest
   const isSelectedToday = selected === today
-  const trainingDaysCount = activePlan.workoutDays.filter(workoutDay => !workoutDay.isRest).length
+  const trainingDaysCount = activePlanDays.filter(workoutDay => !workoutDay.isRest).length
 
   const activeSets = activeSession?.exercises.flatMap(exercise => exercise.sets) ?? []
   const activeTotalSets = activeSets.length
@@ -135,7 +140,7 @@ export default function WorkoutScreen() {
       <Panel.Root>
         <WeekStrip.Root>
           {WEEK_DAYS.map((weekDay, weekDayIndex) => {
-            const workoutDay = findWorkoutDay(activePlan, weekDay)
+            const workoutDay = findWorkoutDay(activePlanDays, weekDay)
             const isRest = !workoutDay || workoutDay.isRest
 
             return (
