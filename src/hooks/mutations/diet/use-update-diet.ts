@@ -18,8 +18,7 @@ export const useUpdateDiet = () => {
   return useMutation({
     mutationFn: async ({ dietId, diet }: UpdateDietInput) => {
       try {
-        // TODO: endpoint PUT /diets/:id ainda não existe no backend (substitui refeições e alimentos da dieta)
-        const { data } = await protectedApi.put<ApiResponse>(`/diets/${dietId}`, diet)
+        const { data } = await protectedApi.put<ApiResponse>(`/diets/me/${dietId}`, diet)
 
         return data.diet
       } catch (error) {

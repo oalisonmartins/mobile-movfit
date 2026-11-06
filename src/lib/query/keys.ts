@@ -45,6 +45,7 @@ export const keys = {
     active: () => [...keys.diets.all(), "active"] as const,
     list: () => [...keys.diets.all(), "list"] as const,
     detail: (dietId: string) => [...keys.diets.all(), "detail", dietId] as const,
+    meals: (dietId: string) => [...keys.diets.detail(dietId), "meals"] as const,
     preference: () => [...keys.diets.all(), "preference"] as const,
   },
   foods: {

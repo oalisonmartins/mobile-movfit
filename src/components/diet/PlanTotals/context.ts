@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react"
 import type { NutritionProgressItem } from "@/hooks/queries/nutrition/use-nutrition-progress"
-import type { PlannedNutrients } from "@/utils/nutrition/sum-planned-nutrients"
+import type { PlannedNutrients } from "@/utils/nutrition/to-planned-nutrients"
 
 interface PlanTotalsContextValue {
   planned: PlannedNutrients

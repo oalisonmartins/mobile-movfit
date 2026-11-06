@@ -7,19 +7,14 @@ export type Diet = {
   name: string | null
   goal: Goal
   isActive: boolean
-  macros: {
-    totalCalories: number
-    totalProteinsInGrams: number
-    totalCarbohydratesInGrams: number
-    totalFatsInGrams: number
-    totalFibersInGrams: number
-    totalAddedSugarsInGrams: number
-    totalSugarsInGrams: number
-  }
-}
-
-export type ActiveDiet = Diet & {
-  meals: DietMeal[]
+  macroTargetId: string
+  totalCalories: number
+  totalProteinsInGrams: number
+  totalCarbohydratesInGrams: number
+  totalFatsInGrams: number
+  totalFibersInGrams: number
+  totalAddedSugarsInGrams: number
+  totalSugarsInGrams: number
 }
 
 export interface DietSummary {
@@ -31,8 +26,7 @@ export interface DietSummary {
   totalProteinsInGrams: number
   totalCarbohydratesInGrams: number
   totalFatsInGrams: number
-  // TODO: backend ainda não retorna createdAt no DietPresenter (o campo existe no schema Prisma)
-  createdAt?: string
+  createdAt: Date
 }
 
 export type DietPreference = {
@@ -51,6 +45,14 @@ export type DietMealFood = {
   proteinsInGrams: number
   carbohydratesInGrams: number
   fatsInGrams: number
+  fibersInGrams: number | null
+  addedSugarsInGrams: number | null
+  totalSugarsInGrams: number | null
+}
+
+export type DietMealRecipe = {
+  recipeId: string
+  name: string
 }
 
 export type Food = {
@@ -76,6 +78,7 @@ export type DietMeal = {
   name: string
   scheduledTimeInSeconds: number
   foods: DietMealFood[]
+  recipes: DietMealRecipe[]
 }
 
 export interface CreateDietPreferenceInput {

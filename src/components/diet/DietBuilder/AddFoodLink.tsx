@@ -6,16 +6,17 @@ import { useTheme } from "@/contexts/theme"
 interface AddFoodLinkProps {
   mealName: string
   onPress: () => void
+  label?: string
 }
 
-export const AddFoodLink = ({ mealName, onPress }: AddFoodLinkProps) => {
+export const AddFoodLink = ({ mealName, onPress, label = "Adicionar alimento" }: AddFoodLinkProps) => {
   const { colors, spacing, sizes } = useTheme()
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Adicionar alimento em ${mealName}`}
+      accessibilityLabel={`${label} em ${mealName}`}
       style={({ pressed }) => [
         styles.container,
         { gap: spacing[1.5], minHeight: sizes.minTouch - 8, opacity: pressed ? 0.7 : 1 },
@@ -23,7 +24,7 @@ export const AddFoodLink = ({ mealName, onPress }: AddFoodLinkProps) => {
     >
       <PlusCircle size={sizes.icon.sm} color={colors.meal.addText} />
       <Text variant="label" color={colors.meal.addText}>
-        Adicionar alimento
+        {label}
       </Text>
     </Pressable>
   )

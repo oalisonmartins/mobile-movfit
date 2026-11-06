@@ -19,6 +19,7 @@ import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
 import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
+import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useNutritionEntries } from "@/hooks/queries/nutrition/use-nutrition-entries"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
@@ -67,6 +68,7 @@ export default function DietScreen() {
   const isToday = selectedDate === today
 
   const diet = useActiveDiet()
+  const dietMeals = useDietMeals(diet.data?.id ?? "")
   const preference = useDietPreference()
   const progress = useNutritionProgress(selectedDate)
   const entries = useNutritionEntries(selectedDate)
@@ -82,7 +84,7 @@ export default function DietScreen() {
   const [loggingMealId, setLoggingMealId] = useState<string | null>(null)
   const [isDeactivateOpen, setIsDeactivateOpen] = useState(false)
 
-  const queries = [diet, preference, progress, entries]
+  const queries = [diet, dietMeals, preference, progress, entries]
   const isRefreshing = queries.some(query => query.isRefetching)
 
   const refetch = () => {
@@ -128,9 +130,7 @@ export default function DietScreen() {
 
   const activeDiet = diet.data
   const dayEntries = entries.data ?? []
-  const meals = activeDiet.meals
-    .slice()
-    .sort((first, second) => first.scheduledTimeInSeconds - second.scheduledTimeInSeconds)
+  const meals = dietMeals.data ?? []
   const mealStatuses = getMealStatuses({
     meals,
     entries: dayEntries,
@@ -270,7 +270,7 @@ export default function DietScreen() {
         </Meal.Root>
       ))}
 
-      <PlanTotals.Root meals={meals} progress={progress.data}>
+      <PlanTotals.Root diet={activeDiet} progress={progress.data}>
         <PlanTotals.Header />
         <PlanTotals.Rows />
       </PlanTotals.Root>

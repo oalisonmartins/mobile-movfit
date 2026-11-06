@@ -15,7 +15,7 @@ const DEFAULT_DIET_NAME = "Dieta sem nome"
 const openDiet = (dietId: string) => router.navigate({ pathname: "/diet/[id]", params: { id: dietId } })
 
 const sortByNewest = (diets: DietSummary[]) =>
-  diets.slice().sort((first, second) => (second.createdAt ?? "").localeCompare(first.createdAt ?? ""))
+  diets.slice().sort((first, second) => new Date(second.createdAt).getTime() - new Date(first.createdAt).getTime())
 
 export default function DietHistoryScreen() {
   const { colors, sizes } = useTheme()

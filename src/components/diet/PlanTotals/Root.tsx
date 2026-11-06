@@ -1,19 +1,19 @@
 import type { ReactNode } from "react"
 import type { NutritionProgressItem } from "@/hooks/queries/nutrition/use-nutrition-progress"
-import type { DietMeal } from "@/types/diet"
-import { sumPlannedNutrients } from "@/utils/nutrition/sum-planned-nutrients"
+import type { Diet } from "@/types/diet"
+import { toPlannedNutrients } from "@/utils/nutrition/to-planned-nutrients"
 import { Panel } from "../../Panel"
 import { PlanTotalsContext } from "./context"
 
 interface RootProps {
-  meals: DietMeal[]
+  diet: Diet
   progress: NutritionProgressItem[] | undefined
   children: ReactNode
 }
 
-export const Root = ({ meals, progress, children }: RootProps) => {
+export const Root = ({ diet, progress, children }: RootProps) => {
   return (
-    <PlanTotalsContext value={{ planned: sumPlannedNutrients(meals), progress }}>
+    <PlanTotalsContext value={{ planned: toPlannedNutrients(diet), progress }}>
       <Panel.Root>{children}</Panel.Root>
     </PlanTotalsContext>
   )

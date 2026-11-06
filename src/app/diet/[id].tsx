@@ -14,6 +14,7 @@ import { Settings } from "@/components/Settings"
 import { useTheme } from "@/contexts/theme"
 import { useActivateDiet } from "@/hooks/mutations/diet/use-activate-diet"
 import { useDiet } from "@/hooks/queries/diet/use-diet"
+import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { formatNumber } from "@/utils/numbers/format-number"
 
@@ -24,6 +25,7 @@ export default function DietDetailScreen() {
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
   const diet = useDiet(id ?? "")
+  const dietMeals = useDietMeals(id ?? "")
   const activateDiet = useActivateDiet()
   const [isActivateOpen, setIsActivateOpen] = useState(false)
   const macroColors = colors.progress.macros
@@ -55,9 +57,7 @@ export default function DietDetailScreen() {
   }
 
   const selectedDiet = diet.data
-  const meals = selectedDiet.meals
-    .slice()
-    .sort((first, second) => first.scheduledTimeInSeconds - second.scheduledTimeInSeconds)
+  const meals = dietMeals.data ?? []
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -79,26 +79,26 @@ export default function DietDetailScreen() {
             items={[
               {
                 label: "Calorias",
-                value: formatNumber(selectedDiet.macros.totalCalories),
+                value: formatNumber(selectedDiet.totalCalories),
                 unit: "kcal por dia",
                 color: macroColors.calories,
                 isWide: true,
               },
               {
                 label: "Proteína",
-                value: formatNumber(selectedDiet.macros.totalProteinsInGrams),
+                value: formatNumber(selectedDiet.totalProteinsInGrams),
                 unit: "g",
                 color: macroColors.protein,
               },
               {
                 label: "Carboidratos",
-                value: formatNumber(selectedDiet.macros.totalCarbohydratesInGrams),
+                value: formatNumber(selectedDiet.totalCarbohydratesInGrams),
                 unit: "g",
                 color: macroColors.carbs,
               },
               {
                 label: "Gordura",
-                value: formatNumber(selectedDiet.macros.totalFatsInGrams),
+                value: formatNumber(selectedDiet.totalFatsInGrams),
                 unit: "g",
                 color: macroColors.fat,
               },
