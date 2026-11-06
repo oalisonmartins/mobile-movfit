@@ -35,7 +35,11 @@ tags:
 - extendedWaitUntil:
     visible: "Quanto cada músculo mudou, em cm"
     timeout: 15000
-- assertVisible: ".*: .* cm em .*"
+- scrollUntilVisible:
+    element: "Gráfico de barras comparando a variação de .* músculos em .* medições"
+    centerElement: true
 - takeScreenshot: ${SHOTS}/${SUFFIX}-measurements
+- tapOn: "Gráfico de barras comparando a variação de .* músculos em .* medições"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-measurements-selected
 
 - tapOn: "Início"

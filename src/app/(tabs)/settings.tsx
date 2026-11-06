@@ -18,9 +18,11 @@ import {
   Utensils,
 } from "lucide-react-native"
 import { useEffect, useState } from "react"
+import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/AppTopbar"
 import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
+import { BrandMark } from "@/components/BrandMark"
 import { Button } from "@/components/Button"
 import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
 import { Input } from "@/components/Input"
@@ -74,7 +76,7 @@ interface Options {
 }
 
 export default function SettingsScreen() {
-  const { mode, setMode, spacing } = useTheme()
+  const { colors, mode, setMode, spacing } = useTheme()
 
   const { data: user } = useMe()
   const profile = useProfile(user.id)
@@ -248,9 +250,12 @@ export default function SettingsScreen() {
       </Settings.Section>
 
       {appVersion ? (
-        <Text variant="caption" tone="muted" style={{ textAlign: "center", paddingTop: spacing[1] }}>
-          Movfit {appVersion}
-        </Text>
+        <View style={{ alignItems: "center", gap: spacing[1.5], paddingTop: spacing[2] }}>
+          <BrandMark variant="horizontal" height={13} color={colors.text.muted} />
+          <Text variant="caption" tone="muted">
+            {appVersion}
+          </Text>
+        </View>
       ) : null}
 
       <PasswordSheet visible={isPasswordOpen} onClose={() => setIsPasswordOpen(false)} />

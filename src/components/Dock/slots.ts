@@ -1,4 +1,4 @@
-import { Dumbbell, Home, type LucideIcon, RulerDimensionLine, Salad, Scale } from "lucide-react-native"
+import { Dumbbell, Home, type LucideIcon, RulerDimensionLine, Scale, Utensils } from "lucide-react-native"
 
 export interface DockSlot {
   name: string
@@ -8,7 +8,7 @@ export interface DockSlot {
 
 export const DOCK_SLOTS: DockSlot[] = [
   { name: "index", label: "Início", icon: Home },
-  { name: "diet", label: "Dieta", icon: Salad },
+  { name: "diet", label: "Dieta", icon: Utensils },
   { name: "workout", label: "Treino", icon: Dumbbell },
   { name: "weight", label: "Peso", icon: Scale },
   { name: "body-measurements", label: "Medidas", icon: RulerDimensionLine },

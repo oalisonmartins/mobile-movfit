@@ -23,7 +23,7 @@ import { ActivityLevel, Goal } from "@/enums/profile"
 import { useSavePreferences } from "@/hooks/mutations/profile/use-save-preferences"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
-import { pickProgress, useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
@@ -34,6 +34,7 @@ import { joinLabels } from "@/utils/join-labels"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
+import { pickProgress } from "@/utils/nutrition/pick-progress"
 
 interface FormState {
   goal: Goal

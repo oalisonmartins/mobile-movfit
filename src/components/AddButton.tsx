@@ -9,7 +9,7 @@ interface AddButtonProps {
 }
 
 export const AddButton = ({ label, onPress }: AddButtonProps) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const { colors, radii, spacing, sizes, motion } = useTheme()
   const tone = colors.addButton
 
   return (
@@ -24,7 +24,7 @@ export const AddButton = ({ label, onPress }: AddButtonProps) => {
           minHeight: sizes.input.height,
           borderRadius: radii.field,
           borderColor: tone.border,
-          opacity: pressed ? 0.7 : 1,
+          opacity: pressed ? motion.pressedOpacity : 1,
         },
       ]}
     >

@@ -11,7 +11,7 @@ A identidade visual não mudou: tema escuro roxo/índigo, painéis arredondados 
 | Princípio | O que significa na prática | Referência |
 | --- | --- | --- |
 | Um título forte por tela | Topbar não compete com o título da página. Nada de eyebrow repetindo o assunto do título. | [Apple HIG — Navigation bars](https://developer.apple.com/design/human-interface-guidelines/navigation-bars) |
-| Uma ação de destaque por contexto | No máximo um botão `primary` visível por bloco. Ações secundárias são `outline`/`ghost`; destrutivas vão para o fim da tela. | [Material — Buttons / emphasis](https://material.io/go/design-buttons) |
+| Uma ação de destaque por contexto | No máximo um botão `primary` visível por bloco. Ações secundárias são `outline`/`ghost`; destrutivas vão para o fim da tela, como `destructive`. São essas quatro variantes e nenhuma outra (G11). | [Material — Buttons / emphasis](https://material.io/go/design-buttons) |
 | Cada informação mora em um lugar | Dados que pertencem a outra tela viram um atalho (`ListRow`), não um resumo repetido. | [NN/g — Progressive disclosure](https://www.nngroup.com/videos/progressive-disclosure/) |
 | Secundário atrás de uma ação | Detalhes pouco consultados ficam recolhidos (`Disclosure`). | [NN/g — Progressive disclosure](https://www.nngroup.com/videos/progressive-disclosure/) |
 | Ajustes como lista | Configurações usam linhas de lista com chevron e salvam ao mudar. | [Apple HIG — Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables) |
@@ -162,6 +162,19 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 
 ### G11 — Paleta: neutros com tom de roxo
 
+> **Atualizado em 5 de novembro de 2026.** A paleta passou a ser gerada em OKLCH a
+> partir do Violeta da marca (`#6a2cf0`, matiz 287,3°), e o app e o kit deixaram de
+> ter roxos diferentes. Os valores das tabelas desta seção são os anteriores, mantidos
+> como histórico; os tokens em vigor estão em `src/constants/theme.ts`. O método, as
+> regras de uso e os 83 pares de contraste medidos estão em
+> [IDENTIDADE.md](./IDENTIDADE.md) e [ACESSIBILIDADE-DE-COR.md](./ACESSIBILIDADE-DE-COR.md).
+>
+> Tokens novos: `brandBar` (barras, anéis e série 1 do gráfico — no escuro, um degrau
+> mais claro que `brand`), `shimmer` (varredura do esqueleto), `featuredTrack` (trilho
+> do cronômetro de descanso), `dangerHover` (destrutivo pressionado) e o grupo
+> `colors.disabled` (estado inerte dos controles). `line2` passou a ser borda de
+> controle em 3:1 (WCAG 1.4.11) e `line` ficou só para divisória.
+
 O roxo da marca (`brand: #6a52f2` / `#5b45e0`) continua como cor principal. O que mudou foram os **neutros** (fundo, cards, linhas, textos), que antes eram índigo saturado e passaram a ser cinzas com um **leve** tom violeta. É a abordagem recomendada pela Radix Colors: usar o cinza saturado com o mesmo matiz da cor de destaque, para a interface parecer harmônica sem competir com ela ([Radix — Composing a palette](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette)).
 
 | Token | Escuro antes → depois | Claro antes → depois |
@@ -201,9 +214,48 @@ As cores de status vinham de dois kits prontos (Tailwind no escuro, Untitled UI 
 | séries de gráfico (`chart*`) | 0,68 / 0,15 | 0,62 / 0,16 | ≥ 3:1 sobre o card |
 
 Regras:
-- Botões e selos preenchidos com texto branco (`button.success`, `button.destructive`, `topbar.badge`) usam os tons `*Strong`. O tom de ponto no escuro é claro demais para texto branco.
+- Botões e selos preenchidos com texto branco (`button.destructive`, `topbar.badge`, check da série concluída) usam os tons `*Strong`. O tom de ponto no escuro é claro demais para texto branco.
 - Texto colorido usa sempre `*Ink`, nunca o tom de ponto.
 - Nova cor de status: mesmo L/C da tabela, matiz a pelo menos 40° das vizinhas e do roxo (283°).
+
+#### Botões: quatro variantes (revisão de novembro de 2026)
+
+Havia seis variantes, e duas delas eram pele, não papel: `glow` (degradê do roxo +
+sombra colorida) era um **segundo botão principal** com outra aparência, e `success`
+pintava de verde uma ação que é apenas a principal do seu bloco ("Concluir treino") —
+além de não ter `backgroundPressed`, então não dava retorno ao toque. Sobraram quatro,
+uma por nível de ênfase, todas com as mesmas quatro chaves de cor:
+
+| Variante | Preenchimento | Pressionado | Rótulo | Borda | Papel |
+| --- | --- | --- | --- | --- | --- |
+| `primary` | `brand` | `brandHover` | `#ffffff` | — | a ação do bloco; é a única com elevação (`shadows.cta`) |
+| `outline` | `card` | `track` | `ink` | `line2` (3:1) | a alternativa ao lado dela |
+| `ghost` | transparente | `brandTint` | `brandText` | — | ação terciária, dentro de um painel |
+| `destructive` | `dangerStrong` | `dangerHover` | `#ffffff` | — | só dentro de confirmação |
+
+O degradê da marca continua existindo (`gradients.brand`), mas como **fundo** — nos
+tiles de `Auth` e no painel do plano recomendado —, não em controle. Verde segue sendo
+cor de dado (meta batida, série concluída), não de botão: a regra G3.1 vale aqui
+também, cor não é o que diz o que o botão faz.
+
+**Desativado e carregando têm a mesma aparência**, porque nos dois casos o toque não
+faz nada. Os dois usam `colors.disabled` (fundo `track`, rótulo e ícone `muted2`,
+borda `line`) e **não** `opacity`. Opacidade no controle inteiro compõe rótulo e
+preenchimento contra o fundo da tela ao mesmo tempo: o texto branco do `primary` caía
+para 2,45:1 no claro e 3,13:1 no escuro. Com o token, o rótulo fica em 5,2:1 nos dois
+modos. A WCAG 1.4.3 isenta componente inativo, então isso é legibilidade, não
+conformidade — quem está diante de um botão desativado ainda precisa ler o que está
+desativado. O que separa os dois estados é o conteúdo (o spinner) e
+`accessibilityState={{ disabled, busy }}`, não a cor.
+
+**Retorno ao toque:** controle que troca de cor ao ser pressionado usa
+`backgroundPressed` + `motion.pressedScale` (é o caso do `Button`). Controle que não
+troca de cor usa `motion.pressedOpacity` — um valor só, em vez dos 0,6 / 0,7 / 0,8 /
+0,85 / 0,9 que estavam espalhados pelos componentes.
+
+**Pílulas têm uma altura só:** `sizes.button.sm` (40) em `ChipToggle`, `WaterButton`,
+`GramPresets`, `MealChips` e nos botões da `RestBar`. Antes variavam de 30 a 40, e as
+duas menores ficavam abaixo do alvo de toque.
 
 ### G12 — Espaçamento
 
@@ -381,6 +433,7 @@ Ao criar ou revisar uma tela, verifique:
 - [ ] Não há `eyebrow` repetindo o título.
 - [ ] O subtítulo traz só contexto que não aparece abaixo.
 - [ ] Há no máximo um botão `primary` visível por bloco.
+- [ ] O botão usa uma das quatro variantes (`primary`, `outline`, `ghost`, `destructive`) — sem cor nova nem degradê em controle.
 - [ ] Ações destrutivas estão no fim, como `ListRow tone="danger"` ou botão `destructive` dentro de confirmação.
 - [ ] Nenhum dado aparece duas vezes na mesma tela, nem é resumo de outra tela (use `ListRow` como atalho).
 - [ ] Números mostram consumido / meta com unidade; percentuais são detalhe, não destaque.

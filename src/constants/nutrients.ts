@@ -1,4 +1,4 @@
-import type { NutritionProgressKey } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { NutritionProgressKey } from "@/enums/nutrition"
 
 export const MACRO_KEYS = ["proteins", "carbohydrates", "fats"] as const
 

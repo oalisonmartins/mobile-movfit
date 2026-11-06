@@ -7,6 +7,7 @@ import { BackHeader } from "@/components/Layout"
 import { useTheme } from "@/contexts/theme"
 import { useUpdateDiet } from "@/hooks/mutations/diet/use-update-diet"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
+import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
 import type { DietInput } from "@/types/diet-input"
@@ -18,6 +19,7 @@ export default function EditDietScreen() {
   const { colors, sizes } = useTheme()
   const preference = useDietPreference()
   const diet = useActiveDiet()
+  const dietMeals = useDietMeals(diet.data?.id ?? "")
   const updateDiet = useUpdateDiet()
   const mealTypeOptions = useMealTypeOptions()
 
@@ -34,14 +36,21 @@ export default function EditDietScreen() {
     )
   }
 
-  if (preference.isPending || diet.isPending || preference.isError || diet.isError || !diet.data) {
+  if (
+    preference.isPending ||
+    diet.isPending ||
+    dietMeals.isLoading ||
+    preference.isError ||
+    diet.isError ||
+    !diet.data
+  ) {
     const error = preference.error ?? diet.error
 
     return (
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title={SCREEN_TITLE} onBack={() => router.back()} />
         <View style={{ padding: sizes.screen.paddingX }}>
-          {preference.isPending || diet.isPending ? (
+          {preference.isPending || diet.isPending || dietMeals.isLoading ? (
             <ScreenSkeleton />
           ) : (
             <ErrorState
@@ -49,6 +58,7 @@ export default function EditDietScreen() {
               onRetry={() => {
                 preference.refetch()
                 diet.refetch()
+                dietMeals.refetch()
               }}
             />
           )}
@@ -58,7 +68,7 @@ export default function EditDietScreen() {
   }
 
   const activeDiet = diet.data
-  const initialMeals = createMealDraftsFromDiet({ diet: activeDiet, mealTypeOptions })
+  const initialMeals = createMealDraftsFromDiet({ meals: dietMeals.data ?? [], mealTypeOptions })
 
   return (
     <DietEditor

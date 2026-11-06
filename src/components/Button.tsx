@@ -1,10 +1,14 @@
-import { LinearGradient } from "expo-linear-gradient"
 import type { LucideIcon } from "lucide-react-native"
 import { ActivityIndicator, Pressable, type StyleProp, View, type ViewStyle } from "react-native"
 import { useTheme } from "@/contexts/theme"
 import { Text } from "./Text"
 
-export type ButtonVariant = "primary" | "outline" | "ghost" | "destructive" | "glow" | "success"
+// Quatro níveis de ênfase, todos tirados da paleta:
+// primary = Violeta preenchido (a ação do bloco) · outline = superfície + borda de
+// controle (a alternativa) · ghost = só rótulo em Violeta (ação terciária) ·
+// destructive = vermelho preenchido (só dentro de confirmação).
+// Ver `docs/DESIGN_GUIDELINES.md` G11.
+export type ButtonVariant = "primary" | "outline" | "ghost" | "destructive"
 export type ButtonSize = "sm" | "default" | "lg"
 
 export interface ButtonProps {
@@ -34,50 +38,26 @@ export function Button({
   style,
   accessibilityLabel,
 }: ButtonProps) {
-  const { colors, shadows, sizes, radii, spacing, gradients, motion, fontSize } = useTheme()
+  const { colors, shadows, sizes, radii, spacing, motion, fontSize } = useTheme()
   const b = colors.button
 
-  const v = {
-    primary: {
-      bg: b.primary.background,
-      pressed: b.primary.backgroundPressed,
-      fg: b.primary.text,
-      border: b.primary.border,
-      shadow: shadows.cta,
-    },
-    glow: { bg: "transparent", pressed: "transparent", fg: b.glow.text, border: "transparent", shadow: shadows.glow },
-    outline: {
-      bg: b.outline.background,
-      pressed: b.outline.backgroundPressed,
-      fg: b.outline.text,
-      border: b.outline.border,
-      shadow: shadows.none,
-    },
-    ghost: {
-      bg: b.ghost.background,
-      pressed: b.ghost.backgroundPressed,
-      fg: b.ghost.text,
-      border: b.ghost.border,
-      shadow: shadows.none,
-    },
-    destructive: {
-      bg: b.destructive.background,
-      pressed: b.destructive.backgroundPressed,
-      fg: b.destructive.text,
-      border: b.destructive.border,
-      shadow: shadows.none,
-    },
-    success: {
-      bg: b.success.background,
-      pressed: b.success.background,
-      fg: b.success.text,
-      border: "transparent",
-      shadow: shadows.none,
-    },
-  }[variant]
+  // Bloqueado é bloqueado: `disabled` e `loading` têm a mesma aparência inerte,
+  // porque nos dois casos o toque não faz nada. O que os separa é o conteúdo (o
+  // spinner) e o estado de acessibilidade (`busy`), não a cor.
+  //
+  // O tom inerte vem da família neutra (`colors.disabled`), não de `opacity`. A
+  // opacidade compunha rótulo e preenchimento contra o fundo da tela ao mesmo
+  // tempo e derrubava o texto branco do botão principal para 2,45:1 no claro;
+  // assim o rótulo fica em 5,2:1 nos dois modos e quem diz "inerte" é a cor.
+  const isLoading = !!loading
+  const isBlocked = !!disabled || isLoading
 
+  const v = isBlocked ? { ...colors.disabled, backgroundPressed: colors.disabled.background } : b[variant]
+
+  // Só o principal tem elevação — é o que o torna o destaque do bloco. As outras
+  // variantes ficam no plano da superfície.
+  const shadow = !isBlocked && variant === "primary" ? shadows.cta : shadows.none
   const iconSize = size === "sm" ? sizes.icon.sm : sizes.icon.md
-  const isDisabled = !!(disabled || loading)
   const radius = radii.control
 
   const content = (
@@ -92,57 +72,45 @@ export function Button({
       }}
     >
       {loading ? (
-        <ActivityIndicator color={v.fg} size="small" />
+        <ActivityIndicator color={v.text} size="small" />
       ) : Icon ? (
-        <Icon size={iconSize} color={v.fg} strokeWidth={2.2} />
+        <Icon size={iconSize} color={v.text} strokeWidth={2.2} />
       ) : null}
       <Text
         variant={size === "sm" ? "label" : "bodyStrong"}
-        color={v.fg}
+        color={v.text}
         style={size === "lg" ? { fontSize: fontSize.md } : undefined}
         numberOfLines={1}
       >
         {label}
       </Text>
-      {IconRight ? <IconRight size={iconSize} color={v.fg} strokeWidth={2.2} /> : null}
+      {IconRight ? <IconRight size={iconSize} color={v.text} strokeWidth={2.2} /> : null}
     </View>
   )
 
   return (
     <Pressable
       onPress={onPress}
-      disabled={isDisabled}
+      disabled={isBlocked}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ disabled: isDisabled, busy: !!loading }}
+      accessibilityState={{ disabled: isBlocked, busy: isLoading }}
       hitSlop={size === "sm" ? spacing[1] : 0}
       style={({ pressed }) => [
         {
           height: sizes.button[size],
           borderRadius: radius,
-          backgroundColor: pressed ? v.pressed : v.bg,
+          backgroundColor: pressed ? v.backgroundPressed : v.background,
           borderWidth: v.border === "transparent" ? 0 : 1,
           borderColor: v.border,
           alignSelf: fullWidth ? "stretch" : "auto",
-          opacity: isDisabled ? b.disabledOpacity : 1,
           transform: [{ scale: pressed ? motion.pressedScale : 1 }],
         },
-        !isDisabled && v.shadow,
+        shadow,
         style,
       ]}
     >
-      {variant === "glow" ? (
-        <LinearGradient
-          colors={b.glow.gradient}
-          start={gradients.brandAngle.start}
-          end={gradients.brandAngle.end}
-          style={{ flex: 1, borderRadius: radius }}
-        >
-          {content}
-        </LinearGradient>
-      ) : (
-        content
-      )}
+      {content}
     </Pressable>
   )
 }
@@ -164,7 +132,7 @@ export function IconButton({
   tone?: "card" | "track" | "ghost"
   iconColor?: string
 }) {
-  const { colors, sizes, spacing, fontSize } = useTheme()
+  const { colors, sizes, spacing, fontSize, motion } = useTheme()
   const s = size ?? sizes.iconButton
   const ib = colors.topbar.iconButton
   return (
@@ -183,7 +151,7 @@ export function IconButton({
           tone === "card" ? ib.background : tone === "track" ? colors.sheet.closeButton.background : "transparent",
         borderWidth: tone === "card" ? 1 : 0,
         borderColor: ib.border,
-        opacity: pressed ? 0.7 : 1,
+        opacity: pressed ? motion.pressedOpacity : 1,
       })}
     >
       <Icon size={sizes.icon.md} color={iconColor ?? ib.icon} strokeWidth={2} />

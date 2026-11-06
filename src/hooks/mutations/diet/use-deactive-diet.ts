@@ -3,17 +3,11 @@ import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/diet"
 import { toApiError } from "@/utils/to-api-error"
 
-interface ApiResponse {
-  dietId: string
-}
-
 export const useDeactivateDiet = () => {
   return useMutation({
     mutationFn: async () => {
       try {
-        const { data } = await protectedApi.patch<ApiResponse>("/diets/me")
-
-        return data
+        await protectedApi.patch<void>("/diets/me/active")
       } catch (err) {
         throw toApiError(err)
       }

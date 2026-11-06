@@ -10,7 +10,7 @@ import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
 const EXTRA_REST_IN_SECONDS = 15
 
 export const RestBar = () => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const { colors, radii, sizes, spacing, motion } = useTheme()
   const countdown = useRestCountdown()
   const extendRest = useWorkoutSessionStore(state => state.extendRest)
   const finishRest = useWorkoutSessionStore(state => state.finishRest)
@@ -59,7 +59,7 @@ export const RestBar = () => {
           onPress={() => extendRest(EXTRA_REST_IN_SECONDS)}
           accessibilityRole="button"
           accessibilityLabel={`Adicionar ${EXTRA_REST_IN_SECONDS} segundos`}
-          style={({ pressed }) => [styles.button, buttonStyle, { opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.button, buttonStyle, { opacity: pressed ? motion.pressedOpacity : 1 }]}
         >
           <Text variant="label" color={restPanel.title}>
             +{EXTRA_REST_IN_SECONDS}s
@@ -69,7 +69,7 @@ export const RestBar = () => {
           onPress={finishRest}
           accessibilityRole="button"
           accessibilityLabel="Pular descanso"
-          style={({ pressed }) => [styles.button, buttonStyle, { opacity: pressed ? 0.7 : 1 }]}
+          style={({ pressed }) => [styles.button, buttonStyle, { opacity: pressed ? motion.pressedOpacity : 1 }]}
         >
           <Text variant="label" color={restPanel.title}>
             Pular

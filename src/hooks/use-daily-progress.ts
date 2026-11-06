@@ -1,11 +1,12 @@
 import { WEEK_DAYS } from "@/enums/workout"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
-import { pickProgress, useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { clampProgress } from "@/utils/numbers/clamp-progress"
+import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
 import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 

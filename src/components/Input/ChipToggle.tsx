@@ -1,6 +1,6 @@
 import { Check, Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
-import { radii, sizes, spacing } from "@/constants/theme"
+import { motion, radii, sizes, spacing } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { withAlpha } from "@/utils/colors/with-alpha"
 import { Text } from "../Text"
@@ -32,6 +32,7 @@ export const ChipToggle = ({
   const hasIcon = !isRadio || selected
 
   const getBorderColor = () => {
+    if (disabled) return colors.disabled.border
     if (hasAccent) return accentColor
     if (selected) return toggle.selectedBorder
 
@@ -39,13 +40,14 @@ export const ChipToggle = ({
   }
 
   const getBackgroundColor = () => {
+    if (disabled) return colors.disabled.background
     if (hasAccent) return withAlpha(accentColor, ACCENT_BACKGROUND_OPACITY)
     if (selected) return toggle.selectedBackground
 
     return toggle.background
   }
 
-  const textColor = selected && !hasAccent ? toggle.selectedText : toggle.text
+  const textColor = disabled ? colors.disabled.text : selected && !hasAccent ? toggle.selectedText : toggle.text
 
   return (
     <Pressable
@@ -53,19 +55,23 @@ export const ChipToggle = ({
       disabled={disabled}
       accessibilityRole={isRadio ? "radio" : "checkbox"}
       accessibilityState={isRadio ? { selected, disabled } : { checked: selected, disabled }}
-      style={[
+      style={({ pressed }) => [
         styles.container,
         {
           borderColor: getBorderColor(),
           backgroundColor: getBackgroundColor(),
-          opacity: disabled ? 0.45 : 1,
+          opacity: pressed ? motion.pressedOpacity : 1,
         },
       ]}
     >
       {hasAccent ? (
         <View style={[styles.accentDot, { backgroundColor: accentColor }]} />
       ) : hasIcon ? (
-        <Icon size={sizes.icon.xs} color={selected ? toggle.selectedText : toggle.icon} strokeWidth={3} />
+        <Icon
+          size={sizes.icon.xs}
+          color={disabled ? colors.disabled.icon : selected ? toggle.selectedText : toggle.icon}
+          strokeWidth={3}
+        />
       ) : null}
       <Text variant="label" color={textColor}>
         {label}
@@ -82,7 +88,7 @@ const styles = StyleSheet.create({
     height: sizes.button.sm,
     paddingHorizontal: spacing[3.5],
     borderRadius: radii.full,
-    borderWidth: 1.5,
+    borderWidth: 1,
   },
   accentDot: {
     width: 10,

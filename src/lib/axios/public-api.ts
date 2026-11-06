@@ -1,8 +1,9 @@
 import axios from "axios"
+import { API_TIMEOUT_IN_MS } from "@/constants/api"
 
 export const publicApi = axios.create({
   baseURL: process.env.EXPO_PUBLIC_API_URL,
-  timeout: 10_000,
+  timeout: API_TIMEOUT_IN_MS,
   withCredentials: true,
   headers: {
     Accept: "application/json",

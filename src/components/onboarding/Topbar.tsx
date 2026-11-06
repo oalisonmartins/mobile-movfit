@@ -15,7 +15,7 @@ interface TopbarProps {
 }
 
 export const Topbar = ({ step, isBackDisabled = false, onBack, onSignout }: TopbarProps) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const { colors, radii, sizes, spacing, motion } = useTheme()
   const insets = useSafeAreaInsets()
   const total = ONBOARDING_STEPS.length
 
@@ -71,7 +71,7 @@ export const Topbar = ({ step, isBackDisabled = false, onBack, onSignout }: Topb
         hitSlop={spacing[2]}
         style={({ pressed }) => [
           styles.signout,
-          { minWidth: sizes.iconButton, minHeight: sizes.iconButton, opacity: pressed ? 0.6 : 1 },
+          { minWidth: sizes.iconButton, minHeight: sizes.iconButton, opacity: pressed ? motion.pressedOpacity : 1 },
         ]}
       >
         <Text variant="label" tone="muted">

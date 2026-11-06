@@ -189,7 +189,6 @@ export const ExerciseList = ({ onFinish }: ExerciseListProps) => {
       <Button
         label="Concluir treino"
         icon={Flag}
-        variant="success"
         fullWidth
         onPress={() => {
           closeExerciseList()

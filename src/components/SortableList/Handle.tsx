@@ -7,6 +7,7 @@ import { useSortableItem, useSortableList } from "./context"
 import { getTargetIndex } from "./get-target-index"
 
 const HANDLE_SIZE = 32
+const DRAG_ACTIVATION_DELAY_IN_MS = 180
 
 interface HandleProps {
   accessibilityLabel: string
@@ -19,6 +20,7 @@ export const Handle = ({ accessibilityLabel }: HandleProps) => {
 
   const pan = usePanGesture({
     minDistance: 0,
+    activateAfterLongPress: DRAG_ACTIVATION_DELAY_IN_MS,
     onActivate: () => {
       activeIndex.set(index)
       targetIndex.set(index)
@@ -44,7 +46,7 @@ export const Handle = ({ accessibilityLabel }: HandleProps) => {
         accessible
         accessibilityRole="adjustable"
         accessibilityLabel={accessibilityLabel}
-        accessibilityHint="Arraste para reordenar"
+        accessibilityHint="Pressione e arraste para reordenar"
         accessibilityActions={accessibilityActions}
         onAccessibilityAction={event => {
           if (event.nativeEvent.actionName === "moveUp") {

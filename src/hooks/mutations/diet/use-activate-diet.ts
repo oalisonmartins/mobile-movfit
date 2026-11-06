@@ -7,8 +7,7 @@ export const useActivateDiet = () => {
   return useMutation({
     mutationFn: async (dietId: string) => {
       try {
-        // TODO: endpoint PATCH /diets/:id/activate ainda não existe no backend (desativa a dieta atual)
-        await protectedApi.patch<void>(`/diets/${dietId}/activate`)
+        await protectedApi.patch<void>(`/diets/me/${dietId}/activate`)
       } catch (error) {
         throw toApiError(error)
       }

@@ -6,7 +6,7 @@ import { AddButton } from "@/components/AddButton"
 import { Button } from "@/components/Button"
 import { DietBuilder } from "@/components/diet/DietBuilder"
 import { MealTypePicker } from "@/components/diet/MealTypePicker"
-import { FoodSheet } from "@/components/FoodSheet"
+import { type FoodSelection, FoodSheet } from "@/components/FoodSheet"
 import { Input } from "@/components/Input"
 import { BackHeader, StickyFooter } from "@/components/Layout"
 import { Panel } from "@/components/Panel"
@@ -15,7 +15,7 @@ import { Text } from "@/components/Text"
 import { useTheme } from "@/contexts/theme"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
 import { useCustomMealTypes } from "@/stores/custom-meal-types"
-import type { MealDraft } from "@/types/diet-draft"
+import type { MealDraft, MealRecipeDraft } from "@/types/diet-draft"
 import type { DietInput } from "@/types/diet-input"
 import { buildDietInput } from "@/utils/diets/build-diet-input"
 import { calculateFoodDraftCalories, calculateMealDraftCalories } from "@/utils/diets/calculate-meal-draft-calories"
@@ -24,6 +24,12 @@ import { maskClock } from "@/utils/masks/mask-clock"
 import { formatNumber } from "@/utils/numbers/format-number"
 
 type Step = "types" | "builder"
+
+interface FoodPickerTarget {
+  mealKey: string
+  /** Quando presente, o alimento escolhido entra como ingrediente da receita. */
+  recipeKey?: string
+}
 
 interface DietEditorProps {
   title: string
@@ -55,9 +61,10 @@ export const DietEditor = ({
   const { colors, sizes, spacing } = useTheme()
   const insets = useSafeAreaInsets()
   const mealKeySequence = useRef(0)
+  const recipeKeySequence = useRef(0)
   const [name, setName] = useState(initialName)
   const [meals, setMeals] = useState<MealDraft[]>(initialMeals)
-  const [pickerMealKey, setPickerMealKey] = useState<string | null>(null)
+  const [foodPickerTarget, setFoodPickerTarget] = useState<FoodPickerTarget | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [step, setStep] = useState<Step>(initialStep)
   const [selectedTypeIds, setSelectedTypeIds] = useState<string[]>(initialTypeIds)
@@ -70,6 +77,12 @@ export const DietEditor = ({
     mealKeySequence.current += 1
 
     return `meal-${mealKeySequence.current}`
+  }
+
+  const createRecipeKey = () => {
+    recipeKeySequence.current += 1
+
+    return `recipe-${recipeKeySequence.current}`
   }
 
   const toggleMealType = (typeId: string) => {
@@ -97,6 +110,7 @@ export const DietEditor = ({
             name: option.name,
             time: option.defaultTime,
             foods: [],
+            recipes: [],
           }
         )
       })
@@ -117,6 +131,75 @@ export const DietEditor = ({
     if (meal.typeId) {
       setSelectedTypeIds(typeIds => typeIds.filter(typeId => typeId !== meal.typeId))
     }
+  }
+
+  const updateRecipe = (mealKey: string, recipeKey: string, patch: Partial<MealRecipeDraft>) =>
+    setMeals(currentMeals =>
+      currentMeals.map(meal =>
+        meal.key === mealKey
+          ? {
+              ...meal,
+              recipes: meal.recipes.map(recipe => (recipe.key === recipeKey ? { ...recipe, ...patch } : recipe)),
+            }
+          : meal,
+      ),
+    )
+
+  const addRecipe = (mealKey: string) =>
+    setMeals(currentMeals =>
+      currentMeals.map(meal =>
+        meal.key === mealKey
+          ? { ...meal, recipes: [...meal.recipes, { key: createRecipeKey(), name: "", ingredients: [] }] }
+          : meal,
+      ),
+    )
+
+  const removeRecipe = (mealKey: string, recipeKey: string) =>
+    setMeals(currentMeals =>
+      currentMeals.map(meal =>
+        meal.key === mealKey ? { ...meal, recipes: meal.recipes.filter(recipe => recipe.key !== recipeKey) } : meal,
+      ),
+    )
+
+  const addFoodToTarget = ({ food, grams }: FoodSelection) => {
+    const target = foodPickerTarget
+
+    if (!target) return
+
+    const meal = meals.find(currentMeal => currentMeal.key === target.mealKey)
+
+    if (!meal) {
+      setFoodPickerTarget(null)
+      return
+    }
+
+    const foodDraft = {
+      foodId: food.id,
+      name: food.name,
+      grams,
+      caloriesPer100g: food.macros.caloriesPer100g,
+    }
+
+    if (target.recipeKey) {
+      const recipe = meal.recipes.find(currentRecipe => currentRecipe.key === target.recipeKey)
+
+      if (recipe?.ingredients.some(ingredient => ingredient.foodId === food.id)) {
+        toast.error("Esse ingrediente já está nesta receita")
+        return
+      }
+
+      updateRecipe(meal.key, target.recipeKey, { ingredients: [...(recipe?.ingredients ?? []), foodDraft] })
+      setFoodPickerTarget(null)
+      return
+    }
+
+    if (meal.foods.some(currentFood => currentFood.foodId === food.id)) {
+      toast.error("Esse alimento já está nesta refeição")
+      return
+    }
+
+    updateMeal(meal.key, { foods: [...meal.foods, foodDraft] })
+    setFoodPickerTarget(null)
   }
 
   const submit = () => {
@@ -245,7 +328,30 @@ export const DietEditor = ({
                   </Text>
                 ) : null}
 
-                <DietBuilder.AddFoodLink mealName={mealTitle} onPress={() => setPickerMealKey(meal.key)} />
+                {meal.recipes.map(recipe => (
+                  <DietBuilder.RecipeCard
+                    key={recipe.key}
+                    recipe={recipe}
+                    nameError={errors[`${recipe.key}.name`]}
+                    ingredientsError={errors[`${recipe.key}.ingredients`]}
+                    onChangeName={recipeName => updateRecipe(meal.key, recipe.key, { name: recipeName })}
+                    onRemove={() => removeRecipe(meal.key, recipe.key)}
+                    onAddIngredient={() => setFoodPickerTarget({ mealKey: meal.key, recipeKey: recipe.key })}
+                    onRemoveIngredient={foodId =>
+                      updateRecipe(meal.key, recipe.key, {
+                        ingredients: recipe.ingredients.filter(ingredient => ingredient.foodId !== foodId),
+                      })
+                    }
+                  />
+                ))}
+
+                <View style={{ flexDirection: "row", gap: spacing[4], flexWrap: "wrap" }}>
+                  <DietBuilder.AddFoodLink
+                    mealName={mealTitle}
+                    onPress={() => setFoodPickerTarget({ mealKey: meal.key })}
+                  />
+                  <DietBuilder.AddRecipeLink mealName={mealTitle} onPress={() => addRecipe(meal.key)} />
+                </View>
               </Panel.Root>
             )
           })}
@@ -289,28 +395,10 @@ export const DietEditor = ({
       />
 
       <FoodSheet
-        visible={pickerMealKey !== null}
-        onClose={() => setPickerMealKey(null)}
-        confirmLabel="Adicionar à refeição"
-        onConfirm={({ food, grams }) => {
-          const meal = meals.find(currentMeal => currentMeal.key === pickerMealKey)
-
-          if (meal) {
-            if (meal.foods.some(currentFood => currentFood.foodId === food.id)) {
-              toast.error("Esse alimento já está nesta refeição")
-              return
-            }
-
-            updateMeal(meal.key, {
-              foods: [
-                ...meal.foods,
-                { foodId: food.id, name: food.name, grams, caloriesPer100g: food.macros.caloriesPer100g },
-              ],
-            })
-          }
-
-          setPickerMealKey(null)
-        }}
+        visible={foodPickerTarget !== null}
+        onClose={() => setFoodPickerTarget(null)}
+        confirmLabel={foodPickerTarget?.recipeKey ? "Adicionar à receita" : "Adicionar à refeição"}
+        onConfirm={addFoodToTarget}
       />
     </View>
   )

@@ -126,7 +126,6 @@ export default function WorkoutScreen() {
           <Button
             label="Continuar treino"
             icon={RotateCcw}
-            variant="glow"
             fullWidth
             onPress={() => startWorkout(activeSession.workoutDayId)}
           />

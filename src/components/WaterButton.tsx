@@ -11,9 +11,10 @@ type Props = PressableProps & {
 }
 
 export const WaterButton = ({ label, disabled, icon: Icon = Droplet, accessibilityLabel, ...props }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const { colors, radii, sizes, spacing, motion } = useTheme()
 
   const quickButtonColors = colors.water.quickButton
+  const tone = disabled ? colors.disabled : quickButtonColors
 
   return (
     <Pressable
@@ -32,13 +33,13 @@ export const WaterButton = ({ label, disabled, icon: Icon = Droplet, accessibili
         paddingHorizontal: spacing[2],
         borderRadius: radii.control,
         borderWidth: 1,
-        borderColor: quickButtonColors.border,
-        backgroundColor: quickButtonColors.background,
-        opacity: disabled ? 0.5 : pressed ? 0.8 : 1,
+        borderColor: tone.border,
+        backgroundColor: tone.background,
+        opacity: pressed ? motion.pressedOpacity : 1,
       })}
     >
-      <Icon size={sizes.icon.xs} color={quickButtonColors.text} />
-      <Text variant="label" color={quickButtonColors.text} numberOfLines={1}>
+      <Icon size={sizes.icon.xs} color={tone.text} />
+      <Text variant="label" color={tone.text} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>
