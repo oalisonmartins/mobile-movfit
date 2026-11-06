@@ -1,8 +1,9 @@
 import { useMutation } from "@tanstack/react-query"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/diet"
-import type { Diet } from "@/types/diet"
+import type { SerializedDiet } from "@/types/diet"
 import type { DietInput } from "@/types/diet-input"
+import { parseDiet } from "@/utils/diets/parse-diet"
 import { toApiError } from "@/utils/to-api-error"
 
 interface UpdateDietInput {
@@ -11,7 +12,7 @@ interface UpdateDietInput {
 }
 
 interface ApiResponse {
-  diet: Diet
+  diet: SerializedDiet
 }
 
 export const useUpdateDiet = () => {
@@ -20,7 +21,7 @@ export const useUpdateDiet = () => {
       try {
         const { data } = await protectedApi.put<ApiResponse>(`/diets/me/${dietId}`, diet)
 
-        return data.diet
+        return parseDiet(data.diet)
       } catch (error) {
         throw toApiError(error)
       }

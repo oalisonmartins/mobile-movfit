@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
-import { Diet } from "@/types/diet"
+import { Diet, SerializedDiet } from "@/types/diet"
+import { parseDiet } from "@/utils/diets/parse-diet"
 import { toApiError } from "@/utils/to-api-error"
 
 interface ApiResponse {
-  diets: Diet[]
+  diets: SerializedDiet[]
 }
 
 export const useActiveDiet = () => {
@@ -17,7 +18,9 @@ export const useActiveDiet = () => {
           data: { diets },
         } = await protectedApi.get<ApiResponse>("/diets/me/active")
 
-        return diets[0] ?? null
+        const [activeDiet] = diets
+
+        return activeDiet ? parseDiet(activeDiet) : null
       } catch (err) {
         throw toApiError(err)
       }

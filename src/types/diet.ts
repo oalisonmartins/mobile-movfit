@@ -15,6 +15,7 @@ export type Diet = {
   totalFibersInGrams: number
   totalAddedSugarsInGrams: number
   totalSugarsInGrams: number
+  createdAt: Date
 }
 
 export interface DietSummary {
@@ -28,6 +29,10 @@ export interface DietSummary {
   totalFatsInGrams: number
   createdAt: Date
 }
+
+export type SerializedDiet = Omit<Diet, "createdAt"> & { createdAt: string }
+
+export type SerializedDietSummary = Omit<DietSummary, "createdAt"> & { createdAt: string }
 
 export type DietPreference = {
   id: string
