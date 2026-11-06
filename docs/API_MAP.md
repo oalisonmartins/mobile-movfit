@@ -26,13 +26,14 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | GET | `/diet-preferences/me` | ✓ | — | `{ dietPreference }` | Dieta, Nova dieta, Editar dieta, Preferências (`useDietPreference`) |
 | PATCH | `/diet-preferences/me` | ✓ | parcial | sem corpo | Preferências (`useSavePreferences`) |
 | GET | `/workouts/preferences/me` | ✓ | — | `{ workoutPreference }` | Treino, Novo treino, Editar treino, Preferências (`useWorkoutPreference`) |
-| GET | `/diets/me/active` | ✓ | — | `{ diet }` com `meals[]` (404 = sem dieta) | Dieta, Editar dieta (`useActiveDiet`) |
-| GET | `/diets/me` | ✓ | — | `{ diets[] }` (`DietSummary`) | Histórico de dietas (`useDiets`) |
-| GET | `/diets/:id` | ✓ | — | `{ diet }` (mesmo formato do ativo) | Detalhe da dieta (`useDiet`) |
-| POST | `/diets` | ✓ | `{ name?, goal, meals[{ name, scheduledTimeInSeconds, foods[{ foodId, amountInGrams }] }] }` | `{ diet }` | Nova dieta (`useCreateDiet`) |
-| PUT | `/diets/:id` | ✓ | mesmo corpo do `POST /diets` | `{ diet }` | Editar dieta (`useUpdateDiet`) |
-| PATCH | `/diets/:id/activate` | ✓ | — | sem corpo | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
-| PATCH | `/diets/me` | ✓ | — | `{ dietId }` | Dieta → Desativar (`useDeactivateDiet`) |
+| GET | `/diets/me/active` | ✓ | — | `{ diets[] }` só com os totais (lista vazia = sem dieta ativa) | Dieta, Editar dieta (`useActiveDiet`) |
+| GET | `/diets/me` | ✓ | — | `{ diets[] }` (`DietSummary`, com `createdAt`) | Histórico de dietas (`useDiets`) |
+| GET | `/diets/me/:id` | ✓ | — | `{ diet }` só com os totais | Detalhe da dieta (`useDiet`) |
+| GET | `/diets/me/:id/meals` | ✓ | — | `{ meals[{ id, name, scheduledTimeInSeconds, foods[], recipes[] }] }` | Dieta, Detalhe da dieta, Editar dieta (`useDietMeals`) |
+| POST | `/diets` | ✓ | `{ name?, meals[{ name, scheduledTimeInSeconds, foods[{ foodId, amountInGrams }], recipes?[{ recipeId } \| { name, description?, coverImageUrl?, category?, ingredientFoods[] }] }] }` | `{ diet }` | Nova dieta (`useCreateDiet`) |
+| PUT | `/diets/me/:id` | ✓ | mesmo corpo do `POST /diets` (substitui as refeições) | `{ diet }` | Editar dieta (`useUpdateDiet`) |
+| PATCH | `/diets/me/:id/activate` | ✓ | — | sem corpo (204) | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
+| PATCH | `/diets/me/active` | ✓ | — | sem corpo (204) | Dieta → Desativar (`useDeactivateDiet`) |
 | GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` | Sheet de alimento, busca com debounce (`useFoodSearch`) |
 | GET | `/me/nutrition-logs/progress` | ✓ | `date` | `{ nutritionProgress[{ key, label, unit, target, consumed, progress }] }` | Dashboard, Dieta, Preferências, Onboarding → Pronto (`useNutritionProgress`) |
 | GET | `/nutrition-entries/me` | ✓ | `from`, `to` (= dia + 1) | `{ nutritionEntries[] }` | Dieta — itens das refeições do dia escolhido (`useNutritionEntries`) |
@@ -96,7 +97,7 @@ Implementados com mock tipado (`src/api/mocks/`) ou armazenamento local, sempre 
 | Tipos de refeição personalizados e ordem das refeições | Locais (`movfit:custom-meal-types`, `movfit:meal-layout`) | `stores/custom-meal-types.ts`, `stores/meal-layout.ts` |
 | Geração automática de plano de treino / dieta (`AUTO`) | Sugestão montada no app a partir das preferências e salva via `POST /workouts/plans` | `constants/workout-templates.ts`, Novo treino |
 | Faixa de repetições do plano (`minReps`/`maxReps` obrigatórios no `POST /workouts/plans`) | O plano pede só séries e descanso; o app envia uma faixa padrão pelo nível de experiência (`DEFAULT_REPS_RANGE_BY_EXPERIENCE`). As repetições reais são registradas por série na sessão | `constants/workout-templates.ts`, Novo treino |
-| `createdAt` em `GET /diets/me` e `isActive`/`createdAt` no `WorkoutPlanPresenter` | As listas funcionam; a data de criação só aparece quando o campo vier | `types/diet.ts`, `types/workout.ts` |
+| `isActive`/`createdAt` no `WorkoutPlanPresenter` | A lista de treinos funciona; a data de criação só aparece quando o campo vier | `types/workout.ts` |
 
 ## Observações do backend
 
