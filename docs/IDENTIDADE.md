@@ -157,7 +157,7 @@ preto. Lavanda sobre Noite dá 8,1:1 — é a combinação do ícone escuro.
 
 ### Dentro do app
 
-`src/components/BrandMark.tsx` traz o traço do kit em `react-native-svg`, com o
+`src/components/common/BrandMark.tsx` traz o traço do kit em `react-native-svg`, com o
 transform do arquivo já aplicado aos números do caminho — é o mesmo desenho, sem
 nada em tempo de execução (conferido pixel a pixel contra o SVG do kit).
 

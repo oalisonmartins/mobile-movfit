@@ -73,7 +73,7 @@ O app não usa badges/pílulas coloridas para dados. Seguindo Apple Health, WHOO
 
 ### G5 — `ListRow` para atalhos, ajustes e ações de fim de tela
 
-`src/components/Layout.tsx`
+`src/components/common/Layout/`
 
 ```tsx
 <Panel.Root>
@@ -96,7 +96,7 @@ O app não usa badges/pílulas coloridas para dados. Seguindo Apple Health, WHOO
 
 ### G7 — `Disclosure` para conteúdo secundário
 
-`src/components/Disclosure/` (composition pattern)
+`src/components/common/Disclosure/` (composition pattern)
 
 ```tsx
 <Disclosure.Root>
@@ -109,7 +109,7 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 
 ### G8 — `RingChart` em SVG
 
-`src/components/Charts/RingChart.tsx`
+`src/components/common/Charts/RingChart.tsx`
 
 - Anel em SVG (`react-native-svg`) animado com Reanimated (`useAnimatedProps` em `strokeDashoffset`).
 - Traço mais fino: `sizes.ring.medium.stroke = 12` (antes 16) e `sizes.ring.large.stroke = 16` (antes 28).
@@ -125,7 +125,7 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 
 ### G9.1 — Gráficos cartesianos (`Chart`)
 
-`src/components/Charts/Chart/`: SVG puro (`react-native-svg` + `d3-shape` para as curvas), animações no UI thread com Reanimated. Não usar ECharts nem outra lib de gráficos pesada.
+`src/components/common/Charts/Chart/`: SVG puro (`react-native-svg` + `d3-shape` para as curvas), animações no UI thread com Reanimated. Não usar ECharts nem outra lib de gráficos pesada.
 
 ```tsx
 <Chart.Root labels={labels} values={values} accessibilityLabel="Gráfico de peso com 7 registros">
@@ -152,13 +152,13 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 | Componente | Partes | Uso |
 | --- | --- | --- |
 | `Disclosure` | `Root`, `Trigger`, `Content` | Conteúdo recolhível |
-| `WeekStrip` (`src/components/workout/WeekStrip/`) | `Root`, `Day` | Semana em 7 colunas que cabem na largura (sem rolagem horizontal), com hoje, selecionado, descanso e concluído |
-| `WorkoutSession` (`src/components/workout/Session/`) | `Root`, `Header`, `Content`, `Progress`, `Demo`, `ExerciseSummary`, `SetTable`, `Footer`, `SetTypeSheet`, `SetDetailsSheet`, `ExerciseList`, `GuideSheet` | Sessão de treino em foco por exercício (ver G14) |
-| `SessionReport` (`src/components/workout/SessionReport/`) | `Root`, `Summary`, `Exercise`, `SetRow` | Detalhe de uma sessão concluída no histórico |
-| `DayPicker` (`src/components/diet/DayPicker/`) | `Root`, `Day` | Últimos 7 dias da dieta, com dia da semana, número e ponto em hoje |
-| `CalorieBudget` (`src/components/diet/CalorieBudget/`) | `Root`, `Summary`, `Macros`, `Nutrients` | Resumo do dia: kcal restantes no anel, macros com "Faltam X g" e nutrientes secundários (ver G15) |
-| `Meal` (`src/components/diet/Meal/`) | `Root`, `Header`, `Entries`, `Planned`, `AddFood` | Refeição com status, itens registrados e itens do plano com registro rápido |
-| `Settings` (`src/components/Settings/`) | `Profile`, `Section`, `Row`, `SwitchRow`, `SelectRow`, `Stats` | Telas de ajustes em lista agrupada (ver G16) |
+| `WeekStrip` (`src/components/screens/workout/WeekStrip/`) | `Root`, `Day` | Semana em 7 colunas que cabem na largura (sem rolagem horizontal), com hoje, selecionado, descanso e concluído |
+| `WorkoutSession` (`src/components/screens/workout/Session/`) | `Root`, `Header`, `Content`, `Progress`, `Demo`, `ExerciseSummary`, `SetTable`, `Footer`, `SetTypeSheet`, `SetDetailsSheet`, `ExerciseList`, `GuideSheet` | Sessão de treino em foco por exercício (ver G14) |
+| `SessionReport` (`src/components/screens/workout/SessionReport/`) | `Root`, `Summary`, `Exercise`, `SetRow` | Detalhe de uma sessão concluída no histórico |
+| `DayPicker` (`src/components/screens/diet/DayPicker/`) | `Root`, `Day` | Últimos 7 dias da dieta, com dia da semana, número e ponto em hoje |
+| `CalorieBudget` (`src/components/screens/diet/CalorieBudget/`) | `Root`, `Summary`, `Macros`, `Nutrients` | Resumo do dia: kcal restantes no anel, macros com "Faltam X g" e nutrientes secundários (ver G15) |
+| `Meal` (`src/components/screens/diet/Meal/`) | `Root`, `Header`, `Entries`, `Planned`, `AddFood` | Refeição com status, itens registrados e itens do plano com registro rápido |
+| `Settings` (`src/components/common/Settings/`) | `Profile`, `Section`, `Row`, `SwitchRow`, `SelectRow`, `Stats` | Telas de ajustes em lista agrupada (ver G16) |
 
 ### G11 — Paleta: neutros com tom de roxo
 
@@ -323,7 +323,7 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 - **Sem brilho**: as telas de `(auth)` usam o fundo neutro liso. O brilho do cabeçalho (`topbar.glow`) continua só nas telas internas.
 - **Elemento da marca**: blocos inclinados como o logo, um por área do app (Treino em degradê da marca, Dieta, Água e Peso nos tons do Dock). `Auth.Tiles variant="hero"` na boas-vindas e `variant="compact"` na linha do voltar das demais telas. Posições em `src/constants/auth-tiles.ts`. Entram uma vez com mola (`ZoomIn`), sem animação contínua.
 - **Boas-vindas** (`(auth)/welcome`): logo, composição de blocos, título, uma linha de apoio, "Começar" (`primary`) e "Já tenho conta" (`ghost`). É o destino do guard para quem não está logado.
-- **Login, cadastro e senha** (`Auth` em `src/components/Auth/`: `Root`, `Header`, `Panel`, `Form`, `PasswordRules`, `SwitchLink`, `Tiles`): cabeçalho com voltar e blocos, título e subtítulo; formulário num painel preso à base com cantos superiores arredondados; link para alternar entre login e cadastro no fim do painel. Senha com `PasswordInput` (mostrar/ocultar) e requisitos em duas colunas. "Esqueci a senha" mostra a confirmação na própria tela, com "Reenviar link".
+- **Login, cadastro e senha** (`Auth` em `src/components/screens/Auth/`: `Root`, `Header`, `Panel`, `Form`, `PasswordRules`, `SwitchLink`, `Tiles`): cabeçalho com voltar e blocos, título e subtítulo; formulário num painel preso à base com cantos superiores arredondados; link para alternar entre login e cadastro no fim do painel. Senha com `PasswordInput` (mostrar/ocultar) e requisitos em duas colunas. "Esqueci a senha" mostra a confirmação na própria tela, com "Reenviar link".
 - **Onboarding em 3 passos** (antes 5): Sobre você → Alimentação → Treino. Fuso e idioma vêm do aparelho e ficam numa lista editável no passo 1; as medidas iniciais são uma seção opcional recolhida (`Disclosure`) no fim do passo Treino. A revisão separada saiu: tudo é editável depois em Preferências.
 - **Topbar do onboarding**: voltar (a partir do passo 2), barra segmentada e "Sair". Rodapé com um único botão: "Continuar", "Criar meu plano" no último passo e "Começar a usar o Movfit" na tela final.
 - **Seções**: escolhas (cards de objetivo e duração, chips) usam `Settings.Section variant="plain"`, sem card em volta, para não empilhar card dentro de card; campos de texto continuam em `variant="form"`. Escolha única em chips usa `ChipChoice` (sem "+", com ✓ no selecionado).
