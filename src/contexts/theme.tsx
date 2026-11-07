@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react"
 import { AccessibilityInfo, useColorScheme } from "react-native"
+import { UnistylesRuntime } from "react-native-unistyles"
 import { getTheme, type Scheme, type Theme } from "@/constants/theme"
 import { type ThemeMode, useThemeStore } from "@/stores/theme"
 
@@ -12,16 +13,26 @@ type ThemeContextValue = Theme & {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-type ThemeProviderProps = {
+type Props = {
   children: ReactNode
 }
 
-export const ThemeProvider = ({ children }: ThemeProviderProps) => {
+export const ThemeProvider = ({ children }: Props) => {
   const system = useColorScheme()
   const reduceMotion = useReducedMotion()
   const { mode, setMode } = useThemeStore()
 
   const scheme: Scheme = mode === "system" ? (system === "dark" ? "dark" : "light") : mode
+
+  useEffect(() => {
+    if (mode === "system") {
+      UnistylesRuntime.setAdaptiveThemes(true)
+      return
+    }
+
+    UnistylesRuntime.setAdaptiveThemes(false)
+    UnistylesRuntime.setTheme(mode)
+  }, [mode])
 
   const value = useMemo<ThemeContextValue>(
     () => ({
