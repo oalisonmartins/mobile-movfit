@@ -2,14 +2,14 @@ import { router } from "expo-router"
 import { History } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { EmptyState } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
-import { SessionHistoryItem } from "@/components/workout/SessionHistoryItem"
+import { EmptyState } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { SessionHistoryItem } from "@/components/common/SessionHistoryItem"
 import { useTheme } from "@/contexts/theme"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 
-export default function WorkoutHistoryScreen() {
+export const WorkoutHistoryScreen = () => {
   const { colors, sizes } = useTheme()
   const insets = useSafeAreaInsets()
   const sessions = useWorkoutHistory()
@@ -39,3 +39,5 @@ export default function WorkoutHistoryScreen() {
     </View>
   )
 }
+
+export default WorkoutHistoryScreen

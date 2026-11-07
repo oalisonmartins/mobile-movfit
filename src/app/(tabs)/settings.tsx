@@ -20,22 +20,19 @@ import {
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/AppTopbar"
-import { BottomSheet, ConfirmSheet } from "@/components/BottomSheet"
-import { BrandMark } from "@/components/BrandMark"
-import { Button } from "@/components/Button"
-import { ErrorState, InfoNote, ScreenSkeleton } from "@/components/Feedback"
-import { Input } from "@/components/Input"
-import { PageHeader, Screen } from "@/components/Layout"
-import { Settings } from "@/components/Settings"
-import { Text } from "@/components/Text"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { ConfirmSheet } from "@/components/common/BottomSheet"
+import { BrandMark } from "@/components/common/BrandMark"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { PageHeader, Screen } from "@/components/common/Layout"
+import { Settings } from "@/components/common/Settings"
+import { Text } from "@/components/common/Text"
+import { PasswordSheet } from "@/components/screens/settings/PasswordSheet"
 import { GOAL_LABELS, LANGUAGE_OPTIONS } from "@/constants/labels"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
-import { PASSWORD_RULES } from "@/constants/password-rules"
-import type { ToneName } from "@/constants/theme"
+import { type ToneName } from "@/constants/theme"
 import { useTheme } from "@/contexts/theme"
 import { UnitSystem } from "@/enums/profile"
-import { useChangePassword } from "@/hooks/mutations/auth/use-change-password"
 import { useDeleteAccount } from "@/hooks/mutations/auth/use-delete-account"
 import { useSignout } from "@/hooks/mutations/auth/use-signout"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
@@ -44,7 +41,7 @@ import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { NOTIFICATION_OPTIONS, type NotificationOptionId, usePreferences } from "@/stores/preferences"
-import type { ThemeMode } from "@/stores/theme"
+import { type ThemeMode } from "@/stores/theme"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { languageFromLocale } from "@/utils/language-from-locale"
 
@@ -75,7 +72,7 @@ interface Options {
   timezone: string
 }
 
-export default function SettingsScreen() {
+export const SettingsScreen = () => {
   const { colors, mode, setMode, spacing } = useTheme()
 
   const { data: user } = useMe()
@@ -286,49 +283,4 @@ export default function SettingsScreen() {
   )
 }
 
-function PasswordSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const change = useChangePassword()
-  const [current, setCurrent] = useState("")
-  const [next, setNext] = useState("")
-  const [error, setError] = useState<string>()
-
-  const submit = () => {
-    if (!current) return setError("Informe a senha atual")
-    if (!PASSWORD_RULES.every(r => r.test(next))) return setError("A nova senha não atende aos requisitos")
-    setError(undefined)
-    change.mutate(
-      { currentPassword: current, newPassword: next },
-      {
-        onSuccess: () => {
-          toast.success("Senha alterada")
-          setCurrent("")
-          setNext("")
-          onClose()
-        },
-      },
-    )
-  }
-
-  return (
-    <BottomSheet visible={visible} onClose={onClose} title="Alterar senha">
-      <Input
-        label="Senha atual"
-        secureTextEntry
-        value={current}
-        onChangeText={setCurrent}
-        autoComplete="current-password"
-      />
-      <Input
-        label="Nova senha"
-        secureTextEntry
-        value={next}
-        onChangeText={setNext}
-        autoComplete="new-password"
-        hint="Mínimo de 8 caracteres, com maiúscula, minúscula, número e símbolo"
-        error={error}
-      />
-      <InfoNote tone="warning">A troca de senha ainda está em desenvolvimento.</InfoNote>
-      <Button label="Salvar nova senha" onPress={submit} loading={change.isPending} fullWidth />
-    </BottomSheet>
-  )
-}
+export default SettingsScreen

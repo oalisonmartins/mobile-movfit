@@ -59,7 +59,25 @@ export interface WorkoutPlan {
 
 export type SerializedWorkoutPlan = Omit<WorkoutPlan, "createdAt"> & { createdAt: string }
 
-// TODO: não há endpoint de histórico/streak de treinos no backend (dados locais em stores/workout.ts)
+export type WorkoutStreakDayStatus = "COMPLETED" | "MISSED" | "PENDING" | "REST"
+
+export interface WorkoutPlanStreakDay {
+  date: string
+  weekDay: WeekDay
+  status: WorkoutStreakDayStatus
+}
+
+export interface WorkoutPlanStreak {
+  from: string
+  to: string
+  currentStreakInDays: number
+  bestStreakInDays: number
+  completedDaysCount: number
+  missedDaysCount: number
+  consistencyPercentage: number | null
+  days: WorkoutPlanStreakDay[]
+}
+
 export interface WorkoutStreak {
   currentStreakInDays: number
   bestStreakInDays: number

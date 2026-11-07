@@ -1,0 +1,47 @@
+import { type ReactNode } from "react"
+import { View } from "react-native"
+import { Button } from "@/components/common/Button"
+import { useTheme } from "@/contexts/theme"
+import { BottomSheet } from "./BottomSheet"
+
+type Props = {
+  visible: boolean
+  onClose: () => void
+  onConfirm: () => void
+  title: string
+  description?: string
+  confirmLabel?: string
+  destructive?: boolean
+  loading?: boolean
+  children?: ReactNode
+}
+
+export const ConfirmSheet = ({
+  visible,
+  onClose,
+  onConfirm,
+  title,
+  description,
+  confirmLabel = "Confirmar",
+  destructive,
+  loading,
+  children,
+}: Props) => {
+  const { spacing } = useTheme()
+
+  return (
+    <BottomSheet visible={visible} onClose={onClose} title={title} description={description}>
+      {children}
+      <View style={{ gap: spacing[2.5] }}>
+        <Button
+          label={confirmLabel}
+          variant={destructive ? "destructive" : "primary"}
+          onPress={onConfirm}
+          loading={loading}
+          fullWidth
+        />
+        <Button label="Cancelar" variant="outline" onPress={onClose} fullWidth />
+      </View>
+    </BottomSheet>
+  )
+}

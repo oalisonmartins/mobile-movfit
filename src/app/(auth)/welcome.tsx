@@ -1,10 +1,10 @@
 import { router } from "expo-router"
 import { ScrollView, StyleSheet, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { Auth } from "@/components/Auth"
-import { Button } from "@/components/Button"
-import { Logo } from "@/components/Logo"
-import { Text } from "@/components/Text"
+import { Button } from "@/components/common/Button"
+import { Logo } from "@/components/common/Logo"
+import { Text } from "@/components/common/Text"
+import { Auth } from "@/components/screens/Auth"
 import { useTheme } from "@/contexts/theme"
 
 const WelcomeScreen = () => {

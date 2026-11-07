@@ -2,9 +2,9 @@ import { router } from "expo-router"
 import { Salad } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
-import { Settings } from "@/components/Settings"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { Settings } from "@/components/common/Settings"
 import { useTheme } from "@/contexts/theme"
 import { useDiets } from "@/hooks/queries/diet/use-diets"
 import type { DietSummary } from "@/types/diet"
@@ -17,7 +17,7 @@ const openDiet = (dietId: string) => router.navigate({ pathname: "/diet/[id]", p
 const sortByNewest = (diets: DietSummary[]) =>
   diets.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
 
-export default function DietHistoryScreen() {
+export const DietHistoryScreen = () => {
   const { colors, sizes } = useTheme()
   const insets = useSafeAreaInsets()
   const diets = useDiets()
@@ -83,3 +83,5 @@ export default function DietHistoryScreen() {
     </View>
   )
 }
+
+export default DietHistoryScreen

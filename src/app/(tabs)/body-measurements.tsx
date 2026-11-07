@@ -1,16 +1,16 @@
 import { addDays, subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
-import { AppTopbar } from "@/components/AppTopbar"
-import { MeasurementComparison } from "@/components/body-measurement/MeasurementComparison"
-import { MeasurementInsight } from "@/components/body-measurement/MeasurementInsight"
-import { NewBodyMeasurementForm } from "@/components/body-measurement/NewBodyMeasurementForm"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { HistoryHint } from "@/components/HistoryHint"
-import { ChipGroup, SegmentedTabs } from "@/components/Input"
-import { PageHeader, Screen } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
-import { Text } from "@/components/Text"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { HistoryHint } from "@/components/common/HistoryHint"
+import { ChipGroup, SegmentedTabs } from "@/components/common/Input"
+import { PageHeader, Screen } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { Text } from "@/components/common/Text"
+import { MeasurementComparison } from "@/components/screens/body-measurement/MeasurementComparison"
+import { MeasurementInsight } from "@/components/screens/body-measurement/MeasurementInsight"
+import { NewBodyMeasurementForm } from "@/components/screens/body-measurement/NewBodyMeasurementForm"
 import { MEASUREMENT_INTERVAL_DAYS } from "@/constants/body-measurement-guide"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
@@ -42,7 +42,7 @@ const PERIODS = [
 ] as const
 type Period = (typeof PERIODS)[number]["value"]
 
-export default function BodyMeasurementScreen() {
+export const BodyMeasurementScreen = () => {
   const { colors } = useTheme()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
@@ -223,3 +223,5 @@ export default function BodyMeasurementScreen() {
     </Screen>
   )
 }
+
+export default BodyMeasurementScreen

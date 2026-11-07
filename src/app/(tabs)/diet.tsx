@@ -4,17 +4,17 @@ import { History, Pause, PencilLine, Salad, SlidersHorizontal, UtensilsCrossed }
 import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/AppTopbar"
-import { ConfirmSheet } from "@/components/BottomSheet"
-import { Button } from "@/components/Button"
-import { CalorieBudget } from "@/components/diet/CalorieBudget"
-import { DayPicker } from "@/components/diet/DayPicker"
-import { Meal } from "@/components/diet/Meal"
-import { PlanTotals } from "@/components/diet/PlanTotals"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { type FoodSelection, FoodSheet } from "@/components/FoodSheet"
-import { ListRow, PageHeader, Screen } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { ConfirmSheet } from "@/components/common/BottomSheet"
+import { Button } from "@/components/common/Button"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { type FoodSelection, FoodSheet } from "@/components/common/FoodSheet"
+import { ListRow, PageHeader, Screen } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
+import { DayPicker } from "@/components/screens/diet/DayPicker"
+import { Meal } from "@/components/screens/diet/Meal"
+import { PlanTotals } from "@/components/screens/diet/PlanTotals"
 import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
 import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
@@ -60,7 +60,7 @@ const describeSelectedDate = (date: string, isToday: boolean) => {
 
 const toErrorMessage = (error: unknown) => (error instanceof Error ? error.message : "Não foi possível registrar")
 
-export default function DietScreen() {
+export const DietScreen = () => {
   const now = nowInTimezone()
   const today = toApiDate(now)
   const recentDays = getRecentDays(RECENT_DAYS_COUNT, now)
@@ -319,3 +319,5 @@ export default function DietScreen() {
     </Screen>
   )
 }
+
+export default DietScreen

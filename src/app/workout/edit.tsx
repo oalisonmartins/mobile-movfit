@@ -1,9 +1,9 @@
 import { router } from "expo-router"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
-import { PlanEditor } from "@/components/workout/PlanEditor"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { PlanEditor } from "@/components/screens/workout/PlanEditor"
 import { useTheme } from "@/contexts/theme"
 import { useUpdateWorkoutPlan } from "@/hooks/mutations/workout/use-update-workout-plan"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
@@ -17,7 +17,7 @@ import { createDayDraftsFromPlan } from "@/utils/workouts/create-day-drafts-from
 
 const SCREEN_TITLE = "Editar plano de treino"
 
-export default function EditWorkoutScreen() {
+export const EditWorkoutScreen = () => {
   const { colors, sizes } = useTheme()
   const preference = useWorkoutPreference()
   const plan = useActiveWorkoutPlan()
@@ -95,3 +95,5 @@ export default function EditWorkoutScreen() {
     />
   )
 }
+
+export default EditWorkoutScreen

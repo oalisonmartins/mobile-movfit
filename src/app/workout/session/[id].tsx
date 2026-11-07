@@ -2,14 +2,14 @@ import { router, useLocalSearchParams } from "expo-router"
 import { History } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { Button } from "@/components/Button"
-import { EmptyState } from "@/components/Feedback"
-import { BackHeader, StickyFooter } from "@/components/Layout"
-import { SessionReport } from "@/components/workout/SessionReport"
+import { Button } from "@/components/common/Button"
+import { EmptyState } from "@/components/common/Feedback"
+import { BackHeader, StickyFooter } from "@/components/common/Layout"
+import { SessionReport } from "@/components/screens/workout/SessionReport"
 import { useTheme } from "@/contexts/theme"
 import { useWorkoutSessionDetail } from "@/hooks/use-workout-session-detail"
 
-export default function WorkoutSessionDetailScreen() {
+export const WorkoutSessionDetailScreen = () => {
   const { colors, sizes } = useTheme()
   const insets = useSafeAreaInsets()
   const { id: sessionId, isNew } = useLocalSearchParams<{ id: string; isNew?: string }>()
@@ -52,3 +52,5 @@ export default function WorkoutSessionDetailScreen() {
     </View>
   )
 }
+
+export default WorkoutSessionDetailScreen

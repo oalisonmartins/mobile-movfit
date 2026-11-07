@@ -1,0 +1,68 @@
+import { ChevronDown, Minus } from "lucide-react-native"
+import { Pressable, View } from "react-native"
+import { Text } from "@/components/common/Text"
+import { useTheme } from "@/contexts/theme"
+import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
+import { styles } from "./styles"
+
+type Props = {
+  typeId: string
+  label: string
+  typeLabel: string
+  canRemove: boolean
+  onEditType: () => void
+  onRemove: () => void
+}
+
+export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemove }: Props) => {
+  const { colors, radii, spacing, sizes } = useTheme()
+
+  return (
+    <View style={[styles.row, { gap: spacing[2] }]}>
+      <Pressable
+        onPress={onEditType}
+        accessibilityRole="button"
+        accessibilityLabel={`Série ${label}, tipo ${typeLabel}. Alterar tipo`}
+        style={({ pressed }) => [
+          styles.row,
+          styles.flex,
+          {
+            gap: spacing[2],
+            minHeight: sizes.minTouch,
+            paddingHorizontal: spacing[2],
+            borderRadius: radii.control,
+            backgroundColor: pressed ? colors.panel.link.pressed : colors.input.backgroundSubtle,
+          },
+        ]}
+      >
+        <Text variant="bodyStrong" color={getSetTypeColor(colors, typeId)} style={styles.code}>
+          {label}
+        </Text>
+        <Text variant="body" numberOfLines={1} style={styles.flex}>
+          {typeLabel}
+        </Text>
+        <ChevronDown size={sizes.icon.sm} color={colors.text.muted} />
+      </Pressable>
+
+      {canRemove ? (
+        <Pressable
+          onPress={onRemove}
+          accessibilityRole="button"
+          accessibilityLabel={`Remover série ${label}`}
+          hitSlop={spacing[1.5]}
+          style={({ pressed }) => [
+            styles.action,
+            {
+              borderRadius: radii.full,
+              backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+            },
+          ]}
+        >
+          <Minus size={sizes.icon.sm} color={colors.text.muted} />
+        </Pressable>
+      ) : (
+        <View style={styles.action} />
+      )}
+    </View>
+  )
+}

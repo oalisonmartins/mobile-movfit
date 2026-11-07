@@ -33,11 +33,11 @@ interface ContextData {
 
 export const AuthContext = createContext<ContextData>({} as ContextData)
 
-type ProviderProps = {
+type Props = {
   children: ReactNode
 }
 
-export const AuthProvider = ({ children }: ProviderProps) => {
+export const AuthProvider = ({ children }: Props) => {
   const [isRestoring, setIsRestoring] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
 

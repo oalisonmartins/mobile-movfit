@@ -12,16 +12,16 @@ import {
 } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
-import { AppTopbar } from "@/components/AppTopbar"
-import { Button } from "@/components/Button"
-import { ExerciseListItem } from "@/components/ExerciseListItem"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { ListRow, PageHeader, Screen } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
-import { StreakCard } from "@/components/StreakCard"
-import { Text } from "@/components/Text"
-import { SessionHistoryItem } from "@/components/workout/SessionHistoryItem"
-import { WeekStrip } from "@/components/workout/WeekStrip"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { Button } from "@/components/common/Button"
+import { ExerciseListItem } from "@/components/common/ExerciseListItem"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { ListRow, PageHeader, Screen } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { SessionHistoryItem } from "@/components/common/SessionHistoryItem"
+import { Text } from "@/components/common/Text"
+import { StreakCard } from "@/components/screens/StreakCard"
+import { WeekStrip } from "@/components/screens/workout/WeekStrip"
 import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
@@ -36,7 +36,7 @@ import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 
 const HISTORY_PREVIEW_LIMIT = 3
 
-export default function WorkoutScreen() {
+export const WorkoutScreen = () => {
   const { colors, spacing } = useTheme()
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
@@ -248,3 +248,5 @@ export default function WorkoutScreen() {
     </Screen>
   )
 }
+
+export default WorkoutScreen

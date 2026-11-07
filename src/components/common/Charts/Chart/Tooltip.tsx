@@ -1,0 +1,122 @@
+import { useState } from "react"
+import { LayoutChangeEvent, StyleSheet, View } from "react-native"
+import { Text } from "@/components/common/Text"
+import { radii, spacing } from "@/constants/theme"
+import { useTheme } from "@/contexts/theme"
+import { createValueFormatter } from "@/utils/charts/create-value-formatter"
+import { FormatValue } from "../types"
+import { useChart } from "./context"
+
+const DOT_SIZE = 8
+
+export interface TooltipSeries {
+  label: string
+  color: string
+  values: (number | null)[]
+}
+
+type Props = {
+  series: TooltipSeries[]
+  formatValue: FormatValue
+}
+
+export const Tooltip = ({ series, formatValue }: Props) => {
+  const { colors } = useTheme()
+  const { labels, layout, width, activeIndex } = useChart()
+
+  const [tooltipWidth, setTooltipWidth] = useState(0)
+
+  if (activeIndex === null) return null
+
+  const { tooltip } = colors.chart
+  const formatTooltipValue = createValueFormatter(formatValue)
+  const centeredLeft = layout.getX(activeIndex) - tooltipWidth / 2
+  const left = Math.min(Math.max(centeredLeft, 0), Math.max(width - tooltipWidth, 0))
+  const isSingleSeries = series.length === 1
+
+  const measureTooltip = (event: LayoutChangeEvent) => {
+    setTooltipWidth(event.nativeEvent.layout.width)
+  }
+
+  return (
+    <View
+      pointerEvents="none"
+      onLayout={measureTooltip}
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.container,
+        isSingleSeries ? styles.singleSeries : styles.multipleSeries,
+        {
+          left,
+          opacity: tooltipWidth > 0 ? 1 : 0,
+          backgroundColor: tooltip.background,
+          borderColor: tooltip.border,
+        },
+      ]}
+    >
+      {isSingleSeries ? (
+        <>
+          <Text variant="label" color={tooltip.title}>
+            {formatTooltipValue(series[0].values[activeIndex])}
+          </Text>
+          <Text variant="caption" color={tooltip.text}>
+            {labels[activeIndex]}
+          </Text>
+        </>
+      ) : (
+        <>
+          <Text variant="caption" color={tooltip.text}>
+            {labels[activeIndex]}
+          </Text>
+          {series.map(item => (
+            <View key={item.label} style={styles.row}>
+              <View style={[styles.dot, { backgroundColor: item.color }]} />
+              <Text variant="caption" color={tooltip.text} style={styles.label}>
+                {item.label}
+              </Text>
+              <Text variant="captionStrong" color={tooltip.title}>
+                {formatTooltipValue(item.values[activeIndex])}
+              </Text>
+            </View>
+          ))}
+        </>
+      )}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    position: "absolute",
+    top: 0,
+    borderWidth: 1,
+  },
+  singleSeries: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: spacing[1.5],
+    paddingVertical: spacing[1],
+    paddingHorizontal: spacing[2.5],
+    borderRadius: radii.full,
+  },
+  multipleSeries: {
+    gap: spacing[1],
+    paddingVertical: spacing[1.5],
+    paddingHorizontal: spacing[2.5],
+    borderRadius: radii.lg,
+  },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[1.5],
+  },
+  dot: {
+    width: DOT_SIZE,
+    height: DOT_SIZE,
+    borderRadius: DOT_SIZE / 2,
+  },
+  label: {
+    flexGrow: 1,
+    marginRight: spacing[3],
+  },
+})

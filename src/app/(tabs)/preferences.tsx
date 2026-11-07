@@ -3,12 +3,12 @@ import { CalendarDays, Gauge, RefreshCw, Save, Target, Timer } from "lucide-reac
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/AppTopbar"
-import { Button } from "@/components/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { Field, MultiChoice, NumberPicker, Select, SingleChoice, UnitInput } from "@/components/Input"
-import { PageHeader, Screen, StickyFooter } from "@/components/Layout"
-import { Settings } from "@/components/Settings"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { Button } from "@/components/common/Button"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { Field, MultiChoice, NumberPicker, Select, SingleChoice, UnitInput } from "@/components/common/Input"
+import { PageHeader, Screen, StickyFooter } from "@/components/common/Layout"
+import { Settings } from "@/components/common/Settings"
 import { EXPERIENCE_LEVEL_LABELS, MUSCLE_LABELS, SESSIONS_DURATION_LABELS } from "@/constants/labels"
 import {
   ACTIVITY_OPTIONS,
@@ -48,7 +48,7 @@ interface FormState {
   allergies: string[]
 }
 
-export default function PreferencesScreen() {
+export const PreferencesScreen = () => {
   const { colors, spacing, sizes } = useTheme()
   const today = toApiDate(nowInTimezone())
 
@@ -308,3 +308,5 @@ export default function PreferencesScreen() {
     </Screen>
   )
 }
+
+export default PreferencesScreen

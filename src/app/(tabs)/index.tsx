@@ -1,16 +1,16 @@
 import { router } from "expo-router"
 import { View } from "react-native"
-import { AppTopbar } from "@/components/AppTopbar"
-import { RingChart } from "@/components/Charts"
-import { DrinkWater } from "@/components/DrinkWater"
-import { DashboardErrorIndicator } from "@/components/dashboard/ErrorIndicator"
-import { DashboardSkeleton } from "@/components/dashboard/Skeleton"
-import { TodayWorkout } from "@/components/dashboard/TodayWorkout"
-import { Screen } from "@/components/Layout"
-import { MacroSummary } from "@/components/MacroSummary"
-import { Panel } from "@/components/Panel"
-import { StatCard } from "@/components/StatCard"
-import { Text } from "@/components/Text"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { RingChart } from "@/components/common/Charts"
+import { DrinkWater } from "@/components/common/DrinkWater"
+import { Screen } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { StatCard } from "@/components/common/StatCard"
+import { Text } from "@/components/common/Text"
+import { DashboardErrorIndicator } from "@/components/screens/dashboard/ErrorIndicator"
+import { DashboardSkeleton } from "@/components/screens/dashboard/Skeleton"
+import { TodayWorkout } from "@/components/screens/dashboard/TodayWorkout"
+import { MacroSummary } from "@/components/screens/MacroSummary"
 import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDashboard } from "@/hooks/use-dashboard"
@@ -21,7 +21,7 @@ import { formatNumber } from "@/utils/numbers/format-number"
 import { formatPercent } from "@/utils/numbers/format-percent"
 import { formatSigned } from "@/utils/numbers/format-signed"
 
-export default function DashboardScreen() {
+export const DashboardScreen = () => {
   const { colors, spacing } = useTheme()
 
   const { data: me } = useMe()
@@ -130,3 +130,5 @@ export default function DashboardScreen() {
     </Screen>
   )
 }
+
+export default DashboardScreen

@@ -4,12 +4,12 @@ import { useState } from "react"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-import { ConfirmSheet } from "@/components/BottomSheet"
-import { Button } from "@/components/Button"
-import { ExerciseListItem } from "@/components/ExerciseListItem"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader, PageHeader, StickyFooter } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
+import { ConfirmSheet } from "@/components/common/BottomSheet"
+import { Button } from "@/components/common/Button"
+import { ExerciseListItem } from "@/components/common/ExerciseListItem"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader, PageHeader, StickyFooter } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS } from "@/enums/workout"
@@ -19,7 +19,7 @@ import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-day
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 
-export default function WorkoutPlanDetailScreen() {
+export const WorkoutPlanDetailScreen = () => {
   const { colors, sizes } = useTheme()
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -140,3 +140,5 @@ export default function WorkoutPlanDetailScreen() {
     </View>
   )
 }
+
+export default WorkoutPlanDetailScreen

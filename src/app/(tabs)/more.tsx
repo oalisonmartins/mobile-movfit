@@ -1,5 +1,7 @@
 import { Redirect } from "expo-router"
 
-export default function MoreScreen() {
+export const MoreScreen = () => {
   return <Redirect href="/" />
 }
+
+export default MoreScreen

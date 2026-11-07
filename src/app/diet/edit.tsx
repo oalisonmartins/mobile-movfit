@@ -1,9 +1,9 @@
 import { router } from "expo-router"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { DietEditor } from "@/components/diet/DietEditor"
-import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { DietEditor } from "@/components/screens/diet/DietEditor"
 import { useTheme } from "@/contexts/theme"
 import { useUpdateDiet } from "@/hooks/mutations/diet/use-update-diet"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
@@ -15,7 +15,7 @@ import { createMealDraftsFromDiet } from "@/utils/diets/create-meal-drafts-from-
 
 const SCREEN_TITLE = "Editar dieta"
 
-export default function EditDietScreen() {
+export const EditDietScreen = () => {
   const { colors, sizes } = useTheme()
   const preference = useDietPreference()
   const diet = useActiveDiet()
@@ -85,3 +85,5 @@ export default function EditDietScreen() {
     />
   )
 }
+
+export default EditDietScreen

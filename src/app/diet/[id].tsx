@@ -4,13 +4,13 @@ import { useState } from "react"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-import { ConfirmSheet } from "@/components/BottomSheet"
-import { Button } from "@/components/Button"
-import { DietBuilder } from "@/components/diet/DietBuilder"
-import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader, PageHeader, StickyFooter } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
-import { Settings } from "@/components/Settings"
+import { ConfirmSheet } from "@/components/common/BottomSheet"
+import { Button } from "@/components/common/Button"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader, PageHeader, StickyFooter } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { Settings } from "@/components/common/Settings"
+import { DietBuilder } from "@/components/screens/diet/DietBuilder"
 import { useTheme } from "@/contexts/theme"
 import { useActivateDiet } from "@/hooks/mutations/diet/use-activate-diet"
 import { useDiet } from "@/hooks/queries/diet/use-diet"
@@ -20,7 +20,7 @@ import { formatNumber } from "@/utils/numbers/format-number"
 
 const DEFAULT_DIET_NAME = "Dieta sem nome"
 
-export default function DietDetailScreen() {
+export const DietDetailScreen = () => {
   const { colors, sizes } = useTheme()
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -158,3 +158,5 @@ export default function DietDetailScreen() {
     </View>
   )
 }
+
+export default DietDetailScreen

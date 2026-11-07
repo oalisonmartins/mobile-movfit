@@ -3,11 +3,11 @@ import { View } from "react-native"
 import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
-import { Button } from "@/components/Button"
-import { StickyFooter } from "@/components/Layout"
-import { type Errors, initialDraft, toPayload, validate } from "@/components/onboarding/draft"
-import { Steps } from "@/components/onboarding/Steps"
-import { ONBOARDING_STEPS, Topbar } from "@/components/onboarding/Topbar"
+import { Button } from "@/components/common/Button"
+import { StickyFooter } from "@/components/common/Layout"
+import { type Errors, initialDraft, toPayload, validate } from "@/components/screens/onboarding/draft"
+import { Steps } from "@/components/screens/onboarding/Steps"
+import { ONBOARDING_STEPS, Topbar } from "@/components/screens/onboarding/Topbar"
 import { useAuth } from "@/contexts/auth"
 import { useTheme } from "@/contexts/theme"
 import { useCompleteOnboarding } from "@/hooks/mutations/onboarding/use-complete-onboarding"
@@ -37,7 +37,7 @@ const COPY = [
 const LAST_QUESTION_STEP = ONBOARDING_STEPS.length - 1
 const READY_STEP = ONBOARDING_STEPS.length
 
-export default function OnboardingScreen() {
+export const OnboardingScreen = () => {
   const { colors, sizes, spacing } = useTheme()
   const { signout } = useAuth()
 
@@ -190,3 +190,5 @@ export default function OnboardingScreen() {
     </View>
   )
 }
+
+export default OnboardingScreen

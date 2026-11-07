@@ -1,34 +1,29 @@
-import { format, subDays } from "date-fns"
-import { BellRing, Scale } from "lucide-react-native"
+import { subDays } from "date-fns"
+import { Scale } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
-import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/AppTopbar"
-import { Button, IconButton } from "@/components/Button"
-import { Chart } from "@/components/Charts"
-import { Delta } from "@/components/Delta"
-import { EmptyState, ErrorState, ScreenSkeleton, type Tone } from "@/components/Feedback"
-import { HistoryHint } from "@/components/HistoryHint"
-import { Input, SegmentedTabs, UnitInput } from "@/components/Input"
-import { PageHeader, Screen } from "@/components/Layout"
-import { Panel } from "@/components/Panel"
-import { Text } from "@/components/Text"
-import { WeightReminderSheet } from "@/components/weight/ReminderSheet"
-import { CHART_DATE_FORMAT, INPUT_DATE_FORMAT } from "@/constants/dates"
+import { AppTopbar } from "@/components/common/AppTopbar"
+import { Chart } from "@/components/common/Charts"
+import { Delta } from "@/components/common/Delta"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { HistoryHint } from "@/components/common/HistoryHint"
+import { SegmentedTabs } from "@/components/common/Input"
+import { PageHeader, Screen } from "@/components/common/Layout"
+import { Panel } from "@/components/common/Panel"
+import { Text } from "@/components/common/Text"
+import { RecordRow } from "@/components/screens/weight/RecordRow"
+import { RegisterWeightForm } from "@/components/screens/weight/RegisterWeightForm"
+import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
+import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { CHART_MIN_RECORDS, WEIGHT_RELIABLE_TREND_RECORDS } from "@/constants/progress-history"
 import { useTheme } from "@/contexts/theme"
-import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
-import { weightText } from "@/schemas/profile"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { maskInputDate } from "@/utils/masks/mask-input-date"
 import { formatKg } from "@/utils/numbers/format-kg"
-import { parseDecimal } from "@/utils/numbers/parse-decimal"
 import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
 const PERIODS = [
@@ -36,9 +31,10 @@ const PERIODS = [
   { value: "30", label: "30d" },
   { value: "90", label: "90d" },
 ] as const
+
 type Period = (typeof PERIODS)[number]["value"]
 
-export default function WeightScreen() {
+export const WeightScreen = () => {
   const { colors, spacing } = useTheme()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("30")
@@ -198,110 +194,4 @@ export default function WeightScreen() {
   )
 }
 
-function RecordRow({
-  date,
-  value,
-  delta,
-  tone,
-  isFirst,
-}: {
-  date: string
-  value: string
-  delta?: number
-  tone: Tone
-  isFirst: boolean
-}) {
-  const { colors, spacing } = useTheme()
-
-  return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: spacing[3],
-        paddingTop: isFirst ? 0 : spacing[3],
-        borderTopWidth: isFirst ? 0 : 1,
-        borderTopColor: colors.surface.divider,
-      }}
-    >
-      <Text tone="muted" style={{ flex: 1 }}>
-        {date}
-      </Text>
-      {delta ? <Delta value={delta} unit="kg" tone={tone} /> : null}
-      <Text variant="bodyStrong" style={{ fontVariant: ["tabular-nums"] }}>
-        {value}
-      </Text>
-    </View>
-  )
-}
-
-function RegisterWeightForm({ onOpenReminder }: { onOpenReminder: () => void }) {
-  const { spacing } = useTheme()
-  const register = useRegisterWeight()
-  const [weight, setWeight] = useState("")
-  const [date, setDate] = useState(() => format(nowInTimezone(), INPUT_DATE_FORMAT))
-  const [errors, setErrors] = useState<{ weight?: string; date?: string }>({})
-
-  const submit = () => {
-    const w = weightText.safeParse(weight)
-    const iso = parseInputDate(date)
-    const next = {
-      weight: w.success ? undefined : w.error.issues[0]?.message,
-      date: !iso ? "Data inválida" : iso > toApiDate(nowInTimezone()) ? "A data não pode ser no futuro" : undefined,
-    }
-    setErrors(next)
-    if (next.weight || next.date || !iso) return
-    register.mutate(
-      { weightInKg: parseDecimal(weight), date: iso },
-      {
-        onSuccess: () => {
-          toast.success("Peso registrado — suas metas foram recalculadas")
-          setWeight("")
-        },
-        onError: e => toast.error(e.message),
-      },
-    )
-  }
-
-  return (
-    <Panel.Root>
-      <Panel.Header
-        title="Registrar peso"
-        action={
-          <IconButton
-            icon={BellRing}
-            tone="track"
-            accessibilityLabel="Configurar lembrete de pesagem"
-            onPress={onOpenReminder}
-          />
-        }
-      />
-      <View style={{ flexDirection: "row", gap: spacing[3] }}>
-        <View style={{ flex: 1 }}>
-          <UnitInput
-            label="Peso"
-            unit="kg"
-            placeholder="68,4"
-            value={weight}
-            onChangeText={setWeight}
-            error={errors.weight}
-          />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Input
-            label="Data"
-            keyboardType="number-pad"
-            value={date}
-            onChangeText={t => setDate(maskInputDate(t))}
-            error={errors.date}
-            maxLength={10}
-          />
-        </View>
-      </View>
-      <Button label="Registrar" onPress={submit} loading={register.isPending} fullWidth />
-      <Text variant="caption" tone="muted" style={{ textAlign: "center" }}>
-        Registrar de novo no mesmo dia substitui o valor.
-      </Text>
-    </Panel.Root>
-  )
-}
+export default WeightScreen

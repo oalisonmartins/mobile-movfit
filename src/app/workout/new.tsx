@@ -1,9 +1,9 @@
 import { router } from "expo-router"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
-import { PlanEditor } from "@/components/workout/PlanEditor"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { PlanEditor } from "@/components/screens/workout/PlanEditor"
 import { useTheme } from "@/contexts/theme"
 import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
@@ -12,7 +12,7 @@ import { suggestWorkoutPlan } from "@/utils/workouts/suggest-workout-plan"
 
 const SCREEN_TITLE = "Novo plano de treino"
 
-export default function NewWorkoutScreen() {
+export const NewWorkoutScreen = () => {
   const { colors, sizes } = useTheme()
   const preference = useWorkoutPreference()
   const createPlan = useCreateWorkoutPlan()
@@ -55,3 +55,5 @@ export default function NewWorkoutScreen() {
     />
   )
 }
+
+export default NewWorkoutScreen

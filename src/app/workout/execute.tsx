@@ -5,11 +5,11 @@ import { Flag } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
-import { ConfirmSheet } from "@/components/BottomSheet"
-import { Button } from "@/components/Button"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
-import { WorkoutSession } from "@/components/workout/Session"
+import { ConfirmSheet } from "@/components/common/BottomSheet"
+import { Button } from "@/components/common/Button"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { WorkoutSession } from "@/components/screens/workout/Session"
 import { useTheme } from "@/contexts/theme"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
@@ -22,7 +22,7 @@ const askNotificationPermission = async () => {
   await Promise.allSettled([requestNotificationPermission()])
 }
 
-export default function WorkoutSessionScreen() {
+export const WorkoutSessionScreen = () => {
   useKeepAwake()
   const { colors, sizes } = useTheme()
   const { day: dayId } = useLocalSearchParams<{ day: string }>()
@@ -167,3 +167,5 @@ export default function WorkoutSessionScreen() {
     </WorkoutSession.Root>
   )
 }
+
+export default WorkoutSessionScreen

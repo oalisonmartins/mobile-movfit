@@ -1,8 +1,8 @@
 import { router, Stack } from "expo-router"
 import { View } from "react-native"
 
-import { Button } from "@/components/Button"
-import { Text } from "@/components/Text"
+import { Button } from "@/components/common/Button"
+import { Text } from "@/components/common/Text"
 import { useTheme } from "@/contexts/theme"
 
 const NotFound = () => {

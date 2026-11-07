@@ -2,9 +2,9 @@ import { router } from "expo-router"
 import { ClipboardList, Dumbbell } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/Feedback"
-import { BackHeader } from "@/components/Layout"
-import { Settings } from "@/components/Settings"
+import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { BackHeader } from "@/components/common/Layout"
+import { Settings } from "@/components/common/Settings"
 import { useTheme } from "@/contexts/theme"
 import { useWorkoutPlans } from "@/hooks/queries/workout/use-workout-plans"
 import type { WorkoutPlan } from "@/types/workout"
@@ -16,7 +16,7 @@ const openPlan = (workoutPlanId: string) =>
 const sortByNewest = (plans: WorkoutPlan[]) =>
   plans.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
 
-export default function WorkoutPlansScreen() {
+export const WorkoutPlansScreen = () => {
   const { colors, sizes } = useTheme()
   const insets = useSafeAreaInsets()
   const plans = useWorkoutPlans()
@@ -84,3 +84,5 @@ export default function WorkoutPlansScreen() {
     </View>
   )
 }
+
+export default WorkoutPlansScreen
