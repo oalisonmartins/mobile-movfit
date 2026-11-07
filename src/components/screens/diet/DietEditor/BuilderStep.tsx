@@ -34,8 +34,21 @@ export const BuilderStep = ({ editor, mealsPerDay, notice }: Props) => {
       />
 
       <View style={styles.totals}>
-        <StatCard label="Total planejado" value={formatNumber(editor.totalCalories)} unit="kcal" sub="por dia" />
-        <StatCard label="Refeições" value={formatNumber(editor.meals.length)} sub={`Preferência: ${mealsPerDay}`} />
+        <StatCard.Root>
+          <StatCard.Header label="Total planejado" />
+          <StatCard.Value value={formatNumber(editor.totalCalories)} unit="kcal" />
+          <StatCard.Footer>
+            <StatCard.Description>por dia</StatCard.Description>
+          </StatCard.Footer>
+        </StatCard.Root>
+
+        <StatCard.Root>
+          <StatCard.Header label="Refeições" />
+          <StatCard.Value value={formatNumber(editor.meals.length)} />
+          <StatCard.Footer>
+            <StatCard.Description>{`Preferência: ${mealsPerDay}`}</StatCard.Description>
+          </StatCard.Footer>
+        </StatCard.Root>
       </View>
 
       {editor.meals.map((meal, mealIndex) => (

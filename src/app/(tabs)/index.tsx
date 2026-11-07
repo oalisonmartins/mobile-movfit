@@ -1,5 +1,6 @@
 import { router } from "expo-router"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { RingChart } from "@/components/common/Charts"
 import { DrinkWater } from "@/components/common/DrinkWater"
@@ -11,7 +12,6 @@ import { DashboardErrorIndicator } from "@/components/screens/dashboard/ErrorInd
 import { DashboardSkeleton } from "@/components/screens/dashboard/Skeleton"
 import { TodayWorkout } from "@/components/screens/dashboard/TodayWorkout"
 import { MacroSummary } from "@/components/screens/MacroSummary"
-import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDashboard } from "@/hooks/use-dashboard"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
@@ -22,7 +22,9 @@ import { formatPercent } from "@/utils/numbers/format-percent"
 import { formatSigned } from "@/utils/numbers/format-signed"
 
 export const DashboardScreen = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
 
   const { data: me } = useMe()
   const streak = useWorkoutStreak()
@@ -109,23 +111,30 @@ export const DashboardScreen = () => {
       </Panel.Root>
 
       <View style={{ flexDirection: "row", gap: spacing[2.5] }}>
-        <StatCard
-          label="Peso · 30 dias"
-          value={summary ? formatDecimal(summary.currentWeightInKg, 1) : "—"}
-          unit={summary ? "kg" : undefined}
-          sub={summary ? `Variação ${formatSigned(summary.differenceInKg, "kg")}` : "Registre seu peso"}
-          spark={history.map(entry => entry.weightInKg)}
-          sparkColor={colors.statCard.spark.weight}
-          onPress={() => router.navigate("/weight")}
-        />
+        <StatCard.Root onPress={() => router.navigate("/weight")}>
+          <StatCard.Header label="Peso · 30 dias" />
+          <StatCard.Value
+            value={summary ? formatDecimal(summary.currentWeightInKg, 1) : "—"}
+            unit={summary ? "kg" : undefined}
+          />
+          <StatCard.Footer>
+            <StatCard.Description>
+              {summary ? `Variação ${formatSigned(summary.differenceInKg, "kg")}` : "Registre seu peso"}
+            </StatCard.Description>
+            <StatCard.Trend data={history.map(entry => entry.weightInKg)} color={colors.statCard.spark.weight} />
+          </StatCard.Footer>
+        </StatCard.Root>
 
-        <StatCard
-          label="Treinos"
-          value={formatNumber(completedWorkoutsThisWeek)}
-          unit={plannedWorkoutsPerWeek ? `/ ${plannedWorkoutsPerWeek}` : undefined}
-          sub="Nesta semana"
-          onPress={() => router.navigate("/workout")}
-        />
+        <StatCard.Root onPress={() => router.navigate("/workout")}>
+          <StatCard.Header label="Treinos" />
+          <StatCard.Value
+            value={formatNumber(completedWorkoutsThisWeek)}
+            unit={plannedWorkoutsPerWeek ? `/ ${plannedWorkoutsPerWeek}` : undefined}
+          />
+          <StatCard.Footer>
+            <StatCard.Description>Nesta semana</StatCard.Description>
+          </StatCard.Footer>
+        </StatCard.Root>
       </View>
     </Screen>
   )
