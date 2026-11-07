@@ -1,8 +1,8 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Text } from "@/components/common/Text"
 import type { ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import { formatCm } from "@/utils/numbers/format-cm"
 import { useMeasurementComparison } from "./context"
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const LegendRow = ({ item, getTone }: Props) => {
-  const { radii, spacing } = useTheme()
+  const {
+    theme: { radii, spacing },
+  } = useUnistyles()
   const { emphasizedIndex } = useMeasurementComparison()
 
   const valueInCm = item.valuesInCm[emphasizedIndex]

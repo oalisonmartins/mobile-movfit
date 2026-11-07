@@ -1,7 +1,7 @@
 import { type Href, Link } from "expo-router"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   label: string
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const SwitchLink = ({ label, action, href }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <View style={[styles.container, { gap: spacing[1.5] }]}>

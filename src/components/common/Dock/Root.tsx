@@ -1,6 +1,6 @@
 import { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useDockMetrics } from "./use-dock-metrics"
 
 type Props = {
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const Root = ({ children, trailingInset = 0 }: Props) => {
-  const { sizes, zIndex } = useTheme()
+  const {
+    theme: { sizes, zIndex },
+  } = useUnistyles()
   const { bottom } = useDockMetrics()
 
   const left = sizes.dock.sideGutter

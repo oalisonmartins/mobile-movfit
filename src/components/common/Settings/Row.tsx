@@ -1,9 +1,9 @@
 import { ChevronRight, type LucideIcon } from "lucide-react-native"
 import type { ReactNode } from "react"
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import type { ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { IconTile } from "./IconTile"
 
 type Props = {
@@ -35,7 +35,9 @@ export const Row = ({
   accessibilityState,
   onPress,
 }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const hasChevron = !trailing && !isDestructive && onPress !== undefined
 
   return (

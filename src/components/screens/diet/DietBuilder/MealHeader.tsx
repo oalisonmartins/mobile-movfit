@@ -1,7 +1,7 @@
 import { Trash2 } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 import { getMealIcon } from "@/utils/meals/get-meal-icon"
@@ -17,7 +17,9 @@ type Props = {
 }
 
 export const MealHeader = ({ title, time, calories, onRemove }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
   const meal = colors.meal
   const Icon = getMealIcon(isValidClock(time) ? parseClockToSeconds(time) : 0)
 

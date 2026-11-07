@@ -1,8 +1,8 @@
 import { CircleCheck, X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
@@ -18,7 +18,9 @@ type Props = {
 }
 
 export const RestPrompt = ({ onFinish }: Props) => {
-  const { radii, sizes, spacing, colors } = useTheme()
+  const {
+    theme: { radii, sizes, spacing, colors },
+  } = useUnistyles()
   const { session, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const sessions = useWorkoutHistory()
   const isVisible = useWorkoutSessionStore(state => state.isRestPromptVisible)

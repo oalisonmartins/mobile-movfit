@@ -1,11 +1,13 @@
 import { Line } from "react-native-svg"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useChart } from "./context"
 
 const CURSOR_OPACITY = 0.5
 
 export const Cursor = () => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { layout, hasBoundaryGap, activeIndex } = useChart()
 
   if (activeIndex === null || hasBoundaryGap) return null

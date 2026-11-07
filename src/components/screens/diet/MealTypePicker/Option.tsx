@@ -1,7 +1,7 @@
 import { Check, Trash2 } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { MealTypeOption } from "@/types/meal-type"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 import { getMealIcon } from "@/utils/meals/get-meal-icon"
@@ -17,7 +17,9 @@ type Props = {
 }
 
 export const Option = ({ option, isSelected, onToggle, onRemove }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
   const meal = colors.meal
   const toggle = colors.chip.toggle
   const Icon = getMealIcon(parseClockToSeconds(option.defaultTime))

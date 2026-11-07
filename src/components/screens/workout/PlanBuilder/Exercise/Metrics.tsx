@@ -1,5 +1,5 @@
 import { View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import type { ExerciseDraft } from "@/types/workout-draft"
 import { MetricInput } from "../MetricInput"
 import {
@@ -22,7 +22,9 @@ type Props = {
 }
 
 export const Metrics = ({ exercise, onChange }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <View style={{ gap: spacing[3], paddingTop: spacing[1] }}>

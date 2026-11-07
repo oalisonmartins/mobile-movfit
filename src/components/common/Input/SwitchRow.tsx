@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { Switch } from "./Switch"
 
 type Props = {
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const SwitchRow = ({ label, description, value, onValueChange, first }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
 
   return (
     <Pressable

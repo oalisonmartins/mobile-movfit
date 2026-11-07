@@ -1,9 +1,9 @@
 import { Check, Dumbbell, PersonStanding, Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { MUSCLE_LABELS } from "@/constants/labels"
 import { MUSCLE_TONES } from "@/constants/muscle-tones"
-import { useTheme } from "@/contexts/theme"
 import type { Exercise } from "@/types/exercise"
 
 const THUMB_SIZE = 44
@@ -16,7 +16,9 @@ type Props = {
 }
 
 export const ExerciseTile = ({ exercise, isSelected, onPress }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const tokens = colors.searchResult
   const tone = colors.tones[exercise.primaryMuscle ? MUSCLE_TONES[exercise.primaryMuscle] : "neutral"]
   const success = colors.tones.success

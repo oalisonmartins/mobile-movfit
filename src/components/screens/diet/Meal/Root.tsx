@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
+import { useUnistyles } from "react-native-unistyles"
 import { Panel } from "@/components/common/Panel"
 import type { MealStatus } from "@/constants/meal-status"
-import { useTheme } from "@/contexts/theme"
 import type { DietMeal, DietMealFood } from "@/types/diet"
 import type { NutritionEntry } from "@/types/nutrition-entry"
 import { getPendingPlannedFoods } from "@/utils/nutrition/get-pending-planned-foods"
@@ -32,7 +32,9 @@ export const Root = ({
   onLogPlannedFoods,
   children,
 }: Props) => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
 
   const plannedCalories = meal.foods.reduce((total, food) => total + food.calories, 0)
   const loggedCalories = entries.reduce((total, entry) => total + entry.macros.calories, 0)

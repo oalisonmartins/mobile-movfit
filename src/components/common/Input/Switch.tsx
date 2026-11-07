@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react"
 import { Animated, Pressable, StyleSheet } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { sizes } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 
 type Props = {
   value: boolean
@@ -13,7 +14,10 @@ const { width, height, thumb } = sizes.switch
 const padding = (height - thumb) / 2
 
 export const Switch = ({ value, onValueChange, accessibilityLabel }: Props) => {
-  const { colors, reduceMotion, motion } = useTheme()
+  const {
+    theme: { colors, motion },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const progress = useRef(new Animated.Value(value ? 1 : 0)).current
 
   useEffect(() => {

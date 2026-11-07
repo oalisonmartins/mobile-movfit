@@ -1,10 +1,12 @@
 import { LinearGradient } from "expo-linear-gradient"
 import { StyleSheet } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { withAlpha } from "@/utils/colors/with-alpha"
 
 export const HeaderFade = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const fadeColor = colors.surface.background
   const { fade } = colors.topbar
 

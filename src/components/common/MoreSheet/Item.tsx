@@ -2,8 +2,9 @@ import * as Haptics from "expo-haptics"
 import { useState } from "react"
 import { Pressable, StyleSheet } from "react-native"
 import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { PRESS_TRANSITION } from "@/components/common/Dock/constants"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { useMoreSheet } from "./context"
 import type { MoreItem } from "./items"
 
@@ -24,7 +25,10 @@ type Props = {
 }
 
 export const Item = ({ item, index, count, isActive, onPress }: Props) => {
-  const { colors, sizes, radii, reduceMotion } = useTheme()
+  const {
+    theme: { colors, sizes, radii },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const { progress, setPeekedItem } = useMoreSheet()
   const [isPressed, setIsPressed] = useState(false)
 

@@ -1,5 +1,5 @@
 import { G, Line } from "react-native-svg"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { type LineSeries } from "../types"
 import { useChart } from "./context"
 import { GroupedBar } from "./GroupedBar"
@@ -29,7 +29,9 @@ export const GroupedBars = ({
   maxBarWidth = BAR_MAX_WIDTH,
   mutedOpacity = MUTED_BAR_OPACITY,
 }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { labels, layout, activeIndex, revealProgress } = useChart()
 
   const { bounds } = layout

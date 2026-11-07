@@ -1,8 +1,8 @@
 import { Flame } from "lucide-react-native"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { WorkoutStreak } from "@/types/workout"
 
 type Props = {
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const StreakCard = ({ streak }: Props) => {
-  const { colors, spacing, radii, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, radii, sizes },
+  } = useUnistyles()
   const streakColors = colors.workout.streak
   const days = streak.currentStreakInDays
 

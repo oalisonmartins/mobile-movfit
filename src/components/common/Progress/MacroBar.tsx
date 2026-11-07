@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { ProgressTrack } from "./ProgressTrack"
 
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const MacroBar = ({ label, value, goal, unit, color }: Props) => {
-  const { fonts, spacing } = useTheme()
+  const {
+    theme: { fonts, spacing },
+  } = useUnistyles()
 
   return (
     <View style={{ gap: spacing[1.5] }}>

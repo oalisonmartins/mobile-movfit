@@ -2,9 +2,10 @@ import { ChevronDown } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import Animated, { FadeIn, FadeOut, LinearTransition } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { formatDaysAgo } from "@/utils/dates/format-days-ago"
 import { formatProgressionTarget } from "@/utils/workouts/progression/format-progression-target"
 import { type ExercisePerformance } from "@/utils/workouts/sessions/find-recent-exercise-performances"
@@ -24,7 +25,10 @@ const getTopWeight = (sets: ExercisePerformance["sets"]) =>
 const getTopReps = (sets: ExercisePerformance["sets"]) => Math.max(0, ...sets.map(workoutSet => workoutSet.reps ?? 0))
 
 export const Progression = () => {
-  const { colors, radii, sizes, spacing, reduceMotion } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const { exercise, progression, recentPerformances, setTypeOptions } = useWorkoutSession()
   const [isExpanded, setIsExpanded] = useState(false)
 

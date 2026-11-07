@@ -1,8 +1,8 @@
 import { Check, Circle } from "lucide-react-native"
 import { StyleSheet, View, type ViewProps } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { PASSWORD_RULES } from "@/constants/password-rules"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   password: string
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const PasswordRules = ({ password, onLayout }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const ruleColors = colors.auth.passwordRule
 
   return (

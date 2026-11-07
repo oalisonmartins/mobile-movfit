@@ -1,10 +1,10 @@
 import * as Haptics from "expo-haptics"
 import { Check, ChevronDown, MessageSquarePlus, PencilLine } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WorkoutSessionSet } from "@/types/workout-session"
 import { findSetTypeOption } from "@/utils/workouts/sessions/find-set-type-option"
@@ -26,7 +26,9 @@ const formatPlaceholder = (value: number | null | undefined) =>
   value === null || value === undefined ? "—" : String(value).replace(".", ",")
 
 export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const { exercise, exerciseIndex, previousExercise, progression, setTypeOptions, nextPendingSetId, openSetEditor } =
     useWorkoutSession()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)

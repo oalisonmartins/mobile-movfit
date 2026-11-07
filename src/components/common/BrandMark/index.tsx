@@ -1,7 +1,7 @@
 import { useId } from "react"
 import Svg, { Defs, LinearGradient, Path, Stop } from "react-native-svg"
 
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 // Traço do kit da marca (01-logo/svg), com o transform do arquivo já aplicado aos
 // números do caminho — o que está aqui é o mesmo desenho, sem nada em tempo de
@@ -32,7 +32,9 @@ type Props = {
 }
 
 export const BrandMark = ({ variant = "symbol", height = 28, color, gradient }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const shape = SHAPES[variant]
   const gradientId = `brand-mark-${useId().replace(/[^a-zA-Z0-9]/g, "")}`
   const fill = gradient ? `url(#${gradientId})` : (color ?? colors.text.brand)

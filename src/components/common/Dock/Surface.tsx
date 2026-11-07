@@ -2,7 +2,7 @@ import { BlurView } from "expo-blur"
 import { GlassView } from "expo-glass-effect"
 import { ReactNode } from "react"
 import { AccessibilityRole, StyleProp, StyleSheet, View, ViewStyle } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { SUPPORTS_LIQUID_GLASS } from "./constants"
 
 type Props = {
@@ -12,7 +12,9 @@ type Props = {
 }
 
 export const Surface = ({ children, style, accessibilityRole }: Props) => {
-  const { colors, radii, shadows, scheme } = useTheme()
+  const {
+    theme: { colors, radii, shadows, scheme },
+  } = useUnistyles()
 
   const surfaceStyle = [{ borderRadius: radii.full, borderWidth: 1, borderColor: colors.dock.border }, style]
 

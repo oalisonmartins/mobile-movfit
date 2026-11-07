@@ -1,8 +1,8 @@
 import { CircleCheck, Info, type LucideIcon, TriangleAlert } from "lucide-react-native"
 import { type ReactNode } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   tone?: "info" | "warning" | "success"
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const InfoNote = ({ tone = "info", children, icon }: Props) => {
-  const { colors, spacing, radii, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, radii, sizes },
+  } = useUnistyles()
   const t = colors.infoNote[tone]
   const Icon = icon ?? (tone === "warning" ? TriangleAlert : tone === "success" ? CircleCheck : Info)
   return (

@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { RingChart } from "@/components/common/Charts"
 import { Text } from "@/components/common/Text"
 import { MEAL_ON_TARGET_RATIO } from "@/constants/meal-status"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { useCalorieBudget } from "./context"
@@ -24,7 +24,9 @@ const styles = StyleSheet.create({
 })
 
 export const Summary = ({ loggedMealsCount, mealsCount }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const { progress } = useCalorieBudget()
   const budget = colors.diet.budget
 

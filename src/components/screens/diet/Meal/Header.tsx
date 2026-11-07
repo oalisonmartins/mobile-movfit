@@ -1,10 +1,10 @@
 import { ChevronDown } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import Animated from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
 import { MEAL_ON_TARGET_RATIO, MEAL_STATUS_LABELS, MEAL_STATUS_TONES } from "@/constants/meal-status"
-import { useTheme } from "@/contexts/theme"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { getMealIcon } from "@/utils/meals/get-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -16,7 +16,9 @@ const ROTATE_TRANSITION = {
 } as const
 
 export const Header = () => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const { meal, entries, status, plannedCalories, loggedCalories, isCollapsed, onToggleCollapsed } = useMeal()
   const mealColors = colors.meal
 

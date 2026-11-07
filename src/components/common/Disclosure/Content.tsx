@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useDisclosure } from "./context"
 
 type Props = {
@@ -8,7 +8,9 @@ type Props = {
 }
 
 export const Content = ({ children }: Props) => {
-  const { motion } = useTheme()
+  const {
+    theme: { motion },
+  } = useUnistyles()
   const { isOpen } = useDisclosure()
 
   if (!isOpen) {

@@ -1,12 +1,16 @@
 import { StyleSheet, useWindowDimensions, View } from "react-native"
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { useDockMetrics } from "@/components/common/Dock"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { useMoreSheet } from "./context"
 
 export const Label = () => {
-  const { colors, sizes, spacing, radii, shadows, motion, reduceMotion } = useTheme()
+  const {
+    theme: { colors, sizes, spacing, radii, shadows, motion },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const { peekedItem } = useMoreSheet()
   const dockMetrics = useDockMetrics()
   const { width: screenWidth } = useWindowDimensions()

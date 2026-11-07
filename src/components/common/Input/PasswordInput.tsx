@@ -1,13 +1,15 @@
 import { Eye, EyeOff, Lock } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { Input, type InputProps } from "./Input"
 
 export type PasswordInputProps = Omit<InputProps, "secureTextEntry" | "trailing">
 
 export const PasswordInput = (props: PasswordInputProps) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const [isVisible, setIsVisible] = useState(false)
   const VisibilityIcon = isVisible ? EyeOff : Eye
 

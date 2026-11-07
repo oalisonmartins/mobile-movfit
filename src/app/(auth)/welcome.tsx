@@ -1,14 +1,16 @@
 import { router } from "expo-router"
 import { ScrollView, StyleSheet, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Logo } from "@/components/common/Logo"
 import { Text } from "@/components/common/Text"
 import { Auth } from "@/components/screens/Auth"
-import { useTheme } from "@/contexts/theme"
 
 const WelcomeScreen = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
 
   const goToSignup = () => router.push("/(auth)/signup")

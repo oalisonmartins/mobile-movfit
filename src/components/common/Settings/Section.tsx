@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   title?: string
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const Section = ({ title, footer, variant = "list", children }: Props) => {
-  const { colors, radii, shadows, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, shadows, sizes, spacing },
+  } = useUnistyles()
   const isForm = variant === "form"
   const isPlain = variant === "plain"
 

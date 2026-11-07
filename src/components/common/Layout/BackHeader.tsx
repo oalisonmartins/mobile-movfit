@@ -2,9 +2,9 @@ import { ChevronLeft } from "lucide-react-native"
 import { type ReactNode } from "react"
 import { View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   title: string
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const BackHeader = ({ title, onBack, right }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   return (
     <View

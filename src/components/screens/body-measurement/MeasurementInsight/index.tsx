@@ -1,7 +1,7 @@
 import { Info, TrendingUp } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   message: string
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const MeasurementInsight = ({ message, hasProgress }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const Icon = hasProgress ? TrendingUp : Info
 
   return (

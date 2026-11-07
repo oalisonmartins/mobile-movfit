@@ -1,8 +1,8 @@
 import { View } from "react-native"
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
-import { useTheme } from "@/contexts/theme"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import type { ExerciseDraft } from "@/types/workout-draft"
 import { findSetTypeOption } from "@/utils/workouts/sessions/find-set-type-option"
@@ -34,7 +34,9 @@ export const Exercise = ({
   onRemove,
   onEditSetType,
 }: Props) => {
-  const { colors, motion, spacing } = useTheme()
+  const {
+    theme: { colors, motion, spacing },
+  } = useUnistyles()
   const setTypeOptions = useSetTypeOptions()
 
   const labels = getSetLabels(

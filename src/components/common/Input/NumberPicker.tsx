@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { fontSize, radii, sizes, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 
 export type NumberPickerProps = {
   value: number
@@ -13,8 +13,10 @@ export type NumberPickerProps = {
 
 export const NumberPicker = ({ value, onChange, min, max, a11ySuffix }: NumberPickerProps) => {
   const {
-    colors: { choice },
-  } = useTheme()
+    theme: {
+      colors: { choice },
+    },
+  } = useUnistyles()
 
   const numbers = Array.from({ length: max - min + 1 }, (_, index) => min + index)
 

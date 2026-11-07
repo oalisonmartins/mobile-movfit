@@ -1,13 +1,15 @@
 import type { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 type Props = {
   children: ReactNode
 }
 
 export const Root = ({ children }: Props) => {
-  const { sizes, spacing } = useTheme()
+  const {
+    theme: { sizes, spacing },
+  } = useUnistyles()
 
   return (
     <View

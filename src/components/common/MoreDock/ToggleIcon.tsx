@@ -1,7 +1,8 @@
 import { type LucideIcon } from "lucide-react-native"
 import Animated from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { TOGGLE_TRANSITION } from "@/components/common/Dock/constants"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { styles } from "./styles"
 
 type Props = {
@@ -11,7 +12,10 @@ type Props = {
 }
 
 export const ToggleIcon = ({ icon: Icon, isVisible, hiddenRotation }: Props) => {
-  const { colors, sizes, reduceMotion } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
 
   const visibilityStyle = reduceMotion
     ? { opacity: isVisible ? 1 : 0 }

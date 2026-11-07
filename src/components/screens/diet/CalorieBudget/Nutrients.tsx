@@ -1,16 +1,18 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Disclosure } from "@/components/common/Disclosure"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
 import { SECONDARY_NUTRIENTS } from "@/constants/nutrients"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { describeGoalGap } from "@/utils/nutrition/describe-goal-gap"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { useCalorieBudget } from "./context"
 
 export const Nutrients = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { progress } = useCalorieBudget()
 
   return (

@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { View } from "react-native"
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { styles } from "./styles"
 
 const STEP_WIDTH = 7
@@ -28,7 +28,9 @@ const toStepHeight = (value: number, values: number[]) => {
 }
 
 export const Steps = ({ values, shouldAnimate }: Props) => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
   const todayHeight = toStepHeight(values.at(-1) ?? 0, values)
   const growth = useSharedValue(shouldAnimate ? 0 : 1)
 

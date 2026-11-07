@@ -1,7 +1,7 @@
 import { type ReactNode } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
-import { useTheme } from "@/contexts/theme"
 import { BottomSheet } from "./BottomSheet"
 
 type Props = {
@@ -27,7 +27,9 @@ export const ConfirmSheet = ({
   loading,
   children,
 }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <BottomSheet visible={visible} onClose={onClose} title={title} description={description}>

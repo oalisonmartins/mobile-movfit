@@ -1,8 +1,8 @@
 import { GripVertical } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler"
+import { useUnistyles } from "react-native-unistyles"
 import { scheduleOnRN } from "react-native-worklets"
-import { useTheme } from "@/contexts/theme"
 import { useSortableItem, useSortableList } from "./context"
 import { getTargetIndex } from "./get-target-index"
 
@@ -14,7 +14,9 @@ type Props = {
 }
 
 export const Handle = ({ accessibilityLabel }: Props) => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const { heights, activeIndex, targetIndex, translation, itemsCount, move } = useSortableList()
   const { index } = useSortableItem()
 

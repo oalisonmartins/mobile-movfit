@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react-native"
 import { Pressable, StyleSheet } from "react-native"
 import Animated from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useDisclosure } from "./context"
 
 const ROTATE_TRANSITION = {
@@ -16,7 +16,9 @@ type Props = {
 }
 
 export const Trigger = ({ openLabel, closeLabel }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { isOpen, toggle } = useDisclosure()
 
   return (

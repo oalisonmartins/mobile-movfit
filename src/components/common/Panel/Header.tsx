@@ -1,7 +1,7 @@
 import { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   title: string
@@ -11,8 +11,10 @@ type Props = {
 
 export const Header = ({ title, description, action }: Props) => {
   const {
-    colors: { panel },
-  } = useTheme()
+    theme: {
+      colors: { panel },
+    },
+  } = useUnistyles()
 
   return (
     <View style={styles.container}>

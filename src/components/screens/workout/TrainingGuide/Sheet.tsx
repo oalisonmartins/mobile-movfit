@@ -1,7 +1,7 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
-import { useTheme } from "@/contexts/theme"
 import { RirScale } from "./RirScale"
 import { Section } from "./Section"
 import { SetTypes } from "./SetTypes"
@@ -12,7 +12,9 @@ type Props = {
 }
 
 export const Sheet = ({ visible, onClose }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <BottomSheet visible={visible} onClose={onClose} title="Como funciona o treino">

@@ -1,8 +1,8 @@
 import { Trash2 } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Input } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { MealRecipeDraft } from "@/types/diet-draft"
 import { calculateFoodDraftCalories, calculateRecipeDraftCalories } from "@/utils/diets/calculate-meal-draft-calories"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -28,7 +28,9 @@ export const RecipeCard = ({
   onAddIngredient,
   onRemoveIngredient,
 }: Props) => {
-  const { colors, spacing, sizes, radii } = useTheme()
+  const {
+    theme: { colors, spacing, sizes, radii },
+  } = useUnistyles()
   const recipeName = recipe.name.trim() || "Nova receita"
   const isExistingRecipe = Boolean(recipe.recipeId)
 

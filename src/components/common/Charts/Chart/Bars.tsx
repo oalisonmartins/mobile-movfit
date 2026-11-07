@@ -1,5 +1,5 @@
 import { G } from "react-native-svg"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { Bar } from "./Bar"
 import { useChart } from "./context"
 
@@ -18,7 +18,9 @@ type Props = {
 }
 
 export const Bars = ({ values, color, goal, mutedOpacity = MUTED_BAR_OPACITY, maxBarWidth = BAR_MAX_WIDTH }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { labels, layout, activeIndex, revealProgress } = useChart()
 
   const { bounds } = layout

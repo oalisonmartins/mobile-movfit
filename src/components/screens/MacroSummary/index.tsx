@@ -1,8 +1,8 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { DonutChart } from "@/components/common/Charts"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { NutritionProgressItem } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const MacroSummary = ({ progress }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const macroColors = colors.progress.macros
   const calories = pickProgress(progress, "calories")
 

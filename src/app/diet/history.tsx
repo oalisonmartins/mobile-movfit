@@ -2,10 +2,10 @@ import { router } from "expo-router"
 import { Salad } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
-import { useTheme } from "@/contexts/theme"
 import { useDiets } from "@/hooks/queries/diet/use-diets"
 import type { DietSummary } from "@/types/diet"
 import { describeDietSummary } from "@/utils/diets/describe-diet-summary"
@@ -18,7 +18,9 @@ const sortByNewest = (diets: DietSummary[]) =>
   diets.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
 
 export const DietHistoryScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const diets = useDiets()
 

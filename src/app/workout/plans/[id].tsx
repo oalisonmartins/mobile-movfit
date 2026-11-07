@@ -3,6 +3,7 @@ import { Moon, PencilLine, RotateCcw } from "lucide-react-native"
 import { useState } from "react"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
@@ -11,7 +12,6 @@ import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feed
 import { BackHeader, PageHeader, StickyFooter } from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS } from "@/enums/workout"
 import { useActivateWorkoutPlan } from "@/hooks/mutations/workout/use-activate-workout-plan"
 import { useWorkoutPlan } from "@/hooks/queries/workout/use-workout-plan"
@@ -20,7 +20,9 @@ import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 
 export const WorkoutPlanDetailScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
   const plan = useWorkoutPlan(id ?? "")

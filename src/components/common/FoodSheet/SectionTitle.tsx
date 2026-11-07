@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   title: string
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const SectionTitle = ({ title, icon: Icon, detail }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
 
   return (
     <View style={[styles.container, { gap: spacing[1.5], marginTop: spacing[2], marginBottom: spacing[1] }]}>

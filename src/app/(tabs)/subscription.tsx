@@ -1,6 +1,7 @@
 import { CreditCard } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { FAQ } from "@/api/mocks"
 import { AppTopbar } from "@/components/common/AppTopbar"
@@ -11,7 +12,6 @@ import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { FaqItem } from "@/components/screens/subscription/FaqItem"
 import { PlanCard } from "@/components/screens/subscription/PlanCard"
-import { useTheme } from "@/contexts/theme"
 import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
 import { type Billing } from "@/types/subscription"
 
@@ -25,7 +25,9 @@ const BILLING = [
 const soon = () => toast("Pagamentos chegam em breve ao Movfit.")
 
 export const SubscriptionScreen = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const subscription = useSubscription()
   const [billing, setBilling] = useState<Billing>("annual")
 

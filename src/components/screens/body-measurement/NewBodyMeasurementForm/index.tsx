@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { Disclosure } from "@/components/common/Disclosure"
@@ -8,7 +9,6 @@ import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { BODY_MEASUREMENT_GENERAL_TIPS, BODY_MEASUREMENT_SITE_TIPS } from "@/constants/body-measurement-guide"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
 import { measureText } from "@/schemas/profile"
@@ -30,7 +30,9 @@ export const NewBodyMeasurementForm = ({
   lastMeasuredAt,
   nextMeasurementHint,
 }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   const [values, setValues] = useState<Partial<Record<BodyMeasurementSite, string>>>({})
   const [errors, setErrors] = useState<Partial<Record<BodyMeasurementSite, string>>>({})

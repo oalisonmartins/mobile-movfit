@@ -1,10 +1,12 @@
 import { useWindowDimensions } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { DOCK_SLOTS } from "./slots"
 
 export const useDockMetrics = () => {
-  const { sizes, spacing } = useTheme()
+  const {
+    theme: { sizes, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { width: screenWidth } = useWindowDimensions()
 

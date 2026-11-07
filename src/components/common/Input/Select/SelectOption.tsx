@@ -1,8 +1,8 @@
 import { Check } from "lucide-react-native"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { sizes } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { Option } from "../types"
 import { styles } from "./styles"
 
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const SelectOption = ({ option, selected, onPress }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
 
   return (
     <Pressable

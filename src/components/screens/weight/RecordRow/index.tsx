@@ -1,8 +1,8 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { type Tone } from "@/components/common/Feedback"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   date: string
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const RecordRow = ({ date, value, delta, tone, isFirst }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
 
   return (
     <View

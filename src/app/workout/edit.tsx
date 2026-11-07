@@ -1,10 +1,10 @@
 import { router } from "expo-router"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { PlanEditor } from "@/components/screens/workout/PlanEditor"
-import { useTheme } from "@/contexts/theme"
 import { useUpdateWorkoutPlan } from "@/hooks/mutations/workout/use-update-workout-plan"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
@@ -18,7 +18,9 @@ import { createDayDraftsFromPlan } from "@/utils/workouts/create-day-drafts-from
 const SCREEN_TITLE = "Editar plano de treino"
 
 export const EditWorkoutScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const preference = useWorkoutPreference()
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")

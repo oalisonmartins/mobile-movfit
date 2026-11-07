@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { View } from "react-native"
 import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
@@ -9,7 +10,6 @@ import { type Errors, initialDraft, toPayload, validate } from "@/components/scr
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { ONBOARDING_STEPS, Topbar } from "@/components/screens/onboarding/Topbar"
 import { useAuth } from "@/contexts/auth"
-import { useTheme } from "@/contexts/theme"
 import { useCompleteOnboarding } from "@/hooks/mutations/onboarding/use-complete-onboarding"
 import { useFinishOnboarding } from "@/hooks/mutations/onboarding/use-finish-onboarding"
 import {
@@ -38,7 +38,9 @@ const LAST_QUESTION_STEP = ONBOARDING_STEPS.length - 1
 const READY_STEP = ONBOARDING_STEPS.length
 
 export const OnboardingScreen = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { signout } = useAuth()
 
   const [step, setStep] = useState(0)

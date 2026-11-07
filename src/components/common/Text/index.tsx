@@ -1,6 +1,6 @@
 import { Text as RNText, type TextProps as RNTextProps } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import type { typography } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 
 export type Tone =
   | "primary"
@@ -21,7 +21,9 @@ export type Props = RNTextProps & {
 }
 
 export const Text = ({ variant = "body", tone = "primary", color, style, ...props }: Props) => {
-  const { colors, typography } = useTheme()
+  const {
+    theme: { colors, typography },
+  } = useUnistyles()
 
   const tones: Record<Tone, string> = {
     primary: colors.text.primary,

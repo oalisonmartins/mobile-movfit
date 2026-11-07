@@ -2,6 +2,7 @@ import { router } from "expo-router"
 import { CalendarDays, Gauge, RefreshCw, Save, Target, Timer } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Button } from "@/components/common/Button"
@@ -17,7 +18,6 @@ import {
   GOAL_OPTIONS,
   RESTRICTION_OPTIONS,
 } from "@/constants/options"
-import { useTheme } from "@/contexts/theme"
 import { DietType } from "@/enums/diet"
 import { ActivityLevel, Goal } from "@/enums/profile"
 import { useSavePreferences } from "@/hooks/mutations/profile/use-save-preferences"
@@ -49,7 +49,9 @@ interface FormState {
 }
 
 export const PreferencesScreen = () => {
-  const { colors, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, sizes },
+  } = useUnistyles()
   const today = toApiDate(nowInTimezone())
 
   const [form, setForm] = useState<FormState | null>(null)

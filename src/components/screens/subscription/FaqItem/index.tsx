@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   question: string
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const FaqItem = ({ question, answer, first }: Props) => {
-  const { colors, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, sizes },
+  } = useUnistyles()
   const f = colors.plan.faq
   const [open, setOpen] = useState(false)
   return (

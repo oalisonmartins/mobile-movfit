@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { findPreviousExercise } from "@/utils/workouts/sessions/find-previous-exercise"
@@ -16,7 +16,9 @@ type Props = {
 }
 
 export const Exercise = ({ exercise }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { session, sessions, setTypeOptions } = useSessionReport()
 
   const labels = getSetLabels(exercise.sets, setTypeOptions)

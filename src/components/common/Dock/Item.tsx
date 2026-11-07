@@ -2,7 +2,8 @@ import { LucideIcon } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, StyleSheet } from "react-native"
 import Animated from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { PRESS_TRANSITION } from "./constants"
 
 type Props = {
@@ -14,7 +15,10 @@ type Props = {
 }
 
 export const Item = ({ label, icon: Icon, width, isActive, onPress }: Props) => {
-  const { colors, sizes, reduceMotion } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const [isPressed, setIsPressed] = useState(false)
 
   const iconColor = isActive ? colors.dock.itemActive.icon : colors.dock.item.icon

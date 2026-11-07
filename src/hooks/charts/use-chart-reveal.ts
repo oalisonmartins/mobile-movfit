@@ -1,11 +1,15 @@
 import { useEffect } from "react"
 import { Easing, useSharedValue, withTiming } from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1)
 
 export const useChartReveal = (signature: string) => {
-  const { motion, reduceMotion } = useTheme()
+  const {
+    theme: { motion },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
 
   const progress = useSharedValue(reduceMotion ? 1 : 0)
 

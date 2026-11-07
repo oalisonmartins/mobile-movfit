@@ -1,6 +1,6 @@
 import { router } from "expo-router"
 import { View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useMoreSheet } from "./context"
 import { Item } from "./Item"
 import type { MoreItem } from "./items"
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const List = ({ items, activeRouteName }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { onClose } = useMoreSheet()
 
   const pressItem = (item: MoreItem) => {

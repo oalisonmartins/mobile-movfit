@@ -1,10 +1,12 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSession } from "./context"
 
 export const ExerciseSummary = () => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { exercise } = useWorkoutSession()
 
   return (

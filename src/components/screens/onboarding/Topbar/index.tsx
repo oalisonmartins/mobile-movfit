@@ -1,9 +1,9 @@
 import { ChevronLeft } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 export const ONBOARDING_STEPS = ["Sobre você", "Alimentação", "Treino"]
 
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const Topbar = ({ step, isBackDisabled = false, onBack, onSignout }: Props) => {
-  const { colors, radii, sizes, spacing, motion } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing, motion },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const total = ONBOARDING_STEPS.length
 

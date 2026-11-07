@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react"
 import { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { EASE_OUT, PILL_SETTLE_SPRING, PILL_SLIDE_SPRING, PILL_STRETCH } from "./constants"
 import { getSlotIndex } from "./slots"
 
@@ -10,7 +11,10 @@ interface UsePillAnimationInput {
 }
 
 export const usePillAnimation = ({ active, itemWidth }: UsePillAnimationInput) => {
-  const { sizes, spacing, reduceMotion } = useTheme()
+  const {
+    theme: { sizes, spacing },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
 
   const previousSlotIndex = useRef(-1)
 

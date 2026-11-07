@@ -1,7 +1,7 @@
 import { Droplet, type LucideIcon } from "lucide-react-native"
 import { Pressable, PressableProps } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = PressableProps & {
   label: string
@@ -11,7 +11,9 @@ type Props = PressableProps & {
 }
 
 export const WaterButton = ({ label, disabled, icon: Icon = Droplet, accessibilityLabel, ...props }: Props) => {
-  const { colors, radii, sizes, spacing, motion } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing, motion },
+  } = useUnistyles()
 
   const quickButtonColors = colors.water.quickButton
   const tone = disabled ? colors.disabled : quickButtonColors

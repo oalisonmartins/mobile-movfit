@@ -1,10 +1,12 @@
 import { Pressable, StyleSheet } from "react-native"
 import Animated from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useMoreSheet } from "./context"
 
 export const Scrim = () => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { onClose, scrimStyle } = useMoreSheet()
 
   return (

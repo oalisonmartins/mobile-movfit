@@ -1,12 +1,12 @@
 import { Plus } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { Input } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
 import { CUSTOM_SET_TYPE_LABEL_MAX_LENGTH } from "@/constants/set-types"
-import { useTheme } from "@/contexts/theme"
 import { useCreateWorkoutSetType } from "@/hooks/mutations/workout/use-create-workout-set-type"
 import { useDeleteWorkoutSetType } from "@/hooks/mutations/workout/use-delete-workout-set-type"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
@@ -26,7 +26,9 @@ type Props = {
 }
 
 export const SetTypePicker = ({ isVisible, selectedId, onSelect, onRemoveCustom }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const setTypeOptions = useSetTypeOptions()
   const createWorkoutSetType = useCreateWorkoutSetType()
   const deleteWorkoutSetType = useDeleteWorkoutSetType()

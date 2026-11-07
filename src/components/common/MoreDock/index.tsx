@@ -2,9 +2,10 @@ import { Menu, X } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import Animated from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Dock, useDockMetrics } from "@/components/common/Dock"
 import { PRESS_TRANSITION } from "@/components/common/Dock/constants"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { styles } from "./styles"
 import { ToggleIcon } from "./ToggleIcon"
 
@@ -16,7 +17,10 @@ type Props = {
 }
 
 export const MoreDock = ({ isOpen, onPress }: Props) => {
-  const { sizes, zIndex, reduceMotion } = useTheme()
+  const {
+    theme: { sizes, zIndex },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const { bottom, moreButtonSize } = useDockMetrics()
   const [isPressed, setIsPressed] = useState(false)
 

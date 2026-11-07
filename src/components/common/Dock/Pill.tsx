@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native"
 import Animated from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { usePillAnimation } from "./use-pill-animation"
 
 type Props = {
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const Pill = ({ active, itemWidth }: Props) => {
-  const { colors, sizes, radii } = useTheme()
+  const {
+    theme: { colors, sizes, radii },
+  } = useUnistyles()
   const pillStyle = usePillAnimation({ active, itemWidth })
 
   return (

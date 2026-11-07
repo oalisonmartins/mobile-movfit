@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { radii, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { Option } from "./types"
 
 type Props<T extends string> = {
@@ -21,7 +21,9 @@ export const SegmentedTabs = <T extends string>({
   size = "default",
   fullWidth,
 }: Props<T>) => {
-  const { colors, shadows } = useTheme()
+  const {
+    theme: { colors, shadows },
+  } = useUnistyles()
   const { segmented } = colors
 
   return (

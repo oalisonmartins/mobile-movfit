@@ -1,14 +1,16 @@
 import type { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 type Props = {
   children: ReactNode
 }
 
 export const Panel = ({ children }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
 
   return (

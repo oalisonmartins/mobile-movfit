@@ -1,6 +1,6 @@
 import { ReactNode } from "react"
 import { StyleSheet } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { Surface } from "./Surface"
 
 type Props = {
@@ -8,7 +8,9 @@ type Props = {
 }
 
 export const Bar = ({ children }: Props) => {
-  const { sizes } = useTheme()
+  const {
+    theme: { sizes },
+  } = useUnistyles()
 
   return (
     <Surface accessibilityRole="tablist" style={[styles.container, { padding: sizes.dock.padding }]}>

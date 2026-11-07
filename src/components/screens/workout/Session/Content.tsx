@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useWorkoutSessionStore } from "@/stores/workout"
 
 const REST_BAR_SPACE = 104
@@ -12,7 +12,9 @@ type Props = {
 }
 
 export const Content = ({ children }: Props) => {
-  const { sizes } = useTheme()
+  const {
+    theme: { sizes },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const hasRestPanel = useWorkoutSessionStore(state => state.restTimer !== null || state.isRestPromptVisible)
 

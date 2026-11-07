@@ -2,12 +2,13 @@ import { router } from "expo-router"
 import { Bell, Moon, Sun } from "lucide-react-native"
 import { useState } from "react"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { NotificationsSheet } from "@/components/common/NotificationsSheet"
 import { Topbar } from "@/components/common/Topbar"
-import { useTheme } from "@/contexts/theme"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useNotificationsStore } from "@/stores/notifications"
+import { useThemeStore } from "@/stores/theme"
 import { getInitials } from "@/utils/get-initials"
 import { formatPercent } from "@/utils/numbers/format-percent"
 
@@ -16,7 +17,10 @@ type Props = {
 }
 
 export const AppTopbar = ({ showGreeting = false }: Props) => {
-  const { toggle, scheme } = useTheme()
+  const {
+    theme: { scheme },
+  } = useUnistyles()
+  const setMode = useThemeStore(state => state.setMode)
   const { data: me } = useMe()
   const dailyProgress = useDailyProgress()
 
@@ -42,7 +46,7 @@ export const AppTopbar = ({ showGreeting = false }: Props) => {
         <Topbar.Actions>
           <Topbar.Action
             icon={scheme === "dark" ? Sun : Moon}
-            onPress={toggle}
+            onPress={() => setMode(scheme === "dark" ? "light" : "dark")}
             accessibilityLabel={scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
           />
           <Topbar.Action

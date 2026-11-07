@@ -1,6 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient"
+import { useUnistyles } from "react-native-unistyles"
 import { useDockMetrics } from "@/components/common/Dock"
-import { useTheme } from "@/contexts/theme"
 import { withAlpha } from "@/utils/colors/with-alpha"
 
 type Props = {
@@ -8,7 +8,9 @@ type Props = {
 }
 
 export const DockFade = ({ extraHeight = 0 }: Props) => {
-  const { colors, sizes, zIndex } = useTheme()
+  const {
+    theme: { colors, sizes, zIndex },
+  } = useUnistyles()
   const dockMetrics = useDockMetrics()
 
   const fadeColor = colors.surface.background

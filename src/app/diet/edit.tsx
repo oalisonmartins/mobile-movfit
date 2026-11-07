@@ -1,10 +1,10 @@
 import { router } from "expo-router"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { DietEditor } from "@/components/screens/diet/DietEditor"
-import { useTheme } from "@/contexts/theme"
 import { useUpdateDiet } from "@/hooks/mutations/diet/use-update-diet"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
@@ -16,7 +16,9 @@ import { createMealDraftsFromDiet } from "@/utils/diets/create-meal-drafts-from-
 const SCREEN_TITLE = "Editar dieta"
 
 export const EditDietScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const preference = useDietPreference()
   const diet = useActiveDiet()
   const dietMeals = useDietMeals(diet.data?.id ?? "")

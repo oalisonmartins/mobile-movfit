@@ -3,6 +3,7 @@ import { router } from "expo-router"
 import { BellOff, Droplet, Dumbbell, type LucideIcon, Scale } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
@@ -10,7 +11,6 @@ import { EmptyState } from "@/components/common/Feedback"
 import { SegmentedTabs } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
 import { NOTIFICATION_ROUTES } from "@/constants/notifications"
-import { useTheme } from "@/contexts/theme"
 import { useNotificationsStore } from "@/stores/notifications"
 import type { AppNotification } from "@/types/notification"
 import { formatRelativeTime } from "@/utils/dates/format-relative-time"
@@ -25,7 +25,9 @@ type Props = {
 }
 
 export const NotificationsSheet = ({ visible, onClose }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
   const n = colors.notification
   const items = useNotificationsStore(s => s.items)
   const markAllRead = useNotificationsStore(s => s.markAllRead)

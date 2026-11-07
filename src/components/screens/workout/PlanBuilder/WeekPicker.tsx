@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import type { DayDraft } from "@/types/workout-draft"
 
 const DOT_SIZE = 6
@@ -14,7 +14,9 @@ type Props = {
 }
 
 export const WeekPicker = ({ days, selectedIndex, invalidIndexes, onSelect }: Props) => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
   const builder = colors.workout.builder
 
   return (

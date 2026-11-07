@@ -1,7 +1,7 @@
 import { type ReactNode } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   eyebrow?: string
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const PageHeader = ({ eyebrow, title, subtitle, actions }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const h = colors.header
   return (
     <View style={{ gap: spacing[3.5] }}>

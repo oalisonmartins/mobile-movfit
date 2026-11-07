@@ -12,6 +12,7 @@ import {
 } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Button } from "@/components/common/Button"
 import { ExerciseListItem } from "@/components/common/ExerciseListItem"
@@ -23,7 +24,6 @@ import { Text } from "@/components/common/Text"
 import { StreakCard } from "@/components/screens/StreakCard"
 import { WeekStrip } from "@/components/screens/workout/WeekStrip"
 import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
@@ -37,7 +37,9 @@ import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 const HISTORY_PREVIEW_LIMIT = 3
 
 export const WorkoutScreen = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const history = useWorkoutHistory()

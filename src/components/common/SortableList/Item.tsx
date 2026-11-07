@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import type { LayoutChangeEvent } from "react-native"
 import Animated, { useAnimatedStyle, withTiming } from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { SortableItemContext, useSortableList } from "./context"
 
 const SHIFT_DURATION_IN_MS = 180
@@ -13,7 +13,7 @@ type Props = {
 }
 
 export const Item = ({ index, children }: Props) => {
-  const { reduceMotion } = useTheme()
+  const reduceMotion = useReduceMotion()
   const { heights, activeIndex, targetIndex, translation } = useSortableList()
 
   const measure = (event: LayoutChangeEvent) => {

@@ -1,13 +1,15 @@
 import { BookOpen, Film } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSession } from "./context"
 
 const DEMO_ASPECT_RATIO = 16 / 9
 
 export const Demo = () => {
-  const { colors, radii, sizes, spacing, shadows } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing, shadows },
+  } = useUnistyles()
   const { exercise, openGuide } = useWorkoutSession()
   const placeholder = colors.workout.run.imagePlaceholder
 

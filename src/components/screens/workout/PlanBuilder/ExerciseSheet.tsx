@@ -1,13 +1,13 @@
 import { SearchX } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { ActivityIndicator, FlatList, ScrollView, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { ChoiceChip } from "@/components/common/ChoiceChip"
 import { EmptyState } from "@/components/common/Feedback"
 import { SearchField } from "@/components/common/SearchField"
 import { Text } from "@/components/common/Text"
 import { MUSCLE_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import { EMPHASIZED_MUSCLES, type EmphasizedMuscle } from "@/enums/workout"
 import { useExerciseSearch } from "@/hooks/queries/exercise/use-exercise-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
@@ -31,7 +31,9 @@ const describeResults = (term: string, muscle: EmphasizedMuscle | undefined) => 
 }
 
 export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const [term, setTerm] = useState("")
   const [muscle, setMuscle] = useState<EmphasizedMuscle>()
   const debouncedTerm = useDebouncedValue(term.trim())

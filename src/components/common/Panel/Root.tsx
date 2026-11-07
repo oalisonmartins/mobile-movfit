@@ -1,6 +1,6 @@
 import { ReactNode } from "react"
 import { Pressable, StyleProp, View, ViewStyle } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 type Props = {
   children: ReactNode
@@ -12,11 +12,13 @@ type Props = {
 
 export const Root = ({ children, style, padding, tone = "card", onPress }: Props) => {
   const {
-    colors: { panel, surface },
-    shadows,
-    radii,
-    sizes,
-  } = useTheme()
+    theme: {
+      colors: { panel, surface },
+      shadows,
+      radii,
+      sizes,
+    },
+  } = useUnistyles()
 
   const backgroundColor =
     tone === "featured" ? panel.featured.background : tone === "subtle" ? surface.subtle : panel.background

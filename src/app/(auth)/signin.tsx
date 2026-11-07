@@ -1,16 +1,18 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Link } from "expo-router"
 import { useForm } from "react-hook-form"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
 import { Auth } from "@/components/screens/Auth"
 import { useAuth } from "@/contexts/auth"
-import { useTheme } from "@/contexts/theme"
 import { SigninSchema, signinSchema } from "@/schemas/auth"
 
 const SigninScreen = () => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { signin, isLoading } = useAuth()
 
   const { control, handleSubmit, setFocus } = useForm<SigninSchema>({

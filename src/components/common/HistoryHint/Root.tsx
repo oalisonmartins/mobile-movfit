@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react-native"
 import type { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { IconTile } from "@/components/common/Settings/IconTile"
 import type { ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   icon: LucideIcon
@@ -12,7 +12,9 @@ type Props = {
 }
 
 export const Root = ({ icon, tone = "brand", children }: Props) => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
 
   return (
     <View

@@ -1,8 +1,8 @@
 import { Image } from "expo-image"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import type { ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import type { Food } from "@/types/diet"
 
 const THUMB_SIZE = 44
@@ -19,7 +19,9 @@ type Props = {
 }
 
 export const FoodThumb = ({ food }: Props) => {
-  const { colors, radii } = useTheme()
+  const {
+    theme: { colors, radii },
+  } = useUnistyles()
   const tone = colors.tones[getThumbTone(food.name)]
 
   return (

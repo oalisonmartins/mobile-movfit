@@ -1,6 +1,6 @@
 import { G, Text } from "react-native-svg"
+import { useUnistyles } from "react-native-unistyles"
 import { fonts } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { CHART_AXIS_FONT_SIZE } from "@/utils/charts/build-chart-layout"
 import { useChart } from "./context"
 
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const XAxis = ({ showAllLabels = false, onlyActive = false, highlightActive = false }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { labels, layout, activeIndex } = useChart()
 
   const emphasizedIndex = activeIndex ?? labels.length - 1

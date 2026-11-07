@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react-native"
 import { Pressable, StyleSheet } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 const LINK_SIZE = 28
 
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Link = ({ onPress, accessibilityLabel }: Props) => {
-  const { colors, radii, sizes } = useTheme()
+  const {
+    theme: { colors, radii, sizes },
+  } = useUnistyles()
 
   return (
     <Pressable

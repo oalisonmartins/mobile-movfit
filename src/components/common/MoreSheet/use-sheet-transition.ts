@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 import { BackHandler } from "react-native"
 import { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { scheduleOnRN } from "react-native-worklets"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 
 const OPEN_SPRING = { duration: 420, dampingRatio: 0.78 }
 
@@ -16,7 +17,10 @@ const SCRIM_OPACITY = 0.45
 
 // Mantém a coluna montada até a animação de saída terminar e fecha com o botão voltar do Android.
 export const useSheetTransition = (visible: boolean, onClose: () => void) => {
-  const { motion, reduceMotion } = useTheme()
+  const {
+    theme: { motion },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const [mounted, setMounted] = useState(visible)
   const progress = useSharedValue(0)
 

@@ -1,12 +1,14 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { MACRO_KEYS, MACRO_LABELS, type MacroKey } from "@/constants/nutrients"
-import { useTheme } from "@/contexts/theme"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { usePlanTotals } from "./context"
 import { Row } from "./Row"
 
 export const Rows = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const { planned, progress } = usePlanTotals()
   const macroColors = colors.progress.macros
 

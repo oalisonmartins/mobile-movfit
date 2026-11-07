@@ -1,8 +1,8 @@
 import { Check, Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { motion, radii, sizes, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { withAlpha } from "@/utils/colors/with-alpha"
 
 const ACCENT_BACKGROUND_OPACITY = 0.14
@@ -17,7 +17,9 @@ type Props = {
 }
 
 export const ChipToggle = ({ label, selected, onPress, disabled = false, accentColor, mode = "toggle" }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { toggle } = colors.chip
   const Icon = selected ? Check : Plus
   const hasAccent = selected && accentColor !== undefined

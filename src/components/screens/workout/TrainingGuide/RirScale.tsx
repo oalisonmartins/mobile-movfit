@@ -1,10 +1,12 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { REPS_IN_RESERVE_LEVELS } from "@/constants/reps-in-reserve"
-import { useTheme } from "@/contexts/theme"
 
 export const RirScale = () => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
 
   return (
     <View style={[styles.row, { gap: spacing[1.5] }]}>

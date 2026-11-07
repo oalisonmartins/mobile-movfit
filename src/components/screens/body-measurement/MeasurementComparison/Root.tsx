@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from "react"
 import { View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { MeasurementComparisonContext } from "./context"
 import type { MeasurementComparisonSeries } from "./types"
 
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const Root = ({ dates, series, children }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   const emphasizedIndex = activeIndex !== null && activeIndex < dates.length ? activeIndex : dates.length - 1

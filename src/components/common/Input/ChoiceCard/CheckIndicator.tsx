@@ -1,7 +1,7 @@
 import { Check } from "lucide-react-native"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { sizes } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { styles } from "./styles"
 
 type Props = {
@@ -10,8 +10,10 @@ type Props = {
 
 export const CheckIndicator = ({ selected }: Props) => {
   const {
-    colors: { choice },
-  } = useTheme()
+    theme: {
+      colors: { choice },
+    },
+  } = useUnistyles()
 
   return (
     <View

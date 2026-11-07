@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   label: string
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const ChoiceChip = ({ label, isSelected, onPress }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
   const toggle = colors.chip.toggle
 
   return (

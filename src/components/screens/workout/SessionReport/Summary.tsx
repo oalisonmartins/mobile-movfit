@@ -1,8 +1,8 @@
 import { CircleCheck } from "lucide-react-native"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatAsFullDate } from "@/utils/dates/format-as-full-date"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
 import { formatTime } from "@/utils/dates/format-time"
@@ -17,7 +17,9 @@ type Props = {
 }
 
 export const Summary = ({ isNew = false }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { session, setTypeOptions } = useSessionReport()
 
   const summary = summarizeSession(session, setTypeOptions)

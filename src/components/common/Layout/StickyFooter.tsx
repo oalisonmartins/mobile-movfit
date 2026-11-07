@@ -1,8 +1,8 @@
 import { type ReactNode } from "react"
 import { View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { useDockMetrics } from "@/components/common/Dock"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   children: ReactNode
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const StickyFooter = ({ children, aboveDock }: Props) => {
-  const { colors, spacing, sizes, zIndex } = useTheme()
+  const {
+    theme: { colors, spacing, sizes, zIndex },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const dockMetrics = useDockMetrics()
   return (

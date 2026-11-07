@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { sumEntriesMacros } from "@/utils/nutrition/sum-entries-macros"
 import { useMeal } from "./context"
@@ -9,7 +9,9 @@ import { useMeal } from "./context"
 const formatGrams = (value: number | null) => `${formatNumber(value ?? 0, 1)} g`
 
 export const Entries = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const { entries, onReorderEntries } = useMeal()
   const mealColors = colors.meal
 

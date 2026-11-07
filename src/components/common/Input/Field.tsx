@@ -1,8 +1,8 @@
 import { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   label?: string
@@ -13,8 +13,10 @@ type Props = {
 
 export const Field = ({ label, hint, error, children }: Props) => {
   const {
-    colors: { input },
-  } = useTheme()
+    theme: {
+      colors: { input },
+    },
+  } = useUnistyles()
 
   const message = error ?? hint
 

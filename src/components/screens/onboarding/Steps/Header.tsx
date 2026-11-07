@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   step?: number
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Header = ({ step, total, title, description }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <View style={{ gap: spacing[1.5] }}>

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 const INDICATOR_SIZE = 6
 
@@ -16,7 +16,9 @@ type Props = {
 }
 
 export const Day = ({ label, accessibilityLabel, isSelected, isToday, isRest, isCompleted, onPress }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const dayColors = colors.workout.day
 
   const backgroundColor = isSelected

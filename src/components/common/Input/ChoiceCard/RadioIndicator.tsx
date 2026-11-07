@@ -1,5 +1,5 @@
 import { View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { styles } from "./styles"
 
 type Props = {
@@ -8,8 +8,10 @@ type Props = {
 
 export const RadioIndicator = ({ selected }: Props) => {
   const {
-    colors: { choice },
-  } = useTheme()
+    theme: {
+      colors: { choice },
+    },
+  } = useUnistyles()
 
   return (
     <View style={[styles.radio, { borderColor: selected ? choice.selectedBorder : choice.border }]}>

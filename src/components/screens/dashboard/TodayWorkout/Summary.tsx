@@ -1,14 +1,16 @@
 import { BedSingle, Dumbbell } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import { describeWorkoutDay } from "@/utils/workouts/describe-workout-day"
 import { findNextWorkoutDay } from "@/utils/workouts/find-next-workout-day"
 import { useTodayWorkout } from "./context"
 
 export const Summary = () => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
   const { workoutDays, today, workoutDay, isRestDay } = useTodayWorkout()
   const tone = isRestDay ? colors.workout.rest : colors.workout.today
   const Icon = isRestDay ? BedSingle : Dumbbell

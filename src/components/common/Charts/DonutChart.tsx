@@ -2,7 +2,7 @@ import { arc, pie } from "d3-shape"
 import { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
 import Svg, { Circle, G, Path } from "react-native-svg"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 const PAD_ANGLE_IN_RADIANS = (2 * Math.PI) / 180
 const CORNER_RADIUS = 4
@@ -25,7 +25,9 @@ const buildPie = pie<DonutSlice>()
   .padAngle(PAD_ANGLE_IN_RADIANS)
 
 export const DonutChart = ({ data, accessibilityLabel, children }: Props) => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const { diameter, stroke } = sizes.ring.medium
   const radius = diameter / 2
 

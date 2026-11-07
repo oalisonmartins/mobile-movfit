@@ -1,7 +1,7 @@
 import { ChevronRight, type LucideIcon } from "lucide-react-native"
 import { Pressable } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   label: string
@@ -22,7 +22,9 @@ export const ListRow = ({
   isLoading = false,
   onPress,
 }: Props) => {
-  const { colors, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, sizes },
+  } = useUnistyles()
 
   const labelColor = tone === "danger" ? colors.text.danger : colors.text.primary
   const iconColor = tone === "danger" ? colors.text.danger : colors.text.muted

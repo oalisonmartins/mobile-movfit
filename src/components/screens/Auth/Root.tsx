@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 type Props = {
   keyboardBottomOffset?: number
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Root = ({ keyboardBottomOffset, children }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
 
   return (

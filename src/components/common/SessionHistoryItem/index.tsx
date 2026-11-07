@@ -1,8 +1,8 @@
 import { router } from "expo-router"
 import { CheckCircle2, ChevronRight } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import type { WorkoutSession } from "@/types/workout-session"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const SessionHistoryItem = ({ session, isFirst }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const setTypeOptions = useSetTypeOptions()
 
   const summary = summarizeSession(session, setTypeOptions)

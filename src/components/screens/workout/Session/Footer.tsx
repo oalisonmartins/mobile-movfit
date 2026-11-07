@@ -1,8 +1,8 @@
 import { ChevronLeft, ChevronRight, Flag } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { useWorkoutSession } from "./context"
 import { RestBar } from "./RestBar"
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const Footer = ({ onFinish }: Props) => {
-  const { colors, sizes, spacing, zIndex } = useTheme()
+  const {
+    theme: { colors, sizes, spacing, zIndex },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { session, exerciseIndex } = useWorkoutSession()
   const goToExercise = useWorkoutSessionStore(state => state.goToExercise)

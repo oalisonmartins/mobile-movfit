@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useMeal } from "./context"
 
 type Props = {
@@ -8,7 +8,9 @@ type Props = {
 }
 
 export const Body = ({ children }: Props) => {
-  const { motion, sizes } = useTheme()
+  const {
+    theme: { motion, sizes },
+  } = useUnistyles()
   const { isCollapsed } = useMeal()
 
   if (isCollapsed) return null

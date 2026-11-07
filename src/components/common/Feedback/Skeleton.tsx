@@ -1,7 +1,8 @@
 import { LinearGradient } from "expo-linear-gradient"
 import { useEffect, useRef } from "react"
 import { Animated, type DimensionValue, Easing, type StyleProp, View, type ViewStyle } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 
 type Props = {
   width?: DimensionValue
@@ -11,7 +12,10 @@ type Props = {
 }
 
 export const Skeleton = ({ width = "100%", height, radius, style }: Props) => {
-  const { colors, reduceMotion, motion, radii, sizes } = useTheme()
+  const {
+    theme: { colors, motion, radii, sizes },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const x = useRef(new Animated.Value(0)).current
   useEffect(() => {
     if (reduceMotion) return

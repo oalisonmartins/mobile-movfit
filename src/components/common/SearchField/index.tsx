@@ -1,8 +1,8 @@
 import { Search, X } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, StyleSheet, TextInput, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { fontSize, fonts } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   value: string
@@ -12,7 +12,9 @@ type Props = {
 }
 
 export const SearchField = ({ value, placeholder, accessibilityLabel, onChangeText }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const input = colors.input
   const [isFocused, setIsFocused] = useState(false)
 

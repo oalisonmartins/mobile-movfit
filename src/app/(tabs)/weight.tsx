@@ -2,6 +2,7 @@ import { subDays } from "date-fns"
 import { Scale } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Chart } from "@/components/common/Charts"
 import { Delta } from "@/components/common/Delta"
@@ -16,7 +17,6 @@ import { RegisterWeightForm } from "@/components/screens/weight/RegisterWeightFo
 import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { CHART_MIN_RECORDS, WEIGHT_RELIABLE_TREND_RECORDS } from "@/constants/progress-history"
-import { useTheme } from "@/contexts/theme"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
@@ -35,7 +35,9 @@ const PERIODS = [
 type Period = (typeof PERIODS)[number]["value"]
 
 export const WeightScreen = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("30")
   const evolution = useWeightEvolution(toApiDate(subDays(today, Number(period))), toApiDate(today))

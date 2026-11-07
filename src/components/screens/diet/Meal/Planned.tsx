@@ -1,14 +1,16 @@
 import { Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { useMeal } from "./context"
 
 const ACTION_SIZE = 32
 
 export const Planned = () => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const { meal, pendingPlannedFoods, isLogging, onLogPlannedFoods } = useMeal()
   const planned = colors.diet.planned
 

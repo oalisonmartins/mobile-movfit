@@ -1,8 +1,8 @@
 import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import type { ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 
 const ICON_STROKE_WIDTH = 2.6
@@ -20,7 +20,9 @@ const getDirectionLabel = (value: number) => {
 }
 
 export const Delta = ({ value, unit, tone = "neutral" }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const color = colors.tones[tone].ink
   const Icon = value > 0 ? ArrowUpRight : value < 0 ? ArrowDownRight : Minus
   const formattedValue = `${formatDecimal(Math.abs(value), 1)} ${unit}`

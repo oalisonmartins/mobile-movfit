@@ -1,15 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { Auth } from "@/components/screens/Auth"
 import { useAuth } from "@/contexts/auth"
-import { useTheme } from "@/contexts/theme"
 import { SignupSchema, signupSchema } from "@/schemas/auth"
 
 const SignupScreen = () => {
-  const { spacing, sizes } = useTheme()
+  const {
+    theme: { spacing, sizes },
+  } = useUnistyles()
   const { signup, isLoading } = useAuth()
   const [passwordRulesHeight, setPasswordRulesHeight] = useState(0)
 

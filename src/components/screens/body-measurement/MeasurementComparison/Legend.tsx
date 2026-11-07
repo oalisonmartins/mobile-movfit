@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import type { ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import { useMeasurementComparison } from "./context"
 import { LegendRow } from "./LegendRow"
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Legend = ({ getTone }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { series } = useMeasurementComparison()
 
   return (

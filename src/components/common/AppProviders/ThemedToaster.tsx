@@ -1,8 +1,10 @@
+import { useUnistyles } from "react-native-unistyles"
 import { Toaster } from "sonner-native"
-import { useTheme } from "@/contexts/theme"
 
 export const ThemedToaster = () => {
-  const { colors, scheme, motion, radii, fonts, typography } = useTheme()
+  const {
+    theme: { colors, scheme, motion, radii, fonts, typography },
+  } = useUnistyles()
   const t = colors.toast
   return (
     <Toaster

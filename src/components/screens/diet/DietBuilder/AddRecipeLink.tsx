@@ -1,7 +1,7 @@
 import { CookingPot } from "lucide-react-native"
 import { Pressable, StyleSheet } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   mealName: string
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const AddRecipeLink = ({ mealName, onPress }: Props) => {
-  const { colors, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, sizes },
+  } = useUnistyles()
 
   return (
     <Pressable

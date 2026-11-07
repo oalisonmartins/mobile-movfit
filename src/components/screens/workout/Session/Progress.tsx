@@ -1,11 +1,13 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSession } from "./context"
 
 export const Progress = () => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const { session, exerciseIndex } = useWorkoutSession()
 
   const sets = session.exercises.flatMap(exercise => exercise.sets)

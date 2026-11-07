@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react-native"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { FOOD_SOURCE_LABELS } from "@/constants/food-sources"
-import { useTheme } from "@/contexts/theme"
 import { type Food } from "@/types/diet"
 import { scaleMacros } from "@/utils/foods/scale-macros"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -19,7 +19,9 @@ type Props = {
 }
 
 export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQuickAdd }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const tokens = colors.searchResult
   const macroColors = colors.progress.macros
   const macros = scaleMacros(food, grams)

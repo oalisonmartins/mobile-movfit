@@ -2,9 +2,9 @@ import { ChevronDown, X } from "lucide-react-native"
 import { Fragment } from "react"
 import { Pressable, View } from "react-native"
 import Animated from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { ExerciseDraft } from "@/types/workout-draft"
 import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
 import { styles } from "./styles"
@@ -24,7 +24,9 @@ type Props = {
 }
 
 export const Summary = ({ exercise, labels, typeLabels, isExpanded, onToggleExpanded, onRemove }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
 
   const setsCount = exercise.setTypeIds.length
   const setsLabel = setsCount === 1 ? "1 série" : `${setsCount} séries`

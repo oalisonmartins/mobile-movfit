@@ -1,7 +1,7 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   current: number
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Count = ({ current, goal, itemsName }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
 
   return (
     <View style={{ gap: spacing[1.5], paddingTop: spacing[1.5] }}>

@@ -1,7 +1,7 @@
 import { Check, Trash2 } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { SetTypeOption } from "@/types/set-type"
 import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
 
@@ -16,7 +16,9 @@ type Props = {
 }
 
 export const SetTypeOptionRow = ({ option, isSelected, onSelect, onRemove }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const toggle = colors.chip.toggle
 
   return (

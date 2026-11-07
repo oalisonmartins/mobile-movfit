@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Skeleton } from "@/components/common/Feedback"
 import { Field, MultiChoice, UnitInput } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
 import { MUSCLE_LABELS } from "@/constants/labels"
 import { MUSCLE_OPTIONS } from "@/constants/options"
-import { useTheme } from "@/contexts/theme"
 import { EmphasizedMuscle } from "@/enums/workout"
 import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
 import { BodyMeasurementsDraft } from "@/schemas/onboarding"
@@ -14,7 +14,9 @@ import { Props } from "./types"
 const DEFAULT_MUSCLES: EmphasizedMuscle[] = ["CHEST", "BICEPS"]
 
 export const MeasurementFields = ({ value, onChange, errors, emphasizedMuscles }: Props) => {
-  const { spacing, sizes } = useTheme()
+  const {
+    theme: { spacing, sizes },
+  } = useUnistyles()
   const { data: suggestedMuscles, isPending: isLoadingSuggestedMuscles } = useSuggestedMuscles()
 
   const muscles = Object.keys(value) as EmphasizedMuscle[]

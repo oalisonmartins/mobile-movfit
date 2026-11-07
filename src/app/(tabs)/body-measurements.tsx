@@ -1,6 +1,7 @@
 import { addDays, subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
+import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { HistoryHint } from "@/components/common/HistoryHint"
@@ -19,7 +20,6 @@ import {
   MEASUREMENT_COMPARISON_LIMIT,
   MEASUREMENT_COMPARISON_MAX_GROUPS,
 } from "@/constants/progress-history"
-import { useTheme } from "@/contexts/theme"
 import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
 import { useColorSlots } from "@/hooks/charts/use-color-slots"
 import { useBodyMeasurementsEvolution } from "@/hooks/queries/body-measurement/use-body-measurements-evolution"
@@ -43,7 +43,9 @@ const PERIODS = [
 type Period = (typeof PERIODS)[number]["value"]
 
 export const BodyMeasurementScreen = () => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
   const seriesColors = colors.chart.series

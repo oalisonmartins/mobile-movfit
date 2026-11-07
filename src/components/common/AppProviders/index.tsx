@@ -1,7 +1,7 @@
 import { QueryClientProvider } from "@tanstack/react-query"
 import { type ReactNode } from "react"
 import { AuthProvider } from "@/contexts/auth"
-import { ThemeProvider } from "@/contexts/theme"
+import { useThemeSync } from "@/hooks/use-theme-sync"
 import { queryClient } from "@/lib/query/client"
 import { ThemedToaster } from "./ThemedToaster"
 
@@ -10,14 +10,14 @@ type Props = {
 }
 
 export const AppProviders = ({ children }: Props) => {
+  useThemeSync()
+
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <AuthProvider>
-          {children}
-          <ThemedToaster />
-        </AuthProvider>
-      </ThemeProvider>
+      <AuthProvider>
+        {children}
+        <ThemedToaster />
+      </AuthProvider>
     </QueryClientProvider>
   )
 }

@@ -4,13 +4,13 @@ import { router, useLocalSearchParams } from "expo-router"
 import { Flag } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { WorkoutSession } from "@/components/screens/workout/Session"
-import { useTheme } from "@/contexts/theme"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
@@ -24,7 +24,9 @@ const askNotificationPermission = async () => {
 
 export const WorkoutSessionScreen = () => {
   useKeepAwake()
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const { day: dayId } = useLocalSearchParams<{ day: string }>()
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")

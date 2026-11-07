@@ -1,9 +1,9 @@
 import { ListOrdered } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
 import { BackHeader } from "@/components/common/Layout"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useElapsedSeconds } from "@/hooks/use-elapsed-seconds"
 import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
 import { useWorkoutSession } from "./context"
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const Header = ({ onBack }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { session, openExerciseList } = useWorkoutSession()
   const elapsedSeconds = useElapsedSeconds(session.startedAt)
 

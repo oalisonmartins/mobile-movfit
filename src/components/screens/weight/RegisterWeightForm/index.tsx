@@ -2,13 +2,13 @@ import { format } from "date-fns"
 import { BellRing } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button, IconButton } from "@/components/common/Button"
 import { Input, UnitInput } from "@/components/common/Input"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { INPUT_DATE_FORMAT } from "@/constants/dates"
-import { useTheme } from "@/contexts/theme"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
 import { weightText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
@@ -22,7 +22,9 @@ type Props = {
 }
 
 export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const register = useRegisterWeight()
   const [weight, setWeight] = useState("")
   const [date, setDate] = useState(() => format(nowInTimezone(), INPUT_DATE_FORMAT))

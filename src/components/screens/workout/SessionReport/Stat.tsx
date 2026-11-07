@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { styles } from "./styles"
 
 type Props = {
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const Stat = ({ label, value }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <View accessible accessibilityLabel={`${label}: ${value}`} style={[styles.stat, { gap: spacing[0.5] }]}>

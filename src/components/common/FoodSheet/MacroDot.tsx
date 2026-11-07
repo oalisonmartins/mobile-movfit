@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { styles } from "./styles"
 
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const MacroDot = ({ label, value, color }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <View style={[styles.row, { gap: spacing[1] }]}>

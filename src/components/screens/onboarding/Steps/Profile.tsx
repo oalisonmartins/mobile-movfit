@@ -1,10 +1,10 @@
 import { Globe, Languages } from "lucide-react-native"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Field, Input, SegmentedTabs, Select, SingleChoice, UnitInput } from "@/components/common/Input"
 import { Settings } from "@/components/common/Settings"
 import { LANGUAGE_OPTIONS } from "@/constants/labels"
 import { ACTIVITY_OPTIONS, BIOLOGICAL_SEX_OPTIONS, GOAL_OPTIONS } from "@/constants/options"
-import { useTheme } from "@/contexts/theme"
 import { ProfileDraft } from "@/schemas/onboarding"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { maskInputDate } from "@/utils/masks/mask-input-date"
@@ -19,7 +19,9 @@ type Props = {
 }
 
 export const Profile = ({ value, onChange, errors }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const set = <K extends keyof ProfileDraft>(key: K, fieldValue: ProfileDraft[K]) =>
     onChange({ ...value, [key]: fieldValue })
 

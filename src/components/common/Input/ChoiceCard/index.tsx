@@ -1,6 +1,6 @@
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { CheckIndicator } from "./CheckIndicator"
 import { RadioIndicator } from "./RadioIndicator"
 import { styles } from "./styles"
@@ -15,8 +15,10 @@ type Props = {
 
 export const ChoiceCard = ({ label, description, selected, onPress, mode = "single" }: Props) => {
   const {
-    colors: { choice },
-  } = useTheme()
+    theme: {
+      colors: { choice },
+    },
+  } = useUnistyles()
 
   const isSingle = mode === "single"
 

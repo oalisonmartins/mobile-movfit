@@ -1,12 +1,13 @@
 import { router, Stack } from "expo-router"
 import { View } from "react-native"
-
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 const NotFound = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
 
   return (
     <>

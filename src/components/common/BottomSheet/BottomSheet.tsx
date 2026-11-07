@@ -4,9 +4,10 @@ import { Animated, Easing, Modal, Pressable, useWindowDimensions, View } from "r
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 
 type Props = {
   visible: boolean
@@ -27,7 +28,10 @@ export const BottomSheet = ({
   showClose = true,
   scroll = true,
 }: Props) => {
-  const { colors, shadows, radii, sizes, spacing, motion, reduceMotion } = useTheme()
+  const {
+    theme: { colors, shadows, radii, sizes, spacing, motion },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const insets = useSafeAreaInsets()
   const { height } = useWindowDimensions()
   const [mounted, setMounted] = useState(visible)

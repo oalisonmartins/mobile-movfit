@@ -2,10 +2,10 @@ import { router } from "expo-router"
 import { ClipboardList, Dumbbell } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutPlans } from "@/hooks/queries/workout/use-workout-plans"
 import type { WorkoutPlan } from "@/types/workout"
 import { describePlanSummary } from "@/utils/workouts/describe-plan-summary"
@@ -17,7 +17,9 @@ const sortByNewest = (plans: WorkoutPlan[]) =>
   plans.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
 
 export const WorkoutPlansScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const plans = useWorkoutPlans()
 

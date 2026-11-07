@@ -1,6 +1,6 @@
 import Animated, { useAnimatedProps } from "react-native-reanimated"
 import { Circle, G } from "react-native-svg"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { useChart } from "./context"
 
 const AnimatedG = Animated.createAnimatedComponent(G)
@@ -18,7 +18,9 @@ type Props = {
 const findLastDefinedIndex = (values: (number | null)[]) => values.findLastIndex(value => value !== null)
 
 export const Marker = ({ values, color }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { layout, activeIndex, revealProgress } = useChart()
 
   const animatedProps = useAnimatedProps(() => ({

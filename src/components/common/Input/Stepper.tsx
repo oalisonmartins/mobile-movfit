@@ -1,7 +1,7 @@
 import { Minus, Plus } from "lucide-react-native"
 import { TextInput, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { clamp } from "@/utils/numbers/clamp"
 import { parseInteger } from "@/utils/numbers/parse-integer"
 import { Field } from "./Field"
@@ -20,8 +20,10 @@ type Props = {
 
 export const Stepper = ({ value, onChange, step = 10, min = 0, max = 10000, unit, label }: Props) => {
   const {
-    colors: { input },
-  } = useTheme()
+    theme: {
+      colors: { input },
+    },
+  } = useUnistyles()
 
   const change = (next: number) => onChange(clamp(next, min, max))
 

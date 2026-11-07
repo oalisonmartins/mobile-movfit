@@ -2,8 +2,8 @@ import * as Haptics from "expo-haptics"
 import { Minus, Plus } from "lucide-react-native"
 import { type ComponentRef, useRef, useState } from "react"
 import { Pressable, TextInput, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { clamp } from "@/utils/numbers/clamp"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
@@ -38,7 +38,9 @@ export const MetricInput = ({
   accessibilityLabel,
   onChangeText,
 }: Props) => {
-  const { colors, radii, sizes, spacing, typography } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing, typography },
+  } = useUnistyles()
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null)
   const [isFocused, setIsFocused] = useState(false)
   const input = colors.input

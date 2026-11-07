@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { StyleSheet, TextInput } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 const INPUT_HEIGHT = 40
 const MAX_LENGTH = 6
@@ -34,7 +34,9 @@ export const SetInput = ({
   accessibilityLabel,
   onCommit,
 }: Props) => {
-  const { colors, radii, typography } = useTheme()
+  const {
+    theme: { colors, radii, typography },
+  } = useUnistyles()
   const [text, setText] = useState(formatValue(value))
   const [isFocused, setIsFocused] = useState(false)
   const input = colors.input

@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query"
 import { SplashScreen, Stack } from "expo-router"
 import { StatusBar } from "expo-status-bar"
 import { useEffect, useMemo } from "react"
+import { useUnistyles } from "react-native-unistyles"
 import { ErrorIndicator } from "@/components/common/ErrorIndicator"
 import { LoadingIndicator } from "@/components/common/LoadingIndicator"
 import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
 import { useAuth } from "@/contexts/auth"
-import { useTheme } from "@/contexts/theme"
 import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
@@ -15,7 +15,9 @@ import { useSession } from "@/stores/session"
 import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
 
 export const RootStack = () => {
-  const { colors, scheme } = useTheme()
+  const {
+    theme: { colors, scheme },
+  } = useUnistyles()
 
   const { tokens } = useSession()
   const { isRestoring } = useAuth()

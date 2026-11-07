@@ -1,6 +1,6 @@
 import { G, Line, Text } from "react-native-svg"
+import { useUnistyles } from "react-native-unistyles"
 import { fonts } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { useChart } from "./context"
 
 const LABEL_FONT_SIZE = 10
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const GoalLine = ({ value, label = "Meta" }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { layout } = useChart()
   const { bounds } = layout
   const positionY = layout.getY(value)

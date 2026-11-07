@@ -1,10 +1,10 @@
 import { router } from "expo-router"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { DietEditor } from "@/components/screens/diet/DietEditor"
-import { useTheme } from "@/contexts/theme"
 import { useCreateDiet } from "@/hooks/mutations/diet/use-create-diet"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
@@ -14,7 +14,9 @@ import { getSuggestedMealTypeIds } from "@/utils/meals/get-suggested-meal-type-i
 const SCREEN_TITLE = "Nova dieta"
 
 export const NewDietScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const preference = useDietPreference()
   const createDiet = useCreateDiet()
   const mealTypeOptions = useMealTypeOptions()

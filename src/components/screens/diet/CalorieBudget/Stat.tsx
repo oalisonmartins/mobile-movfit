@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   label: string
@@ -9,7 +9,9 @@ type Props = {
 }
 
 export const Stat = ({ label, value, isFirst = false }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const budget = colors.diet.budget
 
   return (

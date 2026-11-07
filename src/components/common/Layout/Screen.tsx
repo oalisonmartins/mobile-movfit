@@ -10,10 +10,10 @@ import {
   type ViewStyle,
 } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { useDockMetrics } from "@/components/common/Dock"
 import { DockFade } from "@/components/common/DockFade"
 import { HeaderFade } from "@/components/common/HeaderFade"
-import { useTheme } from "@/contexts/theme"
 
 export const Screen = ({
   children,
@@ -35,7 +35,9 @@ export const Screen = ({
   onRefresh?: () => void
   extraBottom?: number
 }) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const dockMetrics = useDockMetrics()
   const bottom =

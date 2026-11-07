@@ -2,7 +2,8 @@ import { type ReactNode, useEffect, useId } from "react"
 import { StyleSheet, View } from "react-native"
 import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from "react-native-reanimated"
 import Svg, { Circle, Defs, LinearGradient, Stop } from "react-native-svg"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { withAlpha } from "@/utils/colors/with-alpha"
 import { clampProgress } from "@/utils/numbers/clamp-progress"
 
@@ -23,7 +24,10 @@ type Props = {
 }
 
 export const RingChart = ({ progress, size = "medium", color, trackColor, children }: Props) => {
-  const { colors, sizes, motion, reduceMotion } = useTheme()
+  const {
+    theme: { colors, sizes, motion },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const { diameter, stroke } = sizes.ring[size]
   const value = clampProgress(progress)
   const gradientId = `ring-gradient-${useId().replace(/[^a-zA-Z0-9]/g, "")}`

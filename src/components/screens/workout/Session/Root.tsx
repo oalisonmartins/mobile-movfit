@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from "react"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { PROGRESSION_HISTORY_LIMIT, RECENT_PERFORMANCES_LIMIT } from "@/constants/progression"
-import { useTheme } from "@/contexts/theme"
 import { useExerciseProgression } from "@/hooks/queries/workout/use-exercise-progression"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
@@ -18,7 +18,9 @@ type Props = {
 }
 
 export const Root = ({ session, children }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const currentExerciseIndex = useWorkoutSessionStore(state => state.currentExerciseIndex)
   const sessions = useWorkoutHistory()
   const setTypeOptions = useSetTypeOptions()

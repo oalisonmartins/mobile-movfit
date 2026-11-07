@@ -19,6 +19,7 @@ import {
 } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
@@ -31,7 +32,6 @@ import { PasswordSheet } from "@/components/screens/settings/PasswordSheet"
 import { GOAL_LABELS, LANGUAGE_OPTIONS } from "@/constants/labels"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { type ToneName } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { UnitSystem } from "@/enums/profile"
 import { useDeleteAccount } from "@/hooks/mutations/auth/use-delete-account"
 import { useSignout } from "@/hooks/mutations/auth/use-signout"
@@ -41,7 +41,7 @@ import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { NOTIFICATION_OPTIONS, type NotificationOptionId, usePreferences } from "@/stores/preferences"
-import { type ThemeMode } from "@/stores/theme"
+import { type ThemeMode, useThemeStore } from "@/stores/theme"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { languageFromLocale } from "@/utils/language-from-locale"
 
@@ -73,7 +73,11 @@ interface Options {
 }
 
 export const SettingsScreen = () => {
-  const { colors, mode, setMode, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
+  const mode = useThemeStore(state => state.mode)
+  const setMode = useThemeStore(state => state.setMode)
 
   const { data: user } = useMe()
   const profile = useProfile(user.id)

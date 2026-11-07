@@ -1,5 +1,5 @@
 import { View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { Skeleton } from "./Skeleton"
 
 type Props = {
@@ -7,7 +7,9 @@ type Props = {
 }
 
 export const ScreenSkeleton = ({ cards = 3 }: Props) => {
-  const { sizes, spacing, radii } = useTheme()
+  const {
+    theme: { sizes, spacing, radii },
+  } = useUnistyles()
 
   return (
     <View style={{ gap: sizes.screen.sectionGap }}>

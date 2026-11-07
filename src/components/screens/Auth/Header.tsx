@@ -1,9 +1,9 @@
 import { useNavigation } from "expo-router"
 import { ChevronLeft } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { Tiles } from "./Tiles"
 
 type Props = {
@@ -12,7 +12,9 @@ type Props = {
 }
 
 export const Header = ({ title, subtitle }: Props) => {
-  const { sizes, spacing } = useTheme()
+  const {
+    theme: { sizes, spacing },
+  } = useUnistyles()
   const navigation = useNavigation()
   const canGoBack = navigation.canGoBack()
 

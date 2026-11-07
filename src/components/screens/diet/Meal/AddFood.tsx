@@ -1,11 +1,13 @@
 import { PlusCircle } from "lucide-react-native"
 import { Pressable } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useMeal } from "./context"
 
 export const AddFood = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { meal, entries, pendingPlannedFoods, onAddFood } = useMeal()
   const hasFoods = entries.length > 0 || pendingPlannedFoods.length > 0
 

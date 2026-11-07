@@ -1,8 +1,8 @@
 import { Check, CircleCheck } from "lucide-react-native"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { type Billing, type SubscriptionPlan } from "@/types/subscription"
 import { formatCurrency } from "@/utils/numbers/format-currency"
 
@@ -17,7 +17,9 @@ type Props = {
 }
 
 export const PlanCard = ({ plan, billing, current, recommended, onSubscribe }: Props) => {
-  const { colors, radii, spacing, sizes, shadows } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes, shadows },
+  } = useUnistyles()
   const p = recommended ? colors.plan.recommended : current ? colors.plan.current : colors.plan.default
   const price = plan.price[billing]
 

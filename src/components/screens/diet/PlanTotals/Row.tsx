@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { describePlanGap } from "@/utils/nutrition/describe-plan-gap"
 
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const Row = ({ label, planned, target, unit, color, isFirst = false }: Props) => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const gap = describePlanGap({ planned, target, unit })
 
   return (

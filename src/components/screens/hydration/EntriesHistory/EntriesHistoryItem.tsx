@@ -1,9 +1,9 @@
 import { Droplet, X } from "lucide-react-native"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Text } from "@/components/common/Text"
 import { radii, sizes, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { useDeleteHydrationEntry } from "@/hooks/mutations/hydration/use-delete-hydration-entry"
 import { useUndoHydrationEntryDeletion } from "@/hooks/mutations/hydration/use-undo-hydration-entry-deletion"
 import { HydrationEntry } from "@/types/hydration-entry"
@@ -16,7 +16,9 @@ type Props = {
 }
 
 export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
 
   const { mutate: deleteHydrationEntry } = useDeleteHydrationEntry()
   const { mutate: undoHydrationEntryDeletion } = useUndoHydrationEntryDeletion()

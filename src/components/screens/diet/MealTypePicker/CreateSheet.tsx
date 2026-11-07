@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { Input } from "@/components/common/Input"
 import { CUSTOM_MEAL_TYPE_NAME_MAX_LENGTH, CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH } from "@/constants/meal-types"
-import { useTheme } from "@/contexts/theme"
 import type { MealTypeOption } from "@/types/meal-type"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { maskClock } from "@/utils/masks/mask-clock"
@@ -27,7 +27,9 @@ interface CreateSheetErrors {
 }
 
 export const CreateSheet = ({ visible, options, onClose, onCreate }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const [name, setName] = useState("")
   const [time, setTime] = useState("")
   const [errors, setErrors] = useState<CreateSheetErrors>({})

@@ -1,7 +1,7 @@
 import { X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 
 type Props = {
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: Props) => {
-  const { colors, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, sizes },
+  } = useUnistyles()
   const meal = colors.meal
 
   return (

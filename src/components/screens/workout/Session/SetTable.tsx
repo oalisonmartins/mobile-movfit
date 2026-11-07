@@ -1,16 +1,18 @@
 import { Check } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { AddButton } from "@/components/common/AddButton"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
 import { SET_ROW_CHECK_SIZE, SET_ROW_HANDLE_WIDTH, SET_ROW_LABEL_WIDTH, SetRow } from "./SetRow"
 
 export const SetTable = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { exercise, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const addSet = useWorkoutSessionStore(state => state.addSet)
   const moveSet = useWorkoutSessionStore(state => state.moveSet)

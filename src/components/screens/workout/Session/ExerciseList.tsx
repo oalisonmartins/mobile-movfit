@@ -1,10 +1,10 @@
 import { ArrowDownRight, ArrowUpRight, Check, Flag, type LucideIcon, Minus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
@@ -41,7 +41,9 @@ type Props = {
 }
 
 export const ExerciseList = ({ onFinish }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
   const { session, exerciseIndex, isExerciseListOpen, closeExerciseList, setTypeOptions } = useWorkoutSession()
   const sessions = useWorkoutHistory()
   const goToExercise = useWorkoutSessionStore(state => state.goToExercise)

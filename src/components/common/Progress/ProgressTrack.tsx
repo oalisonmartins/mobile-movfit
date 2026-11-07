@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react"
 import { Animated, View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { clampProgress } from "@/utils/numbers/clamp-progress"
 
 type Props = {
@@ -10,7 +11,10 @@ type Props = {
 }
 
 export const ProgressTrack = ({ value, color, height }: Props) => {
-  const { colors, reduceMotion, motion, sizes } = useTheme()
+  const {
+    theme: { colors, motion, sizes },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const h = height ?? sizes.progress.height
   const w = useRef(new Animated.Value(clampProgress(value))).current
   useEffect(() => {

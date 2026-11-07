@@ -1,5 +1,6 @@
 import { format, subDays } from "date-fns"
 import { useState } from "react"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Chart, RingChart } from "@/components/common/Charts"
@@ -11,7 +12,6 @@ import { Text } from "@/components/common/Text"
 import { CustomAmountSheet } from "@/components/screens/hydration/CustomAmountSheet"
 import { EntriesHistoryList } from "@/components/screens/hydration/EntriesHistory/EntriesHistoryList"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
-import { useTheme } from "@/contexts/theme"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useHydrationLogs } from "@/hooks/queries/hydration/use-hydration-logs"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
@@ -25,7 +25,9 @@ import { formatPercent } from "@/utils/numbers/format-percent"
 const CHART_VALUE_HEADROOM = 1.15
 
 const HydrationScreen = () => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
 
   const [customOpen, setCustomOpen] = useState(false)
 

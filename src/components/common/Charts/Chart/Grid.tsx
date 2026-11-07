@@ -1,13 +1,15 @@
 import { G, Line, Text } from "react-native-svg"
+import { useUnistyles } from "react-native-unistyles"
 import { fonts } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { CHART_AXIS_FONT_SIZE } from "@/utils/charts/build-chart-layout"
 import { useChart } from "./context"
 
 const GRID_OPACITY = 0.6
 
 export const Grid = () => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { layout, width } = useChart()
   const { bounds, ticks, getY, formatTick } = layout
 

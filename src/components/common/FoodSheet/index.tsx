@@ -1,13 +1,13 @@
 import { ChevronLeft, History, SearchX, Sparkles } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { EmptyState } from "@/components/common/Feedback"
 import { Select, Stepper } from "@/components/common/Input"
 import { SearchField } from "@/components/common/SearchField"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useFoodSearch } from "@/hooks/queries/food/use-food-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useRecentFoodsStore } from "@/stores/recent-foods"
@@ -51,7 +51,9 @@ export const FoodSheet = ({
   confirmLabel = "Adicionar",
   description = "Base TACO, Open Food Facts e USDA",
 }: Props) => {
-  const { colors, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, spacing, sizes },
+  } = useUnistyles()
   const recentFoods = useRecentFoodsStore(state => state.items)
   const [term, setTerm] = useState("")
   const debouncedTerm = useDebouncedValue(term.trim())

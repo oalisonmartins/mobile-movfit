@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { RingChart } from "@/components/common/Charts"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   initials: string
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Avatar = ({ initials, progress, onPress }: Props) => {
-  const { colors, sizes, fonts } = useTheme()
+  const {
+    theme: { colors, sizes, fonts },
+  } = useUnistyles()
   const topbar = colors.topbar
 
   return (

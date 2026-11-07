@@ -2,9 +2,10 @@ import { ChevronDown, ChevronUp } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, StyleSheet, View } from "react-native"
 import Animated, { FadeIn } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { motion, radii, sizes, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
+import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { ChipToggle } from "./ChipToggle"
 import type { Option } from "./types"
 
@@ -29,7 +30,10 @@ export const ChipGroup = <T extends string>({
   itemsName = "opções",
   getAccentColor,
 }: Props<T>) => {
-  const { colors, reduceMotion } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
+  const reduceMotion = useReduceMotion()
   const [expanded, setExpanded] = useState(false)
 
   const isFull = max !== undefined && selected.length >= max

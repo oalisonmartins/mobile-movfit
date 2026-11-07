@@ -1,8 +1,8 @@
 import { RefreshCw, TriangleAlert } from "lucide-react-native"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   message?: string
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const ErrorState = ({ message = "Não foi possível carregar os dados.", onRetry }: Props) => {
-  const { colors, shadows, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, shadows, radii, spacing, sizes },
+  } = useUnistyles()
   const e = colors.status.error
   return (
     <View

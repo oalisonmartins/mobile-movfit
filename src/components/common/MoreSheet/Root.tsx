@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from "react"
 import { StyleSheet, View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 import { MoreSheetContext, type PeekedItem } from "./context"
 import { useSheetTransition } from "./use-sheet-transition"
 
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const Root = ({ visible, onClose, children }: Props) => {
-  const { zIndex } = useTheme()
+  const {
+    theme: { zIndex },
+  } = useUnistyles()
   const { mounted, progress, scrimStyle, sheetStyle } = useSheetTransition(visible, onClose)
   const [peekedItem, setPeekedItem] = useState<PeekedItem | null>(null)
 

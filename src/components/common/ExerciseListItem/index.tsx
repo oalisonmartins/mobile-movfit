@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { WorkoutExercise } from "@/types/workout"
 
 type Props = {
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const ExerciseListItem = ({ exercise, index, first }: Props) => {
-  const { colors, spacing, radii } = useTheme()
+  const {
+    theme: { colors, spacing, radii },
+  } = useUnistyles()
   const e = colors.workout.exercise
   return (
     <View

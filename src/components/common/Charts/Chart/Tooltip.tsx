@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { LayoutChangeEvent, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { radii, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { createValueFormatter } from "@/utils/charts/create-value-formatter"
 import { FormatValue } from "../types"
 import { useChart } from "./context"
@@ -21,7 +21,9 @@ type Props = {
 }
 
 export const Tooltip = ({ series, formatValue }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const { labels, layout, width, activeIndex } = useChart()
 
   const [tooltipWidth, setTooltipWidth] = useState(0)

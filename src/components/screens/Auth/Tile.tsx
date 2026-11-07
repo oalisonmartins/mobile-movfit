@@ -1,9 +1,9 @@
 import { LinearGradient } from "expo-linear-gradient"
 import { StyleSheet, View } from "react-native"
 import Animated, { ZoomIn } from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { type AuthTile, type AuthTilePlacement } from "@/constants/auth/tiles"
-import { useTheme } from "@/contexts/theme"
 import { withAlpha } from "@/utils/colors/with-alpha"
 
 const ENTRANCE_STAGGER = 90
@@ -37,7 +37,9 @@ const styles = StyleSheet.create({
 })
 
 export const Tile = ({ tile, placement, index, hasLabel }: Props) => {
-  const { colors, gradients, shadows, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, gradients, shadows, spacing, sizes },
+  } = useUnistyles()
   const tone = colors.tones[tile.tone]
   const Icon = tile.icon
   const radius = Math.round(placement.size * 0.26)

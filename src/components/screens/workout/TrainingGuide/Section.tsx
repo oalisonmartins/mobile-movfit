@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   title: string
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const Section = ({ title, description, children }: Props) => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
 
   return (
     <View style={{ gap: spacing[2.5] }}>

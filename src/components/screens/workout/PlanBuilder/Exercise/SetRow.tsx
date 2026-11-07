@@ -1,7 +1,7 @@
 import { ChevronDown, Minus } from "lucide-react-native"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
 import { styles } from "./styles"
 
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemove }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
 
   return (
     <View style={[styles.row, { gap: spacing[2] }]}>

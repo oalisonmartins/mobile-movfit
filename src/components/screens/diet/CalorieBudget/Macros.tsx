@@ -1,15 +1,17 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
 import { MACRO_KEYS, MACRO_LABELS, type MacroKey } from "@/constants/nutrients"
-import { useTheme } from "@/contexts/theme"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { describeGoalGap } from "@/utils/nutrition/describe-goal-gap"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { useCalorieBudget } from "./context"
 
 export const Macros = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const { progress } = useCalorieBudget()
   const macroColors = colors.progress.macros
 

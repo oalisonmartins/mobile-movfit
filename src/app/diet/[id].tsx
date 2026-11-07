@@ -3,6 +3,7 @@ import { PencilLine, RotateCcw } from "lucide-react-native"
 import { useState } from "react"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
@@ -11,7 +12,6 @@ import { BackHeader, PageHeader, StickyFooter } from "@/components/common/Layout
 import { Panel } from "@/components/common/Panel"
 import { Settings } from "@/components/common/Settings"
 import { DietBuilder } from "@/components/screens/diet/DietBuilder"
-import { useTheme } from "@/contexts/theme"
 import { useActivateDiet } from "@/hooks/mutations/diet/use-activate-diet"
 import { useDiet } from "@/hooks/queries/diet/use-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
@@ -21,7 +21,9 @@ import { formatNumber } from "@/utils/numbers/format-number"
 const DEFAULT_DIET_NAME = "Dieta sem nome"
 
 export const DietDetailScreen = () => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
   const diet = useDiet(id ?? "")

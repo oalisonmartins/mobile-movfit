@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
-import { useTheme } from "@/contexts/theme"
 import type { WorkoutSessionSet } from "@/types/workout-session"
 import { findSetTypeOption } from "@/utils/workouts/sessions/find-set-type-option"
 import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
@@ -18,7 +18,9 @@ type Props = {
 }
 
 export const SetRow = ({ workoutSet, label, isBodyweight, isFirst }: Props) => {
-  const { colors, spacing } = useTheme()
+  const {
+    theme: { colors, spacing },
+  } = useUnistyles()
   const { setTypeOptions } = useSessionReport()
 
   const option = findSetTypeOption(setTypeOptions, workoutSet.typeId)

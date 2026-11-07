@@ -1,10 +1,10 @@
 import { ChevronDown, ChevronsUpDown, type LucideIcon, Search } from "lucide-react-native"
 import { useState } from "react"
 import { FlatList, Pressable } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Text } from "@/components/common/Text"
 import { sizes } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { normalizeText } from "@/utils/normalize-text"
 import { Field } from "../Field"
 import { Input } from "../Input"
@@ -36,8 +36,10 @@ export const Select = <T extends string>({
   error,
 }: SelectProps<T>) => {
   const {
-    colors: { input },
-  } = useTheme()
+    theme: {
+      colors: { input },
+    },
+  } = useUnistyles()
 
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState("")

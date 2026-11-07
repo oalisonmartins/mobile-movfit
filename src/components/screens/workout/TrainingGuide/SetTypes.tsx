@@ -1,13 +1,15 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { DEFAULT_SET_TYPE_OPTIONS } from "@/constants/set-types"
-import { useTheme } from "@/contexts/theme"
 import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
 
 const WORKING_SET_CODE = "1"
 
 export const SetTypes = () => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
 
   return (
     <View style={[styles.list, { gap: spacing[1.5] }]}>

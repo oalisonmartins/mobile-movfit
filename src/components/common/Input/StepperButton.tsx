@@ -1,7 +1,7 @@
 import { type LucideIcon } from "lucide-react-native"
 import { Pressable } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { sizes } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { styles } from "./styles"
 
 type Props = {
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const StepperButton = ({ icon: Icon, accessibilityLabel, onPress }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
 
   return (
     <Pressable

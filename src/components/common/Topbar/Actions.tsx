@@ -1,13 +1,15 @@
 import type { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 type Props = {
   children: ReactNode
 }
 
 export const Actions = ({ children }: Props) => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
   const actions = colors.topbar.actions
 
   return (

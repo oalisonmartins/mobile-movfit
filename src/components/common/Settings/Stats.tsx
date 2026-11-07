@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 
 export interface StatItem {
   label: string
@@ -15,7 +15,9 @@ type Props = {
 }
 
 export const Stats = ({ items }: Props) => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
 
   return (
     <View style={[styles.container, { gap: spacing[2] }]}>

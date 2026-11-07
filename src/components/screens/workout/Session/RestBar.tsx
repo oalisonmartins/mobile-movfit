@@ -1,8 +1,8 @@
 import { Timer } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { useRestCountdown } from "@/hooks/use-rest-countdown"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
@@ -10,7 +10,9 @@ import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
 const EXTRA_REST_IN_SECONDS = 15
 
 export const RestBar = () => {
-  const { colors, radii, sizes, spacing, motion } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing, motion },
+  } = useUnistyles()
   const countdown = useRestCountdown()
   const extendRest = useWorkoutSessionStore(state => state.extendRest)
   const finishRest = useWorkoutSessionStore(state => state.finishRest)

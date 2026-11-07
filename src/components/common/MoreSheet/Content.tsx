@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { StyleSheet } from "react-native"
 import Animated from "react-native-reanimated"
+import { useUnistyles } from "react-native-unistyles"
 import { Dock, useDockMetrics } from "@/components/common/Dock"
-import { useTheme } from "@/contexts/theme"
 import { useMoreSheet } from "./context"
 import { Label } from "./Label"
 
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const Content = ({ children }: Props) => {
-  const { sizes, spacing } = useTheme()
+  const {
+    theme: { sizes, spacing },
+  } = useUnistyles()
   const { sheetStyle } = useMoreSheet()
   const dockMetrics = useDockMetrics()
 

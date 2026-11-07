@@ -1,9 +1,9 @@
 import { LucideIcon } from "lucide-react-native"
 import { type ComponentProps, type ReactNode, useState } from "react"
 import { StyleSheet, TextInput, TextInputProps, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
-import { useTheme } from "@/contexts/theme"
 import { Field } from "./Field"
 
 export type InputProps = TextInputProps & {
@@ -33,8 +33,10 @@ export const Input = ({
   ...props
 }: InputProps) => {
   const {
-    colors: { input },
-  } = useTheme()
+    theme: {
+      colors: { input },
+    },
+  } = useUnistyles()
 
   const [isFocused, setIsFocused] = useState(false)
 

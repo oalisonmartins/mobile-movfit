@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { DietMeal } from "@/types/diet"
 
 type Props = {
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const MealChips = ({ meals, value, onChange }: Props) => {
-  const { colors, radii, sizes, spacing, motion } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing, motion },
+  } = useUnistyles()
   const diet = colors.diet
 
   return (

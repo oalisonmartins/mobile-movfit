@@ -1,9 +1,9 @@
 import { CalendarDays, CircleCheck, Salad, Target } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ErrorState, Skeleton } from "@/components/common/Feedback"
 import { Settings } from "@/components/common/Settings"
 import { DIET_TYPE_LABELS, GOAL_LABELS } from "@/constants/labels"
-import { useTheme } from "@/contexts/theme"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
@@ -20,7 +20,9 @@ type Props = {
 type NutritionKey = "calories" | "proteins" | "carbohydrates" | "fats"
 
 export const Ready = ({ draft }: Props) => {
-  const { colors, radii, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, sizes, spacing },
+  } = useUnistyles()
 
   const today = toApiDate(nowInTimezone())
   const nutrition = useNutritionProgress(today)

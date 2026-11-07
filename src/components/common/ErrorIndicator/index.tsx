@@ -1,6 +1,6 @@
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ErrorState } from "@/components/common/Feedback"
-import { useTheme } from "@/contexts/theme"
 
 type Props = {
   errorMessage: string
@@ -8,7 +8,9 @@ type Props = {
 }
 
 export const ErrorIndicator = ({ errorMessage, refetchFn }: Props) => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
 
   return (
     <View

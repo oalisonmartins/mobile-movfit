@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import type { Food } from "@/types/diet"
 import { scaleMacros } from "@/utils/foods/scale-macros"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -11,7 +11,9 @@ type Props = {
 }
 
 export const MacroPreview = ({ food, grams }: Props) => {
-  const { colors, radii, spacing } = useTheme()
+  const {
+    theme: { colors, radii, spacing },
+  } = useUnistyles()
   const macroColors = colors.progress.macros
   const macros = scaleMacros(food, grams)
 

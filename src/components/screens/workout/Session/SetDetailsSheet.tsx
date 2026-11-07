@@ -1,11 +1,11 @@
 import { Trash2 } from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { ChoiceChip } from "@/components/common/ChoiceChip"
 import { Field, Input } from "@/components/common/Input"
-import { useTheme } from "@/contexts/theme"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
@@ -22,7 +22,9 @@ const REPS_IN_RESERVE_OPTIONS = [
 const NOTE_SUGGESTIONS = ["Pegada fechada", "Pegada aberta", "Com pausa", "Senti dor", "Técnica a melhorar"]
 
 export const SetDetailsSheet = () => {
-  const { spacing } = useTheme()
+  const {
+    theme: { spacing },
+  } = useUnistyles()
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } = useWorkoutSession()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
   const removeSet = useWorkoutSessionStore(state => state.removeSet)

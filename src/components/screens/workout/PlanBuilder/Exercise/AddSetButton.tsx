@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react-native"
 import { Pressable, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { styles } from "./styles"
 
 type Props = {
@@ -10,7 +10,9 @@ type Props = {
 }
 
 export const AddSetButton = ({ exerciseName, onPress }: Props) => {
-  const { colors, radii, spacing, sizes } = useTheme()
+  const {
+    theme: { colors, radii, spacing, sizes },
+  } = useUnistyles()
 
   return (
     <View style={[styles.row, { gap: spacing[2] }]}>

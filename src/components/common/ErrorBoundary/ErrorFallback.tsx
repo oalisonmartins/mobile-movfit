@@ -1,10 +1,12 @@
 import { type ErrorBoundaryProps } from "expo-router"
 import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { ErrorState } from "@/components/common/Feedback"
-import { useTheme } from "@/contexts/theme"
 
 export const ErrorFallback = ({ error, retry }: ErrorBoundaryProps) => {
-  const { colors, sizes } = useTheme()
+  const {
+    theme: { colors, sizes },
+  } = useUnistyles()
 
   return (
     <View

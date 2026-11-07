@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { capitalize } from "@/utils/capitalize"
 import { formatAsShortDate } from "@/utils/dates/format-as-short-date"
 import { getGreetingByHour } from "@/utils/dates/get-greeting-by-hour"
@@ -13,7 +13,9 @@ type Props = {
 }
 
 export const Greeting = ({ name, summary }: Props) => {
-  const { colors } = useTheme()
+  const {
+    theme: { colors },
+  } = useUnistyles()
   const now = nowInTimezone()
   const firstName = getFirstName(name)
 

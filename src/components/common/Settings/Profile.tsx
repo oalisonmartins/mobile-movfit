@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { useTheme } from "@/contexts/theme"
 import { getInitials } from "@/utils/get-initials"
 
 const AVATAR_SIZE = 56
@@ -14,7 +14,9 @@ type Props = {
 }
 
 export const Profile = ({ name, email, detail, onPress }: Props) => {
-  const { colors, radii, shadows, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, radii, shadows, sizes, spacing },
+  } = useUnistyles()
 
   return (
     <Pressable

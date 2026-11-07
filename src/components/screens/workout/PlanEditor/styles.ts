@@ -1,8 +1,10 @@
 import { useSafeAreaInsets } from "react-native-safe-area-context"
-import { useTheme } from "@/contexts/theme"
+import { useUnistyles } from "react-native-unistyles"
 
 export const usePlanEditorStyles = () => {
-  const { colors, sizes, spacing } = useTheme()
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
   const insets = useSafeAreaInsets()
 
   return {
