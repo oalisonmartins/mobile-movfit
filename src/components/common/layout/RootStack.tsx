@@ -63,6 +63,9 @@ export const RootStack = () => {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface.background } }}>
         {/* Sem redirectTo, o router cai no primeiro filho acessível da raiz (o grupo (auth) sem index ou o
             +not-found), e quem acaba de sair vai para a tela de 404. */}
+        {/* Aberta por deep link do e-mail de recuperação; acessível com ou sem sessão. */}
+        <Stack.Screen name="reset-password" />
+
         <Stack.Protected guard={tokens === null} redirectTo={onboarded ? "/" : "/onboarding"}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>

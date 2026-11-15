@@ -4,7 +4,6 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
-import { InfoNote } from "@/components/common/Feedback"
 import { Text } from "@/components/common/Text"
 import { Auth } from "@/components/screens/Auth"
 import { useForgotPassword } from "@/hooks/mutations/auth/use-forgot-password"
@@ -93,8 +92,6 @@ const ForgotPasswordScreen = () => {
       <Auth.Panel>
         <Auth.Form>
           <Auth.ForgotPasswordFields control={control} />
-
-          <InfoNote tone="warning">A recuperação de senha ainda está em desenvolvimento.</InfoNote>
 
           <Button label="Enviar link" size="lg" fullWidth loading={isPending} onPress={handleSubmit(sendLink)} />
         </Auth.Form>
