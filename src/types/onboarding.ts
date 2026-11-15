@@ -25,5 +25,6 @@ export interface CompleteOnboardingInput {
   profile: CreateProfileInput
   dietPreference: CreateDietPreferenceInput
   workoutPreference: CreateWorkoutPreferenceInput
-  bodyMeasurement?: CreateBodyMeasurementLogInput
+  /** O backend registra o log no dia atual (fuso do profile); `date` não é aceito no onboarding. */
+  bodyMeasurement?: Pick<CreateBodyMeasurementLogInput, "measurements">
 }

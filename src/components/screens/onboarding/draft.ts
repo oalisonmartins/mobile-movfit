@@ -13,7 +13,6 @@ import {
 import { type CompleteOnboardingInput } from "@/types/onboarding"
 import { getDeviceTimezone } from "@/utils/dates/get-device-timezone"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
-import { toApiDate } from "@/utils/dates/to-api-date"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 export interface Draft {
@@ -104,7 +103,6 @@ export const toPayload = (draft: Draft): CompleteOnboardingInput => {
       availableTimePerDayInSeconds: SESSIONS_DURATION_SECONDS[workoutPreference.sessionsDuration],
     },
     bodyMeasurement: {
-      date: toApiDate(new Date(), profile.timezone),
       measurements,
     },
   }
