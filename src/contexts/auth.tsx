@@ -129,10 +129,15 @@ export const AuthProvider = ({ children }: Props) => {
 
   const signout = async () => {
     setIsLoading(true)
-    const refreshToken = useSession.getState().tokens?.refreshToken
+    const tokens = useSession.getState().tokens
 
     try {
-      if (refreshToken) await protectedApi.post("/auth/signout", { refreshToken })
+      if (tokens) {
+        await protectedApi.post("/auth/signout", {
+          accessToken: tokens.accessToken,
+          refreshToken: tokens.refreshToken,
+        })
+      }
     } catch {
     } finally {
       await Promise.all([
