@@ -349,6 +349,16 @@ const chip = (p: Palette) => ({
     selectedBorder: p.brand,
     selectedText: p.brandText,
   },
+  choice: {
+    border: p.line2,
+    text: p.ink2,
+    selectedBackground: p.brandTint,
+    selectedBorder: p.brand,
+    selectedText: p.ink,
+    selectedIcon: p.brandText,
+    disabledBorder: p.track,
+    disabledText: p.line2,
+  },
 })
 
 const choice = (p: Palette) => ({
