@@ -6,7 +6,6 @@ import { useUnistyles } from "react-native-unistyles"
 import { ErrorIndicator } from "@/components/common/ErrorIndicator"
 import { LoadingIndicator } from "@/components/common/LoadingIndicator"
 import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
-import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
@@ -22,8 +21,6 @@ export const RootStack = () => {
   const { tokens } = useSession()
   const { isRestoring } = useRestoreSession()
   const me = useQuery({ ...meOptions(), enabled: tokens !== null })
-
-  const onboardingStatus = useOnboardingStatus(tokens !== null)
 
   const isSignedIn = tokens !== null
   const isOnboardingIncomplete =
@@ -54,15 +51,6 @@ export const RootStack = () => {
   if (isSignedIn && me.isError && !isOnboardingIncomplete) {
     return (
       <ErrorIndicator errorMessage={me.error.message} refetchFn={me.refetch} />
-    )
-  }
-
-  if (tokens !== null && onboardingStatus.isError) {
-    return (
-      <ErrorIndicator
-        errorMessage={onboardingStatus.error.message}
-        refetchFn={onboardingStatus.refetch}
-      />
     )
   }
 

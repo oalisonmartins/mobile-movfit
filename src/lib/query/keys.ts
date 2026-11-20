@@ -38,10 +38,6 @@ export const keys = {
     all: () => ["weights"] as const,
     evolution: (from: string = "", to: string = "") => [...keys.weights.all(), "evolution", from, to] as const,
   },
-  onboarding: {
-    all: () => ["onboarding"] as const,
-    status: () => [...keys.onboarding.all(), "status"] as const,
-  },
   diets: {
     all: () => ["diets"] as const,
     active: () => [...keys.diets.all(), "active"] as const,
