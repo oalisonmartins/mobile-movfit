@@ -3,6 +3,7 @@ import type { UnitSystem } from "@/enums/profile"
 import type { WorkoutSessionSet } from "@/types/workout-session"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { fromKilograms } from "@/utils/units/from-kilograms"
+import { findBestSet } from "./find-best-set"
 
 export type PerformanceTrend = "up" | "same" | "down"
 
@@ -16,19 +17,6 @@ interface ComparePerformanceInput {
   previousSets: WorkoutSessionSet[]
   unitSystem: UnitSystem
 }
-
-const findBestSet = (sets: WorkoutSessionSet[]) =>
-  sets.reduce<WorkoutSessionSet | undefined>((bestSet, workoutSet) => {
-    if (!bestSet) return workoutSet
-
-    const weightInKg = workoutSet.weightInKg ?? 0
-    const bestWeightInKg = bestSet.weightInKg ?? 0
-
-    if (weightInKg !== bestWeightInKg)
-      return weightInKg > bestWeightInKg ? workoutSet : bestSet
-
-    return (workoutSet.reps ?? 0) > (bestSet.reps ?? 0) ? workoutSet : bestSet
-  }, undefined)
 
 const formatAmount = (value: number, unit: string) =>
   `${value > 0 ? "+" : "−"}${formatDecimal(Math.abs(value), Number.isInteger(value) ? 0 : 1)} ${unit}`
