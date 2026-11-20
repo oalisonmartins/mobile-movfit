@@ -1,13 +1,6 @@
 import * as Haptics from "expo-haptics"
 import { router } from "expo-router"
-import {
-  History,
-  Pause,
-  PencilLine,
-  Salad,
-  SlidersHorizontal,
-  UtensilsCrossed,
-} from "lucide-react-native"
+import { History, Salad, UtensilsCrossed } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
@@ -22,8 +15,10 @@ import {
 import { type FoodSelection, FoodSheet } from "@/components/common/FoodSheet"
 import { ListRow, PageHeader, Screen } from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
+import { PlanHeaderActions } from "@/components/common/PlanHeaderActions"
 import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
 import { DayPicker } from "@/components/screens/diet/DayPicker"
+import { DietActionsSheet } from "@/components/screens/diet/DietActionsSheet"
 import { Meal } from "@/components/screens/diet/Meal"
 import { PlanTotals } from "@/components/screens/diet/PlanTotals"
 import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
@@ -102,6 +97,8 @@ export const DietScreen = () => {
   const [foodSheet, setFoodSheet] = useState<FoodSheetState>({ isOpen: false })
   const [loggingMealId, setLoggingMealId] = useState<string | null>(null)
   const [isDeactivateOpen, setIsDeactivateOpen] = useState(false)
+  const [isActionsOpen, setIsActionsOpen] = useState(false)
+  const [isDeactivateRequested, setIsDeactivateRequested] = useState(false)
 
   const queries = [diet, dietMeals, preference, progress, entries]
   const isRefreshing = queries.some(query => query.isRefetching)
@@ -262,6 +259,14 @@ export const DietScreen = () => {
       <PageHeader
         title={activeDiet.name || "Minha dieta"}
         subtitle={describeSelectedDate(selectedDate, isToday)}
+        trailing={
+          <PlanHeaderActions
+            editLabel="Editar dieta"
+            moreLabel="Mais opções da dieta"
+            onEdit={() => router.navigate("/diet/edit")}
+            onMore={() => setIsActionsOpen(true)}
+          />
+        }
         actions={
           <Button
             label="Registrar alimento"
@@ -328,32 +333,21 @@ export const DietScreen = () => {
         <PlanTotals.Rows />
       </PlanTotals.Root>
 
-      <Panel.Root>
-        <View>
-          <ListRow
-            isFirst
-            icon={PencilLine}
-            label="Editar dieta"
-            onPress={() => router.navigate("/diet/edit")}
-          />
-          <ListRow
-            icon={History}
-            label="Minhas dietas"
-            onPress={() => router.navigate("/diet/history")}
-          />
-          <ListRow
-            icon={SlidersHorizontal}
-            label="Ajustar preferências da dieta"
-            onPress={() => router.navigate("/preferences")}
-          />
-          <ListRow
-            icon={Pause}
-            label="Desativar dieta"
-            tone="danger"
-            onPress={() => setIsDeactivateOpen(true)}
-          />
-        </View>
-      </Panel.Root>
+      <DietActionsSheet
+        visible={isActionsOpen}
+        dietName={activeDiet.name || "Minha dieta"}
+        onClose={() => setIsActionsOpen(false)}
+        onDeactivate={() => {
+          setIsDeactivateRequested(true)
+          setIsActionsOpen(false)
+        }}
+        onDismiss={() => {
+          if (!isDeactivateRequested) return
+
+          setIsDeactivateRequested(false)
+          setIsDeactivateOpen(true)
+        }}
+      />
 
       <FoodSheet
         visible={foodSheet.isOpen}
