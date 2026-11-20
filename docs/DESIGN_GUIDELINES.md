@@ -39,6 +39,7 @@ A identidade visual não mudou: tema escuro roxo/índigo, painéis arredondados 
 - **Não usar `eyebrow`** em telas de primeiro nível. O título já é o nome da tela (ou o nome do recurso, ex.: nome da dieta/plano).
 - **Subtítulo só com contexto exclusivo** (ex.: "3 refeições · 2.476 kcal por dia", "5 treinos por semana"). Não repetir dados que aparecem logo abaixo.
 - **`actions` com no máximo uma ação principal.** Ações secundárias/destrutivas vão para um painel de opções no fim da tela (ver G5).
+- **Telas de plano (Treino e Dieta)**: as ações do plano ficam no topo, em `trailing`, como dois ícones (`PlanHeaderActions`: ✏️ editar e ⋯ mais opções). O ⋯ abre um `BottomSheet` com `Settings.Row`; a ação destrutiva fica por último e continua pedindo confirmação (ver G19).
 
 ### G3 — Cor de variação conforme o objetivo (`getDeltaTone`)
 
@@ -152,7 +153,10 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 | Componente | Partes | Uso |
 | --- | --- | --- |
 | `Disclosure` | `Root`, `Trigger`, `Content` | Conteúdo recolhível |
-| `WeekStrip` (`src/components/screens/workout/WeekStrip/`) | `Root`, `Day` | Semana em 7 colunas que cabem na largura (sem rolagem horizontal), com hoje, selecionado, descanso e concluído |
+| `WeekTrail` (`src/components/screens/workout/WeekTrail/`) | `Root`, `Day` | Trilha da semana: 7 nós ligados por uma linha, com feito, hoje, perdido, a fazer e descanso, e a letra do treino (ver G19) |
+| `WorkoutHero` (`src/components/screens/workout/WorkoutHero/`) | `Root`, `Heading`, `Stats`, `Stat`, `Progress`, `Note`, `Actions` | Card em destaque do dia selecionado, com a letra do treino como marca d'água |
+| `SetPips` (`src/components/screens/workout/SetPips/`) | `Row`, `Bar`, `Legend` | Barra de XP: um quadrado por série, meta de 10 marcada depois do 10º |
+| `WorkoutShareCard` (`src/components/screens/workout/ShareCard/`) | `Root`, `Header`, `Muscles`, `Stats` | Card de compartilhamento nas variantes escuro, claro e sticker |
 | `WorkoutSession` (`src/components/screens/workout/Session/`) | `Root`, `Header`, `Content`, `Progress`, `Demo`, `ExerciseSummary`, `SetTable`, `Footer`, `SetTypeSheet`, `SetDetailsSheet`, `ExerciseList`, `GuideSheet` | Sessão de treino em foco por exercício (ver G14) |
 | `SessionReport` (`src/components/screens/workout/SessionReport/`) | `Root`, `Summary`, `Exercise`, `SetRow` | Detalhe de uma sessão concluída no histórico |
 | `DayPicker` (`src/components/screens/diet/DayPicker/`) | `Root`, `Day` | Últimos 7 dias da dieta, com dia da semana, número e ponto em hoje |
@@ -329,6 +333,14 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 - **Seções**: escolhas (cards de objetivo e duração, chips) usam `Settings.Section variant="plain"`, sem card em volta, para não empilhar card dentro de card; campos de texto continuam em `variant="form"`. Escolha única em chips usa `ChipChoice` (sem "+", com ✓ no selecionado).
 - **Tela final**: metas calculadas pela API com `Settings.Stats` (o mesmo de Preferências) e o resumo do plano (objetivo, dias de treino, dieta).
 
+### G19 — Fluxo de treino: semana, músculos e compartilhamento
+
+- **Letras**: os dias de treino do plano recebem A, B, C… na ordem da semana (`buildWeekSplit`). A mesma letra aparece na trilha, no card de destaque, na lista do plano, no título da tela do treino e no card de compartilhamento.
+- **Gráfico de músculos**: radar de 6 eixos (`Charts/MuscleRadar`; Peito, Ombros, Braços, Pernas, Core, Costas, em `MUSCLE_RADAR_GROUPS`), escala relativa ao maior eixo. Toque num eixo mostra as séries e os exercícios do grupo numa faixa acima do gráfico. Nada de boneco ou corpo anatômico.
+- **Barras de XP** (`SetPips`): `count` (10 quadrados, sessão) e `goal` (20 quadrados, meta semanal por músculo, `WEEKLY_SETS_RANGE`). Verde só com meta batida (10+ séries válidas); contorno claro marca as séries ganhas na sessão.
+- **Resumo do treino concluído**: celebração, grade 2 × 2, metas da semana com "N novas metas" e recordes (melhor série vs. histórico). "Compartilhar treino" no rodapé e no ícone do topo.
+- **Compartilhar**: prévia escalada do `WorkoutShareCard`; a captura usa a `View` sem escala (`react-native-view-shot`). Destinos: salvar na galeria, copiar a imagem e a folha do sistema.
+
 ## 3. Mudanças por tela
 
 ### Início (`index.tsx`)
@@ -449,5 +461,5 @@ Ao criar ou revisar uma tela, verifique:
 | Área | Pontos a revisar |
 | --- | --- |
 | `diet/new` | Cabeçalho sem eyebrow; `StatCard` "Refeições" repete a contagem visível nos painéis — avaliar remover; ação "Escolher refeições" duplicada no rodapé e no corpo. |
-| `workout/new`, `workout/execute` | Reaproveitar `WeekStrip`; um CTA por passo. |
+| `workout/new`, `workout/execute` | Reaproveitar `WeekTrail`; um CTA por passo. |
 | Preferências | O campo "Peso atual" duplica o registro da tela Peso — avaliar tirar daqui ou torná-lo só leitura com atalho. |
