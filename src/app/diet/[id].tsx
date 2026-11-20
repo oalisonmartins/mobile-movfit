@@ -15,8 +15,10 @@ import { DietBuilder } from "@/components/screens/diet/DietBuilder"
 import { useActivateDiet } from "@/hooks/mutations/diet/use-activate-diet"
 import { useDiet } from "@/hooks/queries/diet/use-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { toGrams } from "@/utils/units/to-grams"
 
 const DEFAULT_DIET_NAME = "Dieta sem nome"
 
@@ -26,6 +28,7 @@ export const DietDetailScreen = () => {
   } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { id } = useLocalSearchParams<{ id: string }>()
+  const { unitSystem } = useUnitSystem()
   const diet = useDiet(id ?? "")
   const dietMeals = useDietMeals(id ?? "")
   const activateDiet = useActivateDiet()
@@ -120,7 +123,7 @@ export const DietDetailScreen = () => {
                 <DietBuilder.FoodRow
                   key={food.foodId}
                   name={food.name}
-                  grams={food.amountInGrams}
+                  grams={toGrams(food.amount, unitSystem)}
                   calories={food.calories}
                   isFirst={foodIndex === 0}
                 />

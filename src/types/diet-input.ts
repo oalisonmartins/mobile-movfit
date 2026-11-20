@@ -1,13 +1,8 @@
 export interface DietMealFoodInput {
   foodId: string
-  amountInGrams: number
+  amount: number
 }
 
-/**
- * Uma receita é enviada de uma das duas formas:
- * - `recipeId`, para vincular uma receita já existente;
- * - `name` + `ingredientFoods`, para criar uma receita nova junto com a dieta.
- */
 export interface DietMealRecipeInput {
   recipeId?: string
   name?: string

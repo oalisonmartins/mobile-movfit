@@ -2,6 +2,6 @@ export interface HydrationEntry {
   id: string
   userId: string
   hydrationLogId: string
-  amountConsumedInMl: number
+  amountConsumed: number
   consumedAt: string
 }

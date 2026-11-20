@@ -5,6 +5,7 @@ import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
@@ -45,6 +46,7 @@ export const ExerciseList = ({ onFinish }: Props) => {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
   const { session, exerciseIndex, isExerciseListOpen, closeExerciseList, setTypeOptions } = useWorkoutSession()
+  const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
   const goToExercise = useWorkoutSessionStore(state => state.goToExercise)
   const moveExercise = useWorkoutSessionStore(state => state.moveExercise)
@@ -66,10 +68,14 @@ export const ExerciseList = ({ onFinish }: Props) => {
     )
 
     return {
-      comparison: compareExercisePerformance({ currentSets: completedWorkingSets, previousSets: comparableSets }),
+      comparison: compareExercisePerformance({
+        currentSets: completedWorkingSets,
+        previousSets: comparableSets,
+        unitSystem,
+      }),
       lastSummary:
         comparableSets.length > 0
-          ? formatWorkingSetsSummary({ sets: comparableSets, isBodyweight: exercise.isBodyweight })
+          ? formatWorkingSetsSummary({ sets: comparableSets, isBodyweight: exercise.isBodyweight, unitSystem })
           : undefined,
     }
   }

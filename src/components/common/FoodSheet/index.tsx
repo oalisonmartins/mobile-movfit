@@ -8,19 +8,24 @@ import { EmptyState } from "@/components/common/Feedback"
 import { Select, Stepper } from "@/components/common/Input"
 import { SearchField } from "@/components/common/SearchField"
 import { Text } from "@/components/common/Text"
+import { FOOD_AMOUNT_INPUT } from "@/constants/food-amount"
+import { UNIT_LABELS } from "@/constants/units"
 import { useFoodSearch } from "@/hooks/queries/food/use-food-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useRecentFoodsStore } from "@/stores/recent-foods"
 import type { DietMeal, Food } from "@/types/diet"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
+import { clamp } from "@/utils/numbers/clamp"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
+import { fromGrams } from "@/utils/units/from-grams"
+import { toGrams } from "@/utils/units/to-grams"
 import { FoodTile } from "./FoodTile"
 import { GramPresets } from "./GramPresets"
 import { MacroPreview } from "./MacroPreview"
 import { MealChips } from "./MealChips"
 import { SectionTitle } from "./SectionTitle"
-
-const DEFAULT_GRAMS = 100
 
 const RECENT_FOODS_VISIBLE = 4
 
@@ -58,8 +63,12 @@ export const FoodSheet = ({
   const [term, setTerm] = useState("")
   const debouncedTerm = useDebouncedValue(term.trim())
   const search = useFoodSearch(debouncedTerm)
+  const { unitSystem } = useUnitSystem()
+  const amountInput = FOOD_AMOUNT_INPUT[unitSystem]
+  const foodAmountUnit = UNIT_LABELS[unitSystem].foodAmount
   const [food, setFood] = useState<Food | null>(null)
-  const [grams, setGrams] = useState(DEFAULT_GRAMS)
+  const [amount, setAmount] = useState(amountInput.initial)
+  const grams = toGrams(amount, unitSystem)
   const [mealId, setMealId] = useState(initialMealId)
 
   useEffect(() => {
@@ -70,18 +79,27 @@ export const FoodSheet = ({
 
     setFood(null)
     setTerm("")
-    setGrams(DEFAULT_GRAMS)
-  }, [visible, initialMealId, meals])
+    setAmount(amountInput.initial)
+  }, [visible, initialMealId, meals, amountInput.initial])
 
   const recentGramsByFoodId = new Map(recentFoods.map(recent => [recent.food.id, recent.grams]))
-  const getDefaultGrams = (item: Food) => recentGramsByFoodId.get(item.id) ?? DEFAULT_GRAMS
+  const getDefaultAmount = (item: Food) => {
+    const recentGrams = recentGramsByFoodId.get(item.id)
+
+    if (recentGrams === undefined) {
+      return amountInput.initial
+    }
+
+    return clamp(Math.round(fromGrams(recentGrams, unitSystem)), amountInput.min, amountInput.max)
+  }
+  const getDefaultGrams = (item: Food) => toGrams(getDefaultAmount(item), unitSystem)
   const isSearching = debouncedTerm !== ""
   const visibleRecents = isSearching ? [] : recentFoods.slice(0, RECENT_FOODS_VISIBLE)
   const results = search.data ?? []
 
   const openFood = (item: Food) => {
     setFood(item)
-    setGrams(getDefaultGrams(item))
+    setAmount(getDefaultAmount(item))
   }
 
   const quickAdd = (item: Food) => onConfirm({ food: item, grams: getDefaultGrams(item), mealId })
@@ -101,7 +119,11 @@ export const FoodSheet = ({
       visible={visible}
       onClose={onClose}
       title={food ? food.name : "Adicionar alimento"}
-      description={food ? `${formatNumber(food.macros.caloriesPer100g)} kcal a cada 100 g` : description}
+      description={
+        food
+          ? `${formatNumber(food.macros.caloriesPer100g)} kcal a cada 100 g${unitSystem === "IMPERIAL" ? ` (${formatFoodAmount(fromGrams(100, unitSystem), unitSystem)})` : ""}`
+          : description
+      }
       scroll={!!food}
     >
       {food ? (
@@ -128,13 +150,21 @@ export const FoodSheet = ({
               }))}
             />
           ) : null}
-          <Stepper label="Quantidade" value={grams} onChange={setGrams} step={10} min={1} max={2000} unit="g" />
-          <GramPresets value={grams} onChange={setGrams} />
+          <Stepper
+            label="Quantidade"
+            value={amount}
+            onChange={setAmount}
+            step={amountInput.step}
+            min={amountInput.min}
+            max={amountInput.max}
+            unit={foodAmountUnit}
+          />
+          <GramPresets value={amount} presets={amountInput.presets} unit={foodAmountUnit} onChange={setAmount} />
           <MacroPreview food={food} grams={grams} />
           <Button
             label={confirmLabel}
             loading={loading}
-            disabled={grams < 1}
+            disabled={amount < amountInput.min}
             onPress={() => onConfirm({ food, grams, mealId })}
             fullWidth
           />

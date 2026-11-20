@@ -6,7 +6,9 @@ export const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: keys.users.all() }),
     queryClient.invalidateQueries({ queryKey: keys.hydrations.all() }),
     queryClient.invalidateQueries({ queryKey: keys.nutritions.all() }),
-    queryClient.invalidateQueries({ queryKey: keys.diets.preference() }),
-    queryClient.invalidateQueries({ queryKey: keys.workouts.preference() }),
+    queryClient.invalidateQueries({ queryKey: keys.diets.all() }),
+    queryClient.invalidateQueries({ queryKey: keys.workouts.all() }),
+    queryClient.invalidateQueries({ queryKey: keys.weights.all() }),
+    queryClient.invalidateQueries({ queryKey: keys.bodyMeasurements.all() }),
   ])
 }

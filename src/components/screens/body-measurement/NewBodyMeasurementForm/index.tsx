@@ -11,7 +11,8 @@ import { BODY_MEASUREMENT_GENERAL_TIPS, BODY_MEASUREMENT_SITE_TIPS } from "@/con
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
-import { measureText } from "@/schemas/profile"
+import { useUnitSystem } from "@/hooks/use-unit-system"
+import { getMeasureText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
@@ -37,6 +38,7 @@ export const NewBodyMeasurementForm = ({
   const [values, setValues] = useState<Partial<Record<BodyMeasurementSite, string>>>({})
   const [errors, setErrors] = useState<Partial<Record<BodyMeasurementSite, string>>>({})
 
+  const { unitSystem, units } = useUnitSystem()
   const { mutate: createBodyMeasurement, isPending: isCreatingBodyMeasurement } = useCreateMeasurement()
 
   const submit = () => {
@@ -44,7 +46,7 @@ export const NewBodyMeasurementForm = ({
     const nextErrors: typeof errors = {}
 
     for (const site of filledSites) {
-      const result = measureText.safeParse(values[site])
+      const result = getMeasureText(unitSystem).safeParse(values[site])
 
       if (!result.success) {
         nextErrors[site] = result.error.issues[0]?.message
@@ -65,7 +67,7 @@ export const NewBodyMeasurementForm = ({
     createBodyMeasurement(
       {
         date: toApiDate(nowInTimezone()),
-        measurements: filledSites.map(site => ({ site, valueInCm: parseDecimal(values[site] ?? "") })),
+        measurements: filledSites.map(site => ({ site, value: parseDecimal(values[site] ?? "") })),
       },
       {
         onSuccess: () => {
@@ -89,7 +91,7 @@ export const NewBodyMeasurementForm = ({
           <View key={site} style={{ width: "47.5%" }}>
             <UnitInput
               label={BODY_MEASUREMENT_SITE_LABELS[site]}
-              unit="cm"
+              unit={units.length}
               placeholder={olderBodyMeasurements[site] !== undefined ? formatDecimal(olderBodyMeasurements[site]) : "0"}
               value={values[site] ?? ""}
               onChangeText={text => setValues(previousValues => ({ ...previousValues, [site]: text }))}

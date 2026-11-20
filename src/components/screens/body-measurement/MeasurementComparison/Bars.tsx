@@ -11,7 +11,7 @@ const buildAccessibilityLabel = (seriesCount: number, datesCount: number) => {
 export const Bars = () => {
   const { dates, series, activeIndex, selectIndex } = useMeasurementComparison()
 
-  const variations = series.flatMap(item => item.variationsInCm)
+  const variations = series.flatMap(item => item.variations)
 
   const changeIndex = (index: number | null) => {
     Haptics.selectionAsync()
@@ -36,7 +36,7 @@ export const Bars = () => {
             key: item.site,
             label: item.label,
             color: item.color,
-            values: item.variationsInCm,
+            values: item.variations,
           }))}
         />
       </Chart.Plot>

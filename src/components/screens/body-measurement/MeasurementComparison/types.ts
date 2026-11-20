@@ -4,6 +4,7 @@ export interface MeasurementComparisonSeries {
   site: BodyMeasurementSite
   label: string
   color: string
-  valuesInCm: (number | null)[]
-  variationsInCm: (number | null)[]
+  unit: string
+  values: (number | null)[]
+  variations: (number | null)[]
 }

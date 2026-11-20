@@ -5,7 +5,7 @@ import { WeightLog } from "@/types/weight"
 import { toApiError } from "@/utils/to-api-error"
 
 interface Input {
-  weightInKg: number
+  weight: number
   date: string
 }
 

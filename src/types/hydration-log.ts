@@ -1,11 +1,13 @@
+import type { UnitSystem } from "@/enums/profile"
 import { HydrationEntry } from "./hydration-entry"
 
 export interface HydrationLog {
   id: string
   userId: string
   date: string
-  targetConsumptionInMl: number
-  totalConsumedInMl: number
+  unitSystem: UnitSystem
+  targetConsumption: number
+  totalConsumed: number
 }
 
 export interface HydrationLogWithEntries extends HydrationLog {

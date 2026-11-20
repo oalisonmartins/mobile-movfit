@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
@@ -22,6 +23,7 @@ export const RestPrompt = ({ onFinish }: Props) => {
     theme: { radii, sizes, spacing, colors },
   } = useUnistyles()
   const { session, exerciseIndex, setTypeOptions } = useWorkoutSession()
+  const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
   const isVisible = useWorkoutSessionStore(state => state.isRestPromptVisible)
   const goToNextSet = useWorkoutSessionStore(state => state.goToNextSet)
@@ -39,7 +41,11 @@ export const RestPrompt = ({ onFinish }: Props) => {
     ? findPreviousExercise({ sessions, exercise: nextPendingSet.exercise })?.sets[nextPendingSet.setIndex]
     : undefined
   const target = previousSet
-    ? formatSetPerformance({ ...previousSet, isBodyweight: nextPendingSet?.exercise.isBodyweight ?? false })
+    ? formatSetPerformance({
+        ...previousSet,
+        isBodyweight: nextPendingSet?.exercise.isBodyweight ?? false,
+        unitSystem,
+      })
     : null
 
   return (

@@ -6,6 +6,7 @@ import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { ChoiceChip } from "@/components/common/ChoiceChip"
 import { Field, Input } from "@/components/common/Input"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
@@ -26,6 +27,7 @@ export const SetDetailsSheet = () => {
     theme: { spacing },
   } = useUnistyles()
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } = useWorkoutSession()
+  const { unitSystem } = useUnitSystem()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
   const removeSet = useWorkoutSessionStore(state => state.removeSet)
   const [repsInReserve, setRepsInReserve] = useState<number | null>(null)
@@ -68,7 +70,7 @@ export const SetDetailsSheet = () => {
 
   const performance =
     workoutSet && workoutSet.reps !== null
-      ? formatSetPerformance({ ...workoutSet, isBodyweight: exercise.isBodyweight })
+      ? formatSetPerformance({ ...workoutSet, isBodyweight: exercise.isBodyweight, unitSystem })
       : null
 
   return (

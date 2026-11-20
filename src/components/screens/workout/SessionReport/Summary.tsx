@@ -3,10 +3,12 @@ import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatAsFullDate } from "@/utils/dates/format-as-full-date"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
 import { formatTime } from "@/utils/dates/format-time"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { fromKilograms } from "@/utils/units/from-kilograms"
 import { summarizeSession } from "@/utils/workouts/sessions/summarize-session"
 import { useSessionReport } from "./context"
 import { Stat } from "./Stat"
@@ -21,6 +23,7 @@ export const Summary = ({ isNew = false }: Props) => {
     theme: { colors, sizes, spacing },
   } = useUnistyles()
   const { session, setTypeOptions } = useSessionReport()
+  const { unitSystem, units } = useUnitSystem()
 
   const summary = summarizeSession(session, setTypeOptions)
   const finishedAt = new Date(session.completedAt ?? session.startedAt)
@@ -46,7 +49,7 @@ export const Summary = ({ isNew = false }: Props) => {
 
       <View style={[styles.grid, { rowGap: spacing[3] }]}>
         <Stat label="Duração" value={formatDurationFromSeconds(summary.durationInSeconds)} />
-        <Stat label="Volume" value={`${formatNumber(summary.volumeInKg)} kg`} />
+        <Stat label="Volume" value={`${formatNumber(fromKilograms(summary.volumeInKg, unitSystem))} ${units.weight}`} />
         <Stat label="Séries válidas" value={`${summary.workingSetsCount} de ${summary.setsCount}`} />
         <Stat label="Descanso" value={formatDurationFromSeconds(session.totalRestedTimeInSeconds)} />
       </View>

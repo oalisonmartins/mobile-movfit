@@ -1,13 +1,16 @@
+import type { UnitSystem } from "@/enums/profile"
+
 export interface HydrationProgress {
   id: string
   date: string
-  targetConsumptionInMl: number
+  unitSystem: UnitSystem
+  targetConsumption: number
   totalRemaining: {
-    inMl: number
+    amount: number
     inPercentage: number
   }
   totalConsumed: {
-    inMl: number
+    amount: number
     inPercentage: number
   }
 }

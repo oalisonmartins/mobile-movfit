@@ -6,9 +6,9 @@ export interface Profile {
   activityLevel: ActivityLevel
   biologicalSex: BiologicalSex
   birthDate: string
-  currentWeightInKg: number
-  heightInCm: number
-  targetWeightInKg: number | null
+  currentWeight: number
+  height: number
+  targetWeight: number | null
   unitSystem: UnitSystem
   timezone: string
   language: string
@@ -20,9 +20,9 @@ export interface CreateProfileInput {
   activityLevel: ActivityLevel
   biologicalSex: BiologicalSex
   birthDate: string
-  currentWeightInKg: number
-  heightInCm: number
-  targetWeightInKg?: number
+  currentWeight: number
+  height: number
+  targetWeight?: number
   timezone: string
   language: string
   locale: string

@@ -7,7 +7,7 @@ import { toApiError } from "@/utils/to-api-error"
 
 interface Input {
   consumedAt: string
-  amountConsumedInGrams: number
+  amountConsumed: number
   foodId: string
   mealId?: string
   dietId?: string

@@ -1,3 +1,4 @@
+import type { UnitSystem } from "@/enums/profile"
 import type { ExerciseProgression } from "@/types/progression"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
 import { getExerciseProgression } from "@/utils/workouts/progression/get-exercise-progression"
@@ -7,16 +8,19 @@ interface BuildProgressionMockInput {
   exercise: WorkoutSessionExercise
   history: WorkoutSessionExercise[]
   workingTypeIds: string[]
+  unitSystem: UnitSystem
 }
 
 export const buildProgressionMock = ({
   exercise,
   history,
   workingTypeIds,
+  unitSystem,
 }: BuildProgressionMockInput): ExerciseProgression =>
   getExerciseProgression({
     exercise,
     history,
     workingTypeIds,
     variation: bodyweightVariationsMock[exercise.name.trim().toLowerCase()],
+    unitSystem,
   })

@@ -2,7 +2,10 @@ import { X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
+import { fromGrams } from "@/utils/units/from-grams"
 
 type Props = {
   name: string
@@ -17,6 +20,7 @@ export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: Props) => 
     theme: { colors, spacing, sizes },
   } = useUnistyles()
   const meal = colors.meal
+  const { unitSystem } = useUnitSystem()
 
   return (
     <View
@@ -35,7 +39,7 @@ export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: Props) => 
           {name}
         </Text>
         <Text variant="caption" color={meal.itemMeta}>
-          {formatNumber(grams)} g · {formatNumber(calories)} kcal
+          {formatFoodAmount(fromGrams(grams, unitSystem), unitSystem)} · {formatNumber(calories)} kcal
         </Text>
       </View>
 

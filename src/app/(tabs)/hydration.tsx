@@ -18,9 +18,9 @@ import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-pr
 import { getLast7DaysRange } from "@/utils/dates/get-last-7-days-range"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { formatMl } from "@/utils/numbers/format-ml"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { formatPercent } from "@/utils/numbers/format-percent"
+import { formatVolume } from "@/utils/units/format-volume"
 
 const CHART_VALUE_HEADROOM = 1.15
 
@@ -59,16 +59,17 @@ const HydrationScreen = () => {
     )
   }
 
-  const target = hydrationProgress.data.targetConsumptionInMl
-  const consumed = hydrationProgress.data.totalConsumed.inMl
+  const { unitSystem } = hydrationProgress.data
+  const target = hydrationProgress.data.targetConsumption
+  const consumed = hydrationProgress.data.totalConsumed.amount
   const percent = hydrationProgress.data.totalConsumed.inPercentage
   const isGoalReached = target > 0 && consumed >= target
 
-  const add = (amountInMl: number) => {
+  const add = (amount: number) => {
     createHydrationEntry(
-      { amountInMl },
+      { amount },
       {
-        onSuccess: () => toast.success(`${formatMl(amountInMl)} registrados`),
+        onSuccess: () => toast.success(`${formatVolume(amount, unitSystem)} registrados`),
         onError: error => toast.error(error.message),
       },
     )
@@ -85,7 +86,7 @@ const HydrationScreen = () => {
       label: format(day, CHART_DATE_FORMAT),
       value:
         hydrationLog?.hydrationEntries.reduce((totalConsumed, hydrationEntry) => {
-          return totalConsumed + hydrationEntry.amountConsumedInMl
+          return totalConsumed + hydrationEntry.amountConsumed
         }, 0) ?? 0,
     }
   })
@@ -109,11 +110,11 @@ const HydrationScreen = () => {
       <Panel.Root style={{ alignItems: "center" }}>
         <RingChart size="large" progress={percent} color={isGoalReached ? colors.palette.success : colors.water.ring}>
           <Text variant="display" color={colors.progress.ring.text}>
-            {formatNumber(consumed)}
+            {formatNumber(consumed, 1)}
           </Text>
 
           <Text variant="sm" color={colors.progress.ring.sub}>
-            de {formatMl(target)} · {formatPercent(percent)}
+            de {formatVolume(target, unitSystem)} · {formatPercent(percent)}
           </Text>
         </RingChart>
 
@@ -142,7 +143,7 @@ const HydrationScreen = () => {
           </Chart.Plot>
           <Chart.Tooltip
             series={[{ label: "Consumo", color: colors.water.ring, values: chartValues }]}
-            formatValue={formatMl}
+            formatValue={value => formatVolume(value, unitSystem)}
           />
         </Chart.Root>
       </Panel.Root>
@@ -155,9 +156,9 @@ const HydrationScreen = () => {
       <CustomAmountSheet
         isVisible={customOpen}
         onClose={toggleSheetVisibility}
-        onSubmit={amountInMl => {
+        onSubmit={amount => {
           toggleSheetVisibility()
-          add(amountInMl)
+          add(amount)
         }}
       />
     </Screen>

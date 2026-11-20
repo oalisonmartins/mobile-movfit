@@ -17,14 +17,15 @@ import { RegisterWeightForm } from "@/components/screens/weight/RegisterWeightFo
 import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { CHART_MIN_RECORDS, WEIGHT_RELIABLE_TREND_RECORDS } from "@/constants/progress-history"
+import { UNIT_LABELS } from "@/constants/units"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWeightEvolution } from "@/hooks/queries/weight/use-weight-evolution"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { formatKg } from "@/utils/numbers/format-kg"
 import { getDeltaTone } from "@/utils/progress/get-delta-tone"
+import { formatWeight } from "@/utils/units/format-weight"
 
 const PERIODS = [
   { value: "7", label: "7d" },
@@ -56,10 +57,11 @@ export const WeightScreen = () => {
       return <ErrorState message={evolution.error.message} onRetry={() => evolution.refetch()} />
     }
 
-    const { summary, history } = evolution.data
+    const { summary, history, unitSystem } = evolution.data
+    const weightUnit = UNIT_LABELS[unitSystem].weight
     const firstRecord = history[0]
     const chartLabels = history.map(record => formatApiDate(record.date, CHART_DATE_FORMAT))
-    const chartValues = history.map(record => record.weightInKg)
+    const chartValues = history.map(record => record.weight)
     const { area } = colors.chart
 
     return (
@@ -69,17 +71,18 @@ export const WeightScreen = () => {
             <View style={{ gap: spacing[1] }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2.5] }}>
                 <Text variant="pageTitle" accessibilityRole="summary">
-                  {formatKg(summary.currentWeightInKg)}
+                  {formatWeight(summary.currentWeight, unitSystem)}
                 </Text>
                 <Delta
-                  value={summary.differenceInKg}
-                  unit="kg"
-                  tone={getDeltaTone({ goal, difference: summary.differenceInKg, kind: "weight" })}
+                  value={summary.difference}
+                  unit={weightUnit}
+                  tone={getDeltaTone({ goal, difference: summary.difference, kind: "weight" })}
                 />
               </View>
               {firstRecord && history.length >= CHART_MIN_RECORDS ? (
                 <Text variant="sm" tone="muted">
-                  desde {formatKg(summary.initialWeightInKg)} em {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
+                  desde {formatWeight(summary.initialWeight, unitSystem)} em{" "}
+                  {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
                 </Text>
               ) : firstRecord ? (
                 <Text variant="sm" tone="muted">
@@ -114,7 +117,7 @@ export const WeightScreen = () => {
               </Chart.Plot>
               <Chart.Tooltip
                 series={[{ label: "Peso", color: area.stroke, values: chartValues }]}
-                formatValue={value => formatKg(value)}
+                formatValue={value => formatWeight(value, unitSystem)}
               />
             </Chart.Root>
           ) : history.length === 1 ? (
@@ -164,14 +167,15 @@ export const WeightScreen = () => {
               .slice(0, 10)
               .map((record, recordIndex, records) => {
                 const previous = records[recordIndex + 1]
-                const difference = previous ? record.weightInKg - previous.weightInKg : 0
+                const difference = previous ? record.weight - previous.weight : 0
 
                 return (
                   <RecordRow
                     key={record.id}
                     isFirst={recordIndex === 0}
                     date={formatApiDate(record.date, "PP")}
-                    value={formatKg(record.weightInKg)}
+                    value={formatWeight(record.weight, unitSystem)}
+                    unit={weightUnit}
                     delta={previous && difference !== 0 ? difference : undefined}
                     tone={getDeltaTone({ goal, difference, kind: "weight" })}
                   />

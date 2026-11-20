@@ -1,5 +1,8 @@
+import { UNIT_LABELS } from "@/constants/units"
+import type { UnitSystem } from "@/enums/profile"
 import type { WorkoutSessionSet } from "@/types/workout-session"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
+import { fromKilograms } from "@/utils/units/from-kilograms"
 
 export type PerformanceTrend = "up" | "same" | "down"
 
@@ -11,6 +14,7 @@ export interface PerformanceComparison {
 interface ComparePerformanceInput {
   currentSets: WorkoutSessionSet[]
   previousSets: WorkoutSessionSet[]
+  unitSystem: UnitSystem
 }
 
 const findBestSet = (sets: WorkoutSessionSet[]) =>
@@ -31,6 +35,7 @@ const formatAmount = (value: number, unit: string) =>
 export const compareExercisePerformance = ({
   currentSets,
   previousSets,
+  unitSystem,
 }: ComparePerformanceInput): PerformanceComparison | undefined => {
   const currentBest = findBestSet(currentSets)
   const previousBest = findBestSet(previousSets)
@@ -41,7 +46,10 @@ export const compareExercisePerformance = ({
   const repsDifference = (currentBest.reps ?? 0) - (previousBest.reps ?? 0)
 
   if (weightDifference !== 0) {
-    return { trend: weightDifference > 0 ? "up" : "down", label: formatAmount(weightDifference, "kg") }
+    return {
+      trend: weightDifference > 0 ? "up" : "down",
+      label: formatAmount(fromKilograms(weightDifference, unitSystem), UNIT_LABELS[unitSystem].weight),
+    }
   }
 
   if (repsDifference !== 0) {

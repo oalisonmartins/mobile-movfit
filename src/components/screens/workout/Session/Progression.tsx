@@ -6,7 +6,9 @@ import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Text } from "@/components/common/Text"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatDaysAgo } from "@/utils/dates/format-days-ago"
+import { fromKilograms } from "@/utils/units/from-kilograms"
 import { formatProgressionTarget } from "@/utils/workouts/progression/format-progression-target"
 import { type ExercisePerformance } from "@/utils/workouts/sessions/find-recent-exercise-performances"
 import { formatWorkingSetsSummary } from "@/utils/workouts/sessions/format-working-sets-summary"
@@ -30,6 +32,7 @@ export const Progression = () => {
   } = useUnistyles()
   const reduceMotion = useReduceMotion()
   const { exercise, progression, recentPerformances, setTypeOptions } = useWorkoutSession()
+  const { unitSystem, units } = useUnitSystem()
   const [isExpanded, setIsExpanded] = useState(false)
 
   if (!progression) return null
@@ -43,8 +46,15 @@ export const Progression = () => {
   const lastPerformance = performances.at(0)
   const lastTopWeightInKg = getTopWeight(lastPerformance?.sets ?? [])
   const targetWeightInKg = progression.target.weightInKg
-  const weightDifference = targetWeightInKg !== null && lastTopWeightInKg > 0 ? targetWeightInKg - lastTopWeightInKg : 0
-  const target = formatProgressionTarget({ target: progression.target, isBodyweight: exercise.isBodyweight })
+  const weightDifference =
+    targetWeightInKg !== null && lastTopWeightInKg > 0
+      ? fromKilograms(targetWeightInKg - lastTopWeightInKg, unitSystem)
+      : 0
+  const target = formatProgressionTarget({
+    target: progression.target,
+    isBodyweight: exercise.isBodyweight,
+    unitSystem,
+  })
   const headline = progression.variationName ?? target
   const pastPerformances = performances.slice().reverse()
   const usesWeight =
@@ -69,7 +79,9 @@ export const Progression = () => {
         accessibilityRole="button"
         accessibilityState={{ expanded: isExpanded }}
         accessibilityLabel={`Meta de hoje: ${headline}${
-          weightDifference ? `, ${weightDifference > 0 ? "mais" : "menos"} ${Math.abs(weightDifference)} kg` : ""
+          weightDifference
+            ? `, ${weightDifference > 0 ? "mais" : "menos"} ${Math.abs(weightDifference)} ${units.weight}`
+            : ""
         }`}
         accessibilityHint={isExpanded ? "Toque para recolher" : "Toque para ver o motivo e as últimas sessões"}
         style={({ pressed }) => [
@@ -94,7 +106,7 @@ export const Progression = () => {
               {headline}
             </Text>
             {weightDifference !== 0 ? (
-              <Delta value={weightDifference} unit="kg" tone={weightDifference > 0 ? "success" : "neutral"} />
+              <Delta value={weightDifference} unit={units.weight} tone={weightDifference > 0 ? "success" : "neutral"} />
             ) : null}
           </View>
         </View>
@@ -123,7 +135,11 @@ export const Progression = () => {
                     {formatDaysAgo(performance.performedAt)}
                   </Text>
                   <Text variant="captionStrong" tone="secondary" style={[styles.historyValue, styles.tabular]}>
-                    {formatWorkingSetsSummary({ sets: performance.sets, isBodyweight: exercise.isBodyweight })}
+                    {formatWorkingSetsSummary({
+                      sets: performance.sets,
+                      isBodyweight: exercise.isBodyweight,
+                      unitSystem,
+                    })}
                   </Text>
                 </View>
               ))}

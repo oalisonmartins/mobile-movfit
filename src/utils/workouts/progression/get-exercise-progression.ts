@@ -1,8 +1,10 @@
-import { BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG, DEFAULT_PROGRESSION_RULE, DELOAD_RATIO } from "@/constants/progression"
+import { BODYWEIGHT_EXTRA_LOAD_STEP, DEFAULT_PROGRESSION_RULE, DELOAD_RATIO } from "@/constants/progression"
+import type { UnitSystem } from "@/enums/profile"
 import type { BodyweightVariation, ExerciseProgression, ProgressionRule } from "@/types/progression"
 import type { WorkoutSessionExercise, WorkoutSessionSet } from "@/types/workout-session"
-import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { roundToStep } from "@/utils/numbers/round-to-step"
+import { formatLoad } from "@/utils/units/format-load"
+import { toKilograms } from "@/utils/units/to-kilograms"
 import { getProgressionSets } from "./get-progression-sets"
 import { toProgressionRule } from "./to-progression-rule"
 
@@ -11,6 +13,7 @@ interface GetExerciseProgressionInput {
   history: WorkoutSessionExercise[]
   workingTypeIds: string[]
   variation: BodyweightVariation | undefined
+  unitSystem: UnitSystem
 }
 
 interface Performance {
@@ -25,9 +28,9 @@ interface ProgressionContext {
   last: Performance
   isStalled: boolean
   variation: BodyweightVariation | undefined
+  formatKg: (weightInKg: number) => string
+  bodyweightExtraLoadStepInKg: number
 }
-
-const formatKg = (weightInKg: number) => `${formatDecimal(weightInKg, Number.isInteger(weightInKg) ? 0 : 1)} kg`
 
 const getTopWeight = (sets: WorkoutSessionSet[]) => Math.max(...sets.map(workoutSet => workoutSet.weightInKg ?? 0))
 
@@ -56,7 +59,7 @@ const buildStart = (rule: ProgressionRule, isBodyweight: boolean): ExerciseProgr
   variationName: null,
 })
 
-const buildAddReps = ({ rule, last }: ProgressionContext, isBodyweight: boolean): ExerciseProgression => {
+const buildAddReps = ({ rule, last, formatKg }: ProgressionContext, isBodyweight: boolean): ExerciseProgression => {
   const reps = Math.min(last.lowestReps + 1, rule.maxReps)
   const load = isBodyweight
     ? last.topWeightInKg > 0
@@ -82,7 +85,7 @@ const buildHold = ({ rule, last }: ProgressionContext): ExerciseProgression => (
 })
 
 const getLoadedProgression = (context: ProgressionContext): ExerciseProgression => {
-  const { rule, last, isStalled } = context
+  const { rule, last, isStalled, formatKg } = context
 
   if (last.hasHitTop) {
     const weightInKg = last.topWeightInKg + rule.weightIncrementInKg
@@ -114,24 +117,24 @@ const getLoadedProgression = (context: ProgressionContext): ExerciseProgression 
 }
 
 const getBodyweightProgression = (context: ProgressionContext): ExerciseProgression => {
-  const { rule, last, isStalled, variation } = context
+  const { rule, last, isStalled, variation, formatKg, bodyweightExtraLoadStepInKg } = context
 
   if (last.hasHitTop && variation?.harder) {
     return {
       action: "harder_variation",
       title: `Avance para ${variation.harder}`,
-      description: `Você fez ${rule.maxReps} repetições em todas as séries. Troque pela variação mais difícil ou, se preferir manter o exercício, adicione ${formatKg(BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG)} com colete ou anilha.`,
+      description: `Você fez ${rule.maxReps} repetições em todas as séries. Troque pela variação mais difícil ou, se preferir manter o exercício, adicione ${formatKg(bodyweightExtraLoadStepInKg)} com colete ou anilha.`,
       target: { weightInKg: null, reps: rule.minReps },
       variationName: variation.harder,
     }
   }
 
   if (last.hasHitTop) {
-    const weightInKg = last.topWeightInKg + BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG
+    const weightInKg = last.topWeightInKg + bodyweightExtraLoadStepInKg
 
     return {
       action: "add_extra_load",
-      title: `Adicione ${formatKg(BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG)} de carga extra`,
+      title: `Adicione ${formatKg(bodyweightExtraLoadStepInKg)} de carga extra`,
       description: `Você fez ${rule.maxReps} repetições em todas as séries. Use colete, cinto de carga ou anilha (total de +${formatKg(weightInKg)}) e volte para ${rule.minReps} repetições.`,
       target: { weightInKg, reps: rule.minReps },
       variationName: null,
@@ -139,7 +142,7 @@ const getBodyweightProgression = (context: ProgressionContext): ExerciseProgress
   }
 
   if (isStalled && last.topWeightInKg > 0) {
-    const weightInKg = Math.max(0, last.topWeightInKg - BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG)
+    const weightInKg = Math.max(0, last.topWeightInKg - bodyweightExtraLoadStepInKg)
 
     return {
       action: "deload",
@@ -170,6 +173,7 @@ export const getExerciseProgression = ({
   history,
   workingTypeIds,
   variation,
+  unitSystem,
 }: GetExerciseProgressionInput): ExerciseProgression => {
   const rule = toProgressionRule(exercise.progression ?? DEFAULT_PROGRESSION_RULE)
   const [lastSets = [], beforeLastSets = []] = history.map(item => getProgressionSets(item, workingTypeIds))
@@ -180,7 +184,14 @@ export const getExerciseProgression = ({
   const beforeLast = beforeLastSets.length > 0 ? measurePerformance(beforeLastSets, rule) : null
   const isStalled =
     last.hasMissedBottom && beforeLast?.hasMissedBottom === true && beforeLast.topWeightInKg === last.topWeightInKg
-  const context: ProgressionContext = { rule, last, isStalled, variation }
+  const context: ProgressionContext = {
+    rule,
+    last,
+    isStalled,
+    variation,
+    formatKg: weightInKg => formatLoad(weightInKg, unitSystem),
+    bodyweightExtraLoadStepInKg: toKilograms(BODYWEIGHT_EXTRA_LOAD_STEP[unitSystem], unitSystem),
+  }
 
   return exercise.isBodyweight ? getBodyweightProgression(context) : getLoadedProgression(context)
 }

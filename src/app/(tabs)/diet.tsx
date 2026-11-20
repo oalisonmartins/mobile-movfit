@@ -23,6 +23,7 @@ import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useNutritionEntries } from "@/hooks/queries/nutrition/use-nutrition-entries"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { getEntryOrderKey, useMealLayoutStore } from "@/stores/meal-layout"
 import { useRecentFoodsStore } from "@/stores/recent-foods"
 import type { DietMeal, DietMealFood } from "@/types/diet"
@@ -37,6 +38,7 @@ import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
 import { moveItem } from "@/utils/move-item"
 import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { sortEntriesByOrder } from "@/utils/nutrition/sort-entries-by-order"
+import { fromGrams } from "@/utils/units/from-grams"
 
 const RECENT_DAYS_COUNT = 7
 
@@ -67,6 +69,7 @@ export const DietScreen = () => {
   const [selectedDate, setSelectedDate] = useState(today)
   const isToday = selectedDate === today
 
+  const { unitSystem } = useUnitSystem()
   const diet = useActiveDiet()
   const dietMeals = useDietMeals(diet.data?.id ?? "")
   const preference = useDietPreference()
@@ -167,7 +170,7 @@ export const DietScreen = () => {
       await addEntries.mutateAsync(
         foods.map(food => ({
           foodId: food.foodId,
-          amountConsumedInGrams: Math.max(1, Math.round(food.amountInGrams)),
+          amountConsumed: food.amount,
           consumedAt,
           mealId: meal.id,
           dietId: activeDiet.id,
@@ -188,7 +191,7 @@ export const DietScreen = () => {
     addEntry.mutate(
       {
         foodId: food.id,
-        amountConsumedInGrams: grams,
+        amountConsumed: fromGrams(grams, unitSystem),
         consumedAt: getConsumedAt({
           date: selectedDate,
           isToday,

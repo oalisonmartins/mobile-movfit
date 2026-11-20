@@ -2,7 +2,9 @@ import { Plus } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
 import { useMeal } from "./context"
 
 const ACTION_SIZE = 32
@@ -12,6 +14,7 @@ export const Planned = () => {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
   const { meal, pendingPlannedFoods, isLogging, onLogPlannedFoods } = useMeal()
+  const { unitSystem } = useUnitSystem()
   const planned = colors.diet.planned
 
   if (pendingPlannedFoods.length === 0) return null
@@ -57,14 +60,14 @@ export const Planned = () => {
               {food.name}
             </Text>
             <Text variant="caption" tone="muted">
-              {formatNumber(food.amountInGrams)} g · {formatNumber(food.calories)} kcal
+              {formatFoodAmount(food.amount, unitSystem)} · {formatNumber(food.calories)} kcal
             </Text>
           </View>
           <Pressable
             onPress={() => onLogPlannedFoods([food])}
             disabled={isLogging}
             accessibilityRole="button"
-            accessibilityLabel={`Registrar ${food.name}, ${formatNumber(food.amountInGrams)} gramas`}
+            accessibilityLabel={`Registrar ${food.name}, ${formatFoodAmount(food.amount, unitSystem)}`}
             hitSlop={(sizes.minTouch - ACTION_SIZE) / 2}
             style={({ pressed }) => [
               styles.action,

@@ -4,6 +4,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { ErrorState, Skeleton } from "@/components/common/Feedback"
 import { Settings } from "@/components/common/Settings"
 import { DIET_TYPE_LABELS, GOAL_LABELS } from "@/constants/labels"
+import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
@@ -37,7 +38,8 @@ export const Ready = ({ draft }: Props) => {
     return target !== undefined ? formatNumber(target) : "—"
   }
 
-  const waterTarget = water.data?.targetConsumptionInMl
+  const waterTarget = water.data?.targetConsumption
+  const waterUnit = UNIT_LABELS[water.data?.unitSystem ?? profile.unitSystem ?? DEFAULT_UNIT_SYSTEM].volume
 
   return (
     <>
@@ -94,8 +96,8 @@ export const Ready = ({ draft }: Props) => {
                 { label: "Gordura", value: describeTarget("fats"), unit: "g", color: macroColors.fat },
                 {
                   label: "Água",
-                  value: waterTarget !== undefined ? formatNumber(waterTarget) : "—",
-                  unit: "ml",
+                  value: waterTarget !== undefined ? formatNumber(waterTarget, 1) : "—",
+                  unit: waterUnit,
                   color: colors.water.ring,
                 },
               ]}

@@ -3,48 +3,50 @@ import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { DrinkWater } from "@/components/common/DrinkWater"
 import { UnitInput } from "@/components/common/Input"
-import { MAX_CUSTOM_WATER_AMOUNT_IN_ML, MIN_CUSTOM_WATER_AMOUNT_IN_ML } from "@/constants/hydration"
-import { formatMl } from "@/utils/numbers/format-ml"
+import { CUSTOM_WATER_AMOUNT_RANGE } from "@/constants/hydration"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatNumber } from "@/utils/numbers/format-number"
-import { parseInteger } from "@/utils/numbers/parse-integer"
+import { parseDecimal } from "@/utils/numbers/parse-decimal"
+import { formatVolume } from "@/utils/units/format-volume"
 
 type Props = {
   isVisible: boolean
   onClose: () => void
-  onSubmit: (amountInMl: number) => void
+  onSubmit: (amount: number) => void
 }
 
 export const CustomAmountSheet = ({ isVisible, onClose, onSubmit }: Props) => {
   const [value, setValue] = useState("")
   const [error, setError] = useState<string>()
+  const { unitSystem, units } = useUnitSystem()
+  const isImperial = unitSystem === "IMPERIAL"
 
   const submit = () => {
-    const ml = parseInteger(value)
+    const amount = parseDecimal(value)
+    const { min, max } = CUSTOM_WATER_AMOUNT_RANGE[unitSystem]
 
-    if (!ml || ml < MIN_CUSTOM_WATER_AMOUNT_IN_ML || ml > MAX_CUSTOM_WATER_AMOUNT_IN_ML) {
-      setError(
-        `Informe um valor entre ${formatNumber(MIN_CUSTOM_WATER_AMOUNT_IN_ML)} e ${formatMl(MAX_CUSTOM_WATER_AMOUNT_IN_ML)}`,
-      )
+    if (!Number.isFinite(amount) || amount < min || amount > max) {
+      setError(`Informe um valor entre ${formatNumber(min, 1)} e ${formatVolume(max, unitSystem)}`)
 
       return
     }
 
     setValue("")
     setError(undefined)
-    onSubmit(ml)
+    onSubmit(isImperial ? amount : Math.round(amount))
   }
 
-  const drinkSuggestedAmount = (amountInMl: number) => {
-    setValue(String(amountInMl))
+  const drinkSuggestedAmount = (amount: number) => {
+    setValue(formatNumber(amount, 1))
   }
 
   return (
     <BottomSheet visible={isVisible} onClose={onClose} title="Outro valor" description="Quanto você bebeu agora?">
       <UnitInput
         label="Quantidade"
-        unit="ml"
-        keyboardType="number-pad"
-        placeholder="350"
+        unit={units.volume}
+        keyboardType={isImperial ? "decimal-pad" : "number-pad"}
+        placeholder={isImperial ? "12" : "350"}
         value={value}
         onChangeText={setValue}
         error={error}

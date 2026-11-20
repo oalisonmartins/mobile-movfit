@@ -1,3 +1,4 @@
+import type { UnitSystem } from "@/enums/profile"
 import type { ProgressionRule } from "@/types/progression"
 
 export const USE_PROGRESSION_MOCKS = true
@@ -13,6 +14,9 @@ export const DELOAD_RATIO = 0.9
 
 export const PROGRESSION_HISTORY_LIMIT = 2
 
-export const BODYWEIGHT_EXTRA_LOAD_STEP_IN_KG = 2.5
+export const BODYWEIGHT_EXTRA_LOAD_STEP: Record<UnitSystem, number> = {
+  METRIC: 2.5,
+  IMPERIAL: 5,
+}
 
 export const RECENT_PERFORMANCES_LIMIT = 3

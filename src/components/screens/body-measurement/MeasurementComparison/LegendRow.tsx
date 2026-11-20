@@ -4,7 +4,7 @@ import { Delta } from "@/components/common/Delta"
 import { Text } from "@/components/common/Text"
 import type { ToneName } from "@/constants/theme"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
-import { formatCm } from "@/utils/numbers/format-cm"
+import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { useMeasurementComparison } from "./context"
 import { styles } from "./styles"
 import type { MeasurementComparisonSeries } from "./types"
@@ -20,10 +20,10 @@ export const LegendRow = ({ item, getTone }: Props) => {
   } = useUnistyles()
   const { emphasizedIndex } = useMeasurementComparison()
 
-  const valueInCm = item.valuesInCm[emphasizedIndex]
-  const variationInCm = item.variationsInCm[emphasizedIndex]
-  const measuredCount = item.valuesInCm.filter(value => value !== null).length
-  const isStartingPoint = emphasizedIndex === item.valuesInCm.findIndex(value => value !== null)
+  const value = item.values[emphasizedIndex]
+  const variation = item.variations[emphasizedIndex]
+  const measuredCount = item.values.filter(value => value !== null).length
+  const isStartingPoint = emphasizedIndex === item.values.findIndex(value => value !== null)
 
   return (
     <View style={[styles.row, { gap: spacing[2] }]}>
@@ -32,9 +32,9 @@ export const LegendRow = ({ item, getTone }: Props) => {
         {item.label}
       </Text>
       <Text variant="caption" tone="muted" style={styles.value}>
-        {valueInCm === null ? "—" : formatCm(valueInCm)}
+        {value === null ? "—" : `${formatDecimal(value, 1)} ${item.unit}`}
       </Text>
-      {variationInCm === null ? (
+      {variation === null ? (
         <Text variant="caption" tone="muted">
           Sem medida
         </Text>
@@ -43,7 +43,7 @@ export const LegendRow = ({ item, getTone }: Props) => {
           {measuredCount > 1 ? "Ponto de partida" : "1 medição"}
         </Text>
       ) : (
-        <Delta value={variationInCm} unit="cm" tone={getTone({ site: item.site, difference: variationInCm })} />
+        <Delta value={variation} unit={item.unit} tone={getTone({ site: item.site, difference: variation })} />
       )}
     </View>
   )

@@ -4,6 +4,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { AddButton } from "@/components/common/AddButton"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
@@ -14,6 +15,7 @@ export const SetTable = () => {
     theme: { colors, sizes, spacing },
   } = useUnistyles()
   const { exercise, exerciseIndex, setTypeOptions } = useWorkoutSession()
+  const { units } = useUnitSystem()
   const addSet = useWorkoutSessionStore(state => state.addSet)
   const moveSet = useWorkoutSessionStore(state => state.moveSet)
 
@@ -30,7 +32,7 @@ export const SetTable = () => {
           Série
         </Text>
         <Text variant="micro" tone="muted" style={[styles.centered, styles.flex]}>
-          {exercise.isBodyweight ? "+kg" : "kg"}
+          {exercise.isBodyweight ? `+${units.weight}` : units.weight}
         </Text>
         <Text variant="micro" tone="muted" style={[styles.centered, styles.flex]}>
           Reps

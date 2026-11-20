@@ -27,7 +27,7 @@ export const useDeleteHydrationEntry = () => {
     },
     onMutate: async ({ hydrationEntry }) => {
       await queryClient.cancelQueries({ queryKey: keys.hydrations.all() })
-      return patchProgress(-hydrationEntry.amountConsumedInMl)
+      return patchProgress(-hydrationEntry.amountConsumed)
     },
     onError: (_e, _v, snapshot) => rollback(snapshot),
     onSettled: invalidate,

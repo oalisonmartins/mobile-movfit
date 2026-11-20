@@ -3,8 +3,10 @@ import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { fromKilograms } from "@/utils/units/from-kilograms"
 import { findPreviousExercise } from "@/utils/workouts/sessions/find-previous-exercise"
 import { getExerciseVolume } from "@/utils/workouts/sessions/get-exercise-volume"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
@@ -20,11 +22,15 @@ export const Exercise = ({ exercise }: Props) => {
     theme: { spacing },
   } = useUnistyles()
   const { session, sessions, setTypeOptions } = useSessionReport()
+  const { unitSystem, units } = useUnitSystem()
 
   const labels = getSetLabels(exercise.sets, setTypeOptions)
   const volumeInKg = getExerciseVolume(exercise, setTypeOptions)
   const previousExercise = findPreviousExercise({ sessions, exercise, beforeSessionId: session.id })
-  const volumeDifference = previousExercise ? volumeInKg - getExerciseVolume(previousExercise, setTypeOptions) : 0
+  const volume = fromKilograms(volumeInKg, unitSystem)
+  const volumeDifference = previousExercise
+    ? fromKilograms(volumeInKg - getExerciseVolume(previousExercise, setTypeOptions), unitSystem)
+    : 0
 
   return (
     <Panel.Root>
@@ -35,11 +41,11 @@ export const Exercise = ({ exercise }: Props) => {
           </Text>
           <Text variant="caption" tone="muted">
             {exercise.sets.length} {exercise.sets.length === 1 ? "série" : "séries"}
-            {volumeInKg > 0 ? ` · ${formatNumber(volumeInKg)} kg de volume` : ""}
+            {volumeInKg > 0 ? ` · ${formatNumber(volume)} ${units.weight} de volume` : ""}
           </Text>
         </View>
         {previousExercise && volumeDifference !== 0 ? (
-          <Delta value={volumeDifference} unit="kg" tone={volumeDifference > 0 ? "success" : "neutral"} />
+          <Delta value={volumeDifference} unit={units.weight} tone={volumeDifference > 0 ? "success" : "neutral"} />
         ) : null}
       </View>
 

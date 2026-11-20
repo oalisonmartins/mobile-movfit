@@ -6,6 +6,7 @@ import { Field, MultiChoice, UnitInput } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
 import { MUSCLE_LABELS } from "@/constants/labels"
 import { MUSCLE_OPTIONS } from "@/constants/options"
+import { UNIT_LABELS } from "@/constants/units"
 import { EmphasizedMuscle } from "@/enums/workout"
 import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
 import { BodyMeasurementsDraft } from "@/schemas/onboarding"
@@ -13,7 +14,7 @@ import { Props } from "./types"
 
 const DEFAULT_MUSCLES: EmphasizedMuscle[] = ["CHEST", "BICEPS"]
 
-export const MeasurementFields = ({ value, onChange, errors, emphasizedMuscles }: Props) => {
+export const MeasurementFields = ({ value, onChange, errors, emphasizedMuscles, unitSystem }: Props) => {
   const {
     theme: { spacing, sizes },
   } = useUnistyles()
@@ -63,7 +64,7 @@ export const MeasurementFields = ({ value, onChange, errors, emphasizedMuscles }
             <View key={muscle} style={{ flexBasis: "45%", flexGrow: 1 }}>
               <UnitInput
                 label={MUSCLE_LABELS[muscle]}
-                unit="cm"
+                unit={UNIT_LABELS[unitSystem].length}
                 placeholder="0"
                 value={value[muscle] ?? ""}
                 onChangeText={measurement => onChange({ ...value, [muscle]: measurement })}

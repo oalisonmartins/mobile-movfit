@@ -1,16 +1,18 @@
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
+import type { UnitSystem } from "@/enums/profile"
 import type { EmphasizedMuscle } from "@/enums/workout"
 
 export interface BodyMeasurement {
   id: string
   site: BodyMeasurementSite
-  valueInCm: number
+  value: number
 }
 
 export interface BodyMeasurementLog {
   id: string
   userId: string
   date: string
+  unitSystem: UnitSystem
   totalMeasurements: number
   measurements: BodyMeasurement[]
 }
@@ -19,7 +21,7 @@ export interface CreateBodyMeasurementLogInput {
   date?: string
   measurements?: {
     site: BodyMeasurementSite
-    valueInCm: number
+    value: number
   }[]
 }
 
@@ -32,19 +34,20 @@ export interface BodyMeasurementSiteEvolution {
   site: BodyMeasurementSite
   totalMeasurements: number
   summary: {
-    initialValueInCm: number
-    currentValueInCm: number
-    differenceInCm: number
+    initialValue: number
+    currentValue: number
+    difference: number
     differenceInPercentage: number
   } | null
   history: {
     id: string
     date: string
-    valueInCm: number
+    value: number
   }[]
 }
 
 export interface BodyMeasurementsEvolution {
+  unitSystem: UnitSystem
   totalSites: number
   sites: BodyMeasurementSiteEvolution[]
 }

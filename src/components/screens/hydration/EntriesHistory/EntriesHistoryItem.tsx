@@ -6,9 +6,10 @@ import { Text } from "@/components/common/Text"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { useDeleteHydrationEntry } from "@/hooks/mutations/hydration/use-delete-hydration-entry"
 import { useUndoHydrationEntryDeletion } from "@/hooks/mutations/hydration/use-undo-hydration-entry-deletion"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { HydrationEntry } from "@/types/hydration-entry"
 import { formatTime } from "@/utils/dates/format-time"
-import { formatMl } from "@/utils/numbers/format-ml"
+import { formatVolume } from "@/utils/units/format-volume"
 
 type Props = {
   hydrationEntry: HydrationEntry
@@ -20,6 +21,7 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
     theme: { colors },
   } = useUnistyles()
 
+  const { unitSystem } = useUnitSystem()
   const { mutate: deleteHydrationEntry } = useDeleteHydrationEntry()
   const { mutate: undoHydrationEntryDeletion } = useUndoHydrationEntryDeletion()
 
@@ -28,7 +30,7 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
       { hydrationEntry },
       {
         onSuccess: () =>
-          toast(`${formatMl(hydrationEntry.amountConsumedInMl)} removidos`, {
+          toast(`${formatVolume(hydrationEntry.amountConsumed, unitSystem)} removidos`, {
             action: {
               label: "Desfazer",
               onClick: () => undoHydrationEntryDeletion({ hydrationEntry }),
@@ -64,7 +66,7 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
       </View>
 
       <View style={{ flex: 1 }}>
-        <Text variant="bodyStrong">{formatMl(hydrationEntry.amountConsumedInMl)}</Text>
+        <Text variant="bodyStrong">{formatVolume(hydrationEntry.amountConsumed, unitSystem)}</Text>
 
         <Text variant="caption" tone="muted">
           {formatTime(hydrationEntry.consumedAt)}
@@ -74,7 +76,7 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
       <Pressable
         onPress={() => deleteEntry(hydrationEntry)}
         accessibilityRole="button"
-        accessibilityLabel={`Remover ${formatMl(hydrationEntry.amountConsumedInMl)}`}
+        accessibilityLabel={`Remover ${formatVolume(hydrationEntry.amountConsumed, unitSystem)}`}
         style={{ width: sizes.minTouch, height: sizes.minTouch, alignItems: "center", justifyContent: "center" }}
       >
         <X size={sizes.icon.md} color={colors.water.removeIcon} />

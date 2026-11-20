@@ -9,13 +9,14 @@ import { StickyFooter } from "@/components/common/Layout"
 import { type Errors, initialDraft, toPayload, validate } from "@/components/screens/onboarding/draft"
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { ONBOARDING_STEPS, Topbar } from "@/components/screens/onboarding/Topbar"
+import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
 import { useAuth } from "@/contexts/auth"
 import { useCompleteOnboarding } from "@/hooks/mutations/onboarding/use-complete-onboarding"
 import { useFinishOnboarding } from "@/hooks/mutations/onboarding/use-finish-onboarding"
 import {
-  bodyMeasurementsSchema,
+  createBodyMeasurementsSchema,
+  createProfileSchema,
   dietPreferenceSchema,
-  profileSchema,
   workoutPreferenceSchema,
 } from "@/schemas/onboarding"
 
@@ -67,7 +68,7 @@ export const OnboardingScreen = () => {
 
   const validateStep = (): Errors => {
     if (step === 0) {
-      return validate(profileSchema, draft.profile)
+      return validate(createProfileSchema(draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM), draft.profile)
     }
 
     if (step === 1) {
@@ -76,7 +77,10 @@ export const OnboardingScreen = () => {
 
     return {
       ...validate(workoutPreferenceSchema, draft.workoutPreference),
-      ...validate(bodyMeasurementsSchema, draft.bodyMeasurements),
+      ...validate(
+        createBodyMeasurementsSchema(draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM),
+        draft.bodyMeasurements,
+      ),
     }
   }
 
@@ -175,6 +179,7 @@ export const OnboardingScreen = () => {
               onChange={bodyMeasurements => setDraft(current => ({ ...current, bodyMeasurements }))}
               errors={errors}
               emphasizedMuscles={draft.workoutPreference.emphasizedMuscles}
+              unitSystem={draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM}
             />
           </>
         )}

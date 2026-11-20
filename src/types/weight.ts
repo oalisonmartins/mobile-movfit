@@ -1,15 +1,18 @@
+import type { UnitSystem } from "@/enums/profile"
+
 export interface WeightLog {
   id: string
   date: string
-  weightInKg: number
+  weight: number
 }
 
 export interface WeightEvolution {
+  unitSystem: UnitSystem
   totalLogs: number
   summary: {
-    initialWeightInKg: number
-    currentWeightInKg: number
-    differenceInKg: number
+    initialWeight: number
+    currentWeight: number
+    difference: number
     differenceInPercentage: number
   } | null
   history: WeightLog[]

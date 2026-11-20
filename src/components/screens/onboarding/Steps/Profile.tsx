@@ -4,7 +4,8 @@ import { useUnistyles } from "react-native-unistyles"
 import { Field, Input, SegmentedTabs, Select, SingleChoice, UnitInput } from "@/components/common/Input"
 import { Settings } from "@/components/common/Settings"
 import { LANGUAGE_OPTIONS } from "@/constants/labels"
-import { ACTIVITY_OPTIONS, BIOLOGICAL_SEX_OPTIONS, GOAL_OPTIONS } from "@/constants/options"
+import { ACTIVITY_OPTIONS, BIOLOGICAL_SEX_OPTIONS, GOAL_OPTIONS, UNIT_SYSTEM_OPTIONS } from "@/constants/options"
+import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
 import { ProfileDraft } from "@/schemas/onboarding"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { maskInputDate } from "@/utils/masks/mask-input-date"
@@ -24,6 +25,8 @@ export const Profile = ({ value, onChange, errors }: Props) => {
   } = useUnistyles()
   const set = <K extends keyof ProfileDraft>(key: K, fieldValue: ProfileDraft[K]) =>
     onChange({ ...value, [key]: fieldValue })
+  const units = UNIT_LABELS[value.unitSystem ?? DEFAULT_UNIT_SYSTEM]
+  const isImperial = value.unitSystem === "IMPERIAL"
 
   return (
     <>
@@ -51,38 +54,47 @@ export const Profile = ({ value, onChange, errors }: Props) => {
           maxLength={10}
         />
 
+        <Field label="Sistema de medidas" error={errors.unitSystem}>
+          <SegmentedTabs
+            fullWidth
+            options={UNIT_SYSTEM_OPTIONS}
+            value={value.unitSystem}
+            onChange={unitSystem => set("unitSystem", unitSystem)}
+          />
+        </Field>
+
         <View style={{ flexDirection: "row", gap: spacing[3] }}>
           <View style={{ flex: 1 }}>
             <UnitInput
               label="Altura"
-              unit="cm"
-              placeholder="178"
+              unit={units.length}
+              placeholder={isImperial ? "70" : "178"}
               keyboardType="number-pad"
-              value={value.heightInCm}
-              onChangeText={heightInCm => set("heightInCm", heightInCm)}
-              error={errors.heightInCm}
+              value={value.height}
+              onChangeText={height => set("height", height)}
+              error={errors.height}
             />
           </View>
           <View style={{ flex: 1 }}>
             <UnitInput
               label="Peso atual"
-              unit="kg"
-              placeholder="78,4"
-              value={value.currentWeightInKg}
-              onChangeText={currentWeightInKg => set("currentWeightInKg", currentWeightInKg)}
-              error={errors.currentWeightInKg}
+              unit={units.weight}
+              placeholder={isImperial ? "172,8" : "78,4"}
+              value={value.currentWeight}
+              onChangeText={currentWeight => set("currentWeight", currentWeight)}
+              error={errors.currentWeight}
             />
           </View>
         </View>
 
         <UnitInput
           label="Peso alvo"
-          unit="kg"
-          placeholder="74"
+          unit={units.weight}
+          placeholder={isImperial ? "163" : "74"}
           hint="Opcional. Ajuda a acompanhar sua evolução."
-          value={value.targetWeightInKg}
-          onChangeText={targetWeightInKg => set("targetWeightInKg", targetWeightInKg)}
-          error={errors.targetWeightInKg}
+          value={value.targetWeight}
+          onChangeText={targetWeight => set("targetWeight", targetWeight)}
+          error={errors.targetWeight}
         />
 
         <Select

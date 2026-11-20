@@ -1,9 +1,16 @@
-export const DASHBOARD_QUICK_WATER_AMOUNTS_IN_ML = [250, 500] as const
+import type { UnitSystem } from "@/enums/profile"
 
-export const QUICK_WATER_AMOUNTS_IN_ML = [250, 500, 750] as const
+export const DASHBOARD_QUICK_WATER_AMOUNTS: Record<UnitSystem, readonly number[]> = {
+  METRIC: [250, 500],
+  IMPERIAL: [8, 16],
+}
 
-export const CUSTOM_WATER_SUGGESTIONS_IN_ML = [150, 350, 1000] as const
+export const CUSTOM_WATER_SUGGESTIONS: Record<UnitSystem, readonly number[]> = {
+  METRIC: [150, 350, 1000],
+  IMPERIAL: [5, 12, 32],
+}
 
-export const MIN_CUSTOM_WATER_AMOUNT_IN_ML = 10
-
-export const MAX_CUSTOM_WATER_AMOUNT_IN_ML = 3000
+export const CUSTOM_WATER_AMOUNT_RANGE: Record<UnitSystem, { min: number; max: number }> = {
+  METRIC: { min: 10, max: 3000 },
+  IMPERIAL: { min: 0.5, max: 100 },
+}

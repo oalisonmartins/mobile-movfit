@@ -5,8 +5,12 @@ import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
+import type { UnitSystem } from "@/enums/profile"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WorkoutSessionSet } from "@/types/workout-session"
+import { fromKilograms } from "@/utils/units/from-kilograms"
+import { toKilograms } from "@/utils/units/to-kilograms"
 import { findSetTypeOption } from "@/utils/workouts/sessions/find-set-type-option"
 import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
 import { useWorkoutSession } from "./context"
@@ -22,6 +26,9 @@ type Props = {
   label: string
 }
 
+const toDisplayWeight = (weightInKg: number | null, unitSystem: UnitSystem) =>
+  weightInKg === null ? null : fromKilograms(weightInKg, unitSystem)
+
 const formatPlaceholder = (value: number | null | undefined) =>
   value === null || value === undefined ? "—" : String(value).replace(".", ",")
 
@@ -32,6 +39,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
   const { exercise, exerciseIndex, previousExercise, progression, setTypeOptions, nextPendingSetId, openSetEditor } =
     useWorkoutSession()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
+  const { unitSystem, units } = useUnitSystem()
   const startRest = useWorkoutSessionStore(state => state.startRest)
   const dismissRestPrompt = useWorkoutSessionStore(state => state.dismissRestPrompt)
 
@@ -136,12 +144,18 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
         )}
 
         <SetInput
-          value={workoutSet.weightInKg}
-          placeholder={formatPlaceholder(suggestedWeightInKg)}
+          value={toDisplayWeight(workoutSet.weightInKg, unitSystem)}
+          placeholder={formatPlaceholder(toDisplayWeight(suggestedWeightInKg, unitSystem))}
           isDecimal
           isDisabled={isCompleted}
-          accessibilityLabel={`Carga da série ${label} em quilos`}
-          onCommit={weightInKg => updateSet({ exerciseIndex, setId: workoutSet.id, patch: { weightInKg } })}
+          accessibilityLabel={`Carga da série ${label} em ${units.weight}`}
+          onCommit={weight =>
+            updateSet({
+              exerciseIndex,
+              setId: workoutSet.id,
+              patch: { weightInKg: weight === null ? null : toKilograms(weight, unitSystem) },
+            })
+          }
         />
 
         <SetInput

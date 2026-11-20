@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { toast } from "sonner-native"
 import type { FoodSelection } from "@/components/common/FoodSheet"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useCustomMealTypes } from "@/stores/custom-meal-types"
 import type { MealDraft, MealRecipeDraft } from "@/types/diet-draft"
 import { buildDietInput } from "@/utils/diets/build-diet-input"
@@ -12,6 +13,7 @@ import type { FoodPickerTarget, Props, Step } from "./types"
 type Params = Pick<Props, "initialName" | "initialMeals" | "initialTypeIds" | "initialStep" | "onSubmit">
 
 export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initialStep, onSubmit }: Params) => {
+  const { unitSystem } = useUnitSystem()
   const mealKeySequence = useRef(0)
   const recipeKeySequence = useRef(0)
   const [name, setName] = useState(initialName)
@@ -171,7 +173,7 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
       return
     }
 
-    onSubmit(buildDietInput({ name, meals }))
+    onSubmit(buildDietInput({ name, meals, unitSystem }))
   }
 
   const totalCalories = meals.reduce((total, meal) => total + calculateMealDraftCalories(meal), 0)

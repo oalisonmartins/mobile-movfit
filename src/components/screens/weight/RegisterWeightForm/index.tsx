@@ -10,7 +10,8 @@ import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { INPUT_DATE_FORMAT } from "@/constants/dates"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
-import { weightText } from "@/schemas/profile"
+import { useUnitSystem } from "@/hooks/use-unit-system"
+import { getWeightText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
@@ -26,12 +27,13 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
     theme: { spacing },
   } = useUnistyles()
   const register = useRegisterWeight()
+  const { unitSystem, units } = useUnitSystem()
   const [weight, setWeight] = useState("")
   const [date, setDate] = useState(() => format(nowInTimezone(), INPUT_DATE_FORMAT))
   const [errors, setErrors] = useState<{ weight?: string; date?: string }>({})
 
   const submit = () => {
-    const w = weightText.safeParse(weight)
+    const w = getWeightText(unitSystem).safeParse(weight)
     const iso = parseInputDate(date)
     const next = {
       weight: w.success ? undefined : w.error.issues[0]?.message,
@@ -40,7 +42,7 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
     setErrors(next)
     if (next.weight || next.date || !iso) return
     register.mutate(
-      { weightInKg: parseDecimal(weight), date: iso },
+      { weight: parseDecimal(weight), date: iso },
       {
         onSuccess: () => {
           toast.success("Peso registrado — suas metas foram recalculadas")
@@ -68,8 +70,8 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
         <View style={{ flex: 1 }}>
           <UnitInput
             label="Peso"
-            unit="kg"
-            placeholder="68,4"
+            unit={units.weight}
+            placeholder={unitSystem === "IMPERIAL" ? "150,8" : "68,4"}
             value={weight}
             onChangeText={setWeight}
             error={errors.weight}

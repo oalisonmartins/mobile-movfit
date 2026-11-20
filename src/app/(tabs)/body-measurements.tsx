@@ -20,6 +20,7 @@ import {
   MEASUREMENT_COMPARISON_LIMIT,
   MEASUREMENT_COMPARISON_MAX_GROUPS,
 } from "@/constants/progress-history"
+import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
 import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
 import { useColorSlots } from "@/hooks/charts/use-color-slots"
 import { useBodyMeasurementsEvolution } from "@/hooks/queries/body-measurement/use-body-measurements-evolution"
@@ -111,17 +112,20 @@ export const BodyMeasurementScreen = () => {
   const comparedDates = comparedDays.map(day => formatApiDate(day, CHART_DATE_FORMAT))
   const isTruncated = labels.length > comparedDays.length
 
+  const lengthUnit = UNIT_LABELS[evolution.data?.unitSystem ?? latest.data?.unitSystem ?? DEFAULT_UNIT_SYSTEM].length
+
   const comparisonSeries = sites.map(site => {
-    const valuesByDay = new Map(site.history.map(history => [history.date.slice(0, 10), history.valueInCm]))
-    const valuesInCm = comparedDays.map(day => valuesByDay.get(day) ?? null)
-    const baseline = valuesInCm.find(value => value !== null) ?? null
+    const valuesByDay = new Map(site.history.map(history => [history.date.slice(0, 10), history.value]))
+    const values = comparedDays.map(day => valuesByDay.get(day) ?? null)
+    const baseline = values.find(value => value !== null) ?? null
 
     return {
       site: site.site,
       label: BODY_MEASUREMENT_SITE_LABELS[site.site],
       color: seriesColors[slotOf(site.site)],
-      valuesInCm,
-      variationsInCm: valuesInCm.map(value =>
+      unit: lengthUnit,
+      values,
+      variations: values.map(value =>
         value === null || baseline === null ? null : Number((value - baseline).toFixed(1)),
       ),
     }
@@ -130,7 +134,7 @@ export const BodyMeasurementScreen = () => {
   const insight = describeMeasurementProgress({
     goal: profile.data?.goal,
     changes: comparisonSeries.flatMap(item => {
-      const difference = item.variationsInCm.filter(variation => variation !== null).at(-1)
+      const difference = item.variations.filter(variation => variation !== null).at(-1)
 
       return difference === undefined || difference === 0 ? [] : [{ site: item.site, difference }]
     }),
@@ -151,7 +155,7 @@ export const BodyMeasurementScreen = () => {
       {header}
 
       <Panel.Root>
-        <Panel.Header title="Evolução" description="Quanto cada músculo mudou, em cm" />
+        <Panel.Header title="Evolução" description={`Quanto cada músculo mudou, em ${lengthUnit}`} />
         <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
 
         {selected.length === 0 ? (
@@ -217,7 +221,7 @@ export const BodyMeasurementScreen = () => {
       <NewBodyMeasurementForm
         sites={selected.length ? selected : available.slice(0, 4)}
         olderBodyMeasurements={Object.fromEntries(
-          (latest.data?.measurements ?? []).map(measurement => [measurement.site, measurement.valueInCm]),
+          (latest.data?.measurements ?? []).map(measurement => [measurement.site, measurement.value]),
         )}
         lastMeasuredAt={latest.data ? formatApiDate(latest.data.date, CHART_DATE_FORMAT) : undefined}
         nextMeasurementHint={getNextMeasurementHint()}

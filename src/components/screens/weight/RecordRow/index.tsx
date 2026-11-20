@@ -8,11 +8,12 @@ type Props = {
   date: string
   value: string
   delta?: number
+  unit: string
   tone: Tone
   isFirst: boolean
 }
 
-export const RecordRow = ({ date, value, delta, tone, isFirst }: Props) => {
+export const RecordRow = ({ date, value, delta, unit, tone, isFirst }: Props) => {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
@@ -31,7 +32,7 @@ export const RecordRow = ({ date, value, delta, tone, isFirst }: Props) => {
       <Text tone="muted" style={{ flex: 1 }}>
         {date}
       </Text>
-      {delta ? <Delta value={delta} unit="kg" tone={tone} /> : null}
+      {delta ? <Delta value={delta} unit={unit} tone={tone} /> : null}
       <Text variant="bodyStrong" style={{ fontVariant: ["tabular-nums"] }}>
         {value}
       </Text>

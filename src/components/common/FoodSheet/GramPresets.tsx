@@ -2,14 +2,14 @@ import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 
-const GRAM_PRESETS = [50, 100, 150, 200]
-
 type Props = {
   value: number
-  onChange: (grams: number) => void
+  presets: readonly number[]
+  unit: string
+  onChange: (amount: number) => void
 }
 
-export const GramPresets = ({ value, onChange }: Props) => {
+export const GramPresets = ({ value, presets, unit, onChange }: Props) => {
   const {
     theme: { colors, radii, sizes, spacing, motion },
   } = useUnistyles()
@@ -17,16 +17,16 @@ export const GramPresets = ({ value, onChange }: Props) => {
 
   return (
     <View accessibilityRole="radiogroup" style={[styles.container, { gap: spacing[1.5] }]}>
-      {GRAM_PRESETS.map(grams => {
-        const isSelected = grams === value
+      {presets.map(amount => {
+        const isSelected = amount === value
 
         return (
           <Pressable
-            key={grams}
-            onPress={() => onChange(grams)}
+            key={amount}
+            onPress={() => onChange(amount)}
             accessibilityRole="radio"
             accessibilityState={{ selected: isSelected }}
-            accessibilityLabel={`${grams} gramas`}
+            accessibilityLabel={`${amount} ${unit}`}
             style={({ pressed }) => [
               styles.chip,
               {
@@ -39,7 +39,7 @@ export const GramPresets = ({ value, onChange }: Props) => {
             ]}
           >
             <Text variant="label" color={isSelected ? chip.selectedText : colors.text.secondary}>
-              {grams} g
+              {amount} {unit}
             </Text>
           </Pressable>
         )

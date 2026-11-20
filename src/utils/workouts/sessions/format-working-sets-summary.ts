@@ -1,9 +1,11 @@
+import type { UnitSystem } from "@/enums/profile"
 import type { WorkoutSessionSet } from "@/types/workout-session"
-import { formatDecimal } from "@/utils/numbers/format-decimal"
+import { formatLoad } from "@/utils/units/format-load"
 
 interface FormatWorkingSetsSummaryInput {
   sets: WorkoutSessionSet[]
   isBodyweight: boolean
+  unitSystem: UnitSystem
 }
 
 interface LoadGroup {
@@ -11,13 +13,7 @@ interface LoadGroup {
   reps: number[]
 }
 
-const formatLoad = (weightInKg: number, isBodyweight: boolean) => {
-  const weight = `${formatDecimal(weightInKg, Number.isInteger(weightInKg) ? 0 : 1)} kg`
-
-  return isBodyweight ? `+${weight}` : weight
-}
-
-export const formatWorkingSetsSummary = ({ sets, isBodyweight }: FormatWorkingSetsSummaryInput) => {
+export const formatWorkingSetsSummary = ({ sets, isBodyweight, unitSystem }: FormatWorkingSetsSummaryInput) => {
   const groups: LoadGroup[] = []
 
   for (const workoutSet of sets) {
@@ -35,7 +31,7 @@ export const formatWorkingSetsSummary = ({ sets, isBodyweight }: FormatWorkingSe
   return groups
     .map(group =>
       group.weightInKg > 0
-        ? `${formatLoad(group.weightInKg, isBodyweight)} × ${group.reps.join(", ")}`
+        ? `${isBodyweight ? "+" : ""}${formatLoad(group.weightInKg, unitSystem)} × ${group.reps.join(", ")}`
         : `${group.reps.join(", ")} reps`,
     )
     .join(" · ")

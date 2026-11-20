@@ -2,8 +2,10 @@ import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { sumEntriesMacros } from "@/utils/nutrition/sum-entries-macros"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
 import { useMeal } from "./context"
 
 const formatGrams = (value: number | null) => `${formatNumber(value ?? 0, 1)} g`
@@ -13,6 +15,7 @@ export const Entries = () => {
     theme: { colors, spacing },
   } = useUnistyles()
   const { entries, onReorderEntries } = useMeal()
+  const { unitSystem } = useUnitSystem()
   const mealColors = colors.meal
 
   if (entries.length === 0) return null
@@ -43,8 +46,8 @@ export const Entries = () => {
                   {entry.food.name}
                 </Text>
                 <Text variant="caption" color={mealColors.itemMeta}>
-                  {formatNumber(entry.amountConsumedInGrams)} g · P {formatGrams(entry.macros.proteinsInGrams)} · C{" "}
-                  {formatGrams(entry.macros.carbohydratesInGrams)} · G {formatGrams(entry.macros.fatsInGrams)}
+                  {formatFoodAmount(entry.amountConsumed, unitSystem)} · P {formatGrams(entry.macros.proteinsInGrams)} ·
+                  C {formatGrams(entry.macros.carbohydratesInGrams)} · G {formatGrams(entry.macros.fatsInGrams)}
                 </Text>
               </View>
               <Text variant="label">{formatNumber(entry.macros.calories)} kcal</Text>

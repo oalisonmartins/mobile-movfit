@@ -10,6 +10,7 @@ import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import type { DietInput } from "@/types/diet-input"
 import { createMealDraftsFromDiet } from "@/utils/diets/create-meal-drafts-from-diet"
 
@@ -24,6 +25,7 @@ export const EditDietScreen = () => {
   const dietMeals = useDietMeals(diet.data?.id ?? "")
   const updateDiet = useUpdateDiet()
   const mealTypeOptions = useMealTypeOptions()
+  const { unitSystem } = useUnitSystem()
 
   const saveDiet = (dietId: string, input: DietInput) => {
     updateDiet.mutate(
@@ -70,7 +72,7 @@ export const EditDietScreen = () => {
   }
 
   const activeDiet = diet.data
-  const initialMeals = createMealDraftsFromDiet({ meals: dietMeals.data ?? [], mealTypeOptions })
+  const initialMeals = createMealDraftsFromDiet({ meals: dietMeals.data ?? [], mealTypeOptions, unitSystem })
 
   return (
     <DietEditor

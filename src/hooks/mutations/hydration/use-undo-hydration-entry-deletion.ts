@@ -19,7 +19,7 @@ export const useUndoHydrationEntryDeletion = () => {
         const {
           data: { hydrationEntry },
         } = await protectedApi.post<ApiResponse>("/hydration-entries/me", {
-          amountInMl: input.hydrationEntry.amountConsumedInMl,
+          amount: input.hydrationEntry.amountConsumed,
           consumedAt: input.hydrationEntry.consumedAt,
         })
 

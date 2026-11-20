@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { buildProgressionMock } from "@/api/mocks/progression"
 import { USE_PROGRESSION_MOCKS } from "@/constants/progression"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
 import type { ExerciseProgression } from "@/types/progression"
@@ -19,10 +20,12 @@ interface UseExerciseProgressionInput {
 }
 
 export const useExerciseProgression = ({ exercise, history, workingTypeIds }: UseExerciseProgressionInput) => {
+  const { unitSystem } = useUnitSystem()
+
   return useQuery({
-    queryKey: keys.workouts.progression(exercise.workoutExerciseId, toHistoryKey(history)),
+    queryKey: keys.workouts.progression(exercise.workoutExerciseId, toHistoryKey(history), unitSystem),
     queryFn: async () => {
-      if (USE_PROGRESSION_MOCKS) return buildProgressionMock({ exercise, history, workingTypeIds })
+      if (USE_PROGRESSION_MOCKS) return buildProgressionMock({ exercise, history, workingTypeIds, unitSystem })
 
       try {
         const {

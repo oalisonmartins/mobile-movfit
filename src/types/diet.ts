@@ -45,7 +45,7 @@ export type DietPreference = {
 export type DietMealFood = {
   foodId: string
   name: string
-  amountInGrams: number
+  amount: number
   calories: number
   proteinsInGrams: number
   carbohydratesInGrams: number

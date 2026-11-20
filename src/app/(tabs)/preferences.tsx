@@ -27,7 +27,8 @@ import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-pr
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
-import { heightText, weightText } from "@/schemas/profile"
+import { useUnitSystem } from "@/hooks/use-unit-system"
+import { getHeightText, getWeightText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { joinLabels } from "@/utils/join-labels"
@@ -38,9 +39,9 @@ import { pickProgress } from "@/utils/nutrition/pick-progress"
 
 interface FormState {
   goal: Goal
-  heightInCm: string
-  currentWeightInKg: string
-  targetWeightInKg: string
+  height: string
+  currentWeight: string
+  targetWeight: string
   activityLevel: ActivityLevel
   dietType: DietType
   mealsPerDay: number
@@ -66,15 +67,16 @@ export const PreferencesScreen = () => {
   const hydrationProgress = useHydrationProgress(today)
 
   const save = useSavePreferences()
+  const { unitSystem, units } = useUnitSystem()
 
   useEffect(() => {
     if (!me.data || !workoutPreference.data || !dietPreference.data || !profile.data || form) return
 
     const initialForm: FormState = {
       goal: profile.data.goal,
-      heightInCm: String(profile.data.heightInCm),
-      currentWeightInKg: formatDecimal(profile.data.currentWeightInKg),
-      targetWeightInKg: profile.data.targetWeightInKg ? formatDecimal(profile.data.targetWeightInKg) : "",
+      height: String(profile.data.height),
+      currentWeight: formatDecimal(profile.data.currentWeight),
+      targetWeight: profile.data.targetWeight ? formatDecimal(profile.data.targetWeight) : "",
       activityLevel: profile.data.activityLevel,
       dietType: dietPreference.data.dietType,
       mealsPerDay: dietPreference.data.mealsPerDay,
@@ -111,13 +113,14 @@ export const PreferencesScreen = () => {
 
   const submit = () => {
     const nextErrors: Record<string, string> = {}
-    const height = heightText.safeParse(form.heightInCm)
-    const currentWeight = weightText.safeParse(form.currentWeightInKg)
-    const targetWeight = form.targetWeightInKg.trim() ? weightText.safeParse(form.targetWeightInKg) : null
+    const weightText = getWeightText(unitSystem)
+    const height = getHeightText(unitSystem).safeParse(form.height)
+    const currentWeight = weightText.safeParse(form.currentWeight)
+    const targetWeight = form.targetWeight.trim() ? weightText.safeParse(form.targetWeight) : null
 
-    if (!height.success) nextErrors.heightInCm = height.error.issues[0]?.message ?? ""
-    if (!currentWeight.success) nextErrors.currentWeightInKg = currentWeight.error.issues[0]?.message ?? ""
-    if (targetWeight && !targetWeight.success) nextErrors.targetWeightInKg = targetWeight.error.issues[0]?.message ?? ""
+    if (!height.success) nextErrors.height = height.error.issues[0]?.message ?? ""
+    if (!currentWeight.success) nextErrors.currentWeight = currentWeight.error.issues[0]?.message ?? ""
+    if (targetWeight && !targetWeight.success) nextErrors.targetWeight = targetWeight.error.issues[0]?.message ?? ""
 
     setErrors(nextErrors)
 
@@ -130,9 +133,10 @@ export const PreferencesScreen = () => {
       {
         profile: {
           goal: form.goal,
-          heightInCm: Number(form.heightInCm),
-          currentWeightInKg: parseDecimal(form.currentWeightInKg),
-          ...(form.targetWeightInKg.trim() ? { targetWeightInKg: parseDecimal(form.targetWeightInKg) } : {}),
+          height: Number(form.height),
+          currentWeight: parseDecimal(form.currentWeight),
+          ...(form.targetWeight.trim() ? { targetWeight: parseDecimal(form.targetWeight) } : {}),
+          unitSystem,
           activityLevel: form.activityLevel,
         },
         dietPreference: {
@@ -187,8 +191,8 @@ export const PreferencesScreen = () => {
             { label: "Gordura", value: describeTarget("fats"), unit: "g", color: macroColors.fat },
             {
               label: "Água",
-              value: formatNumber(hydrationProgress.data?.targetConsumptionInMl ?? 0),
-              unit: "ml",
+              value: formatNumber(hydrationProgress.data?.targetConsumption ?? 0, 1),
+              unit: units.volume,
               color: colors.water.ring,
             },
           ]}
@@ -204,30 +208,30 @@ export const PreferencesScreen = () => {
           <View style={{ flex: 1 }}>
             <UnitInput
               label="Altura"
-              unit="cm"
+              unit={units.length}
               keyboardType="number-pad"
-              value={form.heightInCm}
-              onChangeText={heightInCm => set("heightInCm", heightInCm)}
-              error={errors.heightInCm}
+              value={form.height}
+              onChangeText={height => set("height", height)}
+              error={errors.height}
             />
           </View>
           <View style={{ flex: 1 }}>
             <UnitInput
               label="Peso atual"
-              unit="kg"
-              value={form.currentWeightInKg}
-              onChangeText={currentWeightInKg => set("currentWeightInKg", currentWeightInKg)}
-              error={errors.currentWeightInKg}
+              unit={units.weight}
+              value={form.currentWeight}
+              onChangeText={currentWeight => set("currentWeight", currentWeight)}
+              error={errors.currentWeight}
             />
           </View>
         </View>
         <UnitInput
           label="Peso alvo"
-          unit="kg"
+          unit={units.weight}
           hint="Opcional"
-          value={form.targetWeightInKg}
-          onChangeText={targetWeightInKg => set("targetWeightInKg", targetWeightInKg)}
-          error={errors.targetWeightInKg}
+          value={form.targetWeight}
+          onChangeText={targetWeight => set("targetWeight", targetWeight)}
+          error={errors.targetWeight}
         />
         <Select
           label="Nível de atividade"

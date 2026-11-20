@@ -3,7 +3,7 @@ export type NutritionEntry = {
   date: string
   dietId: string
   mealId: string
-  amountConsumedInGrams: number
+  amountConsumed: number
   macros: {
     calories: number
     carbohydratesInGrams: number | null

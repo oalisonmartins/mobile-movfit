@@ -8,7 +8,7 @@ import { HydrationEntry } from "@/types/hydration-entry"
 import { toApiError } from "@/utils/to-api-error"
 
 interface Input {
-  amountInMl: number
+  amount: number
 }
 
 interface ApiResponse {
@@ -22,7 +22,7 @@ export const useCreateHydrationEntry = () => {
         const {
           data: { hydrationEntry },
         } = await protectedApi.post<ApiResponse>("/hydration-entries/me", {
-          amountInMl: input.amountInMl,
+          amount: input.amount,
         })
 
         return hydrationEntry
@@ -30,9 +30,9 @@ export const useCreateHydrationEntry = () => {
         throw toApiError(err)
       }
     },
-    onMutate: async ({ amountInMl }) => {
+    onMutate: async ({ amount }) => {
       await queryClient.cancelQueries({ queryKey: keys.hydrations.all() })
-      return patchProgress(amountInMl)
+      return patchProgress(amount)
     },
     onError: (_e, _v, snapshot) => rollback(snapshot),
     onSettled: invalidate,

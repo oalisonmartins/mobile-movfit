@@ -3,9 +3,12 @@ import { Pressable, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { FOOD_SOURCE_LABELS } from "@/constants/food-sources"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { type Food } from "@/types/diet"
 import { scaleMacros } from "@/utils/foods/scale-macros"
 import { formatNumber } from "@/utils/numbers/format-number"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
+import { fromGrams } from "@/utils/units/from-grams"
 import { FoodThumb } from "./FoodThumb"
 import { MacroDot } from "./MacroDot"
 import { QUICK_ADD_SIZE, styles } from "./styles"
@@ -25,13 +28,15 @@ export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQ
   const tokens = colors.searchResult
   const macroColors = colors.progress.macros
   const macros = scaleMacros(food, grams)
+  const { unitSystem } = useUnitSystem()
+  const amountLabel = formatFoodAmount(fromGrams(grams, unitSystem), unitSystem)
   const origin = [food.brand, FOOD_SOURCE_LABELS[food.source]].filter(Boolean).join(" · ")
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${food.name}, ${formatNumber(macros.calories)} quilocalorias em ${formatNumber(grams)} gramas. Ver detalhes`}
+      accessibilityLabel={`${food.name}, ${formatNumber(macros.calories)} quilocalorias em ${amountLabel}. Ver detalhes`}
       style={({ pressed }) => [
         styles.row,
         {
@@ -68,7 +73,7 @@ export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQ
           kcal
         </Text>
         <Text variant="micro" color={tokens.unit}>
-          {formatNumber(grams)} g
+          {amountLabel}
         </Text>
       </View>
 
@@ -76,7 +81,7 @@ export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQ
         onPress={onQuickAdd}
         disabled={isQuickAddDisabled}
         accessibilityRole="button"
-        accessibilityLabel={`Adicionar ${formatNumber(grams)} gramas de ${food.name}`}
+        accessibilityLabel={`Adicionar ${amountLabel} de ${food.name}`}
         hitSlop={(sizes.minTouch - QUICK_ADD_SIZE) / 2}
         style={({ pressed }) => [
           styles.quickAdd,

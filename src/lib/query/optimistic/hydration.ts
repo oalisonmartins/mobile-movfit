@@ -5,22 +5,22 @@ import { queryClient } from "../client"
 import { keys } from "../keys"
 import { Snapshot } from "./types"
 
-export const patchProgress = (deltaMl: number): Snapshot => {
+export const patchProgress = (delta: number): Snapshot => {
   const key = keys.hydrations.progress(toApiDate(nowInTimezone()))
   const previous = queryClient.getQueryData<HydrationProgress>(key)
 
   if (previous) {
-    const consumed = Math.max(0, previous.totalConsumed.inMl + deltaMl)
-    const target = previous.targetConsumptionInMl || 1
+    const consumed = Math.max(0, previous.totalConsumed.amount + delta)
+    const target = previous.targetConsumption || 1
 
     queryClient.setQueryData<HydrationProgress>(key, {
       ...previous,
       totalConsumed: {
-        inMl: consumed,
+        amount: consumed,
         inPercentage: consumed / target,
       },
       totalRemaining: {
-        inMl: Math.max(0, target - consumed),
+        amount: Math.max(0, target - consumed),
         inPercentage: Math.max(0, 1 - consumed / target),
       },
     })
