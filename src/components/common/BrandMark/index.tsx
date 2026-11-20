@@ -3,10 +3,6 @@ import Svg, { Defs, LinearGradient, Path, Stop } from "react-native-svg"
 
 import { useUnistyles } from "react-native-unistyles"
 
-// Traço do kit da marca (01-logo/svg), com o transform do arquivo já aplicado aos
-// números do caminho — o que está aqui é o mesmo desenho, sem nada em tempo de
-// execução. O letreiro é contorno, não fonte: não escreva "Movfit" em Inter para
-// simular a marca.
 const SHAPES = {
   symbol: {
     viewBox: "0 0 486.41 355.52",
@@ -26,13 +22,9 @@ const SHAPES = {
 } as const
 
 type Props = {
-  /** `symbol` é só o símbolo; `word` é só o letreiro; `horizontal` é o conjunto símbolo + letreiro. */
   variant?: keyof typeof SHAPES
-  /** Altura em pixels; a largura acompanha a proporção do desenho. */
   height?: number
-  /** Cor chapada. Ignorada quando `gradient` é passado. */
   color?: string
-  /** Par de cores do degradê da marca (`gradients.brand`). */
   gradient?: readonly [string, string]
 }
 
