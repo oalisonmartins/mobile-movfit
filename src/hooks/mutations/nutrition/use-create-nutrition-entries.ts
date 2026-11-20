@@ -34,6 +34,7 @@ export const useCreateNutritionEntries = () => {
         throw toApiError(err)
       }
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: keys.nutritions.all() }),
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: keys.nutritions.all() }),
   })
 }

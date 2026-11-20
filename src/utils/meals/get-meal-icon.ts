@@ -1,5 +1,11 @@
 import { secondsToHours } from "date-fns"
-import { Coffee, Cookie, type LucideIcon, Sandwich, Utensils } from "lucide-react-native"
+import {
+  Coffee,
+  Cookie,
+  type LucideIcon,
+  Sandwich,
+  Utensils,
+} from "lucide-react-native"
 
 export const getMealIcon = (scheduledTimeInSeconds: number): LucideIcon => {
   const hour = secondsToHours(scheduledTimeInSeconds)

@@ -19,7 +19,10 @@ export const useUpdateDiet = () => {
   return useMutation({
     mutationFn: async ({ dietId, diet }: UpdateDietInput) => {
       try {
-        const { data } = await protectedApi.put<ApiResponse>(`/diets/me/${dietId}`, diet)
+        const { data } = await protectedApi.put<ApiResponse>(
+          `/diets/me/${dietId}`,
+          diet,
+        )
 
         return parseDiet(data.diet)
       } catch (error) {

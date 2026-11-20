@@ -17,8 +17,12 @@ export const useDeleteWorkoutSetType = () => {
       }
     },
     onSuccess: workoutSetTypeId => {
-      queryClient.setQueryData<WorkoutSetType[]>(keys.workouts.setTypes(), currentSetTypes =>
-        currentSetTypes?.filter(workoutSetType => workoutSetType.id !== workoutSetTypeId),
+      queryClient.setQueryData<WorkoutSetType[]>(
+        keys.workouts.setTypes(),
+        currentSetTypes =>
+          currentSetTypes?.filter(
+            workoutSetType => workoutSetType.id !== workoutSetTypeId,
+          ),
       )
       queryClient.invalidateQueries({ queryKey: keys.workouts.plan() })
     },

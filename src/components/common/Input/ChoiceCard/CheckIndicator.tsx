@@ -25,7 +25,9 @@ export const CheckIndicator = ({ selected }: Props) => {
         },
       ]}
     >
-      {selected ? <Check size={sizes.icon.xs} color={choice.checkIcon} strokeWidth={3} /> : null}
+      {selected ? (
+        <Check size={sizes.icon.xs} color={choice.checkIcon} strokeWidth={3} />
+      ) : null}
     </View>
   )
 }

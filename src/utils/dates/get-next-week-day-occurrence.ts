@@ -14,7 +14,10 @@ export const getNextWeekDayOccurrence = ({
   from = nowInTimezone(),
 }: GetNextWeekDayOccurrenceInput) => {
   const isoWeekDay = WEEK_DAYS.indexOf(weekDay) + 1
-  const occurrence = addSeconds(setISODay(startOfDay(from), isoWeekDay), timeInSeconds)
+  const occurrence = addSeconds(
+    setISODay(startOfDay(from), isoWeekDay),
+    timeInSeconds,
+  )
 
   return isAfter(occurrence, from) ? occurrence : addWeeks(occurrence, 1)
 }

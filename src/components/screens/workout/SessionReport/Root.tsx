@@ -14,7 +14,9 @@ export const Root = ({ session, children }: Props) => {
   const setTypeOptions = useSetTypeOptions()
 
   return (
-    <SessionReportContext.Provider value={{ session, sessions, setTypeOptions }}>
+    <SessionReportContext.Provider
+      value={{ session, sessions, setTypeOptions }}
+    >
       {children}
     </SessionReportContext.Provider>
   )

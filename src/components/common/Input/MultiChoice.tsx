@@ -10,10 +10,16 @@ type Props<T extends string> = {
   max?: number
 }
 
-export const MultiChoice = <T extends string>({ options, value, onChange, max }: Props<T>) => {
+export const MultiChoice = <T extends string>({
+  options,
+  value,
+  onChange,
+  max,
+}: Props<T>) => {
   // Ao atingir o limite, a escolha mais antiga dá lugar à nova.
   const toggle = (item: T) => {
-    if (value.includes(item)) return onChange(value.filter(selected => selected !== item))
+    if (value.includes(item))
+      return onChange(value.filter(selected => selected !== item))
     if (!max || value.length < max) return onChange([...value, item])
     return onChange([...value.slice(1), item])
   }

@@ -27,9 +27,9 @@ export const useCreateWorkoutSetType = () => {
       }
     },
     onSuccess: workoutSetType =>
-      queryClient.setQueryData<WorkoutSetType[]>(keys.workouts.setTypes(), currentSetTypes => [
-        ...(currentSetTypes ?? []),
-        workoutSetType,
-      ]),
+      queryClient.setQueryData<WorkoutSetType[]>(
+        keys.workouts.setTypes(),
+        currentSetTypes => [...(currentSetTypes ?? []), workoutSetType],
+      ),
   })
 }

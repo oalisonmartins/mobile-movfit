@@ -11,7 +11,9 @@ export const Progress = () => {
   const { session, exerciseIndex } = useWorkoutSession()
 
   const sets = session.exercises.flatMap(exercise => exercise.sets)
-  const completedSetsCount = sets.filter(workoutSet => workoutSet.completedAt !== null).length
+  const completedSetsCount = sets.filter(
+    workoutSet => workoutSet.completedAt !== null,
+  ).length
 
   return (
     <View style={{ gap: spacing[1.5] }}>

@@ -14,7 +14,14 @@ type Props = {
   onRemove: () => void
 }
 
-export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemove }: Props) => {
+export const SetRow = ({
+  typeId,
+  label,
+  typeLabel,
+  canRemove,
+  onEditType,
+  onRemove,
+}: Props) => {
   const {
     theme: { colors, radii, spacing, sizes },
   } = useUnistyles()
@@ -25,7 +32,11 @@ export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemo
         onPress={onEditType}
         disabled={!onEditType}
         accessibilityRole={onEditType ? "button" : "text"}
-        accessibilityLabel={onEditType ? `Série ${label}, tipo ${typeLabel}. Alterar tipo` : `Série ${label}`}
+        accessibilityLabel={
+          onEditType
+            ? `Série ${label}, tipo ${typeLabel}. Alterar tipo`
+            : `Série ${label}`
+        }
         style={({ pressed }) => [
           styles.row,
           styles.flex,
@@ -34,17 +45,26 @@ export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemo
             minHeight: sizes.minTouch,
             paddingHorizontal: spacing[2],
             borderRadius: radii.control,
-            backgroundColor: pressed && onEditType ? colors.panel.link.pressed : colors.input.backgroundSubtle,
+            backgroundColor:
+              pressed && onEditType
+                ? colors.panel.link.pressed
+                : colors.input.backgroundSubtle,
           },
         ]}
       >
-        <Text variant="bodyStrong" color={getSetTypeColor(colors, typeId)} style={styles.code}>
+        <Text
+          variant="bodyStrong"
+          color={getSetTypeColor(colors, typeId)}
+          style={styles.code}
+        >
           {label}
         </Text>
         <Text variant="body" numberOfLines={1} style={styles.flex}>
           {typeLabel}
         </Text>
-        {onEditType ? <ChevronDown size={sizes.icon.sm} color={colors.text.muted} /> : null}
+        {onEditType ? (
+          <ChevronDown size={sizes.icon.sm} color={colors.text.muted} />
+        ) : null}
       </Pressable>
 
       {canRemove ? (
@@ -57,7 +77,9 @@ export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemo
             styles.action,
             {
               borderRadius: radii.full,
-              backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+              backgroundColor: pressed
+                ? colors.panel.link.pressed
+                : "transparent",
             },
           ]}
         >

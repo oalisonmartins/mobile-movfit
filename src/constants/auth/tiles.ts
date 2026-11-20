@@ -1,4 +1,10 @@
-import { Dumbbell, GlassWater, type LucideIcon, Salad, Scale } from "lucide-react-native"
+import {
+  Dumbbell,
+  GlassWater,
+  type LucideIcon,
+  Salad,
+  Scale,
+} from "lucide-react-native"
 import type { ToneName } from "../theme"
 
 export interface AuthTile {
@@ -18,7 +24,13 @@ export interface AuthTilePlacement {
 }
 
 export const AUTH_TILES: AuthTile[] = [
-  { key: "workout", icon: Dumbbell, tone: "brand", label: "Treino", isFeatured: true },
+  {
+    key: "workout",
+    icon: Dumbbell,
+    tone: "brand",
+    label: "Treino",
+    isFeatured: true,
+  },
   { key: "diet", icon: Salad, tone: "success", label: "Dieta" },
   { key: "water", icon: GlassWater, tone: "info", label: "Água" },
   { key: "weight", icon: Scale, tone: "pink", label: "Peso" },

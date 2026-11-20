@@ -6,7 +6,10 @@ const MIN_PLAN_NAME_LENGTH = 3
 const MIN_EXERCISE_NAME_LENGTH = 2
 
 const getExerciseError = (exercise: ExerciseDraft) => {
-  if (exercise.name.trim().length < MIN_EXERCISE_NAME_LENGTH || countWorkingSets(exercise.setTypeIds) < 1) {
+  if (
+    exercise.name.trim().length < MIN_EXERCISE_NAME_LENGTH ||
+    countWorkingSets(exercise.setTypeIds) < 1
+  ) {
     return "inclua ao menos 1 série válida"
   }
 
@@ -24,11 +27,17 @@ interface ValidateWorkoutPlanDraftParams {
   maxMinutes: number
 }
 
-export const validateWorkoutPlanDraft = ({ name, days, maxDays, maxMinutes }: ValidateWorkoutPlanDraftParams) => {
+export const validateWorkoutPlanDraft = ({
+  name,
+  days,
+  maxDays,
+  maxMinutes,
+}: ValidateWorkoutPlanDraftParams) => {
   const errors: Record<string, string> = {}
   const trainingDays = days.filter(day => !day.isRest)
 
-  if (name.trim().length < MIN_PLAN_NAME_LENGTH) errors.name = "Dê um nome ao plano"
+  if (name.trim().length < MIN_PLAN_NAME_LENGTH)
+    errors.name = "Dê um nome ao plano"
   if (!trainingDays.length) errors.days = "Marque ao menos um dia de treino"
   if (trainingDays.length > maxDays) {
     errors.days = `Sua preferência permite até ${maxDays} dias de treino por semana (${trainingDays.length} marcados)`
@@ -44,15 +53,18 @@ export const validateWorkoutPlanDraft = ({ name, days, maxDays, maxMinutes }: Va
     else if (maxMinutes && minutes > maxMinutes)
       errors[`${dayIndex}.minutes`] = `Máximo de ${maxMinutes} min por sessão`
     if (!day.exercises.length) {
-      errors[`${dayIndex}.exercises`] = "Adicione ao menos um exercício ou marque como descanso"
+      errors[`${dayIndex}.exercises`] =
+        "Adicione ao menos um exercício ou marque como descanso"
     }
 
     day.exercises.forEach((exercise, exerciseIndex) => {
       const exerciseError = getExerciseError(exercise)
 
       if (exerciseError) {
-        errors[`${dayIndex}.exercises`] = `${exercise.name || `Exercício ${exerciseIndex + 1}`}: ${exerciseError}`
-        errors[`${dayIndex}.${exercise.key}`] = `${exerciseError.charAt(0).toUpperCase()}${exerciseError.slice(1)}`
+        errors[`${dayIndex}.exercises`] =
+          `${exercise.name || `Exercício ${exerciseIndex + 1}`}: ${exerciseError}`
+        errors[`${dayIndex}.${exercise.key}`] =
+          `${exerciseError.charAt(0).toUpperCase()}${exerciseError.slice(1)}`
       }
     })
   })

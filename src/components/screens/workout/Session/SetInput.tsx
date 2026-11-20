@@ -19,12 +19,15 @@ const parseValue = (text: string, isDecimal: boolean) => {
 
   if (normalizedText === "") return null
 
-  const parsedValue = isDecimal ? Number(normalizedText) : Number.parseInt(normalizedText, 10)
+  const parsedValue = isDecimal
+    ? Number(normalizedText)
+    : Number.parseInt(normalizedText, 10)
 
   return Number.isFinite(parsedValue) && parsedValue >= 0 ? parsedValue : null
 }
 
-const formatValue = (value: number | null) => (value === null ? "" : String(value).replace(".", ","))
+const formatValue = (value: number | null) =>
+  value === null ? "" : String(value).replace(".", ",")
 
 export const SetInput = ({
   value,
@@ -42,7 +45,11 @@ export const SetInput = ({
   const input = colors.input
 
   useEffect(() => {
-    setText(currentText => (parseValue(currentText, isDecimal) === value ? currentText : formatValue(value)))
+    setText(currentText =>
+      parseValue(currentText, isDecimal) === value
+        ? currentText
+        : formatValue(value),
+    )
   }, [value, isDecimal])
 
   const changeText = (nextText: string) => {
@@ -72,7 +79,11 @@ export const SetInput = ({
           color: input.text,
           borderRadius: radii.control,
           borderWidth: isFocused ? 1.5 : 1,
-          borderColor: isFocused ? input.borderFocus : isDisabled ? "transparent" : input.border,
+          borderColor: isFocused
+            ? input.borderFocus
+            : isDisabled
+              ? "transparent"
+              : input.border,
           backgroundColor: isDisabled ? "transparent" : input.backgroundSubtle,
         },
       ]}

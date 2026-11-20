@@ -1,4 +1,11 @@
-import { ArrowDownRight, ArrowUpRight, Check, Flag, type LucideIcon, Minus } from "lucide-react-native"
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Check,
+  Flag,
+  type LucideIcon,
+  Minus,
+} from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
@@ -45,14 +52,22 @@ export const ExerciseList = ({ onFinish }: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
-  const { session, exerciseIndex, isExerciseListOpen, closeExerciseList, setTypeOptions } = useWorkoutSession()
+  const {
+    session,
+    exerciseIndex,
+    isExerciseListOpen,
+    closeExerciseList,
+    setTypeOptions,
+  } = useWorkoutSession()
   const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
   const goToExercise = useWorkoutSessionStore(state => state.goToExercise)
   const moveExercise = useWorkoutSessionStore(state => state.moveExercise)
 
   const exerciseColors = colors.workout.exercise
-  const workingTypeIds = setTypeOptions.filter(option => option.category === "working").map(option => option.id)
+  const workingTypeIds = setTypeOptions
+    .filter(option => option.category === "working")
+    .map(option => option.id)
   const trendColors: Record<PerformanceTrend, string> = {
     up: colors.tones.success.ink,
     same: colors.text.muted,
@@ -60,11 +75,18 @@ export const ExerciseList = ({ onFinish }: Props) => {
   }
 
   const getOverview = (exercise: WorkoutSessionExercise): ExerciseOverview => {
-    const previousSets = findRecentExercisePerformances({ sessions, exercise, limit: 1 }).at(0)?.sets ?? []
-    const previousWorkingSets = previousSets.filter(workoutSet => workingTypeIds.includes(workoutSet.typeId))
-    const comparableSets = previousWorkingSets.length > 0 ? previousWorkingSets : previousSets
+    const previousSets =
+      findRecentExercisePerformances({ sessions, exercise, limit: 1 }).at(0)
+        ?.sets ?? []
+    const previousWorkingSets = previousSets.filter(workoutSet =>
+      workingTypeIds.includes(workoutSet.typeId),
+    )
+    const comparableSets =
+      previousWorkingSets.length > 0 ? previousWorkingSets : previousSets
     const completedWorkingSets = exercise.sets.filter(
-      workoutSet => workoutSet.completedAt !== null && workingTypeIds.includes(workoutSet.typeId),
+      workoutSet =>
+        workoutSet.completedAt !== null &&
+        workingTypeIds.includes(workoutSet.typeId),
     )
 
     return {
@@ -75,7 +97,11 @@ export const ExerciseList = ({ onFinish }: Props) => {
       }),
       lastSummary:
         comparableSets.length > 0
-          ? formatWorkingSetsSummary({ sets: comparableSets, isBodyweight: exercise.isBodyweight, unitSystem })
+          ? formatWorkingSetsSummary({
+              sets: comparableSets,
+              isBodyweight: exercise.isBodyweight,
+              unitSystem,
+            })
           : undefined,
     }
   }
@@ -88,7 +114,8 @@ export const ExerciseList = ({ onFinish }: Props) => {
     },
     { up: 0, same: 0, down: 0 },
   )
-  const hasComparisons = trendCounts.up + trendCounts.same + trendCounts.down > 0
+  const hasComparisons =
+    trendCounts.up + trendCounts.same + trendCounts.down > 0
   const description = hasComparisons
     ? `Em relação à última vez: ${trendCounts.up} acima · ${trendCounts.same} ${trendCounts.same === 1 ? "igual" : "iguais"} · ${trendCounts.down} abaixo`
     : "Toque para ir até um exercício ou arraste para mudar a ordem"
@@ -102,11 +129,20 @@ export const ExerciseList = ({ onFinish }: Props) => {
     >
       <SortableList.Root onReorder={(from, to) => moveExercise({ from, to })}>
         {session.exercises.map((exercise, index) => {
-          const completedSetsCount = exercise.sets.filter(workoutSet => workoutSet.completedAt !== null).length
-          const isDone = exercise.sets.length > 0 && completedSetsCount === exercise.sets.length
+          const completedSetsCount = exercise.sets.filter(
+            workoutSet => workoutSet.completedAt !== null,
+          ).length
+          const isDone =
+            exercise.sets.length > 0 &&
+            completedSetsCount === exercise.sets.length
           const isCurrent = index === exerciseIndex
-          const { comparison, lastSummary } = overviews[index] ?? { comparison: undefined, lastSummary: undefined }
-          const TrendIcon = comparison ? TREND_ICONS[comparison.trend] : undefined
+          const { comparison, lastSummary } = overviews[index] ?? {
+            comparison: undefined,
+            lastSummary: undefined,
+          }
+          const TrendIcon = comparison
+            ? TREND_ICONS[comparison.trend]
+            : undefined
           const meta = [
             `${completedSetsCount}/${exercise.sets.length} séries`,
             isCurrent ? "agora" : null,
@@ -130,7 +166,9 @@ export const ExerciseList = ({ onFinish }: Props) => {
                   },
                 ]}
               >
-                <SortableList.Handle accessibilityLabel={`Reordenar ${exercise.name}`} />
+                <SortableList.Handle
+                  accessibilityLabel={`Reordenar ${exercise.name}`}
+                />
                 <Pressable
                   onPress={() => {
                     goToExercise(index)
@@ -139,7 +177,9 @@ export const ExerciseList = ({ onFinish }: Props) => {
                   accessibilityRole="button"
                   accessibilityState={{ selected: isCurrent }}
                   accessibilityLabel={`${exercise.name}, ${completedSetsCount} de ${exercise.sets.length} séries concluídas${
-                    comparison ? `, ${comparison.label}, ${TREND_LABELS[comparison.trend]}` : ""
+                    comparison
+                      ? `, ${comparison.label}, ${TREND_LABELS[comparison.trend]}`
+                      : ""
                   }`}
                   style={({ pressed }) => [
                     styles.row,
@@ -161,28 +201,52 @@ export const ExerciseList = ({ onFinish }: Props) => {
                     ]}
                   >
                     {isDone ? (
-                      <Check size={sizes.icon.sm} color={colors.workout.run.setDone.check} strokeWidth={3} />
+                      <Check
+                        size={sizes.icon.sm}
+                        color={colors.workout.run.setDone.check}
+                        strokeWidth={3}
+                      />
                     ) : (
                       <Text
                         variant="label"
-                        color={isCurrent ? colors.workout.day.selectedText : exerciseColors.indexText}
+                        color={
+                          isCurrent
+                            ? colors.workout.day.selectedText
+                            : exerciseColors.indexText
+                        }
                       >
                         {index + 1}
                       </Text>
                     )}
                   </View>
                   <View style={styles.texts}>
-                    <Text variant="bodyStrong" color={exerciseColors.name} numberOfLines={1}>
+                    <Text
+                      variant="bodyStrong"
+                      color={exerciseColors.name}
+                      numberOfLines={1}
+                    >
                       {exercise.name}
                     </Text>
-                    <Text variant="caption" color={exerciseColors.meta} numberOfLines={1}>
+                    <Text
+                      variant="caption"
+                      color={exerciseColors.meta}
+                      numberOfLines={1}
+                    >
                       {meta}
                     </Text>
                   </View>
                   {comparison && TrendIcon ? (
                     <View style={[styles.row, { gap: spacing[0.5] }]}>
-                      <TrendIcon size={sizes.icon.xs} color={trendColors[comparison.trend]} strokeWidth={2.6} />
-                      <Text variant="label" color={trendColors[comparison.trend]} style={styles.tabular}>
+                      <TrendIcon
+                        size={sizes.icon.xs}
+                        color={trendColors[comparison.trend]}
+                        strokeWidth={2.6}
+                      />
+                      <Text
+                        variant="label"
+                        color={trendColors[comparison.trend]}
+                        style={styles.tabular}
+                      >
                         {comparison.label}
                       </Text>
                     </View>

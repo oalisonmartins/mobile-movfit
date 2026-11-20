@@ -32,12 +32,22 @@ export const PageHeader = ({ eyebrow, title, subtitle, actions }: Props) => {
           {title}
         </Text>
         {subtitle ? (
-          <Text variant="body" color={h.subtitle} style={{ marginTop: spacing[1.5] }}>
+          <Text
+            variant="body"
+            color={h.subtitle}
+            style={{ marginTop: spacing[1.5] }}
+          >
             {subtitle}
           </Text>
         ) : null}
       </View>
-      {actions ? <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2.5] }}>{actions}</View> : null}
+      {actions ? (
+        <View
+          style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[2.5] }}
+        >
+          {actions}
+        </View>
+      ) : null}
     </View>
   )
 }

@@ -33,10 +33,15 @@ export const useRestCountdown = () => {
     return null
   }
 
-  const remainingSeconds = Math.ceil((restTimer.endsAt - now) / MILLISECONDS_IN_SECOND)
+  const remainingSeconds = Math.ceil(
+    (restTimer.endsAt - now) / MILLISECONDS_IN_SECOND,
+  )
 
   return {
     remainingSeconds,
-    progress: restTimer.durationInSeconds > 0 ? remainingSeconds / restTimer.durationInSeconds : 0,
+    progress:
+      restTimer.durationInSeconds > 0
+        ? remainingSeconds / restTimer.durationInSeconds
+        : 0,
   }
 }

@@ -19,7 +19,10 @@ type Props = {
   onToggleTraining: (isTraining: boolean) => void
   onMoveExercise: (from: number, to: number) => void
   onToggleExpanded: (exerciseKey: string) => void
-  onChangeExercise: (exerciseIndex: number, patch: Partial<ExerciseDraft>) => void
+  onChangeExercise: (
+    exerciseIndex: number,
+    patch: Partial<ExerciseDraft>,
+  ) => void
   onRemoveExercise: (exerciseIndex: number) => void
   onEditSetType?: (exerciseIndex: number, setIndex: number) => void
   onAddExercise: () => void
@@ -43,10 +46,18 @@ export const DayPanel = ({
 
   return (
     <Panel.Root>
-      <PlanBuilder.DayHeader weekDay={day.weekDay} isRest={day.isRest} onToggleTraining={onToggleTraining} />
+      <PlanBuilder.DayHeader
+        weekDay={day.weekDay}
+        isRest={day.isRest}
+        onToggleTraining={onToggleTraining}
+      />
 
       {day.isRest ? (
-        <EmptyState variant="inline" icon={Moon} title="Dia de descanso. Ative o treino para montar os exercícios." />
+        <EmptyState
+          variant="inline"
+          icon={Moon}
+          title="Dia de descanso. Ative o treino para montar os exercícios."
+        />
       ) : (
         <>
           <View style={styles.dayFields}>
@@ -85,7 +96,11 @@ export const DayPanel = ({
                   onToggleExpanded={() => onToggleExpanded(exercise.key)}
                   onChange={patch => onChangeExercise(exerciseIndex, patch)}
                   onRemove={() => onRemoveExercise(exerciseIndex)}
-                  onEditSetType={onEditSetType ? setIndex => onEditSetType(exerciseIndex, setIndex) : undefined}
+                  onEditSetType={
+                    onEditSetType
+                      ? setIndex => onEditSetType(exerciseIndex, setIndex)
+                      : undefined
+                  }
                 />
               </SortableList.Item>
             ))}

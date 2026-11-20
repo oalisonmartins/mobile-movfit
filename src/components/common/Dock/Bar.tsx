@@ -13,7 +13,10 @@ export const Bar = ({ children }: Props) => {
   } = useUnistyles()
 
   return (
-    <Surface accessibilityRole="tablist" style={[styles.container, { padding: sizes.dock.padding }]}>
+    <Surface
+      accessibilityRole="tablist"
+      style={[styles.container, { padding: sizes.dock.padding }]}
+    >
       {children}
     </Surface>
   )

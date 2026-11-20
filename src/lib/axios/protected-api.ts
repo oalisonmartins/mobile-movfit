@@ -17,7 +17,12 @@ protectedApi.interceptors.request.use(reqConfig => {
   const accessToken = useSession.getState().tokens?.accessToken
 
   if (!accessToken) {
-    throw new ApiError("Usuário não autenticado", 401, "UNAUTHENTICATED", "UNAUTHORIZED")
+    throw new ApiError(
+      "Usuário não autenticado",
+      401,
+      "UNAUTHENTICATED",
+      "UNAUTHORIZED",
+    )
   }
 
   reqConfig.headers.Authorization = `Bearer ${accessToken}`

@@ -16,7 +16,11 @@ import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Button } from "@/components/common/Button"
 import { ExerciseListItem } from "@/components/common/ExerciseListItem"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { ListRow, PageHeader, Screen } from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
 import { SessionHistoryItem } from "@/components/common/SessionHistoryItem"
@@ -65,15 +69,26 @@ export const WorkoutScreen = () => {
 
   if (plan.isError || planDays.isError) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
-        <ErrorState message={(plan.error ?? planDays.error)?.message} onRetry={refetch} />
+      <Screen
+        header={<AppTopbar />}
+        onRefresh={refetch}
+        refreshing={refreshing}
+      >
+        <ErrorState
+          message={(plan.error ?? planDays.error)?.message}
+          onRetry={refetch}
+        />
       </Screen>
     )
   }
 
   if (!plan.data) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
+      <Screen
+        header={<AppTopbar />}
+        onRefresh={refetch}
+        refreshing={refreshing}
+      >
         <PageHeader title="Treino" />
         <EmptyState
           icon={Dumbbell}
@@ -101,14 +116,22 @@ export const WorkoutScreen = () => {
   const selectedDay = findWorkoutDay(activePlanDays, selected)
   const isTraining = !!selectedDay && !selectedDay.isRest
   const isSelectedToday = selected === today
-  const trainingDaysCount = activePlanDays.filter(workoutDay => !workoutDay.isRest).length
+  const trainingDaysCount = activePlanDays.filter(
+    workoutDay => !workoutDay.isRest,
+  ).length
 
-  const activeSets = activeSession?.exercises.flatMap(exercise => exercise.sets) ?? []
+  const activeSets =
+    activeSession?.exercises.flatMap(exercise => exercise.sets) ?? []
   const activeTotalSets = activeSets.length
-  const activeCompletedSets = activeSets.filter(workoutSet => workoutSet.completedAt !== null).length
+  const activeCompletedSets = activeSets.filter(
+    workoutSet => workoutSet.completedAt !== null,
+  ).length
 
   const startWorkout = (workoutDayId: string) =>
-    router.navigate({ pathname: "/workout/execute", params: { day: workoutDayId } })
+    router.navigate({
+      pathname: "/workout/execute",
+      params: { day: workoutDayId },
+    })
 
   return (
     <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={refreshing}>
@@ -188,7 +211,11 @@ export const WorkoutScreen = () => {
             </View>
             {activeSession ? null : (
               <Button
-                label={isSelectedToday ? "Iniciar treino de hoje" : "Iniciar este treino"}
+                label={
+                  isSelectedToday
+                    ? "Iniciar treino de hoje"
+                    : "Iniciar este treino"
+                }
                 icon={Play}
                 variant={isSelectedToday ? "primary" : "outline"}
                 fullWidth
@@ -197,7 +224,11 @@ export const WorkoutScreen = () => {
             )}
           </>
         ) : (
-          <EmptyState variant="inline" icon={Moon} title="Seu corpo também treina quando recupera." />
+          <EmptyState
+            variant="inline"
+            icon={Moon}
+            title="Seu corpo também treina quando recupera."
+          />
         )}
       </Panel.Root>
 
@@ -216,12 +247,22 @@ export const WorkoutScreen = () => {
           }
         />
         {history.length === 0 ? (
-          <EmptyState variant="inline" icon={History} title="Seus treinos concluídos vão aparecer aqui" />
+          <EmptyState
+            variant="inline"
+            icon={History}
+            title="Seus treinos concluídos vão aparecer aqui"
+          />
         ) : (
           <View>
-            {history.slice(0, HISTORY_PREVIEW_LIMIT).map((session, sessionIndex) => (
-              <SessionHistoryItem key={session.id} session={session} isFirst={sessionIndex === 0} />
-            ))}
+            {history
+              .slice(0, HISTORY_PREVIEW_LIMIT)
+              .map((session, sessionIndex) => (
+                <SessionHistoryItem
+                  key={session.id}
+                  session={session}
+                  isFirst={sessionIndex === 0}
+                />
+              ))}
           </View>
         )}
       </Panel.Root>
@@ -239,7 +280,11 @@ export const WorkoutScreen = () => {
             label="Meus planos de treino"
             onPress={() => router.navigate("/workout/plans")}
           />
-          <ListRow icon={Plus} label="Gerar novo plano" onPress={() => router.navigate("/workout/new")} />
+          <ListRow
+            icon={Plus}
+            label="Gerar novo plano"
+            onPress={() => router.navigate("/workout/new")}
+          />
           <ListRow
             icon={SlidersHorizontal}
             label="Ajustar preferências de treino"

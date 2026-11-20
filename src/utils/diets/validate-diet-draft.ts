@@ -11,14 +11,20 @@ export const validateDietDraft = (meals: MealDraft[]) => {
   if (!meals.length) errors.meals = "Adicione ao menos uma refeição"
 
   for (const meal of meals) {
-    if (meal.name.trim().length < MIN_MEAL_NAME_LENGTH) errors[`${meal.key}.name`] = "Nome com ao menos 3 caracteres"
-    if (!isValidClock(meal.time)) errors[`${meal.key}.time`] = "Horário inválido"
-    else if (times.indexOf(meal.time) !== times.lastIndexOf(meal.time)) errors[`${meal.key}.time`] = "Horário repetido"
+    if (meal.name.trim().length < MIN_MEAL_NAME_LENGTH)
+      errors[`${meal.key}.name`] = "Nome com ao menos 3 caracteres"
+    if (!isValidClock(meal.time))
+      errors[`${meal.key}.time`] = "Horário inválido"
+    else if (times.indexOf(meal.time) !== times.lastIndexOf(meal.time))
+      errors[`${meal.key}.time`] = "Horário repetido"
     if (!meal.foods.length && !meal.recipes.length) {
-      errors[`${meal.key}.foods`] = "Adicione ao menos um alimento ou uma receita"
+      errors[`${meal.key}.foods`] =
+        "Adicione ao menos um alimento ou uma receita"
     }
 
-    const recipeNames = meal.recipes.map(recipe => recipe.name.trim().toLocaleLowerCase())
+    const recipeNames = meal.recipes.map(recipe =>
+      recipe.name.trim().toLocaleLowerCase(),
+    )
 
     for (const recipe of meal.recipes) {
       if (recipe.recipeId) continue
@@ -32,7 +38,8 @@ export const validateDietDraft = (meals: MealDraft[]) => {
         errors[`${recipe.key}.name`] = "Receita repetida nesta refeição"
       }
 
-      if (!recipe.ingredients.length) errors[`${recipe.key}.ingredients`] = "Adicione ao menos um ingrediente"
+      if (!recipe.ingredients.length)
+        errors[`${recipe.key}.ingredients`] = "Adicione ao menos um ingrediente"
     }
   }
 

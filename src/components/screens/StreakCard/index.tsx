@@ -18,7 +18,9 @@ export const StreakCard = ({ streak }: Props) => {
 
   return (
     <Panel.Root>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
+      <View
+        style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}
+      >
         <View
           style={{
             width: sizes.iconBox.md,
@@ -33,10 +35,14 @@ export const StreakCard = ({ streak }: Props) => {
         </View>
         <View style={{ flex: 1 }}>
           <Text variant="panelTitle" color={streakColors.title}>
-            {days === 0 ? "Comece sua sequência" : `${days} ${days === 1 ? "dia seguido" : "dias seguidos"}`}
+            {days === 0
+              ? "Comece sua sequência"
+              : `${days} ${days === 1 ? "dia seguido" : "dias seguidos"}`}
           </Text>
           <Text variant="sm" color={streakColors.text}>
-            {days === 0 ? "Conclua um treino para começar." : "Não quebre a corrente."}
+            {days === 0
+              ? "Conclua um treino para começar."
+              : "Não quebre a corrente."}
           </Text>
         </View>
       </View>

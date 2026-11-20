@@ -33,19 +33,33 @@ export const HydrationPanel = () => {
     <Panel.Root>
       <Panel.Header
         title="Hidratação"
-        action={<Panel.Link accessibilityLabel="Ver hidratação" onPress={() => router.navigate("/hydration")} />}
+        action={
+          <Panel.Link
+            accessibilityLabel="Ver hidratação"
+            onPress={() => router.navigate("/hydration")}
+          />
+        }
       />
 
       <View style={styles.container}>
         <RingChart
           progress={waterProgress}
-          color={target > 0 && remaining === 0 ? colors.palette.success : colors.progress.ring.water}
+          color={
+            target > 0 && remaining === 0
+              ? colors.palette.success
+              : colors.progress.ring.water
+          }
         >
           <Text variant="value">{formatPercent(waterProgress)}</Text>
         </RingChart>
 
         <View style={styles.goalBox}>
-          <Text variant="value" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}>
+          <Text
+            variant="value"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.85}
+          >
             {formatNumber(consumed, 1)}{" "}
             <Text variant="sm" tone="muted">
               / {formatVolume(target, unitSystem)}
@@ -53,7 +67,9 @@ export const HydrationPanel = () => {
           </Text>
 
           <Text variant="sm" tone={remaining > 0 ? "secondary" : "success"}>
-            {remaining > 0 ? `Faltam ${formatVolume(remaining, unitSystem)}` : "Meta do dia batida"}
+            {remaining > 0
+              ? `Faltam ${formatVolume(remaining, unitSystem)}`
+              : "Meta do dia batida"}
           </Text>
         </View>
       </View>

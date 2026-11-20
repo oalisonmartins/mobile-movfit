@@ -8,7 +8,11 @@ interface SearchExercisesMockInput {
   limit: number
 }
 
-export const searchExercisesMock = ({ term, muscle, limit }: SearchExercisesMockInput) => {
+export const searchExercisesMock = ({
+  term,
+  muscle,
+  limit,
+}: SearchExercisesMockInput) => {
   const normalizedTerm = normalizeText(term)
 
   return exercisesMock

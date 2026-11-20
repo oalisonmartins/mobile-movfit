@@ -10,7 +10,12 @@ type Props = {
   children: ReactNode
 }
 
-export const Section = ({ title, footer, variant = "list", children }: Props) => {
+export const Section = ({
+  title,
+  footer,
+  variant = "list",
+  children,
+}: Props) => {
   const {
     theme: { colors, radii, shadows, sizes, spacing },
   } = useUnistyles()
@@ -20,7 +25,12 @@ export const Section = ({ title, footer, variant = "list", children }: Props) =>
   return (
     <View style={{ gap: spacing[2] }}>
       {title ? (
-        <Text variant="overline" tone="muted" accessibilityRole="header" style={{ paddingHorizontal: spacing[1] }}>
+        <Text
+          variant="overline"
+          tone="muted"
+          accessibilityRole="header"
+          style={{ paddingHorizontal: spacing[1] }}
+        >
           {title}
         </Text>
       ) : null}
@@ -42,7 +52,11 @@ export const Section = ({ title, footer, variant = "list", children }: Props) =>
         {children}
       </View>
       {footer ? (
-        <Text variant="caption" tone="muted" style={{ paddingHorizontal: spacing[1] }}>
+        <Text
+          variant="caption"
+          tone="muted"
+          style={{ paddingHorizontal: spacing[1] }}
+        >
           {footer}
         </Text>
       ) : null}

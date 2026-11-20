@@ -61,7 +61,11 @@ export const RestBar = () => {
           onPress={() => extendRest(EXTRA_REST_IN_SECONDS)}
           accessibilityRole="button"
           accessibilityLabel={`Adicionar ${EXTRA_REST_IN_SECONDS} segundos`}
-          style={({ pressed }) => [styles.button, buttonStyle, { opacity: pressed ? motion.pressedOpacity : 1 }]}
+          style={({ pressed }) => [
+            styles.button,
+            buttonStyle,
+            { opacity: pressed ? motion.pressedOpacity : 1 },
+          ]}
         >
           <Text variant="label" color={restPanel.title}>
             +{EXTRA_REST_IN_SECONDS}s
@@ -71,7 +75,11 @@ export const RestBar = () => {
           onPress={finishRest}
           accessibilityRole="button"
           accessibilityLabel="Pular descanso"
-          style={({ pressed }) => [styles.button, buttonStyle, { opacity: pressed ? motion.pressedOpacity : 1 }]}
+          style={({ pressed }) => [
+            styles.button,
+            buttonStyle,
+            { opacity: pressed ? motion.pressedOpacity : 1 },
+          ]}
         >
           <Text variant="label" color={restPanel.title}>
             Pular

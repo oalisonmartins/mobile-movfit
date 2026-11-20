@@ -1,7 +1,10 @@
 import * as Haptics from "expo-haptics"
 import { useState } from "react"
 import { Pressable, StyleSheet } from "react-native"
-import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated"
+import Animated, {
+  interpolate,
+  useAnimatedStyle,
+} from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
 import { PRESS_TRANSITION } from "@/components/common/Dock/constants"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
@@ -33,8 +36,12 @@ export const Item = ({ item, index, count, isActive, onPress }: Props) => {
   const [isPressed, setIsPressed] = useState(false)
 
   const Icon = item.icon
-  const iconColor = isActive ? colors.dock.itemActive.icon : colors.dock.item.icon
-  const backgroundColor = isActive ? colors.dock.itemActive.background : colors.dock.item.background
+  const iconColor = isActive
+    ? colors.dock.itemActive.icon
+    : colors.dock.item.icon
+  const backgroundColor = isActive
+    ? colors.dock.itemActive.background
+    : colors.dock.item.background
   const scale = isPressed && !reduceMotion ? sizes.dock.pressedScale : 1
 
   const enterStart = (count - 1 - index) * STAGGER_STEP
@@ -48,7 +55,16 @@ export const Item = ({ item, index, count, isActive, onPress }: Props) => {
 
     return {
       opacity: interpolate(progress.get(), range, [0, 1], "clamp"),
-      transform: [{ translateY: interpolate(progress.get(), range, [ENTER_OFFSET, 0], "clamp") }],
+      transform: [
+        {
+          translateY: interpolate(
+            progress.get(),
+            range,
+            [ENTER_OFFSET, 0],
+            "clamp",
+          ),
+        },
+      ],
     }
   })
 
@@ -84,11 +100,19 @@ export const Item = ({ item, index, count, isActive, onPress }: Props) => {
         <Animated.View
           style={[
             styles.content,
-            { borderRadius: radii.full, backgroundColor, transform: [{ scale }] },
+            {
+              borderRadius: radii.full,
+              backgroundColor,
+              transform: [{ scale }],
+            },
             PRESS_TRANSITION,
           ]}
         >
-          <Icon size={sizes.dock.iconSize} color={iconColor} strokeWidth={isActive ? 2.4 : 2} />
+          <Icon
+            size={sizes.dock.iconSize}
+            color={iconColor}
+            strokeWidth={isActive ? 2.4 : 2}
+          />
         </Animated.View>
       </Pressable>
     </Animated.View>

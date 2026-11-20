@@ -23,7 +23,9 @@ export const useMoreSheet = () => {
   const context = use(MoreSheetContext)
 
   if (!context) {
-    throw new Error("Os componentes do MoreSheet devem ser usados dentro de <MoreSheet.Root>.")
+    throw new Error(
+      "Os componentes do MoreSheet devem ser usados dentro de <MoreSheet.Root>.",
+    )
   }
 
   return context

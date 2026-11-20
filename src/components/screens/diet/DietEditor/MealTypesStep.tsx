@@ -14,7 +14,14 @@ type Props = {
   onCreate: () => void
 }
 
-export const MealTypesStep = ({ mealsPerDay, options, selectedTypeIds, onToggle, onRemove, onCreate }: Props) => {
+export const MealTypesStep = ({
+  mealsPerDay,
+  options,
+  selectedTypeIds,
+  onToggle,
+  onRemove,
+  onCreate,
+}: Props) => {
   const styles = useDietEditorStyles()
 
   return (
@@ -24,7 +31,8 @@ export const MealTypesStep = ({ mealsPerDay, options, selectedTypeIds, onToggle,
           Quais refeições você faz?
         </Text>
         <Text variant="sm" tone="muted">
-          Sua preferência é de {mealsPerDay} refeições por dia. Você ajusta horários e alimentos no próximo passo.
+          Sua preferência é de {mealsPerDay} refeições por dia. Você ajusta
+          horários e alimentos no próximo passo.
         </Text>
       </View>
 

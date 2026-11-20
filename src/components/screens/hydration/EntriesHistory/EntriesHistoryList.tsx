@@ -21,10 +21,18 @@ export const EntriesHistoryList = ({ hydrationLogs, range }: Props) => {
   })
 
   return hydrationEntries.length === 0 ? (
-    <EmptyState variant="inline" icon={Droplet} title="Nenhum registro hoje. Comece com um copo d'água!" />
+    <EmptyState
+      variant="inline"
+      icon={Droplet}
+      title="Nenhum registro hoje. Comece com um copo d'água!"
+    />
   ) : (
     hydrationEntries.map((hydrationEntry, i) => (
-      <EntriesHistoryItem key={hydrationEntry.id} hydrationEntry={hydrationEntry} isFirst={i === 0} />
+      <EntriesHistoryItem
+        key={hydrationEntry.id}
+        hydrationEntry={hydrationEntry}
+        isFirst={i === 0}
+      />
     ))
   )
 }

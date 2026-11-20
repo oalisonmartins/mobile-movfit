@@ -13,7 +13,14 @@ type Props = {
   onPress: () => void
 }
 
-export const Day = ({ weekDay, dayOfMonth, accessibilityLabel, isSelected, isToday, onPress }: Props) => {
+export const Day = ({
+  weekDay,
+  dayOfMonth,
+  accessibilityLabel,
+  isSelected,
+  isToday,
+  onPress,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -34,13 +41,20 @@ export const Day = ({ weekDay, dayOfMonth, accessibilityLabel, isSelected, isTod
           minHeight: sizes.minTouch + spacing[5],
           borderRadius: radii.tile,
           borderWidth: 1,
-          borderColor: isSelected ? dayColors.selectedBackground : dayColors.border,
-          backgroundColor: isSelected ? dayColors.selectedBackground : dayColors.background,
+          borderColor: isSelected
+            ? dayColors.selectedBackground
+            : dayColors.border,
+          backgroundColor: isSelected
+            ? dayColors.selectedBackground
+            : dayColors.background,
           opacity: pressed ? 0.8 : 1,
         },
       ]}
     >
-      <Text variant="micro" color={isSelected ? dayColors.selectedMuted : dayColors.muted}>
+      <Text
+        variant="micro"
+        color={isSelected ? dayColors.selectedMuted : dayColors.muted}
+      >
         {weekDay}
       </Text>
       <Text variant="panelTitle" color={textColor}>
@@ -51,7 +65,11 @@ export const Day = ({ weekDay, dayOfMonth, accessibilityLabel, isSelected, isTod
           width: TODAY_DOT_SIZE,
           height: TODAY_DOT_SIZE,
           borderRadius: radii.full,
-          backgroundColor: isToday ? (isSelected ? dayColors.selectedText : dayColors.todayDot) : "transparent",
+          backgroundColor: isToday
+            ? isSelected
+              ? dayColors.selectedText
+              : dayColors.todayDot
+            : "transparent",
         }}
       />
     </Pressable>

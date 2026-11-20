@@ -14,12 +14,20 @@ interface BuildWorkoutPlanInputParams {
   workoutSetTypes: WorkoutSetType[]
 }
 
-const buildPlannedSets = (exercise: ExerciseDraft, mode: WorkoutPlanMode, workoutSetTypes: WorkoutSetType[]) => {
+const buildPlannedSets = (
+  exercise: ExerciseDraft,
+  mode: WorkoutPlanMode,
+  workoutSetTypes: WorkoutSetType[],
+) => {
   if (mode === "BASIC") {
     return { targetSets: exercise.setTypeIds.length }
   }
 
-  return { sets: exercise.setTypeIds.map(setTypeId => ({ typeId: toApiSetTypeId(setTypeId, workoutSetTypes) })) }
+  return {
+    sets: exercise.setTypeIds.map(setTypeId => ({
+      typeId: toApiSetTypeId(setTypeId, workoutSetTypes),
+    })),
+  }
 }
 
 export const buildWorkoutPlanInput = ({
@@ -35,14 +43,18 @@ export const buildWorkoutPlanInput = ({
       weekDay: day.weekDay,
       isRest: day.isRest,
       name: day.isRest ? "Descanso" : day.name.trim(),
-      estimatedDurationInSeconds: day.isRest ? 0 : minutesToSeconds(parseInteger(day.minutes)),
+      estimatedDurationInSeconds: day.isRest
+        ? 0
+        : minutesToSeconds(parseInteger(day.minutes)),
       exercises: day.isRest
         ? []
         : day.exercises.map((exercise, order) => ({
             name: exercise.name.trim(),
             order,
             isBodyweight: exercise.isBodyweight,
-            ...(exercise.primaryMuscle ? { primaryMuscle: exercise.primaryMuscle } : {}),
+            ...(exercise.primaryMuscle
+              ? { primaryMuscle: exercise.primaryMuscle }
+              : {}),
             ...buildPlannedSets(exercise, mode, workoutSetTypes),
             minReps: parseInteger(exercise.minReps),
             maxReps: parseInteger(exercise.maxReps),

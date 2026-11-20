@@ -48,7 +48,11 @@ export const Input = ({
           multiline && styles.containerMultiline,
           {
             borderWidth: isFocused ? 1.5 : 1,
-            borderColor: error ? input.borderError : isFocused ? input.borderFocus : input.border,
+            borderColor: error
+              ? input.borderError
+              : isFocused
+                ? input.borderFocus
+                : input.border,
             backgroundColor: subtle ? input.backgroundSubtle : input.background,
           },
         ]}
@@ -72,11 +76,21 @@ export const Input = ({
             setIsFocused(false)
             onBlur?.(event)
           }}
-          style={[styles.input, multiline && styles.inputMultiline, { color: input.text }, style]}
+          style={[
+            styles.input,
+            multiline && styles.inputMultiline,
+            { color: input.text },
+            style,
+          ]}
         />
 
         {unit && (
-          <Text variant="bodyStrong" color={input.unit} numberOfLines={1} style={styles.unit}>
+          <Text
+            variant="bodyStrong"
+            color={input.unit}
+            numberOfLines={1}
+            style={styles.unit}
+          >
             {unit}
           </Text>
         )}

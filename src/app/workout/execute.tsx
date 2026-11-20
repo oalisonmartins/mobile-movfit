@@ -8,7 +8,11 @@ import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { WorkoutSession } from "@/components/screens/workout/Session"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
@@ -32,7 +36,9 @@ export const WorkoutSessionScreen = () => {
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const session = useWorkoutSessionStore(state => state.session)
-  const currentExerciseIndex = useWorkoutSessionStore(state => state.currentExerciseIndex)
+  const currentExerciseIndex = useWorkoutSessionStore(
+    state => state.currentExerciseIndex,
+  )
   const startSession = useWorkoutSessionStore(state => state.start)
   const finishSession = useWorkoutSessionStore(state => state.finish)
   const discardSession = useWorkoutSessionStore(state => state.discard)
@@ -45,10 +51,22 @@ export const WorkoutSessionScreen = () => {
   const [isLeaving, setIsLeaving] = useState(false)
 
   const workoutDay = planDays.data?.find(item => item.id === dayId)
-  const canStart = !!plan.data && !!workoutDay && !workoutDay.isRest && workoutDay.exercises.length > 0
+  const canStart =
+    !!plan.data &&
+    !!workoutDay &&
+    !workoutDay.isRest &&
+    workoutDay.exercises.length > 0
 
   useEffect(() => {
-    if (isLeaving || !isHydrated || session || !plan.data || !workoutDay || !canStart) return
+    if (
+      isLeaving ||
+      !isHydrated ||
+      session ||
+      !plan.data ||
+      !workoutDay ||
+      !canStart
+    )
+      return
 
     startSession(
       createSessionFromDay({
@@ -59,9 +77,23 @@ export const WorkoutSessionScreen = () => {
       }),
     )
     askNotificationPermission()
-  }, [isLeaving, isHydrated, session, plan.data, workoutDay, canStart, startSession, workoutSetTypes.data, unitSystem])
+  }, [
+    isLeaving,
+    isHydrated,
+    session,
+    plan.data,
+    workoutDay,
+    canStart,
+    startSession,
+    workoutSetTypes.data,
+    unitSystem,
+  ])
 
-  if (isLeaving || !isHydrated || (!session && (plan.isLoading || planDays.isLoading || canStart))) {
+  if (
+    isLeaving ||
+    !isHydrated ||
+    (!session && (plan.isLoading || planDays.isLoading || canStart))
+  ) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title="Treino" onBack={() => router.back()} />
@@ -78,7 +110,10 @@ export const WorkoutSessionScreen = () => {
         <BackHeader title="Treino" onBack={() => router.back()} />
         <View style={{ padding: sizes.screen.paddingX }}>
           {plan.isError ? (
-            <ErrorState message={plan.error.message} onRetry={() => plan.refetch()} />
+            <ErrorState
+              message={plan.error.message}
+              onRetry={() => plan.refetch()}
+            />
           ) : (
             <EmptyState
               icon={Flag}
@@ -92,7 +127,9 @@ export const WorkoutSessionScreen = () => {
   }
 
   const sets = session.exercises.flatMap(exercise => exercise.sets)
-  const completedSetsCount = sets.filter(workoutSet => workoutSet.completedAt !== null).length
+  const completedSetsCount = sets.filter(
+    workoutSet => workoutSet.completedAt !== null,
+  ).length
   const pendingSetsCount = sets.length - completedSetsCount
 
   const finish = () => {
@@ -110,7 +147,10 @@ export const WorkoutSessionScreen = () => {
     if (!completedSession) return
 
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-    router.replace({ pathname: "/workout/session/[id]", params: { id: completedSession.id, isNew: "true" } })
+    router.replace({
+      pathname: "/workout/session/[id]",
+      params: { id: completedSession.id, isNew: "true" },
+    })
   }
 
   const requestFinish = () => {
@@ -122,7 +162,10 @@ export const WorkoutSessionScreen = () => {
     finish()
   }
 
-  const exercise = session.exercises[Math.min(currentExerciseIndex, session.exercises.length - 1)]
+  const exercise =
+    session.exercises[
+      Math.min(currentExerciseIndex, session.exercises.length - 1)
+    ]
 
   return (
     <WorkoutSession.Root session={session}>

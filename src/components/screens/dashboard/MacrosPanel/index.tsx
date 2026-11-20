@@ -18,7 +18,9 @@ export const MacrosPanel = () => {
     <Panel.Root>
       <Panel.Header
         title="Macros de hoje"
-        action={<Panel.Link accessibilityLabel="Ver dieta" onPress={goToDietScreen} />}
+        action={
+          <Panel.Link accessibilityLabel="Ver dieta" onPress={goToDietScreen} />
+        }
       />
       <MacroSummary progress={progress} />
     </Panel.Root>

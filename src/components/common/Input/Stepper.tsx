@@ -18,7 +18,15 @@ type Props = {
   label?: string
 }
 
-export const Stepper = ({ value, onChange, step = 10, min = 0, max = 10000, unit, label }: Props) => {
+export const Stepper = ({
+  value,
+  onChange,
+  step = 10,
+  min = 0,
+  max = 10000,
+  unit,
+  label,
+}: Props) => {
   const {
     theme: {
       colors: { input },
@@ -29,8 +37,17 @@ export const Stepper = ({ value, onChange, step = 10, min = 0, max = 10000, unit
 
   return (
     <Field label={label}>
-      <View style={[styles.container, { borderColor: input.border, backgroundColor: input.background }]}>
-        <StepperButton icon={Minus} accessibilityLabel="Diminuir" onPress={() => change(value - step)} />
+      <View
+        style={[
+          styles.container,
+          { borderColor: input.border, backgroundColor: input.background },
+        ]}
+      >
+        <StepperButton
+          icon={Minus}
+          accessibilityLabel="Diminuir"
+          onPress={() => change(value - step)}
+        />
 
         <View style={styles.value}>
           <TextInput
@@ -44,7 +61,11 @@ export const Stepper = ({ value, onChange, step = 10, min = 0, max = 10000, unit
           {unit ? <Text color={input.unit}>{unit}</Text> : null}
         </View>
 
-        <StepperButton icon={Plus} accessibilityLabel="Aumentar" onPress={() => change(value + step)} />
+        <StepperButton
+          icon={Plus}
+          accessibilityLabel="Aumentar"
+          onPress={() => change(value + step)}
+        />
       </View>
     </Field>
   )

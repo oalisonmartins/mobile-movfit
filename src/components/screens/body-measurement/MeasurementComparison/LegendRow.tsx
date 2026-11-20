@@ -11,7 +11,10 @@ import type { MeasurementComparisonSeries } from "./types"
 
 type Props = {
   item: MeasurementComparisonSeries
-  getTone: (input: { site: BodyMeasurementSite; difference: number }) => ToneName
+  getTone: (input: {
+    site: BodyMeasurementSite
+    difference: number
+  }) => ToneName
 }
 
 export const LegendRow = ({ item, getTone }: Props) => {
@@ -23,11 +26,17 @@ export const LegendRow = ({ item, getTone }: Props) => {
   const value = item.values[emphasizedIndex]
   const variation = item.variations[emphasizedIndex]
   const measuredCount = item.values.filter(value => value !== null).length
-  const isStartingPoint = emphasizedIndex === item.values.findIndex(value => value !== null)
+  const isStartingPoint =
+    emphasizedIndex === item.values.findIndex(value => value !== null)
 
   return (
     <View style={[styles.row, { gap: spacing[2] }]}>
-      <View style={[styles.dot, { backgroundColor: item.color, borderRadius: radii.full }]} />
+      <View
+        style={[
+          styles.dot,
+          { backgroundColor: item.color, borderRadius: radii.full },
+        ]}
+      />
       <Text variant="bodyStrong" numberOfLines={1} style={styles.label}>
         {item.label}
       </Text>
@@ -43,7 +52,11 @@ export const LegendRow = ({ item, getTone }: Props) => {
           {measuredCount > 1 ? "Ponto de partida" : "1 medição"}
         </Text>
       ) : (
-        <Delta value={variation} unit={item.unit} tone={getTone({ site: item.site, difference: variation })} />
+        <Delta
+          value={variation}
+          unit={item.unit}
+          tone={getTone({ site: item.site, difference: variation })}
+        />
       )}
     </View>
   )

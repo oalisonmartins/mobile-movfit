@@ -19,18 +19,34 @@ interface UseExerciseProgressionInput {
   workingTypeIds: string[]
 }
 
-export const useExerciseProgression = ({ exercise, history, workingTypeIds }: UseExerciseProgressionInput) => {
+export const useExerciseProgression = ({
+  exercise,
+  history,
+  workingTypeIds,
+}: UseExerciseProgressionInput) => {
   const { unitSystem } = useUnitSystem()
 
   return useQuery({
-    queryKey: keys.workouts.progression(exercise.workoutExerciseId, toHistoryKey(history), unitSystem),
+    queryKey: keys.workouts.progression(
+      exercise.workoutExerciseId,
+      toHistoryKey(history),
+      unitSystem,
+    ),
     queryFn: async () => {
-      if (USE_PROGRESSION_MOCKS) return buildProgressionMock({ exercise, history, workingTypeIds, unitSystem })
+      if (USE_PROGRESSION_MOCKS)
+        return buildProgressionMock({
+          exercise,
+          history,
+          workingTypeIds,
+          unitSystem,
+        })
 
       try {
         const {
           data: { progression },
-        } = await protectedApi.get<ApiResponse>(`/workout-exercises/${exercise.workoutExerciseId}/progression`)
+        } = await protectedApi.get<ApiResponse>(
+          `/workout-exercises/${exercise.workoutExerciseId}/progression`,
+        )
 
         return progression
       } catch (err) {

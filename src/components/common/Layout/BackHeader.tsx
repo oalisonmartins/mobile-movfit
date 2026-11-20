@@ -37,7 +37,12 @@ export const BackHeader = ({ title, onBack, right }: Props) => {
         accessibilityLabel="Voltar"
         iconColor={colors.header.backButton.icon}
       />
-      <Text variant="panelTitle" style={{ flex: 1 }} numberOfLines={1} accessibilityRole="header">
+      <Text
+        variant="panelTitle"
+        style={{ flex: 1 }}
+        numberOfLines={1}
+        accessibilityRole="header"
+      >
         {title}
       </Text>
       {right}

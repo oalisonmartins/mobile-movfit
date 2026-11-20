@@ -1,5 +1,12 @@
-import notifee, { AndroidImportance, RepeatFrequency, TriggerType } from "@notifee/react-native"
-import { WEIGHT_REMINDER_CHANNEL, WEIGHT_REMINDER_ID_PREFIX } from "@/constants/notifications"
+import notifee, {
+  AndroidImportance,
+  RepeatFrequency,
+  TriggerType,
+} from "@notifee/react-native"
+import {
+  WEIGHT_REMINDER_CHANNEL,
+  WEIGHT_REMINDER_ID_PREFIX,
+} from "@/constants/notifications"
 import { NotificationData } from "@/schemas/notification"
 import { ReminderConfig } from "@/stores/weight-reminder"
 import { getNextWeekDayOccurrence } from "@/utils/dates/get-next-week-day-occurrence"
@@ -10,7 +17,9 @@ const cancelWeightReminders = async () => {
   const notificationIds = await notifee.getTriggerNotificationIds()
 
   await notifee.cancelTriggerNotifications(
-    notificationIds.filter(notificationId => notificationId.startsWith(WEIGHT_REMINDER_ID_PREFIX)),
+    notificationIds.filter(notificationId =>
+      notificationId.startsWith(WEIGHT_REMINDER_ID_PREFIX),
+    ),
   )
 }
 
@@ -19,14 +28,25 @@ interface SyncWeightRemindersInput {
   timezone?: string
 }
 
-const scheduleWeightReminders = async ({ config, timezone }: SyncWeightRemindersInput) => {
+const scheduleWeightReminders = async ({
+  config,
+  timezone,
+}: SyncWeightRemindersInput) => {
   const { isAllowed, allowedWeekDays, allowedTimeInSeconds } = config
 
   await cancelWeightReminders()
 
-  if (!isAllowed || allowedWeekDays.length === 0 || !(await hasNotificationPermission())) return
+  if (
+    !isAllowed ||
+    allowedWeekDays.length === 0 ||
+    !(await hasNotificationPermission())
+  )
+    return
 
-  const channelId = await notifee.createChannel({ ...WEIGHT_REMINDER_CHANNEL, importance: AndroidImportance.HIGH })
+  const channelId = await notifee.createChannel({
+    ...WEIGHT_REMINDER_CHANNEL,
+    importance: AndroidImportance.HIGH,
+  })
   const now = nowInTimezone(timezone)
 
   await Promise.all(
@@ -41,7 +61,11 @@ const scheduleWeightReminders = async ({ config, timezone }: SyncWeightReminders
         },
         {
           type: TriggerType.TIMESTAMP,
-          timestamp: getNextWeekDayOccurrence({ weekDay, timeInSeconds: allowedTimeInSeconds, from: now }).getTime(),
+          timestamp: getNextWeekDayOccurrence({
+            weekDay,
+            timeInSeconds: allowedTimeInSeconds,
+            from: now,
+          }).getTime(),
           repeatFrequency: RepeatFrequency.WEEKLY,
         },
       ),
@@ -49,7 +73,10 @@ const scheduleWeightReminders = async ({ config, timezone }: SyncWeightReminders
   )
 }
 
-const scheduleAfterPreviousSync = async (previousSync: Promise<void>, input: SyncWeightRemindersInput) => {
+const scheduleAfterPreviousSync = async (
+  previousSync: Promise<void>,
+  input: SyncWeightRemindersInput,
+) => {
   await Promise.allSettled([previousSync])
   await scheduleWeightReminders(input)
 }

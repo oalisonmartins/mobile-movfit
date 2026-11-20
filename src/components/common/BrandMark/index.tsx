@@ -31,7 +31,12 @@ type Props = {
   gradient?: readonly [string, string]
 }
 
-export const BrandMark = ({ variant = "symbol", height = 28, color, gradient }: Props) => {
+export const BrandMark = ({
+  variant = "symbol",
+  height = 28,
+  color,
+  gradient,
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()

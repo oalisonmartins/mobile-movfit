@@ -2,7 +2,10 @@ import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import type { WorkoutDay } from "@/types/workout"
 import { getTodayWeekDay } from "./get-today-week-day"
 
-export const findNextWorkoutDay = (workoutDays: WorkoutDay[] | undefined, from: WeekDay = getTodayWeekDay()) => {
+export const findNextWorkoutDay = (
+  workoutDays: WorkoutDay[] | undefined,
+  from: WeekDay = getTodayWeekDay(),
+) => {
   const startIndex = WEEK_DAYS.indexOf(from)
 
   for (let offset = 1; offset <= WEEK_DAYS.length; offset++) {

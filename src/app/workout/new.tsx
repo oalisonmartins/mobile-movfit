@@ -39,7 +39,10 @@ export const NewWorkoutScreen = () => {
           {preference.isPending ? (
             <ScreenSkeleton />
           ) : (
-            <ErrorState message={preference.error.message} onRetry={() => preference.refetch()} />
+            <ErrorState
+              message={preference.error.message}
+              onRetry={() => preference.refetch()}
+            />
           )}
         </View>
       </View>
@@ -51,7 +54,9 @@ export const NewWorkoutScreen = () => {
       title={SCREEN_TITLE}
       initialName="Meu plano"
       initialDays={suggestWorkoutPlan(preference.data, unitSystem)}
-      initialMode={preference.data.experienceLevel === "BEGINNER" ? "BASIC" : "ADVANCED"}
+      initialMode={
+        preference.data.experienceLevel === "BEGINNER" ? "BASIC" : "ADVANCED"
+      }
       preference={preference.data}
       submitLabel="Salvar plano"
       isSubmitting={createPlan.isPending}

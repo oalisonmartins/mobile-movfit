@@ -5,11 +5,24 @@ type DeltaTone = "success" | "neutral"
 
 type GetDeltaToneInput =
   | { goal?: Goal; difference: number; kind: "weight" }
-  | { goal?: Goal; difference: number; kind: "measurement"; site: BodyMeasurementSite }
+  | {
+      goal?: Goal
+      difference: number
+      kind: "measurement"
+      site: BodyMeasurementSite
+    }
 
-const SITES_WHERE_DECREASE_IS_PROGRESS: BodyMeasurementSite[] = ["ABDOMEN", "WAIST", "HIPS", "CORE"]
+const SITES_WHERE_DECREASE_IS_PROGRESS: BodyMeasurementSite[] = [
+  "ABDOMEN",
+  "WAIST",
+  "HIPS",
+  "CORE",
+]
 
-const getWeightTone = (goal: Goal | undefined, difference: number): DeltaTone => {
+const getWeightTone = (
+  goal: Goal | undefined,
+  difference: number,
+): DeltaTone => {
   if (goal === "LOSE_FAT") {
     return difference < 0 ? "success" : "neutral"
   }
@@ -21,7 +34,11 @@ const getWeightTone = (goal: Goal | undefined, difference: number): DeltaTone =>
   return "neutral"
 }
 
-const getMeasurementTone = (goal: Goal | undefined, difference: number, site: BodyMeasurementSite): DeltaTone => {
+const getMeasurementTone = (
+  goal: Goal | undefined,
+  difference: number,
+  site: BodyMeasurementSite,
+): DeltaTone => {
   const isDecreaseProgress = SITES_WHERE_DECREASE_IS_PROGRESS.includes(site)
 
   if (isDecreaseProgress) {

@@ -11,7 +11,8 @@ export const WorkoutStatCard = () => {
   const { data: workoutDays } = useWorkoutPlanDays(workoutPlan?.id ?? "")
 
   const completedWorkoutsThisWeek = week.filter(Boolean).length
-  const plannedWorkoutsPerWeek = workoutDays?.filter(workoutDay => !workoutDay.isRest).length ?? 0
+  const plannedWorkoutsPerWeek =
+    workoutDays?.filter(workoutDay => !workoutDay.isRest).length ?? 0
 
   const goToWorkoutScreen = () => {
     router.navigate("/workout")
@@ -23,7 +24,9 @@ export const WorkoutStatCard = () => {
 
       <StatCard.Value
         value={formatNumber(completedWorkoutsThisWeek)}
-        unit={plannedWorkoutsPerWeek ? `/ ${plannedWorkoutsPerWeek}` : undefined}
+        unit={
+          plannedWorkoutsPerWeek ? `/ ${plannedWorkoutsPerWeek}` : undefined
+        }
       />
 
       <StatCard.Footer>

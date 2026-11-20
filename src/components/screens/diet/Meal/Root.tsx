@@ -36,8 +36,14 @@ export const Root = ({
     theme: { colors, sizes },
   } = useUnistyles()
 
-  const plannedCalories = meal.foods.reduce((total, food) => total + food.calories, 0)
-  const loggedCalories = entries.reduce((total, entry) => total + entry.macros.calories, 0)
+  const plannedCalories = meal.foods.reduce(
+    (total, food) => total + food.calories,
+    0,
+  )
+  const loggedCalories = entries.reduce(
+    (total, entry) => total + entry.macros.calories,
+    0,
+  )
   const pendingPlannedFoods = getPendingPlannedFoods(meal.foods, entries)
 
   return (
@@ -59,7 +65,11 @@ export const Root = ({
     >
       <Panel.Root
         padding={sizes.panel.padding - 2}
-        style={status === "current" ? { borderColor: colors.diet.currentBorder, borderWidth: 1.5 } : undefined}
+        style={
+          status === "current"
+            ? { borderColor: colors.diet.currentBorder, borderWidth: 1.5 }
+            : undefined
+        }
       >
         {children}
       </Panel.Root>

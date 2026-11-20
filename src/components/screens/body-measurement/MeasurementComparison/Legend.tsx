@@ -6,7 +6,10 @@ import { useMeasurementComparison } from "./context"
 import { LegendRow } from "./LegendRow"
 
 type Props = {
-  getTone: (input: { site: BodyMeasurementSite; difference: number }) => ToneName
+  getTone: (input: {
+    site: BodyMeasurementSite
+    difference: number
+  }) => ToneName
 }
 
 export const Legend = ({ getTone }: Props) => {

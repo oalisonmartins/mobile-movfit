@@ -15,7 +15,15 @@ type Props = {
   onPress: () => void
 }
 
-export const Day = ({ label, accessibilityLabel, isSelected, isToday, isRest, isCompleted, onPress }: Props) => {
+export const Day = ({
+  label,
+  accessibilityLabel,
+  isSelected,
+  isToday,
+  isRest,
+  isCompleted,
+  onPress,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -26,9 +34,19 @@ export const Day = ({ label, accessibilityLabel, isSelected, isToday, isRest, is
     : isRest
       ? dayColors.restBackground
       : dayColors.background
-  const borderColor = isSelected ? dayColors.selectedBackground : isToday ? dayColors.todayDot : dayColors.border
-  const labelColor = isSelected ? dayColors.selectedText : isRest ? dayColors.restText : dayColors.text
-  const indicatorColor = isSelected ? dayColors.selectedText : dayColors.todayDot
+  const borderColor = isSelected
+    ? dayColors.selectedBackground
+    : isToday
+      ? dayColors.todayDot
+      : dayColors.border
+  const labelColor = isSelected
+    ? dayColors.selectedText
+    : isRest
+      ? dayColors.restText
+      : dayColors.text
+  const indicatorColor = isSelected
+    ? dayColors.selectedText
+    : dayColors.todayDot
 
   return (
     <Pressable

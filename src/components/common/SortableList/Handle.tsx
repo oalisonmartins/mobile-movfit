@@ -17,7 +17,8 @@ export const Handle = ({ accessibilityLabel }: Props) => {
   const {
     theme: { colors, sizes },
   } = useUnistyles()
-  const { heights, activeIndex, targetIndex, translation, itemsCount, move } = useSortableList()
+  const { heights, activeIndex, targetIndex, translation, itemsCount, move } =
+    useSortableList()
   const { index } = useSortableItem()
 
   const pan = usePanGesture({
@@ -30,7 +31,13 @@ export const Handle = ({ accessibilityLabel }: Props) => {
     },
     onUpdate: event => {
       translation.set(event.translationY)
-      targetIndex.set(getTargetIndex({ heights: heights.get(), activeIndex: index, translation: event.translationY }))
+      targetIndex.set(
+        getTargetIndex({
+          heights: heights.get(),
+          activeIndex: index,
+          translation: event.translationY,
+        }),
+      )
     },
     onDeactivate: () => {
       scheduleOnRN(move, index, targetIndex.get())
@@ -39,7 +46,9 @@ export const Handle = ({ accessibilityLabel }: Props) => {
 
   const accessibilityActions = [
     ...(index > 0 ? [{ name: "moveUp", label: "Mover para cima" }] : []),
-    ...(index < itemsCount - 1 ? [{ name: "moveDown", label: "Mover para baixo" }] : []),
+    ...(index < itemsCount - 1
+      ? [{ name: "moveDown", label: "Mover para baixo" }]
+      : []),
   ]
 
   return (

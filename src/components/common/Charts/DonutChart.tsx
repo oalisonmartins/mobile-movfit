@@ -39,7 +39,11 @@ export const DonutChart = ({ data, accessibilityLabel, children }: Props) => {
     .cornerRadius(CORNER_RADIUS)
 
   return (
-    <View style={{ width: diameter, height: diameter }} accessible accessibilityLabel={accessibilityLabel}>
+    <View
+      style={{ width: diameter, height: diameter }}
+      accessible
+      accessibilityLabel={accessibilityLabel}
+    >
       <Svg width={diameter} height={diameter}>
         {arcs.length === 0 ? (
           <Circle
@@ -53,7 +57,11 @@ export const DonutChart = ({ data, accessibilityLabel, children }: Props) => {
         ) : (
           <G x={radius} y={radius}>
             {arcs.map(slice => (
-              <Path key={slice.data.name} d={buildArcPath(slice) ?? ""} fill={slice.data.color} />
+              <Path
+                key={slice.data.name}
+                d={buildArcPath(slice) ?? ""}
+                fill={slice.data.color}
+              />
             ))}
           </G>
         )}

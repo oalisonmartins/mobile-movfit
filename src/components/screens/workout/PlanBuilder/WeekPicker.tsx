@@ -13,20 +13,34 @@ type Props = {
   onSelect: (index: number) => void
 }
 
-export const WeekPicker = ({ days, selectedIndex, invalidIndexes, onSelect }: Props) => {
+export const WeekPicker = ({
+  days,
+  selectedIndex,
+  invalidIndexes,
+  onSelect,
+}: Props) => {
   const {
     theme: { colors, radii, spacing },
   } = useUnistyles()
   const builder = colors.workout.builder
 
   return (
-    <View style={[styles.container, { gap: spacing[1.5] }]} accessibilityRole="tablist">
+    <View
+      style={[styles.container, { gap: spacing[1.5] }]}
+      accessibilityRole="tablist"
+    >
       {days.map((day, index) => {
         const isSelected = index === selectedIndex
         const isInvalid = invalidIndexes.includes(index)
         const tone = isSelected ? builder.dayActive : builder.day
-        const trainingColor = isSelected ? builder.trainingActive : builder.training
-        const dotColor = isInvalid ? builder.invalid : day.isRest ? builder.rest : trainingColor
+        const trainingColor = isSelected
+          ? builder.trainingActive
+          : builder.training
+        const dotColor = isInvalid
+          ? builder.invalid
+          : day.isRest
+            ? builder.rest
+            : trainingColor
 
         return (
           <Pressable
@@ -50,7 +64,12 @@ export const WeekPicker = ({ days, selectedIndex, invalidIndexes, onSelect }: Pr
             <Text variant="micro" color={isSelected ? tone.name : tone.label}>
               {WEEK_DAY_SHORT_LABELS[day.weekDay]}
             </Text>
-            <View style={[styles.dot, { borderRadius: radii.full, backgroundColor: dotColor }]} />
+            <View
+              style={[
+                styles.dot,
+                { borderRadius: radii.full, backgroundColor: dotColor },
+              ]}
+            />
           </Pressable>
         )
       })}

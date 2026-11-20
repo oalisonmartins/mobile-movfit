@@ -28,14 +28,24 @@ export const SetTypes = () => {
                 paddingVertical: spacing[1],
                 paddingHorizontal: spacing[2.5],
                 borderRadius: radii.full,
-                backgroundColor: isCounted ? colors.tones.success.soft : colors.surface.subtle,
+                backgroundColor: isCounted
+                  ? colors.tones.success.soft
+                  : colors.surface.subtle,
               },
             ]}
           >
-            <Text variant="captionStrong" color={getSetTypeColor(colors, option.id)}>
+            <Text
+              variant="captionStrong"
+              color={getSetTypeColor(colors, option.id)}
+            >
               {option.shortLabel || WORKING_SET_CODE}
             </Text>
-            <Text variant="caption" color={isCounted ? colors.tones.success.ink : colors.text.secondary}>
+            <Text
+              variant="caption"
+              color={
+                isCounted ? colors.tones.success.ink : colors.text.secondary
+              }
+            >
               {option.label}
             </Text>
           </View>

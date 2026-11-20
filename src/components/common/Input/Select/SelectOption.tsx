@@ -34,7 +34,9 @@ export const SelectOption = ({ option, selected, onPress }: Props) => {
           </Text>
         ) : null}
       </View>
-      {selected ? <Check size={sizes.icon.md} color={colors.text.brand} /> : null}
+      {selected ? (
+        <Check size={sizes.icon.md} color={colors.text.brand} />
+      ) : null}
     </Pressable>
   )
 }

@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react"
 import { BackHandler } from "react-native"
-import { Easing, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
+import {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
 import { scheduleOnRN } from "react-native-worklets"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
@@ -27,16 +33,24 @@ export const useSheetTransition = (visible: boolean, onClose: () => void) => {
   useEffect(() => {
     if (visible) {
       setMounted(true)
-      progress.set(reduceMotion ? withTiming(1, { duration: 0 }) : withSpring(1, OPEN_SPRING))
+      progress.set(
+        reduceMotion
+          ? withTiming(1, { duration: 0 })
+          : withSpring(1, OPEN_SPRING),
+      )
       return
     }
 
     progress.set(
-      withTiming(0, { duration: reduceMotion ? 0 : motion.base, easing: EASE_OUT }, finished => {
-        if (finished) {
-          scheduleOnRN(setMounted, false)
-        }
-      }),
+      withTiming(
+        0,
+        { duration: reduceMotion ? 0 : motion.base, easing: EASE_OUT },
+        finished => {
+          if (finished) {
+            scheduleOnRN(setMounted, false)
+          }
+        },
+      ),
     )
   }, [visible, reduceMotion, motion.base, progress])
 
@@ -45,10 +59,13 @@ export const useSheetTransition = (visible: boolean, onClose: () => void) => {
       return
     }
 
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      onClose()
-      return true
-    })
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        onClose()
+        return true
+      },
+    )
 
     return () => {
       subscription.remove()
@@ -63,7 +80,10 @@ export const useSheetTransition = (visible: boolean, onClose: () => void) => {
     const currentProgress = progress.get()
 
     if (reduceMotion) {
-      return { opacity: Math.min(currentProgress, 1), transform: [{ translateY: 0 }, { scale: 1 }] }
+      return {
+        opacity: Math.min(currentProgress, 1),
+        transform: [{ translateY: 0 }, { scale: 1 }],
+      }
     }
 
     return {

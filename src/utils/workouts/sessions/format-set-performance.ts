@@ -8,7 +8,12 @@ interface FormatSetPerformanceInput {
   unitSystem: UnitSystem
 }
 
-export const formatSetPerformance = ({ weightInKg, reps, isBodyweight, unitSystem }: FormatSetPerformanceInput) => {
+export const formatSetPerformance = ({
+  weightInKg,
+  reps,
+  isBodyweight,
+  unitSystem,
+}: FormatSetPerformanceInput) => {
   const repsLabel = reps === null ? "—" : String(reps)
 
   if (weightInKg === null || weightInKg === 0) {

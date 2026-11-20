@@ -28,12 +28,18 @@ export const AddSetButton = ({ exerciseName, onPress }: Props) => {
             minHeight: sizes.minTouch,
             paddingHorizontal: spacing[2],
             borderRadius: radii.control,
-            backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+            backgroundColor: pressed
+              ? colors.panel.link.pressed
+              : "transparent",
           },
         ]}
       >
         <View style={[styles.code, styles.centered]}>
-          <Plus size={sizes.icon.sm} color={colors.addButton.text} strokeWidth={2.4} />
+          <Plus
+            size={sizes.icon.sm}
+            color={colors.addButton.text}
+            strokeWidth={2.4}
+          />
         </View>
         <Text variant="label" color={colors.addButton.text}>
           Adicionar série

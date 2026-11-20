@@ -3,7 +3,11 @@ import { Ruler } from "lucide-react-native"
 import { useEffect, useMemo, useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { HistoryHint } from "@/components/common/HistoryHint"
 import { ChipGroup, SegmentedTabs } from "@/components/common/Input"
 import { PageHeader, Screen } from "@/components/common/Layout"
@@ -21,7 +25,10 @@ import {
   MEASUREMENT_COMPARISON_MAX_GROUPS,
 } from "@/constants/progress-history"
 import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
-import { BODY_MEASUREMENT_SITES, type BodyMeasurementSite } from "@/enums/body-measurement"
+import {
+  BODY_MEASUREMENT_SITES,
+  type BodyMeasurementSite,
+} from "@/enums/body-measurement"
 import { useColorSlots } from "@/hooks/charts/use-color-slots"
 import { useBodyMeasurementsEvolution } from "@/hooks/queries/body-measurement/use-body-measurements-evolution"
 import { useLatestBodyMeasurementLog } from "@/hooks/queries/body-measurement/use-latest-body-measurement-log"
@@ -50,7 +57,8 @@ export const BodyMeasurementScreen = () => {
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("90")
   const seriesColors = colors.chart.series
-  const { selected, slotOf, toggle, reset } = useColorSlots<BodyMeasurementSite>(MEASUREMENT_COMPARISON_LIMIT)
+  const { selected, slotOf, toggle, reset } =
+    useColorSlots<BodyMeasurementSite>(MEASUREMENT_COMPARISON_LIMIT)
   const latest = useLatestBodyMeasurementLog()
   const suggested = useSuggestedMuscles()
   const { data: me } = useMe()
@@ -62,19 +70,31 @@ export const BodyMeasurementScreen = () => {
     }
 
     const fromLatest = latest.data?.measurements.map(m => m.site) ?? []
-    const initial = (fromLatest.length ? fromLatest : (suggested.data ?? [])).slice(0, MEASUREMENT_COMPARISON_LIMIT)
+    const initial = (
+      fromLatest.length ? fromLatest : (suggested.data ?? [])
+    ).slice(0, MEASUREMENT_COMPARISON_LIMIT)
 
     if (initial.length) {
       reset(initial)
     }
-  }, [latest.isPending, latest.data, suggested.isPending, suggested.data, selected.length, reset])
+  }, [
+    latest.isPending,
+    latest.data,
+    suggested.isPending,
+    suggested.data,
+    selected.length,
+    reset,
+  ])
 
-  const from = period === "all" ? undefined : toApiDate(subDays(today, Number(period)))
+  const from =
+    period === "all" ? undefined : toApiDate(subDays(today, Number(period)))
   const evolution = useBodyMeasurementsEvolution(selected, from)
 
   const available = useMemo(() => {
     const measured = new Set(latest.data?.measurements.map(m => m.site))
-    return [...BODY_MEASUREMENT_SITES].sort((a, b) => Number(measured.has(b)) - Number(measured.has(a)))
+    return [...BODY_MEASUREMENT_SITES].sort(
+      (a, b) => Number(measured.has(b)) - Number(measured.has(a)),
+    )
   }, [latest.data])
 
   const refetch = () => {
@@ -95,27 +115,48 @@ export const BodyMeasurementScreen = () => {
 
   if (latest.isError) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={latest.isRefetching}>
+      <Screen
+        header={<AppTopbar />}
+        onRefresh={refetch}
+        refreshing={latest.isRefetching}
+      >
         {header}
         <ErrorState message={latest.error.message} onRetry={refetch} />
       </Screen>
     )
   }
 
-  const sites = (evolution.data?.sites ?? []).filter(site => site.history.length)
+  const sites = (evolution.data?.sites ?? []).filter(
+    site => site.history.length,
+  )
 
-  const labels = [...new Set(sites.flatMap(site => site.history.map(history => history.date.slice(0, 10))))].sort()
+  const labels = [
+    ...new Set(
+      sites.flatMap(site =>
+        site.history.map(history => history.date.slice(0, 10)),
+      ),
+    ),
+  ].sort()
 
   const hasChart = labels.length >= CHART_MIN_RECORDS
 
   const comparedDays = labels.slice(-MEASUREMENT_COMPARISON_MAX_GROUPS)
-  const comparedDates = comparedDays.map(day => formatApiDate(day, CHART_DATE_FORMAT))
+  const comparedDates = comparedDays.map(day =>
+    formatApiDate(day, CHART_DATE_FORMAT),
+  )
   const isTruncated = labels.length > comparedDays.length
 
-  const lengthUnit = UNIT_LABELS[evolution.data?.unitSystem ?? latest.data?.unitSystem ?? DEFAULT_UNIT_SYSTEM].length
+  const lengthUnit =
+    UNIT_LABELS[
+      evolution.data?.unitSystem ??
+        latest.data?.unitSystem ??
+        DEFAULT_UNIT_SYSTEM
+    ].length
 
   const comparisonSeries = sites.map(site => {
-    const valuesByDay = new Map(site.history.map(history => [history.date.slice(0, 10), history.value]))
+    const valuesByDay = new Map(
+      site.history.map(history => [history.date.slice(0, 10), history.value]),
+    )
     const values = comparedDays.map(day => valuesByDay.get(day) ?? null)
     const baseline = values.find(value => value !== null) ?? null
 
@@ -126,7 +167,9 @@ export const BodyMeasurementScreen = () => {
       unit: lengthUnit,
       values,
       variations: values.map(value =>
-        value === null || baseline === null ? null : Number((value - baseline).toFixed(1)),
+        value === null || baseline === null
+          ? null
+          : Number((value - baseline).toFixed(1)),
       ),
     }
   })
@@ -134,16 +177,23 @@ export const BodyMeasurementScreen = () => {
   const insight = describeMeasurementProgress({
     goal: profile.data?.goal,
     changes: comparisonSeries.flatMap(item => {
-      const difference = item.variations.filter(variation => variation !== null).at(-1)
+      const difference = item.variations
+        .filter(variation => variation !== null)
+        .at(-1)
 
-      return difference === undefined || difference === 0 ? [] : [{ site: item.site, difference }]
+      return difference === undefined || difference === 0
+        ? []
+        : [{ site: item.site, difference }]
     }),
   })
 
   const getNextMeasurementHint = () => {
     if (!latest.data) return undefined
 
-    const nextMeasurementDate = addDays(parseApiDate(latest.data.date), MEASUREMENT_INTERVAL_DAYS)
+    const nextMeasurementDate = addDays(
+      parseApiDate(latest.data.date),
+      MEASUREMENT_INTERVAL_DAYS,
+    )
 
     if (nextMeasurementDate <= today) return "Você já pode medir de novo"
 
@@ -151,32 +201,57 @@ export const BodyMeasurementScreen = () => {
   }
 
   return (
-    <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={latest.isRefetching || evolution.isRefetching}>
+    <Screen
+      header={<AppTopbar />}
+      onRefresh={refetch}
+      refreshing={latest.isRefetching || evolution.isRefetching}
+    >
       {header}
 
       <Panel.Root>
-        <Panel.Header title="Evolução" description={`Quanto cada músculo mudou, em ${lengthUnit}`} />
-        <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
+        <Panel.Header
+          title="Evolução"
+          description={`Quanto cada músculo mudou, em ${lengthUnit}`}
+        />
+        <SegmentedTabs
+          fullWidth
+          options={[...PERIODS]}
+          value={period}
+          onChange={setPeriod}
+        />
 
         {selected.length === 0 ? (
-          <EmptyState variant="inline" icon={Ruler} title="Selecione ao menos um músculo para ver o gráfico." />
+          <EmptyState
+            variant="inline"
+            icon={Ruler}
+            title="Selecione ao menos um músculo para ver o gráfico."
+          />
         ) : evolution.isPending ? (
           <ScreenSkeleton cards={1} />
         ) : evolution.isError ? (
-          <ErrorState message={evolution.error.message} onRetry={() => evolution.refetch()} />
+          <ErrorState
+            message={evolution.error.message}
+            onRetry={() => evolution.refetch()}
+          />
         ) : labels.length === 0 && !latest.data ? (
           <HistoryHint.Root icon={Ruler}>
             <HistoryHint.Title>Acompanhe suas medidas</HistoryHint.Title>
             <HistoryHint.Description>
-              Registre suas medidas logo abaixo. Repita a cada 2 a 4 semanas para ver o que mudou em cada músculo.
+              Registre suas medidas logo abaixo. Repita a cada 2 a 4 semanas
+              para ver o que mudou em cada músculo.
             </HistoryHint.Description>
-            <HistoryHint.Count current={0} goal={CHART_MIN_RECORDS} itemsName="medições" />
+            <HistoryHint.Count
+              current={0}
+              goal={CHART_MIN_RECORDS}
+              itemsName="medições"
+            />
           </HistoryHint.Root>
         ) : labels.length === 0 ? (
           <HistoryHint.Root icon={Ruler} tone="neutral">
             <HistoryHint.Title>Nenhuma medição neste período</HistoryHint.Title>
             <HistoryHint.Description>
-              Escolha um período maior acima ou registre novas medidas logo abaixo.
+              Escolha um período maior acima ou registre novas medidas logo
+              abaixo.
             </HistoryHint.Description>
           </HistoryHint.Root>
         ) : !hasChart ? (
@@ -185,16 +260,34 @@ export const BodyMeasurementScreen = () => {
             <HistoryHint.Description>
               {`Você mediu em ${formatApiDate(labels[0], CHART_DATE_FORMAT)}. Meça de novo daqui a 2 a 4 semanas, no mesmo horário, para comparar.`}
             </HistoryHint.Description>
-            <HistoryHint.Count current={labels.length} goal={CHART_MIN_RECORDS} itemsName="medições" />
+            <HistoryHint.Count
+              current={labels.length}
+              goal={CHART_MIN_RECORDS}
+              itemsName="medições"
+            />
           </HistoryHint.Root>
         ) : (
           <>
-            {insight ? <MeasurementInsight message={insight.message} hasProgress={insight.hasProgress} /> : null}
-            <MeasurementComparison.Root key={period} dates={comparedDates} series={comparisonSeries}>
+            {insight ? (
+              <MeasurementInsight
+                message={insight.message}
+                hasProgress={insight.hasProgress}
+              />
+            ) : null}
+            <MeasurementComparison.Root
+              key={period}
+              dates={comparedDates}
+              series={comparisonSeries}
+            >
               <MeasurementComparison.Bars />
               <MeasurementComparison.Legend
                 getTone={({ site, difference }) =>
-                  getDeltaTone({ goal: profile.data?.goal, difference, kind: "measurement", site })
+                  getDeltaTone({
+                    goal: profile.data?.goal,
+                    difference,
+                    kind: "measurement",
+                    site,
+                  })
                 }
               />
             </MeasurementComparison.Root>
@@ -209,21 +302,33 @@ export const BodyMeasurementScreen = () => {
         <ChipGroup
           label="Comparar"
           itemsName="músculos"
-          options={available.map(site => ({ value: site, label: BODY_MEASUREMENT_SITE_LABELS[site] }))}
+          options={available.map(site => ({
+            value: site,
+            label: BODY_MEASUREMENT_SITE_LABELS[site],
+          }))}
           selected={selected}
           onToggle={toggle}
           max={MEASUREMENT_COMPARISON_LIMIT}
           collapsedCount={4}
-          getAccentColor={site => (selected.includes(site) ? seriesColors[slotOf(site)] : undefined)}
+          getAccentColor={site =>
+            selected.includes(site) ? seriesColors[slotOf(site)] : undefined
+          }
         />
       </Panel.Root>
 
       <NewBodyMeasurementForm
         sites={selected.length ? selected : available.slice(0, 4)}
         olderBodyMeasurements={Object.fromEntries(
-          (latest.data?.measurements ?? []).map(measurement => [measurement.site, measurement.value]),
+          (latest.data?.measurements ?? []).map(measurement => [
+            measurement.site,
+            measurement.value,
+          ]),
         )}
-        lastMeasuredAt={latest.data ? formatApiDate(latest.data.date, CHART_DATE_FORMAT) : undefined}
+        lastMeasuredAt={
+          latest.data
+            ? formatApiDate(latest.data.date, CHART_DATE_FORMAT)
+            : undefined
+        }
         nextMeasurementHint={getNextMeasurementHint()}
       />
     </Screen>

@@ -13,7 +13,14 @@ type Props = {
   isFirst: boolean
 }
 
-export const RecordRow = ({ date, value, delta, unit, tone, isFirst }: Props) => {
+export const RecordRow = ({
+  date,
+  value,
+  delta,
+  unit,
+  tone,
+  isFirst,
+}: Props) => {
   const {
     theme: { colors, spacing },
   } = useUnistyles()

@@ -33,7 +33,10 @@ export const Summary = ({ isNew = false }: Props) => {
       <View style={{ gap: spacing[1] }}>
         {isNew ? (
           <View style={[styles.row, { gap: spacing[1.5] }]}>
-            <CircleCheck size={sizes.icon.sm} color={colors.tones.success.ink} />
+            <CircleCheck
+              size={sizes.icon.sm}
+              color={colors.tones.success.ink}
+            />
             <Text variant="captionStrong" color={colors.tones.success.ink}>
               Treino concluído
             </Text>
@@ -48,10 +51,22 @@ export const Summary = ({ isNew = false }: Props) => {
       </View>
 
       <View style={[styles.grid, { rowGap: spacing[3] }]}>
-        <Stat label="Duração" value={formatDurationFromSeconds(summary.durationInSeconds)} />
-        <Stat label="Volume" value={`${formatNumber(fromKilograms(summary.volumeInKg, unitSystem))} ${units.weight}`} />
-        <Stat label="Séries válidas" value={`${summary.workingSetsCount} de ${summary.setsCount}`} />
-        <Stat label="Descanso" value={formatDurationFromSeconds(session.totalRestedTimeInSeconds)} />
+        <Stat
+          label="Duração"
+          value={formatDurationFromSeconds(summary.durationInSeconds)}
+        />
+        <Stat
+          label="Volume"
+          value={`${formatNumber(fromKilograms(summary.volumeInKg, unitSystem))} ${units.weight}`}
+        />
+        <Stat
+          label="Séries válidas"
+          value={`${summary.workingSetsCount} de ${summary.setsCount}`}
+        />
+        <Stat
+          label="Descanso"
+          value={formatDurationFromSeconds(session.totalRestedTimeInSeconds)}
+        />
       </View>
     </Panel.Root>
   )

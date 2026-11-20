@@ -14,13 +14,19 @@ export const WorkoutSessionDetailScreen = () => {
     theme: { colors, sizes },
   } = useUnistyles()
   const insets = useSafeAreaInsets()
-  const { id: sessionId, isNew } = useLocalSearchParams<{ id: string; isNew?: string }>()
+  const { id: sessionId, isNew } = useLocalSearchParams<{
+    id: string
+    isNew?: string
+  }>()
   const session = useWorkoutSessionDetail(sessionId)
   const isNewSession = isNew === "true"
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
-      <BackHeader title={isNewSession ? "Resumo do treino" : "Detalhes do treino"} onBack={() => router.back()} />
+      <BackHeader
+        title={isNewSession ? "Resumo do treino" : "Detalhes do treino"}
+        onBack={() => router.back()}
+      />
       {session ? (
         <SessionReport.Root session={session}>
           <ScrollView
@@ -28,12 +34,17 @@ export const WorkoutSessionDetailScreen = () => {
               padding: sizes.screen.paddingX,
               gap: sizes.screen.sectionGap,
               paddingBottom:
-                (isNewSession ? sizes.screen.contentBottomWithFooter : sizes.screen.paddingX) + insets.bottom,
+                (isNewSession
+                  ? sizes.screen.contentBottomWithFooter
+                  : sizes.screen.paddingX) + insets.bottom,
             }}
           >
             <SessionReport.Summary isNew={isNewSession} />
             {session.exercises.map(exercise => (
-              <SessionReport.Exercise key={exercise.workoutExerciseId} exercise={exercise} />
+              <SessionReport.Exercise
+                key={exercise.workoutExerciseId}
+                exercise={exercise}
+              />
             ))}
           </ScrollView>
         </SessionReport.Root>
@@ -48,7 +59,11 @@ export const WorkoutSessionDetailScreen = () => {
       )}
       {isNewSession ? (
         <StickyFooter>
-          <Button label="Fechar resumo" onPress={() => router.back()} style={{ flex: 1 }} />
+          <Button
+            label="Fechar resumo"
+            onPress={() => router.back()}
+            style={{ flex: 1 }}
+          />
         </StickyFooter>
       ) : null}
     </View>

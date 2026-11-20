@@ -12,7 +12,13 @@ type Props = {
   first?: boolean
 }
 
-export const SwitchRow = ({ label, description, value, onValueChange, first }: Props) => {
+export const SwitchRow = ({
+  label,
+  description,
+  value,
+  onValueChange,
+  first,
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -20,7 +26,13 @@ export const SwitchRow = ({ label, description, value, onValueChange, first }: P
   return (
     <Pressable
       onPress={() => onValueChange(!value)}
-      style={[styles.container, { borderTopWidth: first ? 0 : 1, borderTopColor: colors.surface.divider }]}
+      style={[
+        styles.container,
+        {
+          borderTopWidth: first ? 0 : 1,
+          borderTopColor: colors.surface.divider,
+        },
+      ]}
     >
       <View style={styles.text}>
         <Text variant="bodyStrong">{label}</Text>
@@ -30,7 +42,11 @@ export const SwitchRow = ({ label, description, value, onValueChange, first }: P
           </Text>
         ) : null}
       </View>
-      <Switch value={value} onValueChange={onValueChange} accessibilityLabel={label} />
+      <Switch
+        value={value}
+        onValueChange={onValueChange}
+        accessibilityLabel={label}
+      />
     </Pressable>
   )
 }

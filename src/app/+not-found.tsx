@@ -35,7 +35,11 @@ const NotFound = () => {
           O endereço que você tentou abrir não existe ou foi movido.
         </Text>
 
-        <Button label="Voltar ao início" onPress={() => router.replace("/")} style={{ marginTop: spacing[2] }} />
+        <Button
+          label="Voltar ao início"
+          onPress={() => router.replace("/")}
+          style={{ marginTop: spacing[2] }}
+        />
       </View>
     </>
   )

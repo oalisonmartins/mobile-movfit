@@ -16,7 +16,9 @@ export const Content = ({ children }: Props) => {
     theme: { sizes },
   } = useUnistyles()
   const insets = useSafeAreaInsets()
-  const hasRestPanel = useWorkoutSessionStore(state => state.restTimer !== null || state.isRestPromptVisible)
+  const hasRestPanel = useWorkoutSessionStore(
+    state => state.restTimer !== null || state.isRestPromptVisible,
+  )
 
   return (
     <KeyboardAwareScrollView
@@ -25,7 +27,10 @@ export const Content = ({ children }: Props) => {
       contentContainerStyle={{
         padding: sizes.screen.paddingX,
         gap: sizes.screen.sectionGap,
-        paddingBottom: sizes.screen.contentBottomWithFooter + insets.bottom + (hasRestPanel ? REST_BAR_SPACE : 0),
+        paddingBottom:
+          sizes.screen.contentBottomWithFooter +
+          insets.bottom +
+          (hasRestPanel ? REST_BAR_SPACE : 0),
       }}
     >
       {children}

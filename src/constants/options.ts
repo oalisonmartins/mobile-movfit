@@ -1,6 +1,16 @@
 import { DIET_TYPES } from "@/enums/diet"
-import { ACTIVITY_LEVELS, BIOLOGICAL_SEXES, GOALS, UNIT_SYSTEMS } from "@/enums/profile"
-import { EMPHASIZED_MUSCLES, EXPERIENCE_LEVELS, SESSIONS_DURATIONS, WORKOUT_PLAN_MODES } from "@/enums/workout"
+import {
+  ACTIVITY_LEVELS,
+  BIOLOGICAL_SEXES,
+  GOALS,
+  UNIT_SYSTEMS,
+} from "@/enums/profile"
+import {
+  EMPHASIZED_MUSCLES,
+  EXPERIENCE_LEVELS,
+  SESSIONS_DURATIONS,
+  WORKOUT_PLAN_MODES,
+} from "@/enums/workout"
 import { toOptions } from "@/utils/to-options"
 import {
   ACTIVITY_LEVEL_DESCRIPTIONS,
@@ -17,13 +27,33 @@ import {
   WORKOUT_PLAN_MODE_LABELS,
 } from "./labels"
 
-const RESTRICTIONS = ["Sem lactose", "Sem glúten", "Sem açúcar", "Baixo sódio", "Sem carne vermelha"]
+const RESTRICTIONS = [
+  "Sem lactose",
+  "Sem glúten",
+  "Sem açúcar",
+  "Baixo sódio",
+  "Sem carne vermelha",
+]
 
-const ALLERGIES = ["Amendoim", "Frutos do mar", "Ovo", "Soja", "Castanhas", "Leite"]
+const ALLERGIES = [
+  "Amendoim",
+  "Frutos do mar",
+  "Ovo",
+  "Soja",
+  "Castanhas",
+  "Leite",
+]
 
-export const BIOLOGICAL_SEX_OPTIONS = toOptions(BIOLOGICAL_SEXES, BIOLOGICAL_SEX_LABELS)
+export const BIOLOGICAL_SEX_OPTIONS = toOptions(
+  BIOLOGICAL_SEXES,
+  BIOLOGICAL_SEX_LABELS,
+)
 
-export const ACTIVITY_OPTIONS = toOptions(ACTIVITY_LEVELS, ACTIVITY_LEVEL_LABELS, ACTIVITY_LEVEL_DESCRIPTIONS)
+export const ACTIVITY_OPTIONS = toOptions(
+  ACTIVITY_LEVELS,
+  ACTIVITY_LEVEL_LABELS,
+  ACTIVITY_LEVEL_DESCRIPTIONS,
+)
 
 export const UNIT_SYSTEM_OPTIONS = toOptions(UNIT_SYSTEMS, UNIT_SYSTEM_LABELS)
 
@@ -31,7 +61,10 @@ export const GOAL_OPTIONS = toOptions(GOALS, GOAL_LABELS, GOAL_DESCRIPTIONS)
 
 export const DIET_TYPE_OPTIONS = toOptions(DIET_TYPES, DIET_TYPE_LABELS)
 
-export const EXPERIENCE_LEVEL_OPTIONS = toOptions(EXPERIENCE_LEVELS, EXPERIENCE_LEVEL_LABELS)
+export const EXPERIENCE_LEVEL_OPTIONS = toOptions(
+  EXPERIENCE_LEVELS,
+  EXPERIENCE_LEVEL_LABELS,
+)
 
 export const WORKOUT_PLAN_MODE_OPTIONS = toOptions(
   WORKOUT_PLAN_MODES,
@@ -39,7 +72,10 @@ export const WORKOUT_PLAN_MODE_OPTIONS = toOptions(
   WORKOUT_PLAN_MODE_DESCRIPTIONS,
 )
 
-export const SESSIONS_DURATION_OPTIONS = toOptions(SESSIONS_DURATIONS, SESSIONS_DURATION_LABELS)
+export const SESSIONS_DURATION_OPTIONS = toOptions(
+  SESSIONS_DURATIONS,
+  SESSIONS_DURATION_LABELS,
+)
 
 export const MUSCLE_OPTIONS = toOptions(EMPHASIZED_MUSCLES, MUSCLE_LABELS)
 

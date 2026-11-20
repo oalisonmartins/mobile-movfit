@@ -51,15 +51,22 @@ export const useDailyProgress = (): DailyProgress => {
   if (hydration.data && hydration.data.targetConsumption > 0) {
     const waterProgress = hydration.data.totalConsumed.inPercentage
 
-    goals.push({ progress: clampProgress(waterProgress), isReached: waterProgress >= 1 })
+    goals.push({
+      progress: clampProgress(waterProgress),
+      isReached: waterProgress >= 1,
+    })
   }
 
   const todayWorkoutDay = findWorkoutDay(planDays.data, todayWeekDay)
 
   if (todayWorkoutDay && !todayWorkoutDay.isRest) {
-    const hasTrainedToday = streak.week[WEEK_DAYS.indexOf(todayWeekDay)] ?? false
+    const hasTrainedToday =
+      streak.week[WEEK_DAYS.indexOf(todayWeekDay)] ?? false
 
-    goals.push({ progress: hasTrainedToday ? 1 : 0, isReached: hasTrainedToday })
+    goals.push({
+      progress: hasTrainedToday ? 1 : 0,
+      isReached: hasTrainedToday,
+    })
   }
 
   if (goals.length === 0) {

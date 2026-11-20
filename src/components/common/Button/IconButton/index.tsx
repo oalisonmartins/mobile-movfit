@@ -37,9 +37,17 @@ export const IconButton = ({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       hitSlop={Math.max(0, (sizes.minTouch - dimension) / 2)}
-      style={({ pressed }) => [styles.container, styles.dimension(dimension), pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.container,
+        styles.dimension(dimension),
+        pressed && styles.pressed,
+      ]}
     >
-      <Icon size={sizes.icon.md} color={iconColor ?? colors.topbar.iconButton.icon} strokeWidth={2} />
+      <Icon
+        size={sizes.icon.md}
+        color={iconColor ?? colors.topbar.iconButton.icon}
+        strokeWidth={2}
+      />
 
       {badge ? <Badge count={badge} /> : null}
     </Pressable>

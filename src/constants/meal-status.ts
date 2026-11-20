@@ -1,6 +1,12 @@
 import type { ToneName } from "@/constants/theme"
 
-export type MealStatus = "done" | "partial" | "current" | "next" | "upcoming" | "missed"
+export type MealStatus =
+  | "done"
+  | "partial"
+  | "current"
+  | "next"
+  | "upcoming"
+  | "missed"
 
 export const MEAL_ON_TARGET_RATIO = 0.9
 

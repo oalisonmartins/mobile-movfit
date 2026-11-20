@@ -14,14 +14,22 @@ type Props = {
   onPress: () => void
 }
 
-export const Item = ({ label, icon: Icon, width, isActive, onPress }: Props) => {
+export const Item = ({
+  label,
+  icon: Icon,
+  width,
+  isActive,
+  onPress,
+}: Props) => {
   const {
     theme: { colors, sizes },
   } = useUnistyles()
   const reduceMotion = useReduceMotion()
   const [isPressed, setIsPressed] = useState(false)
 
-  const iconColor = isActive ? colors.dock.itemActive.icon : colors.dock.item.icon
+  const iconColor = isActive
+    ? colors.dock.itemActive.icon
+    : colors.dock.item.icon
   const scale = isPressed && !reduceMotion ? sizes.dock.pressedScale : 1
 
   return (
@@ -35,8 +43,14 @@ export const Item = ({ label, icon: Icon, width, isActive, onPress }: Props) => 
       accessibilityState={{ selected: isActive }}
       style={{ width, height: sizes.dock.itemHeight }}
     >
-      <Animated.View style={[styles.content, { transform: [{ scale }] }, PRESS_TRANSITION]}>
-        <Icon size={sizes.dock.iconSize} color={iconColor} strokeWidth={isActive ? 2.4 : 2} />
+      <Animated.View
+        style={[styles.content, { transform: [{ scale }] }, PRESS_TRANSITION]}
+      >
+        <Icon
+          size={sizes.dock.iconSize}
+          color={iconColor}
+          strokeWidth={isActive ? 2.4 : 2}
+        />
       </Animated.View>
     </Pressable>
   )

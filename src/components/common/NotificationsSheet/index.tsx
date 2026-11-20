@@ -1,6 +1,12 @@
 import notifee from "@notifee/react-native"
 import { router } from "expo-router"
-import { BellOff, Droplet, Dumbbell, type LucideIcon, Scale } from "lucide-react-native"
+import {
+  BellOff,
+  Droplet,
+  Dumbbell,
+  type LucideIcon,
+  Scale,
+} from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
@@ -15,7 +21,11 @@ import { useNotificationsStore } from "@/stores/notifications"
 import type { AppNotification } from "@/types/notification"
 import { formatRelativeTime } from "@/utils/dates/format-relative-time"
 
-const ICONS: Record<AppNotification["type"], LucideIcon> = { weight: Scale, water: Droplet, workout: Dumbbell }
+const ICONS: Record<AppNotification["type"], LucideIcon> = {
+  weight: Scale,
+  water: Droplet,
+  workout: Dumbbell,
+}
 
 type NotificationsFilter = "all" | "unread"
 
@@ -58,9 +68,19 @@ export const NotificationsSheet = ({ visible, onClose }: Props) => {
   }
 
   return (
-    <BottomSheet visible={visible} onClose={onClose} title="Notificações" description="Lembretes e avisos do Movfit">
+    <BottomSheet
+      visible={visible}
+      onClose={onClose}
+      title="Notificações"
+      description="Lembretes e avisos do Movfit"
+    >
       {items.length > 0 ? (
-        <SegmentedTabs fullWidth options={filterOptions} value={filter} onChange={setFilter} />
+        <SegmentedTabs
+          fullWidth
+          options={filterOptions}
+          value={filter}
+          onChange={setFilter}
+        />
       ) : null}
       {visibleItems.length === 0 ? (
         <EmptyState
@@ -115,14 +135,27 @@ export const NotificationsSheet = ({ visible, onClose }: Props) => {
               {!item.read ? (
                 <View
                   accessibilityLabel="Não lida"
-                  style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: n.unreadDot, marginTop: 6 }}
+                  style={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: 4,
+                    backgroundColor: n.unreadDot,
+                    marginTop: 6,
+                  }}
                 />
               ) : null}
             </Pressable>
           )
         })
       )}
-      {hasUnread ? <Button label="Marcar todas como lidas" variant="outline" onPress={markAllRead} fullWidth /> : null}
+      {hasUnread ? (
+        <Button
+          label="Marcar todas como lidas"
+          variant="outline"
+          onPress={markAllRead}
+          fullWidth
+        />
+      ) : null}
     </BottomSheet>
   )
 }

@@ -5,7 +5,10 @@ import { fromApiSetTypeId } from "./set-types/from-api-set-type-id"
 
 const MIN_SETS = 1
 
-export const getPlannedSetTypeIds = (exercise: WorkoutExercise, workoutSetTypes: WorkoutSetType[]): string[] => {
+export const getPlannedSetTypeIds = (
+  exercise: WorkoutExercise,
+  workoutSetTypes: WorkoutSetType[],
+): string[] => {
   if (exercise.sets.length > 0) {
     return exercise.sets
       .slice()
@@ -13,5 +16,8 @@ export const getPlannedSetTypeIds = (exercise: WorkoutExercise, workoutSetTypes:
       .map(plannedSet => fromApiSetTypeId(plannedSet.typeId, workoutSetTypes))
   }
 
-  return Array.from({ length: Math.max(exercise.targetSets, MIN_SETS) }, () => DEFAULT_SET_TYPE_ID)
+  return Array.from(
+    { length: Math.max(exercise.targetSets, MIN_SETS) },
+    () => DEFAULT_SET_TYPE_ID,
+  )
 }

@@ -1,6 +1,12 @@
 import { useEffect } from "react"
 import { View } from "react-native"
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated"
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
 import { BrandMark } from "@/components/common/BrandMark"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
@@ -19,7 +25,16 @@ export const LoadingIndicator = () => {
   useEffect(() => {
     if (reduceMotion) return
 
-    pulse.set(withRepeat(withTiming(0, { duration: motion.shimmer / 2, easing: Easing.inOut(Easing.ease) }), -1, true))
+    pulse.set(
+      withRepeat(
+        withTiming(0, {
+          duration: motion.shimmer / 2,
+          easing: Easing.inOut(Easing.ease),
+        }),
+        -1,
+        true,
+      ),
+    )
   }, [reduceMotion, motion.shimmer, pulse])
 
   const markStyle = useAnimatedStyle(() => ({
@@ -39,7 +54,10 @@ export const LoadingIndicator = () => {
       }}
     >
       <Animated.View style={markStyle}>
-        <BrandMark height={MARK_HEIGHT} color={colors.status.activityIndicator} />
+        <BrandMark
+          height={MARK_HEIGHT}
+          color={colors.status.activityIndicator}
+        />
       </Animated.View>
     </View>
   )

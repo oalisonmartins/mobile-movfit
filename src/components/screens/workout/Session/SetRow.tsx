@@ -1,5 +1,10 @@
 import * as Haptics from "expo-haptics"
-import { Check, ChevronDown, MessageSquarePlus, PencilLine } from "lucide-react-native"
+import {
+  Check,
+  ChevronDown,
+  MessageSquarePlus,
+  PencilLine,
+} from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
@@ -36,12 +41,21 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
-  const { exercise, exerciseIndex, previousExercise, progression, setTypeOptions, nextPendingSetId, openSetEditor } =
-    useWorkoutSession()
+  const {
+    exercise,
+    exerciseIndex,
+    previousExercise,
+    progression,
+    setTypeOptions,
+    nextPendingSetId,
+    openSetEditor,
+  } = useWorkoutSession()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
   const { unitSystem, units } = useUnitSystem()
   const startRest = useWorkoutSessionStore(state => state.startRest)
-  const dismissRestPrompt = useWorkoutSessionStore(state => state.dismissRestPrompt)
+  const dismissRestPrompt = useWorkoutSessionStore(
+    state => state.dismissRestPrompt,
+  )
 
   const run = colors.workout.run
   const isCompleted = workoutSet.completedAt !== null
@@ -50,11 +64,17 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
   const option = findSetTypeOption(setTypeOptions, workoutSet.typeId)
   const isProgressionSet = option?.category === "working"
   const target = isProgressionSet ? progression?.target : undefined
-  const suggestedWeightInKg = target ? target.weightInKg : (previousSet?.weightInKg ?? null)
+  const suggestedWeightInKg = target
+    ? target.weightInKg
+    : (previousSet?.weightInKg ?? null)
   const suggestedReps = target?.reps ?? previousSet?.reps ?? null
-  const typeColor = isCompleted ? run.setDone.text : getSetTypeColor(colors, workoutSet.typeId)
+  const typeColor = isCompleted
+    ? run.setDone.text
+    : getSetTypeColor(colors, workoutSet.typeId)
   const details = [
-    workoutSet.repsInReserve === null ? null : `RIR ${workoutSet.repsInReserve}`,
+    workoutSet.repsInReserve === null
+      ? null
+      : `RIR ${workoutSet.repsInReserve}`,
     workoutSet.notes,
   ].filter(detail => detail !== null)
   const hasDetails = details.length > 0
@@ -63,7 +83,11 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
 
   const toggleCompleted = () => {
     if (isCompleted) {
-      updateSet({ exerciseIndex, setId: workoutSet.id, patch: { completedAt: null } })
+      updateSet({
+        exerciseIndex,
+        setId: workoutSet.id,
+        patch: { completedAt: null },
+      })
       return
     }
 
@@ -92,7 +116,8 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
     dismissRestPrompt()
   }
 
-  const openDetails = () => openSetEditor({ setId: workoutSet.id, mode: "details" })
+  const openDetails = () =>
+    openSetEditor({ setId: workoutSet.id, mode: "details" })
 
   return (
     <View
@@ -104,7 +129,9 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
         borderRadius: radii.field,
         borderWidth: 1.5,
         borderColor: isCurrent ? run.set.currentBorder : "transparent",
-        backgroundColor: isCompleted ? run.setDone.background : colors.panel.background,
+        backgroundColor: isCompleted
+          ? run.setDone.background
+          : colors.panel.background,
       }}
     >
       <View style={[styles.row, { gap: spacing[1.5] }]}>
@@ -112,7 +139,9 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
 
         {canChangeType ? (
           <Pressable
-            onPress={() => openSetEditor({ setId: workoutSet.id, mode: "type" })}
+            onPress={() =>
+              openSetEditor({ setId: workoutSet.id, mode: "type" })
+            }
             accessibilityRole="button"
             accessibilityLabel={`Série ${label}, tipo ${option?.label ?? ""}. Alterar tipo`}
             hitSlop={spacing[1]}
@@ -122,14 +151,20 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
                 width: SET_ROW_LABEL_WIDTH,
                 gap: spacing[0.5],
                 borderRadius: radii.control,
-                backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+                backgroundColor: pressed
+                  ? colors.panel.link.pressed
+                  : "transparent",
               },
             ]}
           >
             <Text variant="bodyStrong" color={typeColor}>
               {label}
             </Text>
-            <ChevronDown size={sizes.icon.xs - 2} color={typeColor} strokeWidth={2.6} />
+            <ChevronDown
+              size={sizes.icon.xs - 2}
+              color={typeColor}
+              strokeWidth={2.6}
+            />
           </Pressable>
         ) : (
           <View
@@ -145,7 +180,9 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
 
         <SetInput
           value={toDisplayWeight(workoutSet.weightInKg, unitSystem)}
-          placeholder={formatPlaceholder(toDisplayWeight(suggestedWeightInKg, unitSystem))}
+          placeholder={formatPlaceholder(
+            toDisplayWeight(suggestedWeightInKg, unitSystem),
+          )}
           isDecimal
           isDisabled={isCompleted}
           accessibilityLabel={`Carga da série ${label} em ${units.weight}`}
@@ -153,7 +190,10 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
             updateSet({
               exerciseIndex,
               setId: workoutSet.id,
-              patch: { weightInKg: weight === null ? null : toKilograms(weight, unitSystem) },
+              patch: {
+                weightInKg:
+                  weight === null ? null : toKilograms(weight, unitSystem),
+              },
             })
           }
         />
@@ -163,7 +203,9 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
           placeholder={formatPlaceholder(suggestedReps)}
           isDisabled={isCompleted}
           accessibilityLabel={`Repetições da série ${label}`}
-          onCommit={reps => updateSet({ exerciseIndex, setId: workoutSet.id, patch: { reps } })}
+          onCommit={reps =>
+            updateSet({ exerciseIndex, setId: workoutSet.id, patch: { reps } })
+          }
         />
 
         <Pressable
@@ -179,14 +221,22 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
               borderRadius: radii.control,
               borderWidth: isCompleted ? 0 : 1.5,
               borderColor: isCurrent ? run.set.currentBorder : run.set.border,
-              backgroundColor: isCompleted ? run.setDone.checkBackground : "transparent",
+              backgroundColor: isCompleted
+                ? run.setDone.checkBackground
+                : "transparent",
               opacity: pressed ? 0.7 : 1,
             },
           ]}
         >
           <Check
             size={sizes.icon.md}
-            color={isCompleted ? run.setDone.check : isCurrent ? run.set.currentBorder : run.set.check}
+            color={
+              isCompleted
+                ? run.setDone.check
+                : isCurrent
+                  ? run.set.currentBorder
+                  : run.set.check
+            }
             strokeWidth={isCompleted ? 3 : 2.4}
           />
         </Pressable>
@@ -214,7 +264,10 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
           {hasDetails ? (
             <PencilLine size={sizes.icon.xs} color={colors.text.muted} />
           ) : (
-            <MessageSquarePlus size={sizes.icon.xs} color={colors.addButton.text} />
+            <MessageSquarePlus
+              size={sizes.icon.xs}
+              color={colors.addButton.text}
+            />
           )}
           <Text
             variant="caption"

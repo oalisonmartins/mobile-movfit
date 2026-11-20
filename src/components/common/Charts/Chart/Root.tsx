@@ -1,6 +1,11 @@
 import { ReactNode, useState } from "react"
 import { View } from "react-native"
-import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } from "react-native-gesture-handler"
+import {
+  GestureDetector,
+  useCompetingGestures,
+  usePanGesture,
+  useTapGesture,
+} from "react-native-gesture-handler"
 import { useChartReveal } from "@/hooks/charts/use-chart-reveal"
 import { useWidth } from "@/hooks/charts/use-width"
 import { buildChartLayout } from "@/utils/charts/build-chart-layout"
@@ -37,7 +42,9 @@ export const Root = ({
 }: Props) => {
   const { width, onLayout } = useWidth()
 
-  const [internalActiveIndex, setInternalActiveIndex] = useState<number | null>(null)
+  const [internalActiveIndex, setInternalActiveIndex] = useState<number | null>(
+    null,
+  )
   const isControlled = controlledActiveIndex !== undefined
   const activeIndex = isControlled ? controlledActiveIndex : internalActiveIndex
 
@@ -47,10 +54,22 @@ export const Root = ({
     onActiveIndexChange?.(index)
   }
 
-  const definedValues = values.filter((value): value is number => value !== null)
-  const revealProgress = useChartReveal(`${labels.join("|")}#${definedValues.join("|")}`)
+  const definedValues = values.filter(
+    (value): value is number => value !== null,
+  )
+  const revealProgress = useChartReveal(
+    `${labels.join("|")}#${definedValues.join("|")}`,
+  )
 
-  const layout = buildChartLayout({ width, height, labels, values: definedValues, scale, maximum, hasBoundaryGap })
+  const layout = buildChartLayout({
+    width,
+    height,
+    labels,
+    values: definedValues,
+    scale,
+    maximum,
+    hasBoundaryGap,
+  })
 
   const selectIndexAt = (positionX: number) => {
     setActiveIndex(layout.getIndexAt(positionX))
@@ -69,7 +88,10 @@ export const Root = ({
 
   const pan = usePanGesture({
     runOnJS: true,
-    activeOffsetX: [-HORIZONTAL_ACTIVATION_OFFSET, HORIZONTAL_ACTIVATION_OFFSET],
+    activeOffsetX: [
+      -HORIZONTAL_ACTIVATION_OFFSET,
+      HORIZONTAL_ACTIVATION_OFFSET,
+    ],
     failOffsetY: [-VERTICAL_FAILURE_OFFSET, VERTICAL_FAILURE_OFFSET],
     onUpdate: event => selectIndexAt(event.x),
   })
@@ -77,13 +99,28 @@ export const Root = ({
   const gesture = useCompetingGestures(pan, tap)
 
   const plot = (
-    <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
+    <View
+      onLayout={onLayout}
+      style={{ height }}
+      accessible
+      accessibilityLabel={accessibilityLabel}
+    >
       {width > 0 ? children : null}
     </View>
   )
 
   return (
-    <ChartContext.Provider value={{ labels, width, height, layout, hasBoundaryGap, activeIndex, revealProgress }}>
+    <ChartContext.Provider
+      value={{
+        labels,
+        width,
+        height,
+        layout,
+        hasBoundaryGap,
+        activeIndex,
+        revealProgress,
+      }}
+    >
       <GestureDetector gesture={gesture}>{plot}</GestureDetector>
     </ChartContext.Provider>
   )

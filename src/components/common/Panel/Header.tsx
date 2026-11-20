@@ -19,12 +19,20 @@ export const Header = ({ title, description, action }: Props) => {
   return (
     <View style={styles.container}>
       <View style={styles.textsGroup}>
-        <Text variant="panelTitle" color={panel.title} accessibilityRole="header">
+        <Text
+          variant="panelTitle"
+          color={panel.title}
+          accessibilityRole="header"
+        >
           {title}
         </Text>
 
         {description && (
-          <Text variant="sm" color={panel.description} style={styles.description}>
+          <Text
+            variant="sm"
+            color={panel.description}
+            style={styles.description}
+          >
             {description}
           </Text>
         )}

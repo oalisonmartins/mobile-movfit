@@ -6,7 +6,12 @@ const LOGO_HEIGHT = 24
 
 export const Logo = () => {
   return (
-    <View style={{ alignSelf: "flex-start" }} accessible accessibilityRole="image" accessibilityLabel="Movfit">
+    <View
+      style={{ alignSelf: "flex-start" }}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel="Movfit"
+    >
       <BrandMark variant="horizontal" height={LOGO_HEIGHT} />
     </View>
   )

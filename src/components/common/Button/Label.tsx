@@ -17,7 +17,11 @@ export const Label = ({ children }: Props) => {
   })
 
   return (
-    <Text variant={size === "sm" ? "label" : "bodyStrong"} style={styles.label} numberOfLines={1}>
+    <Text
+      variant={size === "sm" ? "label" : "bodyStrong"}
+      style={styles.label}
+      numberOfLines={1}
+    >
       {children}
     </Text>
   )

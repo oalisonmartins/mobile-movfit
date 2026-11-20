@@ -9,7 +9,9 @@ import { clamp } from "../numbers/clamp"
 
 export const pickTrainingDays = (daysPerWeek: number) => {
   const patternKey = clamp(daysPerWeek, MIN_TRAINING_DAYS, MAX_TRAINING_DAYS)
-  const pattern = TRAINING_DAY_PATTERNS[patternKey] ?? TRAINING_DAY_PATTERNS[DEFAULT_TRAINING_DAYS]
+  const pattern =
+    TRAINING_DAY_PATTERNS[patternKey] ??
+    TRAINING_DAY_PATTERNS[DEFAULT_TRAINING_DAYS]
 
   return pattern.map(weekDayIndex => WEEK_DAYS[weekDayIndex])
 }

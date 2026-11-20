@@ -26,11 +26,13 @@ export const SET_TYPE_CATEGORIES: Record<SetType, SetTypeCategory> = {
 
 export const CUSTOM_SET_TYPE_CATEGORY: SetTypeCategory = "technique"
 
-export const DEFAULT_SET_TYPE_OPTIONS: SetTypeOption[] = SET_TYPES.map(type => ({
-  id: type,
-  label: SET_TYPE_LABELS[type],
-  description: SET_TYPE_DESCRIPTIONS[type],
-  shortLabel: SET_TYPE_SHORT_LABELS[type],
-  category: SET_TYPE_CATEGORIES[type],
-  isCustom: false,
-}))
+export const DEFAULT_SET_TYPE_OPTIONS: SetTypeOption[] = SET_TYPES.map(
+  type => ({
+    id: type,
+    label: SET_TYPE_LABELS[type],
+    description: SET_TYPE_DESCRIPTIONS[type],
+    shortLabel: SET_TYPE_SHORT_LABELS[type],
+    category: SET_TYPE_CATEGORIES[type],
+    isCustom: false,
+  }),
+)

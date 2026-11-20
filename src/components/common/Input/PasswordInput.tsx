@@ -4,7 +4,10 @@ import { Pressable } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Input, type InputProps } from "./Input"
 
-export type PasswordInputProps = Omit<InputProps, "secureTextEntry" | "trailing">
+export type PasswordInputProps = Omit<
+  InputProps,
+  "secureTextEntry" | "trailing"
+>
 
 export const PasswordInput = (props: PasswordInputProps) => {
   const {

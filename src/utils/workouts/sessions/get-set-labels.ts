@@ -4,7 +4,10 @@ interface SetTypeReference {
   typeId: string
 }
 
-export const getSetLabels = (sets: SetTypeReference[], options: SetTypeOption[]) => {
+export const getSetLabels = (
+  sets: SetTypeReference[],
+  options: SetTypeOption[],
+) => {
   let workingSetNumber = 0
 
   return sets.map(workoutSet => {

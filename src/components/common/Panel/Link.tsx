@@ -22,7 +22,10 @@ export const Link = ({ onPress, accessibilityLabel }: Props) => {
       hitSlop={(sizes.minTouch - LINK_SIZE) / 2}
       style={({ pressed }) => [
         styles.container,
-        { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : "transparent" },
+        {
+          borderRadius: radii.full,
+          backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+        },
       ]}
     >
       <ChevronRight size={sizes.icon.sm} color={colors.panel.link.icon} />

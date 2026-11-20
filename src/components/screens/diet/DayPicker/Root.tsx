@@ -12,7 +12,10 @@ export const Root = ({ children }: Props) => {
   } = useUnistyles()
 
   return (
-    <View accessibilityRole="tablist" style={[styles.container, { gap: spacing[1.5] }]}>
+    <View
+      accessibilityRole="tablist"
+      style={[styles.container, { gap: spacing[1.5] }]}
+    >
       {children}
     </View>
   )

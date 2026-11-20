@@ -10,11 +10,19 @@ type Props<T extends string> = {
   columns?: 1 | 2
 }
 
-export const SingleChoice = <T extends string>({ options, value, onChange, columns = 1 }: Props<T>) => {
+export const SingleChoice = <T extends string>({
+  options,
+  value,
+  onChange,
+  columns = 1,
+}: Props<T>) => {
   const isGrid = columns === 2
 
   return (
-    <View accessibilityRole="radiogroup" style={[styles.container, isGrid && styles.grid]}>
+    <View
+      accessibilityRole="radiogroup"
+      style={[styles.container, isGrid && styles.grid]}
+    >
       {options.map(option => (
         <View key={option.value} style={isGrid ? styles.gridItem : undefined}>
           <ChoiceCard

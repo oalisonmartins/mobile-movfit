@@ -2,7 +2,12 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 import { useEffect, useState } from "react"
 import { create } from "zustand"
 import { createJSONStorage, persist } from "zustand/middleware"
-import type { RestTimer, WorkoutSession, WorkoutSessionExercise, WorkoutSessionSet } from "@/types/workout-session"
+import type {
+  RestTimer,
+  WorkoutSession,
+  WorkoutSessionExercise,
+  WorkoutSessionSet,
+} from "@/types/workout-session"
 import { moveItem } from "@/utils/move-item"
 import { createSessionSet } from "@/utils/workouts/sessions/create-session-set"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
@@ -20,9 +25,15 @@ export const useWorkoutHistoryStore = create<HistoryState>()(
   persist(
     set => ({
       sessions: [],
-      add: session => set(state => ({ sessions: [session, ...state.sessions].slice(0, HISTORY_LIMIT) })),
+      add: session =>
+        set(state => ({
+          sessions: [session, ...state.sessions].slice(0, HISTORY_LIMIT),
+        })),
     }),
-    { name: "movfit:workout-sessions", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "movfit:workout-sessions",
+      storage: createJSONStorage(() => AsyncStorage),
+    },
   ),
 )
 
@@ -72,15 +83,24 @@ interface UpdateExerciseInput {
   update: (exercise: WorkoutSessionExercise) => WorkoutSessionExercise
 }
 
-const updateExercise = ({ session, exerciseIndex, update }: UpdateExerciseInput): WorkoutSession => ({
+const updateExercise = ({
+  session,
+  exerciseIndex,
+  update,
+}: UpdateExerciseInput): WorkoutSession => ({
   ...session,
-  exercises: session.exercises.map((exercise, index) => (index === exerciseIndex ? update(exercise) : exercise)),
+  exercises: session.exercises.map((exercise, index) =>
+    index === exerciseIndex ? update(exercise) : exercise,
+  ),
 })
 
 const getRestedSeconds = (restTimer: RestTimer, now: number) => {
   const restedUntil = Math.min(now, restTimer.endsAt)
 
-  return Math.max(0, Math.round((restedUntil - restTimer.startedAt) / MILLISECONDS_IN_SECOND))
+  return Math.max(
+    0,
+    Math.round((restedUntil - restTimer.startedAt) / MILLISECONDS_IN_SECOND),
+  )
 }
 
 const getMovedIndex = (currentIndex: number, { from, to }: MoveInput) => {
@@ -102,14 +122,21 @@ export const useWorkoutSessionStore = create<SessionState>()(
     (set, get) => ({
       ...EMPTY_SESSION_STATE,
       start: session => set({ ...EMPTY_SESSION_STATE, session }),
-      goToExercise: exerciseIndex => set({ currentExerciseIndex: exerciseIndex }),
+      goToExercise: exerciseIndex =>
+        set({ currentExerciseIndex: exerciseIndex }),
       moveExercise: move =>
         set(state => {
           if (!state.session) return state
 
           return {
-            session: { ...state.session, exercises: moveItem({ items: state.session.exercises, ...move }) },
-            currentExerciseIndex: getMovedIndex(state.currentExerciseIndex, move),
+            session: {
+              ...state.session,
+              exercises: moveItem({ items: state.session.exercises, ...move }),
+            },
+            currentExerciseIndex: getMovedIndex(
+              state.currentExerciseIndex,
+              move,
+            ),
           }
         }),
       addSet: exerciseIndex =>
@@ -122,7 +149,10 @@ export const useWorkoutSessionStore = create<SessionState>()(
               exerciseIndex,
               update: exercise => ({
                 ...exercise,
-                sets: [...exercise.sets, createSessionSet({ typeId: exercise.sets.at(-1)?.typeId })],
+                sets: [
+                  ...exercise.sets,
+                  createSessionSet({ typeId: exercise.sets.at(-1)?.typeId }),
+                ],
               }),
             }),
           }
@@ -138,7 +168,9 @@ export const useWorkoutSessionStore = create<SessionState>()(
               update: exercise => ({
                 ...exercise,
                 sets: exercise.sets.map(workoutSet =>
-                  workoutSet.id === setId ? { ...workoutSet, ...patch } : workoutSet,
+                  workoutSet.id === setId
+                    ? { ...workoutSet, ...patch }
+                    : workoutSet,
                 ),
               }),
             }),
@@ -154,7 +186,9 @@ export const useWorkoutSessionStore = create<SessionState>()(
               exerciseIndex,
               update: exercise => ({
                 ...exercise,
-                sets: exercise.sets.filter(workoutSet => workoutSet.id !== setId),
+                sets: exercise.sets.filter(
+                  workoutSet => workoutSet.id !== setId,
+                ),
               }),
             }),
           }
@@ -167,7 +201,10 @@ export const useWorkoutSessionStore = create<SessionState>()(
             session: updateExercise({
               session: state.session,
               exerciseIndex,
-              update: exercise => ({ ...exercise, sets: moveItem({ items: exercise.sets, from, to }) }),
+              update: exercise => ({
+                ...exercise,
+                sets: moveItem({ items: exercise.sets, from, to }),
+              }),
             }),
           }
         }),
@@ -178,7 +215,11 @@ export const useWorkoutSessionStore = create<SessionState>()(
 
         set({
           isRestPromptVisible: false,
-          restTimer: { startedAt: now, endsAt: now + durationInSeconds * MILLISECONDS_IN_SECOND, durationInSeconds },
+          restTimer: {
+            startedAt: now,
+            endsAt: now + durationInSeconds * MILLISECONDS_IN_SECOND,
+            durationInSeconds,
+          },
         })
       },
       extendRest: seconds =>
@@ -202,7 +243,8 @@ export const useWorkoutSessionStore = create<SessionState>()(
             session: {
               ...state.session,
               totalRestedTimeInSeconds:
-                state.session.totalRestedTimeInSeconds + getRestedSeconds(state.restTimer, Date.now()),
+                state.session.totalRestedTimeInSeconds +
+                getRestedSeconds(state.restTimer, Date.now()),
             },
           }
         }),
@@ -217,11 +259,15 @@ export const useWorkoutSessionStore = create<SessionState>()(
         set(state => {
           if (!state.session) return { isRestPromptVisible: false }
 
-          const nextPendingSet = findNextPendingSet(state.session, state.currentExerciseIndex)
+          const nextPendingSet = findNextPendingSet(
+            state.session,
+            state.currentExerciseIndex,
+          )
 
           return {
             isRestPromptVisible: false,
-            currentExerciseIndex: nextPendingSet?.exerciseIndex ?? state.currentExerciseIndex,
+            currentExerciseIndex:
+              nextPendingSet?.exerciseIndex ?? state.currentExerciseIndex,
           }
         }),
       finish: () => {
@@ -240,14 +286,25 @@ export const useWorkoutSessionStore = create<SessionState>()(
       },
       discard: () => set(EMPTY_SESSION_STATE),
     }),
-    { name: "movfit:workout-session", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "movfit:workout-session",
+      storage: createJSONStorage(() => AsyncStorage),
+    },
   ),
 )
 
 export const useSessionHydrated = () => {
-  const [isHydrated, setIsHydrated] = useState(useWorkoutSessionStore.persist.hasHydrated())
+  const [isHydrated, setIsHydrated] = useState(
+    useWorkoutSessionStore.persist.hasHydrated(),
+  )
 
-  useEffect(() => useWorkoutSessionStore.persist.onFinishHydration(() => setIsHydrated(true)), [])
+  useEffect(
+    () =>
+      useWorkoutSessionStore.persist.onFinishHydration(() =>
+        setIsHydrated(true),
+      ),
+    [],
+  )
 
   return isHydrated
 }

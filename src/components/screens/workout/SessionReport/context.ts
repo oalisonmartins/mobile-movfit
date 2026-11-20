@@ -8,7 +8,8 @@ interface SessionReportContextValue {
   setTypeOptions: SetTypeOption[]
 }
 
-export const SessionReportContext = createContext<SessionReportContextValue | null>(null)
+export const SessionReportContext =
+  createContext<SessionReportContextValue | null>(null)
 
 export const useSessionReport = () => {
   const context = useContext(SessionReportContext)

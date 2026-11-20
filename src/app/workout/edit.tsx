@@ -37,7 +37,11 @@ export const EditWorkoutScreen = () => {
     updatePlan.mutate(
       {
         workoutPlanId: workoutPlan.id,
-        workoutPlan: buildUpdateWorkoutPlanInput({ planWorkoutDays, input, days }),
+        workoutPlan: buildUpdateWorkoutPlanInput({
+          planWorkoutDays,
+          input,
+          days,
+        }),
       },
       {
         onSuccess: () => {
@@ -66,11 +70,17 @@ export const EditWorkoutScreen = () => {
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title={SCREEN_TITLE} onBack={() => router.back()} />
         <View style={{ padding: sizes.screen.paddingX }}>
-          {workoutSetTypes.isPending || preference.isPending || plan.isLoading || planDays.isLoading ? (
+          {workoutSetTypes.isPending ||
+          preference.isPending ||
+          plan.isLoading ||
+          planDays.isLoading ? (
             <ScreenSkeleton />
           ) : (
             <ErrorState
-              message={error?.message ?? "Você não tem um plano de treino ativo para editar"}
+              message={
+                error?.message ??
+                "Você não tem um plano de treino ativo para editar"
+              }
               onRetry={() => {
                 preference.refetch()
                 plan.refetch()
@@ -90,14 +100,20 @@ export const EditWorkoutScreen = () => {
     <PlanEditor
       title={SCREEN_TITLE}
       initialName={activePlan.name}
-      initialDays={createDayDraftsFromPlan(activePlanDays, workoutSetTypes.data ?? [], unitSystem)}
+      initialDays={createDayDraftsFromPlan(
+        activePlanDays,
+        workoutSetTypes.data ?? [],
+        unitSystem,
+      )}
       initialMode={activePlan.mode}
       hasSavedMode
       preference={preference.data}
       submitLabel="Salvar alterações"
       isSubmitting={updatePlan.isPending}
       onCancel={() => router.back()}
-      onSubmit={submission => saveWorkoutPlan(activePlan, activePlanDays, submission)}
+      onSubmit={submission =>
+        saveWorkoutPlan(activePlan, activePlanDays, submission)
+      }
     />
   )
 }

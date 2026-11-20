@@ -1,7 +1,10 @@
 import { createContext, useContext } from "react"
 import type { ExerciseProgression } from "@/types/progression"
 import type { SetTypeOption } from "@/types/set-type"
-import type { WorkoutSession, WorkoutSessionExercise } from "@/types/workout-session"
+import type {
+  WorkoutSession,
+  WorkoutSessionExercise,
+} from "@/types/workout-session"
 import type { ExercisePerformance } from "@/utils/workouts/sessions/find-recent-exercise-performances"
 
 export type SetEditorMode = "type" | "details"
@@ -31,7 +34,8 @@ interface WorkoutSessionContextValue {
   closeExerciseList: () => void
 }
 
-export const WorkoutSessionContext = createContext<WorkoutSessionContextValue | null>(null)
+export const WorkoutSessionContext =
+  createContext<WorkoutSessionContextValue | null>(null)
 
 export const useWorkoutSession = () => {
   const context = useContext(WorkoutSessionContext)

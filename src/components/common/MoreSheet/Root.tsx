@@ -14,7 +14,10 @@ export const Root = ({ visible, onClose, children }: Props) => {
   const {
     theme: { zIndex },
   } = useUnistyles()
-  const { mounted, progress, scrimStyle, sheetStyle } = useSheetTransition(visible, onClose)
+  const { mounted, progress, scrimStyle, sheetStyle } = useSheetTransition(
+    visible,
+    onClose,
+  )
   const [peekedItem, setPeekedItem] = useState<PeekedItem | null>(null)
 
   useEffect(() => {
@@ -28,8 +31,21 @@ export const Root = ({ visible, onClose, children }: Props) => {
   }
 
   return (
-    <MoreSheetContext value={{ visible, onClose, progress, scrimStyle, sheetStyle, peekedItem, setPeekedItem }}>
-      <View pointerEvents={visible ? "box-none" : "none"} style={[styles.container, { zIndex: zIndex.dockSheet }]}>
+    <MoreSheetContext
+      value={{
+        visible,
+        onClose,
+        progress,
+        scrimStyle,
+        sheetStyle,
+        peekedItem,
+        setPeekedItem,
+      }}
+    >
+      <View
+        pointerEvents={visible ? "box-none" : "none"}
+        style={[styles.container, { zIndex: zIndex.dockSheet }]}
+      >
         {children}
       </View>
     </MoreSheetContext>

@@ -10,7 +10,8 @@ interface SortableListContextValue {
   move: (from: number, to: number) => void
 }
 
-export const SortableListContext = createContext<SortableListContextValue | null>(null)
+export const SortableListContext =
+  createContext<SortableListContextValue | null>(null)
 
 export const useSortableList = () => {
   const context = useContext(SortableListContext)
@@ -26,7 +27,8 @@ interface SortableItemContextValue {
   index: number
 }
 
-export const SortableItemContext = createContext<SortableItemContextValue | null>(null)
+export const SortableItemContext =
+  createContext<SortableItemContextValue | null>(null)
 
 export const useSortableItem = () => {
   const context = useContext(SortableItemContext)

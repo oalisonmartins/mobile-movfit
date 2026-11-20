@@ -2,7 +2,8 @@
 // Ver docs/API_MAP.md. Substituir pelas chamadas reais quando existirem.
 import type { Subscription } from "@/types/subscription"
 
-export const mockDelay = <T>(value: T, ms = 400) => new Promise<T>(resolve => setTimeout(() => resolve(value), ms))
+export const mockDelay = <T>(value: T, ms = 400) =>
+  new Promise<T>(resolve => setTimeout(() => resolve(value), ms))
 
 export const subscriptionMock: Subscription = {
   currentPlanId: "free",
@@ -55,14 +56,17 @@ export const subscriptionMock: Subscription = {
 export const FAQ = [
   {
     question: "Posso cancelar quando quiser?",
-    answer: "Sim. Você mantém o acesso até o fim do período já pago e seus dados continuam salvos.",
+    answer:
+      "Sim. Você mantém o acesso até o fim do período já pago e seus dados continuam salvos.",
   },
   {
     question: "O que acontece com meus planos de treino?",
-    answer: "No Gratuito você mantém um plano ativo. Os outros ficam arquivados, não são apagados.",
+    answer:
+      "No Gratuito você mantém um plano ativo. Os outros ficam arquivados, não são apagados.",
   },
   {
     question: "As metas mudam de plano para plano?",
-    answer: "Não. O cálculo de calorias, macros e água é o mesmo para todos — o Pro só recalcula automaticamente.",
+    answer:
+      "Não. O cálculo de calorias, macros e água é o mesmo para todos — o Pro só recalcula automaticamente.",
   },
 ]

@@ -1,6 +1,11 @@
 import { type ReactNode, useEffect, useId } from "react"
 import { StyleSheet, View } from "react-native"
-import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from "react-native-reanimated"
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated"
 import Svg, { Circle, Defs, LinearGradient, Stop } from "react-native-svg"
 import { useUnistyles } from "react-native-unistyles"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
@@ -23,7 +28,13 @@ type Props = {
   children?: ReactNode
 }
 
-export const RingChart = ({ progress, size = "medium", color, trackColor, children }: Props) => {
+export const RingChart = ({
+  progress,
+  size = "medium",
+  color,
+  trackColor,
+  children,
+}: Props) => {
   const {
     theme: { colors, sizes, motion },
   } = useUnistyles()
@@ -40,7 +51,11 @@ export const RingChart = ({ progress, size = "medium", color, trackColor, childr
   const animatedProgress = useSharedValue(reduceMotion ? value : 0)
 
   useEffect(() => {
-    animatedProgress.set(reduceMotion ? value : withTiming(value, { duration: motion.ring, easing: EASE_OUT }))
+    animatedProgress.set(
+      reduceMotion
+        ? value
+        : withTiming(value, { duration: motion.ring, easing: EASE_OUT }),
+    )
   }, [value, reduceMotion, motion.ring, animatedProgress])
 
   const arcProps = useAnimatedProps(() => ({
@@ -56,10 +71,18 @@ export const RingChart = ({ progress, size = "medium", color, trackColor, childr
       accessibilityLabel={`${Math.round(value * 100)}% concluído`}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}
     >
-      <Svg width={diameter} height={diameter} style={{ transform: [{ rotate: "-90deg" }] }}>
+      <Svg
+        width={diameter}
+        height={diameter}
+        style={{ transform: [{ rotate: "-90deg" }] }}
+      >
         <Defs>
           <LinearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={ringColor} stopOpacity={GRADIENT_START_OPACITY} />
+            <Stop
+              offset="0"
+              stopColor={ringColor}
+              stopOpacity={GRADIENT_START_OPACITY}
+            />
             <Stop offset="1" stopColor={ringColor} stopOpacity={1} />
           </LinearGradient>
         </Defs>

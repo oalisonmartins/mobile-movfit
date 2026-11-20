@@ -44,13 +44,24 @@ export const Exercise = ({
     setTypeOptions,
   )
   const setsCount = exercise.setTypeIds.length
-  const typeLabels = exercise.setTypeIds.map(typeId => findSetTypeOption(setTypeOptions, typeId)?.label ?? "")
+  const typeLabels = exercise.setTypeIds.map(
+    typeId => findSetTypeOption(setTypeOptions, typeId)?.label ?? "",
+  )
 
   const addSet = () =>
-    onChange({ setTypeIds: [...exercise.setTypeIds, exercise.setTypeIds.at(-1) ?? DEFAULT_SET_TYPE_ID] })
+    onChange({
+      setTypeIds: [
+        ...exercise.setTypeIds,
+        exercise.setTypeIds.at(-1) ?? DEFAULT_SET_TYPE_ID,
+      ],
+    })
 
   const removeSet = (setIndex: number) =>
-    onChange({ setTypeIds: exercise.setTypeIds.filter((_, currentIndex) => currentIndex !== setIndex) })
+    onChange({
+      setTypeIds: exercise.setTypeIds.filter(
+        (_, currentIndex) => currentIndex !== setIndex,
+      ),
+    })
 
   return (
     <View
@@ -90,12 +101,16 @@ export const Exercise = ({
               label={labels[setIndex] ?? ""}
               typeLabel={typeLabels[setIndex] ?? ""}
               canRemove={setsCount > 1}
-              onEditType={onEditSetType ? () => onEditSetType(setIndex) : undefined}
+              onEditType={
+                onEditSetType ? () => onEditSetType(setIndex) : undefined
+              }
               onRemove={() => removeSet(setIndex)}
             />
           ))}
 
-          {setsCount < MAX_SETS ? <AddSetButton exerciseName={exercise.name} onPress={addSet} /> : null}
+          {setsCount < MAX_SETS ? (
+            <AddSetButton exerciseName={exercise.name} onPress={addSet} />
+          ) : null}
 
           <Metrics exercise={exercise} onChange={onChange} />
         </Animated.View>

@@ -3,7 +3,11 @@ import { Salad } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
 import { useDiets } from "@/hooks/queries/diet/use-diets"
@@ -12,10 +16,15 @@ import { describeDietSummary } from "@/utils/diets/describe-diet-summary"
 
 const DEFAULT_DIET_NAME = "Dieta sem nome"
 
-const openDiet = (dietId: string) => router.navigate({ pathname: "/diet/[id]", params: { id: dietId } })
+const openDiet = (dietId: string) =>
+  router.navigate({ pathname: "/diet/[id]", params: { id: dietId } })
 
 const sortByNewest = (diets: DietSummary[]) =>
-  diets.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
+  diets
+    .slice()
+    .sort(
+      (first, second) => second.createdAt.getTime() - first.createdAt.getTime(),
+    )
 
 export const DietHistoryScreen = () => {
   const {
@@ -25,7 +34,9 @@ export const DietHistoryScreen = () => {
   const diets = useDiets()
 
   const activeDiet = diets.data?.find(diet => diet.isActive)
-  const previousDiets = sortByNewest(diets.data?.filter(diet => !diet.isActive) ?? [])
+  const previousDiets = sortByNewest(
+    diets.data?.filter(diet => !diet.isActive) ?? [],
+  )
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -40,7 +51,10 @@ export const DietHistoryScreen = () => {
         {diets.isPending ? (
           <ScreenSkeleton cards={2} />
         ) : diets.isError ? (
-          <ErrorState message={diets.error.message} onRetry={() => diets.refetch()} />
+          <ErrorState
+            message={diets.error.message}
+            onRetry={() => diets.refetch()}
+          />
         ) : diets.data.length === 0 ? (
           <EmptyState
             icon={Salad}
@@ -66,7 +80,10 @@ export const DietHistoryScreen = () => {
             ) : null}
 
             {previousDiets.length > 0 ? (
-              <Settings.Section title="Anteriores" footer="Abra uma dieta para ver as refeições ou voltar a usá-la.">
+              <Settings.Section
+                title="Anteriores"
+                footer="Abra uma dieta para ver as refeições ou voltar a usá-la."
+              >
                 {previousDiets.map((diet, dietIndex) => (
                   <Settings.Row
                     key={diet.id}

@@ -7,11 +7,14 @@ import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
 
 export const SetTypeSheet = () => {
-  const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } = useWorkoutSession()
+  const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
+    useWorkoutSession()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
 
   const isVisible = setEditor?.mode === "type"
-  const setIndex = exercise.sets.findIndex(workoutSet => workoutSet.id === setEditor?.setId)
+  const setIndex = exercise.sets.findIndex(
+    workoutSet => workoutSet.id === setEditor?.setId,
+  )
   const workoutSet = isVisible ? exercise.sets[setIndex] : undefined
   const label = getSetLabels(exercise.sets, setTypeOptions)[setIndex]
 
@@ -25,7 +28,11 @@ export const SetTypeSheet = () => {
 
   const resetRemovedType = (option: SetTypeOption) => {
     if (workoutSet?.typeId === option.id) {
-      updateSet({ exerciseIndex, setId: workoutSet.id, patch: { typeId: DEFAULT_SET_TYPE_ID } })
+      updateSet({
+        exerciseIndex,
+        setId: workoutSet.id,
+        patch: { typeId: DEFAULT_SET_TYPE_ID },
+      })
     }
   }
 

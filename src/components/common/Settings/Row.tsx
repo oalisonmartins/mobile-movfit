@@ -45,7 +45,9 @@ export const Row = ({
       onPress={onPress}
       disabled={!onPress || isLoading}
       accessibilityRole={accessibilityRole}
-      accessibilityLabel={[label, value, description].filter(Boolean).join(", ")}
+      accessibilityLabel={[label, value, description]
+        .filter(Boolean)
+        .join(", ")}
       accessibilityState={{ ...accessibilityState, busy: isLoading }}
       style={({ pressed }) => [
         styles.container,
@@ -81,9 +83,16 @@ export const Row = ({
           {value}
         </Text>
       ) : null}
-      {isLoading ? <ActivityIndicator size="small" color={colors.status.activityIndicator} /> : null}
+      {isLoading ? (
+        <ActivityIndicator
+          size="small"
+          color={colors.status.activityIndicator}
+        />
+      ) : null}
       {trailing}
-      {hasChevron ? <ChevronRight size={sizes.icon.sm} color={colors.text.muted} /> : null}
+      {hasChevron ? (
+        <ChevronRight size={sizes.icon.sm} color={colors.text.muted} />
+      ) : null}
     </Pressable>
   )
 }

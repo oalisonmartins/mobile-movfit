@@ -22,10 +22,13 @@ export const useNotificationStream = (enabled: boolean) => {
       return
     }
 
-    const source = new EventSource<StreamEvent>(`${process.env.EXPO_PUBLIC_API_URL}/notification/stream`, {
-      headers: { Authorization: `Bearer ${tokens.accessToken}` },
-      pollingInterval: RECONNECT_INTERVAL_IN_MS,
-    })
+    const source = new EventSource<StreamEvent>(
+      `${process.env.EXPO_PUBLIC_API_URL}/notification/stream`,
+      {
+        headers: { Authorization: `Bearer ${tokens.accessToken}` },
+        pollingInterval: RECONNECT_INTERVAL_IN_MS,
+      },
+    )
 
     source.addEventListener("weight-log-notification", event => {
       try {

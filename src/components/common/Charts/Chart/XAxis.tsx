@@ -10,7 +10,11 @@ type Props = {
   highlightActive?: boolean
 }
 
-export const XAxis = ({ showAllLabels = false, onlyActive = false, highlightActive = false }: Props) => {
+export const XAxis = ({
+  showAllLabels = false,
+  onlyActive = false,
+  highlightActive = false,
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -24,7 +28,8 @@ export const XAxis = ({ showAllLabels = false, onlyActive = false, highlightActi
     return showAllLabels || index % layout.categoryLabelInterval === 0
   }
 
-  const isLabelEmphasized = (index: number) => highlightActive && index === emphasizedIndex
+  const isLabelEmphasized = (index: number) =>
+    highlightActive && index === emphasizedIndex
 
   return (
     <G>
@@ -34,7 +39,9 @@ export const XAxis = ({ showAllLabels = false, onlyActive = false, highlightActi
             key={label}
             x={layout.getX(index)}
             y={layout.categoryLabelY}
-            fill={isLabelEmphasized(index) ? colors.text.primary : colors.chart.axis}
+            fill={
+              isLabelEmphasized(index) ? colors.text.primary : colors.chart.axis
+            }
             fontSize={CHART_AXIS_FONT_SIZE}
             fontFamily={isLabelEmphasized(index) ? fonts.bold : fonts.medium}
             textAnchor="middle"

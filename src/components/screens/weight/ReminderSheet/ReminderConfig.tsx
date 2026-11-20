@@ -42,7 +42,9 @@ export const WeightReminderConfig = ({
               if (allowedWeekDays.includes(weekDay)) {
                 return setRemindersConfig(config => ({
                   ...config,
-                  allowedWeekDays: config.allowedWeekDays.filter(day => day !== weekDay),
+                  allowedWeekDays: config.allowedWeekDays.filter(
+                    day => day !== weekDay,
+                  ),
                 }))
               }
 

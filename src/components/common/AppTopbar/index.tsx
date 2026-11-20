@@ -26,7 +26,9 @@ export const AppTopbar = ({ showGreeting = false }: Props) => {
 
   const [open, setOpen] = useState(false)
 
-  const unreadNotificationsCount = useNotificationsStore(state => state.items.filter(item => !item.read).length)
+  const unreadNotificationsCount = useNotificationsStore(
+    state => state.items.filter(item => !item.read).length,
+  )
 
   const name = me.name ?? ""
 
@@ -42,12 +44,18 @@ export const AppTopbar = ({ showGreeting = false }: Props) => {
           progress={dailyProgress.progress}
           onPress={() => router.navigate("/settings")}
         />
-        {showGreeting ? <Topbar.Greeting name={name} summary={summary} /> : <View style={styles.spacer} />}
+        {showGreeting ? (
+          <Topbar.Greeting name={name} summary={summary} />
+        ) : (
+          <View style={styles.spacer} />
+        )}
         <Topbar.Actions>
           <Topbar.Action
             icon={scheme === "dark" ? Sun : Moon}
             onPress={() => setMode(scheme === "dark" ? "light" : "dark")}
-            accessibilityLabel={scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"}
+            accessibilityLabel={
+              scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+            }
           />
           <Topbar.Action
             icon={Bell}

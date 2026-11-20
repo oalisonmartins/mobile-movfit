@@ -1,5 +1,12 @@
 import { router } from "expo-router"
-import { CalendarDays, Gauge, RefreshCw, Save, Target, Timer } from "lucide-react-native"
+import {
+  CalendarDays,
+  Gauge,
+  RefreshCw,
+  Save,
+  Target,
+  Timer,
+} from "lucide-react-native"
 import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
@@ -7,10 +14,21 @@ import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Button } from "@/components/common/Button"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { Field, MultiChoice, NumberPicker, Select, SingleChoice, UnitInput } from "@/components/common/Input"
+import {
+  Field,
+  MultiChoice,
+  NumberPicker,
+  Select,
+  SingleChoice,
+  UnitInput,
+} from "@/components/common/Input"
 import { PageHeader, Screen, StickyFooter } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
-import { EXPERIENCE_LEVEL_LABELS, MUSCLE_LABELS, SESSIONS_DURATION_LABELS } from "@/constants/labels"
+import {
+  EXPERIENCE_LEVEL_LABELS,
+  MUSCLE_LABELS,
+  SESSIONS_DURATION_LABELS,
+} from "@/constants/labels"
 import {
   ACTIVITY_OPTIONS,
   ALLERGY_OPTIONS,
@@ -70,13 +88,22 @@ export const PreferencesScreen = () => {
   const { unitSystem, units } = useUnitSystem()
 
   useEffect(() => {
-    if (!me.data || !workoutPreference.data || !dietPreference.data || !profile.data || form) return
+    if (
+      !me.data ||
+      !workoutPreference.data ||
+      !dietPreference.data ||
+      !profile.data ||
+      form
+    )
+      return
 
     const initialForm: FormState = {
       goal: profile.data.goal,
       height: String(profile.data.height),
       currentWeight: formatDecimal(profile.data.currentWeight),
-      targetWeight: profile.data.targetWeight ? formatDecimal(profile.data.targetWeight) : "",
+      targetWeight: profile.data.targetWeight
+        ? formatDecimal(profile.data.targetWeight)
+        : "",
       activityLevel: profile.data.activityLevel,
       dietType: dietPreference.data.dietType,
       mealsPerDay: dietPreference.data.mealsPerDay,
@@ -104,23 +131,30 @@ export const PreferencesScreen = () => {
     )
   }
 
-  const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm({ ...form, [key]: value })
+  const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
+    setForm({ ...form, [key]: value })
   const isDirty = JSON.stringify(form) !== JSON.stringify(savedForm)
   const workout = workoutPreference.data
   const macroColors = colors.progress.macros
-  const describeTarget = (key: "calories" | "proteins" | "carbohydrates" | "fats") =>
-    formatNumber(pickProgress(nutritionProgress.data, key)?.target ?? 0)
+  const describeTarget = (
+    key: "calories" | "proteins" | "carbohydrates" | "fats",
+  ) => formatNumber(pickProgress(nutritionProgress.data, key)?.target ?? 0)
 
   const submit = () => {
     const nextErrors: Record<string, string> = {}
     const weightSchema = weightText(unitSystem)
     const height = heightText(unitSystem).safeParse(form.height)
     const currentWeight = weightSchema.safeParse(form.currentWeight)
-    const targetWeight = form.targetWeight.trim() ? weightSchema.safeParse(form.targetWeight) : null
+    const targetWeight = form.targetWeight.trim()
+      ? weightSchema.safeParse(form.targetWeight)
+      : null
 
-    if (!height.success) nextErrors.height = height.error.issues[0]?.message ?? ""
-    if (!currentWeight.success) nextErrors.currentWeight = currentWeight.error.issues[0]?.message ?? ""
-    if (targetWeight && !targetWeight.success) nextErrors.targetWeight = targetWeight.error.issues[0]?.message ?? ""
+    if (!height.success)
+      nextErrors.height = height.error.issues[0]?.message ?? ""
+    if (!currentWeight.success)
+      nextErrors.currentWeight = currentWeight.error.issues[0]?.message ?? ""
+    if (targetWeight && !targetWeight.success)
+      nextErrors.targetWeight = targetWeight.error.issues[0]?.message ?? ""
 
     setErrors(nextErrors)
 
@@ -135,7 +169,9 @@ export const PreferencesScreen = () => {
           goal: form.goal,
           height: Number(form.height),
           currentWeight: parseDecimal(form.currentWeight),
-          ...(form.targetWeight.trim() ? { targetWeight: parseDecimal(form.targetWeight) } : {}),
+          ...(form.targetWeight.trim()
+            ? { targetWeight: parseDecimal(form.targetWeight) }
+            : {}),
           unitSystem,
           activityLevel: form.activityLevel,
         },
@@ -174,9 +210,15 @@ export const PreferencesScreen = () => {
         ) : undefined
       }
     >
-      <PageHeader title="Preferências" subtitle="Seu objetivo e seus hábitos definem as metas do app" />
+      <PageHeader
+        title="Preferências"
+        subtitle="Seu objetivo e seus hábitos definem as metas do app"
+      />
 
-      <Settings.Section title="Suas metas diárias" footer="Recalculadas sempre que você salva alterações nesta tela.">
+      <Settings.Section
+        title="Suas metas diárias"
+        footer="Recalculadas sempre que você salva alterações nesta tela."
+      >
         <Settings.Stats
           items={[
             {
@@ -186,12 +228,30 @@ export const PreferencesScreen = () => {
               color: macroColors.calories,
               isWide: true,
             },
-            { label: "Proteína", value: describeTarget("proteins"), unit: "g", color: macroColors.protein },
-            { label: "Carboidratos", value: describeTarget("carbohydrates"), unit: "g", color: macroColors.carbs },
-            { label: "Gordura", value: describeTarget("fats"), unit: "g", color: macroColors.fat },
+            {
+              label: "Proteína",
+              value: describeTarget("proteins"),
+              unit: "g",
+              color: macroColors.protein,
+            },
+            {
+              label: "Carboidratos",
+              value: describeTarget("carbohydrates"),
+              unit: "g",
+              color: macroColors.carbs,
+            },
+            {
+              label: "Gordura",
+              value: describeTarget("fats"),
+              unit: "g",
+              color: macroColors.fat,
+            },
             {
               label: "Água",
-              value: formatNumber(hydrationProgress.data?.targetConsumption ?? 0, 1),
+              value: formatNumber(
+                hydrationProgress.data?.targetConsumption ?? 0,
+                1,
+              ),
               unit: units.volume,
               color: colors.water.ring,
             },
@@ -200,7 +260,11 @@ export const PreferencesScreen = () => {
       </Settings.Section>
 
       <Settings.Section title="Objetivo" variant="form">
-        <SingleChoice options={GOAL_OPTIONS} value={form.goal} onChange={goal => set("goal", goal)} />
+        <SingleChoice
+          options={GOAL_OPTIONS}
+          value={form.goal}
+          onChange={goal => set("goal", goal)}
+        />
       </Settings.Section>
 
       <Settings.Section title="Corpo e rotina" variant="form">
@@ -220,7 +284,9 @@ export const PreferencesScreen = () => {
               label="Peso atual"
               unit={units.weight}
               value={form.currentWeight}
-              onChangeText={currentWeight => set("currentWeight", currentWeight)}
+              onChangeText={currentWeight =>
+                set("currentWeight", currentWeight)
+              }
               error={errors.currentWeight}
             />
           </View>
@@ -274,7 +340,10 @@ export const PreferencesScreen = () => {
       </Settings.Section>
 
       {workout ? (
-        <Settings.Section title="Treino" footer="Para mudar estas preferências, gere um novo plano de treino.">
+        <Settings.Section
+          title="Treino"
+          footer="Para mudar estas preferências, gere um novo plano de treino."
+        >
           <Settings.Row
             isFirst
             icon={Gauge}

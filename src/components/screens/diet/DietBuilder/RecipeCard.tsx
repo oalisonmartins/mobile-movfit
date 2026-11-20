@@ -4,7 +4,10 @@ import { useUnistyles } from "react-native-unistyles"
 import { Input } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
 import type { MealRecipeDraft } from "@/types/diet-draft"
-import { calculateFoodDraftCalories, calculateRecipeDraftCalories } from "@/utils/diets/calculate-meal-draft-calories"
+import {
+  calculateFoodDraftCalories,
+  calculateRecipeDraftCalories,
+} from "@/utils/diets/calculate-meal-draft-calories"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { AddFoodLink } from "./AddFoodLink"
 import { FoodRow } from "./FoodRow"
@@ -66,7 +69,10 @@ export const RecipeCard = ({
           accessibilityRole="button"
           accessibilityLabel={`Remover receita ${recipeName}`}
           hitSlop={spacing[1.5]}
-          style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.6 : 1 }]}
+          style={({ pressed }) => [
+            styles.remove,
+            { opacity: pressed ? 0.6 : 1 },
+          ]}
         >
           <Trash2 size={sizes.icon.sm} color={colors.text.muted} />
         </Pressable>
@@ -92,7 +98,11 @@ export const RecipeCard = ({
               grams={ingredient.grams}
               calories={calculateFoodDraftCalories(ingredient)}
               isFirst={ingredientIndex === 0}
-              onRemove={isExistingRecipe ? undefined : () => onRemoveIngredient(ingredient.foodId)}
+              onRemove={
+                isExistingRecipe
+                  ? undefined
+                  : () => onRemoveIngredient(ingredient.foodId)
+              }
             />
           ))}
         </View>
@@ -105,7 +115,11 @@ export const RecipeCard = ({
       ) : null}
 
       {isExistingRecipe ? null : (
-        <AddFoodLink mealName={recipeName} label="Adicionar ingrediente" onPress={onAddIngredient} />
+        <AddFoodLink
+          mealName={recipeName}
+          label="Adicionar ingrediente"
+          onPress={onAddIngredient}
+        />
       )}
     </View>
   )

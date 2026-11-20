@@ -15,7 +15,13 @@ type Props = {
   onRemove?: () => void
 }
 
-export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: Props) => {
+export const FoodRow = ({
+  name,
+  grams,
+  calories,
+  isFirst,
+  onRemove,
+}: Props) => {
   const {
     theme: { colors, spacing, sizes },
   } = useUnistyles()
@@ -39,7 +45,8 @@ export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: Props) => 
           {name}
         </Text>
         <Text variant="caption" color={meal.itemMeta}>
-          {formatFoodAmount(fromGrams(grams, unitSystem), unitSystem)} · {formatNumber(calories)} kcal
+          {formatFoodAmount(fromGrams(grams, unitSystem), unitSystem)} ·{" "}
+          {formatNumber(calories)} kcal
         </Text>
       </View>
 
@@ -49,7 +56,10 @@ export const FoodRow = ({ name, grams, calories, isFirst, onRemove }: Props) => 
           accessibilityRole="button"
           accessibilityLabel={`Remover ${name}`}
           hitSlop={spacing[1.5]}
-          style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.6 : 1 }]}
+          style={({ pressed }) => [
+            styles.remove,
+            { opacity: pressed ? 0.6 : 1 },
+          ]}
         >
           <X size={sizes.icon.sm} color={colors.text.muted} />
         </Pressable>

@@ -26,10 +26,16 @@ export const SetRow = ({ workoutSet, label, isBodyweight, isFirst }: Props) => {
   const { unitSystem } = useUnitSystem()
 
   const option = findSetTypeOption(setTypeOptions, workoutSet.typeId)
-  const performance = formatSetPerformance({ ...workoutSet, isBodyweight, unitSystem })
+  const performance = formatSetPerformance({
+    ...workoutSet,
+    isBodyweight,
+    unitSystem,
+  })
   const details = [
     option && option.id !== DEFAULT_SET_TYPE_ID ? option.label : null,
-    workoutSet.repsInReserve === null ? null : `RIR ${workoutSet.repsInReserve}`,
+    workoutSet.repsInReserve === null
+      ? null
+      : `RIR ${workoutSet.repsInReserve}`,
   ].filter(detail => detail !== null)
 
   return (
@@ -44,7 +50,11 @@ export const SetRow = ({ workoutSet, label, isBodyweight, isFirst }: Props) => {
       }}
     >
       <View style={[styles.row, { gap: spacing[3] }]}>
-        <Text variant="bodyStrong" color={getSetTypeColor(colors, workoutSet.typeId)} style={styles.label}>
+        <Text
+          variant="bodyStrong"
+          color={getSetTypeColor(colors, workoutSet.typeId)}
+          style={styles.label}
+        >
           {label}
         </Text>
         <Text variant="bodyStrong" style={styles.performance}>
@@ -57,7 +67,11 @@ export const SetRow = ({ workoutSet, label, isBodyweight, isFirst }: Props) => {
         ) : null}
       </View>
       {workoutSet.notes ? (
-        <Text variant="caption" tone="muted" style={{ paddingLeft: LABEL_WIDTH + spacing[3] }}>
+        <Text
+          variant="caption"
+          tone="muted"
+          style={{ paddingLeft: LABEL_WIDTH + spacing[3] }}
+        >
           {workoutSet.notes}
         </Text>
       ) : null}

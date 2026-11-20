@@ -48,10 +48,23 @@ export const Tile = ({ tile, placement, index, hasLabel }: Props) => {
   const isLabelVisible = hasLabel && placement.size >= LABEL_MIN_SIZE
 
   const content = (
-    <View style={[styles.content, { padding: isLabelVisible ? spacing[3] : 0 }, !isLabelVisible && styles.centered]}>
-      <Icon size={Math.max(iconSize, sizes.icon.sm)} color={contentColor} strokeWidth={2.2} />
+    <View
+      style={[
+        styles.content,
+        { padding: isLabelVisible ? spacing[3] : 0 },
+        !isLabelVisible && styles.centered,
+      ]}
+    >
+      <Icon
+        size={Math.max(iconSize, sizes.icon.sm)}
+        color={contentColor}
+        strokeWidth={2.2}
+      />
       {isLabelVisible ? (
-        <Text variant={placement.size > 100 ? "panelTitle" : "label"} color={contentColor}>
+        <Text
+          variant={placement.size > 100 ? "panelTitle" : "label"}
+          color={contentColor}
+        >
           {tile.label}
         </Text>
       ) : null}

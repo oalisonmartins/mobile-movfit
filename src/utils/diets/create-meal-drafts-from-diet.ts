@@ -22,10 +22,15 @@ export const createMealDraftsFromDiet = ({
 }: CreateMealDraftsFromDietParams): MealDraft[] => {
   return meals
     .slice()
-    .sort((first, second) => first.scheduledTimeInSeconds - second.scheduledTimeInSeconds)
+    .sort(
+      (first, second) =>
+        first.scheduledTimeInSeconds - second.scheduledTimeInSeconds,
+    )
     .map(meal => ({
       key: meal.id,
-      typeId: mealTypeOptions.find(option => normalizeName(option.name) === normalizeName(meal.name))?.id,
+      typeId: mealTypeOptions.find(
+        option => normalizeName(option.name) === normalizeName(meal.name),
+      )?.id,
       name: meal.name,
       time: formatClockFromSeconds(meal.scheduledTimeInSeconds),
       recipes: meal.recipes.map(recipe => ({
@@ -41,7 +46,8 @@ export const createMealDraftsFromDiet = ({
           foodId: food.foodId,
           name: food.name,
           grams,
-          caloriesPer100g: grams > 0 ? (food.calories * GRAMS_REFERENCE) / grams : 0,
+          caloriesPer100g:
+            grams > 0 ? (food.calories * GRAMS_REFERENCE) / grams : 0,
         }
       }),
     }))

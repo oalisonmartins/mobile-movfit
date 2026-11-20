@@ -5,9 +5,14 @@ import type { WorkoutPlanStreak, WorkoutStreak } from "@/types/workout"
 import { nowInTimezone } from "../dates/now-in-timezone"
 import { toApiDate } from "../dates/to-api-date"
 
-export const parseWorkoutPlanStreak = (streak: WorkoutPlanStreak, today = nowInTimezone()): WorkoutStreak => {
+export const parseWorkoutPlanStreak = (
+  streak: WorkoutPlanStreak,
+  today = nowInTimezone(),
+): WorkoutStreak => {
   const completedDays = new Set(
-    streak.days.filter(day => day.status === "COMPLETED").map(day => day.date.slice(0, API_DATE_FORMAT.length)),
+    streak.days
+      .filter(day => day.status === "COMPLETED")
+      .map(day => day.date.slice(0, API_DATE_FORMAT.length)),
   )
 
   const monday = startOfWeek(today, { weekStartsOn: 1 })
@@ -15,6 +20,8 @@ export const parseWorkoutPlanStreak = (streak: WorkoutPlanStreak, today = nowInT
   return {
     currentStreakInDays: streak.currentStreakInDays,
     bestStreakInDays: streak.bestStreakInDays,
-    week: WEEK_DAYS.map((_, dayIndex) => completedDays.has(toApiDate(addDays(monday, dayIndex)))),
+    week: WEEK_DAYS.map((_, dayIndex) =>
+      completedDays.has(toApiDate(addDays(monday, dayIndex))),
+    ),
   }
 }

@@ -23,7 +23,14 @@ type Props = {
   onRemove: () => void
 }
 
-export const Summary = ({ exercise, labels, typeLabels, isExpanded, onToggleExpanded, onRemove }: Props) => {
+export const Summary = ({
+  exercise,
+  labels,
+  typeLabels,
+  isExpanded,
+  onToggleExpanded,
+  onRemove,
+}: Props) => {
   const {
     theme: { colors, radii, spacing, sizes },
   } = useUnistyles()
@@ -42,8 +49,16 @@ export const Summary = ({ exercise, labels, typeLabels, isExpanded, onToggleExpa
         accessibilityRole="button"
         accessibilityLabel={`${exercise.name}, ${setsLabel}: ${typeLabels.join(", ")}. ${repsLabel}, ${restLabel}`}
         accessibilityState={{ expanded: isExpanded }}
-        accessibilityHint={isExpanded ? "Toque para recolher as séries" : "Toque para editar as séries"}
-        style={({ pressed }) => [styles.row, styles.flex, { gap: spacing[2], opacity: pressed ? 0.7 : 1 }]}
+        accessibilityHint={
+          isExpanded
+            ? "Toque para recolher as séries"
+            : "Toque para editar as séries"
+        }
+        style={({ pressed }) => [
+          styles.row,
+          styles.flex,
+          { gap: spacing[2], opacity: pressed ? 0.7 : 1 },
+        ]}
       >
         <View style={[styles.flex, { gap: spacing[0.5] }]}>
           <Text variant="bodyStrong" numberOfLines={2}>
@@ -53,7 +68,13 @@ export const Summary = ({ exercise, labels, typeLabels, isExpanded, onToggleExpa
             {labels.map((label, setIndex) => (
               <Fragment key={`${label}-${String(setIndex)}`}>
                 {setIndex > 0 ? " " : null}
-                <Text variant="captionStrong" color={getSetTypeColor(colors, exercise.setTypeIds[setIndex] ?? "")}>
+                <Text
+                  variant="captionStrong"
+                  color={getSetTypeColor(
+                    colors,
+                    exercise.setTypeIds[setIndex] ?? "",
+                  )}
+                >
                   {label}
                 </Text>
               </Fragment>
@@ -62,7 +83,12 @@ export const Summary = ({ exercise, labels, typeLabels, isExpanded, onToggleExpa
           </Text>
         </View>
 
-        <Animated.View style={[{ transform: [{ rotate: isExpanded ? "180deg" : "0deg" }] }, ROTATE_TRANSITION]}>
+        <Animated.View
+          style={[
+            { transform: [{ rotate: isExpanded ? "180deg" : "0deg" }] },
+            ROTATE_TRANSITION,
+          ]}
+        >
           <ChevronDown size={sizes.icon.md} color={colors.text.muted} />
         </Animated.View>
       </Pressable>
@@ -74,7 +100,12 @@ export const Summary = ({ exercise, labels, typeLabels, isExpanded, onToggleExpa
         hitSlop={spacing[1.5]}
         style={({ pressed }) => [
           styles.action,
-          { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : "transparent" },
+          {
+            borderRadius: radii.full,
+            backgroundColor: pressed
+              ? colors.panel.link.pressed
+              : "transparent",
+          },
         ]}
       >
         <X size={sizes.icon.sm} color={colors.text.muted} />

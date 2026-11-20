@@ -15,7 +15,12 @@ export const SectionTitle = ({ title, icon: Icon, detail }: Props) => {
   } = useUnistyles()
 
   return (
-    <View style={[styles.container, { gap: spacing[1.5], marginTop: spacing[2], marginBottom: spacing[1] }]}>
+    <View
+      style={[
+        styles.container,
+        { gap: spacing[1.5], marginTop: spacing[2], marginBottom: spacing[1] },
+      ]}
+    >
       {Icon ? <Icon size={sizes.icon.xs} color={colors.text.muted} /> : null}
       <Text variant="overline" tone="muted" style={styles.title}>
         {title}

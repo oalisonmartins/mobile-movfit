@@ -39,7 +39,16 @@ export const Root = ({ children, onReorder }: Props) => {
   )
 
   return (
-    <SortableListContext.Provider value={{ heights, activeIndex, targetIndex, translation, itemsCount, move }}>
+    <SortableListContext.Provider
+      value={{
+        heights,
+        activeIndex,
+        targetIndex,
+        translation,
+        itemsCount,
+        move,
+      }}
+    >
       <View>{children}</View>
     </SortableListContext.Provider>
   )

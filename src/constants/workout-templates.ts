@@ -68,7 +68,10 @@ export const WORKOUT_TEMPLATES: WorkoutTemplate[] = [
   },
 ]
 
-export const DEFAULT_REPS_RANGE_BY_EXPERIENCE: Record<ExperienceLevel, { minReps: number; maxReps: number }> = {
+export const DEFAULT_REPS_RANGE_BY_EXPERIENCE: Record<
+  ExperienceLevel,
+  { minReps: number; maxReps: number }
+> = {
   BEGINNER: { minReps: 10, maxReps: 15 },
   INTERMEDIATE: { minReps: 8, maxReps: 12 },
   ADVANCED: { minReps: 6, maxReps: 10 },

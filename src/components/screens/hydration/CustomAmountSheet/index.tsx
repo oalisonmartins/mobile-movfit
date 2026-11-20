@@ -26,7 +26,9 @@ export const CustomAmountSheet = ({ isVisible, onClose, onSubmit }: Props) => {
     const { min, max } = CUSTOM_WATER_AMOUNT_RANGE[unitSystem]
 
     if (!Number.isFinite(amount) || amount < min || amount > max) {
-      setError(`Informe um valor entre ${formatNumber(min, 1)} e ${formatVolume(max, unitSystem)}`)
+      setError(
+        `Informe um valor entre ${formatNumber(min, 1)} e ${formatVolume(max, unitSystem)}`,
+      )
 
       return
     }
@@ -41,7 +43,12 @@ export const CustomAmountSheet = ({ isVisible, onClose, onSubmit }: Props) => {
   }
 
   return (
-    <BottomSheet visible={isVisible} onClose={onClose} title="Outro valor" description="Quanto você bebeu agora?">
+    <BottomSheet
+      visible={isVisible}
+      onClose={onClose}
+      title="Outro valor"
+      description="Quanto você bebeu agora?"
+    >
       <UnitInput
         label="Quantidade"
         unit={units.volume}
@@ -55,7 +62,9 @@ export const CustomAmountSheet = ({ isVisible, onClose, onSubmit }: Props) => {
       />
 
       <DrinkWater.Root>
-        <DrinkWater.CustomSuggestions onSuggestionPress={drinkSuggestedAmount} />
+        <DrinkWater.CustomSuggestions
+          onSuggestionPress={drinkSuggestedAmount}
+        />
       </DrinkWater.Root>
 
       <Button label="Registrar" onPress={submit} fullWidth />

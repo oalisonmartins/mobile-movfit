@@ -21,7 +21,10 @@ export const BuilderStep = ({ editor, mealsPerDay, notice }: Props) => {
   const styles = useDietEditorStyles()
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.content}
+    >
       {notice}
 
       <Input
@@ -36,7 +39,10 @@ export const BuilderStep = ({ editor, mealsPerDay, notice }: Props) => {
       <View style={styles.totals}>
         <StatCard.Root>
           <StatCard.Header label="Total planejado" />
-          <StatCard.Value value={formatNumber(editor.totalCalories)} unit="kcal" />
+          <StatCard.Value
+            value={formatNumber(editor.totalCalories)}
+            unit="kcal"
+          />
           <StatCard.Footer>
             <StatCard.Description>por dia</StatCard.Description>
           </StatCard.Footer>
@@ -72,7 +78,10 @@ export const BuilderStep = ({ editor, mealsPerDay, notice }: Props) => {
         </Text>
       ) : null}
 
-      <AddButton label="Escolher refeições" onPress={() => editor.setStep("types")} />
+      <AddButton
+        label="Escolher refeições"
+        onPress={() => editor.setStep("types")}
+      />
     </ScrollView>
   )
 }

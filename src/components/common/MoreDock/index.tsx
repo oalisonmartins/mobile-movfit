@@ -25,11 +25,19 @@ export const MoreDock = ({ isOpen, onPress }: Props) => {
   const [isPressed, setIsPressed] = useState(false)
 
   const pressedStyle = isPressed
-    ? { opacity: PRESSED_OPACITY, transform: [{ scale: reduceMotion ? 1 : sizes.dock.pressedScale }] }
+    ? {
+        opacity: PRESSED_OPACITY,
+        transform: [{ scale: reduceMotion ? 1 : sizes.dock.pressedScale }],
+      }
     : { opacity: 1, transform: [{ scale: 1 }] }
 
   return (
-    <View style={[styles.container, { right: sizes.dock.sideGutter, bottom, zIndex: zIndex.dock }]}>
+    <View
+      style={[
+        styles.container,
+        { right: sizes.dock.sideGutter, bottom, zIndex: zIndex.dock },
+      ]}
+    >
       <Animated.View style={[pressedStyle, PRESS_TRANSITION]}>
         <Dock.Surface style={{ width: moreButtonSize, height: moreButtonSize }}>
           <Pressable
@@ -38,12 +46,23 @@ export const MoreDock = ({ isOpen, onPress }: Props) => {
             onPressOut={() => setIsPressed(false)}
             pressRetentionOffset={16}
             accessibilityRole="button"
-            accessibilityLabel={isOpen ? "Fechar mais opções" : "Abrir mais opções"}
+            accessibilityLabel={
+              isOpen ? "Fechar mais opções" : "Abrir mais opções"
+            }
             accessibilityState={{ expanded: isOpen }}
             style={styles.pressable}
           >
-            <View style={{ width: sizes.dock.iconSize, height: sizes.dock.iconSize }}>
-              <ToggleIcon icon={Menu} isVisible={!isOpen} hiddenRotation="90deg" />
+            <View
+              style={{
+                width: sizes.dock.iconSize,
+                height: sizes.dock.iconSize,
+              }}
+            >
+              <ToggleIcon
+                icon={Menu}
+                isVisible={!isOpen}
+                hiddenRotation="90deg"
+              />
               <ToggleIcon icon={X} isVisible={isOpen} hiddenRotation="-90deg" />
             </View>
           </Pressable>

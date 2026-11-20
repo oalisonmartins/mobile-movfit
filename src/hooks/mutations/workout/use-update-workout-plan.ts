@@ -17,11 +17,17 @@ interface ApiResponse {
 
 export const useUpdateWorkoutPlan = () => {
   return useMutation({
-    mutationFn: async ({ workoutPlanId, workoutPlan }: UpdateWorkoutPlanParams) => {
+    mutationFn: async ({
+      workoutPlanId,
+      workoutPlan,
+    }: UpdateWorkoutPlanParams) => {
       try {
         const {
           data: { workoutPlan: updatedWorkoutPlan },
-        } = await protectedApi.put<ApiResponse>(`/workouts/plans/me/${workoutPlanId}`, workoutPlan)
+        } = await protectedApi.put<ApiResponse>(
+          `/workouts/plans/me/${workoutPlanId}`,
+          workoutPlan,
+        )
 
         return parseWorkoutPlan(updatedWorkoutPlan)
       } catch (error) {

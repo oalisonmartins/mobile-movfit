@@ -9,7 +9,11 @@ type Props = {
   label?: string
 }
 
-export const AddFoodLink = ({ mealName, onPress, label = "Adicionar alimento" }: Props) => {
+export const AddFoodLink = ({
+  mealName,
+  onPress,
+  label = "Adicionar alimento",
+}: Props) => {
   const {
     theme: { colors, spacing, sizes },
   } = useUnistyles()
@@ -21,7 +25,11 @@ export const AddFoodLink = ({ mealName, onPress, label = "Adicionar alimento" }:
       accessibilityLabel={`${label} em ${mealName}`}
       style={({ pressed }) => [
         styles.container,
-        { gap: spacing[1.5], minHeight: sizes.minTouch - 8, opacity: pressed ? 0.7 : 1 },
+        {
+          gap: spacing[1.5],
+          minHeight: sizes.minTouch - 8,
+          opacity: pressed ? 0.7 : 1,
+        },
       ]}
     >
       <PlusCircle size={sizes.icon.sm} color={colors.meal.addText} />

@@ -11,5 +11,7 @@ export const Root = ({ children, defaultOpen = false }: Props) => {
 
   const toggle = () => setIsOpen(current => !current)
 
-  return <DisclosureContext value={{ isOpen, toggle }}>{children}</DisclosureContext>
+  return (
+    <DisclosureContext value={{ isOpen, toggle }}>{children}</DisclosureContext>
+  )
 }

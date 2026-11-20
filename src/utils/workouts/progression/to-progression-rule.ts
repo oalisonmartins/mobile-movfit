@@ -8,15 +8,26 @@ interface ProgressionRuleSource {
   weightIncrementInKg: number | null
 }
 
-const pickPositive = (value: number | null, fallback: number) => (value !== null && value > 0 ? value : fallback)
+const pickPositive = (value: number | null, fallback: number) =>
+  value !== null && value > 0 ? value : fallback
 
-export const toProgressionRule = (source: ProgressionRuleSource): ProgressionRule => {
+export const toProgressionRule = (
+  source: ProgressionRuleSource,
+): ProgressionRule => {
   const minReps = pickPositive(source.minReps, DEFAULT_PROGRESSION_RULE.minReps)
 
   return {
     minReps,
-    maxReps: Math.max(minReps, pickPositive(source.maxReps, DEFAULT_PROGRESSION_RULE.maxReps)),
-    targetRepsInReserve: source.targetRepsInReserve ?? DEFAULT_PROGRESSION_RULE.targetRepsInReserve,
-    weightIncrementInKg: pickPositive(source.weightIncrementInKg, DEFAULT_PROGRESSION_RULE.weightIncrementInKg),
+    maxReps: Math.max(
+      minReps,
+      pickPositive(source.maxReps, DEFAULT_PROGRESSION_RULE.maxReps),
+    ),
+    targetRepsInReserve:
+      source.targetRepsInReserve ??
+      DEFAULT_PROGRESSION_RULE.targetRepsInReserve,
+    weightIncrementInKg: pickPositive(
+      source.weightIncrementInKg,
+      DEFAULT_PROGRESSION_RULE.weightIncrementInKg,
+    ),
   }
 }

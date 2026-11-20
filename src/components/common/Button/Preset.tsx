@@ -10,8 +10,19 @@ type Props = Omit<RootProps, "children"> & {
   iconRight?: LucideIcon
 }
 
-export const Preset = ({ label, icon, iconRight, loading, accessibilityLabel, ...rootProps }: Props) => (
-  <Root {...rootProps} loading={loading} accessibilityLabel={accessibilityLabel ?? label}>
+export const Preset = ({
+  label,
+  icon,
+  iconRight,
+  loading,
+  accessibilityLabel,
+  ...rootProps
+}: Props) => (
+  <Root
+    {...rootProps}
+    loading={loading}
+    accessibilityLabel={accessibilityLabel ?? label}
+  >
     {loading ? <Spinner /> : icon && <Icon icon={icon} />}
     <Label>{label}</Label>
     {iconRight && <Icon icon={iconRight} />}

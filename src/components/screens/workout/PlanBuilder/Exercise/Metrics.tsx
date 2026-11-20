@@ -61,7 +61,9 @@ export const Metrics = ({ exercise, onChange }: Props) => {
           onChangeText={repsInReserve => onChange({ repsInReserve })}
         />
         <MetricInput
-          label={exercise.isBodyweight ? "Aumento de lastro" : "Aumento de carga"}
+          label={
+            exercise.isBodyweight ? "Aumento de lastro" : "Aumento de carga"
+          }
           value={exercise.weightIncrement}
           unit={units.weight}
           step={weightIncrementInput.step}

@@ -16,7 +16,8 @@ interface MealLayoutState {
   setEntryOrder: (input: SetEntryOrderInput) => void
 }
 
-export const getEntryOrderKey = (date: string, mealId: string) => `${date}:${mealId}`
+export const getEntryOrderKey = (date: string, mealId: string) =>
+  `${date}:${mealId}`
 
 export const useMealLayoutStore = create<MealLayoutState>()(
   persist(
@@ -26,7 +27,9 @@ export const useMealLayoutStore = create<MealLayoutState>()(
       toggleMealCollapsed: mealId =>
         set(state => ({
           collapsedMealIds: state.collapsedMealIds.includes(mealId)
-            ? state.collapsedMealIds.filter(collapsedMealId => collapsedMealId !== mealId)
+            ? state.collapsedMealIds.filter(
+                collapsedMealId => collapsedMealId !== mealId,
+              )
             : [...state.collapsedMealIds, mealId],
         })),
       setEntryOrder: ({ orderKey, entryIds }) =>
@@ -35,9 +38,17 @@ export const useMealLayoutStore = create<MealLayoutState>()(
             .filter(([key]) => key !== orderKey)
             .slice(-(STORED_ENTRY_ORDERS_LIMIT - 1))
 
-          return { entryOrders: { ...Object.fromEntries(otherOrders), [orderKey]: entryIds } }
+          return {
+            entryOrders: {
+              ...Object.fromEntries(otherOrders),
+              [orderKey]: entryIds,
+            },
+          }
         }),
     }),
-    { name: "movfit:meal-layout", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "movfit:meal-layout",
+      storage: createJSONStorage(() => AsyncStorage),
+    },
   ),
 )

@@ -15,8 +15,16 @@ export const useDockMetrics = () => {
   const gap = spacing[2]
   const moreButtonSize = height
 
-  const availableWidth = screenWidth - sizes.dock.sideGutter * 2 - sizes.dock.padding * 2 - moreButtonSize - gap
-  const itemWidth = Math.min(sizes.dock.itemWidth, availableWidth / DOCK_SLOTS.length)
+  const availableWidth =
+    screenWidth -
+    sizes.dock.sideGutter * 2 -
+    sizes.dock.padding * 2 -
+    moreButtonSize -
+    gap
+  const itemWidth = Math.min(
+    sizes.dock.itemWidth,
+    availableWidth / DOCK_SLOTS.length,
+  )
 
   return { height, bottom, gap, moreButtonSize, itemWidth }
 }

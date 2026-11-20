@@ -15,7 +15,11 @@ export const DockFade = ({ extraHeight = 0 }: Props) => {
 
   const fadeColor = colors.surface.background
 
-  const height = dockMetrics.bottom + dockMetrics.height + sizes.dock.fadeHeight + extraHeight
+  const height =
+    dockMetrics.bottom +
+    dockMetrics.height +
+    sizes.dock.fadeHeight +
+    extraHeight
 
   return (
     <LinearGradient

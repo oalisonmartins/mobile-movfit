@@ -25,7 +25,9 @@ export const StickyFooter = ({ children, aboveDock }: Props) => {
         zIndex: zIndex.footer,
         paddingHorizontal: sizes.screen.paddingX,
         paddingTop: spacing[3],
-        paddingBottom: aboveDock ? spacing[3] : Math.max(insets.bottom, spacing[4]),
+        paddingBottom: aboveDock
+          ? spacing[3]
+          : Math.max(insets.bottom, spacing[4]),
         backgroundColor: aboveDock ? undefined : colors.surface.glass,
         borderTopWidth: aboveDock ? 0 : 1,
         borderTopColor: colors.surface.border,

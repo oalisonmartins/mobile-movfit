@@ -16,7 +16,11 @@ export const Count = ({ current, goal, itemsName }: Props) => {
 
   return (
     <View style={{ gap: spacing[1.5], paddingTop: spacing[1.5] }}>
-      <ProgressTrack value={goal > 0 ? current / goal : 0} color={colors.text.brand} height={sizes.progress.heightSm} />
+      <ProgressTrack
+        value={goal > 0 ? current / goal : 0}
+        color={colors.text.brand}
+        height={sizes.progress.heightSm}
+      />
       <Text variant="captionStrong" tone="brand">
         {`${current} de ${goal} ${itemsName} para ver o gráfico`}
       </Text>

@@ -1,12 +1,21 @@
 import type { ReactNode } from "react"
-import { Pressable, type PressableProps, type StyleProp, View, type ViewStyle } from "react-native"
+import {
+  Pressable,
+  type PressableProps,
+  type StyleProp,
+  View,
+  type ViewStyle,
+} from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { ButtonContext } from "./context"
 import { styles } from "./styles"
 import type { ButtonSize, ButtonVariant } from "./types"
 import { useContentColor } from "./use-content-color"
 
-export type Props = Omit<PressableProps, "style" | "children" | "disabled" | "onPress"> & {
+export type Props = Omit<
+  PressableProps,
+  "style" | "children" | "disabled" | "onPress"
+> & {
   children: ReactNode
   onPress?: () => void
   variant?: ButtonVariant
@@ -43,14 +52,20 @@ export const Root = ({
   })
 
   return (
-    <ButtonContext value={{ variant, size, isBlocked, isLoading, contentColor }}>
+    <ButtonContext
+      value={{ variant, size, isBlocked, isLoading, contentColor }}
+    >
       <Pressable
         {...pressableProps}
         disabled={isBlocked}
         accessibilityRole="button"
         accessibilityState={{ disabled: isBlocked, busy: isLoading }}
         hitSlop={size === "sm" ? spacing[1] : 0}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed, style]}
+        style={({ pressed }) => [
+          styles.button,
+          pressed && styles.pressed,
+          style,
+        ]}
       >
         <View style={styles.content}>{children}</View>
       </Pressable>

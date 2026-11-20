@@ -1,7 +1,14 @@
 import type { WorkoutSessionExercise } from "@/types/workout-session"
 
-type ExerciseReference = Pick<WorkoutSessionExercise, "workoutExerciseId" | "name">
+type ExerciseReference = Pick<
+  WorkoutSessionExercise,
+  "workoutExerciseId" | "name"
+>
 
-export const matchesSessionExercise = (sessionExercise: ExerciseReference, exercise: ExerciseReference) =>
+export const matchesSessionExercise = (
+  sessionExercise: ExerciseReference,
+  exercise: ExerciseReference,
+) =>
   sessionExercise.workoutExerciseId === exercise.workoutExerciseId ||
-  sessionExercise.name.trim().toLowerCase() === exercise.name.trim().toLowerCase()
+  sessionExercise.name.trim().toLowerCase() ===
+    exercise.name.trim().toLowerCase()

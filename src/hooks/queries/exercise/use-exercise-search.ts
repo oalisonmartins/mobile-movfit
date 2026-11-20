@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query"
 import { minutesToMilliseconds } from "date-fns"
 import { mockDelay } from "@/api/mocks"
-import { EXERCISE_SEARCH_LIMIT, USE_EXERCISE_MOCKS } from "@/constants/exercises"
+import {
+  EXERCISE_SEARCH_LIMIT,
+  USE_EXERCISE_MOCKS,
+} from "@/constants/exercises"
 import type { EmphasizedMuscle } from "@/enums/workout"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
@@ -23,7 +26,10 @@ export const useExerciseSearch = ({ term, muscle }: ExerciseSearchInput) => {
     queryKey: keys.exercises.search(term, muscle),
     queryFn: async () => {
       if (USE_EXERCISE_MOCKS) {
-        return mockDelay(searchExercisesMock({ term, muscle, limit: EXERCISE_SEARCH_LIMIT }), 250)
+        return mockDelay(
+          searchExercisesMock({ term, muscle, limit: EXERCISE_SEARCH_LIMIT }),
+          250,
+        )
       }
 
       try {

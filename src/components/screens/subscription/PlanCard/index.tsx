@@ -16,11 +16,21 @@ type Props = {
   onSubscribe: () => void
 }
 
-export const PlanCard = ({ plan, billing, current, recommended, onSubscribe }: Props) => {
+export const PlanCard = ({
+  plan,
+  billing,
+  current,
+  recommended,
+  onSubscribe,
+}: Props) => {
   const {
     theme: { colors, radii, spacing, sizes, shadows },
   } = useUnistyles()
-  const p = recommended ? colors.plan.recommended : current ? colors.plan.current : colors.plan.default
+  const p = recommended
+    ? colors.plan.recommended
+    : current
+      ? colors.plan.current
+      : colors.plan.default
   const price = plan.price[billing]
 
   return (
@@ -43,12 +53,25 @@ export const PlanCard = ({ plan, billing, current, recommended, onSubscribe }: P
             {plan.badge ?? "Recomendado"}
           </Text>
         ) : null}
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2] }}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: spacing[2],
+          }}
+        >
           <Text variant="sectionTitle" color={p.title}>
             {plan.name}
           </Text>
           {current ? (
-            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[1] }}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: spacing[1],
+              }}
+            >
               <CircleCheck size={sizes.icon.sm} color={p.eyebrow} />
               <Text variant="captionStrong" color={p.eyebrow}>
                 Plano atual
@@ -61,7 +84,13 @@ export const PlanCard = ({ plan, billing, current, recommended, onSubscribe }: P
         {plan.tagline}
       </Text>
       <View>
-        <View style={{ flexDirection: "row", alignItems: "baseline", gap: spacing[1] }}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "baseline",
+            gap: spacing[1],
+          }}
+        >
           <Text variant="price" color={p.title}>
             {price === 0 ? "Grátis" : formatCurrency(price)}
           </Text>
@@ -90,7 +119,11 @@ export const PlanCard = ({ plan, billing, current, recommended, onSubscribe }: P
       {current ? null : recommended ? (
         <Button label={`Assinar ${plan.name}`} onPress={onSubscribe} />
       ) : (
-        <Button label={`Assinar ${plan.name}`} variant="outline" onPress={onSubscribe} />
+        <Button
+          label={`Assinar ${plan.name}`}
+          variant="outline"
+          onPress={onSubscribe}
+        />
       )}
     </View>
   )

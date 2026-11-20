@@ -10,7 +10,12 @@ type Props = {
   onPress: () => void
 }
 
-export const StepButton = ({ icon: Icon, accessibilityLabel, isDisabled, onPress }: Props) => {
+export const StepButton = ({
+  icon: Icon,
+  accessibilityLabel,
+  isDisabled,
+  onPress,
+}: Props) => {
   const {
     theme: { colors, radii, sizes },
   } = useUnistyles()
@@ -27,11 +32,17 @@ export const StepButton = ({ icon: Icon, accessibilityLabel, isDisabled, onPress
         {
           width: sizes.minTouch,
           borderRadius: radii.control,
-          backgroundColor: pressed ? colors.button.outline.backgroundPressed : "transparent",
+          backgroundColor: pressed
+            ? colors.button.outline.backgroundPressed
+            : "transparent",
         },
       ]}
     >
-      <Icon size={sizes.icon.sm} color={isDisabled ? colors.disabled.icon : colors.input.text} strokeWidth={2.5} />
+      <Icon
+        size={sizes.icon.sm}
+        color={isDisabled ? colors.disabled.icon : colors.input.text}
+        strokeWidth={2.5}
+      />
     </Pressable>
   )
 }

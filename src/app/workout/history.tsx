@@ -28,11 +28,19 @@ export const WorkoutHistoryScreen = () => {
       >
         <Panel.Root>
           {sessions.length === 0 ? (
-            <EmptyState variant="inline" icon={History} title="Seus treinos concluídos vão aparecer aqui" />
+            <EmptyState
+              variant="inline"
+              icon={History}
+              title="Seus treinos concluídos vão aparecer aqui"
+            />
           ) : (
             <View>
               {sessions.map((session, index) => (
-                <SessionHistoryItem key={session.id} session={session} isFirst={index === 0} />
+                <SessionHistoryItem
+                  key={session.id}
+                  session={session}
+                  isFirst={index === 0}
+                />
               ))}
             </View>
           )}

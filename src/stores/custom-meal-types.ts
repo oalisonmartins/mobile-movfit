@@ -19,14 +19,22 @@ export const useCustomMealTypes = create<CustomMealTypesState>()(
     set => ({
       items: [],
       add: ({ name, defaultTime }) => {
-        const item = { id: `custom-${Date.now().toString(36)}`, name, defaultTime }
+        const item = {
+          id: `custom-${Date.now().toString(36)}`,
+          name,
+          defaultTime,
+        }
 
         set(state => ({ items: [...state.items, item] }))
 
         return item
       },
-      remove: id => set(state => ({ items: state.items.filter(item => item.id !== id) })),
+      remove: id =>
+        set(state => ({ items: state.items.filter(item => item.id !== id) })),
     }),
-    { name: "movfit:custom-meal-types", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "movfit:custom-meal-types",
+      storage: createJSONStorage(() => AsyncStorage),
+    },
   ),
 )

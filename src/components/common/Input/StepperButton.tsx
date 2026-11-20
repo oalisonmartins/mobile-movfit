@@ -10,7 +10,11 @@ type Props = {
   onPress: () => void
 }
 
-export const StepperButton = ({ icon: Icon, accessibilityLabel, onPress }: Props) => {
+export const StepperButton = ({
+  icon: Icon,
+  accessibilityLabel,
+  onPress,
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -22,7 +26,11 @@ export const StepperButton = ({ icon: Icon, accessibilityLabel, onPress }: Props
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: pressed ? colors.button.outline.backgroundPressed : colors.surface.subtle },
+        {
+          backgroundColor: pressed
+            ? colors.button.outline.backgroundPressed
+            : colors.surface.subtle,
+        },
       ]}
     >
       <Icon size={sizes.icon.md} color={colors.input.text} />

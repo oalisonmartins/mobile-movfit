@@ -36,7 +36,9 @@ export const SelectRow = <T extends string>({
 
   const current = options.find(option => option.value === value)
   const filtered = query
-    ? options.filter(option => normalizeText(option.label).includes(normalizeText(query)))
+    ? options.filter(option =>
+        normalizeText(option.label).includes(normalizeText(query)),
+      )
     : options
 
   const close = () => {
@@ -54,9 +56,21 @@ export const SelectRow = <T extends string>({
         isFirst={isFirst}
         onPress={() => setIsOpen(true)}
       />
-      <BottomSheet visible={isOpen} onClose={close} title={sheetTitle ?? label} scroll={false}>
+      <BottomSheet
+        visible={isOpen}
+        onClose={close}
+        title={sheetTitle ?? label}
+        scroll={false}
+      >
         {isSearchable ? (
-          <Input subtle icon={Search} placeholder="Buscar" value={query} onChangeText={setQuery} autoCorrect={false} />
+          <Input
+            subtle
+            icon={Search}
+            placeholder="Buscar"
+            value={query}
+            onChangeText={setQuery}
+            autoCorrect={false}
+          />
         ) : null}
         <FlatList
           data={filtered}

@@ -104,13 +104,14 @@ export const MUSCLE_LABELS: Record<EmphasizedMuscle, string> = {
   LOWER_BACK: "Lombar",
 }
 
-export const BODY_MEASUREMENT_SITE_LABELS: Record<BodyMeasurementSite, string> = {
-  ...MUSCLE_LABELS,
-  NECK: "Pescoço",
-  ABDOMEN: "Abdômen",
-  WAIST: "Cintura",
-  HIPS: "Quadril",
-}
+export const BODY_MEASUREMENT_SITE_LABELS: Record<BodyMeasurementSite, string> =
+  {
+    ...MUSCLE_LABELS,
+    NECK: "Pescoço",
+    ABDOMEN: "Abdômen",
+    WAIST: "Cintura",
+    HIPS: "Quadril",
+  }
 
 export const WEEK_DAY_LABELS: Record<WeekDay, string> = {
   MONDAY: "Segunda-feira",

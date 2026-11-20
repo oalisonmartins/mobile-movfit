@@ -1,6 +1,10 @@
 import { useEffect } from "react"
 import { View } from "react-native"
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
 import { styles } from "./styles"
 
@@ -36,10 +40,14 @@ export const Steps = ({ values, shouldAnimate }: Props) => {
 
   useEffect(() => {
     growth.value = shouldAnimate ? 0 : 1
-    growth.value = withTiming(1, { duration: shouldAnimate ? STEP_GROW_DURATION_IN_MS : 0 })
+    growth.value = withTiming(1, {
+      duration: shouldAnimate ? STEP_GROW_DURATION_IN_MS : 0,
+    })
   }, [shouldAnimate, growth])
 
-  const todayStyle = useAnimatedStyle(() => ({ height: todayHeight * growth.value }))
+  const todayStyle = useAnimatedStyle(() => ({
+    height: todayHeight * growth.value,
+  }))
 
   return (
     <View
@@ -59,7 +67,14 @@ export const Steps = ({ values, shouldAnimate }: Props) => {
         />
       ))}
       <Animated.View
-        style={[{ width: STEP_WIDTH, borderRadius: radii.xs, backgroundColor: colors.tones.brand.dot }, todayStyle]}
+        style={[
+          {
+            width: STEP_WIDTH,
+            borderRadius: radii.xs,
+            backgroundColor: colors.tones.brand.dot,
+          },
+          todayStyle,
+        ]}
       />
     </View>
   )

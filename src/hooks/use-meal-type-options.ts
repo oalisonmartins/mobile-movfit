@@ -7,7 +7,10 @@ export const useMealTypeOptions = () => {
   const customMealTypes = useCustomMealTypes(state => state.items)
 
   return useMemo<MealTypeOption[]>(
-    () => [...DEFAULT_MEAL_TYPES, ...customMealTypes.map(item => ({ ...item, isCustom: true }))],
+    () => [
+      ...DEFAULT_MEAL_TYPES,
+      ...customMealTypes.map(item => ({ ...item, isCustom: true })),
+    ],
     [customMealTypes],
   )
 }

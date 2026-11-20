@@ -18,5 +18,12 @@ export const Trend = ({ data, color }: Props) => {
     return null
   }
 
-  return <Sparkline data={data} width={TREND_WIDTH} height={TREND_HEIGHT} color={color ?? colors.progress.fill} />
+  return (
+    <Sparkline
+      data={data}
+      width={TREND_WIDTH}
+      height={TREND_HEIGHT}
+      color={color ?? colors.progress.fill}
+    />
+  )
 }

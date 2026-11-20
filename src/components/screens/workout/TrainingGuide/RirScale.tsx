@@ -20,13 +20,17 @@ export const RirScale = () => {
             {
               height: sizes.minTouch,
               borderRadius: radii.control,
-              backgroundColor: level.isRecommended ? colors.tones.success.soft : colors.surface.subtle,
+              backgroundColor: level.isRecommended
+                ? colors.tones.success.soft
+                : colors.surface.subtle,
             },
           ]}
         >
           <Text
             variant="bodyStrong"
-            color={level.isRecommended ? colors.tones.success.ink : colors.text.muted}
+            color={
+              level.isRecommended ? colors.tones.success.ink : colors.text.muted
+            }
             style={{ fontVariant: ["tabular-nums"] }}
           >
             {level.shortLabel}

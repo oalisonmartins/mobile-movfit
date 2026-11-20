@@ -58,7 +58,9 @@ export const EditDietScreen = () => {
             <ScreenSkeleton />
           ) : (
             <ErrorState
-              message={error?.message ?? "Você não tem uma dieta ativa para editar"}
+              message={
+                error?.message ?? "Você não tem uma dieta ativa para editar"
+              }
               onRetry={() => {
                 preference.refetch()
                 diet.refetch()
@@ -72,14 +74,20 @@ export const EditDietScreen = () => {
   }
 
   const activeDiet = diet.data
-  const initialMeals = createMealDraftsFromDiet({ meals: dietMeals.data ?? [], mealTypeOptions, unitSystem })
+  const initialMeals = createMealDraftsFromDiet({
+    meals: dietMeals.data ?? [],
+    mealTypeOptions,
+    unitSystem,
+  })
 
   return (
     <DietEditor
       title={SCREEN_TITLE}
       initialName={activeDiet.name ?? ""}
       initialMeals={initialMeals}
-      initialTypeIds={initialMeals.map(meal => meal.typeId).filter(typeId => typeId !== undefined)}
+      initialTypeIds={initialMeals
+        .map(meal => meal.typeId)
+        .filter(typeId => typeId !== undefined)}
       initialStep="builder"
       mealsPerDay={preference.data.mealsPerDay}
       submitLabel="Salvar alterações"

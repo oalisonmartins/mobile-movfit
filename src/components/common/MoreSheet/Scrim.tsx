@@ -10,8 +10,19 @@ export const Scrim = () => {
   const { onClose, scrimStyle } = useMoreSheet()
 
   return (
-    <Animated.View style={[styles.container, { backgroundColor: colors.sheet.scrim }, scrimStyle]}>
-      <Pressable style={styles.pressable} onPress={onClose} accessibilityRole="button" accessibilityLabel="Fechar" />
+    <Animated.View
+      style={[
+        styles.container,
+        { backgroundColor: colors.sheet.scrim },
+        scrimStyle,
+      ]}
+    >
+      <Pressable
+        style={styles.pressable}
+        onPress={onClose}
+        accessibilityRole="button"
+        accessibilityLabel="Fechar"
+      />
     </Animated.View>
   )
 }

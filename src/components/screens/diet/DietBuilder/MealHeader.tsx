@@ -25,7 +25,12 @@ export const MealHeader = ({ title, time, calories, onRemove }: Props) => {
 
   return (
     <View style={[styles.container, { gap: spacing[3] }]}>
-      <View style={[styles.iconBox, { borderRadius: radii.lg, backgroundColor: meal.iconBackground }]}>
+      <View
+        style={[
+          styles.iconBox,
+          { borderRadius: radii.lg, backgroundColor: meal.iconBackground },
+        ]}
+      >
         <Icon size={sizes.icon.md} color={meal.icon} />
       </View>
 
@@ -46,7 +51,12 @@ export const MealHeader = ({ title, time, calories, onRemove }: Props) => {
           hitSlop={spacing[1.5]}
           style={({ pressed }) => [
             styles.remove,
-            { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : "transparent" },
+            {
+              borderRadius: radii.full,
+              backgroundColor: pressed
+                ? colors.panel.link.pressed
+                : "transparent",
+            },
           ]}
         >
           <Trash2 size={sizes.icon.sm} color={colors.text.muted} />

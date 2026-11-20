@@ -6,5 +6,7 @@ type Props = Omit<NumberPickerProps, "min" | "max" | "a11ySuffix"> & {
 }
 
 export const DaysPerWeekPicker = ({ min = 1, max = 7, ...props }: Props) => {
-  return <NumberPicker min={min} max={max} a11ySuffix="dias por semana" {...props} />
+  return (
+    <NumberPicker min={min} max={max} a11ySuffix="dias por semana" {...props} />
+  )
 }

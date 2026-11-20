@@ -1,4 +1,9 @@
-export const GOALS = ["LOSE_FAT", "GAIN_MUSCLE", "RECOMPOSITION", "MAINTENANCE"] as const
+export const GOALS = [
+  "LOSE_FAT",
+  "GAIN_MUSCLE",
+  "RECOMPOSITION",
+  "MAINTENANCE",
+] as const
 
 export const BIOLOGICAL_SEXES = ["MALE", "FEMALE"] as const
 

@@ -17,7 +17,12 @@ export const IconTile = ({ icon: Icon, tone }: Props) => {
   const toneColors = colors.tones[tone]
 
   return (
-    <View style={[styles.container, { borderRadius: radii.md, backgroundColor: toneColors.soft }]}>
+    <View
+      style={[
+        styles.container,
+        { borderRadius: radii.md, backgroundColor: toneColors.soft },
+      ]}
+    >
       <Icon size={sizes.icon.sm} color={toneColors.ink} strokeWidth={2.2} />
     </View>
   )

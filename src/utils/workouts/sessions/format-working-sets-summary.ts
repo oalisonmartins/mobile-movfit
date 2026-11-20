@@ -13,7 +13,11 @@ interface LoadGroup {
   reps: number[]
 }
 
-export const formatWorkingSetsSummary = ({ sets, isBodyweight, unitSystem }: FormatWorkingSetsSummaryInput) => {
+export const formatWorkingSetsSummary = ({
+  sets,
+  isBodyweight,
+  unitSystem,
+}: FormatWorkingSetsSummaryInput) => {
   const groups: LoadGroup[] = []
 
   for (const workoutSet of sets) {

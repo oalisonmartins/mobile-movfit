@@ -2,7 +2,10 @@ import { secondsToMinutes } from "date-fns"
 import { useState } from "react"
 import { toast } from "sonner-native"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
-import { DEFAULT_REPS_RANGE_BY_EXPERIENCE, MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
+import {
+  DEFAULT_REPS_RANGE_BY_EXPERIENCE,
+  MAX_SUGGESTED_SESSION_MINUTES,
+} from "@/constants/workout-templates"
 import type { WorkoutPlanMode } from "@/enums/workout"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
@@ -19,9 +22,18 @@ import { hasSystemSetTypes } from "@/utils/workouts/set-types/has-system-set-typ
 import { validateWorkoutPlanDraft } from "@/utils/workouts/validate-workout-plan-draft"
 import type { Props, SetTypeEditor, UpdateExerciseParams } from "./types"
 
-type Params = Pick<Props, "initialName" | "initialDays" | "initialMode" | "preference" | "onSubmit">
+type Params = Pick<
+  Props,
+  "initialName" | "initialDays" | "initialMode" | "preference" | "onSubmit"
+>
 
-export const usePlanEditor = ({ initialName, initialDays, initialMode, preference, onSubmit }: Params) => {
+export const usePlanEditor = ({
+  initialName,
+  initialDays,
+  initialMode,
+  preference,
+  onSubmit,
+}: Params) => {
   const [name, setName] = useState(initialName)
   const [mode, setMode] = useState<WorkoutPlanMode>(initialMode)
   const [days, setDays] = useState<DayDraft[]>(initialDays)
@@ -37,8 +49,12 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
   const maxMinutes = secondsToMinutes(preference.availableTimePerDayInSeconds)
   const maxDays = preference.availableDaysPerWeek
   const selectedDay = days[selectedDayIndex]
-  const editedExercise = setTypeEditor ? selectedDay?.exercises[setTypeEditor.exerciseIndex] : undefined
-  const editedSetTypeId = setTypeEditor ? editedExercise?.setTypeIds[setTypeEditor.setIndex] : undefined
+  const editedExercise = setTypeEditor
+    ? selectedDay?.exercises[setTypeEditor.exerciseIndex]
+    : undefined
+  const editedSetTypeId = setTypeEditor
+    ? editedExercise?.setTypeIds[setTypeEditor.setIndex]
+    : undefined
   const editedSetLabel =
     editedExercise && setTypeEditor
       ? (getSetLabels(
@@ -48,23 +64,35 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
       : ""
   const invalidDayIndexes = days
     .map((_, dayIndex) => dayIndex)
-    .filter(dayIndex => Object.keys(errors).some(key => key.startsWith(`${dayIndex}.`)))
+    .filter(dayIndex =>
+      Object.keys(errors).some(key => key.startsWith(`${dayIndex}.`)),
+    )
   const selectedExerciseIds =
-    selectedDay?.exercises.map(exercise => exercise.exerciseId).filter(exerciseId => exerciseId !== undefined) ?? []
+    selectedDay?.exercises
+      .map(exercise => exercise.exerciseId)
+      .filter(exerciseId => exerciseId !== undefined) ?? []
 
   const updateDay = (dayIndex: number, patch: Partial<DayDraft>) =>
     setDays(currentDays =>
-      currentDays.map((day, currentIndex) => (currentIndex === dayIndex ? { ...day, ...patch } : day)),
+      currentDays.map((day, currentIndex) =>
+        currentIndex === dayIndex ? { ...day, ...patch } : day,
+      ),
     )
 
-  const updateExercise = ({ dayIndex, exerciseIndex, patch }: UpdateExerciseParams) =>
+  const updateExercise = ({
+    dayIndex,
+    exerciseIndex,
+    patch,
+  }: UpdateExerciseParams) =>
     setDays(currentDays =>
       currentDays.map((day, currentIndex) =>
         currentIndex === dayIndex
           ? {
               ...day,
               exercises: day.exercises.map((exercise, currentExerciseIndex) =>
-                currentExerciseIndex === exerciseIndex ? { ...exercise, ...patch } : exercise,
+                currentExerciseIndex === exerciseIndex
+                  ? { ...exercise, ...patch }
+                  : exercise,
               ),
             }
           : day,
@@ -84,12 +112,16 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
   }
 
   const moveExercise = (dayIndex: number, from: number, to: number) => {
-    updateDay(dayIndex, { exercises: moveItem({ items: days[dayIndex].exercises, from, to }) })
+    updateDay(dayIndex, {
+      exercises: moveItem({ items: days[dayIndex].exercises, from, to }),
+    })
   }
 
   const removeExercise = (dayIndex: number, exerciseIndex: number) => {
     updateDay(dayIndex, {
-      exercises: days[dayIndex].exercises.filter((_, currentIndex) => currentIndex !== exerciseIndex),
+      exercises: days[dayIndex].exercises.filter(
+        (_, currentIndex) => currentIndex !== exerciseIndex,
+      ),
     })
   }
 
@@ -102,7 +134,9 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
       unitSystem,
     )
 
-    updateDay(selectedDayIndex, { exercises: [...selectedDay.exercises, exerciseDraft] })
+    updateDay(selectedDayIndex, {
+      exercises: [...selectedDay.exercises, exerciseDraft],
+    })
     setExpandedExerciseKeys(currentKeys => [...currentKeys, exerciseDraft.key])
   }
 
@@ -136,8 +170,9 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
         dayIndex: selectedDayIndex,
         exerciseIndex: setTypeEditor.exerciseIndex,
         patch: {
-          setTypeIds: editedExercise.setTypeIds.map((currentTypeId, setIndex) =>
-            setIndex === setTypeEditor.setIndex ? typeId : currentTypeId,
+          setTypeIds: editedExercise.setTypeIds.map(
+            (currentTypeId, setIndex) =>
+              setIndex === setTypeEditor.setIndex ? typeId : currentTypeId,
           ),
         },
       })
@@ -152,13 +187,16 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
         ...day,
         exercises: day.exercises.map(exercise => ({
           ...exercise,
-          setTypeIds: exercise.setTypeIds.map(typeId => (typeId === option.id ? DEFAULT_SET_TYPE_ID : typeId)),
+          setTypeIds: exercise.setTypeIds.map(typeId =>
+            typeId === option.id ? DEFAULT_SET_TYPE_ID : typeId,
+          ),
         })),
       })),
     )
 
   const loadWorkoutSetTypes = async () => {
-    if (workoutSetTypes.data && hasSystemSetTypes(workoutSetTypes.data)) return workoutSetTypes.data
+    if (workoutSetTypes.data && hasSystemSetTypes(workoutSetTypes.data))
+      return workoutSetTypes.data
 
     const { data } = await workoutSetTypes.refetch()
 
@@ -166,7 +204,12 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
   }
 
   const submit = async () => {
-    const nextErrors = validateWorkoutPlanDraft({ name, days, maxDays, maxMinutes })
+    const nextErrors = validateWorkoutPlanDraft({
+      name,
+      days,
+      maxDays,
+      maxMinutes,
+    })
 
     setErrors(nextErrors)
 
@@ -183,7 +226,12 @@ export const usePlanEditor = ({ initialName, initialDays, initialMode, preferenc
     }
 
     onSubmit({
-      input: buildWorkoutPlanInput({ name, mode, days, workoutSetTypes: loadedWorkoutSetTypes }),
+      input: buildWorkoutPlanInput({
+        name,
+        mode,
+        days,
+        workoutSetTypes: loadedWorkoutSetTypes,
+      }),
       days,
     })
   }

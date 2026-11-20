@@ -43,7 +43,9 @@ export const Screen = ({
   const bottom =
     extraBottom +
     (withDock
-      ? dockMetrics.bottom + dockMetrics.height + sizes.screen.contentGapAboveDock
+      ? dockMetrics.bottom +
+        dockMetrics.height +
+        sizes.screen.contentGapAboveDock
       : footer
         ? sizes.screen.contentBottomWithFooter + insets.bottom
         : spacing[6] + insets.bottom)
@@ -51,7 +53,10 @@ export const Screen = ({
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
       <ScrollView
         stickyHeaderIndices={header ? [0] : undefined}
-        contentContainerStyle={{ paddingTop: header ? 0 : insets.top, paddingBottom: bottom }}
+        contentContainerStyle={{
+          paddingTop: header ? 0 : insets.top,
+          paddingBottom: bottom,
+        }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         refreshControl={
@@ -68,7 +73,12 @@ export const Screen = ({
         {...rest}
       >
         {header && (
-          <View style={{ paddingTop: insets.top, backgroundColor: colors.surface.background }}>
+          <View
+            style={{
+              paddingTop: insets.top,
+              backgroundColor: colors.surface.background,
+            }}
+          >
             <LinearGradient
               pointerEvents="none"
               colors={[colors.topbar.glow, colors.topbar.glowEnd]}
@@ -83,7 +93,11 @@ export const Screen = ({
 
         <View
           style={[
-            { paddingHorizontal: sizes.screen.paddingX, paddingTop: spacing[2], gap: sizes.screen.sectionGap },
+            {
+              paddingHorizontal: sizes.screen.paddingX,
+              paddingTop: spacing[2],
+              gap: sizes.screen.sectionGap,
+            },
             contentStyle,
           ]}
         >

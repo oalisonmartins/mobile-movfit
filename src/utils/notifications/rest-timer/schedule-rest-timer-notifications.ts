@@ -1,4 +1,8 @@
-import notifee, { AndroidCategory, AndroidImportance, TriggerType } from "@notifee/react-native"
+import notifee, {
+  AndroidCategory,
+  AndroidImportance,
+  TriggerType,
+} from "@notifee/react-native"
 import { Platform } from "react-native"
 import {
   REST_TIMER_ACTIONS,
@@ -18,7 +22,10 @@ const REST_TIMER_DATA = { kind: "rest-timer" }
 const showProgressNotification = async (endsAt: number) => {
   if (Platform.OS !== "android") return
 
-  const channelId = await notifee.createChannel({ ...REST_TIMER_PROGRESS_CHANNEL, importance: AndroidImportance.LOW })
+  const channelId = await notifee.createChannel({
+    ...REST_TIMER_PROGRESS_CHANNEL,
+    importance: AndroidImportance.LOW,
+  })
 
   await notifee.displayNotification({
     id: REST_TIMER_PROGRESS_ID,
@@ -35,8 +42,14 @@ const showProgressNotification = async (endsAt: number) => {
       timeoutAfter: Math.max(endsAt - Date.now(), 0),
       pressAction: { id: "default", launchActivity: "default" },
       actions: [
-        { title: `+${REST_TIMER_EXTRA_SECONDS}s`, pressAction: { id: REST_TIMER_ACTIONS.extend } },
-        { title: "Pular descanso", pressAction: { id: REST_TIMER_ACTIONS.skip } },
+        {
+          title: `+${REST_TIMER_EXTRA_SECONDS}s`,
+          pressAction: { id: REST_TIMER_ACTIONS.extend },
+        },
+        {
+          title: "Pular descanso",
+          pressAction: { id: REST_TIMER_ACTIONS.skip },
+        },
       ],
     },
   })
@@ -53,8 +66,15 @@ const scheduleDoneNotification = async (endsAt: number) => {
     {
       id: REST_TIMER_CATEGORY_ID,
       actions: [
-        { id: REST_TIMER_ACTIONS.nextSet, title: "Ir para a próxima série", foreground: true },
-        { id: REST_TIMER_ACTIONS.extend, title: `+${REST_TIMER_EXTRA_SECONDS}s` },
+        {
+          id: REST_TIMER_ACTIONS.nextSet,
+          title: "Ir para a próxima série",
+          foreground: true,
+        },
+        {
+          id: REST_TIMER_ACTIONS.extend,
+          title: `+${REST_TIMER_EXTRA_SECONDS}s`,
+        },
       ],
     },
   ])
@@ -69,13 +89,22 @@ const scheduleDoneNotification = async (endsAt: number) => {
       android: {
         channelId,
         category: AndroidCategory.ALARM,
-        pressAction: { id: REST_TIMER_ACTIONS.nextSet, launchActivity: "default" },
+        pressAction: {
+          id: REST_TIMER_ACTIONS.nextSet,
+          launchActivity: "default",
+        },
         actions: [
           {
             title: "Ir para a próxima série",
-            pressAction: { id: REST_TIMER_ACTIONS.nextSet, launchActivity: "default" },
+            pressAction: {
+              id: REST_TIMER_ACTIONS.nextSet,
+              launchActivity: "default",
+            },
           },
-          { title: `+${REST_TIMER_EXTRA_SECONDS}s`, pressAction: { id: REST_TIMER_ACTIONS.extend } },
+          {
+            title: `+${REST_TIMER_EXTRA_SECONDS}s`,
+            pressAction: { id: REST_TIMER_ACTIONS.extend },
+          },
         ],
       },
     },

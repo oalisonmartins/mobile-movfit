@@ -32,17 +32,28 @@ export const describeMeasurementProgress = ({
   const goalPhrase = GOAL_PHRASES[goal]
   const progressCount = changes.filter(
     change =>
-      getDeltaTone({ goal, difference: change.difference, kind: "measurement", site: change.site }) === "success",
+      getDeltaTone({
+        goal,
+        difference: change.difference,
+        kind: "measurement",
+        site: change.site,
+      }) === "success",
   ).length
 
   if (progressCount === 0) {
-    return { hasProgress: false, message: `Nenhuma avançou no objetivo de ${goalPhrase} ainda.` }
+    return {
+      hasProgress: false,
+      message: `Nenhuma avançou no objetivo de ${goalPhrase} ainda.`,
+    }
   }
 
   if (progressCount === changes.length) {
     const subject = changes.length === 1 ? "Avançou" : "Todas avançaram"
 
-    return { hasProgress: true, message: `${subject} no objetivo de ${goalPhrase}.` }
+    return {
+      hasProgress: true,
+      message: `${subject} no objetivo de ${goalPhrase}.`,
+    }
   }
 
   const verb = progressCount === 1 ? "avançou" : "avançaram"

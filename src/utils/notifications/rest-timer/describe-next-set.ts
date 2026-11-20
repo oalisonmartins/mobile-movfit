@@ -8,7 +8,8 @@ export const describeNextSet = () => {
 
   const nextPendingSet = findNextPendingSet(session, currentExerciseIndex)
 
-  if (!nextPendingSet) return "Todas as séries foram concluídas. Hora de finalizar o treino."
+  if (!nextPendingSet)
+    return "Todas as séries foram concluídas. Hora de finalizar o treino."
 
   return `Próxima: série ${nextPendingSet.setIndex + 1} de ${nextPendingSet.exercise.name}. Bora?`
 }

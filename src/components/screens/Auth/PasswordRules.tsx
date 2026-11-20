@@ -19,7 +19,10 @@ export const PasswordRules = ({ password, onLayout }: Props) => {
     <View
       onLayout={onLayout}
       accessibilityLabel="Requisitos da senha"
-      style={[styles.container, { rowGap: spacing[1.5], columnGap: spacing[3] }]}
+      style={[
+        styles.container,
+        { rowGap: spacing[1.5], columnGap: spacing[3] },
+      ]}
     >
       {PASSWORD_RULES.map(rule => {
         const isMet = rule.test(password)
@@ -37,7 +40,11 @@ export const PasswordRules = ({ password, onLayout }: Props) => {
               color={isMet ? ruleColors.okIcon : ruleColors.pendingIcon}
               strokeWidth={isMet ? 3 : 2}
             />
-            <Text variant="caption" color={isMet ? ruleColors.ok : ruleColors.pending} style={styles.label}>
+            <Text
+              variant="caption"
+              color={isMet ? ruleColors.ok : ruleColors.pending}
+              style={styles.label}
+            >
               {rule.label}
             </Text>
           </View>

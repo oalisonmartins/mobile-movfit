@@ -16,13 +16,18 @@ export const Root = ({ isVisible, closeSheet, children }: Props) => {
   const { config, setConfig } = useWeightReminder()
 
   const [remindersConfig, setRemindersConfig] = useState(config)
-  const [remindersTime, setRemindersTime] = useState(maskTime(remindersConfig.allowedTimeInSeconds))
+  const [remindersTime, setRemindersTime] = useState(
+    maskTime(remindersConfig.allowedTimeInSeconds),
+  )
 
   useEffect(() => {
     if (isVisible) setRemindersConfig(config)
   }, [isVisible, config])
 
-  const timeError = remindersConfig.isAllowed && !isValidClock(remindersTime) ? "Horário inválido" : undefined
+  const timeError =
+    remindersConfig.isAllowed && !isValidClock(remindersTime)
+      ? "Horário inválido"
+      : undefined
 
   const submit = async () => {
     if (timeError) return
@@ -39,7 +44,11 @@ export const Root = ({ isVisible, closeSheet, children }: Props) => {
       allowedTimeInSeconds: timeToSeconds(remindersTime),
     })
 
-    toast.success(remindersConfig.isAllowed ? "Lembrete de pesagem salvo" : "Lembrete desativado")
+    toast.success(
+      remindersConfig.isAllowed
+        ? "Lembrete de pesagem salvo"
+        : "Lembrete desativado",
+    )
 
     closeSheet()
   }

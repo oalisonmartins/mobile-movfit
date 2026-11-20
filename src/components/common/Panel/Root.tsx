@@ -10,7 +10,13 @@ type Props = {
   onPress?: () => void
 }
 
-export const Root = ({ children, style, padding, tone = "card", onPress }: Props) => {
+export const Root = ({
+  children,
+  style,
+  padding,
+  tone = "card",
+  onPress,
+}: Props) => {
   const {
     theme: {
       colors: { panel, surface },
@@ -21,7 +27,11 @@ export const Root = ({ children, style, padding, tone = "card", onPress }: Props
   } = useUnistyles()
 
   const backgroundColor =
-    tone === "featured" ? panel.featured.background : tone === "subtle" ? surface.subtle : panel.background
+    tone === "featured"
+      ? panel.featured.background
+      : tone === "subtle"
+        ? surface.subtle
+        : panel.background
 
   const styles: StyleProp<ViewStyle> = [
     {
@@ -39,7 +49,10 @@ export const Root = ({ children, style, padding, tone = "card", onPress }: Props
 
   if (onPress)
     return (
-      <Pressable onPress={onPress} style={({ pressed }) => [...styles, pressed && { opacity: 0.9 }]}>
+      <Pressable
+        onPress={onPress}
+        style={({ pressed }) => [...styles, pressed && { opacity: 0.9 }]}
+      >
         {children}
       </Pressable>
     )

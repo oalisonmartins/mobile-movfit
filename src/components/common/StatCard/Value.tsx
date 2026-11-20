@@ -15,7 +15,12 @@ export const Value = ({ value, unit }: Props) => {
 
   return (
     <View style={styles.value}>
-      <Text variant="value" color={colors.statCard.value} numberOfLines={1} adjustsFontSizeToFit>
+      <Text
+        variant="value"
+        color={colors.statCard.value}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
         {value}
       </Text>
 

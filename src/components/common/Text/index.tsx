@@ -20,7 +20,13 @@ export type Props = RNTextProps & {
   color?: string
 }
 
-export const Text = ({ variant = "body", tone = "primary", color, style, ...props }: Props) => {
+export const Text = ({
+  variant = "body",
+  tone = "primary",
+  color,
+  style,
+  ...props
+}: Props) => {
   const {
     theme: { colors, typography },
   } = useUnistyles()

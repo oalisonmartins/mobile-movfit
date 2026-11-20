@@ -16,12 +16,19 @@ export const Root = ({ keyboardBottomOffset, children }: Props) => {
   const insets = useSafeAreaInsets()
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.surface.background }]}>
+    <View
+      style={[styles.container, { backgroundColor: colors.surface.background }]}
+    >
       <KeyboardAwareScrollView
-        bottomOffset={keyboardBottomOffset ?? sizes.input.height / 2 + spacing[4]}
+        bottomOffset={
+          keyboardBottomOffset ?? sizes.input.height / 2 + spacing[4]
+        }
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing[2], gap: spacing[6] }]}
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + spacing[2], gap: spacing[6] },
+        ]}
       >
         {children}
       </KeyboardAwareScrollView>

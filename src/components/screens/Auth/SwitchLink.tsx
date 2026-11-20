@@ -20,7 +20,12 @@ export const SwitchLink = ({ label, action, href }: Props) => {
         {label}
       </Text>
       <Link href={href} replace asChild>
-        <Text variant="label" tone="brand" accessibilityRole="link" style={{ paddingVertical: spacing[2.5] }}>
+        <Text
+          variant="label"
+          tone="brand"
+          accessibilityRole="link"
+          style={{ paddingVertical: spacing[2.5] }}
+        >
           {action}
         </Text>
       </Link>

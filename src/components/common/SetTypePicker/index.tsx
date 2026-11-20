@@ -16,7 +16,11 @@ import { SetTypeOptionRow } from "./OptionRow"
 const CUSTOM_LABEL_MIN_LENGTH = 2
 const CREATE_ICON_WIDTH = 28
 
-const CATEGORY_ORDER: SetTypeCategory[] = ["preparation", "working", "technique"]
+const CATEGORY_ORDER: SetTypeCategory[] = [
+  "preparation",
+  "working",
+  "technique",
+]
 
 type Props = {
   isVisible: boolean
@@ -25,7 +29,12 @@ type Props = {
   onRemoveCustom: (option: SetTypeOption) => void
 }
 
-export const SetTypePicker = ({ isVisible, selectedId, onSelect, onRemoveCustom }: Props) => {
+export const SetTypePicker = ({
+  isVisible,
+  selectedId,
+  onSelect,
+  onRemoveCustom,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -52,7 +61,11 @@ export const SetTypePicker = ({ isVisible, selectedId, onSelect, onRemoveCustom 
       return
     }
 
-    if (setTypeOptions.some(option => option.label.toLowerCase() === trimmedLabel.toLowerCase())) {
+    if (
+      setTypeOptions.some(
+        option => option.label.toLowerCase() === trimmedLabel.toLowerCase(),
+      )
+    ) {
       setCustomLabelError("Já existe um tipo com esse nome")
       return
     }
@@ -75,7 +88,11 @@ export const SetTypePicker = ({ isVisible, selectedId, onSelect, onRemoveCustom 
 
   return (
     <>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Tipos de série" style={{ gap: spacing[3] }}>
+      <View
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Tipos de série"
+        style={{ gap: spacing[3] }}
+      >
         {CATEGORY_ORDER.map(category => (
           <View key={category} style={{ gap: spacing[1] }}>
             {setTypeOptions
@@ -86,7 +103,9 @@ export const SetTypePicker = ({ isVisible, selectedId, onSelect, onRemoveCustom 
                   option={option}
                   isSelected={selectedId === option.id}
                   onSelect={() => onSelect(option.id)}
-                  onRemove={option.isCustom ? () => removeCustomType(option) : undefined}
+                  onRemove={
+                    option.isCustom ? () => removeCustomType(option) : undefined
+                  }
                 />
               ))}
           </View>
@@ -131,12 +150,18 @@ export const SetTypePicker = ({ isVisible, selectedId, onSelect, onRemoveCustom 
               minHeight: sizes.minTouch,
               paddingHorizontal: spacing[3],
               borderRadius: radii.control,
-              backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+              backgroundColor: pressed
+                ? colors.panel.link.pressed
+                : "transparent",
             },
           ]}
         >
           <View style={styles.createIcon}>
-            <Plus size={sizes.icon.sm} color={colors.addButton.text} strokeWidth={2.4} />
+            <Plus
+              size={sizes.icon.sm}
+              color={colors.addButton.text}
+              strokeWidth={2.4}
+            />
           </View>
           <Text variant="label" color={colors.addButton.text}>
             Criar tipo personalizado

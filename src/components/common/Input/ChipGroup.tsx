@@ -42,7 +42,10 @@ export const ChipGroup = <T extends string>({
   // sem reordenar a lista: os chips não mudam de lugar ao serem tocados.
   const visibleOptions = expanded
     ? options
-    : options.filter((option, index) => index < collapsedCount || selected.includes(option.value))
+    : options.filter(
+        (option, index) =>
+          index < collapsedCount || selected.includes(option.value),
+      )
 
   const hiddenCount = options.length - visibleOptions.length
   const canCollapse = expanded && options.length > collapsedCount
@@ -51,7 +54,11 @@ export const ChipGroup = <T extends string>({
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text variant="captionStrong" tone="secondary" accessibilityRole="header">
+        <Text
+          variant="captionStrong"
+          tone="secondary"
+          accessibilityRole="header"
+        >
           {label}
         </Text>
         {max !== undefined ? (
@@ -73,7 +80,11 @@ export const ChipGroup = <T extends string>({
           return (
             <Animated.View
               key={option.value}
-              entering={isRevealed && !reduceMotion ? FadeIn.duration(motion.base) : undefined}
+              entering={
+                isRevealed && !reduceMotion
+                  ? FadeIn.duration(motion.base)
+                  : undefined
+              }
             >
               <ChipToggle
                 label={option.label}
@@ -91,9 +102,16 @@ export const ChipGroup = <T extends string>({
             onPress={() => setExpanded(current => !current)}
             accessibilityRole="button"
             accessibilityState={{ expanded }}
-            accessibilityLabel={expanded ? `Mostrar menos ${itemsName}` : `Mostrar mais ${hiddenCount} ${itemsName}`}
+            accessibilityLabel={
+              expanded
+                ? `Mostrar menos ${itemsName}`
+                : `Mostrar mais ${hiddenCount} ${itemsName}`
+            }
             hitSlop={4}
-            style={({ pressed }) => [styles.more, { opacity: pressed ? 0.6 : 1 }]}
+            style={({ pressed }) => [
+              styles.more,
+              { opacity: pressed ? 0.6 : 1 },
+            ]}
           >
             <Text variant="label" color={colors.button.ghost.text}>
               {expanded ? "Mostrar menos" : `+${hiddenCount} mais`}

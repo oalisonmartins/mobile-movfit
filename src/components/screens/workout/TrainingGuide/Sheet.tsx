@@ -17,7 +17,11 @@ export const Sheet = ({ visible, onClose }: Props) => {
   } = useUnistyles()
 
   return (
-    <BottomSheet visible={visible} onClose={onClose} title="Como funciona o treino">
+    <BottomSheet
+      visible={visible}
+      onClose={onClose}
+      title="Como funciona o treino"
+    >
       <View style={{ gap: spacing[5] }}>
         <Section
           title="Tipos de série"
@@ -26,7 +30,10 @@ export const Sheet = ({ visible, onClose }: Props) => {
           <SetTypes />
         </Section>
 
-        <Section title="RIR" description="Quantas repetições ainda sairiam ao terminar a série. Mire entre 1 e 3.">
+        <Section
+          title="RIR"
+          description="Quantas repetições ainda sairiam ao terminar a série. Mire entre 1 e 3."
+        >
           <RirScale />
         </Section>
 
@@ -35,7 +42,10 @@ export const Sheet = ({ visible, onClose }: Props) => {
           description="Bateu o topo da faixa de repetições em todas as séries válidas? A próxima sessão sugere mais carga."
         />
 
-        <Section title="Descanso" description="O cronômetro começa sozinho quando você conclui uma série." />
+        <Section
+          title="Descanso"
+          description="O cronômetro começa sozinho quando você conclui uma série."
+        />
 
         <Button label="Entendi" size="lg" fullWidth onPress={onClose} />
       </View>

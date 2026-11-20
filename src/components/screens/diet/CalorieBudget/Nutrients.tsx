@@ -17,7 +17,10 @@ export const Nutrients = () => {
 
   return (
     <Disclosure.Root>
-      <Disclosure.Trigger openLabel="Ver mais nutrientes" closeLabel="Ocultar nutrientes" />
+      <Disclosure.Trigger
+        openLabel="Ver mais nutrientes"
+        closeLabel="Ocultar nutrientes"
+      />
       <Disclosure.Content>
         <View style={{ gap: spacing[3], paddingTop: spacing[1] }}>
           {SECONDARY_NUTRIENTS.map(nutrient => {
@@ -25,8 +28,14 @@ export const Nutrients = () => {
             const consumed = item?.consumed ?? 0
             const target = item?.target ?? 0
             const unit = item?.unit ?? "g"
-            const isOverLimit = nutrient.isLimit && target > 0 && consumed > target
-            const gap = describeGoalGap({ consumed, target, unit, isLimit: nutrient.isLimit })
+            const isOverLimit =
+              nutrient.isLimit && target > 0 && consumed > target
+            const gap = describeGoalGap({
+              consumed,
+              target,
+              unit,
+              isLimit: nutrient.isLimit,
+            })
 
             return (
               <View
@@ -35,7 +44,13 @@ export const Nutrients = () => {
                 accessibilityLabel={`${nutrient.label}: ${formatNumber(consumed)} de ${formatNumber(target)} ${unit}. ${gap}`}
                 style={{ gap: spacing[1] }}
               >
-                <View style={{ flexDirection: "row", justifyContent: "space-between", gap: spacing[2] }}>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    gap: spacing[2],
+                  }}
+                >
                   <Text variant="captionStrong" tone="secondary">
                     {nutrient.label}
                   </Text>
@@ -48,10 +63,17 @@ export const Nutrients = () => {
                 </View>
                 <ProgressTrack
                   value={target > 0 ? consumed / target : 0}
-                  color={isOverLimit ? colors.diet.budget.over : colors.progress.fill}
+                  color={
+                    isOverLimit ? colors.diet.budget.over : colors.progress.fill
+                  }
                   height={sizes.progress.heightSm}
                 />
-                <Text variant="micro" color={isOverLimit ? colors.palette.warningInk : colors.text.muted}>
+                <Text
+                  variant="micro"
+                  color={
+                    isOverLimit ? colors.palette.warningInk : colors.text.muted
+                  }
+                >
                   {gap}
                 </Text>
               </View>

@@ -16,7 +16,9 @@ export const useLatestBodyMeasurementLog = () => {
       try {
         const {
           data: { bodyMeasurementLog },
-        } = await protectedApi.get<ApiResponse>("/body-measurements/logs/me/latest")
+        } = await protectedApi.get<ApiResponse>(
+          "/body-measurements/logs/me/latest",
+        )
 
         return bodyMeasurementLog
       } catch (err) {

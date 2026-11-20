@@ -13,7 +13,13 @@ type Props = {
   mode?: "single" | "multi"
 }
 
-export const ChoiceCard = ({ label, description, selected, onPress, mode = "single" }: Props) => {
+export const ChoiceCard = ({
+  label,
+  description,
+  selected,
+  onPress,
+  mode = "single",
+}: Props) => {
   const {
     theme: {
       colors: { choice },
@@ -31,22 +37,35 @@ export const ChoiceCard = ({ label, description, selected, onPress, mode = "sing
         styles.container,
         {
           borderColor: selected ? choice.selectedBorder : choice.border,
-          backgroundColor: selected ? choice.selectedBackground : choice.background,
+          backgroundColor: selected
+            ? choice.selectedBackground
+            : choice.background,
           opacity: pressed ? 0.85 : 1,
         },
       ]}
     >
       <View style={styles.text}>
-        <Text variant="bodyStrong" color={selected ? choice.selectedLabel : choice.label}>
+        <Text
+          variant="bodyStrong"
+          color={selected ? choice.selectedLabel : choice.label}
+        >
           {label}
         </Text>
         {description ? (
-          <Text variant="caption" color={choice.description} style={styles.description}>
+          <Text
+            variant="caption"
+            color={choice.description}
+            style={styles.description}
+          >
             {description}
           </Text>
         ) : null}
       </View>
-      {isSingle ? <RadioIndicator selected={selected} /> : <CheckIndicator selected={selected} />}
+      {isSingle ? (
+        <RadioIndicator selected={selected} />
+      ) : (
+        <CheckIndicator selected={selected} />
+      )}
     </Pressable>
   )
 }

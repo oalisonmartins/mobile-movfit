@@ -18,14 +18,33 @@ export const MacroPreview = ({ food, grams }: Props) => {
   const macros = scaleMacros(food, grams)
 
   const items = [
-    { label: "Calorias", value: `${formatNumber(macros.calories)} kcal`, color: macroColors.calories },
-    { label: "Proteínas", value: `${formatNumber(macros.proteins, 1)} g`, color: macroColors.protein },
-    { label: "Carboidratos", value: `${formatNumber(macros.carbs, 1)} g`, color: macroColors.carbs },
-    { label: "Fibras", value: `${formatNumber(macros.fibers, 1)} g`, color: macroColors.fat },
+    {
+      label: "Calorias",
+      value: `${formatNumber(macros.calories)} kcal`,
+      color: macroColors.calories,
+    },
+    {
+      label: "Proteínas",
+      value: `${formatNumber(macros.proteins, 1)} g`,
+      color: macroColors.protein,
+    },
+    {
+      label: "Carboidratos",
+      value: `${formatNumber(macros.carbs, 1)} g`,
+      color: macroColors.carbs,
+    },
+    {
+      label: "Fibras",
+      value: `${formatNumber(macros.fibers, 1)} g`,
+      color: macroColors.fat,
+    },
   ]
 
   return (
-    <View accessibilityLabel="Prévia de macros" style={[styles.container, { gap: spacing[2] }]}>
+    <View
+      accessibilityLabel="Prévia de macros"
+      style={[styles.container, { gap: spacing[2] }]}
+    >
       {items.map(item => (
         <View
           key={item.label}

@@ -22,7 +22,12 @@ export const FaqItem = ({ question, answer, first }: Props) => {
         onPress={() => setOpen(o => !o)}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        style={{ flexDirection: "row", alignItems: "center", gap: spacing[3], minHeight: 52 }}
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: spacing[3],
+          minHeight: 52,
+        }}
       >
         <Text variant="bodyStrong" color={f.question} style={{ flex: 1 }}>
           {question}
@@ -34,7 +39,11 @@ export const FaqItem = ({ question, answer, first }: Props) => {
         />
       </Pressable>
       {open ? (
-        <Text variant="sm" color={f.answer} style={{ paddingBottom: spacing[3] }}>
+        <Text
+          variant="sm"
+          color={f.answer}
+          style={{ paddingBottom: spacing[3] }}
+        >
           {answer}
         </Text>
       ) : null}

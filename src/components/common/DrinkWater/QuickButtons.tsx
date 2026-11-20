@@ -19,6 +19,10 @@ export const QuickButtons = () => {
   }
 
   return DASHBOARD_QUICK_WATER_AMOUNTS[unitSystem].map(amount => (
-    <WaterButton key={amount} label={`+${formatVolume(amount, unitSystem)}`} onPress={() => drinkWater(amount)} />
+    <WaterButton
+      key={amount}
+      label={`+${formatVolume(amount, unitSystem)}`}
+      onPress={() => drinkWater(amount)}
+    />
   ))
 }

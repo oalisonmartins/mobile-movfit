@@ -1,6 +1,12 @@
 import { ChevronLeft, History, SearchX, Sparkles } from "lucide-react-native"
 import { useEffect, useState } from "react"
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from "react-native"
+import {
+  ActivityIndicator,
+  FlatList,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
@@ -82,7 +88,9 @@ export const FoodSheet = ({
     setAmount(amountInput.initial)
   }, [visible, initialMealId, meals, amountInput.initial])
 
-  const recentGramsByFoodId = new Map(recentFoods.map(recent => [recent.food.id, recent.grams]))
+  const recentGramsByFoodId = new Map(
+    recentFoods.map(recent => [recent.food.id, recent.grams]),
+  )
   const getDefaultAmount = (item: Food) => {
     const recentGrams = recentGramsByFoodId.get(item.id)
 
@@ -90,11 +98,18 @@ export const FoodSheet = ({
       return amountInput.initial
     }
 
-    return clamp(Math.round(fromGrams(recentGrams, unitSystem)), amountInput.min, amountInput.max)
+    return clamp(
+      Math.round(fromGrams(recentGrams, unitSystem)),
+      amountInput.min,
+      amountInput.max,
+    )
   }
-  const getDefaultGrams = (item: Food) => toGrams(getDefaultAmount(item), unitSystem)
+  const getDefaultGrams = (item: Food) =>
+    toGrams(getDefaultAmount(item), unitSystem)
   const isSearching = debouncedTerm !== ""
-  const visibleRecents = isSearching ? [] : recentFoods.slice(0, RECENT_FOODS_VISIBLE)
+  const visibleRecents = isSearching
+    ? []
+    : recentFoods.slice(0, RECENT_FOODS_VISIBLE)
   const results = search.data ?? []
 
   const openFood = (item: Food) => {
@@ -102,7 +117,8 @@ export const FoodSheet = ({
     setAmount(getDefaultAmount(item))
   }
 
-  const quickAdd = (item: Food) => onConfirm({ food: item, grams: getDefaultGrams(item), mealId })
+  const quickAdd = (item: Food) =>
+    onConfirm({ food: item, grams: getDefaultGrams(item), mealId })
 
   const renderTile = (item: Food) => (
     <FoodTile
@@ -146,7 +162,9 @@ export const FoodSheet = ({
               options={meals.map(meal => ({
                 value: meal.id,
                 label: meal.name,
-                description: formatClockFromSeconds(meal.scheduledTimeInSeconds),
+                description: formatClockFromSeconds(
+                  meal.scheduledTimeInSeconds,
+                ),
               }))}
             />
           ) : null}
@@ -159,7 +177,12 @@ export const FoodSheet = ({
             max={amountInput.max}
             unit={foodAmountUnit}
           />
-          <GramPresets value={amount} presets={amountInput.presets} unit={foodAmountUnit} onChange={setAmount} />
+          <GramPresets
+            value={amount}
+            presets={amountInput.presets}
+            unit={foodAmountUnit}
+            onChange={setAmount}
+          />
           <MacroPreview food={food} grams={grams} />
           <Button
             label={confirmLabel}
@@ -171,7 +194,9 @@ export const FoodSheet = ({
         </>
       ) : (
         <>
-          {meals?.length ? <MealChips meals={meals} value={mealId} onChange={setMealId} /> : null}
+          {meals?.length ? (
+            <MealChips meals={meals} value={mealId} onChange={setMealId} />
+          ) : null}
           <SearchField
             value={term}
             placeholder="Arroz, frango, banana…"
@@ -184,23 +209,37 @@ export const FoodSheet = ({
             style={styles.list}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
-            ItemSeparatorComponent={() => <View style={{ height: spacing[2] }} />}
+            ItemSeparatorComponent={() => (
+              <View style={{ height: spacing[2] }} />
+            )}
             ListHeaderComponent={
               <View style={{ gap: spacing[2], marginBottom: spacing[2] }}>
                 {visibleRecents.length > 0 ? (
                   <>
                     <SectionTitle title="Recentes" icon={History} />
                     {visibleRecents.map(recent => (
-                      <View key={recent.food.id}>{renderTile(recent.food)}</View>
+                      <View key={recent.food.id}>
+                        {renderTile(recent.food)}
+                      </View>
                     ))}
                   </>
                 ) : null}
                 <SectionTitle
-                  title={isSearching ? `Resultados para “${debouncedTerm}”` : "Sugestões"}
+                  title={
+                    isSearching
+                      ? `Resultados para “${debouncedTerm}”`
+                      : "Sugestões"
+                  }
                   icon={isSearching ? undefined : Sparkles}
-                  detail={isSearching && results.length > 0 ? `${results.length}` : undefined}
+                  detail={
+                    isSearching && results.length > 0
+                      ? `${results.length}`
+                      : undefined
+                  }
                 />
-                {search.isFetching ? <ActivityIndicator color={colors.status.activityIndicator} /> : null}
+                {search.isFetching ? (
+                  <ActivityIndicator color={colors.status.activityIndicator} />
+                ) : null}
               </View>
             }
             ListEmptyComponent={
@@ -208,8 +247,16 @@ export const FoodSheet = ({
                 <EmptyState
                   variant="inline"
                   icon={SearchX}
-                  title={search.isError ? search.error.message : "Nenhum alimento encontrado"}
-                  description={search.isError ? undefined : "Tente um termo mais curto ou o nome sem a marca."}
+                  title={
+                    search.isError
+                      ? search.error.message
+                      : "Nenhum alimento encontrado"
+                  }
+                  description={
+                    search.isError
+                      ? undefined
+                      : "Tente um termo mais curto ou o nome sem a marca."
+                  }
                 />
               )
             }

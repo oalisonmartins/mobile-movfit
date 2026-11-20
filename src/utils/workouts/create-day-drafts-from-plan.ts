@@ -19,7 +19,14 @@ export const createDayDraftsFromPlan = (
     const workoutDay = planWorkoutDays.find(day => day.weekDay === weekDay)
 
     if (!workoutDay || workoutDay.isRest) {
-      return { id: workoutDay?.id, weekDay, isRest: true, name: "", minutes: "0", exercises: [] }
+      return {
+        id: workoutDay?.id,
+        weekDay,
+        isRest: true,
+        name: "",
+        minutes: "0",
+        exercises: [],
+      }
     }
 
     return {
@@ -41,8 +48,13 @@ export const createDayDraftsFromPlan = (
           rest: String(exercise.restTimeInSeconds),
           minReps: String(exercise.minReps),
           maxReps: String(exercise.maxReps),
-          repsInReserve: String(exercise.targetRepsInReserve ?? DEFAULT_PROGRESSION_RULE.targetRepsInReserve),
-          weightIncrement: formatDecimal(exercise.weightIncrement || DEFAULT_WEIGHT_INCREMENT[unitSystem]),
+          repsInReserve: String(
+            exercise.targetRepsInReserve ??
+              DEFAULT_PROGRESSION_RULE.targetRepsInReserve,
+          ),
+          weightIncrement: formatDecimal(
+            exercise.weightIncrement || DEFAULT_WEIGHT_INCREMENT[unitSystem],
+          ),
         })),
     }
   })

@@ -21,9 +21,12 @@ const syncRestTimerNotifications = async (isAppActive: boolean) => {
 
 export const useRestTimerNotifications = () => {
   useEffect(() => {
-    const appStateSubscription = AppState.addEventListener("change", appState => {
-      syncRestTimerNotifications(appState === "active")
-    })
+    const appStateSubscription = AppState.addEventListener(
+      "change",
+      appState => {
+        syncRestTimerNotifications(appState === "active")
+      },
+    )
 
     return () => appStateSubscription.remove()
   }, [])

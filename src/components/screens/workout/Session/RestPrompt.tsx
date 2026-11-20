@@ -28,17 +28,22 @@ export const RestPrompt = ({ onFinish }: Props) => {
   const isVisible = useWorkoutSessionStore(state => state.isRestPromptVisible)
   const goToNextSet = useWorkoutSessionStore(state => state.goToNextSet)
   const startRest = useWorkoutSessionStore(state => state.startRest)
-  const dismissRestPrompt = useWorkoutSessionStore(state => state.dismissRestPrompt)
+  const dismissRestPrompt = useWorkoutSessionStore(
+    state => state.dismissRestPrompt,
+  )
 
   if (!isVisible) return null
 
   const restPanel = colors.workout.run.restPanel
   const nextPendingSet = findNextPendingSet(session, exerciseIndex)
   const nextLabel = nextPendingSet
-    ? getSetLabels(nextPendingSet.exercise.sets, setTypeOptions)[nextPendingSet.setIndex]
+    ? getSetLabels(nextPendingSet.exercise.sets, setTypeOptions)[
+        nextPendingSet.setIndex
+      ]
     : undefined
   const previousSet = nextPendingSet
-    ? findPreviousExercise({ sessions, exercise: nextPendingSet.exercise })?.sets[nextPendingSet.setIndex]
+    ? findPreviousExercise({ sessions, exercise: nextPendingSet.exercise })
+        ?.sets[nextPendingSet.setIndex]
     : undefined
   const target = previousSet
     ? formatSetPerformance({
@@ -53,7 +58,12 @@ export const RestPrompt = ({ onFinish }: Props) => {
       accessibilityLiveRegion="polite"
       style={[
         styles.container,
-        { gap: spacing[2.5], padding: spacing[3], borderRadius: radii.card, backgroundColor: restPanel.background },
+        {
+          gap: spacing[2.5],
+          padding: spacing[3],
+          borderRadius: radii.card,
+          backgroundColor: restPanel.background,
+        },
       ]}
     >
       <View style={[styles.row, { gap: spacing[2] }]}>
@@ -87,10 +97,20 @@ export const RestPrompt = ({ onFinish }: Props) => {
               size="sm"
               onPress={() => startRest(EXTRA_REST_IN_SECONDS)}
             />
-            <Button label="Ir para a próxima série" size="sm" onPress={goToNextSet} style={styles.primary} />
+            <Button
+              label="Ir para a próxima série"
+              size="sm"
+              onPress={goToNextSet}
+              style={styles.primary}
+            />
           </>
         ) : (
-          <Button label="Concluir treino" size="sm" onPress={onFinish} style={styles.primary} />
+          <Button
+            label="Concluir treino"
+            size="sm"
+            onPress={onFinish}
+            style={styles.primary}
+          />
         )}
       </View>
     </View>

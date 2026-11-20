@@ -48,7 +48,12 @@ export const Footer = ({ onFinish }: Props) => {
           onPress={() => goToExercise(exerciseIndex - 1)}
         />
         {isLastExercise ? (
-          <Button label="Concluir treino" icon={Flag} onPress={onFinish} style={styles.primary} />
+          <Button
+            label="Concluir treino"
+            icon={Flag}
+            onPress={onFinish}
+            style={styles.primary}
+          />
         ) : (
           <Button
             label="Próximo"

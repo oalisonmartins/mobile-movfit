@@ -1,5 +1,11 @@
 import type { Notification } from "@notifee/react-native"
-import { REST_TIMER_DONE_ID, REST_TIMER_PROGRESS_ID } from "@/constants/notifications"
+import {
+  REST_TIMER_DONE_ID,
+  REST_TIMER_PROGRESS_ID,
+} from "@/constants/notifications"
 
-export const isRestTimerNotification = (notification: Notification | undefined) =>
-  notification?.id === REST_TIMER_DONE_ID || notification?.id === REST_TIMER_PROGRESS_ID
+export const isRestTimerNotification = (
+  notification: Notification | undefined,
+) =>
+  notification?.id === REST_TIMER_DONE_ID ||
+  notification?.id === REST_TIMER_PROGRESS_ID

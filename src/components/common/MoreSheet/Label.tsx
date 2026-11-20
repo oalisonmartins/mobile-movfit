@@ -21,7 +21,11 @@ export const Label = () => {
 
   const itemOffset = peekedItem.index * (sizes.dock.itemHeight + spacing[1])
   const labelGap = spacing[2]
-  const maxWidth = screenWidth - dockMetrics.moreButtonSize - sizes.dock.sideGutter * 2 - labelGap
+  const maxWidth =
+    screenWidth -
+    dockMetrics.moreButtonSize -
+    sizes.dock.sideGutter * 2 -
+    labelGap
 
   return (
     <View
@@ -54,7 +58,11 @@ export const Label = () => {
             shadows.cardHover,
           ]}
         >
-          <Text variant="bodyStrong" color={colors.sheet.title} numberOfLines={1}>
+          <Text
+            variant="bodyStrong"
+            color={colors.sheet.title}
+            numberOfLines={1}
+          >
             {peekedItem.label}
           </Text>
         </View>

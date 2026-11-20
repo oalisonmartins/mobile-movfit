@@ -1,7 +1,10 @@
 import { type ReactNode, useState } from "react"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { PROGRESSION_HISTORY_LIMIT, RECENT_PERFORMANCES_LIMIT } from "@/constants/progression"
+import {
+  PROGRESSION_HISTORY_LIMIT,
+  RECENT_PERFORMANCES_LIMIT,
+} from "@/constants/progression"
 import { useExerciseProgression } from "@/hooks/queries/workout/use-exercise-progression"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
@@ -21,18 +24,33 @@ export const Root = ({ session, children }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
-  const currentExerciseIndex = useWorkoutSessionStore(state => state.currentExerciseIndex)
+  const currentExerciseIndex = useWorkoutSessionStore(
+    state => state.currentExerciseIndex,
+  )
   const sessions = useWorkoutHistory()
   const setTypeOptions = useSetTypeOptions()
   const [setEditor, setSetEditor] = useState<SetEditor | null>(null)
   const [isGuideOpen, setIsGuideOpen] = useState(false)
   const [isExerciseListOpen, setIsExerciseListOpen] = useState(false)
 
-  const exerciseIndex = Math.min(currentExerciseIndex, session.exercises.length - 1)
+  const exerciseIndex = Math.min(
+    currentExerciseIndex,
+    session.exercises.length - 1,
+  )
   const exercise = session.exercises[exerciseIndex]
-  const history = findExerciseHistory({ sessions, exercise, limit: PROGRESSION_HISTORY_LIMIT })
-  const workingTypeIds = setTypeOptions.filter(option => option.category === "working").map(option => option.id)
-  const progression = useExerciseProgression({ exercise, history, workingTypeIds })
+  const history = findExerciseHistory({
+    sessions,
+    exercise,
+    limit: PROGRESSION_HISTORY_LIMIT,
+  })
+  const workingTypeIds = setTypeOptions
+    .filter(option => option.category === "working")
+    .map(option => option.id)
+  const progression = useExerciseProgression({
+    exercise,
+    history,
+    workingTypeIds,
+  })
   const nextPendingSet = findNextPendingSet(session, exerciseIndex)
 
   return (
@@ -42,7 +60,11 @@ export const Root = ({ session, children }: Props) => {
         exercise,
         exerciseIndex,
         previousExercise: history.at(0),
-        recentPerformances: findRecentExercisePerformances({ sessions, exercise, limit: RECENT_PERFORMANCES_LIMIT }),
+        recentPerformances: findRecentExercisePerformances({
+          sessions,
+          exercise,
+          limit: RECENT_PERFORMANCES_LIMIT,
+        }),
         progression: progression.data,
         setTypeOptions,
         nextPendingSetId: nextPendingSet?.workoutSet.id ?? null,
@@ -57,7 +79,14 @@ export const Root = ({ session, children }: Props) => {
         closeExerciseList: () => setIsExerciseListOpen(false),
       }}
     >
-      <View style={[styles.container, { backgroundColor: colors.surface.background }]}>{children}</View>
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: colors.surface.background },
+        ]}
+      >
+        {children}
+      </View>
     </WorkoutSessionContext.Provider>
   )
 }

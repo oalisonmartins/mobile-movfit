@@ -24,9 +24,12 @@ export const useNutritionProgress = (date: string) => {
       try {
         const {
           data: { nutritionProgress },
-        } = await protectedApi.get<NutritionProgressApiResponse>("/me/nutrition-logs/progress", {
-          params: { date },
-        })
+        } = await protectedApi.get<NutritionProgressApiResponse>(
+          "/me/nutrition-logs/progress",
+          {
+            params: { date },
+          },
+        )
 
         return nutritionProgress
       } catch (err) {

@@ -7,7 +7,12 @@ export const GuideSheet = () => {
   const { exercise, isGuideOpen, closeGuide } = useWorkoutSession()
 
   return (
-    <BottomSheet visible={isGuideOpen} onClose={closeGuide} title="Orientações" description={exercise.name}>
+    <BottomSheet
+      visible={isGuideOpen}
+      onClose={closeGuide}
+      title="Orientações"
+      description={exercise.name}
+    >
       <EmptyState
         variant="inline"
         icon={BookOpen}

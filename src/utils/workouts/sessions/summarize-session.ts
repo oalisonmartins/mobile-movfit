@@ -4,17 +4,26 @@ import { isValidSet } from "./is-valid-set"
 
 const MILLISECONDS_IN_SECOND = 1000
 
-export const summarizeSession = (session: WorkoutSession, options: SetTypeOption[]) => {
+export const summarizeSession = (
+  session: WorkoutSession,
+  options: SetTypeOption[],
+) => {
   const sets = session.exercises.flatMap(exercise => exercise.sets)
   const workingSets = sets.filter(workoutSet => isValidSet(workoutSet, options))
   const volumeInKg = workingSets.reduce(
-    (total, workoutSet) => total + (workoutSet.weightInKg ?? 0) * (workoutSet.reps ?? 0),
+    (total, workoutSet) =>
+      total + (workoutSet.weightInKg ?? 0) * (workoutSet.reps ?? 0),
     0,
   )
-  const endedAt = session.completedAt ? new Date(session.completedAt).getTime() : Date.now()
+  const endedAt = session.completedAt
+    ? new Date(session.completedAt).getTime()
+    : Date.now()
   const durationInSeconds = Math.max(
     0,
-    Math.round((endedAt - new Date(session.startedAt).getTime()) / MILLISECONDS_IN_SECOND),
+    Math.round(
+      (endedAt - new Date(session.startedAt).getTime()) /
+        MILLISECONDS_IN_SECOND,
+    ),
   )
 
   return {

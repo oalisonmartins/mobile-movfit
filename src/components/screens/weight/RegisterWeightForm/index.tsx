@@ -29,7 +29,9 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
   const register = useRegisterWeight()
   const { unitSystem, units } = useUnitSystem()
   const [weight, setWeight] = useState("")
-  const [date, setDate] = useState(() => format(nowInTimezone(), INPUT_DATE_FORMAT))
+  const [date, setDate] = useState(() =>
+    format(nowInTimezone(), INPUT_DATE_FORMAT),
+  )
   const [errors, setErrors] = useState<{ weight?: string; date?: string }>({})
 
   const submit = () => {
@@ -37,7 +39,11 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
     const iso = parseInputDate(date)
     const next = {
       weight: w.success ? undefined : w.error.issues[0]?.message,
-      date: !iso ? "Data inválida" : iso > toApiDate(nowInTimezone()) ? "A data não pode ser no futuro" : undefined,
+      date: !iso
+        ? "Data inválida"
+        : iso > toApiDate(nowInTimezone())
+          ? "A data não pode ser no futuro"
+          : undefined,
     }
     setErrors(next)
     if (next.weight || next.date || !iso) return
@@ -88,7 +94,12 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
           />
         </View>
       </View>
-      <Button label="Registrar" onPress={submit} loading={register.isPending} fullWidth />
+      <Button
+        label="Registrar"
+        onPress={submit}
+        loading={register.isPending}
+        fullWidth
+      />
       <Text variant="caption" tone="muted" style={{ textAlign: "center" }}>
         Registrar de novo no mesmo dia substitui o valor.
       </Text>

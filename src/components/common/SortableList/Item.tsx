@@ -35,7 +35,10 @@ export const Item = ({ index, children }: Props) => {
     if (active === index) {
       return {
         zIndex: 1,
-        transform: [{ translateY: translation.get() }, { scale: reduceMotion ? 1 : ACTIVE_SCALE }],
+        transform: [
+          { translateY: translation.get() },
+          { scale: reduceMotion ? 1 : ACTIVE_SCALE },
+        ],
       }
     }
 
@@ -52,7 +55,12 @@ export const Item = ({ index, children }: Props) => {
     return {
       zIndex: 0,
       transform: [
-        { translateY: active < 0 || reduceMotion ? shift : withTiming(shift, { duration: SHIFT_DURATION_IN_MS }) },
+        {
+          translateY:
+            active < 0 || reduceMotion
+              ? shift
+              : withTiming(shift, { duration: SHIFT_DURATION_IN_MS }),
+        },
         { scale: 1 },
       ],
     }

@@ -53,8 +53,15 @@ const HydrationScreen = () => {
 
   if (hydrationProgress.isError) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={hydrationProgress.isRefetching}>
-        <ErrorState message={hydrationProgress.error.message} onRetry={refetch} />
+      <Screen
+        header={<AppTopbar />}
+        onRefresh={refetch}
+        refreshing={hydrationProgress.isRefetching}
+      >
+        <ErrorState
+          message={hydrationProgress.error.message}
+          onRetry={refetch}
+        />
       </Screen>
     )
   }
@@ -69,7 +76,8 @@ const HydrationScreen = () => {
     createHydrationEntry(
       { amount },
       {
-        onSuccess: () => toast.success(`${formatVolume(amount, unitSystem)} registrados`),
+        onSuccess: () =>
+          toast.success(`${formatVolume(amount, unitSystem)} registrados`),
         onError: error => toast.error(error.message),
       },
     )
@@ -85,9 +93,12 @@ const HydrationScreen = () => {
     return {
       label: format(day, CHART_DATE_FORMAT),
       value:
-        hydrationLog?.hydrationEntries.reduce((totalConsumed, hydrationEntry) => {
-          return totalConsumed + hydrationEntry.amountConsumed
-        }, 0) ?? 0,
+        hydrationLog?.hydrationEntries.reduce(
+          (totalConsumed, hydrationEntry) => {
+            return totalConsumed + hydrationEntry.amountConsumed
+          },
+          0,
+        ) ?? 0,
     }
   })
 
@@ -108,7 +119,11 @@ const HydrationScreen = () => {
       <PageHeader title="Hidratação" />
 
       <Panel.Root style={{ alignItems: "center" }}>
-        <RingChart size="large" progress={percent} color={isGoalReached ? colors.palette.success : colors.water.ring}>
+        <RingChart
+          size="large"
+          progress={percent}
+          color={isGoalReached ? colors.palette.success : colors.water.ring}
+        >
           <Text variant="display" color={colors.progress.ring.text}>
             {formatNumber(consumed, 1)}
           </Text>
@@ -138,11 +153,21 @@ const HydrationScreen = () => {
             <Chart.Grid />
             <Chart.XAxis showAllLabels />
             <Chart.Cursor />
-            <Chart.Bars values={chartValues} goal={target} color={colors.water.ring} />
+            <Chart.Bars
+              values={chartValues}
+              goal={target}
+              color={colors.water.ring}
+            />
             {target > 0 ? <Chart.GoalLine value={target} /> : null}
           </Chart.Plot>
           <Chart.Tooltip
-            series={[{ label: "Consumo", color: colors.water.ring, values: chartValues }]}
+            series={[
+              {
+                label: "Consumo",
+                color: colors.water.ring,
+                values: chartValues,
+              },
+            ]}
             formatValue={value => formatVolume(value, unitSystem)}
           />
         </Chart.Root>

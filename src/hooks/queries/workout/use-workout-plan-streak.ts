@@ -15,7 +15,12 @@ interface UseWorkoutPlanStreakInput {
   enabled?: boolean
 }
 
-export const useWorkoutPlanStreak = ({ workoutPlanId, from, to, enabled = true }: UseWorkoutPlanStreakInput) => {
+export const useWorkoutPlanStreak = ({
+  workoutPlanId,
+  from,
+  to,
+  enabled = true,
+}: UseWorkoutPlanStreakInput) => {
   return useQuery({
     queryKey: keys.workouts.streak(workoutPlanId, from, to),
     enabled: enabled && workoutPlanId.length > 0,
@@ -23,9 +28,12 @@ export const useWorkoutPlanStreak = ({ workoutPlanId, from, to, enabled = true }
       try {
         const {
           data: { streak },
-        } = await protectedApi.get<ApiResponse>(`/workouts/plans/me/${workoutPlanId}/streak`, {
-          params: { from, to },
-        })
+        } = await protectedApi.get<ApiResponse>(
+          `/workouts/plans/me/${workoutPlanId}/streak`,
+          {
+            params: { from, to },
+          },
+        )
 
         return streak
       } catch (error) {

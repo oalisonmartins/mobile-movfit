@@ -1,6 +1,9 @@
 import { Mail, User } from "lucide-react-native"
 import { Control, UseFormSetFocus } from "react-hook-form"
-import { ControlledInput, ControlledPasswordInput } from "@/components/common/Input"
+import {
+  ControlledInput,
+  ControlledPasswordInput,
+} from "@/components/common/Input"
 import { SignupSchema } from "@/schemas/auth"
 
 type Props = {

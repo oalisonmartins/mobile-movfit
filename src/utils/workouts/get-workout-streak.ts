@@ -6,8 +6,15 @@ import { toApiDate } from "../dates/to-api-date"
 
 const DAYS_IN_WEEK = 7
 
-export const getWorkoutStreak = (sessions: WorkoutSession[], today = nowInTimezone()): WorkoutStreak => {
-  const workoutDays = new Set(sessions.map(session => toApiDate(new Date(session.completedAt ?? session.startedAt))))
+export const getWorkoutStreak = (
+  sessions: WorkoutSession[],
+  today = nowInTimezone(),
+): WorkoutStreak => {
+  const workoutDays = new Set(
+    sessions.map(session =>
+      toApiDate(new Date(session.completedAt ?? session.startedAt)),
+    ),
+  )
   const hasWorkout = (date: Date) => workoutDays.has(toApiDate(date))
 
   let cursor = hasWorkout(today) ? today : subDays(today, 1)

@@ -15,7 +15,9 @@ export const useButton = () => {
   const context = use(ButtonContext)
 
   if (!context) {
-    throw new Error("Os componentes do Button devem ser usados dentro de <Button.Root>.")
+    throw new Error(
+      "Os componentes do Button devem ser usados dentro de <Button.Root>.",
+    )
   }
 
   return context

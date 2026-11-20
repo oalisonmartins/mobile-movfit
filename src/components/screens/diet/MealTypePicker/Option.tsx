@@ -38,13 +38,22 @@ export const Option = ({ option, isSelected, onToggle, onRemove }: Props) => {
           paddingHorizontal: spacing[3],
           borderRadius: radii.field,
           borderWidth: 1.5,
-          borderColor: isSelected ? toggle.selectedBorder : colors.surface.border,
-          backgroundColor: isSelected ? toggle.selectedBackground : colors.surface.card,
+          borderColor: isSelected
+            ? toggle.selectedBorder
+            : colors.surface.border,
+          backgroundColor: isSelected
+            ? toggle.selectedBackground
+            : colors.surface.card,
           opacity: pressed ? 0.85 : 1,
         },
       ]}
     >
-      <View style={[styles.iconBox, { borderRadius: radii.lg, backgroundColor: meal.iconBackground }]}>
+      <View
+        style={[
+          styles.iconBox,
+          { borderRadius: radii.lg, backgroundColor: meal.iconBackground },
+        ]}
+      >
         <Icon size={sizes.icon.sm} color={meal.icon} />
       </View>
 
@@ -53,7 +62,9 @@ export const Option = ({ option, isSelected, onToggle, onRemove }: Props) => {
           {option.name}
         </Text>
         <Text variant="caption" tone="muted">
-          {option.isCustom ? `${option.defaultTime} · Personalizada` : option.defaultTime}
+          {option.isCustom
+            ? `${option.defaultTime} · Personalizada`
+            : option.defaultTime}
         </Text>
       </View>
 
@@ -63,7 +74,10 @@ export const Option = ({ option, isSelected, onToggle, onRemove }: Props) => {
           accessibilityRole="button"
           accessibilityLabel={`Excluir ${option.name}`}
           hitSlop={spacing[1.5]}
-          style={({ pressed }) => [styles.remove, { opacity: pressed ? 0.6 : 1 }]}
+          style={({ pressed }) => [
+            styles.remove,
+            { opacity: pressed ? 0.6 : 1 },
+          ]}
         >
           <Trash2 size={sizes.icon.sm} color={colors.text.muted} />
         </Pressable>
@@ -76,11 +90,19 @@ export const Option = ({ option, isSelected, onToggle, onRemove }: Props) => {
             borderRadius: radii.full,
             borderWidth: isSelected ? 0 : 1.5,
             borderColor: colors.surface.borderStrong,
-            backgroundColor: isSelected ? colors.workout.builder.training : "transparent",
+            backgroundColor: isSelected
+              ? colors.workout.builder.training
+              : "transparent",
           },
         ]}
       >
-        {isSelected && <Check size={sizes.icon.xs} color={colors.workout.builder.trainingActive} strokeWidth={3} />}
+        {isSelected && (
+          <Check
+            size={sizes.icon.xs}
+            color={colors.workout.builder.trainingActive}
+            strokeWidth={3}
+          />
+        )}
       </View>
     </Pressable>
   )

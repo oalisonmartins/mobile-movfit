@@ -20,10 +20,15 @@ export const ExerciseTile = ({ exercise, isSelected, onPress }: Props) => {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
   const tokens = colors.searchResult
-  const tone = colors.tones[exercise.primaryMuscle ? MUSCLE_TONES[exercise.primaryMuscle] : "neutral"]
+  const tone =
+    colors.tones[
+      exercise.primaryMuscle ? MUSCLE_TONES[exercise.primaryMuscle] : "neutral"
+    ]
   const success = colors.tones.success
   const Icon = exercise.isBodyweight ? PersonStanding : Dumbbell
-  const muscle = exercise.primaryMuscle ? MUSCLE_LABELS[exercise.primaryMuscle] : "Corpo todo"
+  const muscle = exercise.primaryMuscle
+    ? MUSCLE_LABELS[exercise.primaryMuscle]
+    : "Corpo todo"
   const equipment = exercise.isBodyweight ? "Peso corporal" : "Com carga"
 
   return (
@@ -41,11 +46,20 @@ export const ExerciseTile = ({ exercise, isSelected, onPress }: Props) => {
           borderRadius: radii.tile,
           borderWidth: 1,
           borderColor: isSelected ? success.dot : tokens.border,
-          backgroundColor: pressed ? tokens.pressed : isSelected ? success.soft : tokens.background,
+          backgroundColor: pressed
+            ? tokens.pressed
+            : isSelected
+              ? success.soft
+              : tokens.background,
         },
       ]}
     >
-      <View style={[styles.thumb, { borderRadius: radii.lg, backgroundColor: tone.soft }]}>
+      <View
+        style={[
+          styles.thumb,
+          { borderRadius: radii.lg, backgroundColor: tone.soft },
+        ]}
+      >
         <Icon size={sizes.icon.lg} color={tone.ink} />
       </View>
 
@@ -69,7 +83,12 @@ export const ExerciseTile = ({ exercise, isSelected, onPress }: Props) => {
           </Text>
         </View>
       ) : (
-        <View style={[styles.action, { borderRadius: radii.full, backgroundColor: tokens.addBackground }]}>
+        <View
+          style={[
+            styles.action,
+            { borderRadius: radii.full, backgroundColor: tokens.addBackground },
+          ]}
+        >
           <Plus size={sizes.icon.sm} color={tokens.addIcon} strokeWidth={2.8} />
         </View>
       )}

@@ -16,7 +16,10 @@ export const GramPresets = ({ value, presets, unit, onChange }: Props) => {
   const chip = colors.chip.toggle
 
   return (
-    <View accessibilityRole="radiogroup" style={[styles.container, { gap: spacing[1.5] }]}>
+    <View
+      accessibilityRole="radiogroup"
+      style={[styles.container, { gap: spacing[1.5] }]}
+    >
       {presets.map(amount => {
         const isSelected = amount === value
 
@@ -33,12 +36,17 @@ export const GramPresets = ({ value, presets, unit, onChange }: Props) => {
                 height: sizes.button.sm,
                 borderRadius: radii.full,
                 borderColor: isSelected ? chip.selectedBorder : chip.border,
-                backgroundColor: isSelected ? chip.selectedBackground : "transparent",
+                backgroundColor: isSelected
+                  ? chip.selectedBackground
+                  : "transparent",
                 opacity: pressed ? motion.pressedOpacity : 1,
               },
             ]}
           >
-            <Text variant="label" color={isSelected ? chip.selectedText : colors.text.secondary}>
+            <Text
+              variant="label"
+              color={isSelected ? chip.selectedText : colors.text.secondary}
+            >
               {amount} {unit}
             </Text>
           </Pressable>

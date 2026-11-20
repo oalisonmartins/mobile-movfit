@@ -13,7 +13,10 @@ interface ReceiveNotificationInput {
   receivedAt: string
 }
 
-const createDeliveryId = ({ sourceId, receivedAt }: Pick<ReceiveNotificationInput, "sourceId" | "receivedAt">) => {
+const createDeliveryId = ({
+  sourceId,
+  receivedAt,
+}: Pick<ReceiveNotificationInput, "sourceId" | "receivedAt">) => {
   return `${sourceId}-${toApiDate(new Date(receivedAt))}`
 }
 
@@ -43,7 +46,8 @@ export const useNotificationsStore = create<NotificationsState>()(
             ...s.items,
           ].slice(0, 30),
         })),
-      markAllRead: () => set(s => ({ items: s.items.map(i => ({ ...i, read: true })) })),
+      markAllRead: () =>
+        set(s => ({ items: s.items.map(i => ({ ...i, read: true })) })),
       clear: () => set({ items: [] }),
       receive: input =>
         set(state => {
@@ -51,13 +55,24 @@ export const useNotificationsStore = create<NotificationsState>()(
 
           if (state.items.some(item => item.id === id)) return state
 
-          return { items: [{ ...input, id, read: false }, ...state.items].slice(0, MAX_STORED_NOTIFICATIONS) }
+          return {
+            items: [{ ...input, id, read: false }, ...state.items].slice(
+              0,
+              MAX_STORED_NOTIFICATIONS,
+            ),
+          }
         }),
       markAsRead: id =>
-        set(state => ({ items: state.items.map(item => (item.id === id ? { ...item, read: true } : item)) })),
+        set(state => ({
+          items: state.items.map(item =>
+            item.id === id ? { ...item, read: true } : item,
+          ),
+        })),
       markSourceAsRead: sourceId =>
         set(state => ({
-          items: state.items.map(item => (item.sourceId === sourceId ? { ...item, read: true } : item)),
+          items: state.items.map(item =>
+            item.sourceId === sourceId ? { ...item, read: true } : item,
+          ),
         })),
     }),
     {

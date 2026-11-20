@@ -1,5 +1,8 @@
 import notifee from "@notifee/react-native"
-import { REST_TIMER_DONE_ID, REST_TIMER_PROGRESS_ID } from "@/constants/notifications"
+import {
+  REST_TIMER_DONE_ID,
+  REST_TIMER_PROGRESS_ID,
+} from "@/constants/notifications"
 
 export const cancelRestTimerNotifications = async () => {
   await Promise.all([

@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react"
 import { DEFAULT_DEBOUNCE_DELAY_IN_MS } from "@/constants/debounce"
 
-export const useDebouncedValue = <T>(value: T, delayInMs = DEFAULT_DEBOUNCE_DELAY_IN_MS) => {
+export const useDebouncedValue = <T>(
+  value: T,
+  delayInMs = DEFAULT_DEBOUNCE_DELAY_IN_MS,
+) => {
   const [debouncedValue, setDebouncedValue] = useState(value)
 
   useEffect(() => {

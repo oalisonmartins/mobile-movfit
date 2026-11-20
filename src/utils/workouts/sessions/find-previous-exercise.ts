@@ -1,4 +1,7 @@
-import type { WorkoutSession, WorkoutSessionExercise } from "@/types/workout-session"
+import type {
+  WorkoutSession,
+  WorkoutSessionExercise,
+} from "@/types/workout-session"
 import { findExerciseHistory } from "./find-exercise-history"
 
 interface FindPreviousExerciseInput {

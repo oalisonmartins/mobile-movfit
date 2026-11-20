@@ -28,7 +28,12 @@ export const Sparkline = ({ data, color, width, height }: Props) => {
   const lastPoint = points.at(-1)
 
   return (
-    <Svg width={width} height={height} accessible accessibilityLabel={`Tendência com ${data.length} registros`}>
+    <Svg
+      width={width}
+      height={height}
+      accessible
+      accessibilityLabel={`Tendência com ${data.length} registros`}
+    >
       <Path
         d={buildSparklinePath(points) ?? ""}
         fill="none"
@@ -37,7 +42,14 @@ export const Sparkline = ({ data, color, width, height }: Props) => {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {lastPoint ? <Circle cx={lastPoint[0]} cy={lastPoint[1]} r={END_DOT_RADIUS} fill={color} /> : null}
+      {lastPoint ? (
+        <Circle
+          cx={lastPoint[0]}
+          cy={lastPoint[1]}
+          r={END_DOT_RADIUS}
+          fill={color}
+        />
+      ) : null}
     </Svg>
   )
 }

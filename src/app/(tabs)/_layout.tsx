@@ -15,7 +15,10 @@ const TabsLayout = () => {
   return (
     <Tabs
       tabBar={props => <TabBar {...props} />}
-      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.surface.background } }}
+      screenOptions={{
+        headerShown: false,
+        sceneStyle: { backgroundColor: colors.surface.background },
+      }}
     >
       <Tabs.Screen name="index" options={{ title: "Dashboard" }} />
       <Tabs.Screen name="diet" options={{ title: "Dieta" }} />

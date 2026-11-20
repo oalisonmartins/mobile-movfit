@@ -1,11 +1,20 @@
 import * as Haptics from "expo-haptics"
 import type { BottomTabBarProps } from "expo-router/tabs"
 import { useState } from "react"
-import { DOCK_SLOTS, Dock, MORE_ROUTES, useDockMetrics } from "@/components/common/Dock"
+import {
+  DOCK_SLOTS,
+  Dock,
+  MORE_ROUTES,
+  useDockMetrics,
+} from "@/components/common/Dock"
 import { MoreDock } from "@/components/common/MoreDock"
 import { MORE_ITEMS, MoreSheet } from "@/components/common/MoreSheet"
 
-export const TabBar = ({ state, emitter, navigateToTab }: BottomTabBarProps) => {
+export const TabBar = ({
+  state,
+  emitter,
+  navigateToTab,
+}: BottomTabBarProps) => {
   const { itemWidth, moreButtonSize, gap } = useDockMetrics()
 
   const [moreOpen, setMoreOpen] = useState(false)

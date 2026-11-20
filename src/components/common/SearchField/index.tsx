@@ -11,7 +11,12 @@ type Props = {
   onChangeText: (value: string) => void
 }
 
-export const SearchField = ({ value, placeholder, accessibilityLabel, onChangeText }: Props) => {
+export const SearchField = ({
+  value,
+  placeholder,
+  accessibilityLabel,
+  onChangeText,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -34,7 +39,10 @@ export const SearchField = ({ value, placeholder, accessibilityLabel, onChangeTe
         },
       ]}
     >
-      <Search size={sizes.icon.md} color={isFocused ? colors.text.brand : input.icon} />
+      <Search
+        size={sizes.icon.md}
+        color={isFocused ? colors.text.brand : input.icon}
+      />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -57,7 +65,12 @@ export const SearchField = ({ value, placeholder, accessibilityLabel, onChangeTe
           hitSlop={spacing[2]}
           style={({ pressed }) => [
             styles.clear,
-            { borderRadius: radii.full, backgroundColor: pressed ? colors.panel.link.pressed : colors.progress.track },
+            {
+              borderRadius: radii.full,
+              backgroundColor: pressed
+                ? colors.panel.link.pressed
+                : colors.progress.track,
+            },
           ]}
         >
           <X size={sizes.icon.xs} color={input.icon} strokeWidth={2.6} />

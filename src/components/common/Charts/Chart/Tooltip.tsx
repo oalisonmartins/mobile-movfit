@@ -33,7 +33,10 @@ export const Tooltip = ({ series, formatValue }: Props) => {
   const { tooltip } = colors.chart
   const formatTooltipValue = createValueFormatter(formatValue)
   const centeredLeft = layout.getX(activeIndex) - tooltipWidth / 2
-  const left = Math.min(Math.max(centeredLeft, 0), Math.max(width - tooltipWidth, 0))
+  const left = Math.min(
+    Math.max(centeredLeft, 0),
+    Math.max(width - tooltipWidth, 0),
+  )
   const isSingleSeries = series.length === 1
 
   const measureTooltip = (event: LayoutChangeEvent) => {

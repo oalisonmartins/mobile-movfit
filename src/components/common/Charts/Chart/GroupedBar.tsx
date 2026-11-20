@@ -1,4 +1,7 @@
-import Animated, { type SharedValue, useAnimatedProps } from "react-native-reanimated"
+import Animated, {
+  type SharedValue,
+  useAnimatedProps,
+} from "react-native-reanimated"
 import { Rect } from "react-native-svg"
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect)
@@ -32,7 +35,12 @@ export const GroupedBar = ({
   const animatedProps = useAnimatedProps(() => {
     const revealedLength = signedLength * revealProgress.get()
     const height = Math.max(Math.abs(revealedLength), MINIMUM_BAR_LENGTH)
-    const y = revealedLength < 0 ? baseline - height : revealedLength > 0 ? baseline : baseline - height / 2
+    const y =
+      revealedLength < 0
+        ? baseline - height
+        : revealedLength > 0
+          ? baseline
+          : baseline - height / 2
 
     return { y, height, rx: Math.min(radius, height / 2) }
   })

@@ -49,7 +49,9 @@ export const MetricInput = ({
   const numericValue = Number.isFinite(parsedValue) ? parsedValue : min
 
   const formatValue = (nextValue: number) =>
-    isDecimal ? formatDecimal(clamp(nextValue, min, max), fractionDigits) : String(clamp(nextValue, min, max))
+    isDecimal
+      ? formatDecimal(clamp(nextValue, min, max), fractionDigits)
+      : String(clamp(nextValue, min, max))
 
   const changeBy = (delta: number) => {
     Haptics.selectionAsync()
@@ -104,7 +106,11 @@ export const MetricInput = ({
             style={[styles.input, typography.bodyStrong, { color: input.text }]}
           />
           {unit ? (
-            <Text variant="caption" color={input.unit} maxFontSizeMultiplier={1.2}>
+            <Text
+              variant="caption"
+              color={input.unit}
+              maxFontSizeMultiplier={1.2}
+            >
               {unit}
             </Text>
           ) : null}

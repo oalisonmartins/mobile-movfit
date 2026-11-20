@@ -9,7 +9,10 @@ interface ApiResponse {
   bodyMeasurementEvolution: BodyMeasurementsEvolution
 }
 
-export const useBodyMeasurementsEvolution = (sites: BodyMeasurementSite[], from?: string) => {
+export const useBodyMeasurementsEvolution = (
+  sites: BodyMeasurementSite[],
+  from?: string,
+) => {
   return useQuery({
     queryKey: keys.bodyMeasurements.evolution(sites, from),
     queryFn: async () => {
@@ -26,7 +29,9 @@ export const useBodyMeasurementsEvolution = (sites: BodyMeasurementSite[], from?
       try {
         const {
           data: { bodyMeasurementEvolution },
-        } = await protectedApi.get<ApiResponse>(`/body-measurements/me/evolution?${params.toString()}`)
+        } = await protectedApi.get<ApiResponse>(
+          `/body-measurements/me/evolution?${params.toString()}`,
+        )
 
         return bodyMeasurementEvolution
       } catch (err) {

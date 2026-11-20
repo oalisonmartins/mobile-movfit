@@ -2,30 +2,47 @@ export const keys = {
   users: {
     all: () => ["users"] as const,
     me: () => [...keys.users.all(), "me"] as const,
-    profile: (userId: string) => [...keys.users.all(), userId, "profile"] as const,
+    profile: (userId: string) =>
+      [...keys.users.all(), userId, "profile"] as const,
   },
   hydrations: {
     all: () => ["hydrations"] as const,
-    logs: (from: string, to: string) => [...keys.hydrations.all(), "logs", from, to] as const,
-    progress: (date: string) => [...keys.hydrations.all(), "progress", date] as const,
+    logs: (from: string, to: string) =>
+      [...keys.hydrations.all(), "logs", from, to] as const,
+    progress: (date: string) =>
+      [...keys.hydrations.all(), "progress", date] as const,
   },
   nutritions: {
     all: () => ["nutritions"] as const,
-    progress: (day: string) => [...keys.nutritions.all(), "progress", day] as const,
-    entries: (from: string, to: string) => [...keys.nutritions.all(), "entries", from, to] as const,
+    progress: (day: string) =>
+      [...keys.nutritions.all(), "progress", day] as const,
+    entries: (from: string, to: string) =>
+      [...keys.nutritions.all(), "entries", from, to] as const,
   },
   workouts: {
     all: () => ["workouts"] as const,
     plan: () => [...keys.workouts.all(), "plan"] as const,
     plans: () => [...keys.workouts.all(), "plans"] as const,
-    planDetail: (workoutPlanId: string) => [...keys.workouts.plans(), workoutPlanId] as const,
-    planDays: (workoutPlanId: string) => [...keys.workouts.planDetail(workoutPlanId), "days"] as const,
+    planDetail: (workoutPlanId: string) =>
+      [...keys.workouts.plans(), workoutPlanId] as const,
+    planDays: (workoutPlanId: string) =>
+      [...keys.workouts.planDetail(workoutPlanId), "days"] as const,
     streak: (workoutPlanId: string, from: string = "", to: string = "") =>
       [...keys.workouts.planDetail(workoutPlanId), "streak", from, to] as const,
     preference: () => [...keys.workouts.all(), "preference"] as const,
     setTypes: () => [...keys.workouts.all(), "set-types"] as const,
-    progression: (workoutExerciseId: string, historyKey: string, unitSystem: string) =>
-      [...keys.workouts.all(), "progression", workoutExerciseId, historyKey, unitSystem] as const,
+    progression: (
+      workoutExerciseId: string,
+      historyKey: string,
+      unitSystem: string,
+    ) =>
+      [
+        ...keys.workouts.all(),
+        "progression",
+        workoutExerciseId,
+        historyKey,
+        unitSystem,
+      ] as const,
   },
   bodyMeasurements: {
     all: () => ["body-measurements"] as const,
@@ -36,13 +53,15 @@ export const keys = {
   },
   weights: {
     all: () => ["weights"] as const,
-    evolution: (from: string = "", to: string = "") => [...keys.weights.all(), "evolution", from, to] as const,
+    evolution: (from: string = "", to: string = "") =>
+      [...keys.weights.all(), "evolution", from, to] as const,
   },
   diets: {
     all: () => ["diets"] as const,
     active: () => [...keys.diets.all(), "active"] as const,
     list: () => [...keys.diets.all(), "list"] as const,
-    detail: (dietId: string) => [...keys.diets.all(), "detail", dietId] as const,
+    detail: (dietId: string) =>
+      [...keys.diets.all(), "detail", dietId] as const,
     meals: (dietId: string) => [...keys.diets.detail(dietId), "meals"] as const,
     preference: () => [...keys.diets.all(), "preference"] as const,
   },
@@ -51,7 +70,8 @@ export const keys = {
   },
   exercises: {
     all: () => ["exercises"] as const,
-    search: (term: string, muscle: string = "") => [...keys.exercises.all(), "search", term, muscle] as const,
+    search: (term: string, muscle: string = "") =>
+      [...keys.exercises.all(), "search", term, muscle] as const,
   },
   subscriptions: {
     all: () => ["subscriptions"] as const,

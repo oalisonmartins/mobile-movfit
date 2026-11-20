@@ -13,7 +13,15 @@ type Props = {
   onValueChange: (value: boolean) => void
 }
 
-export const SwitchRow = ({ icon, tone, label, description, value, isFirst, onValueChange }: Props) => (
+export const SwitchRow = ({
+  icon,
+  tone,
+  label,
+  description,
+  value,
+  isFirst,
+  onValueChange,
+}: Props) => (
   <Row
     icon={icon}
     tone={tone}
@@ -23,6 +31,12 @@ export const SwitchRow = ({ icon, tone, label, description, value, isFirst, onVa
     accessibilityRole="switch"
     accessibilityState={{ checked: value }}
     onPress={() => onValueChange(!value)}
-    trailing={<Switch value={value} onValueChange={onValueChange} accessibilityLabel={label} />}
+    trailing={
+      <Switch
+        value={value}
+        onValueChange={onValueChange}
+        accessibilityLabel={label}
+      />
+    }
   />
 )

@@ -1,6 +1,9 @@
 import type { WorkoutSession } from "@/types/workout-session"
 
-export const findNextPendingSet = (session: WorkoutSession, fromExerciseIndex: number) => {
+export const findNextPendingSet = (
+  session: WorkoutSession,
+  fromExerciseIndex: number,
+) => {
   const exerciseIndexes = session.exercises.map((_, index) => index)
   const orderedIndexes = [
     ...exerciseIndexes.filter(index => index >= fromExerciseIndex),
@@ -9,10 +12,17 @@ export const findNextPendingSet = (session: WorkoutSession, fromExerciseIndex: n
 
   for (const exerciseIndex of orderedIndexes) {
     const exercise = session.exercises[exerciseIndex]
-    const setIndex = exercise.sets.findIndex(workoutSet => workoutSet.completedAt === null)
+    const setIndex = exercise.sets.findIndex(
+      workoutSet => workoutSet.completedAt === null,
+    )
 
     if (setIndex >= 0) {
-      return { exerciseIndex, setIndex, exercise, workoutSet: exercise.sets[setIndex] }
+      return {
+        exerciseIndex,
+        setIndex,
+        exercise,
+        workoutSet: exercise.sets[setIndex],
+      }
     }
   }
 

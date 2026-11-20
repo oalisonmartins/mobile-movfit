@@ -235,8 +235,18 @@ const button = (p: Palette) => ({
     text: "#ffffff",
     border: "transparent",
   },
-  outline: { background: p.card, backgroundPressed: p.track, text: p.ink, border: p.line2 },
-  ghost: { background: "transparent", backgroundPressed: p.brandTint, text: p.brandText, border: "transparent" },
+  outline: {
+    background: p.card,
+    backgroundPressed: p.track,
+    text: p.ink,
+    border: p.line2,
+  },
+  ghost: {
+    background: "transparent",
+    backgroundPressed: p.brandTint,
+    text: p.brandText,
+    border: "transparent",
+  },
   destructive: {
     background: p.dangerStrong,
     backgroundPressed: p.dangerHover,
@@ -284,15 +294,35 @@ const statCard = (p: Palette) => ({
   value: p.ink,
   unit: p.muted2,
   sub: p.muted2,
-  spark: { calories: p.brandBar, protein: p.success, water: p.info, weight: p.pink },
+  spark: {
+    calories: p.brandBar,
+    protein: p.success,
+    water: p.info,
+    weight: p.pink,
+  },
 })
 
 const progress = (p: Palette) => ({
   track: p.track,
   fill: p.brandBar,
-  macros: { calories: p.brandBar, protein: p.success, carbs: p.info, fat: p.warning },
-  ring: { track: p.track, water: p.info, default: p.brandBar, text: p.ink, sub: p.muted2 },
-  restTimer: { track: p.featuredTrack, fill: p.featuredAccent, text: p.featuredTitle },
+  macros: {
+    calories: p.brandBar,
+    protein: p.success,
+    carbs: p.info,
+    fat: p.warning,
+  },
+  ring: {
+    track: p.track,
+    water: p.info,
+    default: p.brandBar,
+    text: p.ink,
+    sub: p.muted2,
+  },
+  restTimer: {
+    track: p.featuredTrack,
+    fill: p.featuredAccent,
+    text: p.featuredTitle,
+  },
 })
 
 const segmented = (p: Palette) => ({
@@ -328,7 +358,12 @@ const choice = (p: Palette) => ({
   radioDot: p.brand,
   checkBackground: p.brand,
   checkIcon: "#ffffff",
-  pill: { background: p.card, text: p.ink2, selectedBackground: p.brand, selectedText: "#ffffff" },
+  pill: {
+    background: p.card,
+    text: p.ink2,
+    selectedBackground: p.brand,
+    selectedText: "#ffffff",
+  },
 })
 
 // Desativado não é opacidade. Opacidade no botão inteiro compõe o rótulo e o
@@ -351,8 +386,16 @@ const switchColors = (p: Palette) => ({
 
 const infoNote = (p: Palette) => ({
   info: { background: p.infoSoft, text: p.infoInk, icon: p.infoInk },
-  warning: { background: p.warningSoft, text: p.warningInk, icon: p.warningInk },
-  success: { background: p.successSoft, text: p.successInk, icon: p.successInk },
+  warning: {
+    background: p.warningSoft,
+    text: p.warningInk,
+    icon: p.warningInk,
+  },
+  success: {
+    background: p.successSoft,
+    text: p.successInk,
+    icon: p.successInk,
+  },
 })
 
 const emptyState = (p: Palette) => ({
@@ -407,10 +450,25 @@ const chart = (p: Palette) => ({
   grid: p.line,
   axis: p.muted2,
   pointer: p.muted2,
-  area: { stroke: p.brandBar, fillFrom: p.brandBar, fillFromOpacity: 0.28, fillToOpacity: 0 },
-  bar: { default: p.brandBar, goalReached: p.success, goalLine: p.info, goalLabel: p.infoInk },
+  area: {
+    stroke: p.brandBar,
+    fillFrom: p.brandBar,
+    fillFromOpacity: 0.28,
+    fillToOpacity: 0,
+  },
+  bar: {
+    default: p.brandBar,
+    goalReached: p.success,
+    goalLine: p.info,
+    goalLabel: p.infoInk,
+  },
   point: { ring: p.card },
-  tooltip: { background: p.featured, border: p.featuredLine, title: p.featuredTitle, text: p.featuredText },
+  tooltip: {
+    background: p.featured,
+    border: p.featuredLine,
+    title: p.featuredTitle,
+    text: p.featuredText,
+  },
 })
 
 const auth = (p: Palette) => ({
@@ -453,7 +511,12 @@ const workout = (p: Palette) => ({
   rest: { background: p.track, icon: p.muted2 },
   builder: {
     day: { background: p.card, border: p.line, label: p.muted2, name: p.ink },
-    dayActive: { background: p.brand, border: p.brand, label: "rgba(255,255,255,0.8)", name: "#ffffff" },
+    dayActive: {
+      background: p.brand,
+      border: p.brand,
+      label: "rgba(255,255,255,0.8)",
+      name: "#ffffff",
+    },
     training: p.brand,
     trainingActive: "#ffffff",
     rest: p.line2,
@@ -469,7 +532,13 @@ const workout = (p: Palette) => ({
     dayOff: p.line2,
   },
   run: {
-    set: { background: p.card, border: p.line2, text: p.ink, check: p.placeholder, currentBorder: p.brand },
+    set: {
+      background: p.card,
+      border: p.line2,
+      text: p.ink,
+      check: p.placeholder,
+      currentBorder: p.brand,
+    },
     setDone: {
       background: p.successSoft,
       border: "transparent",
@@ -485,7 +554,12 @@ const workout = (p: Palette) => ({
       ghostBackground: p.featuredGhost,
     },
     progress: { track: p.track, fill: p.brandBar },
-    imagePlaceholder: { stripeA: p.track, stripeB: p.card, labelBackground: p.card, label: p.muted2 },
+    imagePlaceholder: {
+      stripeA: p.track,
+      stripeB: p.card,
+      labelBackground: p.card,
+      label: p.muted2,
+    },
   },
   setType: {
     WARM_UP: p.warningInk,
@@ -541,7 +615,11 @@ const diet = (p: Palette) => ({
   },
   currentBorder: p.brand,
   mealChip: { background: p.card, border: p.line2, text: p.ink2 },
-  mealChipActive: { background: p.brandTint, border: p.brand, text: p.brandText },
+  mealChipActive: {
+    background: p.brandTint,
+    border: p.brand,
+    text: p.brandText,
+  },
 })
 
 const searchResult = (p: Palette) => ({
@@ -556,7 +634,11 @@ const searchResult = (p: Palette) => ({
 
 const water = (p: Palette) => ({
   ring: p.info,
-  quickButton: { background: p.infoSoft, border: `${p.info}40`, text: p.infoInk },
+  quickButton: {
+    background: p.infoSoft,
+    border: `${p.info}40`,
+    text: p.infoInk,
+  },
   historyIcon: { background: p.infoSoft, icon: p.info },
   removeIcon: p.muted2,
 })
@@ -594,7 +676,12 @@ const plan = (p: Palette) => ({
     buttonText: "#ffffff",
   },
   discount: p.successInk,
-  faq: { question: p.ink, answer: p.muted2, chevron: p.muted2, divider: p.line },
+  faq: {
+    question: p.ink,
+    answer: p.muted2,
+    chevron: p.muted2,
+    divider: p.line,
+  },
 })
 
 const status = (p: Palette) => ({
@@ -670,12 +757,42 @@ export const fontSize = {
 } as const
 
 export const typography = {
-  display: { fontFamily: fonts.extrabold, fontSize: 44, lineHeight: 48, letterSpacing: -1.3 },
-  price: { fontFamily: fonts.extrabold, fontSize: 32, lineHeight: 36, letterSpacing: -0.8 },
-  pageTitle: { fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 31, letterSpacing: -0.6 },
-  value: { fontFamily: fonts.extrabold, fontSize: 24, lineHeight: 28, letterSpacing: -0.5 },
-  sectionTitle: { fontFamily: fonts.extrabold, fontSize: 19, lineHeight: 24, letterSpacing: -0.2 },
-  panelTitle: { fontFamily: fonts.extrabold, fontSize: 16, lineHeight: 20, letterSpacing: -0.16 },
+  display: {
+    fontFamily: fonts.extrabold,
+    fontSize: 44,
+    lineHeight: 48,
+    letterSpacing: -1.3,
+  },
+  price: {
+    fontFamily: fonts.extrabold,
+    fontSize: 32,
+    lineHeight: 36,
+    letterSpacing: -0.8,
+  },
+  pageTitle: {
+    fontFamily: fonts.extrabold,
+    fontSize: 26,
+    lineHeight: 31,
+    letterSpacing: -0.6,
+  },
+  value: {
+    fontFamily: fonts.extrabold,
+    fontSize: 24,
+    lineHeight: 28,
+    letterSpacing: -0.5,
+  },
+  sectionTitle: {
+    fontFamily: fonts.extrabold,
+    fontSize: 19,
+    lineHeight: 24,
+    letterSpacing: -0.2,
+  },
+  panelTitle: {
+    fontFamily: fonts.extrabold,
+    fontSize: 16,
+    lineHeight: 20,
+    letterSpacing: -0.16,
+  },
   bodyLg: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22 },
   bodyStrong: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 20 },
   body: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 20 },
@@ -729,9 +846,19 @@ export const spacing = {
 
 export const sizes = {
   minTouch: 44,
-  screen: { paddingX: 16, sectionGap: 12, contentGapAboveDock: 30, contentBottomWithFooter: 120 },
+  screen: {
+    paddingX: 16,
+    sectionGap: 12,
+    contentGapAboveDock: 30,
+    contentBottomWithFooter: 120,
+  },
   panel: { padding: 16, gap: 12 },
-  button: { sm: 40, default: 48, lg: 52, paddingX: { sm: 16, default: 22, lg: 24 } },
+  button: {
+    sm: 40,
+    default: 48,
+    lg: 52,
+    paddingX: { sm: 16, default: 22, lg: 24 },
+  },
   iconButton: 44,
   iconBox: { sm: 32, md: 40 },
   input: { height: 48, paddingX: 14, textAreaMinHeight: 96 },
@@ -748,7 +875,12 @@ export const sizes = {
     fadeHeight: 56,
   },
   topbar: { paddingLeft: 16, paddingRight: 12, paddingY: 8, fadeHeight: 24 },
-  sheet: { handleWidth: 40, handleHeight: 5, paddingX: 20, maxHeightRatio: 0.88 },
+  sheet: {
+    handleWidth: 40,
+    handleHeight: 5,
+    paddingX: 20,
+    maxHeightRatio: 0.88,
+  },
   ring: {
     avatar: { diameter: 52, stroke: 3 },
     medium: { diameter: 136, stroke: 12 },
@@ -815,9 +947,26 @@ export const motion = {
   pressedOpacity: 0.7,
 } as const
 
-export const zIndex = { topbar: 20, dockFade: 25, footer: 30, dockSheet: 38, dock: 40, sheet: 60, toast: 80 } as const
+export const zIndex = {
+  topbar: 20,
+  dockFade: 25,
+  footer: 30,
+  dockSheet: 38,
+  dock: 40,
+  sheet: 60,
+  toast: 80,
+} as const
 
-const base = { fonts, fontSize, typography, radii, spacing, sizes, motion, zIndex }
+const base = {
+  fonts,
+  fontSize,
+  typography,
+  radii,
+  spacing,
+  sizes,
+  motion,
+  zIndex,
+}
 
 export const lightTheme = {
   scheme: "light" as const,

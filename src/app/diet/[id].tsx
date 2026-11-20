@@ -8,7 +8,11 @@ import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, PageHeader, StickyFooter } from "@/components/common/Layout"
+import {
+  BackHeader,
+  PageHeader,
+  StickyFooter,
+} from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
 import { Settings } from "@/components/common/Settings"
 import { DietBuilder } from "@/components/screens/diet/DietBuilder"
@@ -54,7 +58,10 @@ export const DietDetailScreen = () => {
           {diet.isPending ? (
             <ScreenSkeleton />
           ) : (
-            <ErrorState message={diet.error.message} onRetry={() => diet.refetch()} />
+            <ErrorState
+              message={diet.error.message}
+              onRetry={() => diet.refetch()}
+            />
           )}
         </View>
       </View>
@@ -116,7 +123,10 @@ export const DietDetailScreen = () => {
             <DietBuilder.MealHeader
               title={meal.name}
               time={formatClockFromSeconds(meal.scheduledTimeInSeconds)}
-              calories={meal.foods.reduce((total, food) => total + food.calories, 0)}
+              calories={meal.foods.reduce(
+                (total, food) => total + food.calories,
+                0,
+              )}
             />
             <View>
               {meal.foods.map((food, foodIndex) => (

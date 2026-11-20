@@ -3,7 +3,8 @@ import { ApiError, ApiErrorResponse } from "@/api/errors"
 
 const TIMEOUT_CODES = ["ECONNABORTED", "ETIMEDOUT"]
 
-const isTimeoutError = (err: AxiosError) => TIMEOUT_CODES.includes(err.code ?? "")
+const isTimeoutError = (err: AxiosError) =>
+  TIMEOUT_CODES.includes(err.code ?? "")
 
 export const toApiError = (err: unknown) => {
   if (isAxiosError<ApiErrorResponse>(err)) {

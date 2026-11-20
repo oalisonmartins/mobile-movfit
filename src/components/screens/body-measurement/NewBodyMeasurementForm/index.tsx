@@ -7,7 +7,10 @@ import { Disclosure } from "@/components/common/Disclosure"
 import { UnitInput } from "@/components/common/Input"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
-import { BODY_MEASUREMENT_GENERAL_TIPS, BODY_MEASUREMENT_SITE_TIPS } from "@/constants/body-measurement-guide"
+import {
+  BODY_MEASUREMENT_GENERAL_TIPS,
+  BODY_MEASUREMENT_SITE_TIPS,
+} from "@/constants/body-measurement-guide"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
@@ -35,11 +38,18 @@ export const NewBodyMeasurementForm = ({
     theme: { spacing },
   } = useUnistyles()
 
-  const [values, setValues] = useState<Partial<Record<BodyMeasurementSite, string>>>({})
-  const [errors, setErrors] = useState<Partial<Record<BodyMeasurementSite, string>>>({})
+  const [values, setValues] = useState<
+    Partial<Record<BodyMeasurementSite, string>>
+  >({})
+  const [errors, setErrors] = useState<
+    Partial<Record<BodyMeasurementSite, string>>
+  >({})
 
   const { unitSystem, units } = useUnitSystem()
-  const { mutate: createBodyMeasurement, isPending: isCreatingBodyMeasurement } = useCreateMeasurement()
+  const {
+    mutate: createBodyMeasurement,
+    isPending: isCreatingBodyMeasurement,
+  } = useCreateMeasurement()
 
   const submit = () => {
     const filledSites = sites.filter(site => values[site]?.trim())
@@ -67,7 +77,10 @@ export const NewBodyMeasurementForm = ({
     createBodyMeasurement(
       {
         date: toApiDate(nowInTimezone()),
-        measurements: filledSites.map(site => ({ site, value: parseDecimal(values[site] ?? "") })),
+        measurements: filledSites.map(site => ({
+          site,
+          value: parseDecimal(values[site] ?? ""),
+        })),
       },
       {
         onSuccess: () => {
@@ -83,7 +96,11 @@ export const NewBodyMeasurementForm = ({
     <Panel.Root>
       <Panel.Header
         title="Nova medição"
-        description={lastMeasuredAt && nextMeasurementHint ? nextMeasurementHint : "Registre suas primeiras medidas"}
+        description={
+          lastMeasuredAt && nextMeasurementHint
+            ? nextMeasurementHint
+            : "Registre suas primeiras medidas"
+        }
       />
 
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing[3] }}>
@@ -92,9 +109,18 @@ export const NewBodyMeasurementForm = ({
             <UnitInput
               label={BODY_MEASUREMENT_SITE_LABELS[site]}
               unit={units.length}
-              placeholder={olderBodyMeasurements[site] !== undefined ? formatDecimal(olderBodyMeasurements[site]) : "0"}
+              placeholder={
+                olderBodyMeasurements[site] !== undefined
+                  ? formatDecimal(olderBodyMeasurements[site])
+                  : "0"
+              }
               value={values[site] ?? ""}
-              onChangeText={text => setValues(previousValues => ({ ...previousValues, [site]: text }))}
+              onChangeText={text =>
+                setValues(previousValues => ({
+                  ...previousValues,
+                  [site]: text,
+                }))
+              }
               error={errors[site]}
             />
           </View>
@@ -124,7 +150,12 @@ export const NewBodyMeasurementForm = ({
         </Disclosure.Content>
       </Disclosure.Root>
 
-      <Button label="Salvar medição" onPress={submit} loading={isCreatingBodyMeasurement} fullWidth />
+      <Button
+        label="Salvar medição"
+        onPress={submit}
+        loading={isCreatingBodyMeasurement}
+        fullWidth
+      />
     </Panel.Root>
   )
 }

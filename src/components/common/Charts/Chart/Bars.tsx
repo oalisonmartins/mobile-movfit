@@ -17,7 +17,13 @@ type Props = {
   maxBarWidth?: number
 }
 
-export const Bars = ({ values, color, goal, mutedOpacity = MUTED_BAR_OPACITY, maxBarWidth = BAR_MAX_WIDTH }: Props) => {
+export const Bars = ({
+  values,
+  color,
+  goal,
+  mutedOpacity = MUTED_BAR_OPACITY,
+  maxBarWidth = BAR_MAX_WIDTH,
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -27,7 +33,8 @@ export const Bars = ({ values, color, goal, mutedOpacity = MUTED_BAR_OPACITY, ma
   const barWidth = Math.min(layout.categoryStep * BAR_WIDTH_RATIO, maxBarWidth)
   const emphasizedIndex = activeIndex ?? values.length - 1
 
-  const isGoalReached = (value: number) => goal !== undefined && goal > 0 && value >= goal
+  const isGoalReached = (value: number) =>
+    goal !== undefined && goal > 0 && value >= goal
 
   return (
     <G>
@@ -38,7 +45,11 @@ export const Bars = ({ values, color, goal, mutedOpacity = MUTED_BAR_OPACITY, ma
           width={barWidth}
           baseline={bounds.bottom}
           barHeight={bounds.bottom - layout.getY(value)}
-          color={isGoalReached(value) ? colors.chart.bar.goalReached : (color ?? colors.chart.bar.default)}
+          color={
+            isGoalReached(value)
+              ? colors.chart.bar.goalReached
+              : (color ?? colors.chart.bar.default)
+          }
           isEmphasized={index === emphasizedIndex}
           mutedOpacity={mutedOpacity}
           revealProgress={revealProgress}

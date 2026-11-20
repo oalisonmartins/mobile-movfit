@@ -25,7 +25,12 @@ export const SessionHistoryItem = ({ session, isFirst }: Props) => {
 
   return (
     <Pressable
-      onPress={() => router.navigate({ pathname: "/workout/session/[id]", params: { id: session.id } })}
+      onPress={() =>
+        router.navigate({
+          pathname: "/workout/session/[id]",
+          params: { id: session.id },
+        })
+      }
       accessibilityRole="button"
       accessibilityLabel={`${session.name}, ${description}. Ver detalhes`}
       style={({ pressed }) => [

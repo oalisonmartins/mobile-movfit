@@ -9,10 +9,17 @@ interface GetConsumedAtInput {
   scheduledTimeInSeconds?: number
 }
 
-export const getConsumedAt = ({ date, isToday, scheduledTimeInSeconds }: GetConsumedAtInput) => {
+export const getConsumedAt = ({
+  date,
+  isToday,
+  scheduledTimeInSeconds,
+}: GetConsumedAtInput) => {
   if (isToday) return new Date().toISOString()
 
-  const consumedAt = addSeconds(parseApiDate(date), scheduledTimeInSeconds ?? NOON_IN_SECONDS)
+  const consumedAt = addSeconds(
+    parseApiDate(date),
+    scheduledTimeInSeconds ?? NOON_IN_SECONDS,
+  )
 
   return new Date(consumedAt.getTime()).toISOString()
 }

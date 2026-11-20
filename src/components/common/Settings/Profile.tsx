@@ -37,7 +37,15 @@ export const Profile = ({ name, email, detail, onPress }: Props) => {
         shadows.card,
       ]}
     >
-      <View style={[styles.avatar, { borderRadius: radii.full, backgroundColor: colors.topbar.avatarBackground }]}>
+      <View
+        style={[
+          styles.avatar,
+          {
+            borderRadius: radii.full,
+            backgroundColor: colors.topbar.avatarBackground,
+          },
+        ]}
+      >
         <Text variant="sectionTitle" color={colors.topbar.avatarText}>
           {getInitials(name) || "·"}
         </Text>
@@ -51,7 +59,12 @@ export const Profile = ({ name, email, detail, onPress }: Props) => {
           {email}
         </Text>
         {detail ? (
-          <Text variant="captionStrong" tone="brand" numberOfLines={1} style={{ marginTop: spacing[0.5] }}>
+          <Text
+            variant="captionStrong"
+            tone="brand"
+            numberOfLines={1}
+            style={{ marginTop: spacing[0.5] }}
+          >
             {detail}
           </Text>
         ) : null}

@@ -4,7 +4,12 @@ import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 const MAX_DECIMAL_PLACES = 2
 
-export const decimalText = (label: string, min: number, max: number, unit: string) => {
+export const decimalText = (
+  label: string,
+  min: number,
+  max: number,
+  unit: string,
+) => {
   return z
     .string()
     .trim()

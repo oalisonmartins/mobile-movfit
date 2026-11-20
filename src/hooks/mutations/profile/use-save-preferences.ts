@@ -15,7 +15,10 @@ export const useSavePreferences = () => {
     mutationFn: async (input: Input) => {
       try {
         await protectedApi.patch<void>("/profiles/me", input.profile)
-        await protectedApi.patch<void>("/diet-preferences/me", input.dietPreference)
+        await protectedApi.patch<void>(
+          "/diet-preferences/me",
+          input.dietPreference,
+        )
       } catch (err) {
         throw toApiError(err)
       }

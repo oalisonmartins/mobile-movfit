@@ -1,13 +1,24 @@
 import * as Haptics from "expo-haptics"
 import { router } from "expo-router"
-import { History, Pause, PencilLine, Salad, SlidersHorizontal, UtensilsCrossed } from "lucide-react-native"
+import {
+  History,
+  Pause,
+  PencilLine,
+  Salad,
+  SlidersHorizontal,
+  UtensilsCrossed,
+} from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
 import { toast } from "sonner-native"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { type FoodSelection, FoodSheet } from "@/components/common/FoodSheet"
 import { ListRow, PageHeader, Screen } from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
@@ -55,12 +66,15 @@ interface LogPlannedFoodsInput {
 }
 
 const describeSelectedDate = (date: string, isToday: boolean) => {
-  const label = capitalize(formatInTimezone(parseApiDate(date), "EEEE, d 'de' MMMM"))
+  const label = capitalize(
+    formatInTimezone(parseApiDate(date), "EEEE, d 'de' MMMM"),
+  )
 
   return isToday ? `Hoje · ${label}` : label
 }
 
-const toErrorMessage = (error: unknown) => (error instanceof Error ? error.message : "Não foi possível registrar")
+const toErrorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : "Não foi possível registrar"
 
 export const DietScreen = () => {
   const now = nowInTimezone()
@@ -81,7 +95,9 @@ export const DietScreen = () => {
   const addRecentFood = useRecentFoodsStore(state => state.add)
   const collapsedMealIds = useMealLayoutStore(state => state.collapsedMealIds)
   const entryOrders = useMealLayoutStore(state => state.entryOrders)
-  const toggleMealCollapsed = useMealLayoutStore(state => state.toggleMealCollapsed)
+  const toggleMealCollapsed = useMealLayoutStore(
+    state => state.toggleMealCollapsed,
+  )
   const setEntryOrder = useMealLayoutStore(state => state.setEntryOrder)
   const [foodSheet, setFoodSheet] = useState<FoodSheetState>({ isOpen: false })
   const [loggingMealId, setLoggingMealId] = useState<string | null>(null)
@@ -104,16 +120,30 @@ export const DietScreen = () => {
 
   if (diet.isError || preference.isError) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={isRefreshing}>
-        <ErrorState message={(diet.error ?? preference.error)?.message} onRetry={refetch} />
+      <Screen
+        header={<AppTopbar />}
+        onRefresh={refetch}
+        refreshing={isRefreshing}
+      >
+        <ErrorState
+          message={(diet.error ?? preference.error)?.message}
+          onRetry={refetch}
+        />
       </Screen>
     )
   }
 
   if (!diet.data) {
     return (
-      <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={isRefreshing}>
-        <PageHeader title="Dieta" subtitle={`${preference.data.mealsPerDay} refeições por dia`} />
+      <Screen
+        header={<AppTopbar />}
+        onRefresh={refetch}
+        refreshing={isRefreshing}
+      >
+        <PageHeader
+          title="Dieta"
+          subtitle={`${preference.data.mealsPerDay} refeições por dia`}
+        />
         <EmptyState
           icon={Salad}
           tone="success"
@@ -124,7 +154,12 @@ export const DietScreen = () => {
         />
         <Panel.Root>
           <View>
-            <ListRow isFirst icon={History} label="Minhas dietas" onPress={() => router.navigate("/diet/history")} />
+            <ListRow
+              isFirst
+              icon={History}
+              label="Minhas dietas"
+              onPress={() => router.navigate("/diet/history")}
+            />
           </View>
         </Panel.Root>
       </Screen>
@@ -140,7 +175,9 @@ export const DietScreen = () => {
     isToday,
     nowInSeconds: getSecondsSinceMidnight(now),
   })
-  const loggedMealsCount = meals.filter(meal => dayEntries.some(entry => entry.mealId === meal.id)).length
+  const loggedMealsCount = meals.filter(meal =>
+    dayEntries.some(entry => entry.mealId === meal.id),
+  ).length
 
   const getMealEntries = (mealId: string) =>
     sortEntriesByOrder(
@@ -177,7 +214,11 @@ export const DietScreen = () => {
         })),
       )
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-      toast.success(foods.length === 1 ? `${foods[0].name} registrado` : `${meal.name} registrado como planejado`)
+      toast.success(
+        foods.length === 1
+          ? `${foods[0].name} registrado`
+          : `${meal.name} registrado como planejado`,
+      )
     } catch (error) {
       toast.error(toErrorMessage(error))
     } finally {
@@ -213,7 +254,11 @@ export const DietScreen = () => {
   }
 
   return (
-    <Screen header={<AppTopbar />} onRefresh={refetch} refreshing={isRefreshing}>
+    <Screen
+      header={<AppTopbar />}
+      onRefresh={refetch}
+      refreshing={isRefreshing}
+    >
       <PageHeader
         title={activeDiet.name || "Minha dieta"}
         subtitle={describeSelectedDate(selectedDate, isToday)}
@@ -234,7 +279,9 @@ export const DietScreen = () => {
           return (
             <DayPicker.Day
               key={date}
-              weekDay={capitalize(formatInTimezone(day, "EEEE").slice(0, WEEK_DAY_LABEL_LENGTH))}
+              weekDay={capitalize(
+                formatInTimezone(day, "EEEE").slice(0, WEEK_DAY_LABEL_LENGTH),
+              )}
               dayOfMonth={formatInTimezone(day, "d")}
               accessibilityLabel={describeSelectedDate(date, date === today)}
               isSelected={date === selectedDate}
@@ -246,7 +293,10 @@ export const DietScreen = () => {
       </DayPicker.Root>
 
       <CalorieBudget.Root progress={progress.data}>
-        <CalorieBudget.Summary loggedMealsCount={loggedMealsCount} mealsCount={meals.length} />
+        <CalorieBudget.Summary
+          loggedMealsCount={loggedMealsCount}
+          mealsCount={meals.length}
+        />
         <CalorieBudget.Macros />
         <CalorieBudget.Nutrients />
       </CalorieBudget.Root>
@@ -280,14 +330,28 @@ export const DietScreen = () => {
 
       <Panel.Root>
         <View>
-          <ListRow isFirst icon={PencilLine} label="Editar dieta" onPress={() => router.navigate("/diet/edit")} />
-          <ListRow icon={History} label="Minhas dietas" onPress={() => router.navigate("/diet/history")} />
+          <ListRow
+            isFirst
+            icon={PencilLine}
+            label="Editar dieta"
+            onPress={() => router.navigate("/diet/edit")}
+          />
+          <ListRow
+            icon={History}
+            label="Minhas dietas"
+            onPress={() => router.navigate("/diet/history")}
+          />
           <ListRow
             icon={SlidersHorizontal}
             label="Ajustar preferências da dieta"
             onPress={() => router.navigate("/preferences")}
           />
-          <ListRow icon={Pause} label="Desativar dieta" tone="danger" onPress={() => setIsDeactivateOpen(true)} />
+          <ListRow
+            icon={Pause}
+            label="Desativar dieta"
+            tone="danger"
+            onPress={() => setIsDeactivateOpen(true)}
+          />
         </View>
       </Panel.Root>
 
@@ -297,7 +361,11 @@ export const DietScreen = () => {
         meals={meals}
         initialMealId={foodSheet.mealId}
         loading={addEntry.isPending}
-        description={isToday ? undefined : `Registrando em ${describeSelectedDate(selectedDate, false)}`}
+        description={
+          isToday
+            ? undefined
+            : `Registrando em ${describeSelectedDate(selectedDate, false)}`
+        }
         onConfirm={addFood}
       />
 

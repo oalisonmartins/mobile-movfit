@@ -15,7 +15,12 @@ type Props = {
   onRemove?: () => void
 }
 
-export const SetTypeOptionRow = ({ option, isSelected, onSelect, onRemove }: Props) => {
+export const SetTypeOptionRow = ({
+  option,
+  isSelected,
+  onSelect,
+  onRemove,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -43,7 +48,11 @@ export const SetTypeOptionRow = ({ option, isSelected, onSelect, onRemove }: Pro
           },
         ]}
       >
-        <Text variant="bodyStrong" color={getSetTypeColor(colors, option.id)} style={styles.code}>
+        <Text
+          variant="bodyStrong"
+          color={getSetTypeColor(colors, option.id)}
+          style={styles.code}
+        >
           {option.shortLabel || WORKING_SET_CODE}
         </Text>
         <Text
@@ -54,7 +63,13 @@ export const SetTypeOptionRow = ({ option, isSelected, onSelect, onRemove }: Pro
         >
           {option.label}
         </Text>
-        {isSelected ? <Check size={sizes.icon.sm} color={toggle.selectedText} strokeWidth={2.6} /> : null}
+        {isSelected ? (
+          <Check
+            size={sizes.icon.sm}
+            color={toggle.selectedText}
+            strokeWidth={2.6}
+          />
+        ) : null}
       </Pressable>
 
       {onRemove ? (

@@ -10,7 +10,13 @@ type Props = PressableProps & {
   accessibilityLabel?: string
 }
 
-export const WaterButton = ({ label, disabled, icon: Icon = Droplet, accessibilityLabel, ...props }: Props) => {
+export const WaterButton = ({
+  label,
+  disabled,
+  icon: Icon = Droplet,
+  accessibilityLabel,
+  ...props
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing, motion },
   } = useUnistyles()

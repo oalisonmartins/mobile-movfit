@@ -1,4 +1,8 @@
-import type { EmphasizedMuscle, WeekDay, WorkoutPlanMode } from "@/enums/workout"
+import type {
+  EmphasizedMuscle,
+  WeekDay,
+  WorkoutPlanMode,
+} from "@/enums/workout"
 import type { DayDraft } from "./workout-draft"
 
 export interface WorkoutPlannedSetInput {
@@ -37,7 +41,8 @@ export interface UpdateWorkoutExerciseInput extends WorkoutExerciseInput {
   id?: string
 }
 
-export interface UpdateWorkoutDayInput extends Omit<WorkoutDayInput, "exercises"> {
+export interface UpdateWorkoutDayInput
+  extends Omit<WorkoutDayInput, "exercises"> {
   id: string
   coverImageUrl?: string
   exercises: UpdateWorkoutExerciseInput[]

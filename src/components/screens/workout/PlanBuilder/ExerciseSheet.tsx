@@ -1,6 +1,12 @@
 import { SearchX } from "lucide-react-native"
 import { useEffect, useState } from "react"
-import { ActivityIndicator, FlatList, ScrollView, StyleSheet, View } from "react-native"
+import {
+  ActivityIndicator,
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { ChoiceChip } from "@/components/common/ChoiceChip"
@@ -23,14 +29,22 @@ type Props = {
   onSelect: (exercise: Exercise) => void
 }
 
-const describeResults = (term: string, muscle: EmphasizedMuscle | undefined) => {
+const describeResults = (
+  term: string,
+  muscle: EmphasizedMuscle | undefined,
+) => {
   if (term) return `Resultados para “${term}”`
   if (muscle) return `Exercícios de ${MUSCLE_LABELS[muscle].toLowerCase()}`
 
   return "Exercícios populares"
 }
 
-export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Props) => {
+export const ExerciseSheet = ({
+  visible,
+  selectedIds,
+  onClose,
+  onSelect,
+}: Props) => {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
@@ -76,7 +90,11 @@ export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Props
         contentContainerStyle={{ gap: spacing[1.5] }}
         style={styles.chips}
       >
-        <ChoiceChip label="Todos" isSelected={!muscle} onPress={() => setMuscle(undefined)} />
+        <ChoiceChip
+          label="Todos"
+          isSelected={!muscle}
+          onPress={() => setMuscle(undefined)}
+        />
         {EMPHASIZED_MUSCLES.map(item => (
           <ChoiceChip
             key={item}
@@ -95,12 +113,20 @@ export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Props
         keyboardDismissMode="on-drag"
         ItemSeparatorComponent={() => <View style={{ height: spacing[2] }} />}
         ListHeaderComponent={
-          <View style={[styles.header, { gap: spacing[2], marginBottom: spacing[2] }]}>
+          <View
+            style={[
+              styles.header,
+              { gap: spacing[2], marginBottom: spacing[2] },
+            ]}
+          >
             <Text variant="overline" tone="muted" style={styles.grow}>
               {describeResults(debouncedTerm, muscle)}
             </Text>
             {search.isFetching ? (
-              <ActivityIndicator size="small" color={colors.status.activityIndicator} />
+              <ActivityIndicator
+                size="small"
+                color={colors.status.activityIndicator}
+              />
             ) : results.length > 0 ? (
               <Text variant="caption" tone="muted">
                 {results.length}
@@ -113,12 +139,20 @@ export const ExerciseSheet = ({ visible, selectedIds, onClose, onSelect }: Props
             <EmptyState
               variant="inline"
               icon={SearchX}
-              title={search.isError ? search.error.message : "Nenhum exercício encontrado. Tente outro termo."}
+              title={
+                search.isError
+                  ? search.error.message
+                  : "Nenhum exercício encontrado. Tente outro termo."
+              }
             />
           )
         }
         renderItem={({ item }) => (
-          <ExerciseTile exercise={item} isSelected={selectedIds.includes(item.id)} onPress={() => onSelect(item)} />
+          <ExerciseTile
+            exercise={item}
+            isSelected={selectedIds.includes(item.id)}
+            onPress={() => onSelect(item)}
+          />
         )}
       />
     </BottomSheet>

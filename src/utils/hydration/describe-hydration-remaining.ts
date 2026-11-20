@@ -1,7 +1,11 @@
 import type { UnitSystem } from "@/enums/profile"
 import { formatVolume } from "../units/format-volume"
 
-export const describeHydrationRemaining = (consumed: number, target: number, unitSystem: UnitSystem) => {
+export const describeHydrationRemaining = (
+  consumed: number,
+  target: number,
+  unitSystem: UnitSystem,
+) => {
   if (target <= 0) {
     return "Registre sua água ao longo do dia."
   }

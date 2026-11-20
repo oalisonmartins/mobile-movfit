@@ -6,7 +6,11 @@ import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import { Chart } from "@/components/common/Charts"
 import { Delta } from "@/components/common/Delta"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { HistoryHint } from "@/components/common/HistoryHint"
 import { SegmentedTabs } from "@/components/common/Input"
 import { PageHeader, Screen } from "@/components/common/Layout"
@@ -16,7 +20,10 @@ import { RecordRow } from "@/components/screens/weight/RecordRow"
 import { RegisterWeightForm } from "@/components/screens/weight/RegisterWeightForm"
 import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
-import { CHART_MIN_RECORDS, WEIGHT_RELIABLE_TREND_RECORDS } from "@/constants/progress-history"
+import {
+  CHART_MIN_RECORDS,
+  WEIGHT_RELIABLE_TREND_RECORDS,
+} from "@/constants/progress-history"
 import { UNIT_LABELS } from "@/constants/units"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
@@ -41,7 +48,10 @@ export const WeightScreen = () => {
   } = useUnistyles()
   const today = nowInTimezone()
   const [period, setPeriod] = useState<Period>("30")
-  const evolution = useWeightEvolution(toApiDate(subDays(today, Number(period))), toApiDate(today))
+  const evolution = useWeightEvolution(
+    toApiDate(subDays(today, Number(period))),
+    toApiDate(today),
+  )
   const { data: me } = useMe()
   const profile = useProfile(me.id)
   const [reminderOpen, setReminderOpen] = useState(false)
@@ -54,13 +64,20 @@ export const WeightScreen = () => {
     }
 
     if (evolution.isError) {
-      return <ErrorState message={evolution.error.message} onRetry={() => evolution.refetch()} />
+      return (
+        <ErrorState
+          message={evolution.error.message}
+          onRetry={() => evolution.refetch()}
+        />
+      )
     }
 
     const { summary, history, unitSystem } = evolution.data
     const weightUnit = UNIT_LABELS[unitSystem].weight
     const firstRecord = history[0]
-    const chartLabels = history.map(record => formatApiDate(record.date, CHART_DATE_FORMAT))
+    const chartLabels = history.map(record =>
+      formatApiDate(record.date, CHART_DATE_FORMAT),
+    )
     const chartValues = history.map(record => record.weight)
     const { area } = colors.chart
 
@@ -69,14 +86,24 @@ export const WeightScreen = () => {
         <Panel.Root>
           {summary ? (
             <View style={{ gap: spacing[1] }}>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2.5] }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: spacing[2.5],
+                }}
+              >
                 <Text variant="pageTitle" accessibilityRole="summary">
                   {formatWeight(summary.currentWeight, unitSystem)}
                 </Text>
                 <Delta
                   value={summary.difference}
                   unit={weightUnit}
-                  tone={getDeltaTone({ goal, difference: summary.difference, kind: "weight" })}
+                  tone={getDeltaTone({
+                    goal,
+                    difference: summary.difference,
+                    kind: "weight",
+                  })}
                 />
               </View>
               {firstRecord && history.length >= CHART_MIN_RECORDS ? (
@@ -86,7 +113,8 @@ export const WeightScreen = () => {
                 </Text>
               ) : firstRecord ? (
                 <Text variant="sm" tone="muted">
-                  Primeiro registro do período, em {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
+                  Primeiro registro do período, em{" "}
+                  {formatApiDate(firstRecord.date, CHART_DATE_FORMAT)}
                 </Text>
               ) : null}
             </View>
@@ -94,7 +122,12 @@ export const WeightScreen = () => {
             <Panel.Header title="Evolução" />
           )}
 
-          <SegmentedTabs fullWidth options={[...PERIODS]} value={period} onChange={setPeriod} />
+          <SegmentedTabs
+            fullWidth
+            options={[...PERIODS]}
+            value={period}
+            onChange={setPeriod}
+          />
 
           {history.length >= 2 ? (
             <Chart.Root
@@ -116,7 +149,9 @@ export const WeightScreen = () => {
                 <Chart.Marker values={chartValues} color={area.stroke} />
               </Chart.Plot>
               <Chart.Tooltip
-                series={[{ label: "Peso", color: area.stroke, values: chartValues }]}
+                series={[
+                  { label: "Peso", color: area.stroke, values: chartValues },
+                ]}
                 formatValue={value => formatWeight(value, unitSystem)}
               />
             </Chart.Root>
@@ -124,32 +159,46 @@ export const WeightScreen = () => {
             <HistoryHint.Root icon={Scale}>
               <HistoryHint.Title>Falta só mais um registro</HistoryHint.Title>
               <HistoryHint.Description>
-                Registre seu peso de novo nos próximos dias para ver a linha da sua evolução.
+                Registre seu peso de novo nos próximos dias para ver a linha da
+                sua evolução.
               </HistoryHint.Description>
-              <HistoryHint.Count current={1} goal={CHART_MIN_RECORDS} itemsName="registros" />
+              <HistoryHint.Count
+                current={1}
+                goal={CHART_MIN_RECORDS}
+                itemsName="registros"
+              />
             </HistoryHint.Root>
           ) : summary ? (
             <HistoryHint.Root icon={Scale} tone="neutral">
-              <HistoryHint.Title>Nenhuma pesagem neste período</HistoryHint.Title>
+              <HistoryHint.Title>
+                Nenhuma pesagem neste período
+              </HistoryHint.Title>
               <HistoryHint.Description>
-                Escolha um período maior acima ou registre seu peso de hoje logo abaixo.
+                Escolha um período maior acima ou registre seu peso de hoje logo
+                abaixo.
               </HistoryHint.Description>
             </HistoryHint.Root>
           ) : (
             <HistoryHint.Root icon={Scale}>
               <HistoryHint.Title>Seu gráfico aparece aqui</HistoryHint.Title>
               <HistoryHint.Description>
-                Registre seu peso logo abaixo. A partir do segundo registro, você começa a ver como ele muda com o
-                tempo.
+                Registre seu peso logo abaixo. A partir do segundo registro,
+                você começa a ver como ele muda com o tempo.
               </HistoryHint.Description>
-              <HistoryHint.Count current={0} goal={CHART_MIN_RECORDS} itemsName="registros" />
+              <HistoryHint.Count
+                current={0}
+                goal={CHART_MIN_RECORDS}
+                itemsName="registros"
+              />
             </HistoryHint.Root>
           )}
 
-          {history.length >= CHART_MIN_RECORDS && history.length < WEIGHT_RELIABLE_TREND_RECORDS ? (
+          {history.length >= CHART_MIN_RECORDS &&
+          history.length < WEIGHT_RELIABLE_TREND_RECORDS ? (
             <Text variant="caption" tone="muted">
-              Ainda são poucos registros, então a linha pode oscilar. Pese-se 2 ou 3 vezes por semana, no mesmo horário,
-              para ver uma tendência mais fiel.
+              Ainda são poucos registros, então a linha pode oscilar. Pese-se 2
+              ou 3 vezes por semana, no mesmo horário, para ver uma tendência
+              mais fiel.
             </Text>
           ) : null}
         </Panel.Root>
@@ -159,7 +208,11 @@ export const WeightScreen = () => {
         <Panel.Root>
           <Panel.Header title="Registros recentes" />
           {history.length === 0 ? (
-            <EmptyState variant="inline" icon={Scale} title="Seus registros vão aparecer aqui." />
+            <EmptyState
+              variant="inline"
+              icon={Scale}
+              title="Seus registros vão aparecer aqui."
+            />
           ) : (
             history
               .slice()
@@ -167,7 +220,9 @@ export const WeightScreen = () => {
               .slice(0, 10)
               .map((record, recordIndex, records) => {
                 const previous = records[recordIndex + 1]
-                const difference = previous ? record.weight - previous.weight : 0
+                const difference = previous
+                  ? record.weight - previous.weight
+                  : 0
 
                 return (
                   <RecordRow
@@ -176,7 +231,9 @@ export const WeightScreen = () => {
                     date={formatApiDate(record.date, "PP")}
                     value={formatWeight(record.weight, unitSystem)}
                     unit={weightUnit}
-                    delta={previous && difference !== 0 ? difference : undefined}
+                    delta={
+                      previous && difference !== 0 ? difference : undefined
+                    }
                     tone={getDeltaTone({ goal, difference, kind: "weight" })}
                   />
                 )
@@ -188,10 +245,17 @@ export const WeightScreen = () => {
   }
 
   return (
-    <Screen header={<AppTopbar />} onRefresh={() => evolution.refetch()} refreshing={evolution.isRefetching}>
+    <Screen
+      header={<AppTopbar />}
+      onRefresh={() => evolution.refetch()}
+      refreshing={evolution.isRefetching}
+    >
       <PageHeader title="Peso" />
       {body()}
-      <WeightReminderSheet.Root isVisible={reminderOpen} closeSheet={() => setReminderOpen(false)}>
+      <WeightReminderSheet.Root
+        isVisible={reminderOpen}
+        closeSheet={() => setReminderOpen(false)}
+      >
         <WeightReminderSheet.PermissionToggler />
         <WeightReminderSheet.Config />
         <WeightReminderSheet.SubmitButton />

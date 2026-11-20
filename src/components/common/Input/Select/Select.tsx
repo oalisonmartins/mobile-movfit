@@ -1,4 +1,9 @@
-import { ChevronDown, ChevronsUpDown, type LucideIcon, Search } from "lucide-react-native"
+import {
+  ChevronDown,
+  ChevronsUpDown,
+  type LucideIcon,
+  Search,
+} from "lucide-react-native"
 import { useState } from "react"
 import { FlatList, Pressable } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
@@ -46,7 +51,9 @@ export const Select = <T extends string>({
 
   const current = options.find(option => option.value === value)
   const filtered = query
-    ? options.filter(option => normalizeText(option.label).includes(normalizeText(query)))
+    ? options.filter(option =>
+        normalizeText(option.label).includes(normalizeText(query)),
+      )
     : options
   const Trailing = searchable ? ChevronsUpDown : ChevronDown
 
@@ -63,19 +70,39 @@ export const Select = <T extends string>({
         accessibilityLabel={`${label ?? ""} ${current?.label ?? placeholder}`}
         style={[
           styles.trigger,
-          { borderColor: error ? input.borderError : input.border, backgroundColor: input.background },
+          {
+            borderColor: error ? input.borderError : input.border,
+            backgroundColor: input.background,
+          },
         ]}
       >
         {Icon ? <Icon size={sizes.icon.sm} color={input.icon} /> : null}
-        <Text variant="bodyLg" color={current ? input.text : input.placeholder} style={styles.value} numberOfLines={1}>
+        <Text
+          variant="bodyLg"
+          color={current ? input.text : input.placeholder}
+          style={styles.value}
+          numberOfLines={1}
+        >
           {current?.label ?? placeholder}
         </Text>
         <Trailing size={sizes.icon.md} color={input.icon} />
       </Pressable>
 
-      <BottomSheet visible={isOpen} onClose={close} title={sheetTitle ?? label} scroll={false}>
+      <BottomSheet
+        visible={isOpen}
+        onClose={close}
+        title={sheetTitle ?? label}
+        scroll={false}
+      >
         {searchable ? (
-          <Input subtle icon={Search} placeholder="Buscar" value={query} onChangeText={setQuery} autoCorrect={false} />
+          <Input
+            subtle
+            icon={Search}
+            placeholder="Buscar"
+            value={query}
+            onChangeText={setQuery}
+            autoCorrect={false}
+          />
         ) : null}
         <FlatList
           data={filtered}

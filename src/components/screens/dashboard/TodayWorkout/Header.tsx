@@ -5,7 +5,12 @@ export const Header = () => {
   return (
     <Panel.Header
       title="Treino de hoje"
-      action={<Panel.Link accessibilityLabel="Ver plano de treino" onPress={() => router.navigate("/workout")} />}
+      action={
+        <Panel.Link
+          accessibilityLabel="Ver plano de treino"
+          onPress={() => router.navigate("/workout")}
+        />
+      }
     />
   )
 }

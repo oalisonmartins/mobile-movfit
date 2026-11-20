@@ -4,7 +4,10 @@ import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { DietBuilder } from "@/components/screens/diet/DietBuilder"
 import type { MealDraft, MealRecipeDraft } from "@/types/diet-draft"
-import { calculateFoodDraftCalories, calculateMealDraftCalories } from "@/utils/diets/calculate-meal-draft-calories"
+import {
+  calculateFoodDraftCalories,
+  calculateMealDraftCalories,
+} from "@/utils/diets/calculate-meal-draft-calories"
 import { maskClock } from "@/utils/masks/mask-clock"
 import { useDietEditorStyles } from "./styles"
 import type { FoodPickerTarget } from "./types"
@@ -15,7 +18,11 @@ type Props = {
   errors: Record<string, string>
   onUpdateMeal: (mealKey: string, patch: Partial<MealDraft>) => void
   onRemoveMeal: (meal: MealDraft) => void
-  onUpdateRecipe: (mealKey: string, recipeKey: string, patch: Partial<MealRecipeDraft>) => void
+  onUpdateRecipe: (
+    mealKey: string,
+    recipeKey: string,
+    patch: Partial<MealRecipeDraft>,
+  ) => void
   onAddRecipe: (mealKey: string) => void
   onRemoveRecipe: (mealKey: string, recipeKey: string) => void
   onPickFood: (target: FoodPickerTarget) => void
@@ -49,7 +56,9 @@ export const MealPanel = ({
           placeholder="07:00"
           keyboardType="number-pad"
           value={meal.time}
-          onChangeText={text => onUpdateMeal(meal.key, { time: maskClock(text) })}
+          onChangeText={text =>
+            onUpdateMeal(meal.key, { time: maskClock(text) })
+          }
           error={errors[`${meal.key}.time`]}
           maxLength={5}
         />
@@ -66,7 +75,9 @@ export const MealPanel = ({
               isFirst={foodIndex === 0}
               onRemove={() =>
                 onUpdateMeal(meal.key, {
-                  foods: meal.foods.filter(currentFood => currentFood.foodId !== food.foodId),
+                  foods: meal.foods.filter(
+                    currentFood => currentFood.foodId !== food.foodId,
+                  ),
                 })
               }
             />
@@ -86,20 +97,32 @@ export const MealPanel = ({
           recipe={recipe}
           nameError={errors[`${recipe.key}.name`]}
           ingredientsError={errors[`${recipe.key}.ingredients`]}
-          onChangeName={recipeName => onUpdateRecipe(meal.key, recipe.key, { name: recipeName })}
+          onChangeName={recipeName =>
+            onUpdateRecipe(meal.key, recipe.key, { name: recipeName })
+          }
           onRemove={() => onRemoveRecipe(meal.key, recipe.key)}
-          onAddIngredient={() => onPickFood({ mealKey: meal.key, recipeKey: recipe.key })}
+          onAddIngredient={() =>
+            onPickFood({ mealKey: meal.key, recipeKey: recipe.key })
+          }
           onRemoveIngredient={foodId =>
             onUpdateRecipe(meal.key, recipe.key, {
-              ingredients: recipe.ingredients.filter(ingredient => ingredient.foodId !== foodId),
+              ingredients: recipe.ingredients.filter(
+                ingredient => ingredient.foodId !== foodId,
+              ),
             })
           }
         />
       ))}
 
       <View style={styles.links}>
-        <DietBuilder.AddFoodLink mealName={title} onPress={() => onPickFood({ mealKey: meal.key })} />
-        <DietBuilder.AddRecipeLink mealName={title} onPress={() => onAddRecipe(meal.key)} />
+        <DietBuilder.AddFoodLink
+          mealName={title}
+          onPress={() => onPickFood({ mealKey: meal.key })}
+        />
+        <DietBuilder.AddRecipeLink
+          mealName={title}
+          onPress={() => onAddRecipe(meal.key)}
+        />
       </View>
     </Panel.Root>
   )

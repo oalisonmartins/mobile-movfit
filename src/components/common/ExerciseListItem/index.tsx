@@ -46,8 +46,8 @@ export const ExerciseListItem = ({ exercise, index, first }: Props) => {
           {exercise.name}
         </Text>
         <Text variant="caption" color={e.meta}>
-          {exercise.targetSets} {exercise.targetSets === 1 ? "série" : "séries"} · descanso {exercise.restTimeInSeconds}
-          s
+          {exercise.targetSets} {exercise.targetSets === 1 ? "série" : "séries"}{" "}
+          · descanso {exercise.restTimeInSeconds}s
         </Text>
       </View>
     </View>

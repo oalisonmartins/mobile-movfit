@@ -14,7 +14,15 @@ type Props = {
   onSelect: (index: number) => void
 }
 
-export const WeekSection = ({ days, maxDays, maxMinutes, selectedIndex, invalidIndexes, error, onSelect }: Props) => {
+export const WeekSection = ({
+  days,
+  maxDays,
+  maxMinutes,
+  selectedIndex,
+  invalidIndexes,
+  error,
+  onSelect,
+}: Props) => {
   const styles = usePlanEditorStyles()
 
   return (
@@ -24,7 +32,8 @@ export const WeekSection = ({ days, maxDays, maxMinutes, selectedIndex, invalidI
           Semana
         </Text>
         <Text variant="caption" tone="muted">
-          Até {maxDays} dias de treino de até {maxMinutes} min, pela sua preferência. Toque em um dia para editar.
+          Até {maxDays} dias de treino de até {maxMinutes} min, pela sua
+          preferência. Toque em um dia para editar.
         </Text>
       </View>
       <PlanBuilder.WeekPicker

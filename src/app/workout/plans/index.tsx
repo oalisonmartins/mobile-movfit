@@ -3,7 +3,11 @@ import { ClipboardList, Dumbbell } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
 import { BackHeader } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
 import { useWorkoutPlans } from "@/hooks/queries/workout/use-workout-plans"
@@ -11,10 +15,17 @@ import type { WorkoutPlan } from "@/types/workout"
 import { describePlanSummary } from "@/utils/workouts/describe-plan-summary"
 
 const openPlan = (workoutPlanId: string) =>
-  router.navigate({ pathname: "/workout/plans/[id]", params: { id: workoutPlanId } })
+  router.navigate({
+    pathname: "/workout/plans/[id]",
+    params: { id: workoutPlanId },
+  })
 
 const sortByNewest = (plans: WorkoutPlan[]) =>
-  plans.slice().sort((first, second) => second.createdAt.getTime() - first.createdAt.getTime())
+  plans
+    .slice()
+    .sort(
+      (first, second) => second.createdAt.getTime() - first.createdAt.getTime(),
+    )
 
 export const WorkoutPlansScreen = () => {
   const {
@@ -24,7 +35,9 @@ export const WorkoutPlansScreen = () => {
   const plans = useWorkoutPlans()
 
   const activePlan = plans.data?.find(plan => plan.isActive)
-  const previousPlans = sortByNewest(plans.data?.filter(plan => !plan.isActive) ?? [])
+  const previousPlans = sortByNewest(
+    plans.data?.filter(plan => !plan.isActive) ?? [],
+  )
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -39,7 +52,10 @@ export const WorkoutPlansScreen = () => {
         {plans.isPending ? (
           <ScreenSkeleton cards={2} />
         ) : plans.isError ? (
-          <ErrorState message={plans.error.message} onRetry={() => plans.refetch()} />
+          <ErrorState
+            message={plans.error.message}
+            onRetry={() => plans.refetch()}
+          />
         ) : plans.data.length === 0 ? (
           <EmptyState
             icon={Dumbbell}

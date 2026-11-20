@@ -14,7 +14,11 @@ export const Stat = ({ label, value }: Props) => {
   } = useUnistyles()
 
   return (
-    <View accessible accessibilityLabel={`${label}: ${value}`} style={[styles.stat, { gap: spacing[0.5] }]}>
+    <View
+      accessible
+      accessibilityLabel={`${label}: ${value}`}
+      style={[styles.stat, { gap: spacing[0.5] }]}
+    >
       <Text variant="caption" tone="muted">
         {label}
       </Text>

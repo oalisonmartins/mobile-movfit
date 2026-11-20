@@ -1,7 +1,11 @@
 import { ChevronDown } from "lucide-react-native"
 import { useState } from "react"
 import { Pressable, View } from "react-native"
-import Animated, { FadeIn, FadeOut, LinearTransition } from "react-native-reanimated"
+import Animated, {
+  FadeIn,
+  FadeOut,
+  LinearTransition,
+} from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Text } from "@/components/common/Text"
@@ -24,24 +28,33 @@ const ROTATE_TRANSITION = {
 const getTopWeight = (sets: ExercisePerformance["sets"]) =>
   Math.max(0, ...sets.map(workoutSet => workoutSet.weightInKg ?? 0))
 
-const getTopReps = (sets: ExercisePerformance["sets"]) => Math.max(0, ...sets.map(workoutSet => workoutSet.reps ?? 0))
+const getTopReps = (sets: ExercisePerformance["sets"]) =>
+  Math.max(0, ...sets.map(workoutSet => workoutSet.reps ?? 0))
 
 export const Progression = () => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
   const reduceMotion = useReduceMotion()
-  const { exercise, progression, recentPerformances, setTypeOptions } = useWorkoutSession()
+  const { exercise, progression, recentPerformances, setTypeOptions } =
+    useWorkoutSession()
   const { unitSystem, units } = useUnitSystem()
   const [isExpanded, setIsExpanded] = useState(false)
 
   if (!progression) return null
 
-  const workingTypeIds = setTypeOptions.filter(option => option.category === "working").map(option => option.id)
+  const workingTypeIds = setTypeOptions
+    .filter(option => option.category === "working")
+    .map(option => option.id)
   const performances = recentPerformances.map(performance => {
-    const workingSets = performance.sets.filter(workoutSet => workingTypeIds.includes(workoutSet.typeId))
+    const workingSets = performance.sets.filter(workoutSet =>
+      workingTypeIds.includes(workoutSet.typeId),
+    )
 
-    return { ...performance, sets: workingSets.length > 0 ? workingSets : performance.sets }
+    return {
+      ...performance,
+      sets: workingSets.length > 0 ? workingSets : performance.sets,
+    }
   })
   const lastPerformance = performances.at(0)
   const lastTopWeightInKg = getTopWeight(lastPerformance?.sets ?? [])
@@ -58,10 +71,17 @@ export const Progression = () => {
   const headline = progression.variationName ?? target
   const pastPerformances = performances.slice().reverse()
   const usesWeight =
-    (targetWeightInKg ?? 0) > 0 || pastPerformances.some(performance => getTopWeight(performance.sets) > 0)
+    (targetWeightInKg ?? 0) > 0 ||
+    pastPerformances.some(performance => getTopWeight(performance.sets) > 0)
   const stepValues = usesWeight
-    ? [...pastPerformances.map(performance => getTopWeight(performance.sets)), targetWeightInKg ?? 0]
-    : [...pastPerformances.map(performance => getTopReps(performance.sets)), progression.target.reps]
+    ? [
+        ...pastPerformances.map(performance => getTopWeight(performance.sets)),
+        targetWeightInKg ?? 0,
+      ]
+    : [
+        ...pastPerformances.map(performance => getTopReps(performance.sets)),
+        progression.target.reps,
+      ]
 
   return (
     <Animated.View
@@ -83,7 +103,11 @@ export const Progression = () => {
             ? `, ${weightDifference > 0 ? "mais" : "menos"} ${Math.abs(weightDifference)} ${units.weight}`
             : ""
         }`}
-        accessibilityHint={isExpanded ? "Toque para recolher" : "Toque para ver o motivo e as últimas sessões"}
+        accessibilityHint={
+          isExpanded
+            ? "Toque para recolher"
+            : "Toque para ver o motivo e as últimas sessões"
+        }
         style={({ pressed }) => [
           styles.summary,
           {
@@ -91,27 +115,46 @@ export const Progression = () => {
             minHeight: sizes.minTouch + spacing[2],
             paddingHorizontal: spacing[3.5],
             paddingVertical: spacing[2],
-            backgroundColor: pressed ? colors.panel.link.pressed : "transparent",
+            backgroundColor: pressed
+              ? colors.panel.link.pressed
+              : "transparent",
           },
         ]}
       >
-        <Steps key={exercise.workoutExerciseId} values={stepValues} shouldAnimate={!reduceMotion} />
+        <Steps
+          key={exercise.workoutExerciseId}
+          values={stepValues}
+          shouldAnimate={!reduceMotion}
+        />
 
         <View style={[styles.flex, { gap: spacing[0.5] }]}>
           <Text variant="caption" tone="muted">
             Meta de hoje
           </Text>
           <View style={[styles.headline, { gap: spacing[2] }]}>
-            <Text variant="bodyStrong" numberOfLines={1} style={[styles.shrink, styles.tabular]}>
+            <Text
+              variant="bodyStrong"
+              numberOfLines={1}
+              style={[styles.shrink, styles.tabular]}
+            >
               {headline}
             </Text>
             {weightDifference !== 0 ? (
-              <Delta value={weightDifference} unit={units.weight} tone={weightDifference > 0 ? "success" : "neutral"} />
+              <Delta
+                value={weightDifference}
+                unit={units.weight}
+                tone={weightDifference > 0 ? "success" : "neutral"}
+              />
             ) : null}
           </View>
         </View>
 
-        <Animated.View style={[{ transform: [{ rotate: isExpanded ? "180deg" : "0deg" }] }, ROTATE_TRANSITION]}>
+        <Animated.View
+          style={[
+            { transform: [{ rotate: isExpanded ? "180deg" : "0deg" }] },
+            ROTATE_TRANSITION,
+          ]}
+        >
           <ChevronDown size={sizes.icon.md} color={colors.text.muted} />
         </Animated.View>
       </Pressable>
@@ -120,9 +163,15 @@ export const Progression = () => {
         <Animated.View
           entering={FadeIn.duration(reduceMotion ? 0 : 180)}
           exiting={FadeOut.duration(reduceMotion ? 0 : 120)}
-          style={{ gap: spacing[3], paddingHorizontal: spacing[3.5], paddingBottom: spacing[3.5] }}
+          style={{
+            gap: spacing[3],
+            paddingHorizontal: spacing[3.5],
+            paddingBottom: spacing[3.5],
+          }}
         >
-          {progression.variationName ? <Text variant="label">{target}</Text> : null}
+          {progression.variationName ? (
+            <Text variant="label">{target}</Text>
+          ) : null}
           <Text variant="sm" tone="muted">
             {progression.description}
           </Text>
@@ -130,11 +179,18 @@ export const Progression = () => {
           {performances.length > 0 ? (
             <View style={{ gap: spacing[1.5] }}>
               {performances.map(performance => (
-                <View key={performance.performedAt} style={[styles.historyRow, { gap: spacing[3] }]}>
+                <View
+                  key={performance.performedAt}
+                  style={[styles.historyRow, { gap: spacing[3] }]}
+                >
                   <Text variant="caption" tone="muted">
                     {formatDaysAgo(performance.performedAt)}
                   </Text>
-                  <Text variant="captionStrong" tone="secondary" style={[styles.historyValue, styles.tabular]}>
+                  <Text
+                    variant="captionStrong"
+                    tone="secondary"
+                    style={[styles.historyValue, styles.tabular]}
+                  >
                     {formatWorkingSetsSummary({
                       sets: performance.sets,
                       isBodyweight: exercise.isBodyweight,

@@ -14,7 +14,14 @@ type Props = {
   isFirst?: boolean
 }
 
-export const Row = ({ label, planned, target, unit, color, isFirst = false }: Props) => {
+export const Row = ({
+  label,
+  planned,
+  target,
+  unit,
+  color,
+  isFirst = false,
+}: Props) => {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()
@@ -44,7 +51,11 @@ export const Row = ({ label, planned, target, unit, color, isFirst = false }: Pr
       </View>
       <View style={[styles.line, { gap: spacing[3] }]}>
         <View style={styles.track}>
-          <ProgressTrack value={target > 0 ? planned / target : 0} color={color} height={sizes.progress.heightSm} />
+          <ProgressTrack
+            value={target > 0 ? planned / target : 0}
+            color={color}
+            height={sizes.progress.heightSm}
+          />
         </View>
         <Text variant="captionStrong" tone={gap.tone} style={styles.gap}>
           {gap.text}

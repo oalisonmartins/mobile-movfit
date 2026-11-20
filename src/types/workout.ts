@@ -1,5 +1,11 @@
 import { Goal } from "@/enums/profile"
-import { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay, WorkoutPlanMode } from "@/enums/workout"
+import {
+  EmphasizedMuscle,
+  ExperienceLevel,
+  SessionsDuration,
+  WeekDay,
+  WorkoutPlanMode,
+} from "@/enums/workout"
 
 export interface WorkoutPreference {
   id: string
@@ -57,7 +63,9 @@ export interface WorkoutPlan {
   createdAt: Date
 }
 
-export type SerializedWorkoutPlan = Omit<WorkoutPlan, "createdAt"> & { createdAt: string }
+export type SerializedWorkoutPlan = Omit<WorkoutPlan, "createdAt"> & {
+  createdAt: string
+}
 
 export type WorkoutStreakDayStatus = "COMPLETED" | "MISSED" | "PENDING" | "REST"
 

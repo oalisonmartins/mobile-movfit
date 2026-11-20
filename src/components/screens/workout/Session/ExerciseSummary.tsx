@@ -15,8 +15,8 @@ export const ExerciseSummary = () => {
         {exercise.name}
       </Text>
       <Text tone="muted">
-        {exercise.sets.length} {exercise.sets.length === 1 ? "série" : "séries"} · descanso {exercise.restTimeInSeconds}{" "}
-        s
+        {exercise.sets.length} {exercise.sets.length === 1 ? "série" : "séries"}{" "}
+        · descanso {exercise.restTimeInSeconds} s
       </Text>
     </View>
   )

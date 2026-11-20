@@ -4,7 +4,10 @@ import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { Input } from "@/components/common/Input"
-import { CUSTOM_MEAL_TYPE_NAME_MAX_LENGTH, CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH } from "@/constants/meal-types"
+import {
+  CUSTOM_MEAL_TYPE_NAME_MAX_LENGTH,
+  CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH,
+} from "@/constants/meal-types"
 import type { MealTypeOption } from "@/types/meal-type"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { maskClock } from "@/utils/masks/mask-clock"
@@ -50,7 +53,10 @@ export const CreateSheet = ({ visible, options, onClose, onCreate }: Props) => {
       name:
         trimmedName.length < CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH
           ? `Use ao menos ${CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH} caracteres`
-          : options.some(option => option.name.toLowerCase() === trimmedName.toLowerCase())
+          : options.some(
+                option =>
+                  option.name.toLowerCase() === trimmedName.toLowerCase(),
+              )
             ? "Já existe uma refeição com esse nome"
             : undefined,
       time: isValidClock(time) ? undefined : "Horário inválido",

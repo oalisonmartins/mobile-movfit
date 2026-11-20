@@ -1,5 +1,8 @@
 import { type Event, EventType } from "@notifee/react-native"
-import { REST_TIMER_ACTIONS, REST_TIMER_EXTRA_SECONDS } from "@/constants/notifications"
+import {
+  REST_TIMER_ACTIONS,
+  REST_TIMER_EXTRA_SECONDS,
+} from "@/constants/notifications"
 import { ensureSessionHydrated, useWorkoutSessionStore } from "@/stores/workout"
 import { cancelRestTimerNotifications } from "./cancel-rest-timer-notifications"
 import { isRestTimerNotification } from "./is-rest-timer-notification"
@@ -40,17 +43,24 @@ export const handleRestTimerEvent = async ({ type, detail }: Event) => {
 
   await ensureSessionHydrated()
 
-  if (type === EventType.ACTION_PRESS && detail.pressAction?.id === REST_TIMER_ACTIONS.extend) {
+  if (
+    type === EventType.ACTION_PRESS &&
+    detail.pressAction?.id === REST_TIMER_ACTIONS.extend
+  ) {
     await extendRest()
   }
 
-  if (type === EventType.ACTION_PRESS && detail.pressAction?.id === REST_TIMER_ACTIONS.skip) {
+  if (
+    type === EventType.ACTION_PRESS &&
+    detail.pressAction?.id === REST_TIMER_ACTIONS.skip
+  ) {
     await skipRest()
   }
 
   if (
     type === EventType.PRESS ||
-    (type === EventType.ACTION_PRESS && detail.pressAction?.id === REST_TIMER_ACTIONS.nextSet)
+    (type === EventType.ACTION_PRESS &&
+      detail.pressAction?.id === REST_TIMER_ACTIONS.nextSet)
   ) {
     await goToNextSet()
   }
@@ -61,4 +71,5 @@ export const handleRestTimerEvent = async ({ type, detail }: Event) => {
 export const shouldOpenSessionAfterRestTimerEvent = ({ type, detail }: Event) =>
   isRestTimerNotification(detail.notification) &&
   (type === EventType.PRESS ||
-    (type === EventType.ACTION_PRESS && detail.pressAction?.id === REST_TIMER_ACTIONS.nextSet))
+    (type === EventType.ACTION_PRESS &&
+      detail.pressAction?.id === REST_TIMER_ACTIONS.nextSet))

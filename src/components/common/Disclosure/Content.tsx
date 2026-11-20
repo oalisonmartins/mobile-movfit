@@ -18,7 +18,10 @@ export const Content = ({ children }: Props) => {
   }
 
   return (
-    <Animated.View entering={FadeIn.duration(motion.base)} exiting={FadeOut.duration(motion.fast)}>
+    <Animated.View
+      entering={FadeIn.duration(motion.base)}
+      exiting={FadeOut.duration(motion.fast)}
+    >
       {children}
     </Animated.View>
   )

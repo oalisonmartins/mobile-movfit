@@ -29,7 +29,14 @@ export const Content = ({ children }: Props) => {
         sheetStyle,
       ]}
     >
-      <Dock.Surface style={{ width: dockMetrics.moreButtonSize, padding: sizes.dock.padding }}>{children}</Dock.Surface>
+      <Dock.Surface
+        style={{
+          width: dockMetrics.moreButtonSize,
+          padding: sizes.dock.padding,
+        }}
+      >
+        {children}
+      </Dock.Surface>
 
       <Label />
     </Animated.View>

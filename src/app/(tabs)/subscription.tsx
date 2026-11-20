@@ -41,7 +41,10 @@ export const SubscriptionScreen = () => {
   if (subscription.isError) {
     return (
       <Screen header={<AppTopbar />}>
-        <ErrorState message={subscription.error.message} onRetry={() => subscription.refetch()} />
+        <ErrorState
+          message={subscription.error.message}
+          onRetry={() => subscription.refetch()}
+        />
       </Screen>
     )
   }
@@ -54,9 +57,19 @@ export const SubscriptionScreen = () => {
     <Screen header={<AppTopbar />}>
       <PageHeader title="Assinatura" />
 
-      <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}>
-        <SegmentedTabs options={[...BILLING]} value={billing} onChange={setBilling} />
-        <Text variant="captionStrong" color={colors.plan.discount} style={{ flexShrink: 1 }}>
+      <View
+        style={{ flexDirection: "row", alignItems: "center", gap: spacing[3] }}
+      >
+        <SegmentedTabs
+          options={[...BILLING]}
+          value={billing}
+          onChange={setBilling}
+        />
+        <Text
+          variant="captionStrong"
+          color={colors.plan.discount}
+          style={{ flexShrink: 1 }}
+        >
           Até 33% off no anual
         </Text>
       </View>
@@ -79,7 +92,12 @@ export const SubscriptionScreen = () => {
       {isPaidPlan ? (
         <Panel.Root>
           <View>
-            <ListRow isFirst icon={CreditCard} label="Gerenciar pagamento" onPress={soon} />
+            <ListRow
+              isFirst
+              icon={CreditCard}
+              label="Gerenciar pagamento"
+              onPress={soon}
+            />
           </View>
         </Panel.Root>
       ) : null}
@@ -88,7 +106,12 @@ export const SubscriptionScreen = () => {
         <Panel.Header title="Perguntas frequentes" />
 
         {FAQ.map((item, i) => (
-          <FaqItem key={item.question} question={item.question} answer={item.answer} first={i === 0} />
+          <FaqItem
+            key={item.question}
+            question={item.question}
+            answer={item.answer}
+            first={i === 0}
+          />
         ))}
       </Panel.Root>
     </Screen>

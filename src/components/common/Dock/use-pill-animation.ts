@@ -1,8 +1,19 @@
 import { useEffect, useRef } from "react"
-import { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated"
+import {
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
-import { EASE_OUT, PILL_SETTLE_SPRING, PILL_SLIDE_SPRING, PILL_STRETCH } from "./constants"
+import {
+  EASE_OUT,
+  PILL_SETTLE_SPRING,
+  PILL_SLIDE_SPRING,
+  PILL_STRETCH,
+} from "./constants"
 import { getSlotIndex } from "./slots"
 
 interface UsePillAnimationInput {
@@ -10,7 +21,10 @@ interface UsePillAnimationInput {
   itemWidth: number
 }
 
-export const usePillAnimation = ({ active, itemWidth }: UsePillAnimationInput) => {
+export const usePillAnimation = ({
+  active,
+  itemWidth,
+}: UsePillAnimationInput) => {
   const {
     theme: { sizes, spacing },
   } = useUnistyles()
@@ -44,7 +58,10 @@ export const usePillAnimation = ({ active, itemWidth }: UsePillAnimationInput) =
       pillX.set(withSpring(targetX, PILL_SLIDE_SPRING))
       pillScaleWidth.set(
         withSequence(
-          withTiming(pillWidth * PILL_STRETCH, { duration: 140, easing: EASE_OUT }),
+          withTiming(pillWidth * PILL_STRETCH, {
+            duration: 140,
+            easing: EASE_OUT,
+          }),
           withSpring(pillWidth, PILL_SETTLE_SPRING),
         ),
       )
@@ -52,7 +69,17 @@ export const usePillAnimation = ({ active, itemWidth }: UsePillAnimationInput) =
 
     pillOpacity.set(withTiming(1, { duration: 150, easing: EASE_OUT }))
     previousSlotIndex.current = slotIndex
-  }, [active, itemWidth, pillWidth, pillInset, sizes.dock.padding, reduceMotion, pillX, pillScaleWidth, pillOpacity])
+  }, [
+    active,
+    itemWidth,
+    pillWidth,
+    pillInset,
+    sizes.dock.padding,
+    reduceMotion,
+    pillX,
+    pillScaleWidth,
+    pillOpacity,
+  ])
 
   return useAnimatedStyle(() => {
     const width = pillScaleWidth.get()

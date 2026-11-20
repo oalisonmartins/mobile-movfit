@@ -8,8 +8,16 @@ import { toast } from "sonner-native"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { ExerciseListItem } from "@/components/common/ExerciseListItem"
-import { EmptyState, ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, PageHeader, StickyFooter } from "@/components/common/Layout"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
+import {
+  BackHeader,
+  PageHeader,
+  StickyFooter,
+} from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { WEEK_DAYS } from "@/enums/workout"
@@ -41,7 +49,13 @@ export const WorkoutPlanDetailScreen = () => {
     })
   }
 
-  if (plan.isLoading || planDays.isLoading || plan.isError || planDays.isError || !plan.data) {
+  if (
+    plan.isLoading ||
+    planDays.isLoading ||
+    plan.isError ||
+    planDays.isError ||
+    !plan.data
+  ) {
     return (
       <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
         <BackHeader title="Plano de treino" onBack={() => router.back()} />
@@ -50,7 +64,10 @@ export const WorkoutPlanDetailScreen = () => {
             <ScreenSkeleton />
           ) : (
             <ErrorState
-              message={(plan.error ?? planDays.error)?.message ?? "Plano de treino não encontrado"}
+              message={
+                (plan.error ?? planDays.error)?.message ??
+                "Plano de treino não encontrado"
+              }
               onRetry={() => {
                 plan.refetch()
                 planDays.refetch()
@@ -65,8 +82,14 @@ export const WorkoutPlanDetailScreen = () => {
   const workoutPlan = plan.data
   const trainingDays = (planDays.data ?? [])
     .filter(day => !day.isRest)
-    .sort((first, second) => WEEK_DAYS.indexOf(first.weekDay) - WEEK_DAYS.indexOf(second.weekDay))
-  const createdAtLabel = formatInTimezone(workoutPlan.createdAt, "d 'de' MMMM 'de' yyyy")
+    .sort(
+      (first, second) =>
+        WEEK_DAYS.indexOf(first.weekDay) - WEEK_DAYS.indexOf(second.weekDay),
+    )
+  const createdAtLabel = formatInTimezone(
+    workoutPlan.createdAt,
+    "d 'de' MMMM 'de' yyyy",
+  )
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -86,7 +109,11 @@ export const WorkoutPlanDetailScreen = () => {
         />
 
         {trainingDays.length === 0 ? (
-          <EmptyState variant="inline" icon={Moon} title="Este plano não tem dias de treino" />
+          <EmptyState
+            variant="inline"
+            icon={Moon}
+            title="Este plano não tem dias de treino"
+          />
         ) : (
           trainingDays.map(workoutDay => (
             <Panel.Root key={workoutDay.id}>

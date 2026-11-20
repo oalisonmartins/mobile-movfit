@@ -5,7 +5,10 @@ type Props = {
   onTogglePermission: (isAllowd: boolean) => void
 }
 
-export const WeightReminderPermissionToggler = ({ isDefaultAllowed, onTogglePermission }: Props) => {
+export const WeightReminderPermissionToggler = ({
+  isDefaultAllowed,
+  onTogglePermission,
+}: Props) => {
   return (
     <SwitchRow
       first

@@ -7,5 +7,7 @@ type Props = {
 }
 
 export const Root = ({ children }: Props) => {
-  return <View style={{ flexDirection: "row", gap: spacing[2] }}>{children}</View>
+  return (
+    <View style={{ flexDirection: "row", gap: spacing[2] }}>{children}</View>
+  )
 }

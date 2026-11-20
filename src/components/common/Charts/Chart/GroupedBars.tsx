@@ -37,7 +37,10 @@ export const GroupedBars = ({
   const { bounds } = layout
   const baseline = layout.getY(baselineValue)
   const slotWidth = layout.categoryStep * GROUP_WIDTH_RATIO
-  const barWidth = Math.min((slotWidth - BAR_GAP * (series.length - 1)) / series.length, maxBarWidth)
+  const barWidth = Math.min(
+    (slotWidth - BAR_GAP * (series.length - 1)) / series.length,
+    maxBarWidth,
+  )
   const groupWidth = barWidth * series.length + BAR_GAP * (series.length - 1)
   const emphasizedIndex = activeIndex ?? labels.length - 1
 

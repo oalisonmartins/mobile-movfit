@@ -78,7 +78,11 @@ export const EmptyState = ({
       >
         <Icon size={sizes.emptyIcon.icon} color={t.dot} />
       </View>
-      <Text variant="sectionTitle" color={e.title} style={{ textAlign: "center", marginTop: spacing[1] }}>
+      <Text
+        variant="sectionTitle"
+        color={e.title}
+        style={{ textAlign: "center", marginTop: spacing[1] }}
+      >
         {title}
       </Text>
       {description ? (
@@ -87,7 +91,12 @@ export const EmptyState = ({
         </Text>
       ) : null}
       {actionLabel ? (
-        <Button label={actionLabel} onPress={onAction} fullWidth style={{ marginTop: spacing[1.5] }} />
+        <Button
+          label={actionLabel}
+          onPress={onAction}
+          fullWidth
+          style={{ marginTop: spacing[1.5] }}
+        />
       ) : null}
     </View>
   )

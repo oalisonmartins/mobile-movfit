@@ -10,18 +10,29 @@ import { calculateMealDraftCalories } from "@/utils/diets/calculate-meal-draft-c
 import { validateDietDraft } from "@/utils/diets/validate-diet-draft"
 import type { FoodPickerTarget, Props, Step } from "./types"
 
-type Params = Pick<Props, "initialName" | "initialMeals" | "initialTypeIds" | "initialStep" | "onSubmit">
+type Params = Pick<
+  Props,
+  "initialName" | "initialMeals" | "initialTypeIds" | "initialStep" | "onSubmit"
+>
 
-export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initialStep, onSubmit }: Params) => {
+export const useDietEditor = ({
+  initialName,
+  initialMeals,
+  initialTypeIds,
+  initialStep,
+  onSubmit,
+}: Params) => {
   const { unitSystem } = useUnitSystem()
   const mealKeySequence = useRef(0)
   const recipeKeySequence = useRef(0)
   const [name, setName] = useState(initialName)
   const [meals, setMeals] = useState<MealDraft[]>(initialMeals)
-  const [foodPickerTarget, setFoodPickerTarget] = useState<FoodPickerTarget | null>(null)
+  const [foodPickerTarget, setFoodPickerTarget] =
+    useState<FoodPickerTarget | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [step, setStep] = useState<Step>(initialStep)
-  const [selectedTypeIds, setSelectedTypeIds] = useState<string[]>(initialTypeIds)
+  const [selectedTypeIds, setSelectedTypeIds] =
+    useState<string[]>(initialTypeIds)
   const [isCreatingMealType, setIsCreatingMealType] = useState(false)
   const mealTypeOptions = useMealTypeOptions()
   const addCustomMealType = useCustomMealTypes(state => state.add)
@@ -41,13 +52,17 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
 
   const toggleMealType = (typeId: string) => {
     setSelectedTypeIds(typeIds =>
-      typeIds.includes(typeId) ? typeIds.filter(currentTypeId => currentTypeId !== typeId) : [...typeIds, typeId],
+      typeIds.includes(typeId)
+        ? typeIds.filter(currentTypeId => currentTypeId !== typeId)
+        : [...typeIds, typeId],
     )
   }
 
   const removeCustomMealTypeOption = (typeId: string) => {
     removeCustomMealType(typeId)
-    setSelectedTypeIds(typeIds => typeIds.filter(currentTypeId => currentTypeId !== typeId))
+    setSelectedTypeIds(typeIds =>
+      typeIds.filter(currentTypeId => currentTypeId !== typeId),
+    )
   }
 
   const createMealType = (input: Parameters<typeof addCustomMealType>[0]) => {
@@ -58,11 +73,15 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
   }
 
   const continueToBuilder = () => {
-    const selectedOptions = mealTypeOptions.filter(option => selectedTypeIds.includes(option.id))
+    const selectedOptions = mealTypeOptions.filter(option =>
+      selectedTypeIds.includes(option.id),
+    )
 
     setMeals(currentMeals => {
       const mealsFromTypes = selectedOptions.map(option => {
-        const existingMeal = currentMeals.find(meal => meal.typeId === option.id)
+        const existingMeal = currentMeals.find(
+          meal => meal.typeId === option.id,
+        )
 
         return (
           existingMeal ?? {
@@ -75,32 +94,50 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
           }
         )
       })
-      const mealsWithoutType = currentMeals.filter(meal => meal.typeId === undefined)
+      const mealsWithoutType = currentMeals.filter(
+        meal => meal.typeId === undefined,
+      )
 
-      return [...mealsFromTypes, ...mealsWithoutType].sort((first, second) => first.time.localeCompare(second.time))
+      return [...mealsFromTypes, ...mealsWithoutType].sort((first, second) =>
+        first.time.localeCompare(second.time),
+      )
     })
     setErrors({})
     setStep("builder")
   }
 
   const updateMeal = (mealKey: string, patch: Partial<MealDraft>) =>
-    setMeals(currentMeals => currentMeals.map(meal => (meal.key === mealKey ? { ...meal, ...patch } : meal)))
+    setMeals(currentMeals =>
+      currentMeals.map(meal =>
+        meal.key === mealKey ? { ...meal, ...patch } : meal,
+      ),
+    )
 
   const removeMeal = (meal: MealDraft) => {
-    setMeals(currentMeals => currentMeals.filter(currentMeal => currentMeal.key !== meal.key))
+    setMeals(currentMeals =>
+      currentMeals.filter(currentMeal => currentMeal.key !== meal.key),
+    )
 
     if (meal.typeId) {
-      setSelectedTypeIds(typeIds => typeIds.filter(typeId => typeId !== meal.typeId))
+      setSelectedTypeIds(typeIds =>
+        typeIds.filter(typeId => typeId !== meal.typeId),
+      )
     }
   }
 
-  const updateRecipe = (mealKey: string, recipeKey: string, patch: Partial<MealRecipeDraft>) =>
+  const updateRecipe = (
+    mealKey: string,
+    recipeKey: string,
+    patch: Partial<MealRecipeDraft>,
+  ) =>
     setMeals(currentMeals =>
       currentMeals.map(meal =>
         meal.key === mealKey
           ? {
               ...meal,
-              recipes: meal.recipes.map(recipe => (recipe.key === recipeKey ? { ...recipe, ...patch } : recipe)),
+              recipes: meal.recipes.map(recipe =>
+                recipe.key === recipeKey ? { ...recipe, ...patch } : recipe,
+              ),
             }
           : meal,
       ),
@@ -110,7 +147,13 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
     setMeals(currentMeals =>
       currentMeals.map(meal =>
         meal.key === mealKey
-          ? { ...meal, recipes: [...meal.recipes, { key: createRecipeKey(), name: "", ingredients: [] }] }
+          ? {
+              ...meal,
+              recipes: [
+                ...meal.recipes,
+                { key: createRecipeKey(), name: "", ingredients: [] },
+              ],
+            }
           : meal,
       ),
     )
@@ -118,7 +161,12 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
   const removeRecipe = (mealKey: string, recipeKey: string) =>
     setMeals(currentMeals =>
       currentMeals.map(meal =>
-        meal.key === mealKey ? { ...meal, recipes: meal.recipes.filter(recipe => recipe.key !== recipeKey) } : meal,
+        meal.key === mealKey
+          ? {
+              ...meal,
+              recipes: meal.recipes.filter(recipe => recipe.key !== recipeKey),
+            }
+          : meal,
       ),
     )
 
@@ -142,14 +190,20 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
     }
 
     if (target.recipeKey) {
-      const recipe = meal.recipes.find(currentRecipe => currentRecipe.key === target.recipeKey)
+      const recipe = meal.recipes.find(
+        currentRecipe => currentRecipe.key === target.recipeKey,
+      )
 
-      if (recipe?.ingredients.some(ingredient => ingredient.foodId === food.id)) {
+      if (
+        recipe?.ingredients.some(ingredient => ingredient.foodId === food.id)
+      ) {
         toast.error("Esse ingrediente já está nesta receita")
         return
       }
 
-      updateRecipe(meal.key, target.recipeKey, { ingredients: [...(recipe?.ingredients ?? []), foodDraft] })
+      updateRecipe(meal.key, target.recipeKey, {
+        ingredients: [...(recipe?.ingredients ?? []), foodDraft],
+      })
       setFoodPickerTarget(null)
       return
     }
@@ -176,7 +230,10 @@ export const useDietEditor = ({ initialName, initialMeals, initialTypeIds, initi
     onSubmit(buildDietInput({ name, meals, unitSystem }))
   }
 
-  const totalCalories = meals.reduce((total, meal) => total + calculateMealDraftCalories(meal), 0)
+  const totalCalories = meals.reduce(
+    (total, meal) => total + calculateMealDraftCalories(meal),
+    0,
+  )
 
   return {
     name,

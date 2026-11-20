@@ -1,4 +1,9 @@
-import { DEFAULT_MEALS_PER_DAY, MAX_MEALS_PER_DAY, MEAL_TEMPLATES, MIN_MEALS_PER_DAY } from "@/constants/meals"
+import {
+  DEFAULT_MEALS_PER_DAY,
+  MAX_MEALS_PER_DAY,
+  MEAL_TEMPLATES,
+  MIN_MEALS_PER_DAY,
+} from "@/constants/meals"
 import { clamp } from "../numbers/clamp"
 
 export const getDefaultMeals = (mealsPerDay: number) => {

@@ -9,13 +9,16 @@ interface MeasurementComparisonContextValue {
   selectIndex: (index: number | null) => void
 }
 
-export const MeasurementComparisonContext = createContext<MeasurementComparisonContextValue | null>(null)
+export const MeasurementComparisonContext =
+  createContext<MeasurementComparisonContextValue | null>(null)
 
 export const useMeasurementComparison = () => {
   const context = useContext(MeasurementComparisonContext)
 
   if (!context) {
-    throw new Error("useMeasurementComparison must be used within MeasurementComparison.Root")
+    throw new Error(
+      "useMeasurementComparison must be used within MeasurementComparison.Root",
+    )
   }
 
   return context

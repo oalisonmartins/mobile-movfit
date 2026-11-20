@@ -1,5 +1,11 @@
 import { View } from "react-native"
-import { AUTH_TILES, COMPACT_TILES, COMPACT_TILES_SIZE, HERO_TILES, HERO_TILES_SIZE } from "@/constants/auth/tiles"
+import {
+  AUTH_TILES,
+  COMPACT_TILES,
+  COMPACT_TILES_SIZE,
+  HERO_TILES,
+  HERO_TILES_SIZE,
+} from "@/constants/auth/tiles"
 import { Tile } from "./Tile"
 
 type Props = {
@@ -19,13 +25,23 @@ export const Tiles = ({ variant }: Props) => {
       style={{ width: area.width, height: area.height }}
     >
       {placements.map((placement, index) => {
-        const tile = AUTH_TILES.find(candidate => candidate.key === placement.key)
+        const tile = AUTH_TILES.find(
+          candidate => candidate.key === placement.key,
+        )
 
         if (!tile) {
           return null
         }
 
-        return <Tile key={tile.key} tile={tile} placement={placement} index={index} hasLabel={isHero} />
+        return (
+          <Tile
+            key={tile.key}
+            tile={tile}
+            placement={placement}
+            index={index}
+            hasLabel={isHero}
+          />
+        )
       })}
     </View>
   )

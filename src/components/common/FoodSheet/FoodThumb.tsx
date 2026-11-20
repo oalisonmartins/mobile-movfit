@@ -11,7 +11,10 @@ const THUMB_TONES: ToneName[] = ["brand", "info", "success", "warning", "pink"]
 
 const getThumbTone = (name: string) =>
   THUMB_TONES[
-    Array.from(name).reduce((total, character) => total + (character.codePointAt(0) ?? 0), 0) % THUMB_TONES.length
+    Array.from(name).reduce(
+      (total, character) => total + (character.codePointAt(0) ?? 0),
+      0,
+    ) % THUMB_TONES.length
   ]
 
 type Props = {
@@ -25,7 +28,12 @@ export const FoodThumb = ({ food }: Props) => {
   const tone = colors.tones[getThumbTone(food.name)]
 
   return (
-    <View style={[styles.container, { borderRadius: radii.lg, backgroundColor: tone.soft }]}>
+    <View
+      style={[
+        styles.container,
+        { borderRadius: radii.lg, backgroundColor: tone.soft },
+      ]}
+    >
       {food.coverImageUrl ? (
         <Image
           source={{ uri: food.coverImageUrl }}

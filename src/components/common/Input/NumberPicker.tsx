@@ -11,14 +11,23 @@ export type NumberPickerProps = {
   a11ySuffix: string
 }
 
-export const NumberPicker = ({ value, onChange, min, max, a11ySuffix }: NumberPickerProps) => {
+export const NumberPicker = ({
+  value,
+  onChange,
+  min,
+  max,
+  a11ySuffix,
+}: NumberPickerProps) => {
   const {
     theme: {
       colors: { choice },
     },
   } = useUnistyles()
 
-  const numbers = Array.from({ length: max - min + 1 }, (_, index) => min + index)
+  const numbers = Array.from(
+    { length: max - min + 1 },
+    (_, index) => min + index,
+  )
 
   return (
     <View accessibilityRole="radiogroup" style={styles.container}>
@@ -36,7 +45,9 @@ export const NumberPicker = ({ value, onChange, min, max, a11ySuffix }: NumberPi
               styles.item,
               {
                 borderColor: selected ? choice.selectedBorder : choice.border,
-                backgroundColor: selected ? choice.pill.selectedBackground : choice.pill.background,
+                backgroundColor: selected
+                  ? choice.pill.selectedBackground
+                  : choice.pill.background,
               },
             ]}
           >

@@ -1,8 +1,18 @@
-import { isGlassEffectAPIAvailable, isLiquidGlassAvailable } from "expo-glass-effect"
+import {
+  isGlassEffectAPIAvailable,
+  isLiquidGlassAvailable,
+} from "expo-glass-effect"
 import { Platform } from "react-native"
-import { type CSSTransitionProperties, cubicBezier, Easing } from "react-native-reanimated"
+import {
+  type CSSTransitionProperties,
+  cubicBezier,
+  Easing,
+} from "react-native-reanimated"
 
-export const SUPPORTS_LIQUID_GLASS = Platform.OS === "ios" && isLiquidGlassAvailable() && isGlassEffectAPIAvailable()
+export const SUPPORTS_LIQUID_GLASS =
+  Platform.OS === "ios" &&
+  isLiquidGlassAvailable() &&
+  isGlassEffectAPIAvailable()
 
 export const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1)
 

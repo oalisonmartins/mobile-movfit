@@ -1,13 +1,21 @@
-import { FieldPath, FieldValues, UseControllerProps, useController } from "react-hook-form"
+import {
+  FieldPath,
+  FieldValues,
+  UseControllerProps,
+  useController,
+} from "react-hook-form"
 import { PasswordInput, PasswordInputProps } from "./PasswordInput"
 
-type Props<TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>> = Omit<
-  PasswordInputProps,
-  "value" | "defaultValue"
-> &
+type Props<
+  TFieldValues extends FieldValues,
+  TName extends FieldPath<TFieldValues>,
+> = Omit<PasswordInputProps, "value" | "defaultValue"> &
   UseControllerProps<TFieldValues, TName>
 
-export const ControlledPasswordInput = <TFieldValues extends FieldValues, TName extends FieldPath<TFieldValues>>({
+export const ControlledPasswordInput = <
+  TFieldValues extends FieldValues,
+  TName extends FieldPath<TFieldValues>,
+>({
   name,
   control,
   rules,
@@ -16,7 +24,14 @@ export const ControlledPasswordInput = <TFieldValues extends FieldValues, TName 
   disabled,
   ...props
 }: Props<TFieldValues, TName>) => {
-  const { field, fieldState } = useController({ control, name, rules, shouldUnregister, defaultValue, disabled })
+  const { field, fieldState } = useController({
+    control,
+    name,
+    rules,
+    shouldUnregister,
+    defaultValue,
+    disabled,
+  })
 
   return (
     <PasswordInput

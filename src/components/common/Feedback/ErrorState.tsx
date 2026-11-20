@@ -9,7 +9,10 @@ type Props = {
   onRetry?: () => void
 }
 
-export const ErrorState = ({ message = "Não foi possível carregar os dados.", onRetry }: Props) => {
+export const ErrorState = ({
+  message = "Não foi possível carregar os dados.",
+  onRetry,
+}: Props) => {
   const {
     theme: { colors, shadows, radii, spacing, sizes },
   } = useUnistyles()
@@ -47,7 +50,14 @@ export const ErrorState = ({ message = "Não foi possível carregar os dados.", 
       <Text tone="muted" style={{ textAlign: "center" }}>
         {message}
       </Text>
-      {onRetry ? <Button label="Tentar novamente" icon={RefreshCw} variant="outline" onPress={onRetry} /> : null}
+      {onRetry ? (
+        <Button
+          label="Tentar novamente"
+          icon={RefreshCw}
+          variant="outline"
+          onPress={onRetry}
+        />
+      ) : null}
     </View>
   )
 }

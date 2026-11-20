@@ -11,7 +11,9 @@ export const useSuggestedMuscles = () => {
       try {
         const {
           data: { suggestedMuscles },
-        } = await protectedApi.get<SuggestedMuscles>("/body-measurements/me/suggested-muscles")
+        } = await protectedApi.get<SuggestedMuscles>(
+          "/body-measurements/me/suggested-muscles",
+        )
 
         return suggestedMuscles
       } catch (err) {

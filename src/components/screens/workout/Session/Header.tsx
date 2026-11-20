@@ -33,7 +33,12 @@ export const Header = ({ onBack }: Props) => {
           >
             {formatTimerFromSeconds(elapsedSeconds)}
           </Text>
-          <IconButton icon={ListOrdered} tone="ghost" accessibilityLabel="Ver exercícios" onPress={openExerciseList} />
+          <IconButton
+            icon={ListOrdered}
+            tone="ghost"
+            accessibilityLabel="Ver exercícios"
+            onPress={openExerciseList}
+          />
         </View>
       }
     />

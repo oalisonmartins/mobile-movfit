@@ -33,7 +33,11 @@ export const Delta = ({ value, unit, tone = "neutral" }: Props) => {
       accessibilityLabel={`${getDirectionLabel(value)} ${formattedValue}`}
       style={[styles.container, { gap: spacing[0.5] }]}
     >
-      <Icon size={sizes.icon.xs} color={color} strokeWidth={ICON_STROKE_WIDTH} />
+      <Icon
+        size={sizes.icon.xs}
+        color={color}
+        strokeWidth={ICON_STROKE_WIDTH}
+      />
       <Text variant="label" color={color} style={styles.value}>
         {formattedValue}
       </Text>

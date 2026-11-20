@@ -24,7 +24,8 @@ const findBestSet = (sets: WorkoutSessionSet[]) =>
     const weightInKg = workoutSet.weightInKg ?? 0
     const bestWeightInKg = bestSet.weightInKg ?? 0
 
-    if (weightInKg !== bestWeightInKg) return weightInKg > bestWeightInKg ? workoutSet : bestSet
+    if (weightInKg !== bestWeightInKg)
+      return weightInKg > bestWeightInKg ? workoutSet : bestSet
 
     return (workoutSet.reps ?? 0) > (bestSet.reps ?? 0) ? workoutSet : bestSet
   }, undefined)
@@ -42,20 +43,27 @@ export const compareExercisePerformance = ({
 
   if (!currentBest || !previousBest) return undefined
 
-  const weightDifference = (currentBest.weightInKg ?? 0) - (previousBest.weightInKg ?? 0)
+  const weightDifference =
+    (currentBest.weightInKg ?? 0) - (previousBest.weightInKg ?? 0)
   const repsDifference = (currentBest.reps ?? 0) - (previousBest.reps ?? 0)
 
   if (weightDifference !== 0) {
     return {
       trend: weightDifference > 0 ? "up" : "down",
-      label: formatAmount(fromKilograms(weightDifference, unitSystem), UNIT_LABELS[unitSystem].weight),
+      label: formatAmount(
+        fromKilograms(weightDifference, unitSystem),
+        UNIT_LABELS[unitSystem].weight,
+      ),
     }
   }
 
   if (repsDifference !== 0) {
     return {
       trend: repsDifference > 0 ? "up" : "down",
-      label: formatAmount(repsDifference, Math.abs(repsDifference) === 1 ? "rep" : "reps"),
+      label: formatAmount(
+        repsDifference,
+        Math.abs(repsDifference) === 1 ? "rep" : "reps",
+      ),
     }
   }
 

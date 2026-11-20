@@ -1,4 +1,7 @@
-import Animated, { type SharedValue, useAnimatedProps } from "react-native-reanimated"
+import Animated, {
+  type SharedValue,
+  useAnimatedProps,
+} from "react-native-reanimated"
 import { Rect } from "react-native-svg"
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect)

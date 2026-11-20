@@ -32,16 +32,29 @@ export const MacroSummary = ({ progress }: Props) => {
     const consumed = item?.consumed ?? 0
     const target = item?.target ?? 0
 
-    return { key, label, color, consumed, target, calories: consumed * KCAL_PER_GRAM[key] }
+    return {
+      key,
+      label,
+      color,
+      consumed,
+      target,
+      calories: consumed * KCAL_PER_GRAM[key],
+    }
   })
 
   const describeMacro = (macro: (typeof macros)[number]) =>
     `${macro.label} ${formatNumber(macro.consumed)} de ${formatNumber(macro.target)} gramas`
 
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[4] }}>
+    <View
+      style={{ flexDirection: "row", alignItems: "center", gap: spacing[4] }}
+    >
       <DonutChart
-        data={macros.map(macro => ({ name: macro.label, value: macro.calories, color: macro.color }))}
+        data={macros.map(macro => ({
+          name: macro.label,
+          value: macro.calories,
+          color: macro.color,
+        }))}
         accessibilityLabel={`${formatNumber(calories?.consumed ?? 0)} de ${formatNumber(calories?.target ?? 0)} quilocalorias. ${macros.map(describeMacro).join(", ")}`}
       >
         <Text variant="value">{formatNumber(calories?.consumed ?? 0)}</Text>
@@ -56,7 +69,13 @@ export const MacroSummary = ({ progress }: Props) => {
             <Text variant="captionStrong" tone="secondary" numberOfLines={1}>
               {macro.label}
             </Text>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing[2] }}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: spacing[2],
+              }}
+            >
               <View style={{ flex: 1 }}>
                 <ProgressTrack
                   value={macro.target > 0 ? macro.consumed / macro.target : 0}

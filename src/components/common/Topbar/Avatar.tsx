@@ -22,8 +22,15 @@ export const Avatar = ({ initials, progress, onPress }: Props) => {
       accessibilityLabel={`Abrir sua conta. ${Math.round(progress * 100)}% do dia concluído`}
       style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
     >
-      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <RingChart size="avatar" progress={progress} color={colors.palette.brand}>
+      <View
+        importantForAccessibility="no-hide-descendants"
+        accessibilityElementsHidden
+      >
+        <RingChart
+          size="avatar"
+          progress={progress}
+          color={colors.palette.brand}
+        >
           <View
             style={[
               styles.center,
@@ -35,7 +42,11 @@ export const Avatar = ({ initials, progress, onPress }: Props) => {
               },
             ]}
           >
-            <Text variant="label" color={topbar.avatarText} style={{ fontFamily: fonts.extrabold }}>
+            <Text
+              variant="label"
+              color={topbar.avatarText}
+              style={{ fontFamily: fonts.extrabold }}
+            >
               {initials}
             </Text>
           </View>

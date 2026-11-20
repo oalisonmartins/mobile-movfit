@@ -27,15 +27,27 @@ export const ProgressTrack = ({ value, color, height }: Props) => {
   return (
     <View
       accessibilityRole="progressbar"
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(clampProgress(value) * 100) }}
-      style={{ height: h, borderRadius: h / 2, backgroundColor: colors.progress.track, overflow: "hidden" }}
+      accessibilityValue={{
+        min: 0,
+        max: 100,
+        now: Math.round(clampProgress(value) * 100),
+      }}
+      style={{
+        height: h,
+        borderRadius: h / 2,
+        backgroundColor: colors.progress.track,
+        overflow: "hidden",
+      }}
     >
       <Animated.View
         style={{
           height: "100%",
           borderRadius: h / 2,
           backgroundColor: color ?? colors.progress.fill,
-          width: w.interpolate({ inputRange: [0, 1], outputRange: ["0%", "100%"] }),
+          width: w.interpolate({
+            inputRange: [0, 1],
+            outputRange: ["0%", "100%"],
+          }),
         }}
       />
     </View>

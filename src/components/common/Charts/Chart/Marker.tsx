@@ -15,7 +15,8 @@ type Props = {
   color: string
 }
 
-const findLastDefinedIndex = (values: (number | null)[]) => values.findLastIndex(value => value !== null)
+const findLastDefinedIndex = (values: (number | null)[]) =>
+  values.findLastIndex(value => value !== null)
 
 export const Marker = ({ values, color }: Props) => {
   const {
@@ -27,7 +28,10 @@ export const Marker = ({ values, color }: Props) => {
     opacity: revealProgress.get(),
   }))
 
-  const markedIndex = activeIndex !== null && values[activeIndex] !== null ? activeIndex : findLastDefinedIndex(values)
+  const markedIndex =
+    activeIndex !== null && values[activeIndex] !== null
+      ? activeIndex
+      : findLastDefinedIndex(values)
   const markedValue = values[markedIndex]
 
   if (markedValue === null || markedValue === undefined) return null
@@ -37,7 +41,13 @@ export const Marker = ({ values, color }: Props) => {
 
   return (
     <AnimatedG animatedProps={animatedProps}>
-      <Circle cx={centerX} cy={centerY} r={HALO_RADIUS} fill={color} fillOpacity={HALO_OPACITY} />
+      <Circle
+        cx={centerX}
+        cy={centerY}
+        r={HALO_RADIUS}
+        fill={color}
+        fillOpacity={HALO_OPACITY}
+      />
       <Circle
         cx={centerX}
         cy={centerY}

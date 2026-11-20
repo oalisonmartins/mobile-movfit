@@ -17,7 +17,13 @@ export const Root = ({ children, trailingInset = 0 }: Props) => {
   const left = sizes.dock.sideGutter
   const right = sizes.dock.sideGutter + trailingInset
 
-  return <View style={[styles.container, { left, right, bottom, zIndex: zIndex.dock }]}>{children}</View>
+  return (
+    <View
+      style={[styles.container, { left, right, bottom, zIndex: zIndex.dock }]}
+    >
+      {children}
+    </View>
+  )
 }
 
 const styles = StyleSheet.create({

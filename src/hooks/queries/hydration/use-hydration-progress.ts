@@ -9,9 +9,13 @@ export const useHydrationProgress = (date: string) =>
     queryKey: keys.hydrations.progress(date),
     queryFn: async () => {
       try {
-        const { data: hydrationProgress } = await protectedApi.get<HydrationProgress>("/hydration-logs/me/progress", {
-          params: { date },
-        })
+        const { data: hydrationProgress } =
+          await protectedApi.get<HydrationProgress>(
+            "/hydration-logs/me/progress",
+            {
+              params: { date },
+            },
+          )
 
         return hydrationProgress
       } catch (err) {

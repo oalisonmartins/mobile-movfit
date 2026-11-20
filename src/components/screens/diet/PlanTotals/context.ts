@@ -7,7 +7,9 @@ interface PlanTotalsContextValue {
   progress: NutritionProgressItem[] | undefined
 }
 
-export const PlanTotalsContext = createContext<PlanTotalsContextValue | null>(null)
+export const PlanTotalsContext = createContext<PlanTotalsContextValue | null>(
+  null,
+)
 
 export const usePlanTotals = () => {
   const context = useContext(PlanTotalsContext)

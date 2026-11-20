@@ -29,7 +29,13 @@ export const PlanEditor = ({
   onSubmit,
 }: Props) => {
   const styles = usePlanEditorStyles()
-  const editor = usePlanEditor({ initialName, initialDays, initialMode, preference, onSubmit })
+  const editor = usePlanEditor({
+    initialName,
+    initialDays,
+    initialMode,
+    preference,
+    onSubmit,
+  })
   const guide = useGuideAutoOpen()
   const { selectedDay, selectedDayIndex } = editor
   const isAdvancedMode = editor.mode === "ADVANCED"
@@ -38,7 +44,10 @@ export const PlanEditor = ({
   return (
     <View style={styles.container}>
       <BackHeader title={title} onBack={onCancel} />
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.content}
+      >
         {notice}
 
         <TrainingGuide.Card onPress={guide.openGuide} />
@@ -51,7 +60,10 @@ export const PlanEditor = ({
           maxLength={60}
         />
 
-        <Field label="Modo do plano" hint={WORKOUT_PLAN_MODE_DESCRIPTIONS[editor.mode]}>
+        <Field
+          label="Modo do plano"
+          hint={WORKOUT_PLAN_MODE_DESCRIPTIONS[editor.mode]}
+        >
           <SegmentedTabs
             fullWidth
             options={WORKOUT_PLAN_MODE_OPTIONS}
@@ -62,8 +74,9 @@ export const PlanEditor = ({
 
         {isChangingSavedMode ? (
           <Text variant="caption" tone="danger">
-            Ao salvar, as séries planejadas de todos os exercícios serão substituídas pelas que estão aqui. O histórico
-            dos treinos já feitos não muda.
+            Ao salvar, as séries planejadas de todos os exercícios serão
+            substituídas pelas que estão aqui. O histórico dos treinos já feitos
+            não muda.
           </Text>
         ) : null}
 
@@ -84,16 +97,27 @@ export const PlanEditor = ({
             errors={editor.errors}
             expandedExerciseKeys={editor.expandedExerciseKeys}
             onUpdateDay={patch => editor.updateDay(selectedDayIndex, patch)}
-            onToggleTraining={isTraining => editor.toggleTraining(selectedDayIndex, isTraining)}
-            onMoveExercise={(from, to) => editor.moveExercise(selectedDayIndex, from, to)}
+            onToggleTraining={isTraining =>
+              editor.toggleTraining(selectedDayIndex, isTraining)
+            }
+            onMoveExercise={(from, to) =>
+              editor.moveExercise(selectedDayIndex, from, to)
+            }
             onToggleExpanded={editor.toggleExpanded}
             onChangeExercise={(exerciseIndex, patch) =>
-              editor.updateExercise({ dayIndex: selectedDayIndex, exerciseIndex, patch })
+              editor.updateExercise({
+                dayIndex: selectedDayIndex,
+                exerciseIndex,
+                patch,
+              })
             }
-            onRemoveExercise={exerciseIndex => editor.removeExercise(selectedDayIndex, exerciseIndex)}
+            onRemoveExercise={exerciseIndex =>
+              editor.removeExercise(selectedDayIndex, exerciseIndex)
+            }
             onEditSetType={
               isAdvancedMode
-                ? (exerciseIndex, setIndex) => editor.setSetTypeEditor({ exerciseIndex, setIndex })
+                ? (exerciseIndex, setIndex) =>
+                    editor.setSetTypeEditor({ exerciseIndex, setIndex })
                 : undefined
             }
             onAddExercise={() => editor.setIsExerciseSheetOpen(true)}
@@ -103,7 +127,12 @@ export const PlanEditor = ({
 
       <StickyFooter>
         <Button label="Cancelar" variant="outline" onPress={onCancel} />
-        <Button label={submitLabel} onPress={editor.submit} loading={isSubmitting} style={styles.grow} />
+        <Button
+          label={submitLabel}
+          onPress={editor.submit}
+          loading={isSubmitting}
+          style={styles.grow}
+        />
       </StickyFooter>
 
       <PlanBuilder.ExerciseSheet
@@ -123,7 +152,10 @@ export const PlanEditor = ({
         onRemoveCustom={editor.resetRemovedSetType}
       />
 
-      <TrainingGuide.Sheet visible={guide.isGuideOpen} onClose={guide.closeGuide} />
+      <TrainingGuide.Sheet
+        visible={guide.isGuideOpen}
+        onClose={guide.closeGuide}
+      />
     </View>
   )
 }

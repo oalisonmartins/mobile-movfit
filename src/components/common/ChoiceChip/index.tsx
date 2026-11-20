@@ -26,11 +26,16 @@ export const ChoiceChip = ({ label, isSelected, onPress }: Props) => {
           paddingHorizontal: spacing[3],
           borderRadius: radii.full,
           borderColor: isSelected ? toggle.selectedBorder : toggle.border,
-          backgroundColor: isSelected ? toggle.selectedBackground : toggle.background,
+          backgroundColor: isSelected
+            ? toggle.selectedBackground
+            : toggle.background,
         },
       ]}
     >
-      <Text variant="label" color={isSelected ? toggle.selectedText : toggle.text}>
+      <Text
+        variant="label"
+        color={isSelected ? toggle.selectedText : toggle.text}
+      >
         {label}
       </Text>
     </Pressable>

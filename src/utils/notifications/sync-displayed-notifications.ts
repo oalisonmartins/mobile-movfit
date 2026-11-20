@@ -8,7 +8,9 @@ const parseDisplayedDate = (date: unknown) => {
 
   if (typeof date !== "string") return undefined
 
-  const parsedDate = /^\d+$/.test(date) ? new Date(Number(date)) : new Date(date)
+  const parsedDate = /^\d+$/.test(date)
+    ? new Date(Number(date))
+    : new Date(date)
 
   return isValid(parsedDate) ? parsedDate.toISOString() : undefined
 }

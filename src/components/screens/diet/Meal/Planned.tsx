@@ -19,7 +19,10 @@ export const Planned = () => {
 
   if (pendingPlannedFoods.length === 0) return null
 
-  const pendingCalories = pendingPlannedFoods.reduce((total, food) => total + food.calories, 0)
+  const pendingCalories = pendingPlannedFoods.reduce(
+    (total, food) => total + food.calories,
+    0,
+  )
 
   return (
     <View
@@ -44,7 +47,9 @@ export const Planned = () => {
             accessibilityRole="button"
             accessibilityLabel={`Registrar todos os ${pendingPlannedFoods.length} alimentos planejados de ${meal.name}`}
             hitSlop={spacing[2]}
-            style={({ pressed }) => ({ opacity: pressed || isLogging ? 0.6 : 1 })}
+            style={({ pressed }) => ({
+              opacity: pressed || isLogging ? 0.6 : 1,
+            })}
           >
             <Text variant="label" color={planned.action}>
               Registrar tudo
@@ -54,13 +59,17 @@ export const Planned = () => {
       </View>
 
       {pendingPlannedFoods.map(food => (
-        <View key={food.foodId} style={[styles.row, { gap: spacing[3], minHeight: sizes.minTouch }]}>
+        <View
+          key={food.foodId}
+          style={[styles.row, { gap: spacing[3], minHeight: sizes.minTouch }]}
+        >
           <View style={styles.grow}>
             <Text variant="body" numberOfLines={1}>
               {food.name}
             </Text>
             <Text variant="caption" tone="muted">
-              {formatFoodAmount(food.amount, unitSystem)} · {formatNumber(food.calories)} kcal
+              {formatFoodAmount(food.amount, unitSystem)} ·{" "}
+              {formatNumber(food.calories)} kcal
             </Text>
           </View>
           <Pressable
@@ -78,7 +87,11 @@ export const Planned = () => {
               },
             ]}
           >
-            <Plus size={sizes.icon.sm} color={planned.action} strokeWidth={2.6} />
+            <Plus
+              size={sizes.icon.sm}
+              color={planned.action}
+              strokeWidth={2.6}
+            />
           </Pressable>
         </View>
       ))}

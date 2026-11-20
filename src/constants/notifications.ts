@@ -1,7 +1,10 @@
 import { Href } from "expo-router"
 import { AppNotification } from "@/types/notification"
 
-export const WEIGHT_REMINDER_CHANNEL = { id: "weight-reminders", name: "Lembretes de pesagem" } as const
+export const WEIGHT_REMINDER_CHANNEL = {
+  id: "weight-reminders",
+  name: "Lembretes de pesagem",
+} as const
 
 export const WEIGHT_REMINDER_ID_PREFIX = "weight-reminder-"
 
@@ -15,9 +18,15 @@ export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
 
 export const MAX_STORED_NOTIFICATIONS = 30
 
-export const REST_TIMER_CHANNEL = { id: "rest-timer", name: "Fim do descanso" } as const
+export const REST_TIMER_CHANNEL = {
+  id: "rest-timer",
+  name: "Fim do descanso",
+} as const
 
-export const REST_TIMER_PROGRESS_CHANNEL = { id: "rest-timer-progress", name: "Contagem do descanso" } as const
+export const REST_TIMER_PROGRESS_CHANNEL = {
+  id: "rest-timer-progress",
+  name: "Contagem do descanso",
+} as const
 
 export const REST_TIMER_CATEGORY_ID = "rest-timer"
 

@@ -16,10 +16,21 @@ export const Root = ({ dates, series, children }: Props) => {
   } = useUnistyles()
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
-  const emphasizedIndex = activeIndex !== null && activeIndex < dates.length ? activeIndex : dates.length - 1
+  const emphasizedIndex =
+    activeIndex !== null && activeIndex < dates.length
+      ? activeIndex
+      : dates.length - 1
 
   return (
-    <MeasurementComparisonContext value={{ dates, series, activeIndex, emphasizedIndex, selectIndex: setActiveIndex }}>
+    <MeasurementComparisonContext
+      value={{
+        dates,
+        series,
+        activeIndex,
+        emphasizedIndex,
+        selectIndex: setActiveIndex,
+      }}
+    >
       <View style={{ gap: spacing[3] }}>{children}</View>
     </MeasurementComparisonContext>
   )

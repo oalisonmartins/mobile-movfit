@@ -21,9 +21,15 @@ export const useRecentFoodsStore = create<RecentFoodsState>()(
       items: [],
       add: item =>
         set(state => ({
-          items: [item, ...state.items.filter(recent => recent.food.id !== item.food.id)].slice(0, RECENT_FOODS_LIMIT),
+          items: [
+            item,
+            ...state.items.filter(recent => recent.food.id !== item.food.id),
+          ].slice(0, RECENT_FOODS_LIMIT),
         })),
     }),
-    { name: "movfit:recent-foods", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "movfit:recent-foods",
+      storage: createJSONStorage(() => AsyncStorage),
+    },
   ),
 )

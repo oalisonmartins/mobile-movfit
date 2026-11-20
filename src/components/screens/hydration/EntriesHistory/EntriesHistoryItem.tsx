@@ -30,12 +30,15 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
       { hydrationEntry },
       {
         onSuccess: () =>
-          toast(`${formatVolume(hydrationEntry.amountConsumed, unitSystem)} removidos`, {
-            action: {
-              label: "Desfazer",
-              onClick: () => undoHydrationEntryDeletion({ hydrationEntry }),
+          toast(
+            `${formatVolume(hydrationEntry.amountConsumed, unitSystem)} removidos`,
+            {
+              action: {
+                label: "Desfazer",
+                onClick: () => undoHydrationEntryDeletion({ hydrationEntry }),
+              },
             },
-          }),
+          ),
         onError: error => toast.error(error.message),
       },
     )
@@ -66,7 +69,9 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
       </View>
 
       <View style={{ flex: 1 }}>
-        <Text variant="bodyStrong">{formatVolume(hydrationEntry.amountConsumed, unitSystem)}</Text>
+        <Text variant="bodyStrong">
+          {formatVolume(hydrationEntry.amountConsumed, unitSystem)}
+        </Text>
 
         <Text variant="caption" tone="muted">
           {formatTime(hydrationEntry.consumedAt)}
@@ -77,7 +82,12 @@ export const EntriesHistoryItem = ({ hydrationEntry, isFirst }: Props) => {
         onPress={() => deleteEntry(hydrationEntry)}
         accessibilityRole="button"
         accessibilityLabel={`Remover ${formatVolume(hydrationEntry.amountConsumed, unitSystem)}`}
-        style={{ width: sizes.minTouch, height: sizes.minTouch, alignItems: "center", justifyContent: "center" }}
+        style={{
+          width: sizes.minTouch,
+          height: sizes.minTouch,
+          alignItems: "center",
+          justifyContent: "center",
+        }}
       >
         <X size={sizes.icon.md} color={colors.water.removeIcon} />
       </Pressable>

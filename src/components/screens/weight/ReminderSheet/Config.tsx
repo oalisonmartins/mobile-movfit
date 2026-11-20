@@ -2,7 +2,13 @@ import { useWeightReminderSheet } from "./context"
 import { WeightReminderConfig } from "./ReminderConfig"
 
 export const Config = () => {
-  const { remindersConfig, setRemindersConfig, remindersTime, setRemindersTime, timeError } = useWeightReminderSheet()
+  const {
+    remindersConfig,
+    setRemindersConfig,
+    remindersTime,
+    setRemindersTime,
+    timeError,
+  } = useWeightReminderSheet()
 
   if (!remindersConfig.isAllowed) return null
 

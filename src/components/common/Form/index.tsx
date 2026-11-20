@@ -1,4 +1,9 @@
-import { type Control, Controller, type FieldPath, type FieldValues } from "react-hook-form"
+import {
+  type Control,
+  Controller,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form"
 
 import { Input, type InputProps } from "@/components/common/Input"
 
@@ -14,7 +19,11 @@ export const FormInput = <T extends FieldValues>({
       render={({ field, fieldState }) => (
         <Input
           {...props}
-          value={field.value === undefined || field.value === null ? "" : String(field.value)}
+          value={
+            field.value === undefined || field.value === null
+              ? ""
+              : String(field.value)
+          }
           onChangeText={field.onChange}
           onBlur={field.onBlur}
           error={fieldState.error?.message}

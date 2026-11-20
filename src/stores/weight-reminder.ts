@@ -31,14 +31,23 @@ export const useWeightReminder = create<WeightReminderState>()(
       },
       setConfig: config => set({ config }),
     }),
-    { name: "movfit:weight-reminder", storage: createJSONStorage(() => AsyncStorage) },
+    {
+      name: "movfit:weight-reminder",
+      storage: createJSONStorage(() => AsyncStorage),
+    },
   ),
 )
 
 export const useWeightReminderHydrated = () => {
-  const [isHydrated, setIsHydrated] = useState(useWeightReminder.persist.hasHydrated())
+  const [isHydrated, setIsHydrated] = useState(
+    useWeightReminder.persist.hasHydrated(),
+  )
 
-  useEffect(() => useWeightReminder.persist.onFinishHydration(() => setIsHydrated(true)), [])
+  useEffect(
+    () =>
+      useWeightReminder.persist.onFinishHydration(() => setIsHydrated(true)),
+    [],
+  )
 
   return isHydrated
 }

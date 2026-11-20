@@ -17,7 +17,10 @@ export const ErrorFallback = ({ error, retry }: ErrorBoundaryProps) => {
         backgroundColor: colors.surface.background,
       }}
     >
-      <ErrorState message={error.message || "Ocorreu um erro inesperado."} onRetry={retry} />
+      <ErrorState
+        message={error.message || "Ocorreu um erro inesperado."}
+        onRetry={retry}
+      />
     </View>
   )
 }

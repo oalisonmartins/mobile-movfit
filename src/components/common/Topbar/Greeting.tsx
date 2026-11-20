@@ -21,14 +21,29 @@ export const Greeting = ({ name, summary }: Props) => {
 
   return (
     <View style={styles.container}>
-      <Text variant="captionStrong" color={colors.topbar.date} numberOfLines={1}>
+      <Text
+        variant="captionStrong"
+        color={colors.topbar.date}
+        numberOfLines={1}
+      >
         {capitalize(formatAsShortDate(now))}
       </Text>
-      <Text variant="panelTitle" color={colors.topbar.greeting} numberOfLines={1} accessibilityRole="header">
-        {firstName ? `${getGreetingByHour(now)}, ${firstName}` : getGreetingByHour(now)}
+      <Text
+        variant="panelTitle"
+        color={colors.topbar.greeting}
+        numberOfLines={1}
+        accessibilityRole="header"
+      >
+        {firstName
+          ? `${getGreetingByHour(now)}, ${firstName}`
+          : getGreetingByHour(now)}
       </Text>
       {summary ? (
-        <Text variant="captionStrong" color={colors.topbar.summary} numberOfLines={1}>
+        <Text
+          variant="captionStrong"
+          color={colors.topbar.summary}
+          numberOfLines={1}
+        >
           {summary}
         </Text>
       ) : null}

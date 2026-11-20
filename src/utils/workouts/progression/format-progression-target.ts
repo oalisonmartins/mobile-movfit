@@ -8,10 +8,17 @@ interface FormatProgressionTargetInput {
   unitSystem: UnitSystem
 }
 
-export const formatProgressionTarget = ({ target, isBodyweight, unitSystem }: FormatProgressionTargetInput) => {
+export const formatProgressionTarget = ({
+  target,
+  isBodyweight,
+  unitSystem,
+}: FormatProgressionTargetInput) => {
   const reps = `${target.reps} reps`
 
-  if (target.weightInKg === null) return isBodyweight ? `Peso corporal × ${reps}` : `Carga a definir × ${reps}`
+  if (target.weightInKg === null)
+    return isBodyweight
+      ? `Peso corporal × ${reps}`
+      : `Carga a definir × ${reps}`
 
   const weight = formatLoad(target.weightInKg, unitSystem)
 

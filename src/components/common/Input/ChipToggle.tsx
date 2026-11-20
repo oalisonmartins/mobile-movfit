@@ -16,7 +16,14 @@ type Props = {
   mode?: "toggle" | "radio"
 }
 
-export const ChipToggle = ({ label, selected, onPress, disabled = false, accentColor, mode = "toggle" }: Props) => {
+export const ChipToggle = ({
+  label,
+  selected,
+  onPress,
+  disabled = false,
+  accentColor,
+  mode = "toggle",
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -42,14 +49,20 @@ export const ChipToggle = ({ label, selected, onPress, disabled = false, accentC
     return toggle.background
   }
 
-  const textColor = disabled ? colors.disabled.text : selected && !hasAccent ? toggle.selectedText : toggle.text
+  const textColor = disabled
+    ? colors.disabled.text
+    : selected && !hasAccent
+      ? toggle.selectedText
+      : toggle.text
 
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole={isRadio ? "radio" : "checkbox"}
-      accessibilityState={isRadio ? { selected, disabled } : { checked: selected, disabled }}
+      accessibilityState={
+        isRadio ? { selected, disabled } : { checked: selected, disabled }
+      }
       style={({ pressed }) => [
         styles.container,
         {
@@ -64,7 +77,13 @@ export const ChipToggle = ({ label, selected, onPress, disabled = false, accentC
       ) : hasIcon ? (
         <Icon
           size={sizes.icon.xs}
-          color={disabled ? colors.disabled.icon : selected ? toggle.selectedText : toggle.icon}
+          color={
+            disabled
+              ? colors.disabled.icon
+              : selected
+                ? toggle.selectedText
+                : toggle.icon
+          }
           strokeWidth={3}
         />
       ) : null}

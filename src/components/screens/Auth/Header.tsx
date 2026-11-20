@@ -23,7 +23,11 @@ export const Header = ({ title, subtitle }: Props) => {
       <View style={styles.navigation}>
         <View>
           {canGoBack ? (
-            <IconButton icon={ChevronLeft} onPress={() => navigation.goBack()} accessibilityLabel="Voltar" />
+            <IconButton
+              icon={ChevronLeft}
+              onPress={() => navigation.goBack()}
+              accessibilityLabel="Voltar"
+            />
           ) : null}
         </View>
         <Tiles variant="compact" />

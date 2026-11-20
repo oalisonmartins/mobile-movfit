@@ -40,17 +40,29 @@ export const Entries = () => {
                 },
               ]}
             >
-              {isSortable ? <SortableList.Handle accessibilityLabel={`Reordenar ${entry.food.name}`} /> : null}
+              {isSortable ? (
+                <SortableList.Handle
+                  accessibilityLabel={`Reordenar ${entry.food.name}`}
+                />
+              ) : null}
               <View style={styles.text}>
-                <Text variant="bodyStrong" color={mealColors.item} numberOfLines={1}>
+                <Text
+                  variant="bodyStrong"
+                  color={mealColors.item}
+                  numberOfLines={1}
+                >
                   {entry.food.name}
                 </Text>
                 <Text variant="caption" color={mealColors.itemMeta}>
-                  {formatFoodAmount(entry.amountConsumed, unitSystem)} · P {formatGrams(entry.macros.proteinsInGrams)} ·
-                  C {formatGrams(entry.macros.carbohydratesInGrams)} · G {formatGrams(entry.macros.fatsInGrams)}
+                  {formatFoodAmount(entry.amountConsumed, unitSystem)} · P{" "}
+                  {formatGrams(entry.macros.proteinsInGrams)} · C{" "}
+                  {formatGrams(entry.macros.carbohydratesInGrams)} · G{" "}
+                  {formatGrams(entry.macros.fatsInGrams)}
                 </Text>
               </View>
-              <Text variant="label">{formatNumber(entry.macros.calories)} kcal</Text>
+              <Text variant="label">
+                {formatNumber(entry.macros.calories)} kcal
+              </Text>
             </View>
           </SortableList.Item>
         ))}
@@ -60,9 +72,14 @@ export const Entries = () => {
         <Text
           variant="captionStrong"
           tone="secondary"
-          style={{ paddingTop: spacing[2], borderTopWidth: 1, borderTopColor: mealColors.divider }}
+          style={{
+            paddingTop: spacing[2],
+            borderTopWidth: 1,
+            borderTopColor: mealColors.divider,
+          }}
         >
-          Total · P {formatGrams(totals.proteinsInGrams)} · C {formatGrams(totals.carbohydratesInGrams)} · G{" "}
+          Total · P {formatGrams(totals.proteinsInGrams)} · C{" "}
+          {formatGrams(totals.carbohydratesInGrams)} · G{" "}
           {formatGrams(totals.fatsInGrams)}
         </Text>
       ) : null}

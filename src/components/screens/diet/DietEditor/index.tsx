@@ -23,7 +23,13 @@ export const DietEditor = ({
   onSubmit,
 }: Props) => {
   const styles = useDietEditorStyles()
-  const editor = useDietEditor({ initialName, initialMeals, initialTypeIds, initialStep, onSubmit })
+  const editor = useDietEditor({
+    initialName,
+    initialMeals,
+    initialTypeIds,
+    initialStep,
+    onSubmit,
+  })
   const isTypesStep = editor.step === "types"
 
   return (
@@ -42,7 +48,11 @@ export const DietEditor = ({
           onCreate={() => editor.setIsCreatingMealType(true)}
         />
       ) : (
-        <BuilderStep editor={editor} mealsPerDay={mealsPerDay} notice={notice} />
+        <BuilderStep
+          editor={editor}
+          mealsPerDay={mealsPerDay}
+          notice={notice}
+        />
       )}
 
       <StickyFooter>
@@ -53,14 +63,26 @@ export const DietEditor = ({
                 ? `Continuar com ${editor.selectedTypeIds.length}`
                 : "Selecione ao menos uma"
             }
-            disabled={!editor.selectedTypeIds.length && !editor.meals.some(meal => meal.typeId === undefined)}
+            disabled={
+              !editor.selectedTypeIds.length &&
+              !editor.meals.some(meal => meal.typeId === undefined)
+            }
             onPress={editor.continueToBuilder}
             style={styles.grow}
           />
         ) : (
           <>
-            <Button label="Refeições" variant="outline" onPress={() => editor.setStep("types")} />
-            <Button label={submitLabel} onPress={editor.submit} loading={isSubmitting} style={styles.grow} />
+            <Button
+              label="Refeições"
+              variant="outline"
+              onPress={() => editor.setStep("types")}
+            />
+            <Button
+              label={submitLabel}
+              onPress={editor.submit}
+              loading={isSubmitting}
+              style={styles.grow}
+            />
           </>
         )}
       </StickyFooter>
@@ -75,7 +97,11 @@ export const DietEditor = ({
       <FoodSheet
         visible={editor.foodPickerTarget !== null}
         onClose={() => editor.setFoodPickerTarget(null)}
-        confirmLabel={editor.foodPickerTarget?.recipeKey ? "Adicionar à receita" : "Adicionar à refeição"}
+        confirmLabel={
+          editor.foodPickerTarget?.recipeKey
+            ? "Adicionar à receita"
+            : "Adicionar à refeição"
+        }
         onConfirm={editor.addFoodToTarget}
       />
     </View>

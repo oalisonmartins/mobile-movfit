@@ -31,7 +31,10 @@ export const SegmentedTabs = <T extends string>({
       accessibilityRole="tablist"
       style={[
         styles.container,
-        { backgroundColor: segmented.background, alignSelf: fullWidth ? "stretch" : "flex-start" },
+        {
+          backgroundColor: segmented.background,
+          alignSelf: fullWidth ? "stretch" : "flex-start",
+        },
       ]}
     >
       {options.map(option => {
@@ -48,12 +51,17 @@ export const SegmentedTabs = <T extends string>({
               {
                 flex: fullWidth ? 1 : undefined,
                 height: HEIGHTS[size],
-                backgroundColor: selected ? segmented.activeBackground : "transparent",
+                backgroundColor: selected
+                  ? segmented.activeBackground
+                  : "transparent",
               },
               selected && shadows.card,
             ]}
           >
-            <Text variant="label" color={selected ? segmented.activeText : segmented.item}>
+            <Text
+              variant="label"
+              color={selected ? segmented.activeText : segmented.item}
+            >
               {option.label}
             </Text>
           </Pressable>

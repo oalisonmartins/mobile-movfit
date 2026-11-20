@@ -32,7 +32,9 @@ export interface DietSummary {
 
 export type SerializedDiet = Omit<Diet, "createdAt"> & { createdAt: string }
 
-export type SerializedDietSummary = Omit<DietSummary, "createdAt"> & { createdAt: string }
+export type SerializedDietSummary = Omit<DietSummary, "createdAt"> & {
+  createdAt: string
+}
 
 export type DietPreference = {
   id: string
@@ -93,4 +95,5 @@ export interface CreateDietPreferenceInput {
   allergies?: string[]
 }
 
-export interface UpdateDietPreferenceInput extends Partial<CreateDietPreferenceInput> {}
+export interface UpdateDietPreferenceInput
+  extends Partial<CreateDietPreferenceInput> {}

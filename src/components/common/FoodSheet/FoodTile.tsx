@@ -21,7 +21,13 @@ type Props = {
   onQuickAdd: () => void
 }
 
-export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQuickAdd }: Props) => {
+export const FoodTile = ({
+  food,
+  grams,
+  isQuickAddDisabled = false,
+  onPress,
+  onQuickAdd,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -30,7 +36,9 @@ export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQ
   const macros = scaleMacros(food, grams)
   const { unitSystem } = useUnitSystem()
   const amountLabel = formatFoodAmount(fromGrams(grams, unitSystem), unitSystem)
-  const origin = [food.brand, FOOD_SOURCE_LABELS[food.source]].filter(Boolean).join(" · ")
+  const origin = [food.brand, FOOD_SOURCE_LABELS[food.source]]
+    .filter(Boolean)
+    .join(" · ")
 
   return (
     <Pressable
@@ -58,8 +66,14 @@ export const FoodTile = ({ food, grams, isQuickAddDisabled = false, onPress, onQ
         <Text variant="caption" tone="muted" numberOfLines={1}>
           {origin}
         </Text>
-        <View style={[styles.row, { gap: spacing[2.5], marginTop: spacing[0.5] }]}>
-          <MacroDot label="P" value={macros.proteins} color={macroColors.protein} />
+        <View
+          style={[styles.row, { gap: spacing[2.5], marginTop: spacing[0.5] }]}
+        >
+          <MacroDot
+            label="P"
+            value={macros.proteins}
+            color={macroColors.protein}
+          />
           <MacroDot label="C" value={macros.carbs} color={macroColors.carbs} />
           <MacroDot label="Fib" value={macros.fibers} color={macroColors.fat} />
         </View>

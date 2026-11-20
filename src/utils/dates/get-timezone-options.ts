@@ -3,7 +3,8 @@ import { COMMON_TIMEZONES } from "@/constants/timezones"
 import { getDeviceTimezone } from "./get-device-timezone"
 
 const getSupportedTimezones = () => {
-  const supportedTimezones = "supportedValuesOf" in Intl ? Intl.supportedValuesOf("timeZone") : []
+  const supportedTimezones =
+    "supportedValuesOf" in Intl ? Intl.supportedValuesOf("timeZone") : []
 
   return supportedTimezones.length ? supportedTimezones : COMMON_TIMEZONES
 }

@@ -39,7 +39,10 @@ export const NewDietScreen = () => {
           {preference.isPending ? (
             <ScreenSkeleton />
           ) : (
-            <ErrorState message={preference.error.message} onRetry={() => preference.refetch()} />
+            <ErrorState
+              message={preference.error.message}
+              onRetry={() => preference.refetch()}
+            />
           )}
         </View>
       </View>
@@ -51,7 +54,10 @@ export const NewDietScreen = () => {
       title={SCREEN_TITLE}
       initialName=""
       initialMeals={[]}
-      initialTypeIds={getSuggestedMealTypeIds({ mealsPerDay: preference.data.mealsPerDay, options: mealTypeOptions })}
+      initialTypeIds={getSuggestedMealTypeIds({
+        mealsPerDay: preference.data.mealsPerDay,
+        options: mealTypeOptions,
+      })}
       initialStep="types"
       mealsPerDay={preference.data.mealsPerDay}
       submitLabel="Salvar dieta"

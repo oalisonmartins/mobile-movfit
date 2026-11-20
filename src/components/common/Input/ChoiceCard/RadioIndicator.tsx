@@ -14,8 +14,15 @@ export const RadioIndicator = ({ selected }: Props) => {
   } = useUnistyles()
 
   return (
-    <View style={[styles.radio, { borderColor: selected ? choice.selectedBorder : choice.border }]}>
-      {selected ? <View style={[styles.radioDot, { backgroundColor: choice.radioDot }]} /> : null}
+    <View
+      style={[
+        styles.radio,
+        { borderColor: selected ? choice.selectedBorder : choice.border },
+      ]}
+    >
+      {selected ? (
+        <View style={[styles.radioDot, { backgroundColor: choice.radioDot }]} />
+      ) : null}
     </View>
   )
 }

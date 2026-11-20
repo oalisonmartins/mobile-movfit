@@ -1,5 +1,11 @@
 import type { Href } from "expo-router"
-import { Crown, GlassWater, type LucideIcon, Settings, SlidersHorizontal } from "lucide-react-native"
+import {
+  Crown,
+  GlassWater,
+  type LucideIcon,
+  Settings,
+  SlidersHorizontal,
+} from "lucide-react-native"
 
 export type MoreItemKey = "hydration" | "preferences" | "plans" | "settings"
 
@@ -12,7 +18,13 @@ export interface MoreItem {
 }
 
 export const MORE_ITEMS: MoreItem[] = [
-  { key: "hydration", label: "Hidratação", icon: GlassWater, href: "/hydration", routeName: "hydration" },
+  {
+    key: "hydration",
+    label: "Hidratação",
+    icon: GlassWater,
+    href: "/hydration",
+    routeName: "hydration",
+  },
   {
     key: "preferences",
     label: "Preferências",
@@ -20,6 +32,18 @@ export const MORE_ITEMS: MoreItem[] = [
     href: "/preferences",
     routeName: "preferences",
   },
-  { key: "plans", label: "Assinatura", icon: Crown, href: "/subscription", routeName: "subscription" },
-  { key: "settings", label: "Configurações", icon: Settings, href: "/settings", routeName: "settings" },
+  {
+    key: "plans",
+    label: "Assinatura",
+    icon: Crown,
+    href: "/subscription",
+    routeName: "subscription",
+  },
+  {
+    key: "settings",
+    label: "Configurações",
+    icon: Settings,
+    href: "/settings",
+    routeName: "settings",
+  },
 ]

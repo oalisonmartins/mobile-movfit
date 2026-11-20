@@ -4,10 +4,16 @@ interface GetTargetIndexInput {
   translation: number
 }
 
-export const getTargetIndex = ({ heights, activeIndex, translation }: GetTargetIndexInput) => {
+export const getTargetIndex = ({
+  heights,
+  activeIndex,
+  translation,
+}: GetTargetIndexInput) => {
   "worklet"
 
-  const activeTop = heights.slice(0, activeIndex).reduce((total, height) => total + height, 0)
+  const activeTop = heights
+    .slice(0, activeIndex)
+    .reduce((total, height) => total + height, 0)
   const activeCenter = activeTop + translation + (heights[activeIndex] ?? 0) / 2
 
   let accumulated = 0

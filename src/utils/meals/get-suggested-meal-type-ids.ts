@@ -6,8 +6,13 @@ interface GetSuggestedMealTypeIdsInput {
   options: MealTypeOption[]
 }
 
-export const getSuggestedMealTypeIds = ({ mealsPerDay, options }: GetSuggestedMealTypeIdsInput) => {
+export const getSuggestedMealTypeIds = ({
+  mealsPerDay,
+  options,
+}: GetSuggestedMealTypeIdsInput) => {
   const suggestedNames = getDefaultMeals(mealsPerDay).map(meal => meal.name)
 
-  return options.filter(option => suggestedNames.includes(option.name)).map(option => option.id)
+  return options
+    .filter(option => suggestedNames.includes(option.name))
+    .map(option => option.id)
 }

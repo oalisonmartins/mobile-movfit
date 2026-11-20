@@ -1,6 +1,13 @@
 import { X } from "lucide-react-native"
 import { type ReactNode, useEffect, useRef, useState } from "react"
-import { Animated, Easing, Modal, Pressable, useWindowDimensions, View } from "react-native"
+import {
+  Animated,
+  Easing,
+  Modal,
+  Pressable,
+  useWindowDimensions,
+  View,
+} from "react-native"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
@@ -61,7 +68,13 @@ export const BottomSheet = ({
   const s = colors.sheet
 
   return (
-    <Modal transparent visible={mounted} onRequestClose={onClose} statusBarTranslucent animationType="none">
+    <Modal
+      transparent
+      visible={mounted}
+      onRequestClose={onClose}
+      statusBarTranslucent
+      animationType="none"
+    >
       <GestureHandlerRootView style={{ flex: 1 }}>
         <Animated.View
           style={{
@@ -70,7 +83,12 @@ export const BottomSheet = ({
             opacity: y.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
           }}
         >
-          <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityRole="button" accessibilityLabel="Fechar" />
+          <Pressable
+            style={{ flex: 1 }}
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel="Fechar"
+          />
         </Animated.View>
         <View
           style={{
@@ -95,7 +113,14 @@ export const BottomSheet = ({
                 paddingTop: spacing[2.5],
                 paddingHorizontal: sizes.sheet.paddingX,
                 paddingBottom: Math.max(insets.bottom, spacing[4]) + spacing[3],
-                transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [0, height] }) }],
+                transform: [
+                  {
+                    translateY: y.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [0, height],
+                    }),
+                  },
+                ],
               },
               shadows.cardHover,
             ]}
@@ -112,14 +137,27 @@ export const BottomSheet = ({
             />
             {title ? (
               <View
-                style={{ flexDirection: "row", alignItems: "flex-start", gap: spacing[3], marginBottom: spacing[3.5] }}
+                style={{
+                  flexDirection: "row",
+                  alignItems: "flex-start",
+                  gap: spacing[3],
+                  marginBottom: spacing[3.5],
+                }}
               >
                 <View style={{ flex: 1 }}>
-                  <Text variant="sectionTitle" color={s.title} accessibilityRole="header">
+                  <Text
+                    variant="sectionTitle"
+                    color={s.title}
+                    accessibilityRole="header"
+                  >
                     {title}
                   </Text>
                   {description ? (
-                    <Text variant="sm" color={s.description} style={{ marginTop: spacing[1] }}>
+                    <Text
+                      variant="sm"
+                      color={s.description}
+                      style={{ marginTop: spacing[1] }}
+                    >
                       {description}
                     </Text>
                   ) : null}
@@ -148,7 +186,9 @@ export const BottomSheet = ({
                 {children}
               </KeyboardAwareScrollView>
             ) : (
-              <View style={{ gap: spacing[3.5], flexShrink: 1 }}>{children}</View>
+              <View style={{ gap: spacing[3.5], flexShrink: 1 }}>
+                {children}
+              </View>
             )}
           </Animated.View>
         </View>

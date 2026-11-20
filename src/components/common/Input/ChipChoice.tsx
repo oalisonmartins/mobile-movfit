@@ -9,7 +9,11 @@ type Props<T extends string> = {
   onChange: (value: T) => void
 }
 
-export const ChipChoice = <T extends string>({ options, value, onChange }: Props<T>) => {
+export const ChipChoice = <T extends string>({
+  options,
+  value,
+  onChange,
+}: Props<T>) => {
   return (
     <View accessibilityRole="radiogroup" style={styles.container}>
       {options.map(option => (

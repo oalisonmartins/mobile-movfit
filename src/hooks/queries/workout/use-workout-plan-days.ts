@@ -17,7 +17,9 @@ export const useWorkoutPlanDays = (workoutPlanId: string) => {
       try {
         const {
           data: { workoutDays },
-        } = await protectedApi.get<ApiResponse>(`/workouts/plans/me/${workoutPlanId}/days`)
+        } = await protectedApi.get<ApiResponse>(
+          `/workouts/plans/me/${workoutPlanId}/days`,
+        )
 
         return workoutDays
       } catch (error) {

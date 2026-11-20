@@ -8,7 +8,9 @@ export const describeWorkoutDay = (workoutDay: WorkoutDay | undefined) => {
   }
 
   const exercises = pluralExercises(workoutDay.exercises.length)
-  const duration = formatDurationFromSeconds(workoutDay.estimatedDurationInSeconds)
+  const duration = formatDurationFromSeconds(
+    workoutDay.estimatedDurationInSeconds,
+  )
 
   return `${exercises} · ${duration}`
 }

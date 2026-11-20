@@ -8,7 +8,12 @@ import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
-import { SET_ROW_CHECK_SIZE, SET_ROW_HANDLE_WIDTH, SET_ROW_LABEL_WIDTH, SetRow } from "./SetRow"
+import {
+  SET_ROW_CHECK_SIZE,
+  SET_ROW_HANDLE_WIDTH,
+  SET_ROW_LABEL_WIDTH,
+  SetRow,
+} from "./SetRow"
 
 export const SetTable = () => {
   const {
@@ -25,16 +30,31 @@ export const SetTable = () => {
     <View style={{ gap: spacing[2] }}>
       <View
         importantForAccessibility="no-hide-descendants"
-        style={[styles.header, { gap: spacing[1.5], paddingRight: spacing[1.5] }]}
+        style={[
+          styles.header,
+          { gap: spacing[1.5], paddingRight: spacing[1.5] },
+        ]}
       >
         <View style={{ width: SET_ROW_HANDLE_WIDTH }} />
-        <Text variant="micro" tone="muted" style={[styles.centered, { width: SET_ROW_LABEL_WIDTH }]}>
+        <Text
+          variant="micro"
+          tone="muted"
+          style={[styles.centered, { width: SET_ROW_LABEL_WIDTH }]}
+        >
           Série
         </Text>
-        <Text variant="micro" tone="muted" style={[styles.centered, styles.flex]}>
+        <Text
+          variant="micro"
+          tone="muted"
+          style={[styles.centered, styles.flex]}
+        >
           {exercise.isBodyweight ? `+${units.weight}` : units.weight}
         </Text>
-        <Text variant="micro" tone="muted" style={[styles.centered, styles.flex]}>
+        <Text
+          variant="micro"
+          tone="muted"
+          style={[styles.centered, styles.flex]}
+        >
           Reps
         </Text>
         <View style={[styles.centered, { width: SET_ROW_CHECK_SIZE }]}>
@@ -42,15 +62,24 @@ export const SetTable = () => {
         </View>
       </View>
 
-      <SortableList.Root onReorder={(from, to) => moveSet({ exerciseIndex, from, to })}>
+      <SortableList.Root
+        onReorder={(from, to) => moveSet({ exerciseIndex, from, to })}
+      >
         {exercise.sets.map((workoutSet, setIndex) => (
           <SortableList.Item key={workoutSet.id} index={setIndex}>
-            <SetRow workoutSet={workoutSet} setIndex={setIndex} label={labels[setIndex] ?? ""} />
+            <SetRow
+              workoutSet={workoutSet}
+              setIndex={setIndex}
+              label={labels[setIndex] ?? ""}
+            />
           </SortableList.Item>
         ))}
       </SortableList.Root>
 
-      <AddButton label="Adicionar série" onPress={() => addSet(exerciseIndex)} />
+      <AddButton
+        label="Adicionar série"
+        onPress={() => addSet(exerciseIndex)}
+      />
     </View>
   )
 }

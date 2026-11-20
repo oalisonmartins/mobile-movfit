@@ -35,8 +35,13 @@ export const Summary = ({ loggedMealsCount, mealsCount }: Props) => {
   const consumed = calories?.consumed ?? 0
   const remaining = target - consumed
   const isOver = remaining < 0
-  const isOnTarget = !isOver && target > 0 && consumed >= target * MEAL_ON_TARGET_RATIO
-  const ringColor = isOver ? budget.over : isOnTarget ? budget.onTarget : budget.ring
+  const isOnTarget =
+    !isOver && target > 0 && consumed >= target * MEAL_ON_TARGET_RATIO
+  const ringColor = isOver
+    ? budget.over
+    : isOnTarget
+      ? budget.onTarget
+      : budget.ring
   const remainingLabel = isOver ? "kcal acima" : "kcal restantes"
 
   return (
@@ -45,8 +50,14 @@ export const Summary = ({ loggedMealsCount, mealsCount }: Props) => {
       accessibilityLabel={`${formatNumber(Math.abs(remaining))} ${remainingLabel}. Meta de ${formatNumber(target)}, consumidas ${formatNumber(consumed)}. ${loggedMealsCount} de ${mealsCount} refeições registradas`}
       style={[styles.container, { gap: spacing[5] }]}
     >
-      <RingChart progress={target > 0 ? consumed / target : 0} color={ringColor}>
-        <Text variant="value" color={isOver ? colors.palette.warningInk : budget.value}>
+      <RingChart
+        progress={target > 0 ? consumed / target : 0}
+        color={ringColor}
+      >
+        <Text
+          variant="value"
+          color={isOver ? colors.palette.warningInk : budget.value}
+        >
           {formatNumber(Math.abs(remaining))}
         </Text>
         <Text variant="caption" color={budget.label}>
@@ -55,9 +66,16 @@ export const Summary = ({ loggedMealsCount, mealsCount }: Props) => {
       </RingChart>
 
       <View style={[styles.stats, { gap: spacing[2] }]}>
-        <Stat isFirst label="Meta do dia" value={`${formatNumber(target)} kcal`} />
+        <Stat
+          isFirst
+          label="Meta do dia"
+          value={`${formatNumber(target)} kcal`}
+        />
         <Stat label="Consumido" value={`${formatNumber(consumed)} kcal`} />
-        <Stat label="Refeições" value={`${loggedMealsCount} de ${mealsCount}`} />
+        <Stat
+          label="Refeições"
+          value={`${loggedMealsCount} de ${mealsCount}`}
+        />
       </View>
     </View>
   )

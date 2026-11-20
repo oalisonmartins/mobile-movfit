@@ -26,7 +26,8 @@ export const ListRow = ({
     theme: { colors, spacing, sizes },
   } = useUnistyles()
 
-  const labelColor = tone === "danger" ? colors.text.danger : colors.text.primary
+  const labelColor =
+    tone === "danger" ? colors.text.danger : colors.text.primary
   const iconColor = tone === "danger" ? colors.text.danger : colors.text.muted
 
   return (
@@ -52,11 +53,18 @@ export const ListRow = ({
         {label}
       </Text>
       {value ? (
-        <Text variant="sm" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
+        <Text
+          variant="sm"
+          tone="muted"
+          numberOfLines={1}
+          style={{ flexShrink: 1 }}
+        >
           {value}
         </Text>
       ) : null}
-      {tone === "danger" ? null : <ChevronRight size={sizes.icon.sm} color={colors.text.muted} />}
+      {tone === "danger" ? null : (
+        <ChevronRight size={sizes.icon.sm} color={colors.text.muted} />
+      )}
     </Pressable>
   )
 }

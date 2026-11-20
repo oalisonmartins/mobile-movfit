@@ -21,7 +21,8 @@ export const Line = ({ values, color, strokeWidth = 2.5 }: Props) => {
   const { layout, revealProgress } = useChart()
 
   const points = toPlotPoints(values, layout)
-  const dashLength = getPolylineLength(points) * CURVE_LENGTH_SLACK + strokeWidth
+  const dashLength =
+    getPolylineLength(points) * CURVE_LENGTH_SLACK + strokeWidth
 
   const animatedProps = useAnimatedProps(() => ({
     strokeDashoffset: dashLength * (1 - revealProgress.get()),

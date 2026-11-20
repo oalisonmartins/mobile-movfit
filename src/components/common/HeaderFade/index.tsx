@@ -13,7 +13,11 @@ export const HeaderFade = () => {
   return (
     <LinearGradient
       pointerEvents="none"
-      colors={[withAlpha(fadeColor, fade.start), withAlpha(fadeColor, fade.middle), withAlpha(fadeColor, 0)]}
+      colors={[
+        withAlpha(fadeColor, fade.start),
+        withAlpha(fadeColor, fade.middle),
+        withAlpha(fadeColor, 0),
+      ]}
       locations={[0, 0.45, 1]}
       style={[styles.container, { height: sizes.topbar.fadeHeight }]}
     />

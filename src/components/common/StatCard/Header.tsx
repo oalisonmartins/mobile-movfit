@@ -17,11 +17,18 @@ export const Header = ({ label }: Props) => {
 
   return (
     <View style={styles.header}>
-      <Text variant="captionStrong" color={colors.statCard.label} numberOfLines={1} style={styles.label}>
+      <Text
+        variant="captionStrong"
+        color={colors.statCard.label}
+        numberOfLines={1}
+        style={styles.label}
+      >
         {label}
       </Text>
 
-      {isPressable && <ChevronRight size={sizes.icon.sm} color={colors.statCard.label} />}
+      {isPressable && (
+        <ChevronRight size={sizes.icon.sm} color={colors.statCard.label} />
+      )}
     </View>
   )
 }

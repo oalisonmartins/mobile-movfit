@@ -1,4 +1,8 @@
-import { MEAL_CURRENT_WINDOW_IN_SECONDS, MEAL_ON_TARGET_RATIO, type MealStatus } from "@/constants/meal-status"
+import {
+  MEAL_CURRENT_WINDOW_IN_SECONDS,
+  MEAL_ON_TARGET_RATIO,
+  type MealStatus,
+} from "@/constants/meal-status"
 import type { DietMeal } from "@/types/diet"
 import type { NutritionEntry } from "@/types/nutrition-entry"
 
@@ -9,19 +13,35 @@ interface GetMealStatusesInput {
   nowInSeconds: number
 }
 
-const getLoggedStatus = (meal: DietMeal, entries: NutritionEntry[]): MealStatus | null => {
+const getLoggedStatus = (
+  meal: DietMeal,
+  entries: NutritionEntry[],
+): MealStatus | null => {
   const mealEntries = entries.filter(entry => entry.mealId === meal.id)
 
   if (mealEntries.length === 0) return null
 
-  const plannedCalories = meal.foods.reduce((total, food) => total + food.calories, 0)
-  const loggedCalories = mealEntries.reduce((total, entry) => total + entry.macros.calories, 0)
-  const isOnTarget = plannedCalories === 0 || loggedCalories >= plannedCalories * MEAL_ON_TARGET_RATIO
+  const plannedCalories = meal.foods.reduce(
+    (total, food) => total + food.calories,
+    0,
+  )
+  const loggedCalories = mealEntries.reduce(
+    (total, entry) => total + entry.macros.calories,
+    0,
+  )
+  const isOnTarget =
+    plannedCalories === 0 ||
+    loggedCalories >= plannedCalories * MEAL_ON_TARGET_RATIO
 
   return isOnTarget ? "done" : "partial"
 }
 
-export const getMealStatuses = ({ meals, entries, isToday, nowInSeconds }: GetMealStatusesInput) => {
+export const getMealStatuses = ({
+  meals,
+  entries,
+  isToday,
+  nowInSeconds,
+}: GetMealStatusesInput) => {
   const statuses = new Map<string, MealStatus>()
   let hasNext = false
 

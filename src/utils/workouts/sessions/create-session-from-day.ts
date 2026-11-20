@@ -35,7 +35,9 @@ export const createSessionFromDay = ({
     .map(exercise => ({
       workoutExerciseId: exercise.id,
       name: exercise.name,
-      isBodyweight: exercise.isBodyweight || findCatalogExercise(exercise.name)?.isBodyweight === true,
+      isBodyweight:
+        exercise.isBodyweight ||
+        findCatalogExercise(exercise.name)?.isBodyweight === true,
       restTimeInSeconds: exercise.restTimeInSeconds,
       progression: toProgressionRule({
         ...exercise,

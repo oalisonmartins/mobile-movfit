@@ -15,7 +15,8 @@ const PRESS_EVENT_TYPES = [EventType.PRESS, EventType.ACTION_PRESS]
 
 const openNotificationRoute = async (event: Event) => {
   if (await handleRestTimerEvent(event)) {
-    if (shouldOpenSessionAfterRestTimerEvent(event)) router.navigate("/workout/execute")
+    if (shouldOpenSessionAfterRestTimerEvent(event))
+      router.navigate("/workout/execute")
 
     return
   }
@@ -32,7 +33,10 @@ const openInitialNotification = async () => {
 
   if (!initialNotification) return
 
-  await openNotificationRoute({ type: EventType.PRESS, detail: initialNotification })
+  await openNotificationRoute({
+    type: EventType.PRESS,
+    detail: initialNotification,
+  })
 }
 
 const showNotificationsError = () => {
@@ -60,17 +64,22 @@ export const useNotificationEvents = () => {
 
     initializeNotifications()
 
-    const appStateSubscription = AppState.addEventListener("change", appState => {
-      if (appState === "active") syncNotifications()
-    })
+    const appStateSubscription = AppState.addEventListener(
+      "change",
+      appState => {
+        if (appState === "active") syncNotifications()
+      },
+    )
 
-    const unsubscribeForegroundEvents = notifee.onForegroundEvent(async event => {
-      try {
-        await openNotificationRoute(event)
-      } catch {
-        showNotificationsError()
-      }
-    })
+    const unsubscribeForegroundEvents = notifee.onForegroundEvent(
+      async event => {
+        try {
+          await openNotificationRoute(event)
+        } catch {
+          showNotificationsError()
+        }
+      },
+    )
 
     return () => {
       appStateSubscription.remove()

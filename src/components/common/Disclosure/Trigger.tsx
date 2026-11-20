@@ -27,12 +27,20 @@ export const Trigger = ({ openLabel, closeLabel }: Props) => {
       accessibilityRole="button"
       accessibilityState={{ expanded: isOpen }}
       hitSlop={spacing[2]}
-      style={({ pressed }) => [styles.container, { gap: spacing[1], opacity: pressed ? 0.6 : 1 }]}
+      style={({ pressed }) => [
+        styles.container,
+        { gap: spacing[1], opacity: pressed ? 0.6 : 1 },
+      ]}
     >
       <Text variant="label" color={colors.text.link}>
         {isOpen ? closeLabel : openLabel}
       </Text>
-      <Animated.View style={[{ transform: [{ rotate: isOpen ? "180deg" : "0deg" }] }, ROTATE_TRANSITION]}>
+      <Animated.View
+        style={[
+          { transform: [{ rotate: isOpen ? "180deg" : "0deg" }] },
+          ROTATE_TRANSITION,
+        ]}
+      >
         <ChevronDown size={sizes.icon.sm} color={colors.text.link} />
       </Animated.View>
     </Pressable>

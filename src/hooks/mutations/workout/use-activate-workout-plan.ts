@@ -7,7 +7,9 @@ export const useActivateWorkoutPlan = () => {
   return useMutation({
     mutationFn: async (workoutPlanId: string) => {
       try {
-        await protectedApi.patch<void>(`/workouts/plans/me/${workoutPlanId}/activate`)
+        await protectedApi.patch<void>(
+          `/workouts/plans/me/${workoutPlanId}/activate`,
+        )
       } catch (error) {
         throw toApiError(error)
       }

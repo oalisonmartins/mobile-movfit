@@ -7,7 +7,9 @@ const DAYS_IN_WEEK = 7
 const MAX_RELATIVE_DAYS = 28
 
 export const formatDaysAgo = (date: Date | string) => {
-  const daysAgo = differenceInCalendarDays(new Date(), date, { in: tz(getTimezone()) })
+  const daysAgo = differenceInCalendarDays(new Date(), date, {
+    in: tz(getTimezone()),
+  })
 
   if (daysAgo <= 0) return "Hoje"
   if (daysAgo === 1) return "Ontem"

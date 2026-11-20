@@ -8,9 +8,17 @@ type Props = {
   errorMessage: string
 }
 
-export const DashboardErrorIndicator = ({ refetchFn, errorMessage, isRefetching }: Props) => {
+export const DashboardErrorIndicator = ({
+  refetchFn,
+  errorMessage,
+  isRefetching,
+}: Props) => {
   return (
-    <Screen header={<AppTopbar showGreeting />} onRefresh={refetchFn} refreshing={isRefetching}>
+    <Screen
+      header={<AppTopbar showGreeting />}
+      onRefresh={refetchFn}
+      refreshing={isRefetching}
+    >
       <ErrorState message={errorMessage} onRetry={refetchFn} />
     </Screen>
   )

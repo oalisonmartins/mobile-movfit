@@ -20,7 +20,11 @@ export const AddRecipeLink = ({ mealName, onPress }: Props) => {
       accessibilityLabel={`Criar receita em ${mealName}`}
       style={({ pressed }) => [
         styles.container,
-        { gap: spacing[1.5], minHeight: sizes.minTouch - 8, opacity: pressed ? 0.7 : 1 },
+        {
+          gap: spacing[1.5],
+          minHeight: sizes.minTouch - 8,
+          opacity: pressed ? 0.7 : 1,
+        },
       ]}
     >
       <CookingPot size={sizes.icon.sm} color={colors.meal.addText} />

@@ -20,13 +20,20 @@ const REPS_IN_RESERVE_OPTIONS = [
   { value: 3, label: "3" },
   { value: 4, label: "4+" },
 ]
-const NOTE_SUGGESTIONS = ["Pegada fechada", "Pegada aberta", "Com pausa", "Senti dor", "Técnica a melhorar"]
+const NOTE_SUGGESTIONS = [
+  "Pegada fechada",
+  "Pegada aberta",
+  "Com pausa",
+  "Senti dor",
+  "Técnica a melhorar",
+]
 
 export const SetDetailsSheet = () => {
   const {
     theme: { spacing },
   } = useUnistyles()
-  const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } = useWorkoutSession()
+  const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
+    useWorkoutSession()
   const { unitSystem } = useUnitSystem()
   const updateSet = useWorkoutSessionStore(state => state.updateSet)
   const removeSet = useWorkoutSessionStore(state => state.removeSet)
@@ -34,7 +41,9 @@ export const SetDetailsSheet = () => {
   const [notes, setNotes] = useState("")
 
   const isVisible = setEditor?.mode === "details"
-  const setIndex = exercise.sets.findIndex(workoutSet => workoutSet.id === setEditor?.setId)
+  const setIndex = exercise.sets.findIndex(
+    workoutSet => workoutSet.id === setEditor?.setId,
+  )
   const workoutSet = isVisible ? exercise.sets[setIndex] : undefined
   const label = getSetLabels(exercise.sets, setTypeOptions)[setIndex]
   const workoutSetId = workoutSet?.id
@@ -50,7 +59,11 @@ export const SetDetailsSheet = () => {
 
   const save = () => {
     if (workoutSet) {
-      updateSet({ exerciseIndex, setId: workoutSet.id, patch: { repsInReserve, notes: notes.trim() || null } })
+      updateSet({
+        exerciseIndex,
+        setId: workoutSet.id,
+        patch: { repsInReserve, notes: notes.trim() || null },
+      })
     }
 
     closeSetEditor()
@@ -65,12 +78,20 @@ export const SetDetailsSheet = () => {
   }
 
   const appendSuggestion = (suggestion: string) => {
-    setNotes(currentNotes => (currentNotes.trim() ? `${currentNotes.trim()}, ${suggestion.toLowerCase()}` : suggestion))
+    setNotes(currentNotes =>
+      currentNotes.trim()
+        ? `${currentNotes.trim()}, ${suggestion.toLowerCase()}`
+        : suggestion,
+    )
   }
 
   const performance =
     workoutSet && workoutSet.reps !== null
-      ? formatSetPerformance({ ...workoutSet, isBodyweight: exercise.isBodyweight, unitSystem })
+      ? formatSetPerformance({
+          ...workoutSet,
+          isBodyweight: exercise.isBodyweight,
+          unitSystem,
+        })
       : null
 
   return (
@@ -78,19 +99,28 @@ export const SetDetailsSheet = () => {
       visible={!!workoutSet}
       onClose={closeSetEditor}
       title={label ? `Série ${label}` : "Série"}
-      description={performance ? `${exercise.name} · ${performance}` : exercise.name}
+      description={
+        performance ? `${exercise.name} · ${performance}` : exercise.name
+      }
     >
       <Field
         label="Quantas repetições ainda caberiam?"
         hint="RIR: repetições na reserva. Nas séries válidas, o ideal costuma ficar entre 1 e 3"
       >
-        <View style={[styles.chips, { gap: spacing[1.5] }]} accessibilityRole="radiogroup">
+        <View
+          style={[styles.chips, { gap: spacing[1.5] }]}
+          accessibilityRole="radiogroup"
+        >
           {REPS_IN_RESERVE_OPTIONS.map(option => (
             <ChoiceChip
               key={option.value}
               label={option.label}
               isSelected={repsInReserve === option.value}
-              onPress={() => setRepsInReserve(repsInReserve === option.value ? null : option.value)}
+              onPress={() =>
+                setRepsInReserve(
+                  repsInReserve === option.value ? null : option.value,
+                )
+              }
             />
           ))}
         </View>
@@ -120,7 +150,13 @@ export const SetDetailsSheet = () => {
 
       <View style={{ gap: spacing[2] }}>
         <Button label="Salvar" onPress={save} fullWidth />
-        <Button label="Remover série" icon={Trash2} variant="ghost" onPress={remove} fullWidth />
+        <Button
+          label="Remover série"
+          icon={Trash2}
+          variant="ghost"
+          onPress={remove}
+          fullWidth
+        />
       </View>
     </BottomSheet>
   )

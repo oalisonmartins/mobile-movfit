@@ -27,6 +27,11 @@ export const SetTypeSheet = ({
     title={setLabel ? `Tipo da série ${setLabel}` : "Tipo da série"}
     description={exerciseName}
   >
-    <SetTypePicker isVisible={visible} selectedId={selectedId} onSelect={onSelect} onRemoveCustom={onRemoveCustom} />
+    <SetTypePicker
+      isVisible={visible}
+      selectedId={selectedId}
+      onSelect={onSelect}
+      onRemoveCustom={onRemoveCustom}
+    />
   </BottomSheet>
 )

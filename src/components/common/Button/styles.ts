@@ -8,22 +8,26 @@ export const styles = StyleSheet.create(theme => ({
         primary: {
           backgroundColor: theme.colors.button.primary.background,
           borderColor: theme.colors.button.primary.border,
-          borderWidth: theme.colors.button.primary.border === "transparent" ? 0 : 1,
+          borderWidth:
+            theme.colors.button.primary.border === "transparent" ? 0 : 1,
         },
         outline: {
           backgroundColor: theme.colors.button.outline.background,
           borderColor: theme.colors.button.outline.border,
-          borderWidth: theme.colors.button.outline.border === "transparent" ? 0 : 1,
+          borderWidth:
+            theme.colors.button.outline.border === "transparent" ? 0 : 1,
         },
         ghost: {
           backgroundColor: theme.colors.button.ghost.background,
           borderColor: theme.colors.button.ghost.border,
-          borderWidth: theme.colors.button.ghost.border === "transparent" ? 0 : 1,
+          borderWidth:
+            theme.colors.button.ghost.border === "transparent" ? 0 : 1,
         },
         destructive: {
           backgroundColor: theme.colors.button.destructive.background,
           borderColor: theme.colors.button.destructive.border,
-          borderWidth: theme.colors.button.destructive.border === "transparent" ? 0 : 1,
+          borderWidth:
+            theme.colors.button.destructive.border === "transparent" ? 0 : 1,
         },
       },
       size: {

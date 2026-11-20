@@ -12,7 +12,12 @@ export const Description = ({ children }: Props) => {
   } = useUnistyles()
 
   return (
-    <Text variant="caption" color={colors.statCard.sub} numberOfLines={2} style={styles.description}>
+    <Text
+      variant="caption"
+      color={colors.statCard.sub}
+      numberOfLines={2}
+      style={styles.description}
+    >
       {children}
     </Text>
   )
