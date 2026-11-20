@@ -8,37 +8,58 @@ type Props = {
   title: string
   subtitle?: string
   actions?: ReactNode
+  trailing?: ReactNode
 }
 
-export const PageHeader = ({ eyebrow, title, subtitle, actions }: Props) => {
+export const PageHeader = ({
+  eyebrow,
+  title,
+  subtitle,
+  actions,
+  trailing,
+}: Props) => {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
-  const h = colors.header
+  const headerColors = colors.header
+
   return (
     <View style={{ gap: spacing[3.5] }}>
-      <View>
-        {eyebrow ? (
-          <Text variant="eyebrow" color={h.eyebrow}>
-            {eyebrow}
-          </Text>
-        ) : null}
-        <Text
-          variant="pageTitle"
-          color={h.title}
-          accessibilityRole="header"
-          style={{ marginTop: eyebrow ? spacing[1] : 0 }}
-        >
-          {title}
-        </Text>
-        {subtitle ? (
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "flex-start",
+          gap: spacing[1],
+        }}
+      >
+        <View style={{ flex: 1 }}>
+          {eyebrow ? (
+            <Text variant="eyebrow" color={headerColors.eyebrow}>
+              {eyebrow}
+            </Text>
+          ) : null}
           <Text
-            variant="body"
-            color={h.subtitle}
-            style={{ marginTop: spacing[1.5] }}
+            variant="pageTitle"
+            color={headerColors.title}
+            accessibilityRole="header"
+            style={{ marginTop: eyebrow ? spacing[1] : 0 }}
           >
-            {subtitle}
+            {title}
           </Text>
+          {subtitle ? (
+            <Text
+              variant="body"
+              color={headerColors.subtitle}
+              style={{ marginTop: spacing[1.5] }}
+            >
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
+        {trailing ? (
+          <View style={{ flexDirection: "row", marginTop: -spacing[1.5] }}>
+            {trailing}
+          </View>
         ) : null}
       </View>
       {actions ? (

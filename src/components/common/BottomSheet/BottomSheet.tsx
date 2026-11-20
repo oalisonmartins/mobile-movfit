@@ -24,6 +24,7 @@ type Props = {
   children: ReactNode
   showClose?: boolean
   scroll?: boolean
+  onDismiss?: () => void
 }
 
 export const BottomSheet = ({
@@ -34,6 +35,7 @@ export const BottomSheet = ({
   children,
   showClose = true,
   scroll = true,
+  onDismiss,
 }: Props) => {
   const {
     theme: { colors, shadows, radii, sizes, spacing, motion },
@@ -43,6 +45,11 @@ export const BottomSheet = ({
   const { height } = useWindowDimensions()
   const [mounted, setMounted] = useState(visible)
   const y = useRef(new Animated.Value(1)).current
+  const onDismissRef = useRef(onDismiss)
+
+  useEffect(() => {
+    onDismissRef.current = onDismiss
+  }, [onDismiss])
 
   useEffect(() => {
     if (visible) {
@@ -59,7 +66,10 @@ export const BottomSheet = ({
         duration: reduceMotion ? 0 : motion.slow,
         easing: Easing.in(Easing.ease),
         useNativeDriver: true,
-      }).start(() => setMounted(false))
+      }).start(() => {
+        setMounted(false)
+        onDismissRef.current?.()
+      })
     }
   }, [visible, reduceMotion, y, motion])
 

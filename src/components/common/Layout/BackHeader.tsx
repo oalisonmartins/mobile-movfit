@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react-native"
+import { ChevronLeft, type LucideIcon } from "lucide-react-native"
 import { type ReactNode } from "react"
 import { View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
@@ -10,9 +10,17 @@ type Props = {
   title: string
   onBack: () => void
   right?: ReactNode
+  backIcon?: LucideIcon
+  backLabel?: string
 }
 
-export const BackHeader = ({ title, onBack, right }: Props) => {
+export const BackHeader = ({
+  title,
+  onBack,
+  right,
+  backIcon = ChevronLeft,
+  backLabel = "Voltar",
+}: Props) => {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
@@ -32,9 +40,9 @@ export const BackHeader = ({ title, onBack, right }: Props) => {
       }}
     >
       <IconButton
-        icon={ChevronLeft}
+        icon={backIcon}
         onPress={onBack}
-        accessibilityLabel="Voltar"
+        accessibilityLabel={backLabel}
         iconColor={colors.header.backButton.icon}
       />
       <Text

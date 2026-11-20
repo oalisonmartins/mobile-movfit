@@ -12,6 +12,7 @@ type Props = {
   size?: number
   tone?: "card" | "track" | "ghost"
   iconColor?: string
+  iconSize?: number
 }
 
 export const IconButton = ({
@@ -22,6 +23,7 @@ export const IconButton = ({
   size,
   tone = "card",
   iconColor,
+  iconSize,
 }: Props) => {
   const {
     theme: { colors, sizes },
@@ -44,7 +46,7 @@ export const IconButton = ({
       ]}
     >
       <Icon
-        size={sizes.icon.md}
+        size={iconSize ?? sizes.icon.md}
         color={iconColor ?? colors.topbar.iconButton.icon}
         strokeWidth={2}
       />

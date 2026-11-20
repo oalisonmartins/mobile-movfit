@@ -11,6 +11,7 @@ type Props = {
   title: string
   description?: string
   confirmLabel?: string
+  cancelLabel?: string
   destructive?: boolean
   loading?: boolean
   children?: ReactNode
@@ -23,6 +24,7 @@ export const ConfirmSheet = ({
   title,
   description,
   confirmLabel = "Confirmar",
+  cancelLabel = "Cancelar",
   destructive,
   loading,
   children,
@@ -48,7 +50,7 @@ export const ConfirmSheet = ({
           fullWidth
         />
         <Button
-          label="Cancelar"
+          label={cancelLabel}
           variant="outline"
           onPress={onClose}
           fullWidth
