@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Histórico de treinos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="T1-Treino.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Histórico</span>
+  </div>
+
+  <div style="padding: 4px 16px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="background: #1a1a26; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <button type="button" aria-label="Mês anterior" style="width: 36px; height: 36px; border-radius: 99px; border: none; background: #2c2c39; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#bfbfca" s="{{16}}" hint-size="16px,16px"></dc-import></button>
+        <span style="font-size: 15px; font-weight: 800;">Novembro · 2 treinos</span>
+        <button type="button" aria-label="Próximo mês" disabled style="width: 36px; height: 36px; border-radius: 99px; border: none; background: #2c2c39; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 0.4;"><dc-import name="Icon" n="chevR" c="#bfbfca" s="{{16}}" hint-size="16px,16px"></dc-import></button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center;">
+        <sc-for list="{{wd}}" as="w" hint-placeholder-count="7"><span style="font-size: 11px; font-weight: 700; color: #9f9ea9;">{{w}}</span></sc-for>
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35"><span style="{{c.style}}">{{c.n}}</span></sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Novembro</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{sessions}}" as="s" hint-placeholder-count="2">
+          <a href="T4-Concluido.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; border-top: {{s.border}}; text-decoration: none; color: inherit;">
+            <span style="width: 40px; display: flex; flex-direction: column; align-items: center;"><span style="font-size: 18px; font-weight: 800;">{{s.day}}</span><span style="font-size: 11px; color: #9f9ea9;">{{s.wd}}</span></span>
+            <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">{{s.name}}</span><span style="font-size: 12px; color: #9f9ea9;">{{s.meta}}</span></div>
+            <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var trained = { 1: true, 20: true }, cells = [];
+    for (var i = 0; i < 35; i++) {
+      var n = i - 5 + 1, valid = n >= 1 && n <= 30, t = trained[n], today = n === 20;
+      cells.push({ n: valid ? n : '', style: 'height: 36px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: ' + (t ? 800 : 600) + '; ' + (t ? 'background: #7240f5; color: #ffffff;' : today ? 'box-shadow: inset 0 0 0 1.5px #7240f5; color: #ada0ff;' : 'color: ' + (n > 20 ? '#41414c' : '#bfbfca') + ';') });
+    }
+    return {
+      wd: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+      cells: cells,
+      sessions: [
+        { day: '20', wd: 'sex', name: 'Posterior e glúteos', meta: '58 min · 14 séries · 1 recorde', border: 'none' },
+        { day: '1', wd: 'sáb', name: 'Glúteo', meta: '3 min · 2 séries', border: '1px solid #2c2c39' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

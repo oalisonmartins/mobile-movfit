@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino concluído</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 320px; background: radial-gradient(100% 100% at 50% 0%, rgba(110,208,140,0.14) 0%, rgba(18,17,30,0) 70%);"></div>
+  <div style="position: relative; display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 4px;">
+    <a href="T1-Treino.dc.html" aria-label="Fechar resumo" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    <a href="T5-Compartilhar.dc.html" aria-label="Compartilhar treino" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="share" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+  </div>
+
+  <div style="position: relative; padding: 0 16px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding-bottom: 4px;">
+      <span style="width: 64px; height: 64px; border-radius: 999px; background: #008542; box-shadow: 0 0 0 8px #122d1a; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="check" c="#ffffff" s="{{30}}" sw="{{3}}" hint-size="30px,30px"></dc-import></span>
+      <span style="font-size: 13px; font-weight: 800; color: #6ed08c; margin-top: 6px;">Treino E concluído</span>
+      <span style="font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.6px;">Posterior e glúteos</span>
+      <span style="font-size: 13px; color: #9f9ea9;">Sexta, 20 de novembro · 1 dia de sequência</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #1a1a26; border-radius: 22px; padding: 14px 6px;">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; border-left: {{s.border}};">
+          <span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums;">{{s.value}}</span>
+          <span style="font-size: 11px; color: #9f9ea9;">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; justify-content: space-between;"><span style="font-size: 15px; font-weight: 800;">Metas da semana</span><span style="font-size: 12px; font-weight: 800; color: #b3e6bf;">+1 meta batida</span></div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 78px; font-size: 13px; font-weight: 600; color: #bfbfca;">{{r.name}}</span>
+          <div style="flex: 1; display: flex; gap: 2px;"><sc-for list="{{r.pips}}" as="p" hint-placeholder-count="20"><span style="{{p.style}}"></span></sc-for></div>
+          <span style="width: 44px; text-align: right; font-size: 13px; font-weight: 800; color: {{r.color}}; font-variant-numeric: tabular-nums;">{{r.value}}</span>
+        </div>
+      </sc-for>
+      <span style="font-size: 12px; color: #9f9ea9;">Contorno claro: séries de hoje. Verde: 10 séries na semana.</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; background: #1a1a26;">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: #352b6c; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="trophy" c="#ada0ff" s="{{20}}" hint-size="20px,20px"></dc-import></span>
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">Novo recorde no stiff</span><span style="font-size: 12px; color: #9f9ea9;">60 kg × 8 · antes 55 kg × 8</span></div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 4px; background: #12111e;">
+    <a href="T5-Compartilhar.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;"><dc-import name="Icon" n="share" c="#ffffff" s="{{18}}" hint-size="18px,18px"></dc-import>Compartilhar treino</a>
+    <a href="T1-Treino.dc.html" style="height: 44px; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-size: 15px; font-weight: 700; text-decoration: none;">Agora não</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var base = 'width: 7px; height: 12px; border-radius: 2px; flex-shrink: 0;';
+    var row = function (name, before, add) {
+      var after = before + add, hit = after >= 10, pips = [];
+      for (var k = 0; k < 20; k++) {
+        var s = k < before ? (hit ? '#6ed08c' : '#8b6fff') : k < after ? (hit ? '#6ed08c; box-shadow: inset 0 0 0 1.5px #b3e6bf' : '#8b6fff; box-shadow: inset 0 0 0 1.5px #d3cdff') : '#2c2c39';
+        pips.push({ style: base + 'background: ' + s + ';' + (k === 9 ? ' margin-right: 3px;' : '') });
+      }
+      return { name: name, pips: pips, value: hit ? after + ' ✓' : String(after), color: hit ? '#b3e6bf' : '#e0dfea' };
+    };
+    var st = function (value, label, first) { return { value: value, label: label, border: first ? 'none' : '1px solid #2c2c39' }; };
+    return {
+      stats: [st('58 min', 'duração', true), st('4,1 t', 'volume'), st('14', 'séries'), st('1', 'recorde')],
+      rows: [row('Posterior', 4, 6), row('Glúteos', 2, 5), row('Panturrilha', 0, 3)]
+    };
+  }
+}
+</script>
+</body>
+</html>

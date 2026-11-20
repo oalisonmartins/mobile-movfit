@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova receita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder,textarea::placeholder{color:#95959f}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="R1-Receitas.dc.html" aria-label="Cancelar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Nova receita</span>
+  </div>
+
+  <div style="padding: 4px 16px; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; gap: 12px; align-items: stretch;">
+      <button type="button" aria-label="Adicionar foto de capa" style="width: 96px; height: 96px; flex-shrink: 0; border-radius: 20px; border: 1.5px dashed #676673; background: #1a1a26; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #bfbfca; font-family: inherit; font-size: 11px; font-weight: 700; padding: 0;"><dc-import name="Icon" n="camera" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import>Capa</button>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+        <input value="Bowl de grão-de-bico" aria-label="Nome da receita" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; border: 1px solid #676673; background: #1a1a26; color: #e0dfea; font-family: inherit; font-size: 15px; font-weight: 700;">
+        <textarea aria-label="Descrição" placeholder="Descrição (opcional)" style="height: 44px; box-sizing: border-box; padding: 11px 12px; border-radius: 14px; border: 1px solid #676673; background: #1a1a26; color: #e0dfea; font-family: inherit; font-size: 14px; resize: none;"></textarea>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #bfbfca;">Categoria</span>
+      <div role="radiogroup" aria-label="Categoria" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{c.sel}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #bfbfca;">Ingredientes</span>
+      <div style="background: #1a1a26; border-radius: 20px; padding: 2px 4px 2px 14px;">
+        <sc-for list="{{ing}}" as="i" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 8px; min-height: 54px; border-top: {{i.border}};">
+            <span style="flex: 1; font-size: 14px; font-weight: 600;">{{i.name}}</span>
+            <span style="width: 72px; height: 36px; border-radius: 10px; background: #12111e; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;">{{i.g}} g</span>
+            <button type="button" aria-label="Remover {{i.name}}" style="width: 40px; height: 40px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#9f9ea9" s="{{16}}" hint-size="16px,16px"></dc-import></button>
+          </div>
+        </sc-for>
+      </div>
+      <a href="D2-AdicionarAlimento.dc.html" style="align-self: flex-start; height: 44px; display: flex; align-items: center; gap: 8px; color: #ada0ff; font-size: 15px; font-weight: 700; text-decoration: none;"><dc-import name="Icon" n="plus" c="#ada0ff" s="{{18}}" hint-size="18px,18px"></dc-import>Adicionar ingrediente</a>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 22px; display: flex; flex-direction: column; gap: 10px; background: #12111e; border-top: 1px solid #2c2c39;">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #9f9ea9; font-variant-numeric: tabular-nums;"><span>1 porção = receita inteira</span><span><b style="color: #e0dfea;">540 kcal</b> · P 22 · C 68 · G 19</span></div>
+    <a href="R2-Receita.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Salvar receita</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'Almoço' }; }
+  renderVals() {
+    var self = this, cur = this.state.cat;
+    return {
+      cats: ['Café da manhã', 'Almoço', 'Lanche', 'Jantar'].map(function (c) {
+        var on = c === cur;
+        return { label: c, sel: on ? 'true' : 'false', pick: function () { self.setState({ cat: c }); }, style: 'height: 36px; padding: 0 14px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; ' + (on ? 'border: none; background: #122d1a; color: #b3e6bf; box-shadow: inset 0 0 0 1.5px #6ed08c;' : 'border: 1px solid #41414c; background: transparent; color: #bfbfca;') };
+      }),
+      ing: [{ name: 'Grão-de-bico cozido', g: '150', border: 'none' }, { name: 'Arroz integral cozido', g: '100', border: '1px solid #2c2c39' }, { name: 'Tahine', g: '20', border: '1px solid #2c2c39' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

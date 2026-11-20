@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Exercícios do treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #0d0c17;">
+  <dc-import name="T3-Execucao" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.7);"></div>
+
+  <div role="dialog" aria-label="Exercícios do treino" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 16px 24px; display: flex; flex-direction: column; gap: 12px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 4px;">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 20px; font-weight: 800;">Treino A · 5 exercícios</span><span style="font-size: 13px; color: #9f9ea9;">Toque para ir até um exercício ou arraste para mudar a ordem</span></div>
+      <a href="T3-Execucao.dc.html" aria-label="Fechar" style="width: 40px; height: 40px; border-radius: 99px; background: #2c2c39; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import></a>
+    </div>
+
+    <div style="display: flex; gap: 8px; padding: 0 4px; font-size: 12px; font-weight: 700;">
+      <span style="color: #9f9ea9; font-weight: 600;">Comparado à última vez:</span><span style="color: #b3e6bf;">1 acima</span><span style="color: #9f9ea9;">0 iguais</span><span style="color: #bfbfca;">0 abaixo</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{ex}}" as="e" hint-placeholder-count="5">
+        <div style="{{e.wrap}}">
+          <button type="button" aria-label="Reordenar {{e.name}}" style="width: 32px; height: 48px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: grab;"><dc-import name="Icon" n="grip" c="{{e.grip}}" s="{{18}}" sw="{{3}}" hint-size="18px,18px"></dc-import></button>
+          <a href="T3-Execucao.dc.html" aria-label="{{e.aria}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit;">
+            <span style="{{e.badge}}"><sc-if value="{{e.done}}" hint-placeholder-val="{{no}}"><dc-import name="Icon" n="check" c="#ffffff" s="{{16}}" sw="{{3}}" hint-size="16px,16px"></dc-import></sc-if><sc-if value="{{e.notDone}}" hint-placeholder-val="{{yes}}">{{e.n}}</sc-if></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{e.name}}</span><span style="font-size: 12px; color: #9f9ea9;">{{e.meta}}</span></span>
+            <span style="font-size: 13px; font-weight: 800; color: {{e.trendColor}}; font-variant-numeric: tabular-nums;">{{e.trend}}</span>
+          </a>
+        </div>
+      </sc-for>
+    </div>
+
+    <a href="T3g-ConcluirTreino.dc.html" style="height: 52px; margin-top: 4px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;"><dc-import name="Icon" n="flag" c="#ffffff" s="{{18}}" hint-size="18px,18px"></dc-import>Concluir treino</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var e = function (n, name, meta, state, trend, dragging) {
+      var done = state === 'done', cur = state === 'cur';
+      return {
+        n: n, name: name, meta: meta, trend: trend, done: done, notDone: !done,
+        trendColor: trend.indexOf('+') === 0 ? '#b3e6bf' : '#9f9ea9',
+        grip: dragging ? '#ada0ff' : '#676673',
+        aria: name + ', ' + meta,
+        wrap: 'display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 0; border-radius: 16px; ' + (dragging ? 'background: #2c2c39; box-shadow: 0 14px 30px rgba(0,0,0,0.5), inset 0 0 0 1.5px #7240f5; transform: scale(1.02); margin: 4px 0;' : 'border-top: ' + (n === 1 ? 'none' : '1px solid #2c2c39') + ';'),
+        badge: 'width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; ' + (done ? 'background: #008542;' : cur ? 'background: #352b6c; color: #ada0ff; box-shadow: inset 0 0 0 1.5px #7240f5;' : 'background: #2c2c39; color: #bfbfca;')
+      };
+    };
+    return {
+      no: false, yes: true,
+      ex: [
+        e(1, 'Supino reto com barra', '3/5 séries · agora', 'cur', '+2,5 kg'),
+        e(2, 'Supino inclinado com halteres', '0/2 séries · antes 24 kg × 12', 'todo', ''),
+        e(3, 'Tríceps corda', '0/3 séries · antes 30 kg × 12', 'todo', '', true),
+        e(4, 'Crucifixo na máquina', '0/2 séries · antes 45 kg × 15', 'todo', ''),
+        e(5, 'Elevação lateral', '0/1 série · primeira vez', 'todo', '')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

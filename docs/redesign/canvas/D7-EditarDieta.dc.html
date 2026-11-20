@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Editar dieta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="D1-Dieta.dc.html" aria-label="Cancelar edição" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Editar dieta</span>
+  </div>
+
+  <div style="padding: 8px 16px; display: flex; flex-direction: column; gap: 20px;">
+    <label style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #bfbfca;">Nome</span>
+      <input value="Minha dietinha" style="height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 1px solid #676673; background: #1a1a26; color: #e0dfea; font-family: inherit; font-size: 16px;">
+    </label>
+
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: #1a1a26;">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 13px; color: #9f9ea9;">Planejado × meta diária</span>
+        <span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums;">2.954 <span style="font-size: 14px; font-weight: 600; color: #9f9ea9;">/ 2.967 kcal</span></span>
+      </div>
+      <span style="font-size: 13px; font-weight: 800; color: #b3e6bf;">Na meta</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #bfbfca;">Refeições</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 6px 2px 4px;">
+        <sc-for list="{{meals}}" as="m" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 8px; min-height: 64px; border-top: {{m.border}};">
+            <button type="button" aria-label="Reordenar {{m.name}}" style="width: 36px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="menu" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import></button>
+            <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">{{m.name}}</span><span style="font-size: 12px; color: #9f9ea9;">{{m.meta}}</span></div>
+            <span style="font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;">{{m.kcal}}</span>
+            <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+          </div>
+        </sc-for>
+      </div>
+      <button type="button" style="align-self: flex-start; height: 44px; padding: 0 4px; border: none; background: transparent; display: flex; align-items: center; gap: 8px; color: #ada0ff; font-family: inherit; font-size: 15px; font-weight: 700;"><dc-import name="Icon" n="plus" c="#ada0ff" s="{{18}}" hint-size="18px,18px"></dc-import>Adicionar refeição</button>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 24px; background: #12111e; border-top: 1px solid #2c2c39;">
+    <a href="D1-Dieta.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Salvar alterações</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var m = function (name, meta, kcal, i) { return { name: name, meta: meta, kcal: kcal, border: i ? '1px solid #2c2c39' : 'none' }; };
+    return { meals: [m('Café da manhã', '07:00 · 3 alimentos', '1.401', 0), m('Almoço', '12:30 · 4 alimentos', '460', 1), m('Jantar', '20:00 · 4 alimentos', '1.094', 2)] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hoje</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 260px; background: radial-gradient(120% 100% at 20% 0%, rgba(224,223,234,0.08) 0%, rgba(18,17,30,0) 70%);"></div>
+
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 0 0 0 2px #12111e, 0 0 0 4px #7240f5;">AG</a>
+      <div style="flex: 1; display: flex; flex-direction: column;">
+        <span style="font-size: 12px; font-weight: 600; color: #9f9ea9;">Sexta, 20 de novembro</span>
+        <span style="font-size: 22px; line-height: 26px; font-weight: 800; letter-spacing: -0.4px;">Boa noite, Alison</span>
+      </div>
+      <a href="H3-Notificacoes.dc.html" aria-label="Notificações, 2 novas" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+        <dc-import name="Icon" n="bell" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import>
+        <span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 99px; background: #ff958f; box-shadow: 0 0 0 2px #12111e;"></span>
+      </a>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 24px; padding: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;">
+      <sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+        <a href="{{g.href}}" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit;">
+          <span style="display: flex; align-items: center; gap: 6px;"><dc-import name="Icon" n="{{g.icon}}" c="{{g.color}}" s="{{16}}" hint-size="16px,16px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #bfbfca;">{{g.label}}</span></span>
+          <span style="font-size: 20px; line-height: 24px; font-weight: 800; font-variant-numeric: tabular-nums;">{{g.value}}</span>
+          <span style="font-size: 11px; color: #9f9ea9;">{{g.of}}</span>
+          <span style="height: 4px; border-radius: 99px; background: #2c2c39;"><span style="{{g.bar}}"></span></span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9;">Agora</span>
+      <div style="background: #1a1a26; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 44px; height: 44px; border-radius: 14px; background: #122d1a; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="bowl" c="#6ed08c" s="{{22}}" hint-size="22px,22px"></dc-import></span>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 17px; font-weight: 800;">Jantar, às 20:00</span>
+            <span style="font-size: 13px; color: #9f9ea9;">4 alimentos do plano · 1.094 kcal</span>
+          </div>
+        </div>
+        <a href="D1-Dieta.dc.html" style="height: 48px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;"><dc-import name="Icon" n="check" c="#ffffff" s="{{18}}" sw="{{2.4}}" hint-size="18px,18px"></dc-import>Registrar jantar do plano</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9;">Ainda hoje</span>
+      <div style="background: #1a1a26; border-radius: 24px; padding: 4px 16px;">
+        <sc-for list="{{agenda}}" as="a" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: {{a.border}};">
+            <span style="{{a.tile}}"><dc-import name="Icon" n="{{a.icon}}" c="{{a.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">{{a.title}}</span><span style="font-size: 12px; color: {{a.subColor}};">{{a.sub}}</span></div>
+            <sc-if value="{{a.hasAction}}" hint-placeholder-val="{{no}}">
+              <button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #676673; background: transparent; color: #a0e3fb; font-family: inherit; font-size: 13px; font-weight: 700;">{{a.action}}</button>
+            </sc-if>
+            <sc-if value="{{a.done}}" hint-placeholder-val="{{no}}">
+              <span style="width: 28px; height: 28px; border-radius: 99px; background: #008542; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="check" c="#ffffff" s="{{14}}" sw="{{3}}" hint-size="14px,14px"></dc-import></span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <a href="H4-ResumoSemanal.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 24px; background: #1a1a26; text-decoration: none; color: inherit;">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: #352b6c; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="calendar" c="#ada0ff" s="{{20}}" hint-size="20px,20px"></dc-import></span>
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">Sua semana até aqui</span><span style="font-size: 12px; color: #9f9ea9;">1 de 5 treinos · dieta na meta em 3 dias</span></div>
+      <dc-import name="Icon" n="chevR" c="#9f9ea9" s="{{18}}" hint-size="18px,18px"></dc-import>
+    </a>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="hoje" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var bar = function (pct, color) { return 'display: block; width: ' + pct + '%; height: 4px; border-radius: 99px; background: ' + color + ';'; };
+    var tile = function (soft) { return 'width: 36px; height: 36px; border-radius: 12px; background: ' + soft + '; display: flex; align-items: center; justify-content: center; flex-shrink: 0;'; };
+    return {
+      no: false,
+      goals: [
+        { label: 'Comer', icon: 'utensils', color: '#6ed08c', value: '460', of: 'de 2.967 kcal', bar: bar(16, '#6ed08c'), href: 'D1-Dieta.dc.html' },
+        { label: 'Beber', icon: 'droplet', color: '#4cc8ee', value: '1,97 L', of: 'de 2,85 L', bar: bar(69, '#4cc8ee'), href: 'A1-Hidratacao.dc.html' },
+        { label: 'Treinar', icon: 'dumbbell', color: '#ada0ff', value: 'Feito', of: 'Posterior e glúteos', bar: bar(100, '#8b6fff'), href: 'T1-Treino.dc.html' }
+      ],
+      agenda: [
+        { icon: 'droplet', color: '#4cc8ee', tile: tile('#022b37'), title: 'Água', sub: 'Faltam 876 ml para a meta', subColor: '#9f9ea9', hasAction: true, action: '+250 ml', done: false, border: 'none' },
+        { icon: 'dumbbell', color: '#ada0ff', tile: tile('#352b6c'), title: 'Treino E', sub: 'Concluído às 17:52', subColor: '#9f9ea9', hasAction: false, done: true, border: '1px solid #2c2c39' },
+        { icon: 'scale', color: '#f293d0', tile: tile('#361c2c'), title: 'Pesagem', sub: 'Amanhã, 07:00', subColor: '#9f9ea9', hasAction: false, done: false, border: '1px solid #2c2c39' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

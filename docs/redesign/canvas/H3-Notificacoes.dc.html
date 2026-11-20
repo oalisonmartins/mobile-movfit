@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Notificações</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 8px;">
+    <a href="H1-Hoje.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Notificações</span>
+    <a href="U4-Configuracoes.dc.html" aria-label="Ajustar lembretes" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="gear" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+  </div>
+
+  <div style="padding: 8px 16px; display: flex; flex-direction: column; gap: 20px;">
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">{{g.title}}</span>
+        <sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+          <div style="display: flex; gap: 12px; padding: 14px; border-radius: 20px; background: {{it.bg}};">
+            <span style="{{it.tile}}"><dc-import name="Icon" n="{{it.icon}}" c="{{it.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+              <div style="display: flex; justify-content: space-between; gap: 8px;"><span style="font-size: 14px; font-weight: 700;">{{it.title}}</span><span style="font-size: 12px; color: #9f9ea9; flex-shrink: 0;">{{it.time}}</span></div>
+              <span style="font-size: 13px; line-height: 18px; color: #bfbfca;">{{it.body}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+    <span style="font-size: 12px; color: #9f9ea9; text-align: center;">Avisos mais antigos que 30 dias são apagados.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var tile = function (soft) { return 'width: 36px; height: 36px; border-radius: 12px; background: ' + soft + '; display: flex; align-items: center; justify-content: center; flex-shrink: 0;'; };
+    var n = function (icon, color, soft, title, body, time, unread) {
+      return { icon: icon, color: color, tile: tile(soft), title: title, body: body, time: time, bg: unread ? '#1f1d33' : '#1a1a26' };
+    };
+    return {
+      groups: [
+        { title: 'Hoje', items: [
+          n('droplet', '#4cc8ee', '#022b37', 'Hora de beber água', 'Você está 400 ml atrás do ritmo de hoje.', '19:30', true),
+          n('trophy', '#ada0ff', '#352b6c', 'Novo recorde', 'Stiff: 60 kg × 8. Antes eram 55 kg.', '17:52', true)
+        ] },
+        { title: 'Ontem', items: [
+          n('utensils', '#6ed08c', '#122d1a', 'Dieta na meta', 'Você fechou o dia com 2.910 de 2.967 kcal.', '22:10', false),
+          n('flame', '#fbb961', '#342208', 'Sequência em risco', 'Treine hoje para manter os 4 dias seguidos.', '08:00', false)
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

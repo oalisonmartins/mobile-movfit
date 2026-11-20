@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sistema do redesign</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 900px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; padding: 40px 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; align-content: start;">
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <span style="font-size: 19px; font-weight: 800;">Navegação</span>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 19px; color: #bfbfca;">
+      <span><b style="color: #e0dfea;">4 abas com rótulo:</b> Hoje, Dieta, Treino, Progresso. Ícone sozinho confunde quem está distraído; o rótulo resolve.</span>
+      <span><b style="color: #e0dfea;">Botão + fixo</b> ao lado da barra: registrar alimento, escanear, água, peso ou iniciar treino de qualquer tela.</span>
+      <span><b style="color: #e0dfea;">Avatar → Perfil</b> (metas, assinatura, configurações). Sai do menu ☰ e vira um lugar previsível.</span>
+      <span><b style="color: #e0dfea;">Água</b> deixa de ser aba: é registrada pelo + e pelo Hoje, e tem tela própria.</span>
+    </div>
+    <dc-import name="Dock" active="hoje" hint-size="390px,96px"></dc-import>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <span style="font-size: 19px; font-weight: 800;">Cada área tem um acento</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{areas}}" as="a" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 10px; background: #1a1a26; border-radius: 16px; padding: 10px 12px;">
+          <span style="{{a.tile}}"><dc-import name="Icon" n="{{a.icon}}" c="{{a.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+          <div style="display: flex; flex-direction: column;"><span style="font-size: 13px; font-weight: 700;">{{a.name}}</span><span style="font-size: 11px; color: #9f9ea9;">{{a.what}}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; line-height: 18px; color: #9f9ea9;">O acento aparece só no brilho do topo, no ícone da área, na aba ativa e nos gráficos. Botão principal é sempre violeta, em todas as áreas.</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <span style="font-size: 19px; font-weight: 800;">Uma visualização por tela</span>
+    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px; color: #bfbfca;">
+      <span><b style="color: #e0dfea;">Hoje</b>: agenda do dia, com a próxima ação em destaque.</span>
+      <span><b style="color: #e0dfea;">Dieta</b>: barra de orçamento + linha do tempo das refeições; Receitas em grade de capas.</span>
+      <span><b style="color: #e0dfea;">Água</b>: garrafa que enche.</span>
+      <span><b style="color: #e0dfea;">Treino</b>: trilha da semana + card com a letra do treino.</span>
+      <span><b style="color: #e0dfea;">Progresso</b>: curva de peso e barras de evolução por medida.</span>
+      <span><b style="color: #e0dfea;">Perfil</b>: listas agrupadas, sem gráfico.</span>
+      <span style="color: #9f9ea9;">Anéis só onde são a melhor forma (percentual de um todo): nunca dois anéis grandes iguais no app.</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <span style="font-size: 19px; font-weight: 800;">Regras de interface</span>
+    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 19px; color: #bfbfca;">
+      <span>Cards sem borda: a superfície (<code>card</code> sobre <code>background</code>) separa. Borda só em controle (<code>line2</code>).</span>
+      <span>Um botão principal por tela; ações secundárias viram ícone, link ou item do menu ⋯.</span>
+      <span>Ações de gerenciar (editar, histórico, preferências) ficam no topo, em ✏️ e ⋯; nunca no fim da tela.</span>
+      <span>Dado é tipografia: número grande + unidade menor. Sem pílula colorida para dado.</span>
+      <span>Toque mínimo de 44 pt. Folhas de baixo para cima para tarefas curtas; tela cheia para fluxos.</span>
+      <span>Mesmos tokens do <code>theme.ts</code>; nada de cor nova.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var area = function (name, what, icon, color, soft) {
+      return { name: name, what: what, icon: icon, color: color, tile: 'width: 36px; height: 36px; border-radius: 12px; background: ' + soft + '; display: flex; align-items: center; justify-content: center;' };
+    };
+    return {
+      areas: [
+        area('Hoje', 'neutro: junta todas as áreas', 'home', '#e0dfea', '#2c2c39'),
+        area('Dieta', 'verde (success)', 'utensils', '#6ed08c', '#122d1a'),
+        area('Água', 'azul (info)', 'droplet', '#4cc8ee', '#022b37'),
+        area('Treino', 'violeta (marca)', 'dumbbell', '#ada0ff', '#352b6c'),
+        area('Progresso', 'rosa (pink)', 'trend', '#f293d0', '#361c2c'),
+        area('Perfil', 'neutro', 'user', '#bfbfca', '#2c2c39')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

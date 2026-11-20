@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Boas-vindas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; left: -40px; right: -40px; top: 40px; height: 460px; background: radial-gradient(50% 50% at 50% 45%, rgba(114,64,245,0.34) 0%, rgba(18,17,30,0) 100%);"></div>
+  <div style="position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 26px;">
+    <dc-import name="Brand" v="symbol" h="{{108}}" grad="{{yes}}" hint-size="156px,108px"></dc-import>
+    <dc-import name="Brand" v="word" h="{{30}}" c="#e0dfea" hint-size="163px,30px"></dc-import>
+    <div style="display: flex; gap: 14px; padding-top: 6px;"><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #bfbfca;"><dc-import name="Icon" n="dumbbell" c="#ada0ff" s="{{16}}" hint-size="16px,16px"></dc-import>Treino</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #bfbfca;"><dc-import name="Icon" n="utensils" c="#6ed08c" s="{{16}}" hint-size="16px,16px"></dc-import>Dieta</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #bfbfca;"><dc-import name="Icon" n="droplet" c="#4cc8ee" s="{{16}}" hint-size="16px,16px"></dc-import>Água</span><span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #bfbfca;"><dc-import name="Icon" n="trend" c="#f293d0" s="{{16}}" hint-size="16px,16px"></dc-import>Progresso</span></div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 16px 28px; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; padding: 0 4px;">
+      <span style="font-size: 30px; line-height: 35px; font-weight: 800; letter-spacing: -0.7px;">Treino, dieta, água e peso. Tudo no mesmo lugar.</span>
+      <span style="font-size: 15px; line-height: 22px; color: #bfbfca;">Responda algumas perguntas e receba metas calculadas para o seu corpo e o seu objetivo.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <a href="E3-CriarConta.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Criar minha conta</a>
+      <a href="E2-Entrar.dc.html" style="height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid #676673; background: transparent; color: #e0dfea; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Já tenho conta</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

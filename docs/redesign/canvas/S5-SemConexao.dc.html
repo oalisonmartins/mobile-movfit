@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sem conexão</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 260px; background: radial-gradient(120% 100% at 20% 0%, rgba(224,223,234,0.08) 0%, rgba(18,17,30,0) 70%);"></div>
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 44px; height: 44px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 15px; text-decoration: none;">AG</a>
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 12px; font-weight: 600; color: #9f9ea9;">Sexta, 20 de novembro</span><span style="font-size: 22px; line-height: 26px; font-weight: 800; letter-spacing: -0.4px;">Boa noite, Alison</span></div>
+      <a href="H3-Notificacoes.dc.html" aria-label="Notificações" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="bell" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    </div>
+    <div role="status" style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: #2c2c39;"><dc-import name="Icon" n="wifiOff" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import><span style="flex: 1; font-size: 13px; line-height: 18px; color: #e0dfea;">Sem conexão. Mostrando os dados de hoje às 18:42.</span></div>
+    <div style="background: #1a1a26; border-radius: 24px; padding: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;"><div style="display: flex; flex-direction: column; gap: 6px;"><span style="display: flex; align-items: center; gap: 6px;"><dc-import name="Icon" n="flame" c="#6ed08c" s="{{16}}" hint-size="16px,16px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #bfbfca;">Calorias</span></span><span style="font-size: 20px; line-height: 24px; font-weight: 800; font-variant-numeric: tabular-nums;">460</span><span style="font-size: 11px; color: #9f9ea9;">de 2.967 kcal</span><span style="height: 4px; border-radius: 99px; background: #2c2c39;"><span style="display: block; height: 4px; width: 16%; border-radius: 99px; background: #6ed08c;"></span></span></div><div style="display: flex; flex-direction: column; gap: 6px;"><span style="display: flex; align-items: center; gap: 6px;"><dc-import name="Icon" n="droplet" c="#4cc8ee" s="{{16}}" hint-size="16px,16px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #bfbfca;">Água</span></span><span style="font-size: 20px; line-height: 24px; font-weight: 800; font-variant-numeric: tabular-nums;">2,4 L</span><span style="font-size: 11px; color: #9f9ea9;">de 3,2 L</span><span style="height: 4px; border-radius: 99px; background: #2c2c39;"><span style="display: block; height: 4px; width: 75%; border-radius: 99px; background: #4cc8ee;"></span></span></div><div style="display: flex; flex-direction: column; gap: 6px;"><span style="display: flex; align-items: center; gap: 6px;"><dc-import name="Icon" n="dumbbell" c="#ada0ff" s="{{16}}" hint-size="16px,16px"></dc-import><span style="font-size: 12px; font-weight: 700; color: #bfbfca;">Treinos</span></span><span style="font-size: 20px; line-height: 24px; font-weight: 800; font-variant-numeric: tabular-nums;">1</span><span style="font-size: 11px; color: #9f9ea9;">de 5 na semana</span><span style="height: 4px; border-radius: 99px; background: #2c2c39;"><span style="display: block; height: 4px; width: 20%; border-radius: 99px; background: #ada0ff;"></span></span></div></div>
+    <div style="background: #1a1a26; border-radius: 24px; padding: 22px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;">
+      <span style="width: 52px; height: 52px; border-radius: 18px; background: #3a1c1a; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="alert" c="#ff958f" s="{{24}}" hint-size="24px,24px"></dc-import></span>
+      <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 17px; font-weight: 800;">Não deu para carregar a agenda</span><span style="font-size: 13px; line-height: 18px; color: #9f9ea9;">Confira a internet e tente de novo. O que você já registrou continua salvo.</span></span>
+      <button type="button" style="height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid #676673; background: transparent; color: #e0dfea; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 0 22px; font-family: inherit; height: 44px; font-size: 15px;"><dc-import name="Icon" n="refresh" c="#e0dfea" s="{{18}}" hint-size="18px,18px"></dc-import>Tentar de novo</button>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="hoje" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

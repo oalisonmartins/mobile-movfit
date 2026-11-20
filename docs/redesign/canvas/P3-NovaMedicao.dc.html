@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova medição</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px 4px 8px;">
+    <a href="P2-Medidas.dc.html" aria-label="Cancelar medição" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    <div style="flex: 1; display: flex; gap: 4px;"><sc-for list="{{steps}}" as="s" hint-placeholder-count="7"><span style="{{s.style}}"></span></sc-for></div>
+  </div>
+
+  <div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 13px; font-weight: 700; color: #f293d0;">Medida {{idx}} de 7</span>
+      <span style="font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -1px;">{{site.name}}</span>
+      <span style="font-size: 15px; line-height: 22px; color: #bfbfca;">{{site.tip}}</span>
+    </div>
+
+    <label style="display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 26px; background: #1a1a26;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9;">Circunferência</span>
+      <span style="display: flex; align-items: baseline; gap: 8px;">
+        <input inputmode="decimal" value="{{site.value}}" aria-label="{{site.name}} em centímetros" style="width: 160px; border: none; background: transparent; color: #e0dfea; font-family: inherit; font-size: 56px; font-weight: 800; letter-spacing: -1.6px; outline: none; padding: 0;">
+        <span style="font-size: 20px; font-weight: 700; color: #9f9ea9;">cm</span>
+      </span>
+      <span style="font-size: 13px; color: #9f9ea9;">Última vez: {{site.last}}</span>
+    </label>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 24px; display: flex; gap: 10px;">
+    <button type="button" onClick="{{next}}" style="width: 110px; height: 52px; border-radius: 999px; border: 1px solid #676673; background: transparent; color: #e0dfea; font-family: inherit; font-size: 15px; font-weight: 700;">Pular</button>
+    <button type="button" onClick="{{next}}" style="flex: 1; height: 52px; border-radius: 999px; border: none; background: #7240f5; color: #ffffff; font-family: inherit; font-size: 16px; font-weight: 700;">{{cta}}</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 1 }; }
+  renderVals() {
+    var self = this, i = this.state.i;
+    var sites = [
+      { name: 'Ombros', tip: 'Fita na parte mais larga dos ombros, braços relaxados.', value: '41,5', last: '41,0 cm em 1 nov' },
+      { name: 'Peito', tip: 'Fita na linha dos mamilos, sem apertar. Solte o ar antes de medir.', value: '96,5', last: '96,5 cm em 1 nov' },
+      { name: 'Braço direito', tip: 'No meio do braço, músculo relaxado.', value: '', last: '34,0 cm em 1 nov' },
+      { name: 'Cintura', tip: 'Na altura do umbigo, depois de soltar o ar.', value: '', last: '78,0 cm em 1 nov' },
+      { name: 'Quadril', tip: 'Na parte mais larga do glúteo, pés juntos.', value: '', last: '94,0 cm em 1 nov' },
+      { name: 'Coxa direita', tip: 'Logo abaixo do glúteo, perna relaxada.', value: '', last: '56,5 cm em 1 nov' },
+      { name: 'Panturrilha', tip: 'Na parte mais larga, de pé.', value: '', last: '36,0 cm em 1 nov' }
+    ];
+    var steps = sites.map(function (s, k) { return { style: 'flex: 1; height: 4px; border-radius: 99px; background: ' + (k <= i ? '#f293d0' : '#2c2c39') + ';' }; });
+    return {
+      idx: i + 1, site: sites[i], steps: steps,
+      cta: i === 6 ? 'Salvar medição' : 'Próxima',
+      next: function () { self.setState({ i: Math.min(6, i + 1) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

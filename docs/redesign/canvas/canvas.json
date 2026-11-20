@@ -1,0 +1,1029 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-20T21:30:00Z"
+ },
+ "title": "Movfit · Redesign do app",
+ "launch": {
+  "view": "canvas",
+  "page": "entrada"
+ },
+ "pages": [
+  {
+   "id": "entrada",
+   "name": "1 · Entrada"
+  },
+  {
+   "id": "inicio",
+   "name": "2 · Primeiros passos"
+  },
+  {
+   "id": "hoje",
+   "name": "3 · Hoje"
+  },
+  {
+   "id": "dieta",
+   "name": "4 · Dieta"
+  },
+  {
+   "id": "agua",
+   "name": "5 · Água"
+  },
+  {
+   "id": "treino",
+   "name": "6 · Treino"
+  },
+  {
+   "id": "progresso",
+   "name": "7 · Progresso"
+  },
+  {
+   "id": "perfil",
+   "name": "8 · Perfil"
+  },
+  {
+   "id": "criar",
+   "name": "9 · Criar e editar"
+  },
+  {
+   "id": "musculos",
+   "name": "10 · Gráfico de músculos"
+  },
+  {
+   "id": "estados",
+   "name": "11 · Estados"
+  },
+  {
+   "id": "sistema",
+   "name": "Sistema e componentes"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 900,
+   "h": 844,
+   "title": "Sistema: navegação, áreas e regras",
+   "page": "sistema"
+  },
+  "Icon.dc.html": {
+   "x": 980,
+   "y": 0,
+   "w": 48,
+   "h": 48,
+   "title": "Componente: ícone",
+   "page": "sistema"
+  },
+  "Dock.dc.html": {
+   "x": 980,
+   "y": 128,
+   "w": 390,
+   "h": 96,
+   "title": "Componente: barra de navegação",
+   "page": "sistema",
+   "is_interactive": true
+  },
+  "H1-Hoje.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Hoje",
+   "page": "hoje",
+   "is_interactive": true
+  },
+  "H2-AcoesRapidas.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Registrar rápido (+)",
+   "page": "hoje",
+   "is_interactive": true
+  },
+  "H3-Notificacoes.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Notificações",
+   "page": "hoje",
+   "is_interactive": true
+  },
+  "H4-ResumoSemanal.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Resumo da semana",
+   "page": "hoje",
+   "is_interactive": true
+  },
+  "D1-Dieta.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Dieta: o dia",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "D2-AdicionarAlimento.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Adicionar alimento",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "D3-Scanner.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Leitor de código de barras",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "D4-Produto.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Produto encontrado",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "D5-MenuDieta.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Menu da dieta",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "D6-MinhasDietas.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Minhas dietas (pastas)",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "D7-EditarDieta.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Editar dieta",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "A1-Hidratacao.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Hidratação",
+   "page": "agua",
+   "is_interactive": true
+  },
+  "T1-Treino.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Treino",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T2-TreinoDia.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Treino selecionado",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T3-Execucao.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Execução",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T4-Concluido.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Treino concluído",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T5-Compartilhar.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Compartilhar",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T6-Plano.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Plano: semana e séries por músculo",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T7-MeusPlanos.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Meus planos (pastas)",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T8-Historico.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Histórico",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T9-MenuPlano.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Menu do plano",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "P1-Peso.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Progresso: peso",
+   "page": "progresso",
+   "is_interactive": true
+  },
+  "P2-Medidas.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Progresso: medidas",
+   "page": "progresso",
+   "is_interactive": true
+  },
+  "P3-NovaMedicao.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova medição",
+   "page": "progresso",
+   "is_interactive": true
+  },
+  "P4-Lembrete.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Lembrete de pesagem (a cada 2 semanas)",
+   "page": "progresso",
+   "is_interactive": true
+  },
+  "U1-Perfil.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Perfil",
+   "page": "perfil",
+   "is_interactive": true
+  },
+  "U2-Preferencias.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Metas e preferências",
+   "page": "perfil",
+   "is_interactive": true
+  },
+  "U3-Assinatura.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Assinatura",
+   "page": "perfil",
+   "is_interactive": true
+  },
+  "U4-Configuracoes.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Configurações",
+   "page": "perfil",
+   "is_interactive": true
+  },
+  "U5-Senha.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Alterar senha",
+   "page": "perfil",
+   "is_interactive": true
+  },
+  "T3b-DetalhesSerie.dc.html": {
+   "x": 940,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Série: RIR e nota",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "R1-Receitas.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Receitas",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "R2-Receita.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Receita",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "R3-NovaReceita.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova / editar receita",
+   "page": "dieta",
+   "is_interactive": true
+  },
+  "T3c-TipoSerie.dc.html": {
+   "x": 1410,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Tipo da série",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T3d-Exercicios.dc.html": {
+   "x": 1880,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Exercícios do treino (reordenar)",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T3e-ArrastandoSerie.dc.html": {
+   "x": 2350,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Arrastando série + descanso concluído",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T3f-SairTreino.dc.html": {
+   "x": 2820,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Sair do treino",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "T3g-ConcluirTreino.dc.html": {
+   "x": 3290,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Concluir com séries pendentes",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "M0-Radar.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Atual (mantido): radar",
+   "page": "musculos",
+   "is_interactive": true
+  },
+  "M1-RodaLetra.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Opção 1: roda da letra",
+   "page": "musculos",
+   "is_interactive": true
+  },
+  "M2-Colmeia.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Opção 2: colmeia",
+   "page": "musculos",
+   "is_interactive": true
+  },
+  "M3-FaixaIdeal.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Opção 3: faixa ideal",
+   "page": "musculos",
+   "is_interactive": true
+  },
+  "M4-Mosaico.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Opção 4: mosaico",
+   "page": "musculos",
+   "is_interactive": true
+  },
+  "MuscleChart.dc.html": {
+   "x": 980,
+   "y": 300,
+   "w": 300,
+   "h": 300,
+   "title": "Componente: gráfico de músculos",
+   "page": "sistema",
+   "is_interactive": true
+  },
+  "T6b-PlanoAnterior.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Plano anterior (aberto da pasta)",
+   "page": "treino",
+   "is_interactive": true
+  },
+  "Folder.dc.html": {
+   "x": 980,
+   "y": 660,
+   "w": 358,
+   "h": 216,
+   "title": "Componente: pasta (plano ou dieta)",
+   "page": "sistema",
+   "is_interactive": true
+  },
+  "E0-Splash.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Abertura",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E1-BoasVindas.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Boas-vindas (logo do app)",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E2-Entrar.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Entrar",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E2b-ErroLogin.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Entrar: erro",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E3-CriarConta.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Criar conta",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E4-EsqueciSenha.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Esqueci a senha",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E5-EmailEnviado.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "E-mail enviado",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E6-NovaSenha.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova senha (pelo link)",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "E7-LinkInvalido.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Link inválido",
+   "page": "entrada",
+   "is_interactive": true
+  },
+  "O1-Objetivo.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Passo 1: objetivo",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O2-Corpo.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Passo 2: corpo",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O3-Rotina.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Passo 3: rotina",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O4-Alimentacao.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Passo 4: alimentação",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O5-Treino.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Passo 5: treino (dias da semana)",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O6-Foco.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Passo 6: foco e medidas",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O7-Criando.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Montando o plano",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "O8-Pronto.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Plano pronto",
+   "page": "inicio",
+   "is_interactive": true
+  },
+  "C1-EditorPlano.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Novo / editar plano",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "C2-DiaDoPlano.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Treino do plano",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "C3-AdicionarExercicio.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Adicionar exercício",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "C4-Exercicio.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Exercício: séries e metas",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "C5-GuiaTreino.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Como funciona o treino",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "D8-DietaAnterior.dc.html": {
+   "x": 0,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Dieta anterior (aberta da pasta)",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "D8b-UsarDieta.dc.html": {
+   "x": 470,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Usar dieta fora da meta",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "D9-NovaDieta.dc.html": {
+   "x": 940,
+   "y": 1144,
+   "w": 390,
+   "h": 844,
+   "title": "Nova dieta",
+   "page": "criar",
+   "is_interactive": true
+  },
+  "S1-PrimeiroDia.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Hoje: primeiro dia",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "S2-TreinoSemPlano.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Treino sem plano",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "S3-DietaSemDieta.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Dieta sem dieta",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "S4-Carregando.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Carregando",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "S5-SemConexao.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sem conexão / erro",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "S6-NaoEncontrada.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Tela não encontrada",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "S7-Avisos.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Avisos rápidos (toasts)",
+   "page": "estados",
+   "is_interactive": true
+  },
+  "Brand.dc.html": {
+   "x": 1420,
+   "y": 0,
+   "w": 220,
+   "h": 80,
+   "title": "Componente: marca Movfit",
+   "page": "sistema",
+   "is_interactive": true
+  },
+  "Social.dc.html": {
+   "x": 1420,
+   "y": 128,
+   "w": 358,
+   "h": 52,
+   "title": "Componente: Apple / Google",
+   "page": "sistema",
+   "is_interactive": true
+  },
+  "Field.dc.html": {
+   "x": 1420,
+   "y": 228,
+   "w": 358,
+   "h": 110,
+   "title": "Componente: campo",
+   "page": "sistema",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Icon.dc.html",
+  "Dock.dc.html",
+  "MuscleChart.dc.html",
+  "Folder.dc.html",
+  "H1-Hoje.dc.html",
+  "H2-AcoesRapidas.dc.html",
+  "H3-Notificacoes.dc.html",
+  "H4-ResumoSemanal.dc.html",
+  "D1-Dieta.dc.html",
+  "D2-AdicionarAlimento.dc.html",
+  "D3-Scanner.dc.html",
+  "D4-Produto.dc.html",
+  "D5-MenuDieta.dc.html",
+  "D6-MinhasDietas.dc.html",
+  "D7-EditarDieta.dc.html",
+  "R1-Receitas.dc.html",
+  "R2-Receita.dc.html",
+  "R3-NovaReceita.dc.html",
+  "A1-Hidratacao.dc.html",
+  "T1-Treino.dc.html",
+  "T2-TreinoDia.dc.html",
+  "T3-Execucao.dc.html",
+  "T3b-DetalhesSerie.dc.html",
+  "T3c-TipoSerie.dc.html",
+  "T3d-Exercicios.dc.html",
+  "T3e-ArrastandoSerie.dc.html",
+  "T3f-SairTreino.dc.html",
+  "T3g-ConcluirTreino.dc.html",
+  "T4-Concluido.dc.html",
+  "T5-Compartilhar.dc.html",
+  "T6-Plano.dc.html",
+  "T7-MeusPlanos.dc.html",
+  "T6b-PlanoAnterior.dc.html",
+  "T8-Historico.dc.html",
+  "T9-MenuPlano.dc.html",
+  "P1-Peso.dc.html",
+  "P2-Medidas.dc.html",
+  "P3-NovaMedicao.dc.html",
+  "P4-Lembrete.dc.html",
+  "U1-Perfil.dc.html",
+  "U2-Preferencias.dc.html",
+  "U3-Assinatura.dc.html",
+  "U4-Configuracoes.dc.html",
+  "U5-Senha.dc.html",
+  "M0-Radar.dc.html",
+  "M1-RodaLetra.dc.html",
+  "M2-Colmeia.dc.html",
+  "M3-FaixaIdeal.dc.html",
+  "M4-Mosaico.dc.html",
+  "E0-Splash.dc.html",
+  "E1-BoasVindas.dc.html",
+  "E2-Entrar.dc.html",
+  "E2b-ErroLogin.dc.html",
+  "E3-CriarConta.dc.html",
+  "E4-EsqueciSenha.dc.html",
+  "E5-EmailEnviado.dc.html",
+  "E6-NovaSenha.dc.html",
+  "E7-LinkInvalido.dc.html",
+  "O1-Objetivo.dc.html",
+  "O2-Corpo.dc.html",
+  "O3-Rotina.dc.html",
+  "O4-Alimentacao.dc.html",
+  "O5-Treino.dc.html",
+  "O6-Foco.dc.html",
+  "O7-Criando.dc.html",
+  "O8-Pronto.dc.html",
+  "C1-EditorPlano.dc.html",
+  "C2-DiaDoPlano.dc.html",
+  "C3-AdicionarExercicio.dc.html",
+  "C4-Exercicio.dc.html",
+  "C5-GuiaTreino.dc.html",
+  "D8-DietaAnterior.dc.html",
+  "D8b-UsarDieta.dc.html",
+  "D9-NovaDieta.dc.html",
+  "S1-PrimeiroDia.dc.html",
+  "S2-TreinoSemPlano.dc.html",
+  "S3-DietaSemDieta.dc.html",
+  "S4-Carregando.dc.html",
+  "S5-SemConexao.dc.html",
+  "S6-NaoEncontrada.dc.html",
+  "S7-Avisos.dc.html",
+  "Brand.dc.html",
+  "Social.dc.html",
+  "Field.dc.html"
+ ],
+ "notes": {
+  "tHoje": {
+   "x": 0,
+   "y": -260,
+   "text": "Hoje: o que fazer agora",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "hoje"
+  },
+  "tDieta": {
+   "x": 0,
+   "y": -260,
+   "text": "Dieta: registrar, escanear, receitas e acompanhar",
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "dieta"
+  },
+  "tAgua": {
+   "x": 0,
+   "y": -260,
+   "text": "Água",
+   "kind": "title1",
+   "maxW": 390,
+   "page": "agua"
+  },
+  "tTreino": {
+   "x": 0,
+   "y": -260,
+   "text": "Treino: da semana ao compartilhamento",
+   "kind": "title1",
+   "maxW": 4620,
+   "page": "treino"
+  },
+  "tProg": {
+   "x": 0,
+   "y": -260,
+   "text": "Progresso: peso e medidas",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "progresso"
+  },
+  "tPerfil": {
+   "x": 0,
+   "y": -260,
+   "text": "Perfil, metas e conta",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "perfil"
+  },
+  "tSis": {
+   "x": 0,
+   "y": -260,
+   "text": "Sistema do redesign",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "sistema"
+  },
+  "tSessao": {
+   "x": 940,
+   "y": 884,
+   "text": "Sessão: séries arrastáveis, notas, tipos e saídas",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "treino"
+  },
+  "tMusc": {
+   "x": 0,
+   "y": -260,
+   "text": "Gráfico de músculos: o atual e 4 alternativas",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "musculos"
+  },
+  "tEntrada": {
+   "x": 0,
+   "y": -260,
+   "text": "Entrada: abertura, boas-vindas com a logo, login social e recuperação de senha",
+   "kind": "title1",
+   "maxW": 4150,
+   "page": "entrada"
+  },
+  "tInicio": {
+   "x": 0,
+   "y": -260,
+   "text": "Primeiros passos: 6 perguntas curtas até o plano pronto",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "inicio"
+  },
+  "tCriar": {
+   "x": 0,
+   "y": -260,
+   "text": "Criar e editar plano de treino",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "criar"
+  },
+  "tCriarDieta": {
+   "x": 0,
+   "y": 884,
+   "text": "Dieta anterior e nova dieta",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "criar"
+  },
+  "tEstados": {
+   "x": 0,
+   "y": -260,
+   "text": "Estados: primeiro acesso, vazio, carregando, erro e avisos",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "estados"
+  }
+ },
+ "designSystems": []
+}

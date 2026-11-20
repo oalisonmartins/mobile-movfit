@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Série: RIR e nota</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+textarea::placeholder{color:#95959f}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #0d0c17;">
+  <dc-import name="T3-Execucao" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.7);"></div>
+
+  <div role="dialog" aria-label="Série 1: RIR e nota" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="width: 44px; height: 44px; border-radius: 14px; background: #122d1a; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #6ed08c;">1</span>
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 800;">Série 1</span><span style="font-size: 13px; color: #9f9ea9; font-variant-numeric: tabular-nums;">Supino reto com barra · 62,5 kg × 10</span></div>
+      <a href="T3-Execucao.dc.html" aria-label="Fechar" style="width: 40px; height: 40px; border-radius: 99px; background: #2c2c39; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import></a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 15px; font-weight: 800;">Quantas repetições ainda caberiam?</span>
+        <span style="font-size: 12px; color: #9f9ea9;">RIR: repetições na reserva. Nas séries válidas, o ideal costuma ficar entre 1 e 3.</span>
+      </div>
+      <div role="radiogroup" aria-label="Repetições na reserva" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;">
+        <sc-for list="{{rir}}" as="r" hint-placeholder-count="5">
+          <button type="button" role="radio" aria-checked="{{r.sel}}" aria-label="{{r.aria}}" onClick="{{r.pick}}" style="{{r.style}}"><span style="font-size: 18px; font-weight: 800;">{{r.v}}</span><span style="font-size: 10.5px; font-weight: 700; opacity: 0.85;">{{r.sub}}</span></button>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;">
+        <span></span><span style="grid-column: span 3; border-top: 2px solid #41414c; padding-top: 4px; text-align: center; font-size: 11px; font-weight: 700; color: #9f9ea9;">faixa ideal</span><span></span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 15px; font-weight: 800;">Nota da série</span>
+      <div style="border-radius: 16px; border: 1px solid #676673; background: #12111e; padding: 12px 14px 8px; display: flex; flex-direction: column; gap: 4px;">
+        <span aria-label="Nota da série" style="min-height: 40px; font-size: 15px; line-height: 20px; color: {{noteColor}};">{{noteText}}</span>
+        <span style="align-self: flex-end; font-size: 11px; color: #9f9ea9; font-variant-numeric: tabular-nums;">{{count}}/200</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <sc-for list="{{tips}}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{t.add}}" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid #41414c; background: transparent; color: #bfbfca; font-family: inherit; font-size: 13px; font-weight: 600;">+ {{t.label}}</button></sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <a href="T3-Execucao.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Salvar</a>
+      <button type="button" style="height: 48px; border: none; background: transparent; color: #ff958f; font-family: inherit; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;"><dc-import name="Icon" n="trash" c="#ff958f" s="{{18}}" hint-size="18px,18px"></dc-import>Remover série</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { rir: 2, note: 'Pegada um dedo mais aberta' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var opts = [{ v: '0', n: 0, sub: 'falha' }, { v: '1', n: 1, sub: '' }, { v: '2', n: 2, sub: '' }, { v: '3', n: 3, sub: '' }, { v: '4+', n: 4, sub: 'leve' }];
+    return {
+      rir: opts.map(function (o) {
+        var on = o.n === st.rir;
+        return {
+          v: o.v, sub: o.sub || ' ', sel: on ? 'true' : 'false', aria: 'RIR ' + o.v + (o.sub ? ', ' + o.sub : ''),
+          pick: function () { self.setState({ rir: on ? null : o.n }); },
+          style: 'height: 56px; border-radius: 16px; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 0; ' + (on ? 'border: none; background: #292451; color: #e0dfea; box-shadow: inset 0 0 0 2px #7240f5;' : 'border: 1px solid #41414c; background: transparent; color: #bfbfca;')
+        };
+      }),
+      noteText: st.note || 'Como foi esta série?',
+      noteColor: st.note ? '#e0dfea' : '#95959f',
+      count: st.note.length,
+      tips: ['Pegada fechada', 'Com pausa', 'Senti dor', 'Técnica a melhorar'].map(function (t) {
+        return { label: t, add: function () { var n = st.note.trim(); self.setState({ note: n ? n + ', ' + t.toLowerCase() : t }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

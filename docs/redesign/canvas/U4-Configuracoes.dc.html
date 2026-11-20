@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Configurações</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="U1-Perfil.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Configurações</span>
+  </div>
+
+  <div style="padding: 4px 16px; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Aparência</span>
+      <div role="radiogroup" aria-label="Tema" style="display: flex; padding: 4px; border-radius: 999px; background: #1a1a26;">
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{t.sel}}" onClick="{{t.pick}}" style="{{t.style}}"><dc-import name="Icon" n="{{t.icon}}" c="{{t.color}}" s="{{16}}" hint-size="16px,16px"></dc-import>{{t.label}}</button></sc-for>
+      </div>
+      <div style="background: #1a1a26; border-radius: 20px; padding: 2px 16px;">
+        <sc-for list="{{region}}" as="r" hint-placeholder-count="3">
+          <button type="button" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; border: none; border-top: {{r.border}}; background: transparent; padding: 0; color: inherit; font-family: inherit; text-align: left;">
+            <span style="flex: 1; font-size: 15px; font-weight: 600;">{{r.label}}</span><span style="font-size: 13px; color: #9f9ea9;">{{r.value}}</span><dc-import name="Icon" n="chevR" c="#676673" s="{{16}}" hint-size="16px,16px"></dc-import>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Lembretes</span>
+      <div style="background: #1a1a26; border-radius: 20px; padding: 2px 16px;">
+        <sc-for list="{{notifs}}" as="n" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: {{n.border}};">
+            <dc-import name="Icon" n="{{n.icon}}" c="{{n.color}}" s="{{18}}" hint-size="18px,18px"></dc-import>
+            <span style="flex: 1; font-size: 15px; font-weight: 600;">{{n.label}}</span>
+            <button type="button" role="switch" aria-checked="{{n.onAria}}" aria-label="{{n.label}}" onClick="{{n.toggle}}" style="{{n.track}}"><span style="width: 20px; height: 20px; border-radius: 99px; background: #ffffff; display: block;"></span></button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 20px; padding: 2px 16px;">
+      <sc-for list="{{account}}" as="a" hint-placeholder-count="3">
+        <button type="button" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; border: none; border-top: {{a.border}}; background: transparent; padding: 0; color: {{a.color}}; font-family: inherit; text-align: left;">
+          <dc-import name="Icon" n="{{a.icon}}" c="{{a.color}}" s="{{18}}" hint-size="18px,18px"></dc-import><span style="flex: 1; font-size: 15px; font-weight: 600;">{{a.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; color: #9f9ea9; text-align: center;">Movfit 1.0.0</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { theme: 'dark', n: [true, true, false, true] }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var b = function (i) { return i ? '1px solid #2c2c39' : 'none'; };
+    var nd = [['Treino', 'dumbbell', '#ada0ff'], ['Água', 'droplet', '#4cc8ee'], ['Refeições', 'utensils', '#6ed08c'], ['Resumo da semana', 'calendar', '#bfbfca']];
+    return {
+      themes: [['light', 'Claro', 'sun'], ['dark', 'Escuro', 'moon'], ['system', 'Sistema', 'gear']].map(function (t) {
+        var on = t[0] === st.theme;
+        return { label: t[1], icon: t[2], color: on ? '#e0dfea' : '#9f9ea9', sel: on ? 'true' : 'false', pick: function () { self.setState({ theme: t[0] }); }, style: 'flex: 1; height: 40px; border: none; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; ' + (on ? 'background: #2c2c39; color: #e0dfea;' : 'background: transparent; color: #9f9ea9;') };
+      }),
+      region: [{ label: 'Unidades', value: 'kg, cm, ml', border: b(0) }, { label: 'Idioma', value: 'Português (BR)', border: b(1) }, { label: 'Fuso horário', value: 'São Paulo', border: b(2) }],
+      notifs: nd.map(function (d, i) {
+        var on = st.n[i];
+        return { label: d[0], icon: d[1], color: d[2], border: b(i), onAria: on ? 'true' : 'false', toggle: function () { var x = st.n.slice(); x[i] = !x[i]; self.setState({ n: x }); }, track: 'width: 46px; height: 28px; border: none; border-radius: 99px; padding: 4px; display: flex; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#7240f5' : '#41414c') + ';' };
+      }),
+      account: [{ label: 'Exportar meus dados', icon: 'download', color: '#e0dfea', border: b(0) }, { label: 'Sair da conta', icon: 'logout', color: '#e0dfea', border: b(1) }, { label: 'Excluir conta', icon: 'trash', color: '#ff958f', border: b(2) }]
+    };
+  }
+}
+</script>
+</body>
+</html>

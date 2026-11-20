@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Barra de navegação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Navegação principal" style="width: 390px; height: 96px; box-sizing: border-box; padding: 12px 12px 20px; display: flex; gap: 8px; align-items: center; font-family: Inter, system-ui, sans-serif; background: linear-gradient(180deg, rgba(18,17,30,0) 0%, rgba(18,17,30,0.92) 40%);">
+  <div style="flex: 1; height: 64px; box-sizing: border-box; border-radius: 999px; background: rgba(26,26,38,0.94); box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 0 0 1px #2c2c39; display: flex; align-items: center; justify-content: space-between; padding: 0 6px;">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <a href="{{t.href}}" aria-label="{{t.label}}" aria-current="{{t.current}}" style="{{t.style}}">
+        <dc-import name="Icon" n="{{t.icon}}" c="{{t.color}}" s="{{22}}" hint-size="22px,22px"></dc-import>
+        <span style="font-size: 10.5px; line-height: 12px; font-weight: 700; color: {{t.color}};">{{t.label}}</span>
+      </a>
+    </sc-for>
+  </div>
+  <a href="H2-AcoesRapidas.dc.html" aria-label="Registrar rápido" style="width: 64px; height: 64px; border-radius: 999px; background: #7240f5; box-shadow: 0 8px 24px rgba(114,64,245,0.45); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+    <dc-import name="Icon" n="plus" c="#ffffff" s="{{28}}" sw="{{2.4}}" hint-size="28px,28px"></dc-import>
+  </a>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["hoje","dieta","treino","progresso","none"],"default":"hoje"},"$preview":{"width":390,"height":96}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var active = this.props.active || 'hoje';
+    var defs = [
+      { id: 'hoje', label: 'Hoje', icon: 'home', href: 'H1-Hoje.dc.html', on: '#ffffff', soft: '#2c2c39' },
+      { id: 'dieta', label: 'Dieta', icon: 'utensils', href: 'D1-Dieta.dc.html', on: '#6ed08c', soft: '#122d1a' },
+      { id: 'treino', label: 'Treino', icon: 'dumbbell', href: 'T1-Treino.dc.html', on: '#ada0ff', soft: '#352b6c' },
+      { id: 'progresso', label: 'Progresso', icon: 'trend', href: 'P1-Peso.dc.html', on: '#f293d0', soft: '#361c2c' }
+    ];
+    return {
+      tabs: defs.map(function (d) {
+        var on = d.id === active;
+        return {
+          label: d.label, icon: d.icon, href: d.href, current: on ? 'page' : 'false',
+          color: on ? d.on : '#9f9ea9',
+          style: 'width: 70px; height: 52px; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none;' + (on ? ' background: ' + d.soft + ';' : '')
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

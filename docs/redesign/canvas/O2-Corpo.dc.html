@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seu corpo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 0;">
+    <a href="O1-Objetivo.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <div role="progressbar" aria-label="Passo 2 de 6" aria-valuenow="2" aria-valuemin="1" aria-valuemax="6" style="flex: 1; display: flex; gap: 4px;"><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #2c2c39;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #2c2c39;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #2c2c39;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #2c2c39;"></span></div>
+    <button type="button" style="height: 44px; padding: 0 10px; border: none; background: transparent; color: #9f9ea9; font-family: inherit; font-size: 14px; font-weight: 700;">Sair</button>
+  </div>
+  <div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px;">
+      <span style="font-size: 13px; font-weight: 700; color: #ada0ff;">Passo 2 de 6</span>
+      <span style="font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.6px;">Seu corpo</span>
+      <span style="font-size: 15px; line-height: 22px; color: #bfbfca;">Com isso calculamos quanto você gasta por dia.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #bfbfca; padding: 0 4px;"><span>Sexo biológico</span><span style="font-weight: 600; color: #9f9ea9;"></span></span>
+      <div role="radiogroup" aria-label="Sexo biológico" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #1a1a26;"><button type="button" role="radio" aria-checked="true" style="flex: 1; height: 44px; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; background: #7240f5; color: #ffffff;">Masculino</button><button type="button" role="radio" aria-checked="false" style="flex: 1; height: 44px; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; background: transparent; color: #bfbfca;">Feminino</button></div>
+      <span style="font-size: 12px; color: #9f9ea9; padding: 0 4px;">Usado só no cálculo do metabolismo.</span>
+    </div>
+    <dc-import name="Field" label="Data de nascimento" value="12/03/1997" ph="DD/MM/AAAA" aside="29 anos" hint-size="358px,80px"></dc-import>
+    <div style="display: flex; gap: 16px;"><dc-import name="Field" label="Altura" value="178" unit="cm" w="{{171}}" hint-size="171px,80px"></dc-import><dc-import name="Field" label="Peso atual" value="78,4" unit="kg" w="{{171}}" hint-size="171px,80px"></dc-import></div>
+    <dc-import name="Field" label="Peso alvo" value="82" unit="kg" aside="opcional" hint="Ajuda a acompanhar sua evolução até lá." focus="{{yes}}" hint-size="358px,104px"></dc-import>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 24px; background: #12111e; border-top: 1px solid #2c2c39;">
+    <a href="O3-Rotina.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Continuar</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

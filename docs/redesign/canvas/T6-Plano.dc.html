@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Plano de treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 12px 8px 0;">
+    <a href="{{backHref}}" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1;"></span>
+    <a href="C1-EditorPlano.dc.html" aria-label="Editar plano" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="pencil" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    <a href="T9-MenuPlano.dc.html" aria-label="Mais opções do plano" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="more" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 4px;">
+      <span style="font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -0.6px;">{{name}}</span>
+      <span style="font-size: 13px; color: #9f9ea9;">{{meta}}</span>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 22px; padding: 12px 14px 6px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 4px;">
+        <span style="font-size: 15px; font-weight: 800;">{{weekTitle}}</span>
+        <span style="font-size: 13px; font-weight: 700; color: {{weekCountColor}};">{{weekCount}}</span>
+      </div>
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <a href="{{d.href}}" aria-label="{{d.aria}}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; border-top: {{d.border}}; text-decoration: none; color: inherit;">
+          <span style="width: 30px; font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: {{d.dayColor}};">{{d.day}}</span>
+          <span style="{{d.tile}}">{{d.letter}}</span>
+          <span style="flex: 1; font-size: 14px; font-weight: {{d.nameWeight}}; color: {{d.nameColor}};">{{d.name}}</span>
+          <span style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: {{d.statusColor}};"><sc-if value="{{d.hasIcon}}" hint-placeholder-val="{{no}}"><dc-import name="Icon" n="{{d.icon}}" c="{{d.statusColor}}" s="{{14}}" sw="{{2.4}}" hint-size="14px,14px"></dc-import></sc-if>{{d.status}}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 22px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 6px;">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 15px; font-weight: 800;">Séries por músculo na semana</span>
+        <span style="font-size: 13px; line-height: 18px; color: #bfbfca;">{{summary}}</span>
+      </div>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 28px; gap: 8px; font-size: 10px; font-weight: 700; color: #9f9ea9;">
+        <span></span><span style="position: relative; height: 12px;"><span style="position: absolute; left: {{bandL}}%; width: {{bandW}}%; text-align: center;">faixa ideal 10 a 20</span></span><span></span>
+      </div>
+      <sc-for list="{{muscles}}" as="m" hint-placeholder-count="10">
+        <button type="button" aria-expanded="{{m.exp}}" aria-label="{{m.aria}}" onClick="{{m.toggle}}" style="border: none; background: transparent; padding: 0; font-family: inherit; color: inherit; text-align: left; display: flex; flex-direction: column; gap: 4px;">
+          <span style="display: grid; grid-template-columns: 84px minmax(0, 1fr) 28px; gap: 8px; align-items: center; min-height: 22px;">
+            <span style="font-size: 13px; font-weight: 600; color: #bfbfca;">{{m.name}}</span>
+            <span style="position: relative; height: 10px; border-radius: 99px; background: #2c2c39;">
+              <span style="position: absolute; top: -4px; bottom: -4px; left: {{bandL}}%; width: {{bandW}}%; border-radius: 4px; background: rgba(255,255,255,0.07);"></span>
+              <span style="{{m.bar}}"></span>
+            </span>
+            <span style="text-align: right; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: {{m.numColor}};">{{m.v}}</span>
+          </span>
+          <sc-if value="{{m.open}}" hint-placeholder-val="{{no}}"><span style="padding-left: 92px; font-size: 12px; color: #9f9ea9;">{{m.from}}</span></sc-if>
+        </button>
+      </sc-for>
+      <span style="font-size: 11px; color: #9f9ea9; padding-top: 2px;">Toque num músculo para ver de quais treinos vêm as séries.</span>
+    </div>
+  </div>
+
+  <sc-if value="{{old}}" hint-placeholder-val="{{no}}">
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 22px; display: flex; flex-direction: column; gap: 8px; background: #12111e; border-top: 1px solid #2c2c39;">
+      <a href="T1-Treino.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Usar este plano</a>
+      <span style="text-align: center; font-size: 12px; color: #9f9ea9;">O plano atual vai para Anteriores, sem perder o histórico.</span>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"old":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: 'Peito' }; }
+  renderVals() {
+    var self = this, old = !!this.props.old, SMAX = 24;
+    var plan = old ? {
+      name: 'ABC - PPL', meta: '3 treinos por semana · ganhar massa · usado em outubro',
+      days: [['SEG', 'A', 'Empurrar'], ['TER'], ['QUA', 'B', 'Puxar'], ['QUI'], ['SEX', 'C', 'Pernas'], ['SÁB'], ['DOM']],
+      muscles: [['Peito', 8, 'A 8'], ['Costas', 9, 'B 9'], ['Ombros', 6, 'A 6'], ['Bíceps', 4, 'B 4'], ['Tríceps', 4, 'A 4'], ['Quadríceps', 8, 'C 8'], ['Posterior', 5, 'C 5'], ['Glúteos', 4, 'C 4'], ['Panturrilha', 3, 'C 3'], ['Core', 3, 'C 3']]
+    } : {
+      name: 'Meu plano', meta: '5 treinos por semana · ganhar massa muscular',
+      days: [['SEG', 'A', 'Peito e tríceps', 'miss'], ['TER', 'B', 'Costas e bíceps', 'miss'], ['QUA', 'C', 'Pernas', 'miss'], ['QUI', 'D', 'Ombros e peito', 'miss'], ['SEX', 'E', 'Posterior e glúteos', 'today'], ['SÁB'], ['DOM']],
+      muscles: [['Peito', 12, 'A 5 · D 7'], ['Costas', 14, 'B 10 · E 4'], ['Ombros', 9, 'A 1 · D 8'], ['Bíceps', 8, 'B 6 · D 2'], ['Tríceps', 9, 'A 3 · D 6'], ['Quadríceps', 10, 'C 10'], ['Posterior', 8, 'C 2 · E 6'], ['Glúteos', 6, 'C 2 · E 4'], ['Panturrilha', 4, 'C 4'], ['Core', 6, 'C 3 · E 3']]
+    };
+    var inBand = plan.muscles.filter(function (m) { return m[1] >= 10 && m[1] <= 20; }).length;
+    var below = plan.muscles.filter(function (m) { return m[1] < 10; }).length;
+    var pct = function (v) { return (100 * v / SMAX).toFixed(1); };
+    var days = plan.days.map(function (d, i) {
+      var rest = d.length === 1, st = d[3], status = '', icon = '', color = '#9f9ea9';
+      if (rest) { status = 'Descanso'; icon = 'moon'; }
+      else if (!old && st === 'today') { status = 'Feito hoje'; icon = 'check'; color = '#6ed08c'; }
+      else if (!old && st === 'miss') { status = 'Não feito'; }
+      else if (old) { status = ''; }
+      return {
+        day: d[0], letter: rest ? '' : d[1], name: rest ? 'Descanso' : d[2],
+        href: rest ? '#' : 'T2-TreinoDia.dc.html',
+        aria: d[0] + ', ' + (rest ? 'descanso' : 'treino ' + d[1] + ', ' + d[2] + (status ? ', ' + status.toLowerCase() : '')),
+        border: i ? '1px solid #2c2c39' : 'none',
+        dayColor: !old && i === 4 ? '#ada0ff' : '#9f9ea9',
+        tile: 'width: 30px; height: 30px; flex-shrink: 0; box-sizing: border-box; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; ' + (rest ? 'border: 1.5px dashed #41414c;' : 'background: #352b6c; color: #ada0ff;'),
+        nameWeight: rest ? 500 : 700, nameColor: rest ? '#9f9ea9' : '#e0dfea',
+        status: rest ? '' : status, statusColor: color, icon: icon || 'check', hasIcon: !rest && !!icon && status !== ''
+      };
+    });
+    var muscles = plan.muscles.map(function (m) {
+      var on = self.state.open === m[0], ok = m[1] >= 10 && m[1] <= 20;
+      return {
+        name: m[0], v: m[1], from: 'Vem de: treino ' + m[2].replace(/ · /g, ' · treino '), open: on, exp: on ? 'true' : 'false',
+        aria: m[0] + ', ' + m[1] + ' séries por semana' + (ok ? ', na faixa ideal' : m[1] < 10 ? ', faltam ' + (10 - m[1]) + ' para a faixa ideal' : ', acima da faixa'),
+        toggle: function () { self.setState({ open: on ? '' : m[0] }); },
+        numColor: ok ? '#b3e6bf' : '#e0dfea',
+        bar: 'position: absolute; left: 0; top: 0; height: 10px; border-radius: 99px; width: ' + pct(m[1]) + '%; background: ' + (ok ? '#6ed08c' : '#8b6fff') + ';'
+      };
+    });
+    return {
+      no: false, old: old,
+      backHref: old ? 'T7-MeusPlanos.dc.html' : 'T1-Treino.dc.html',
+      name: plan.name, meta: plan.meta,
+      weekTitle: old ? 'Como fica a semana' : 'Esta semana',
+      weekCount: old ? '3 treinos' : '1 de 5 feitos',
+      weekCountColor: old ? '#9f9ea9' : '#ada0ff',
+      days: days,
+      summary: inBand + ' de 10 músculos estão na faixa ideal. ' + (below ? below + (below === 1 ? ' fica abaixo de 10 séries.' : ' ficam abaixo de 10 séries.') : ''),
+      bandL: pct(10), bandW: pct(10),
+      muscles: muscles
+    };
+  }
+}
+</script>
+</body>
+</html>

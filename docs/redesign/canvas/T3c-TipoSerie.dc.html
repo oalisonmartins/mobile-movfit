@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tipo da série</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #0d0c17;">
+  <dc-import name="T3-Execucao" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.7);"></div>
+
+  <div role="dialog" aria-label="Tipo da série D" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 16px 24px; display: flex; flex-direction: column; gap: 14px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 0 4px;">
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 800;">Tipo da série D</span><span style="font-size: 13px; color: #9f9ea9;">Supino reto com barra · série adicionada hoje</span></div>
+      <a href="T3-Execucao.dc.html" aria-label="Fechar" style="width: 40px; height: 40px; border-radius: 99px; background: #2c2c39; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import></a>
+    </div>
+
+    <div role="radiogroup" aria-label="Tipos de série" style="display: flex; flex-direction: column; gap: 12px;">
+      <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="padding: 0 4px; font-size: 12px; font-weight: 700; color: #9f9ea9;">{{g.name}}</span>
+          <div style="border-radius: 18px; background: #12111e; padding: 2px 6px;">
+            <sc-for list="{{g.items}}" as="t" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; border-top: {{t.border}};">
+                <button type="button" role="radio" aria-checked="{{t.sel}}" onClick="{{t.pick}}" style="flex: 1; min-height: 56px; border: none; background: transparent; padding: 0 6px; display: flex; align-items: center; gap: 12px; font-family: inherit; color: inherit; text-align: left;">
+                  <span style="width: 32px; height: 32px; border-radius: 10px; background: {{t.soft}}; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: {{t.color}};">{{t.short}}</span>
+                  <span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">{{t.label}}</span><span style="font-size: 12px; color: #9f9ea9;">{{t.desc}}</span></span>
+                  <span style="{{t.radio}}"><span style="{{t.dot}}"></span></span>
+                </button>
+                <sc-if value="{{t.custom}}" hint-placeholder-val="{{no}}"><button type="button" aria-label="Excluir tipo {{t.label}}" style="width: 40px; height: 40px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="trash" c="#9f9ea9" s="{{16}}" hint-size="16px,16px"></dc-import></button></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <button type="button" style="height: 48px; border: none; background: transparent; padding: 0 6px; display: flex; align-items: center; gap: 12px; color: #ada0ff; font-family: inherit; font-size: 15px; font-weight: 700;"><span style="width: 32px; display: flex; justify-content: center;"><dc-import name="Icon" n="plus" c="#ada0ff" s="{{18}}" sw="{{2.4}}" hint-size="18px,18px"></dc-import></span>Criar tipo personalizado</button>
+    <span style="padding: 0 6px; font-size: 12px; color: #9f9ea9;">Séries que vieram do plano mantêm o tipo definido nele.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'DROP_SET' }; }
+  renderVals() {
+    var self = this, cur = this.state.sel;
+    var item = function (id, short, label, desc, color, soft, custom) { return { id: id, short: short, label: label, desc: desc, color: color, soft: soft, custom: !!custom }; };
+    var groups = [
+      { name: 'Preparação', items: [item('WARM_UP', 'A', 'Aquecimento', 'Carga leve para aquecer a articulação', '#f7d0a1', '#342208'), item('FEEDER', 'P', 'Preparatória', 'Aproximação da carga de trabalho, sem fadiga', '#a0e3fb', '#022b37')] },
+      { name: 'Trabalho', items: [item('NORMAL', '1', 'Válida', 'Série de trabalho que conta para a evolução', '#e0dfea', '#2c2c39')] },
+      { name: 'Técnica', items: [item('DROP_SET', 'D', 'Drop-set', 'Reduz a carga logo após a série, sem descanso', '#fbc5e5', '#361c2c'), item('FAILURE', 'F', 'Até a falha', 'Repetições até não conseguir mais', '#ffc8c3', '#3a1c1a'), item('RP', 'R', 'Rest-pause', 'Tipo personalizado criado por você', '#bcb2ff', '#292451', true)] }
+    ];
+    return {
+      no: false,
+      groups: groups.map(function (g) {
+        return {
+          name: g.name,
+          items: g.items.map(function (t, i) {
+            var on = t.id === cur;
+            return Object.assign({}, t, {
+              sel: on ? 'true' : 'false', border: i ? '1px solid #2c2c39' : 'none',
+              pick: function () { self.setState({ sel: t.id }); },
+              radio: 'width: 22px; height: 22px; border-radius: 99px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (on ? '#7240f5' : '#676673') + ';',
+              dot: 'width: 10px; height: 10px; border-radius: 99px; background: ' + (on ? '#8b6fff' : 'transparent') + ';'
+            });
+          })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

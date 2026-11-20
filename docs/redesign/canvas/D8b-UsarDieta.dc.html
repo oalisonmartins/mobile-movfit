@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Usar esta dieta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #0d0c17;">
+  <dc-import name="D8-DietaAnterior" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.7);"></div>
+  <div role="dialog" aria-label="Usar uma dieta abaixo da sua meta?" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <span style="width: 52px; height: 52px; border-radius: 18px; background: #342208; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="alert" c="#fbb961" s="{{24}}" hint-size="24px,24px"></dc-import></span>
+    <div style="display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 22px; font-weight: 800;">Usar uma dieta abaixo da sua meta?</span><span style="font-size: 14px; line-height: 20px; color: #bfbfca;">Cutting leve tem 1.392 kcal. Sua meta atual é 2.967 kcal, calculada para ganhar massa.</span></div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+      <div style="padding: 12px 14px; border-radius: 16px; background: #12111e; display: flex; flex-direction: column;"><span style="font-size: 12px; color: #9f9ea9;">Esta dieta</span><span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">1.392</span></div>
+      <div style="padding: 12px 14px; border-radius: 16px; background: #12111e; display: flex; flex-direction: column;"><span style="font-size: 12px; color: #9f9ea9;">Sua meta</span><span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">2.967</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <a href="D1-Dieta.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Usar mesmo assim</a>
+      <a href="D7-EditarDieta.dc.html" style="height: 48px; border-radius: 999px; color: #e0dfea; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Ajustar antes de usar</a>
+      <a href="D8-DietaAnterior.dc.html" style="height: 48px; border-radius: 999px; color: #e0dfea; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #9f9ea9;">Cancelar</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

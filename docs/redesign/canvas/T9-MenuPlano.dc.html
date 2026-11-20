@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Menu do plano</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #12111e;">
+  <dc-import name="T1-Treino" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.66);"></div>
+
+  <div role="dialog" aria-label="Opções do plano" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 8px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0 10px;">
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 20px; font-weight: 800;">Meu plano</span><span style="font-size: 13px; color: #9f9ea9;">5 treinos por semana · ganhar massa</span></div>
+      <a href="T1-Treino.dc.html" aria-label="Fechar" style="width: 40px; height: 40px; border-radius: 99px; background: #2c2c39; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import></a>
+    </div>
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+      <a href="{{it.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 60px; border-top: {{it.border}}; text-decoration: none; color: #e0dfea;">
+        <span style="width: 36px; height: 36px; border-radius: 12px; background: #352b6c; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="{{it.icon}}" c="#ada0ff" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700;">{{it.label}}</span>
+        <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+      </a>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var it = function (label, icon, href, first) { return { label: label, icon: icon, href: href, border: first ? 'none' : '1px solid #2c2c39' }; };
+    return {
+      items: [
+        it('Ver o plano da semana', 'clipboard', 'T6-Plano.dc.html', true),
+        it('Histórico de treinos', 'history', 'T8-Historico.dc.html'),
+        it('Meus planos', 'folder', 'T7-MeusPlanos.dc.html'),
+        it('Gerar novo plano', 'sparkle', 'T7-MeusPlanos.dc.html'),
+        it('Preferências de treino', 'sliders', 'U2-Preferencias.dc.html')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

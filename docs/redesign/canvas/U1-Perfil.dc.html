@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Perfil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="H1-Hoje.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+      <span style="width: 88px; height: 88px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 800; color: #ada0ff;">AG</span>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 22px; font-weight: 800;">Alison Gabriel</span><span style="font-size: 13px; color: #9f9ea9;">Ganhar massa muscular · plano Gratuito</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #1a1a26; border-radius: 22px; padding: 14px 6px;">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; border-left: {{s.border}};"><span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">{{s.v}}</span><span style="font-size: 11px; color: #9f9ea9;">{{s.l}}</span></div>
+      </sc-for>
+    </div>
+
+    <a href="U3-Assinatura.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 22px; background: #3d2c84; text-decoration: none; color: #ffffff;">
+      <dc-import name="Icon" n="crown" c="#ffffff" s="{{22}}" hint-size="22px,22px"></dc-import>
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 800;">Conheça o Pro</span><span style="font-size: 12px; color: #bcb2ff;">Metas recalculadas sozinhas e histórico sem limite</span></div>
+      <dc-import name="Icon" n="chevR" c="#bcb2ff" s="{{18}}" hint-size="18px,18px"></dc-import>
+    </a>
+
+    <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+        <a href="{{r.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 58px; border-top: {{r.border}}; text-decoration: none; color: inherit;">
+          <dc-import name="Icon" n="{{r.icon}}" c="#bfbfca" s="{{20}}" hint-size="20px,20px"></dc-import>
+          <span style="flex: 1; font-size: 15px; font-weight: 600;">{{r.label}}</span>
+          <span style="font-size: 13px; color: #9f9ea9;">{{r.value}}</span>
+          <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var r = function (label, icon, value, href, first) { return { label: label, icon: icon, value: value, href: href, border: first ? 'none' : '1px solid #2c2c39' }; };
+    return {
+      stats: [{ v: '1', l: 'dia de sequência', border: 'none' }, { v: '12', l: 'treinos feitos', border: '1px solid #2c2c39' }, { v: '20', l: 'dias com dieta', border: '1px solid #2c2c39' }],
+      rows: [r('Metas e preferências', 'target', '2.993 kcal', 'U2-Preferencias.dc.html', true), r('Assinatura', 'crown', 'Gratuito', 'U3-Assinatura.dc.html'), r('Configurações', 'gear', '', 'U4-Configuracoes.dc.html'), r('Alterar senha', 'key', '', 'U5-Senha.dc.html')]
+    };
+  }
+}
+</script>
+</body>
+</html>

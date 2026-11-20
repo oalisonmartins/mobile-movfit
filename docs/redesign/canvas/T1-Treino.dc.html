@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 300px; background: radial-gradient(120% 100% at 15% 0%, rgba(114,64,245,0.22) 0%, rgba(18,17,30,0) 70%);"></div>
+
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 40px; height: 40px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 14px; text-decoration: none;">AG</a>
+      <span style="flex: 1;"></span>
+      <a href="T6-Plano.dc.html" aria-label="Editar plano" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="pencil" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+      <a href="T9-MenuPlano.dc.html" aria-label="Mais opções do plano" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="more" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #ada0ff;"><dc-import name="Icon" n="dumbbell" c="#ada0ff" s="{{16}}" hint-size="16px,16px"></dc-import>Treino · Meu plano</span>
+      <span style="font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.6px;">1 de 5 treinos</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #f7d0a1;"><dc-import name="Icon" n="flame" c="#fbb961" s="{{15}}" filled="{{yes}}" hint-size="15px,15px"></dc-import>1 dia de sequência</span>
+    </div>
+
+    <div role="tablist" aria-label="Semana" style="position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 14px 6px 10px; border-radius: 22px; background: #1a1a26;">
+      <span style="position: absolute; left: 9%; right: 9%; top: 49px; height: 2px; background: #41414c;"></span>
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button type="button" role="tab" aria-selected="{{d.sel}}" aria-label="{{d.aria}}" style="position: relative; border: none; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: inherit;">
+          <span style="font-size: 11px; font-weight: 700; color: {{d.labelColor}};">{{d.label}}</span>
+          <span style="{{d.node}}">{{d.text}}</span>
+          <span style="{{d.bar}}"></span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="position: relative; overflow: hidden; background: #3d2c84; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px;">
+      <span aria-hidden="true" style="position: absolute; right: -10px; top: -34px; font-size: 200px; line-height: 200px; font-weight: 800; color: #bcb2ff; opacity: 0.1;">E</span>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 12px; font-weight: 800; color: #b3e6bf; display: flex; align-items: center; gap: 4px;"><dc-import name="Icon" n="check" c="#b3e6bf" s="{{14}}" sw="{{3}}" hint-size="14px,14px"></dc-import>Feito hoje · Treino E</span>
+        <span style="font-size: 26px; line-height: 31px; font-weight: 800; color: #ffffff;">Posterior e glúteos</span>
+      </div>
+      <div style="display: flex;">
+        <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 19px; font-weight: 800; color: #ffffff;">4</span><span style="font-size: 12px; color: #bcb2ff;">exercícios</span></div>
+        <div style="flex: 1; display: flex; flex-direction: column; padding-left: 12px; border-left: 1px solid #857ad1;"><span style="font-size: 19px; font-weight: 800; color: #ffffff;">60 min</span><span style="font-size: 12px; color: #bcb2ff;">duração</span></div>
+        <div style="flex: 1; display: flex; flex-direction: column; padding-left: 12px; border-left: 1px solid #857ad1;"><span style="font-size: 19px; font-weight: 800; color: #ffffff;">14</span><span style="font-size: 12px; color: #bcb2ff;">séries</span></div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="T4-Concluido.dc.html" style="flex: 1; height: 48px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #ffffff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Ver resumo</a>
+        <a href="T5-Compartilhar.dc.html" aria-label="Compartilhar treino" style="width: 48px; height: 48px; border-radius: 999px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="share" c="#ffffff" s="{{20}}" hint-size="20px,20px"></dc-import></a>
+      </div>
+    </div>
+
+    <a href="T2-TreinoDia.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 22px; background: #1a1a26; text-decoration: none; color: inherit;">
+      <span style="font-size: 26px; font-weight: 800; color: #ada0ff; width: 26px; text-align: center;">A</span>
+      <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 12px; color: #9f9ea9;">Próximo · segunda</span><span style="font-size: 15px; font-weight: 700;">Peito e tríceps</span></div>
+      <dc-import name="Icon" n="chevR" c="#9f9ea9" s="{{18}}" hint-size="18px,18px"></dc-import>
+    </a>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="treino" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var node = function (kind) {
+      var b = 'width: 34px; height: 34px; box-sizing: border-box; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800;';
+      if (kind === 'done') return b + ' background: #008542; color: #ffffff;';
+      if (kind === 'missed') return b + ' background: #1a1a26; border: 1.5px dashed #41414c; color: #95959f;';
+      return 'width: 8px; height: 8px; margin: 13px 0; border-radius: 99px; background: #676673;';
+    };
+    var d = function (label, kind, text, today, aria) {
+      return { label: label, node: node(kind), text: text, sel: today ? 'true' : 'false', aria: aria, labelColor: today ? '#ada0ff' : '#9f9ea9', bar: 'width: 16px; height: 3px; border-radius: 99px; background: ' + (today ? '#7240f5' : 'transparent') + ';' };
+    };
+    return {
+      yes: true,
+      days: [d('SEG', 'missed', 'A', false, 'Segunda: treino A, não feito'), d('TER', 'missed', 'B', false, 'Terça: treino B, não feito'), d('QUA', 'missed', 'C', false, 'Quarta: treino C, não feito'), d('QUI', 'missed', 'D', false, 'Quinta: treino D, não feito'), d('SEX', 'done', '✓', true, 'Sexta, hoje: treino E, feito'), d('SÁB', 'rest', '', false, 'Sábado: descanso'), d('DOM', 'rest', '', false, 'Domingo: descanso')]
+    };
+  }
+}
+</script>
+</body>
+</html>

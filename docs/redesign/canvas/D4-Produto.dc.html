@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Produto encontrado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #12111e;">
+  <dc-import name="D3-Scanner" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.55);"></div>
+
+  <div role="dialog" aria-label="Produto encontrado" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; gap: 14px; align-items: center;">
+      <span style="width: 52px; height: 52px; border-radius: 16px; background: #122d1a; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="check" c="#6ed08c" s="{{24}}" sw="{{2.6}}" hint-size="24px,24px"></dc-import></span>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 18px; font-weight: 800;">Aveia em flocos finos</span>
+        <span style="font-size: 13px; color: #9f9ea9;">Quaker · Open Food Facts</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 20px; background: #12111e;">
+      <span style="font-size: 14px; font-weight: 700; color: #bfbfca;">Porção</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" aria-label="Diminuir porção" onClick="{{less}}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid #676673; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="minus" c="#e0dfea" s="{{18}}" hint-size="18px,18px"></dc-import></button>
+        <span style="min-width: 72px; text-align: center; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">{{grams}} g</span>
+        <button type="button" aria-label="Aumentar porção" onClick="{{more}}" style="width: 44px; height: 44px; border-radius: 99px; border: 1px solid #676673; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="plus" c="#e0dfea" s="{{18}}" hint-size="18px,18px"></dc-import></button>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+      <sc-for list="{{facts}}" as="f" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums;">{{f.value}}</span>
+          <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #9f9ea9;"><span style="width: 7px; height: 7px; border-radius: 99px; background: {{f.color}};"></span>{{f.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <a href="D1-Dieta.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Adicionar ao jantar</a>
+      <a href="D3-Scanner.dc.html" style="height: 44px; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-size: 15px; font-weight: 700; text-decoration: none;">Escanear outro</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { grams: 40 }; }
+  renderVals() {
+    var self = this, g = this.state.grams, k = g / 100;
+    var fmt = function (v) { return (Math.round(v * 10) / 10).toString().replace('.', ','); };
+    return {
+      grams: g,
+      less: function () { self.setState({ grams: Math.max(10, g - 10) }); },
+      more: function () { self.setState({ grams: g + 10 }); },
+      facts: [
+        { value: Math.round(394 * k), label: 'kcal', color: '#e0dfea' },
+        { value: fmt(13.9 * k), label: 'Proteína', color: '#6ed08c' },
+        { value: fmt(67 * k), label: 'Carbo', color: '#4cc8ee' },
+        { value: fmt(8.5 * k), label: 'Gordura', color: '#fbb961' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

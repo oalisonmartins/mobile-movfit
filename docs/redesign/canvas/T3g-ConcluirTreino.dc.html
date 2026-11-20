@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Concluir treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #0d0c17;">
+  <dc-import name="T3-Execucao" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.7);"></div>
+
+  <div role="dialog" aria-label="Concluir o treino agora?" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 24px; display: flex; flex-direction: column; gap: 16px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <span style="width: 52px; height: 52px; border-radius: 18px; background: #342208; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="flag" c="#fbb961" s="{{24}}" hint-size="24px,24px"></dc-import></span>
+    <div style="display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 22px; font-weight: 800;">Concluir o treino agora?</span>
+      <span style="font-size: 14px; line-height: 20px; color: #bfbfca;">10 séries ainda não foram concluídas e não serão salvas.</span>
+    </div>
+    <div style="border-radius: 16px; background: #12111e; padding: 2px 14px;">
+      <sc-for list="{{left}}" as="l" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; min-height: 40px; border-top: {{l.border}}; font-size: 13px;"><span style="flex: 1; color: #bfbfca;">{{l.name}}</span><span style="font-weight: 700; color: #f7d0a1; font-variant-numeric: tabular-nums;">{{l.left}}</span></div>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <a href="T4-Concluido.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Concluir treino</a>
+      <a href="T3-Execucao.dc.html" style="height: 48px; border-radius: 999px; color: #e0dfea; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Continuar treinando</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var l = function (name, left, i) { return { name: name, left: left, border: i ? '1px solid #2c2c39' : 'none' }; };
+    return { left: [l('Supino reto com barra', 'faltam 2', 0), l('Supino inclinado com halteres', 'faltam 2', 1), l('Tríceps corda', 'faltam 3', 2), l('Crucifixo na máquina', 'faltam 2', 3), l('Elevação lateral', 'falta 1', 4)] };
+  }
+}
+</script>
+</body>
+</html>

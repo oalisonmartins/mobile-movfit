@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pasta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+</helmet>
+<a href="{{href}}" aria-label="{{aria}}" style="{{box}}">
+  <span style="{{tab}}"></span>
+  <span style="{{back}}"></span>
+  <sc-for list="{{sheets}}" as="s" hint-placeholder-count="5">
+    <span style="{{s.style}}"><sc-if value="{{s.isIcon}}" hint-placeholder-val="{{no}}"><dc-import name="Icon" n="{{s.icon}}" c="{{s.color}}" s="{{s.size}}" hint-size="16px,16px"></dc-import></sc-if><sc-if value="{{s.isText}}" hint-placeholder-val="{{yes}}">{{s.t}}</sc-if></span>
+  </sc-for>
+  <span style="{{front}}">
+    <span style="display: flex; align-items: center; gap: 6px;">
+      <span style="{{nameStyle}}">{{name}}</span>
+      <sc-if value="{{active}}" hint-placeholder-val="{{no}}"><span style="display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: {{accentInk}};"><dc-import name="Icon" n="check" c="{{accentInk}}" s="{{14}}" sw="{{2.6}}" hint-size="14px,14px"></dc-import>Em uso</span></sc-if>
+    </span>
+    <span style="{{bigStyle}}">{{big}}</span>
+    <sc-if value="{{hasMacros}}" hint-placeholder-val="{{no}}"><span style="display: flex; gap: 2px; height: 6px;"><span style="{{mp}}"></span><span style="{{mc}}"></span><span style="{{mg}}"></span></span></sc-if>
+    <span style="{{metaStyle}}">{{meta}}</span>
+  </span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["lg","sm"],"default":"lg"},"area":{"editor":"enum","options":["treino","dieta"],"default":"treino"},"label":{"editor":"text","default":"Meu plano"},"big":{"editor":"text","default":""},"meta":{"editor":"text","default":"5 treinos por semana"},"sheets":{"editor":"text","default":"A,B,C,D,E"},"active":{"editor":"boolean","default":false},"macros":{"editor":"text","default":""},"href":{"editor":"text","default":"#"},"$preview":{"width":358,"height":220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var p = this.props, lg = p.size !== 'sm', diet = p.area === 'dieta', on = !!p.active;
+    var W = lg ? 358 : 171, H = lg ? 216 : 164;
+    var c = diet
+      ? (on ? { back: '#0f2a18', tab: '#0f2a18', sheet: '#1d4a2b', sheetInk: '#b3e6bf', front: '#163a22', line: '#6ed08c', ink: '#b3e6bf' } : { back: '#1f1e2c', tab: '#1f1e2c', sheet: '#2c2c39', sheetInk: '#bfbfca', front: '#1a1a26', line: '#41414c', ink: '#b3e6bf' })
+      : (on ? { back: '#292451', tab: '#292451', sheet: '#352b6c', sheetInk: '#ada0ff', front: '#3d2c84', line: '#857ad1', ink: '#bcb2ff' } : { back: '#1f1e2c', tab: '#1f1e2c', sheet: '#2c2c39', sheetInk: '#bfbfca', front: '#1a1a26', line: '#41414c', ink: '#ada0ff' });
+    var list = String(p.sheets || '').split(',').filter(function (x) { return x; });
+    var sw = lg ? 52 : 34, sh = lg ? 74 : 52, step = lg ? 40 : 24, left0 = lg ? 18 : 12, top0 = lg ? 24 : 22;
+    var sheets = list.map(function (s, i) {
+      var isIcon = s.indexOf('i:') === 0, mid = (list.length - 1) / 2;
+      return {
+        isIcon: isIcon, isText: !isIcon, icon: isIcon ? s.slice(2) : 'home', t: s, color: c.sheetInk, size: lg ? 20 : 15,
+        style: 'position: absolute; top: ' + (top0 + (i % 2) * 4) + 'px; left: ' + (left0 + i * step) + 'px; width: ' + sw + 'px; height: ' + sh + 'px; box-sizing: border-box; padding-top: ' + (lg ? 10 : 6) + 'px; border-radius: ' + (lg ? 12 : 9) + 'px; background: ' + c.sheet + '; box-shadow: 0 -1px 0 rgba(255,255,255,0.06), 0 6px 14px rgba(0,0,0,0.35); display: flex; justify-content: center; font-size: ' + (lg ? 20 : 15) + 'px; font-weight: 800; color: ' + c.sheetInk + '; transform: rotate(' + ((i - mid) * (lg ? 2.5 : 3)).toFixed(1) + 'deg);'
+      };
+    });
+    var m = String(p.macros || '').split(',').map(Number), hasM = m.length === 3 && m[0] > 0;
+    var tot = hasM ? m[0] * 4 + m[1] * 4 + m[2] * 9 : 1;
+    var seg = function (v, col, r) { return 'flex: ' + v + '; border-radius: ' + r + '; background: ' + col + ';'; };
+    var frontH = lg ? 126 : 96;
+    return {
+      no: false, yes: true,
+      href: p.href || '#',
+      aria: (p.label || '') + (on ? ', em uso' : '') + '. ' + (p.big ? p.big + '. ' : '') + (p.meta || ''),
+      box: 'position: relative; display: block; width: ' + W + 'px; height: ' + H + 'px; text-decoration: none; color: #e0dfea; font-family: Inter, system-ui, sans-serif;',
+      tab: 'position: absolute; top: 0; left: 0; width: ' + (lg ? 128 : 64) + 'px; height: 24px; border-radius: 12px 12px 0 0; background: ' + c.tab + ';',
+      back: 'position: absolute; top: 14px; left: 0; right: 0; bottom: 0; border-radius: 0 ' + (lg ? 22 : 18) + 'px ' + (lg ? 22 : 18) + 'px ' + (lg ? 22 : 18) + 'px; background: ' + c.back + ';',
+      sheets: sheets,
+      front: 'position: absolute; left: 0; right: 0; bottom: 0; height: ' + frontH + 'px; box-sizing: border-box; padding: ' + (lg ? '14px 16px' : '10px 12px') + '; border-radius: ' + (lg ? 22 : 18) + 'px; background: ' + c.front + '; box-shadow: inset 0 1px 0 ' + c.line + ', 0 -8px 18px rgba(0,0,0,0.28); display: flex; flex-direction: column; justify-content: flex-end; gap: ' + (lg ? 6 : 3) + 'px;',
+      name: p.label || '', active: on, accentInk: c.ink,
+      nameStyle: 'flex: 1; min-width: 0; font-size: ' + (lg ? 18 : 14) + 'px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
+      big: p.big || '',
+      bigStyle: p.big ? 'font-size: ' + (lg ? 24 : 16) + 'px; font-weight: 800; letter-spacing: -0.4px; font-variant-numeric: tabular-nums;' : 'display: none;',
+      hasMacros: hasM,
+      mp: seg(m[0] * 4 / tot, '#6ed08c', '99px 0 0 99px'), mc: seg((m[1] || 0) * 4 / tot, '#4cc8ee', '0'), mg: seg((m[2] || 0) * 9 / tot, '#fbb961', '0 99px 99px 0'),
+      meta: p.meta || '',
+      metaStyle: 'font-size: ' + (lg ? 13 : 11) + 'px; color: ' + (on ? '#bfbfca' : '#9f9ea9') + '; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;'
+    };
+  }
+}
+</script>
+</body>
+</html>

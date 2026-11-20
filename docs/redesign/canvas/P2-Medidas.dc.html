@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Progresso: medidas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 300px; background: radial-gradient(120% 100% at 15% 0%, rgba(242,147,208,0.15) 0%, rgba(18,17,30,0) 70%);"></div>
+
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 40px; height: 40px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 14px; text-decoration: none;">AG</a>
+      <span style="flex: 1;"></span>
+      <a href="P3-NovaMedicao.dc.html" style="height: 40px; padding: 0 16px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; text-decoration: none;"><dc-import name="Icon" n="plus" c="#ffffff" s="{{16}}" sw="{{2.4}}" hint-size="16px,16px"></dc-import>Nova medição</a>
+    </div>
+
+    <div role="tablist" aria-label="Progresso" style="display: flex; padding: 4px; border-radius: 999px; background: #1a1a26;">
+      <a href="P1-Peso.dc.html" role="tab" aria-selected="false" style="flex: 1; height: 40px; border-radius: 999px; color: #9f9ea9; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;"><dc-import name="Icon" n="scale" c="#9f9ea9" s="{{16}}" hint-size="16px,16px"></dc-import>Peso</a>
+      <a href="P2-Medidas.dc.html" role="tab" aria-selected="true" style="flex: 1; height: 40px; border-radius: 999px; background: #361c2c; color: #fbc5e5; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;"><dc-import name="Icon" n="ruler" c="#f293d0" s="{{16}}" hint-size="16px,16px"></dc-import>Medidas</a>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span style="font-size: 16px; font-weight: 800;">Evolução</span>
+          <span style="font-size: 12px; color: #9f9ea9;">Quanto cada medida mudou, em cm</span>
+        </div>
+        <div role="radiogroup" aria-label="Período" style="display: flex; gap: 2px;">
+          <sc-for list="{{ranges}}" as="r" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{r.sel}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></sc-for>
+        </div>
+      </div>
+
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #b3e6bf;"><dc-import name="Icon" n="trend" c="#6ed08c" s="{{16}}" hint-size="16px,16px"></dc-import>Avançou no objetivo de ganhar massa muscular</span>
+
+      <svg width="326" height="150" viewBox="0 0 326 150" role="img" aria-label="{{chartLabel}}">
+        <line x1="0" y1="14" x2="290" y2="14" stroke="#2c2c39"></line><line x1="0" y1="62" x2="290" y2="62" stroke="#2c2c39"></line><line x1="0" y1="110" x2="290" y2="110" stroke="#41414c"></line>
+        <text x="300" y="18" font-family="Inter" font-size="11" fill="#9f9ea9">2</text><text x="300" y="66" font-family="Inter" font-size="11" fill="#9f9ea9">1</text><text x="300" y="114" font-family="Inter" font-size="11" fill="#9f9ea9">0</text>
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="8"><rect x="{{b.x}}" y="{{b.y}}" width="{{b.w}}" height="{{b.h}}" rx="{{b.r}}" fill="{{b.c}}" fill-opacity="{{b.o}}"></rect></sc-for>
+        <sc-for list="{{dates}}" as="d" hint-placeholder-count="4"><text x="{{d.x}}" y="134" text-anchor="middle" font-family="Inter" font-size="11" font-weight="{{d.fw}}" fill="{{d.c}}">{{d.label}}</text></sc-for>
+      </svg>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid #2c2c39;">
+        <sc-for list="{{rows}}" as="v" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 8px; padding-top: 8px;">
+            <span style="width: 10px; height: 10px; border-radius: 99px; background: {{v.color}};"></span>
+            <span style="flex: 1; font-size: 15px; font-weight: 700;">{{v.name}} <span style="font-weight: 600; color: #9f9ea9;">{{v.cm}}</span></span>
+            <span style="display: flex; align-items: center; gap: 2px; font-size: 15px; font-weight: 800; color: #6ed08c; font-variant-numeric: tabular-nums;"><dc-import name="Icon" n="up" c="#6ed08c" s="{{15}}" sw="{{2.4}}" hint-size="15px,15px"></dc-import>{{v.delta}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between;"><span style="font-size: 13px; font-weight: 700; color: #bfbfca;">Comparar</span><span style="font-size: 12px; color: #9f9ea9;">{{count}} de 3</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.toggle}}" style="{{c.style}}"><span style="{{c.dot}}"></span>{{c.label}}</button></sc-for>
+          <button type="button" style="height: 36px; padding: 0 6px; border: none; background: transparent; color: #ada0ff; font-family: inherit; font-size: 13px; font-weight: 700;">+9 mais</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="progresso" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { r: '90d', sel: ['Ombros', 'Peito'] }; }
+  renderVals() {
+    var self = this, st = this.state;
+    // Séries na ordem fixa de seleção: a 1ª é o rosa da área, depois violeta e azul (tokens do chart).
+    var palette = ['#f293d0', '#8b6fff', '#4cc8ee'];
+    var data = { Ombros: { cm: '41,0 cm', v: [0, 0.5, 1.2, 2.0], d: '2,0 cm' }, Peito: { cm: '96,5 cm', v: [0, 0.3, 0.9, 1.5], d: '1,5 cm' }, Braço: { cm: '34,0 cm', v: [0, 0.2, 0.5, 0.8], d: '0,8 cm' }, Coxa: { cm: '56,5 cm', v: [0, 0.4, 0.6, 1.0], d: '1,0 cm' }, Cintura: { cm: '78,0 cm', v: [0, 0.1, 0.3, 0.5], d: '0,5 cm' } };
+    var labels = ['01/11', '05/11', '12/11', '20/11'];
+    var sel = st.sel, n = sel.length, slot = 290 / 4, bw = 12, gap = 2, bars = [];
+    labels.forEach(function (lab, gi) {
+      var groupW = n * bw + (n - 1) * gap, x0 = gi * slot + slot / 2 - groupW / 2;
+      sel.forEach(function (name, si) {
+        var v = data[name].v[gi], h = Math.max(3, v / 2 * 96);
+        bars.push({ x: (x0 + si * (bw + gap)).toFixed(1), y: (110 - h).toFixed(1), w: bw, h: h.toFixed(1), r: 6, c: palette[si], o: gi === 3 ? 1 : 0.45 });
+      });
+    });
+    return {
+      count: n,
+      chartLabel: 'Variação em cm de ' + sel.join(' e ') + ' entre 01/11 e 20/11',
+      ranges: ['30d', '90d', 'Tudo'].map(function (r) {
+        var on = r === st.r;
+        return { label: r, sel: on ? 'true' : 'false', pick: function () { self.setState({ r: r }); }, style: 'height: 32px; padding: 0 10px; border: none; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 700; ' + (on ? 'background: #361c2c; color: #fbc5e5;' : 'background: transparent; color: #9f9ea9;') };
+      }),
+      bars: bars,
+      dates: labels.map(function (l, i) { return { label: l, x: (i * slot + slot / 2).toFixed(1), c: i === 3 ? '#e0dfea' : '#9f9ea9', fw: i === 3 ? 800 : 600 }; }),
+      rows: sel.map(function (name, i) { return { name: name, cm: data[name].cm, delta: data[name].d, color: palette[i] }; }),
+      chips: Object.keys(data).map(function (name) {
+        var idx = sel.indexOf(name), on = idx >= 0;
+        return {
+          label: name, on: on ? 'true' : 'false',
+          toggle: function () {
+            var s = sel.slice();
+            if (on) { if (s.length > 1) s.splice(idx, 1); } else if (s.length < 3) s.push(name);
+            self.setState({ sel: s });
+          },
+          dot: 'width: 8px; height: 8px; border-radius: 99px; background: ' + (on ? palette[idx] : 'transparent') + '; box-shadow: inset 0 0 0 1.5px ' + (on ? palette[idx] : '#676673') + ';',
+          style: 'height: 36px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px; font-family: inherit; font-size: 13px; font-weight: 700; ' + (on ? 'border: none; background: #292451; color: #e0dfea; box-shadow: inset 0 0 0 1.5px #7240f5;' : 'border: 1px solid #41414c; background: transparent; color: #bfbfca;')
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

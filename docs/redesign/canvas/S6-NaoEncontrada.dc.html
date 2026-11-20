@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tela não encontrada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; left: 0; right: 0; top: 56px; display: flex; justify-content: center;"><dc-import name="Brand" v="horizontal" h="{{24}}" c="#676673" hint-size="94px,24px"></dc-import></div>
+  <div style="position: absolute; left: 0; right: 0; top: 230px; padding: 0 28px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;">
+    <span style="width: 104px; height: 104px; border-radius: 999px; background: #1a1a26; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="compass" c="#9f9ea9" s="{{44}}" sw="{{1.6}}" hint-size="44px,44px"></dc-import></span>
+    <div style="display: flex; flex-direction: column; gap: 8px;"><span style="font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -0.5px;">Esta tela não existe</span><span style="font-size: 15px; line-height: 22px; color: #bfbfca;">O link pode estar errado ou a tela mudou de lugar.</span></div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 16px 24px;"><a href="H1-Hoje.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Voltar ao início</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

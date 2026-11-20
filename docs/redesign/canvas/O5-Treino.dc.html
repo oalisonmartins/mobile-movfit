@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 0;">
+    <a href="O4-Alimentacao.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <div role="progressbar" aria-label="Passo 5 de 6" aria-valuenow="5" aria-valuemin="1" aria-valuemax="6" style="flex: 1; display: flex; gap: 4px;"><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #7240f5;"></span><span style="flex: 1; height: 4px; border-radius: 99px; background: #2c2c39;"></span></div>
+    <button type="button" style="height: 44px; padding: 0 10px; border: none; background: transparent; color: #9f9ea9; font-family: inherit; font-size: 14px; font-weight: 700;">Sair</button>
+  </div>
+  <div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 22px;">
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px;">
+      <span style="font-size: 13px; font-weight: 700; color: #ada0ff;">Passo 5 de 6</span>
+      <span style="font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.6px;">Seu treino</span>
+      <span style="font-size: 15px; line-height: 22px; color: #bfbfca;">Escolha os dias da semana e quanto tempo cada treino dura.</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;"><span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #bfbfca; padding: 0 4px;"><span>Experiência com musculação</span><span style="font-weight: 600; color: #9f9ea9;"></span></span><div role="radiogroup" aria-label="Experiência" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #1a1a26;"><button type="button" role="radio" aria-checked="false" style="flex: 1; height: 44px; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; background: transparent; color: #bfbfca;">Iniciante</button><button type="button" role="radio" aria-checked="true" style="flex: 1; height: 44px; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; background: #7240f5; color: #ffffff;">Intermediário</button><button type="button" role="radio" aria-checked="false" style="flex: 1; height: 44px; border: none; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; background: transparent; color: #bfbfca;">Avançado</button></div><span style="font-size: 12px; color: #9f9ea9; padding: 0 4px;">Treina há alguns meses e conhece os exercícios básicos.</span></div>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #bfbfca; padding: 0 4px;"><span>Em quais dias você treina?</span><span style="font-weight: 600; color: #9f9ea9;">{{countLabel}}</span></span>
+      <div role="group" aria-label="Dias de treino" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+          <button type="button" aria-pressed="{{d.pressed}}" aria-label="{{d.aria}}" onClick="{{d.toggle}}" style="border: none; background: transparent; padding: 0; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <span style="font-size: 11px; font-weight: 700; color: {{d.labelColor}};">{{d.day}}</span>
+            <span style="{{d.tile}}">{{d.letter}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; line-height: 17px; color: #9f9ea9; padding: 0 4px;">{{summary}}</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;"><span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #bfbfca; padding: 0 4px;"><span>Duração de cada treino</span><span style="font-weight: 600; color: #9f9ea9;"></span></span><div role="radiogroup" aria-label="Duração das sessões" style="display: flex; gap: 8px;"><button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 64px; border-radius: 18px; font-family: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #1a1a26; border: 2px solid transparent;"><span style="font-size: 15px; font-weight: 800;">Curta</span><span style="font-size: 12px; color: #9f9ea9;">até 40 min</span></button><button type="button" role="radio" aria-checked="true" style="flex: 1; min-height: 64px; border-radius: 18px; font-family: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #292451; border: 2px solid #7240f5;"><span style="font-size: 15px; font-weight: 800;">Média</span><span style="font-size: 12px; color: #bcb2ff;">40 a 70 min</span></button><button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 64px; border-radius: 18px; font-family: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #1a1a26; border: 2px solid transparent;"><span style="font-size: 15px; font-weight: 800;">Longa</span><span style="font-size: 12px; color: #9f9ea9;">70 min ou mais</span></button></div></div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 24px; background: #12111e; border-top: 1px solid #2c2c39;">
+    <a href="O6-Foco.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Continuar</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: [true, true, true, true, true, false, false] }; }
+  renderVals() {
+    var self = this, on = this.state.on, D = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'], F = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'], k = 0;
+    var days = D.map(function (d, i) {
+      var sel = on[i], letter = sel ? 'ABCDEFG'[k++] : '';
+      return {
+        day: d, letter: letter, pressed: sel ? 'true' : 'false',
+        aria: F[i] + (sel ? ', treino ' + letter : ', descanso'),
+        labelColor: sel ? '#ada0ff' : '#9f9ea9',
+        tile: 'width: 42px; height: 48px; box-sizing: border-box; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; ' + (sel ? 'background: #7240f5; color: #ffffff;' : 'border: 1.5px dashed #41414c; color: #676673;'),
+        toggle: function () { var n = on.slice(); n[i] = !n[i]; self.setState({ on: n }); }
+      };
+    });
+    var rest = F.filter(function (f, i) { return !on[i]; });
+    var restTxt = rest.length === 0 ? 'Sem dia de descanso: pense em deixar ao menos um.' : rest.length === 1 ? 'Descanso na ' + rest[0] + '.' : 'Descanso: ' + rest.slice(0, -1).join(', ') + ' e ' + rest[rest.length - 1] + '.';
+    var lastL = 'ABCDEFG'[k - 1];
+    return { yes: true, no: false, 
+      days: days,
+      countLabel: k + (k === 1 ? ' dia' : ' dias'),
+      summary: k === 0 ? 'Escolha ao menos 1 dia.' : (k === 1 ? '1 treino (A). ' : k + ' treinos, de A a ' + lastL + '. ') + restTxt
+    };
+  }
+}
+</script>
+</body>
+</html>

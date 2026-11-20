@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gráfico de músculos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<svg width="{{w}}" height="{{w}}" viewBox="0 0 300 300" role="img" aria-label="{{label}}" style="display: block;">
+  <sc-for list="{{paths}}" as="p" hint-placeholder-count="10"><path d="{{p.d}}" fill="{{p.fill}}" fill-opacity="{{p.fo}}" stroke="{{p.stroke}}" stroke-width="{{p.sw}}" stroke-dasharray="{{p.dash}}" stroke-linejoin="round"></path></sc-for>
+  <sc-for list="{{texts}}" as="t" hint-placeholder-count="10"><text x="{{t.x}}" y="{{t.y}}" text-anchor="{{t.a}}" font-family="Inter, system-ui, sans-serif" font-size="{{t.s}}" font-weight="{{t.fw}}" fill="{{t.c}}">{{t.t}}</text></sc-for>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["radar","roda","colmeia","faixa","mosaico"],"default":"roda"},"mode":{"editor":"enum","options":["treino","semana"],"default":"treino"},"w":{"editor":"int","default":300},"$preview":{"width":300,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var kind = this.props.kind || 'roda', week = this.props.mode === 'semana', W = this.props.w || 300;
+    var V = '#8b6fff', G = '#6ed08c', TRACK = '#2c2c39', INK = '#e0dfea', INK2 = '#bfbfca', MUTED = '#9f9ea9';
+    var names = ['Peito', 'Costas', 'Ombros', 'Bíceps', 'Tríceps', 'Quadríceps', 'Posterior', 'Glúteos', 'Panturrilha', 'Core'];
+    var short = ['Peito', 'Costas', 'Ombros', 'Bíceps', 'Tríceps', 'Quadr.', 'Post.', 'Glúteos', 'Pantur.', 'Core'];
+    var weekV = [12, 14, 9, 8, 9, 10, 8, 6, 4, 6];
+    var treinoV = [5, 0, 1, 0, 3, 0, 0, 0, 0, 0];
+    var vals = week ? weekV : treinoV;
+    var MIN = 10, MAXW = 20;
+    var paths = [], texts = [];
+    var f = function (n) { return +n.toFixed(1); };
+    var P = function (d, fill, fo, stroke, sw, dash) { paths.push({ d: d, fill: fill || 'none', fo: fo === undefined ? 1 : fo, stroke: stroke || 'none', sw: sw || 0, dash: dash || 'none' }); };
+    var T = function (x, y, t, s, fw, c, a) { texts.push({ x: f(x), y: f(y), t: t, s: s, fw: fw, c: c, a: a || 'middle' }); };
+    var rr = function (x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); return 'M' + f(x + r) + ' ' + f(y) + 'H' + f(x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(x + w) + ' ' + f(y + r) + 'V' + f(y + h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(x + w - r) + ' ' + f(y + h) + 'H' + f(x + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(x) + ' ' + f(y + h - r) + 'V' + f(y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + f(x + r) + ' ' + f(y) + 'Z'; };
+    var pol = function (cx, cy, r, deg) { var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    var label = '';
+
+    if (kind === 'radar') {
+      var gn = ['Peito', 'Ombros', 'Braços', 'Pernas', 'Core', 'Costas'];
+      var gv = week ? [12, 9, 17, 28, 6, 14] : [5, 1, 3, 0, 0, 0], gmax = week ? 28 : 5;
+      var cx = 150, cy = 156, R = 96;
+      var ring = function (k) { var s = ''; for (var i = 0; i < 6; i++) { var p = pol(cx, cy, R * k, i * 60); s += (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1]); } return s + 'Z'; };
+      P(ring(1), 'none', 1, '#41414c', 1); P(ring(2 / 3), 'none', 1, TRACK, 1); P(ring(1 / 3), 'none', 1, TRACK, 1);
+      var a = ''; for (var i = 0; i < 6; i++) { var p = pol(cx, cy, R * Math.max(gv[i] / gmax, 0.05), i * 60); a += (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1]); }
+      P(a + 'Z', V, 0.32, V, 2);
+      for (var j = 0; j < 6; j++) { var l = pol(cx, cy, R + 20, j * 60); T(l[0], l[1] + 4, gn[j] + ' ' + gv[j], 12, gv[j] ? 700 : 600, gv[j] ? INK : MUTED, j === 0 || j === 3 ? 'middle' : (j < 3 ? 'start' : 'end')); }
+      label = 'Radar por grupo muscular';
+    }
+
+    if (kind === 'roda') {
+      var cx2 = 150, cy2 = 150, r0 = 58, r1 = 112, n = 10, step = 36, gap = 3, max = week ? MAXW : 6;
+      var sector = function (a0, a1, ra, rb) { var p1 = pol(cx2, cy2, rb, a0), p2 = pol(cx2, cy2, rb, a1), p3 = pol(cx2, cy2, ra, a1), p4 = pol(cx2, cy2, ra, a0); return 'M' + f(p1[0]) + ' ' + f(p1[1]) + 'A' + rb + ' ' + rb + ' 0 0 1 ' + f(p2[0]) + ' ' + f(p2[1]) + 'L' + f(p3[0]) + ' ' + f(p3[1]) + 'A' + ra + ' ' + ra + ' 0 0 0 ' + f(p4[0]) + ' ' + f(p4[1]) + 'Z'; };
+      for (var k = 0; k < n; k++) {
+        var a0 = k * step - step / 2 + gap / 2, a1 = a0 + step - gap, v = vals[k];
+        P(sector(a0, a1, r0, r1), '#1f1e2c', 1);
+        if (v > 0) { var rv = r0 + (r1 - r0) * Math.min(v / max, 1); P(sector(a0, a1, r0, rv), week && v >= MIN ? G : V, 1); }
+        var lp = pol(cx2, cy2, r1 + 16, k * step);
+        T(lp[0], lp[1] + 4, short[k], 10.5, v ? 700 : 600, v ? INK2 : '#676673');
+      }
+      if (week) { var rm = r0 + (r1 - r0) * MIN / max; P('M' + (cx2 - rm) + ' ' + cy2 + 'a' + rm + ' ' + rm + ' 0 1 0 ' + (2 * rm) + ' 0a' + rm + ' ' + rm + ' 0 1 0 ' + (-2 * rm) + ' 0', 'none', 1, '#676673', 1.2, '3 4'); }
+      P('M' + (cx2 - 46) + ' ' + cy2 + 'a46 46 0 1 0 92 0a46 46 0 1 0 -92 0', week ? '#1a1a26' : '#352b6c', 1);
+      if (week) { T(cx2, cy2 + 2, '86', 30, 800, INK); T(cx2, cy2 + 20, 'séries', 11, 700, MUTED); }
+      else { T(cx2, cy2 + 12, 'A', 40, 800, '#ada0ff'); }
+      label = week ? 'Roda da semana: 86 séries, 3 músculos na faixa ideal' : 'Roda do treino A: peito 5, tríceps 3, ombros 1 série';
+    }
+
+    if (kind === 'colmeia') {
+      var R2 = 36, hw = Math.sqrt(3) * R2, rowH = 1.5 * R2, ox = 150, oy = 40;
+      var cells = [[2, 0, 0], [0, -0.5, 1], [1, 0.5, 1], [3, -1, 2], [9, 0, 2], [4, 1, 2], [5, -0.5, 3], [7, 0.5, 3], [6, -1, 4], [8, 1, 4]];
+      var maxc = week ? MAXW : 6, conquered = 0;
+      cells.forEach(function (c) {
+        var idx = c[0], x = ox + c[1] * hw, y = oy + c[2] * rowH, v = vals[idx], d = '';
+        for (var i = 0; i < 6; i++) { var p = pol(x, y, R2 - 2, i * 60); d += (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1]); }
+        d += 'Z';
+        var won = week && v >= MIN; if (won) conquered++;
+        if (v > 0) P(d, V, 0.22 + 0.78 * Math.min(v / maxc, 1), won ? G : 'none', won ? 2.5 : 0);
+        else P(d, '#1f1e2c', 1, '#41414c', 1, '3 3');
+        var strong = v / maxc > 0.45;
+        T(x, y - 2, short[idx], 10, 700, v ? (strong ? '#ffffff' : INK2) : '#676673');
+        T(x, y + 14, v ? String(v) : '·', 14, 800, v ? (strong ? '#ffffff' : INK) : '#676673');
+      });
+      label = week ? 'Colmeia da semana: ' + conquered + ' de 10 músculos conquistados' : 'Colmeia do treino A: 3 músculos ativados';
+    }
+
+    if (kind === 'faixa') {
+      var lx = 0, bx = 84, bw = 186, top = 34, rh = 26, smax = 24;
+      var sx = function (s) { return bx + bw * s / smax; };
+      P(rr(sx(MIN), top - 18, sx(MAXW) - sx(MIN), rh * 10 + 18, 6), '#ffffff', 0.05);
+      T(sx(MIN), top - 22, '10', 10, 700, MUTED); T(sx(MAXW), top - 22, '20', 10, 700, MUTED);
+      T((sx(MIN) + sx(MAXW)) / 2, top - 6, 'faixa ideal', 10, 700, MUTED);
+      for (var q = 0; q < 10; q++) {
+        var y2 = top + q * rh + 6, wv = weekV[q], tv = treinoV[q];
+        T(lx, y2 + 10, names[q], 12, 600, (week ? wv : tv) ? INK2 : '#676673', 'start');
+        P(rr(bx, y2, bw, 12, 6), '#1f1e2c', 1);
+        if (week) {
+          P(rr(bx, y2, sx(wv) - bx, 12, 6), wv >= MIN ? G : V, 1);
+          T(300, y2 + 10, String(wv), 12, 800, wv >= MIN ? '#b3e6bf' : INK, 'end');
+        } else {
+          if (wv > 0) P(rr(bx, y2, sx(wv) - bx, 12, 6), V, 0.28);
+          if (tv > 0) P(rr(bx, y2, sx(tv) - bx, 12, 6), V, 1);
+          T(300, y2 + 10, tv ? '+' + tv : '', 12, 800, INK, 'end');
+        }
+      }
+      label = week ? 'Séries por músculo na semana com a faixa ideal de 10 a 20' : 'Quanto o treino A soma em cada músculo na semana';
+    }
+
+    if (kind === 'mosaico') {
+      var fam = [['Empurrar', [0, 2, 4]], ['Puxar', [1, 3]], ['Pernas', [5, 6, 7, 8]], ['Core', [9]]];
+      var used = fam.map(function (fm) { return { name: fm[0], items: fm[1].filter(function (i) { return vals[i] > 0; }) }; }).filter(function (fm) { return fm.items.length; });
+      var total = vals.reduce(function (s, v) { return s + v; }, 0), X0 = 0, Y0 = 26, AW = 300, AH = 230, g = 5;
+      var avail = AW - g * (used.length - 1) - 40 * used.length, x = X0;
+      used.forEach(function (fm) {
+        var ft = fm.items.reduce(function (s, i) { return s + vals[i]; }, 0), cw = 40 + avail * ft / total;
+        T(x + 2, Y0 - 10, fm.name + ' ' + Math.round(100 * ft / total) + '%', 11, 700, MUTED, 'start');
+        var y = Y0, ah = AH - g * (fm.items.length - 1);
+        fm.items.forEach(function (i, ii) {
+          var h = ii === fm.items.length - 1 ? Y0 + AH - y : ah * vals[i] / ft;
+          var maxv = week ? 14 : 5;
+          P(rr(x, y, cw, h, 12), V, 0.3 + 0.7 * Math.min(vals[i] / maxv, 1));
+          if (h >= 30 && cw >= 44) { T(x + 10, y + 18, short[i], 11, 700, '#ffffff', 'start'); T(x + 10, y + 34, String(vals[i]), 14, 800, '#ffffff', 'start'); }
+          else if (h >= 18) T(x + cw / 2, y + h / 2 + 4, short[i] + ' ' + vals[i], 10, 700, '#ffffff');
+          y += h + g;
+        });
+        x += cw + g;
+      });
+      if (!week) T(0, 290, 'Fora deste treino: costas, bíceps, pernas e core', 11, 600, MUTED, 'start');
+      else T(0, 290, 'Equilíbrio: pernas e empurrar puxam a semana', 11, 600, MUTED, 'start');
+      label = week ? 'Mosaico da semana por padrão de movimento' : 'Mosaico do treino A: empurrar 100%';
+    }
+
+    return { w: W, label: label, paths: paths, texts: texts };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Receitas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+input::placeholder{color:#95959f}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 300px; background: radial-gradient(120% 100% at 15% 0%, rgba(110,208,140,0.16) 0%, rgba(18,17,30,0) 70%);"></div>
+
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 40px; height: 40px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 14px; text-decoration: none;">AG</a>
+      <span style="flex: 1;"></span>
+      <a href="R3-NovaReceita.dc.html" aria-label="Nova receita" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="plus" c="#bfbfca" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    </div>
+
+    <div role="tablist" aria-label="Dieta" style="display: flex; padding: 4px; border-radius: 999px; background: #1a1a26;">
+      <a href="D1-Dieta.dc.html" role="tab" aria-selected="false" style="flex: 1; height: 40px; border-radius: 999px; color: #9f9ea9; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Hoje</a>
+      <a href="R1-Receitas.dc.html" role="tab" aria-selected="true" style="flex: 1; height: 40px; border-radius: 999px; background: #122d1a; color: #b3e6bf; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none;">Receitas</a>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 999px; background: #1a1a26; box-shadow: inset 0 0 0 1px #676673;">
+      <dc-import name="Icon" n="search" c="#9f9ea9" s="{{18}}" hint-size="18px,18px"></dc-import>
+      <input type="search" placeholder="Buscar nas suas receitas" aria-label="Buscar receitas" style="flex: 1; min-width: 0; border: none; background: transparent; color: #e0dfea; font-family: inherit; font-size: 15px; outline: none;">
+    </label>
+
+    <div role="radiogroup" aria-label="Categoria" style="display: flex; gap: 8px; overflow: hidden;">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{c.sel}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+      <sc-for list="{{recipes}}" as="r" hint-placeholder-count="4">
+        <a href="R2-Receita.dc.html" style="display: flex; flex-direction: column; border-radius: 22px; background: #1a1a26; overflow: hidden; text-decoration: none; color: inherit;">
+          <div style="{{r.cover}}">
+            <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: rgba(255,255,255,0.45);">[FOTO]</span>
+            <sc-if value="{{r.inDiet}}" hint-placeholder-val="{{no}}"><span style="position: absolute; left: 8px; top: 8px; display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 99px; background: rgba(13,12,23,0.78); font-size: 11px; font-weight: 800; color: #b3e6bf;"><dc-import name="Icon" n="utensils" c="#6ed08c" s="{{12}}" hint-size="12px,12px"></dc-import>Na dieta</span></sc-if>
+          </div>
+          <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 14px; line-height: 18px; font-weight: 700;">{{r.name}}</span>
+            <span style="font-size: 12px; color: #9f9ea9; font-variant-numeric: tabular-nums;">{{r.kcal}} kcal · P {{r.p}} g</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="dieta" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'Todas' }; }
+  renderVals() {
+    var self = this, cur = this.state.cat;
+    var cover = function (a, b) { return 'position: relative; height: 104px; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, ' + a + ' 0 12px, ' + b + ' 12px 24px);'; };
+    return {
+      no: false,
+      cats: ['Todas', 'Café da manhã', 'Almoço', 'Lanche'].map(function (c) {
+        var on = c === cur;
+        return { label: c, sel: on ? 'true' : 'false', pick: function () { self.setState({ cat: c }); }, style: 'height: 36px; padding: 0 14px; flex-shrink: 0; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; ' + (on ? 'border: none; background: #122d1a; color: #b3e6bf; box-shadow: inset 0 0 0 1.5px #6ed08c;' : 'border: 1px solid #41414c; background: transparent; color: #bfbfca;') };
+      }),
+      recipes: [
+        { name: 'Omelete de espinafre', kcal: '312', p: '24', inDiet: true, cover: cover('#1d3326', '#18291f') },
+        { name: 'Panqueca de aveia e banana', kcal: '418', p: '19', inDiet: true, cover: cover('#33281d', '#291f18') },
+        { name: 'Bowl de grão-de-bico', kcal: '540', p: '22', inDiet: false, cover: cover('#2a2433', '#221c2b') },
+        { name: 'Vitamina de whey e morango', kcal: '286', p: '31', inDiet: false, cover: cover('#331d2a', '#2b1823') }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

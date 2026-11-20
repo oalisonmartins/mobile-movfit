@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Execução do treino</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0d0c17; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 4px; padding: 12px 8px 4px 8px;">
+    <a href="T3f-SairTreino.dc.html" aria-label="Sair do treino" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    <div style="flex: 1; display: flex; gap: 4px; padding: 0 4px;">
+      <sc-for list="{{segs}}" as="s" hint-placeholder-count="5"><span style="{{s.style}}"></span></sc-for>
+    </div>
+    <span aria-label="Tempo de treino 18 minutos e 42 segundos" style="font-size: 15px; font-weight: 800; color: #ada0ff; font-variant-numeric: tabular-nums; padding: 0 4px;">18:42</span>
+    <a href="T3d-Exercicios.dc.html" aria-label="Exercícios do treino" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="list" c="#e0dfea" s="{{22}}" sw="{{2}}" hint-size="22px,22px"></dc-import></a>
+  </div>
+
+  <div style="padding: 8px 16px 0 20px; display: flex; align-items: flex-end; gap: 8px;">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9;">Exercício 1 de 5 · 3 de 5 séries</span>
+      <span style="font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -0.6px;">Supino reto com barra</span>
+    </div>
+    <button type="button" aria-label="Orientações de execução" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; border: 1px solid #41414c; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="book" c="#ada0ff" s="{{20}}" hint-size="20px,20px"></dc-import></button>
+  </div>
+
+  <div style="margin: 12px 16px 0; border-radius: 18px; background: #1a1a26; overflow: hidden;">
+    <button type="button" aria-expanded="{{metaAria}}" onClick="{{toggleMeta}}" style="width: 100%; border: none; background: transparent; padding: 10px 10px 10px 14px; display: flex; align-items: center; gap: 12px; font-family: inherit; color: inherit; text-align: left;">
+      <span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 24px;">
+        <span style="width: 7px; height: 14px; border-radius: 3px; background: #676673; opacity: 0.45;"></span><span style="width: 7px; height: 17px; border-radius: 3px; background: #676673; opacity: 0.45;"></span><span style="width: 7px; height: 20px; border-radius: 3px; background: #676673; opacity: 0.45;"></span><span style="width: 7px; height: 24px; border-radius: 3px; background: #8b6fff;"></span>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column;">
+        <span style="font-size: 12px; color: #9f9ea9;">Meta de hoje</span>
+        <span style="font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums;">62,5 kg × 8 a 10 <span style="font-weight: 700; color: #b3e6bf;">+2,5 kg</span></span>
+      </span>
+      <span style="{{chevStyle}}"><dc-import name="Icon" n="chevD" c="#9f9ea9" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+    </button>
+    <sc-if value="{{metaOpen}}" hint-placeholder-val="{{no}}">
+      <div style="padding: 0 14px 12px; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-size: 13px; line-height: 18px; color: #bfbfca;">Você chegou ao topo da faixa (10 reps) com 60 kg. Hoje a carga sobe 2,5 kg e a faixa recomeça em 8.</span>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-variant-numeric: tabular-nums;">
+          <span style="display: flex; justify-content: space-between;"><span style="color: #9f9ea9;">há 4 dias</span><b style="color: #bfbfca;">60 kg × 10, 10, 10</b></span>
+          <span style="display: flex; justify-content: space-between;"><span style="color: #9f9ea9;">há 11 dias</span><b style="color: #bfbfca;">60 kg × 10, 9, 8</b></span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="margin: 10px 16px 0; background: #1a1a26; border-radius: 22px; padding: 4px 8px 8px;">
+    <div aria-hidden="true" style="display: grid; grid-template-columns: 24px 40px minmax(0,1fr) minmax(0,1fr) 44px; gap: 6px; padding: 8px 0 4px; font-size: 11px; font-weight: 700; color: #9f9ea9; text-align: center;">
+      <span></span><span>Série</span><span>kg</span><span>Reps</span><span style="display: flex; justify-content: center;"><dc-import name="Icon" n="check" c="#9f9ea9" s="{{13}}" sw="{{2.6}}" hint-size="13px,13px"></dc-import></span>
+    </div>
+    <sc-for list="{{sets}}" as="s" hint-placeholder-count="5">
+      <div style="{{s.row}}">
+        <div style="display: grid; grid-template-columns: 24px 40px minmax(0,1fr) minmax(0,1fr) 44px; gap: 6px; align-items: center;">
+          <button type="button" aria-label="Reordenar série {{s.label}}" style="width: 24px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: grab;"><dc-import name="Icon" n="grip" c="{{s.gripColor}}" s="{{18}}" sw="{{3}}" hint-size="18px,18px"></dc-import></button>
+          <sc-if value="{{s.canChangeType}}" hint-placeholder-val="{{no}}">
+            <a href="T3c-TipoSerie.dc.html" aria-label="{{s.typeAria}}" style="height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 1px; text-decoration: none; font-size: 15px; font-weight: 800; color: {{s.typeColor}};">{{s.label}}<dc-import name="Icon" n="chevD" c="{{s.typeColor}}" s="{{12}}" sw="{{2.6}}" hint-size="12px,12px"></dc-import></a>
+          </sc-if>
+          <sc-if value="{{s.fixedType}}" hint-placeholder-val="{{no}}">
+            <span aria-label="{{s.typeAria}}" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: {{s.typeColor}};">{{s.label}}</span>
+          </sc-if>
+          <span style="{{s.kgField}}">{{s.kg}}</span>
+          <span style="{{s.repsField}}">{{s.reps}}</span>
+          <button type="button" role="checkbox" aria-checked="{{s.checked}}" aria-label="Concluir série {{s.label}}" onClick="{{s.toggle}}" style="{{s.check}}"><dc-import name="Icon" n="check" c="{{s.checkIcon}}" s="{{18}}" sw="{{3}}" hint-size="18px,18px"></dc-import></button>
+        </div>
+        <sc-if value="{{s.showDetails}}" hint-placeholder-val="{{no}}">
+          <a href="T3b-DetalhesSerie.dc.html" aria-label="{{s.detailsAria}}" style="min-height: 28px; padding: 2px 0 0 76px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: {{s.detailsWeight}}; color: {{s.detailsColor}}; text-decoration: none;"><dc-import name="Icon" n="{{s.detailsIcon}}" c="{{s.detailsColor}}" s="{{14}}" hint-size="14px,14px"></dc-import>{{s.details}}</a>
+        </sc-if>
+      </div>
+    </sc-for>
+    <button type="button" style="width: 100%; height: 44px; margin-top: 6px; border: 1.5px dashed #41414c; border-radius: 14px; background: transparent; color: #ada0ff; font-family: inherit; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;"><dc-import name="Icon" n="plus" c="#ada0ff" s="{{16}}" sw="{{2.4}}" hint-size="16px,16px"></dc-import>Adicionar série</button>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 22px; display: flex; flex-direction: column; gap: 10px; background: #0d0c17; border-top: 1px solid #2c2c39;">
+    <sc-if value="{{resting}}" hint-placeholder-val="{{yes}}">
+      <div style="padding: 10px 12px 10px 14px; border-radius: 18px; background: #3d2c84; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <dc-import name="Icon" n="timer" c="#ffffff" s="{{18}}" hint-size="18px,18px"></dc-import>
+          <span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 11px; font-weight: 700; color: #bcb2ff;">Descanso · próxima: série 2</span><span aria-live="polite" style="font-size: 20px; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums;">1:24</span></span>
+          <button type="button" aria-label="Adicionar 15 segundos" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 700;">+15 s</button>
+          <button type="button" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 700;">Pular</button>
+        </div>
+        <span style="height: 4px; border-radius: 99px; background: rgba(255,255,255,0.16);"><span style="display: block; width: 30%; height: 4px; border-radius: 99px; background: #ffffff;"></span></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{restDone}}" hint-placeholder-val="{{no}}">
+      <div aria-live="polite" style="padding: 12px; border-radius: 18px; background: #3d2c84; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <dc-import name="Icon" n="check" c="#ffffff" s="{{18}}" sw="{{2.6}}" hint-size="18px,18px"></dc-import>
+          <span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 800; color: #ffffff;">Descanso concluído</span><span style="font-size: 12px; color: #bcb2ff;">Próxima: série 2 · última vez 60 kg × 10</span></span>
+          <button type="button" aria-label="Fechar aviso de descanso" style="width: 36px; height: 36px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="x" c="#bcb2ff" s="{{16}}" hint-size="16px,16px"></dc-import></button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #ffffff; font-family: inherit; font-size: 13px; font-weight: 700;">+30 s</button>
+          <button type="button" style="flex: 1; height: 40px; border-radius: 999px; border: none; background: #ffffff; color: #3d2c84; font-family: inherit; font-size: 14px; font-weight: 800;">Ir para a próxima série</button>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" aria-label="Exercício anterior" disabled style="width: 52px; height: 52px; border-radius: 999px; border: 1px solid #2c2c39; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; opacity: 0.4;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></button>
+      <button type="button" style="flex: 1; height: 52px; border-radius: 999px; border: none; background: #7240f5; color: #ffffff; font-family: inherit; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;">Próximo exercício<dc-import name="Icon" n="chevR" c="#ffffff" s="{{18}}" hint-size="18px,18px"></dc-import></button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["normal","drag"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: [true, true, true, false, false], metaOpen: false }; }
+  renderVals() {
+    var self = this, st = this.state, drag = this.props.mode === 'drag';
+    var done = st.done, current = done.indexOf(false);
+    var defs = [
+      { label: 'A', type: 'aquecimento', color: '#f7d0a1', kg: '20', reps: '12', planned: true, details: '' },
+      { label: 'P', type: 'preparatória', color: '#a0e3fb', kg: '45', reps: '5', planned: true, details: '' },
+      { label: '1', type: 'válida', color: '#e0dfea', kg: '62,5', reps: '10', planned: true, details: 'RIR 2 · pegada um dedo mais aberta' },
+      { label: '2', type: 'válida', color: '#e0dfea', kg: '62,5', reps: '10', planned: true, details: '', hintKg: true },
+      { label: 'D', type: 'drop-set, sem descanso antes', color: '#fbc5e5', kg: '45', reps: '10', planned: false, details: '', hintKg: true }
+    ];
+    var field = function (isDone, isHint) { return 'height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; background: #12111e; color: ' + (isDone ? '#b3e6bf' : isHint ? '#676673' : '#e0dfea') + ';'; };
+    var sets = defs.map(function (d, i) {
+      var isDone = done[i], isCur = i === current, lifted = drag && d.label === 'D';
+      var hasDetails = d.details !== '';
+      var row = 'display: flex; flex-direction: column; padding: 4px 4px 4px 0; margin-top: 4px; border-radius: 14px; ';
+      if (lifted) row += 'background: #2c2c39; box-shadow: 0 14px 30px rgba(0,0,0,0.55), inset 0 0 0 1.5px #7240f5; transform: translateY(-2px) scale(1.02); position: relative; z-index: 2;';
+      else if (isCur) row += 'box-shadow: inset 0 0 0 1.5px #7240f5;';
+      else if (isDone) row += 'background: #122d1a;';
+      if (drag && !lifted) row += ' opacity: 0.8;';
+      return {
+        label: d.label, kg: d.kg, reps: d.reps,
+        canChangeType: !d.planned, fixedType: d.planned,
+        typeColor: isDone ? '#6ed08c' : d.color,
+        typeAria: 'Série ' + d.label + ', ' + d.type + (d.planned ? '' : '. Alterar tipo'),
+        gripColor: lifted ? '#ada0ff' : '#676673',
+        row: row,
+        kgField: field(isDone, !isDone && d.hintKg),
+        repsField: field(isDone, !isDone && d.hintKg),
+        checked: isDone ? 'true' : 'false',
+        check: 'width: 44px; height: 44px; border-radius: 999px; padding: 0; display: flex; align-items: center; justify-content: center; ' + (isDone ? 'border: none; background: #008542;' : 'border: 1.5px solid ' + (isCur ? '#7240f5' : '#676673') + '; background: transparent;'),
+        checkIcon: isDone ? '#ffffff' : isCur ? '#ada0ff' : '#676673',
+        toggle: function () { var nd = done.slice(); nd[i] = !nd[i]; self.setState({ done: nd }); },
+        showDetails: !lifted && (hasDetails || isCur),
+        details: hasDetails ? d.details : 'Adicionar RIR ou nota',
+        detailsIcon: hasDetails ? 'pencil' : 'note',
+        detailsColor: hasDetails ? '#9f9ea9' : '#ada0ff',
+        detailsWeight: hasDetails ? 500 : 700,
+        detailsAria: hasDetails ? 'Editar RIR e nota da série ' + d.label + ': ' + d.details : 'Adicionar RIR ou nota na série ' + d.label
+      };
+    });
+    if (drag) sets.splice(3, 0, sets.splice(4, 1)[0]);
+    var seg = function (c) { return { style: 'flex: 1; height: 4px; border-radius: 99px; background: ' + c + ';' }; };
+    return {
+      no: false, yes: true,
+      resting: !drag, restDone: drag,
+      metaOpen: st.metaOpen, metaAria: st.metaOpen ? 'true' : 'false',
+      toggleMeta: function () { self.setState({ metaOpen: !st.metaOpen }); },
+      chevStyle: 'width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; transition: transform 200ms; transform: rotate(' + (st.metaOpen ? 180 : 0) + 'deg);',
+      sets: sets,
+      segs: [seg('#8b6fff'), seg('#2c2c39'), seg('#2c2c39'), seg('#2c2c39'), seg('#2c2c39')]
+    };
+  }
+}
+</script>
+</body>
+</html>

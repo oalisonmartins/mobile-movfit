@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dieta sem dieta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 300px; background: radial-gradient(120% 100% at 15% 0%, rgba(110,208,140,0.16) 0%, rgba(18,17,30,0) 70%);"></div>
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; align-items: center;"><a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 40px; height: 40px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 14px; text-decoration: none;">AG</a></div>
+    <div role="tablist" aria-label="Dieta" style="display: flex; padding: 4px; border-radius: 999px; background: #1a1a26;">
+      <span role="tab" aria-selected="true" style="flex: 1; height: 36px; border-radius: 999px; background: #122d1a; color: #b3e6bf; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center;">Hoje</span>
+      <a href="R1-Receitas.dc.html" role="tab" aria-selected="false" style="flex: 1; height: 36px; border-radius: 999px; color: #9f9ea9; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Receitas</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px;">
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #6ed08c;"><dc-import name="Icon" n="utensils" c="#6ed08c" s="{{16}}" hint-size="16px,16px"></dc-import>Dieta</span>
+      <span style="font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -0.5px;">Nenhuma dieta ainda</span>
+      <span style="font-size: 15px; line-height: 22px; color: #bfbfca;">Monte suas refeições uma vez e registre cada uma com um toque. Sua meta é 2.967 kcal por dia.</span>
+    </div>
+    <div aria-hidden="true" style="padding: 4px 4px 0;"><div style="display: flex; align-items: center; gap: 12px; min-height: 52px;"><span style="width: 44px; font-size: 12px; font-weight: 700; color: #676673; font-variant-numeric: tabular-nums;">07:00</span><span style="flex: 1; height: 40px; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed #2c2c39; display: flex; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 600; color: #676673;">Café da manhã</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px;"><span style="width: 44px; font-size: 12px; font-weight: 700; color: #676673; font-variant-numeric: tabular-nums;">12:30</span><span style="flex: 1; height: 40px; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed #2c2c39; display: flex; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 600; color: #676673;">Almoço</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px;"><span style="width: 44px; font-size: 12px; font-weight: 700; color: #676673; font-variant-numeric: tabular-nums;">16:00</span><span style="flex: 1; height: 40px; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed #2c2c39; display: flex; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 600; color: #676673;">Lanche</span></div><div style="display: flex; align-items: center; gap: 12px; min-height: 52px;"><span style="width: 44px; font-size: 12px; font-weight: 700; color: #676673; font-variant-numeric: tabular-nums;">20:00</span><span style="flex: 1; height: 40px; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed #2c2c39; display: flex; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 600; color: #676673;">Jantar</span></div></div>
+    <div style="display: flex; flex-direction: column; gap: 4px;"><a href="D9-NovaDieta.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">Montar uma dieta</a></div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="dieta" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

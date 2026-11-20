@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criando o plano</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; left: -40px; right: -40px; top: 60px; height: 420px; background: radial-gradient(50% 50% at 50% 45%, rgba(114,64,245,0.28) 0%, rgba(18,17,30,0) 100%);"></div>
+  <div style="position: absolute; left: 0; right: 0; top: 150px; display: flex; flex-direction: column; align-items: center; gap: 28px;">
+    <span style="position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center;">
+      <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true" style="position: absolute; inset: 0;"><circle cx="74" cy="74" r="68" fill="none" stroke="#2c2c39" stroke-width="6"></circle><circle cx="74" cy="74" r="68" fill="none" stroke="#8b6fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="285 428" transform="rotate(-90 74 74)"></circle></svg>
+      <dc-import name="Brand" v="symbol" h="{{52}}" grad="{{yes}}" hint-size="75px,52px"></dc-import>
+    </span>
+    <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 0 32px;">
+      <span style="font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -0.5px;">Montando seu plano</span>
+      <span style="font-size: 15px; color: #bfbfca;">Leva só alguns segundos.</span>
+    </div>
+  </div>
+  <div style="position: absolute; left: 32px; right: 32px; bottom: 80px; display: flex; flex-direction: column;"><div style="display: flex; align-items: center; gap: 14px; min-height: 56px;"><span style="width: 28px; height: 28px; border-radius: 99px; background: #7240f5; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="check" c="#ffffff" s="{{15}}" sw="{{3}}" hint-size="15px,15px"></dc-import></span><span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700; color: #e0dfea;">Calorias e macros</span><span style="font-size: 13px; color: #9f9ea9;">2.967 kcal por dia</span></span></div><div style="display: flex; align-items: center; gap: 14px; min-height: 56px;"><span style="width: 28px; height: 28px; border-radius: 99px; background: #7240f5; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="check" c="#ffffff" s="{{15}}" sw="{{3}}" hint-size="15px,15px"></dc-import></span><span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700; color: #e0dfea;">Semana de treino</span><span style="font-size: 13px; color: #9f9ea9;">5 treinos, de A a E</span></span></div><div style="display: flex; align-items: center; gap: 14px; min-height: 56px;"><span style="width: 28px; height: 28px; box-sizing: border-box; border-radius: 99px; border: 3px solid #352b6c; border-top-color: #ada0ff;"></span><span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700; color: #e0dfea;">Meta de água</span><span style="font-size: 13px; color: #9f9ea9;">calculando…</span></span></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, no: false };
+  }
+}
+</script>
+</body>
+</html>

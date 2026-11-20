@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Campo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<label style="{{root}}">
+  <span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: #bfbfca;"><span>{{label}}</span><span style="font-weight: 600; color: #9f9ea9;">{{aside}}</span></span>
+  <span style="{{box}}">
+    <input type="{{type}}" value="{{value}}" placeholder="{{ph}}" aria-invalid="{{invalid}}" style="flex: 1; min-width: 0; border: none; background: transparent; color: #e0dfea; font-family: inherit; font-size: 16px; outline: none; font-variant-numeric: tabular-nums;">
+    <sc-if value="{{hasUnit}}" hint-placeholder-val="{{no}}"><span style="font-size: 15px; font-weight: 600; color: #9f9ea9; padding-right: 10px;">{{unit}}</span></sc-if>
+    <sc-if value="{{pwd}}" hint-placeholder-val="{{no}}"><button type="button" aria-label="Mostrar senha" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="eye" c="#9f9ea9" s="{{18}}" hint-size="18px,18px"></dc-import></button></sc-if>
+  </span>
+  <sc-if value="{{hasErr}}" hint-placeholder-val="{{no}}"><span role="alert" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #ffc8c3;"><dc-import name="Icon" n="x" c="#ff958f" s="{{14}}" sw="{{2.6}}" hint-size="14px,14px"></dc-import>{{err}}</span></sc-if>
+  <sc-if value="{{hasHint}}" hint-placeholder-val="{{no}}"><span style="font-size: 12px; line-height: 17px; color: #9f9ea9;">{{hint}}</span></sc-if>
+</label>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"E-mail"},"value":{"editor":"text","default":""},"ph":{"editor":"text","default":""},"kind":{"editor":"enum","options":["text","email","password","number"],"default":"text"},"unit":{"editor":"text","default":""},"aside":{"editor":"text","default":""},"err":{"editor":"text","default":""},"hint":{"editor":"text","default":""},"focus":{"editor":"boolean","default":false},"w":{"editor":"int","default":358},"$preview":{"width":358,"height":110}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var p = this.props, err = !!p.err, pwd = p.kind === 'password';
+    // Borda é controle (line2); foco = anel violeta; erro = coral + mensagem com ícone (não só cor).
+    var border = err ? '1.5px solid #ff958f' : p.focus ? '2px solid #7240f5' : '1px solid #676673';
+    return {
+      no: false, label: p.label || '', aside: p.aside || '', value: p.value || '', ph: p.ph || '',
+      type: pwd ? 'password' : p.kind === 'email' ? 'email' : p.kind === 'number' ? 'text' : 'text',
+      invalid: err ? 'true' : 'false', pwd: pwd, unit: p.unit || '', hasUnit: !!p.unit,
+      err: p.err || '', hasErr: err, hint: p.hint || '', hasHint: !!p.hint && !err,
+      root: 'width: ' + (p.w || 358) + 'px; display: flex; flex-direction: column; gap: 8px; font-family: Inter, system-ui, sans-serif;',
+      box: 'display: flex; align-items: center; height: 52px; box-sizing: border-box; padding: 0 ' + (pwd ? '4px' : '6px') + ' 0 16px; border-radius: 16px; border: ' + border + '; background: #1a1a26;'
+    };
+  }
+}
+</script>
+</body>
+</html>

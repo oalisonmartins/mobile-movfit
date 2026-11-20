@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino selecionado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="T1-Treino.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1;"></span>
+    <button type="button" aria-label="Editar treino" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="pencil" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></button>
+  </div>
+
+  <div style="padding: 0 16px; display: flex; flex-direction: column; gap: 14px;">
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="width: 56px; height: 56px; border-radius: 18px; background: #352b6c; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #ada0ff;">A</span>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 24px; line-height: 28px; font-weight: 800; letter-spacing: -0.4px;">Peito e tríceps</span>
+        <span style="font-size: 13px; color: #9f9ea9;">Segunda · 5 exercícios · 55 min · 9 séries</span>
+      </div>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 24px; padding: 12px 8px 4px; display: flex; justify-content: center;">
+      <svg width="300" height="220" viewBox="0 0 300 236" role="img" aria-label="Músculos do treino: peito 5, ombros 1, braços 3, pernas 0, core 0, costas 0 séries">
+        <polygon points="{{r.g3}}" fill="none" stroke="#41414c"></polygon>
+        <polygon points="{{r.g2}}" fill="none" stroke="#2c2c39"></polygon>
+        <polygon points="{{r.g1}}" fill="none" stroke="#2c2c39"></polygon>
+        <polygon points="{{r.area}}" fill="#8b6fff" fill-opacity="0.32" stroke="#8b6fff" stroke-width="2" stroke-linejoin="round"></polygon>
+        <text x="{{r.l0.x}}" y="{{r.l0.y}}" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#e0dfea">Peito 5</text>
+        <text x="{{r.l1.x}}" y="{{r.l1.y}}" text-anchor="start" font-family="Inter" font-size="12" font-weight="700" fill="#e0dfea">Ombros 1</text>
+        <text x="{{r.l2.x}}" y="{{r.l2.y}}" text-anchor="start" font-family="Inter" font-size="12" font-weight="700" fill="#e0dfea">Braços 3</text>
+        <text x="{{r.l3.x}}" y="{{r.l3.y}}" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#9f9ea9">Pernas 0</text>
+        <text x="{{r.l4.x}}" y="{{r.l4.y}}" text-anchor="end" font-family="Inter" font-size="12" font-weight="600" fill="#9f9ea9">Core 0</text>
+        <text x="{{r.l5.x}}" y="{{r.l5.y}}" text-anchor="end" font-family="Inter" font-size="12" font-weight="600" fill="#9f9ea9">Costas 0</text>
+      </svg>
+    </div>
+
+    <div style="background: #1a1a26; border-radius: 24px; padding: 2px 16px;">
+      <sc-for list="{{ex}}" as="e" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: {{e.border}};">
+          <span style="width: 22px; font-size: 13px; font-weight: 800; color: #ada0ff; font-variant-numeric: tabular-nums;">{{e.n}}</span>
+          <div style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 15px; font-weight: 700;">{{e.name}}</span><span style="font-size: 12px; color: #9f9ea9;">{{e.meta}}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 24px; background: #12111e; border-top: 1px solid #2c2c39;">
+    <a href="T3-Execucao.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;"><dc-import name="Icon" n="play" c="#ffffff" s="{{18}}" hint-size="18px,18px"></dc-import>Começar treino</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var values = [5, 1, 3, 0, 0, 0], max = 5, cx = 150, cy = 122, R = 82, L = 99;
+    var pt = function (i, rad) { var a = (-90 + i * 60) * Math.PI / 180; return { x: +(cx + rad * Math.cos(a)).toFixed(1), y: +(cy + rad * Math.sin(a)).toFixed(1) }; };
+    var ring = function (f) { var s = []; for (var i = 0; i < 6; i++) { var p = pt(i, R * f); s.push(p.x + ',' + p.y); } return s.join(' '); };
+    var area = [], r = { g1: ring(1 / 3), g2: ring(2 / 3), g3: ring(1) };
+    for (var i = 0; i < 6; i++) { var d = pt(i, R * Math.max(values[i] / max, 0.05)); area.push(d.x + ',' + d.y); var l = pt(i, L); r['l' + i] = { x: l.x, y: l.y + 4 }; }
+    r.area = area.join(' ');
+    var e = function (n, name, meta) { return { n: n, name: name, meta: meta, border: n === 1 ? 'none' : '1px solid #2c2c39' }; };
+    return {
+      r: r,
+      ex: [e(1, 'Supino reto com barra', '3 séries · 8 a 10 reps · descanso 2 min'), e(2, 'Supino inclinado com halteres', '2 séries · 10 a 12 reps'), e(3, 'Crucifixo na máquina', '2 séries · 12 a 15 reps'), e(4, 'Elevação lateral', '1 série · 15 reps'), e(5, 'Tríceps corda', '3 séries · 10 a 12 reps')]
+    };
+  }
+}
+</script>
+</body>
+</html>
