@@ -7,7 +7,10 @@ import { toApiDate } from "./to-api-date"
 export const parseInputDate = (value: string) => {
   const date = value.trim()
 
-  if (date.length !== INPUT_DATE_FORMAT.length || !isMatch(date, INPUT_DATE_FORMAT)) {
+  if (
+    date.length !== INPUT_DATE_FORMAT.length ||
+    !isMatch(date, INPUT_DATE_FORMAT)
+  ) {
     return null
   }
 
