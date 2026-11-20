@@ -7,6 +7,7 @@ import { BackHeader } from "@/components/common/Layout"
 import { PlanEditor } from "@/components/screens/workout/PlanEditor"
 import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import type { WorkoutPlanSubmission } from "@/types/workout-plan-input"
 import { suggestWorkoutPlan } from "@/utils/workouts/suggest-workout-plan"
 
@@ -18,6 +19,7 @@ export const NewWorkoutScreen = () => {
   } = useUnistyles()
   const preference = useWorkoutPreference()
   const createPlan = useCreateWorkoutPlan()
+  const { unitSystem } = useUnitSystem()
 
   const createWorkoutPlan = ({ input }: WorkoutPlanSubmission) => {
     createPlan.mutate(input, {
@@ -48,7 +50,8 @@ export const NewWorkoutScreen = () => {
     <PlanEditor
       title={SCREEN_TITLE}
       initialName="Meu plano"
-      initialDays={suggestWorkoutPlan(preference.data)}
+      initialDays={suggestWorkoutPlan(preference.data, unitSystem)}
+      initialMode={preference.data.experienceLevel === "BEGINNER" ? "BASIC" : "ADVANCED"}
       preference={preference.data}
       submitLabel="Salvar plano"
       isSubmitting={createPlan.isPending}

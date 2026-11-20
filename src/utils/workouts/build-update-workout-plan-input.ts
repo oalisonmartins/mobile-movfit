@@ -14,6 +14,7 @@ export const buildUpdateWorkoutPlanInput = ({
   days,
 }: BuildUpdateWorkoutPlanInputParams): UpdateWorkoutPlanInput => ({
   name: input.name,
+  mode: input.mode,
   workoutDays: input.workoutDays.flatMap((workoutDayInput, dayIndex) => {
     const day = days[dayIndex]
     const workoutDay = planWorkoutDays.find(currentDay => currentDay.id === day?.id)

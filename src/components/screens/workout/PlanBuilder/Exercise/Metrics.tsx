@@ -1,18 +1,17 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import type { ExerciseDraft } from "@/types/workout-draft"
 import { MetricInput } from "../MetricInput"
 import {
   MAX_REPS,
   MAX_REPS_IN_RESERVE,
   MAX_REST_IN_SECONDS,
-  MAX_WEIGHT_INCREMENT_IN_KG,
   MIN_REPS,
   MIN_REPS_IN_RESERVE,
   MIN_REST_IN_SECONDS,
-  MIN_WEIGHT_INCREMENT_IN_KG,
   REST_STEP_IN_SECONDS,
-  WEIGHT_INCREMENT_STEP_IN_KG,
+  WEIGHT_INCREMENT_INPUT,
 } from "./constants"
 import { styles } from "./styles"
 
@@ -25,6 +24,8 @@ export const Metrics = ({ exercise, onChange }: Props) => {
   const {
     theme: { spacing },
   } = useUnistyles()
+  const { unitSystem, units } = useUnitSystem()
+  const weightIncrementInput = WEIGHT_INCREMENT_INPUT[unitSystem]
 
   return (
     <View style={{ gap: spacing[3], paddingTop: spacing[1] }}>
@@ -62,12 +63,12 @@ export const Metrics = ({ exercise, onChange }: Props) => {
         <MetricInput
           label={exercise.isBodyweight ? "Aumento de lastro" : "Aumento de carga"}
           value={exercise.weightIncrement}
-          unit="kg"
-          step={WEIGHT_INCREMENT_STEP_IN_KG}
-          min={MIN_WEIGHT_INCREMENT_IN_KG}
-          max={MAX_WEIGHT_INCREMENT_IN_KG}
+          unit={units.weight}
+          step={weightIncrementInput.step}
+          min={weightIncrementInput.min}
+          max={weightIncrementInput.max}
           fractionDigits={1}
-          accessibilityLabel={`aumento de carga em quilos de ${exercise.name}`}
+          accessibilityLabel={`aumento de carga em ${units.weight} de ${exercise.name}`}
           onChangeText={weightIncrement => onChange({ weightIncrement })}
         />
       </View>

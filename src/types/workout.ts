@@ -1,5 +1,5 @@
 import { Goal } from "@/enums/profile"
-import { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay } from "@/enums/workout"
+import { EmphasizedMuscle, ExperienceLevel, SessionsDuration, WeekDay, WorkoutPlanMode } from "@/enums/workout"
 
 export interface WorkoutPreference {
   id: string
@@ -34,7 +34,7 @@ export interface WorkoutExercise {
   maxReps: number
   targetRepsInReserve: number | null
   restTimeInSeconds: number
-  weightIncrementInKg: number
+  weightIncrement: number
   sets: WorkoutPlannedSet[]
 }
 
@@ -48,11 +48,11 @@ export interface WorkoutDay {
   exercises: WorkoutExercise[]
 }
 
-/** O plano não carrega os dias: eles vêm de `GET /workouts/plans/me/:workoutPlanId/days`. */
 export interface WorkoutPlan {
   id: string
   name: string
   goal: Goal
+  mode: WorkoutPlanMode
   isActive: boolean
   createdAt: Date
 }

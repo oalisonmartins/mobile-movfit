@@ -1,9 +1,12 @@
 import { ScrollView, View } from "react-native"
 import { Button } from "@/components/common/Button"
-import { Input } from "@/components/common/Input"
+import { Field, Input, SegmentedTabs } from "@/components/common/Input"
 import { BackHeader, StickyFooter } from "@/components/common/Layout"
+import { Text } from "@/components/common/Text"
 import { PlanBuilder } from "@/components/screens/workout/PlanBuilder"
 import { TrainingGuide } from "@/components/screens/workout/TrainingGuide"
+import { WORKOUT_PLAN_MODE_DESCRIPTIONS } from "@/constants/labels"
+import { WORKOUT_PLAN_MODE_OPTIONS } from "@/constants/options"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
 import { DayPanel } from "./DayPanel"
 import { usePlanEditorStyles } from "./styles"
@@ -16,6 +19,8 @@ export const PlanEditor = ({
   title,
   initialName,
   initialDays,
+  initialMode,
+  hasSavedMode = false,
   preference,
   submitLabel,
   isSubmitting,
@@ -24,9 +29,11 @@ export const PlanEditor = ({
   onSubmit,
 }: Props) => {
   const styles = usePlanEditorStyles()
-  const editor = usePlanEditor({ initialName, initialDays, preference, onSubmit })
+  const editor = usePlanEditor({ initialName, initialDays, initialMode, preference, onSubmit })
   const guide = useGuideAutoOpen()
   const { selectedDay, selectedDayIndex } = editor
+  const isAdvancedMode = editor.mode === "ADVANCED"
+  const isChangingSavedMode = hasSavedMode && editor.mode !== initialMode
 
   return (
     <View style={styles.container}>
@@ -43,6 +50,22 @@ export const PlanEditor = ({
           error={editor.errors.name}
           maxLength={60}
         />
+
+        <Field label="Modo do plano" hint={WORKOUT_PLAN_MODE_DESCRIPTIONS[editor.mode]}>
+          <SegmentedTabs
+            fullWidth
+            options={WORKOUT_PLAN_MODE_OPTIONS}
+            value={editor.mode}
+            onChange={editor.changeMode}
+          />
+        </Field>
+
+        {isChangingSavedMode ? (
+          <Text variant="caption" tone="danger">
+            Ao salvar, as séries planejadas de todos os exercícios serão substituídas pelas que estão aqui. O histórico
+            dos treinos já feitos não muda.
+          </Text>
+        ) : null}
 
         <WeekSection
           days={editor.days}
@@ -68,7 +91,11 @@ export const PlanEditor = ({
               editor.updateExercise({ dayIndex: selectedDayIndex, exerciseIndex, patch })
             }
             onRemoveExercise={exerciseIndex => editor.removeExercise(selectedDayIndex, exerciseIndex)}
-            onEditSetType={(exerciseIndex, setIndex) => editor.setSetTypeEditor({ exerciseIndex, setIndex })}
+            onEditSetType={
+              isAdvancedMode
+                ? (exerciseIndex, setIndex) => editor.setSetTypeEditor({ exerciseIndex, setIndex })
+                : undefined
+            }
             onAddExercise={() => editor.setIsExerciseSheetOpen(true)}
           />
         )}

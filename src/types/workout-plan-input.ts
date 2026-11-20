@@ -1,4 +1,4 @@
-import type { EmphasizedMuscle, WeekDay } from "@/enums/workout"
+import type { EmphasizedMuscle, WeekDay, WorkoutPlanMode } from "@/enums/workout"
 import type { DayDraft } from "./workout-draft"
 
 export interface WorkoutPlannedSetInput {
@@ -10,12 +10,13 @@ export interface WorkoutExerciseInput {
   order: number
   isBodyweight: boolean
   primaryMuscle?: EmphasizedMuscle
-  sets: WorkoutPlannedSetInput[]
+  sets?: WorkoutPlannedSetInput[]
+  targetSets?: number
   minReps: number
   maxReps: number
   targetRepsInReserve: number
   restTimeInSeconds: number
-  weightIncrementInKg: number
+  weightIncrement: number
 }
 
 export interface WorkoutDayInput {
@@ -28,6 +29,7 @@ export interface WorkoutDayInput {
 
 export interface WorkoutPlanInput {
   name: string
+  mode: WorkoutPlanMode
   workoutDays: WorkoutDayInput[]
 }
 
@@ -43,6 +45,7 @@ export interface UpdateWorkoutDayInput extends Omit<WorkoutDayInput, "exercises"
 
 export interface UpdateWorkoutPlanInput {
   name: string
+  mode: WorkoutPlanMode
   workoutDays: UpdateWorkoutDayInput[]
 }
 

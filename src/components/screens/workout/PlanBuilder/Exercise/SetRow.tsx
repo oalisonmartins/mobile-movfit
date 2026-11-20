@@ -10,7 +10,7 @@ type Props = {
   label: string
   typeLabel: string
   canRemove: boolean
-  onEditType: () => void
+  onEditType?: () => void
   onRemove: () => void
 }
 
@@ -23,8 +23,9 @@ export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemo
     <View style={[styles.row, { gap: spacing[2] }]}>
       <Pressable
         onPress={onEditType}
-        accessibilityRole="button"
-        accessibilityLabel={`Série ${label}, tipo ${typeLabel}. Alterar tipo`}
+        disabled={!onEditType}
+        accessibilityRole={onEditType ? "button" : "text"}
+        accessibilityLabel={onEditType ? `Série ${label}, tipo ${typeLabel}. Alterar tipo` : `Série ${label}`}
         style={({ pressed }) => [
           styles.row,
           styles.flex,
@@ -33,7 +34,7 @@ export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemo
             minHeight: sizes.minTouch,
             paddingHorizontal: spacing[2],
             borderRadius: radii.control,
-            backgroundColor: pressed ? colors.panel.link.pressed : colors.input.backgroundSubtle,
+            backgroundColor: pressed && onEditType ? colors.panel.link.pressed : colors.input.backgroundSubtle,
           },
         ]}
       >
@@ -43,7 +44,7 @@ export const SetRow = ({ typeId, label, typeLabel, canRemove, onEditType, onRemo
         <Text variant="body" numberOfLines={1} style={styles.flex}>
           {typeLabel}
         </Text>
-        <ChevronDown size={sizes.icon.sm} color={colors.text.muted} />
+        {onEditType ? <ChevronDown size={sizes.icon.sm} color={colors.text.muted} /> : null}
       </Pressable>
 
       {canRemove ? (

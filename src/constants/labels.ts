@@ -2,7 +2,14 @@ import { minutesToSeconds } from "date-fns"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import type { DietType } from "@/enums/diet"
 import { ActivityLevel, BiologicalSex, Goal, UnitSystem } from "@/enums/profile"
-import type { EmphasizedMuscle, ExperienceLevel, SessionsDuration, SetType, WeekDay } from "@/enums/workout"
+import type {
+  EmphasizedMuscle,
+  ExperienceLevel,
+  SessionsDuration,
+  SetType,
+  WeekDay,
+  WorkoutPlanMode,
+} from "@/enums/workout"
 
 export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = {
   MALE: "Masculino",
@@ -23,6 +30,16 @@ export const ACTIVITY_LEVEL_DESCRIPTIONS: Record<ActivityLevel, string> = {
   MODERATELY_ACTIVE: "Exercício moderado 3–5x por semana",
   VERY_ACTIVE: "Exercício intenso 6–7x por semana",
   EXTREMELY_ACTIVE: "Treino pesado diário ou trabalho físico",
+}
+
+export const WORKOUT_PLAN_MODE_LABELS: Record<WorkoutPlanMode, string> = {
+  BASIC: "Básico",
+  ADVANCED: "Avançado",
+}
+
+export const WORKOUT_PLAN_MODE_DESCRIPTIONS: Record<WorkoutPlanMode, string> = {
+  BASIC: "Só séries padrão. Ideal para quem está começando.",
+  ADVANCED: "Aquecimento, preparação, drop set e falha em cada série.",
 }
 
 export const UNIT_SYSTEM_LABELS: Record<UnitSystem, string> = {

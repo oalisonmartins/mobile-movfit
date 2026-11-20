@@ -10,6 +10,7 @@ import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import type { WorkoutDay, WorkoutPlan } from "@/types/workout"
 import type { WorkoutPlanSubmission } from "@/types/workout-plan-input"
 import { buildUpdateWorkoutPlanInput } from "@/utils/workouts/build-update-workout-plan-input"
@@ -26,6 +27,7 @@ export const EditWorkoutScreen = () => {
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const updatePlan = useUpdateWorkoutPlan()
   const workoutSetTypes = useWorkoutSetTypes()
+  const { unitSystem } = useUnitSystem()
 
   const saveWorkoutPlan = (
     workoutPlan: WorkoutPlan,
@@ -88,7 +90,9 @@ export const EditWorkoutScreen = () => {
     <PlanEditor
       title={SCREEN_TITLE}
       initialName={activePlan.name}
-      initialDays={createDayDraftsFromPlan(activePlanDays, workoutSetTypes.data ?? [])}
+      initialDays={createDayDraftsFromPlan(activePlanDays, workoutSetTypes.data ?? [], unitSystem)}
+      initialMode={activePlan.mode}
+      hasSavedMode
       preference={preference.data}
       submitLabel="Salvar alterações"
       isSubmitting={updatePlan.isPending}

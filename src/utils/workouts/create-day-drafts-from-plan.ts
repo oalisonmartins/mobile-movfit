@@ -1,5 +1,7 @@
 import { secondsToMinutes } from "date-fns"
 import { DEFAULT_PROGRESSION_RULE } from "@/constants/progression"
+import { DEFAULT_WEIGHT_INCREMENT } from "@/constants/units"
+import type { UnitSystem } from "@/enums/profile"
 import { WEEK_DAYS } from "@/enums/workout"
 import type { WorkoutSetType } from "@/types/set-type"
 import type { WorkoutDay } from "@/types/workout"
@@ -11,6 +13,7 @@ import { getPlannedSetTypeIds } from "./get-planned-set-type-ids"
 export const createDayDraftsFromPlan = (
   planWorkoutDays: WorkoutDay[],
   workoutSetTypes: WorkoutSetType[],
+  unitSystem: UnitSystem,
 ): DayDraft[] => {
   return WEEK_DAYS.map(weekDay => {
     const workoutDay = planWorkoutDays.find(day => day.weekDay === weekDay)
@@ -39,7 +42,7 @@ export const createDayDraftsFromPlan = (
           minReps: String(exercise.minReps),
           maxReps: String(exercise.maxReps),
           repsInReserve: String(exercise.targetRepsInReserve ?? DEFAULT_PROGRESSION_RULE.targetRepsInReserve),
-          weightIncrement: formatDecimal(exercise.weightIncrementInKg || DEFAULT_PROGRESSION_RULE.weightIncrementInKg),
+          weightIncrement: formatDecimal(exercise.weightIncrement || DEFAULT_WEIGHT_INCREMENT[unitSystem]),
         })),
     }
   })

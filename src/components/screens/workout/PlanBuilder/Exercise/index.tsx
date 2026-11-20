@@ -21,7 +21,7 @@ type Props = {
   onToggleExpanded: () => void
   onChange: (patch: Partial<ExerciseDraft>) => void
   onRemove: () => void
-  onEditSetType: (setIndex: number) => void
+  onEditSetType?: (setIndex: number) => void
 }
 
 export const Exercise = ({
@@ -90,7 +90,7 @@ export const Exercise = ({
               label={labels[setIndex] ?? ""}
               typeLabel={typeLabels[setIndex] ?? ""}
               canRemove={setsCount > 1}
-              onEditType={() => onEditSetType(setIndex)}
+              onEditType={onEditSetType ? () => onEditSetType(setIndex) : undefined}
               onRemove={() => removeSet(setIndex)}
             />
           ))}

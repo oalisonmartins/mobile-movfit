@@ -21,7 +21,7 @@ type Props = {
   onToggleExpanded: (exerciseKey: string) => void
   onChangeExercise: (exerciseIndex: number, patch: Partial<ExerciseDraft>) => void
   onRemoveExercise: (exerciseIndex: number) => void
-  onEditSetType: (exerciseIndex: number, setIndex: number) => void
+  onEditSetType?: (exerciseIndex: number, setIndex: number) => void
   onAddExercise: () => void
 }
 
@@ -85,7 +85,7 @@ export const DayPanel = ({
                   onToggleExpanded={() => onToggleExpanded(exercise.key)}
                   onChange={patch => onChangeExercise(exerciseIndex, patch)}
                   onRemove={() => onRemoveExercise(exerciseIndex)}
-                  onEditSetType={setIndex => onEditSetType(exerciseIndex, setIndex)}
+                  onEditSetType={onEditSetType ? setIndex => onEditSetType(exerciseIndex, setIndex) : undefined}
                 />
               </SortableList.Item>
             ))}

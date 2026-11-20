@@ -14,6 +14,7 @@ import { WorkoutSession } from "@/components/screens/workout/Session"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useSessionHydrated, useWorkoutSessionStore } from "@/stores/workout"
 import { requestNotificationPermission } from "@/utils/notifications/request-notification-permission"
 import { createSessionFromDay } from "@/utils/workouts/sessions/create-session-from-day"
@@ -37,6 +38,7 @@ export const WorkoutSessionScreen = () => {
   const discardSession = useWorkoutSessionStore(state => state.discard)
   const isSessionHydrated = useSessionHydrated()
   const workoutSetTypes = useWorkoutSetTypes()
+  const { unitSystem } = useUnitSystem()
   const isHydrated = isSessionHydrated && !workoutSetTypes.isPending
   const [isExitOpen, setIsExitOpen] = useState(false)
   const [isFinishOpen, setIsFinishOpen] = useState(false)
@@ -49,10 +51,15 @@ export const WorkoutSessionScreen = () => {
     if (isLeaving || !isHydrated || session || !plan.data || !workoutDay || !canStart) return
 
     startSession(
-      createSessionFromDay({ workoutPlanId: plan.data.id, workoutDay, workoutSetTypes: workoutSetTypes.data ?? [] }),
+      createSessionFromDay({
+        workoutPlanId: plan.data.id,
+        workoutDay,
+        workoutSetTypes: workoutSetTypes.data ?? [],
+        unitSystem,
+      }),
     )
     askNotificationPermission()
-  }, [isLeaving, isHydrated, session, plan.data, workoutDay, canStart, startSession, workoutSetTypes.data])
+  }, [isLeaving, isHydrated, session, plan.data, workoutDay, canStart, startSession, workoutSetTypes.data, unitSystem])
 
   if (isLeaving || !isHydrated || (!session && (plan.isLoading || planDays.isLoading || canStart))) {
     return (

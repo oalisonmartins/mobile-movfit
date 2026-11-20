@@ -3,8 +3,10 @@ import { useState } from "react"
 import { toast } from "sonner-native"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
 import { DEFAULT_REPS_RANGE_BY_EXPERIENCE, MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
+import type { WorkoutPlanMode } from "@/enums/workout"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
+import { useUnitSystem } from "@/hooks/use-unit-system"
 import type { Exercise } from "@/types/exercise"
 import type { SetTypeOption } from "@/types/set-type"
 import type { DayDraft } from "@/types/workout-draft"
@@ -17,10 +19,11 @@ import { hasSystemSetTypes } from "@/utils/workouts/set-types/has-system-set-typ
 import { validateWorkoutPlanDraft } from "@/utils/workouts/validate-workout-plan-draft"
 import type { Props, SetTypeEditor, UpdateExerciseParams } from "./types"
 
-type Params = Pick<Props, "initialName" | "initialDays" | "preference" | "onSubmit">
+type Params = Pick<Props, "initialName" | "initialDays" | "initialMode" | "preference" | "onSubmit">
 
-export const usePlanEditor = ({ initialName, initialDays, preference, onSubmit }: Params) => {
+export const usePlanEditor = ({ initialName, initialDays, initialMode, preference, onSubmit }: Params) => {
   const [name, setName] = useState(initialName)
+  const [mode, setMode] = useState<WorkoutPlanMode>(initialMode)
   const [days, setDays] = useState<DayDraft[]>(initialDays)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [selectedDayIndex, setSelectedDayIndex] = useState(0)
@@ -29,6 +32,7 @@ export const usePlanEditor = ({ initialName, initialDays, preference, onSubmit }
   const [setTypeEditor, setSetTypeEditor] = useState<SetTypeEditor | null>(null)
   const setTypeOptions = useSetTypeOptions()
   const workoutSetTypes = useWorkoutSetTypes()
+  const { unitSystem } = useUnitSystem()
 
   const maxMinutes = secondsToMinutes(preference.availableTimePerDayInSeconds)
   const maxDays = preference.availableDaysPerWeek
@@ -95,10 +99,28 @@ export const usePlanEditor = ({ initialName, initialDays, preference, onSubmit }
     const exerciseDraft = createExerciseDraftFromCatalog(
       exercise,
       DEFAULT_REPS_RANGE_BY_EXPERIENCE[preference.experienceLevel],
+      unitSystem,
     )
 
     updateDay(selectedDayIndex, { exercises: [...selectedDay.exercises, exerciseDraft] })
     setExpandedExerciseKeys(currentKeys => [...currentKeys, exerciseDraft.key])
+  }
+
+  const changeMode = (nextMode: WorkoutPlanMode) => {
+    setMode(nextMode)
+    setSetTypeEditor(null)
+
+    if (nextMode === "BASIC") {
+      setDays(currentDays =>
+        currentDays.map(day => ({
+          ...day,
+          exercises: day.exercises.map(exercise => ({
+            ...exercise,
+            setTypeIds: exercise.setTypeIds.map(() => DEFAULT_SET_TYPE_ID),
+          })),
+        })),
+      )
+    }
   }
 
   const toggleExpanded = (exerciseKey: string) =>
@@ -161,7 +183,7 @@ export const usePlanEditor = ({ initialName, initialDays, preference, onSubmit }
     }
 
     onSubmit({
-      input: buildWorkoutPlanInput({ name, days, workoutSetTypes: loadedWorkoutSetTypes }),
+      input: buildWorkoutPlanInput({ name, mode, days, workoutSetTypes: loadedWorkoutSetTypes }),
       days,
     })
   }
@@ -169,6 +191,8 @@ export const usePlanEditor = ({ initialName, initialDays, preference, onSubmit }
   return {
     name,
     setName,
+    mode,
+    changeMode,
     days,
     errors,
     maxDays,
