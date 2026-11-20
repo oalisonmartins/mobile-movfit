@@ -1,18 +1,29 @@
 import { useRef, useState } from "react"
 import { View } from "react-native"
-import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from "react-native-keyboard-controller"
+import {
+  KeyboardAwareScrollView,
+  type KeyboardAwareScrollViewRef,
+} from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
-import { type Errors, initialDraft, toPayload, validate } from "@/components/screens/onboarding/draft"
+import {
+  type Errors,
+  initialDraft,
+  toPayload,
+  validate,
+} from "@/components/screens/onboarding/draft"
 import { Steps } from "@/components/screens/onboarding/Steps"
-import { ONBOARDING_STEPS, Topbar } from "@/components/screens/onboarding/Topbar"
+import {
+  ONBOARDING_STEPS,
+  Topbar,
+} from "@/components/screens/onboarding/Topbar"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
-import { useAuth } from "@/contexts/auth"
 import { useCompleteOnboarding } from "@/hooks/mutations/onboarding/use-complete-onboarding"
 import { useFinishOnboarding } from "@/hooks/mutations/onboarding/use-finish-onboarding"
+import useSignout from "@/hooks/useSignout"
 import {
   createBodyMeasurementsSchema,
   createProfileSchema,
@@ -23,15 +34,18 @@ import {
 const COPY = [
   {
     title: "Sobre você",
-    description: "Seu objetivo e seu corpo são a base do cálculo de calorias, macros e água.",
+    description:
+      "Seu objetivo e seu corpo são a base do cálculo de calorias, macros e água.",
   },
   {
     title: "Sua alimentação",
-    description: "Montamos refeições que respeitam seu estilo, suas restrições e alergias.",
+    description:
+      "Montamos refeições que respeitam seu estilo, suas restrições e alergias.",
   },
   {
     title: "Seu treino",
-    description: "Definimos o cronograma da semana e ajustamos sua meta de água.",
+    description:
+      "Definimos o cronograma da semana e ajustamos sua meta de água.",
   },
 ]
 
@@ -42,7 +56,7 @@ export const OnboardingScreen = () => {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()
-  const { signout } = useAuth()
+  const { signout } = useSignout()
 
   const [step, setStep] = useState(0)
   const [draft, setDraft] = useState(initialDraft)
@@ -51,8 +65,10 @@ export const OnboardingScreen = () => {
   const insets = useSafeAreaInsets()
   const scroll = useRef<KeyboardAwareScrollViewRef>(null)
 
-  const { mutate: completeOnboarding, isPending: isCompletingOnboarding } = useCompleteOnboarding()
-  const { mutate: finishOnboarding, isPending: isFinishingOnboarding } = useFinishOnboarding()
+  const { mutate: completeOnboarding, isPending: isCompletingOnboarding } =
+    useCompleteOnboarding()
+  const { mutate: finishOnboarding, isPending: isFinishingOnboarding } =
+    useFinishOnboarding()
 
   const isReady = step === READY_STEP
 
@@ -68,7 +84,10 @@ export const OnboardingScreen = () => {
 
   const validateStep = (): Errors => {
     if (step === 0) {
-      return validate(createProfileSchema(draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM), draft.profile)
+      return validate(
+        createProfileSchema(draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM),
+        draft.profile,
+      )
     }
 
     if (step === 1) {
@@ -78,7 +97,9 @@ export const OnboardingScreen = () => {
     return {
       ...validate(workoutPreferenceSchema, draft.workoutPreference),
       ...validate(
-        createBodyMeasurementsSchema(draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM),
+        createBodyMeasurementsSchema(
+          draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM,
+        ),
         draft.bodyMeasurements,
       ),
     }
@@ -113,7 +134,11 @@ export const OnboardingScreen = () => {
     goTo(step + 1)
   }
 
-  const ctaLabel = isReady ? "Começar a usar o Movfit" : step === LAST_QUESTION_STEP ? "Criar meu plano" : "Continuar"
+  const ctaLabel = isReady
+    ? "Começar a usar o Movfit"
+    : step === LAST_QUESTION_STEP
+      ? "Criar meu plano"
+      : "Continuar"
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -162,7 +187,9 @@ export const OnboardingScreen = () => {
         {step === 1 && (
           <Steps.Diet
             value={draft.dietPreference}
-            onChange={dietPreference => setDraft(current => ({ ...current, dietPreference }))}
+            onChange={dietPreference =>
+              setDraft(current => ({ ...current, dietPreference }))
+            }
             errors={errors}
           />
         )}
@@ -171,12 +198,16 @@ export const OnboardingScreen = () => {
           <>
             <Steps.Workout
               value={draft.workoutPreference}
-              onChange={workoutPreference => setDraft(current => ({ ...current, workoutPreference }))}
+              onChange={workoutPreference =>
+                setDraft(current => ({ ...current, workoutPreference }))
+              }
               errors={errors}
             />
             <Steps.BodyMeasurements
               value={draft.bodyMeasurements}
-              onChange={bodyMeasurements => setDraft(current => ({ ...current, bodyMeasurements }))}
+              onChange={bodyMeasurements =>
+                setDraft(current => ({ ...current, bodyMeasurements }))
+              }
               errors={errors}
               emphasizedMuscles={draft.workoutPreference.emphasizedMuscles}
               unitSystem={draft.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM}

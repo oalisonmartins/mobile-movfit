@@ -1,0 +1,54 @@
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner-native"
+import { SignupSchema, signupSchema } from "@/schemas/auth"
+import { authService } from "@/services/auth-service"
+
+const useSignup = () => {
+  const [passwordRulesHeight, setPasswordRulesHeight] = useState(0)
+
+  const {
+    control,
+    watch,
+    handleSubmit,
+    setFocus,
+    formState: { isSubmitting },
+  } = useForm<SignupSchema>({
+    resolver: zodResolver(signupSchema),
+    reValidateMode: "onChange",
+    mode: "onSubmit",
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+  })
+
+  const password = watch("password")
+
+  const onSubmit = async (data: SignupSchema) => {
+    try {
+      await authService.signup(data)
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Algo deu errado. Tente novamente.",
+      )
+    }
+  }
+
+  return {
+    control,
+    password,
+    passwordRulesHeight,
+    isSubmitting,
+    onSubmit,
+    handleSubmit,
+    setFocus,
+    setPasswordRulesHeight,
+  }
+}
+
+export default useSignup

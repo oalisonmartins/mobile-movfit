@@ -6,11 +6,11 @@ import { useUnistyles } from "react-native-unistyles"
 import { ErrorIndicator } from "@/components/common/ErrorIndicator"
 import { LoadingIndicator } from "@/components/common/LoadingIndicator"
 import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
-import { useAuth } from "@/contexts/auth"
 import { useOnboardingStatus } from "@/hooks/queries/onboarding/use-onboarding-status"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
+import useRestoreSession from "@/hooks/useRestoreSession"
 import { useSession } from "@/stores/session"
 import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
 
@@ -20,18 +20,21 @@ export const RootStack = () => {
   } = useUnistyles()
 
   const { tokens } = useSession()
-  const { isRestoring } = useAuth()
+  const { isRestoring } = useRestoreSession()
   const me = useQuery({ ...meOptions(), enabled: tokens !== null })
 
   const onboardingStatus = useOnboardingStatus(tokens !== null)
 
   const isSignedIn = tokens !== null
-  const isOnboardingIncomplete = me.isError && isIncompleteOnboardingError(me.error)
+  const isOnboardingIncomplete =
+    me.isError && isIncompleteOnboardingError(me.error)
   const isAuthenticated = isSignedIn && (me.isSuccess || isOnboardingIncomplete)
   const onboarded = !!me.data?.hasCompletedOnboarding
   const isLoading = isRestoring || (isSignedIn && me.isPending)
 
-  useNotificationStream(IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded)
+  useNotificationStream(
+    IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded,
+  )
   useRestTimerNotifications()
 
   useEffect(() => {
@@ -49,32 +52,50 @@ export const RootStack = () => {
   }
 
   if (isSignedIn && me.isError && !isOnboardingIncomplete) {
-    return <ErrorIndicator errorMessage={me.error.message} refetchFn={me.refetch} />
+    return (
+      <ErrorIndicator errorMessage={me.error.message} refetchFn={me.refetch} />
+    )
   }
 
   if (tokens !== null && onboardingStatus.isError) {
-    return <ErrorIndicator errorMessage={onboardingStatus.error.message} refetchFn={onboardingStatus.refetch} />
+    return (
+      <ErrorIndicator
+        errorMessage={onboardingStatus.error.message}
+        refetchFn={onboardingStatus.refetch}
+      />
+    )
   }
 
   return (
     <>
       <StatusBar style={statusBarStyle} />
 
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface.background } }}>
-        {/* Sem redirectTo, o router cai no primeiro filho acessível da raiz (o grupo (auth) sem index ou o
-            +not-found), e quem acaba de sair vai para a tela de 404. */}
-        {/* Aberta por deep link do e-mail de recuperação; acessível com ou sem sessão. */}
-        <Stack.Screen name="reset-password" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.surface.background },
+        }}
+      >
+        <Stack.Screen name="reset-password/index" />
 
-        <Stack.Protected guard={tokens === null} redirectTo={onboarded ? "/" : "/onboarding"}>
+        <Stack.Protected
+          guard={tokens === null}
+          redirectTo={onboarded ? "/" : "/onboarding"}
+        >
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={isAuthenticated && !onboarded} redirectTo={isSignedIn ? "/" : "/welcome"}>
+        <Stack.Protected
+          guard={isAuthenticated && !onboarded}
+          redirectTo={isSignedIn ? "/" : "/welcome"}
+        >
           <Stack.Screen name="(onboarding)" />
         </Stack.Protected>
 
-        <Stack.Protected guard={isAuthenticated && onboarded} redirectTo={isSignedIn ? "/onboarding" : "/welcome"}>
+        <Stack.Protected
+          guard={isAuthenticated && onboarded}
+          redirectTo={isSignedIn ? "/onboarding" : "/welcome"}
+        >
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="diet/new" />
           <Stack.Screen name="diet/edit" />

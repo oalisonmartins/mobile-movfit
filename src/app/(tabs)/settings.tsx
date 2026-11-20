@@ -34,13 +34,17 @@ import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { type ToneName } from "@/constants/theme"
 import { UnitSystem } from "@/enums/profile"
 import { useDeleteAccount } from "@/hooks/mutations/auth/use-delete-account"
-import { useSignout } from "@/hooks/mutations/auth/use-signout"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
 import { useExportData } from "@/hooks/mutations/settings/use-export-data"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
 import { useMe } from "@/hooks/queries/user/use-me"
-import { NOTIFICATION_OPTIONS, type NotificationOptionId, usePreferences } from "@/stores/preferences"
+import useSignout from "@/hooks/useSignout"
+import {
+  NOTIFICATION_OPTIONS,
+  type NotificationOptionId,
+  usePreferences,
+} from "@/stores/preferences"
 import { type ThemeMode, useThemeStore } from "@/stores/theme"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { languageFromLocale } from "@/utils/language-from-locale"
@@ -80,13 +84,13 @@ export const SettingsScreen = () => {
   const setMode = useThemeStore(state => state.setMode)
 
   const { data: user } = useMe()
-  const profile = useProfile(user.id)
   const subscription = useSubscription()
 
   const updateProfile = useUpdateProfile()
   const exportData = useExportData()
   const deleteAccount = useDeleteAccount()
-  const signout = useSignout()
+  const profile = useProfile(user.id)
+  const { signout, isPending } = useSignout()
   const notifications = usePreferences(state => state.notifications)
   const setNotifications = usePreferences(state => state.setNotifications)
 
@@ -104,7 +108,7 @@ export const SettingsScreen = () => {
       language: profile.data.language,
       timezone: profile.data.timezone,
     })
-  }, [profile, options])
+  }, [options, profile.data])
 
   if (profile.isPending || (profile && !options)) {
     return (
@@ -117,12 +121,17 @@ export const SettingsScreen = () => {
   if (profile.isError || !profile.data || !options) {
     return (
       <Screen header={<AppTopbar />}>
-        <ErrorState message={profile.error?.message} onRetry={() => profile.refetch()} />
+        <ErrorState
+          message={profile.error?.message}
+          onRetry={() => profile.refetch()}
+        />
       </Screen>
     )
   }
 
-  const currentPlan = subscription.data?.plans.find(plan => plan.id === subscription.data?.currentPlanId)
+  const currentPlan = subscription.data?.plans.find(
+    plan => plan.id === subscription.data?.currentPlanId,
+  )
   const appVersion = Constants.expoConfig?.version
 
   const saveOptions = (nextOptions: Options) => {
@@ -146,7 +155,10 @@ export const SettingsScreen = () => {
     )
   }
 
-  const toggleNotification = (notificationId: NotificationOptionId, isEnabled: boolean) => {
+  const toggleNotification = (
+    notificationId: NotificationOptionId,
+    isEnabled: boolean,
+  ) => {
     setNotifications({ ...notifications, [notificationId]: isEnabled })
   }
 
@@ -154,7 +166,11 @@ export const SettingsScreen = () => {
     <Screen header={<AppTopbar />}>
       <PageHeader title="Configurações" />
 
-      <Settings.Profile name={user.name} email={user.email} onPress={() => router.navigate("/preferences")} />
+      <Settings.Profile
+        name={user.name}
+        email={user.email}
+        onPress={() => router.navigate("/preferences")}
+      />
 
       <Settings.Section title="Conta">
         <Settings.Row
@@ -172,7 +188,11 @@ export const SettingsScreen = () => {
           value={currentPlan?.name}
           onPress={() => router.navigate("/subscription")}
         />
-        <Settings.Row icon={KeyRound} label="Alterar senha" onPress={() => setIsPasswordOpen(true)} />
+        <Settings.Row
+          icon={KeyRound}
+          label="Alterar senha"
+          onPress={() => setIsPasswordOpen(true)}
+        />
       </Settings.Section>
 
       <Settings.Section title="Aparência e região">
@@ -213,7 +233,10 @@ export const SettingsScreen = () => {
         />
       </Settings.Section>
 
-      <Settings.Section title="Notificações" footer="Os lembretes usam as notificações do aparelho.">
+      <Settings.Section
+        title="Notificações"
+        footer="Os lembretes usam as notificações do aparelho."
+      >
         {NOTIFICATION_OPTIONS.map((option, optionIndex) => (
           <Settings.SwitchRow
             key={option.id}
@@ -223,7 +246,9 @@ export const SettingsScreen = () => {
             label={option.label}
             description={option.description}
             value={notifications[option.id]}
-            onValueChange={isEnabled => toggleNotification(option.id, isEnabled)}
+            onValueChange={isEnabled =>
+              toggleNotification(option.id, isEnabled)
+            }
           />
         ))}
       </Settings.Section>
@@ -238,7 +263,8 @@ export const SettingsScreen = () => {
           isLoading={exportData.isPending}
           onPress={() =>
             exportData.mutate(undefined, {
-              onSuccess: () => toast.success("Enviaremos o arquivo para o seu e-mail."),
+              onSuccess: () =>
+                toast.success("Enviaremos o arquivo para o seu e-mail."),
               onError: error => toast.error(error.message),
             })
           }
@@ -246,28 +272,51 @@ export const SettingsScreen = () => {
       </Settings.Section>
 
       <Settings.Section>
-        <Settings.Row isFirst icon={LogOut} label="Sair da conta" onPress={() => setIsSignoutOpen(true)} />
-        <Settings.Row icon={Trash2} label="Excluir conta" isDestructive onPress={() => setIsDeleteOpen(true)} />
+        <Settings.Row
+          isFirst
+          icon={LogOut}
+          label="Sair da conta"
+          onPress={() => setIsSignoutOpen(true)}
+        />
+        <Settings.Row
+          icon={Trash2}
+          label="Excluir conta"
+          isDestructive
+          onPress={() => setIsDeleteOpen(true)}
+        />
       </Settings.Section>
 
       {appVersion ? (
-        <View style={{ alignItems: "center", gap: spacing[1.5], paddingTop: spacing[2] }}>
-          <BrandMark variant="horizontal" height={13} color={colors.text.muted} />
+        <View
+          style={{
+            alignItems: "center",
+            gap: spacing[1.5],
+            paddingTop: spacing[2],
+          }}
+        >
+          <BrandMark
+            variant="horizontal"
+            height={13}
+            color={colors.text.muted}
+          />
           <Text variant="caption" tone="muted">
             {appVersion}
           </Text>
         </View>
       ) : null}
 
-      <PasswordSheet visible={isPasswordOpen} onClose={() => setIsPasswordOpen(false)} />
+      <PasswordSheet
+        visible={isPasswordOpen}
+        onClose={() => setIsPasswordOpen(false)}
+      />
       <ConfirmSheet
         visible={isSignoutOpen}
         onClose={() => setIsSignoutOpen(false)}
         title="Sair da sua conta?"
         description="Você precisará entrar novamente com seu e-mail e senha para acessar o Movfit."
         confirmLabel="Sair"
-        loading={signout.isPending}
-        onConfirm={() => signout.mutate()}
+        loading={isPending}
+        onConfirm={signout}
       />
       <ConfirmSheet
         visible={isDeleteOpen}

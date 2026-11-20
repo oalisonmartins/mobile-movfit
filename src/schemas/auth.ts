@@ -24,7 +24,13 @@ export const resetPasswordSchema = z.object({
   newPassword: strongPassword,
 })
 
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Informe a senha atual"),
+  newPassword: strongPassword,
+})
+
 export type SigninSchema = z.infer<typeof signinSchema>
 export type SignupSchema = z.infer<typeof signupSchema>
 export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>
 export type ResetPasswordSchema = z.infer<typeof resetPasswordSchema>
+export type ChangePasswordSchema = z.infer<typeof changePasswordSchema>
