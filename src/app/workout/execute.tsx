@@ -154,12 +154,12 @@ export const WorkoutSessionScreen = () => {
   }
 
   const requestFinish = () => {
-    if (pendingSetsCount > 0) {
-      setIsFinishOpen(true)
+    if (completedSetsCount === 0) {
+      finish()
       return
     }
 
-    finish()
+    setIsFinishOpen(true)
   }
 
   const exercise =
@@ -189,8 +189,13 @@ export const WorkoutSessionScreen = () => {
         visible={isFinishOpen}
         onClose={() => setIsFinishOpen(false)}
         title="Concluir o treino agora?"
-        description={`${pendingSetsCount} ${pendingSetsCount === 1 ? "série ainda não foi concluída e não será salva" : "séries ainda não foram concluídas e não serão salvas"}.`}
+        description={
+          pendingSetsCount > 0
+            ? `${pendingSetsCount} ${pendingSetsCount === 1 ? "série ainda não foi concluída e não será salva" : "séries ainda não foram concluídas e não serão salvas"}.`
+            : `Você registrou ${completedSetsCount === 1 ? "a série" : `as ${completedSetsCount} séries`} do treino. Depois de concluir, dá para ver o resumo e compartilhar.`
+        }
         confirmLabel="Concluir treino"
+        cancelLabel="Continuar treinando"
         onConfirm={finish}
       />
 
