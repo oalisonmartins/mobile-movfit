@@ -530,6 +530,13 @@ const shareCard = (p: Palette) => ({
 
 const auth = (p: Palette) => ({
   panel: { background: p.card, border: p.line },
+  social: {
+    apple: {
+      background: p === darkPalette ? "#ffffff" : "#000000",
+      text: p === darkPalette ? "#000000" : "#ffffff",
+    },
+    google: { background: p.card, border: p.line2, text: p.ink },
+  },
   passwordRule: {
     ok: p.successInk,
     okIcon: p.success,
