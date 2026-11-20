@@ -1,0 +1,15 @@
+export const VIEW_WIDTH = 300
+export const VIEW_HEIGHT = 236
+export const CENTER = { x: 150, y: 122 }
+export const RADIUS = 82
+export const LABEL_RADIUS = 98
+export const LABEL_BASELINE_OFFSET = 4
+export const LABEL_FONT_SIZE = 12
+export const GRID_LEVELS = [1 / 3, 2 / 3, 1]
+export const MIN_RADIUS_RATIO = 0.05
+export const VERTEX_RADIUS = 4
+export const ACTIVE_VERTEX_RADIUS = 6
+export const VERTEX_RING_WIDTH = 2
+export const ACTIVE_VERTEX_RING_WIDTH = 3
+export const HIT_SLOP = 22
+export const TOOLTIP_BAND_HEIGHT = 44

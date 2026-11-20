@@ -1,6 +1,7 @@
 export { Chart } from "./Chart"
 export type { TooltipSeries } from "./Chart/Tooltip"
 export { DonutChart, type DonutSlice } from "./DonutChart"
+export { MuscleRadar, type MuscleRadarPalette } from "./MuscleRadar"
 export { RingChart } from "./RingChart"
 export { Sparkline } from "./Sparkline"
 export type { ChartPoint, LineSeries } from "./types"
