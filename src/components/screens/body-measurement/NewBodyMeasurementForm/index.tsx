@@ -12,7 +12,7 @@ import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-create-measurement"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { getMeasureText } from "@/schemas/profile"
+import { measurementText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
@@ -46,7 +46,7 @@ export const NewBodyMeasurementForm = ({
     const nextErrors: typeof errors = {}
 
     for (const site of filledSites) {
-      const result = getMeasureText(unitSystem).safeParse(values[site])
+      const result = measurementText(unitSystem).safeParse(values[site])
 
       if (!result.success) {
         nextErrors[site] = result.error.issues[0]?.message

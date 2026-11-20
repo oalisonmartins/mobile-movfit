@@ -5,17 +5,18 @@ import { ErrorState, Skeleton } from "@/components/common/Feedback"
 import { Settings } from "@/components/common/Settings"
 import { DIET_TYPE_LABELS, GOAL_LABELS } from "@/constants/labels"
 import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
+import { ONBOARDING_SUMMARY_COPY } from "@/copies/screens/onboarding"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { OnboardingSchemaDraft } from "@/schemas/onboarding"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
-import { Draft } from "../draft"
 import { Header } from "./Header"
 
 type Props = {
-  draft: Draft
+  draft: OnboardingSchemaDraft
 }
 
 type NutritionKey = "calories" | "proteins" | "carbohydrates" | "fats"
@@ -39,7 +40,10 @@ export const Ready = ({ draft }: Props) => {
   }
 
   const waterTarget = water.data?.targetConsumption
-  const waterUnit = UNIT_LABELS[water.data?.unitSystem ?? profile.unitSystem ?? DEFAULT_UNIT_SYSTEM].volume
+  const waterUnit =
+    UNIT_LABELS[
+      water.data?.unitSystem ?? profile.unitSystem ?? DEFAULT_UNIT_SYSTEM
+    ].volume
 
   return (
     <>
@@ -55,13 +59,13 @@ export const Ready = ({ draft }: Props) => {
             },
           ]}
         >
-          <CircleCheck size={sizes.emptyIcon.icon} color={colors.onboarding.readyIcon.icon} />
+          <CircleCheck
+            size={sizes.emptyIcon.icon}
+            color={colors.onboarding.readyIcon.icon}
+          />
         </View>
 
-        <Header
-          title="Seu plano está pronto"
-          description="Calculamos suas metas a partir do seu peso, altura, idade, objetivo e rotina de treino."
-        />
+        <Header copy={ONBOARDING_SUMMARY_COPY} />
       </View>
 
       {nutrition.isError || water.isError ? (
@@ -86,17 +90,30 @@ export const Ready = ({ draft }: Props) => {
                   color: macroColors.calories,
                   isWide: true,
                 },
-                { label: "Proteína", value: describeTarget("proteins"), unit: "g", color: macroColors.protein },
+                {
+                  label: "Proteína",
+                  value: describeTarget("proteins"),
+                  unit: "g",
+                  color: macroColors.protein,
+                },
                 {
                   label: "Carboidratos",
                   value: describeTarget("carbohydrates"),
                   unit: "g",
                   color: macroColors.carbs,
                 },
-                { label: "Gordura", value: describeTarget("fats"), unit: "g", color: macroColors.fat },
+                {
+                  label: "Gordura",
+                  value: describeTarget("fats"),
+                  unit: "g",
+                  color: macroColors.fat,
+                },
                 {
                   label: "Água",
-                  value: waterTarget !== undefined ? formatNumber(waterTarget, 1) : "—",
+                  value:
+                    waterTarget !== undefined
+                      ? formatNumber(waterTarget, 1)
+                      : "—",
                   unit: waterUnit,
                   color: colors.water.ring,
                 },
@@ -106,7 +123,10 @@ export const Ready = ({ draft }: Props) => {
         </Settings.Section>
       )}
 
-      <Settings.Section title="Seu plano" footer="Você pode ajustar tudo depois em Preferências.">
+      <Settings.Section
+        title="Seu plano"
+        footer="Você pode ajustar tudo depois em Preferências."
+      >
         <Settings.Row
           isFirst
           icon={Target}

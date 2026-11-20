@@ -1,23 +1,34 @@
-import { ChipChoice, Field, MultiChoice, NumberPicker } from "@/components/common/Input"
+import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
+import {
+  ChipChoice,
+  Field,
+  MultiChoice,
+  NumberPicker,
+} from "@/components/common/Input"
 import { Settings } from "@/components/common/Settings"
-import { ALLERGY_OPTIONS, DIET_TYPE_OPTIONS, RESTRICTION_OPTIONS } from "@/constants/options"
-import { DietPreferenceDraft } from "@/schemas/onboarding"
-import { Errors } from "../draft"
+import {
+  ALLERGY_OPTIONS,
+  DIET_TYPE_OPTIONS,
+  RESTRICTION_OPTIONS,
+} from "@/constants/options"
+import { DietPreferenceSchemaDraft } from "@/schemas/onboarding"
 
 type Props = {
-  value: DietPreferenceDraft
-  onChange: (value: DietPreferenceDraft) => void
-  errors: Errors
+  value: DietPreferenceSchemaDraft
+  onChange: (value: DietPreferenceSchemaDraft) => void
+  errors?: Merge<FieldError, FieldErrorsImpl<DietPreferenceSchemaDraft>>
 }
 
 export const Diet = ({ value, onChange, errors }: Props) => {
-  const set = <K extends keyof DietPreferenceDraft>(key: K, fieldValue: DietPreferenceDraft[K]) =>
-    onChange({ ...value, [key]: fieldValue })
+  const set = <K extends keyof DietPreferenceSchemaDraft>(
+    key: K,
+    fieldValue: DietPreferenceSchemaDraft[K],
+  ) => onChange({ ...value, [key]: fieldValue })
 
   return (
     <>
       <Settings.Section title="Tipo de dieta" variant="plain">
-        <Field error={errors.dietType}>
+        <Field error={errors?.dietType?.message}>
           <ChipChoice
             options={DIET_TYPE_OPTIONS}
             value={value.dietType}

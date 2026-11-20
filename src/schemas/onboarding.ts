@@ -1,32 +1,74 @@
 import z from "zod"
+import { MEASUREMENT_RANGES } from "@/constants/body-measurement"
 import { UNIT_LABELS } from "@/constants/units"
+import {
+  BODY_MEASUREMENT_SITES,
+  BodyMeasurementSite,
+} from "@/enums/body-measurement"
 import { DIET_TYPES } from "@/enums/diet"
-import { ACTIVITY_LEVELS, BIOLOGICAL_SEXES, GOALS, UNIT_SYSTEMS, type UnitSystem } from "@/enums/profile"
-import { EMPHASIZED_MUSCLES, EmphasizedMuscle, EXPERIENCE_LEVELS, SESSIONS_DURATIONS } from "@/enums/workout"
-import { birthDateText, getHeightText, getMeasureText, getWeightText, MEASUREMENT_RANGES } from "./profile"
+import {
+  ACTIVITY_LEVELS,
+  BIOLOGICAL_SEXES,
+  GOALS,
+  UNIT_SYSTEMS,
+  type UnitSystem,
+} from "@/enums/profile"
+import {
+  EMPHASIZED_MUSCLES,
+  EXPERIENCE_LEVELS,
+  SESSIONS_DURATIONS,
+} from "@/enums/workout"
+import {
+  birthDateText,
+  heightText,
+  measurementText,
+  weightText,
+} from "./profile"
 
 const describeRange = (unitSystem: UnitSystem, kind: "weight" | "measure") => {
   const { min, max } = MEASUREMENT_RANGES[unitSystem][kind]
-  const unit = kind === "weight" ? UNIT_LABELS[unitSystem].weight : UNIT_LABELS[unitSystem].length
+  const unit =
+    kind === "weight"
+      ? UNIT_LABELS[unitSystem].weight
+      : UNIT_LABELS[unitSystem].length
 
   return `entre ${min} e ${max} ${unit}`
 }
 
-export const createProfileSchema = (unitSystem: UnitSystem) => {
-  const weightText = getWeightText(unitSystem)
+export const bodyMeasurementsSchema = (unitSystem: UnitSystem) => {
+  return z
+    .partialRecord(
+      z.enum(BODY_MEASUREMENT_SITES),
+      z
+        .string()
+        .refine(
+          value =>
+            !value.trim() ||
+            measurementText(unitSystem).safeParse(value).success,
+          `Medida ${describeRange(unitSystem, "measure")}`,
+        ),
+    )
+    .optional()
+}
 
+export const profileSchema = (unitSystem: UnitSystem) => {
   return z.object({
     goal: z.enum(GOALS, "Selecione seu objetivo"),
     biologicalSex: z.enum(BIOLOGICAL_SEXES, "Selecione o sexo biológico"),
     birthDate: birthDateText,
     unitSystem: z.enum(UNIT_SYSTEMS, "Selecione o sistema de medidas"),
-    height: getHeightText(unitSystem),
-    currentWeight: weightText,
+    height: heightText(unitSystem),
+    currentWeight: weightText(unitSystem),
     targetWeight: z
       .string()
-      .refine(v => !v.trim() || weightText.safeParse(v).success, `Peso ${describeRange(unitSystem, "weight")}`),
+      .trim()
+      .refine(
+        value => !value || weightText(unitSystem).safeParse(value).success,
+        `Peso ${describeRange(unitSystem, "weight")}`,
+      )
+      .optional(),
     activityLevel: z.enum(ACTIVITY_LEVELS, "Selecione o nível de atividade"),
-    timezone: z.string().min(1, "Selecione o fuso horário"),
+    timezone: z.string().nonempty("Selecione o fuso horário"),
     locale: z.string().min(2),
   })
 }
@@ -41,33 +83,60 @@ export const dietPreferenceSchema = z.object({
 export const workoutPreferenceSchema = z.object({
   experienceLevel: z.enum(EXPERIENCE_LEVELS, "Selecione seu nível"),
   sessionsDuration: z.enum(SESSIONS_DURATIONS, "Selecione a duração"),
-  availableDaysPerWeek: z.number().int().min(1, "Escolha ao menos 1 dia").max(7),
-  emphasizedMuscles: z.array(z.enum(EMPHASIZED_MUSCLES)).max(2, "Escolha no máximo 2 grupos musculares"),
+  availableDaysPerWeek: z
+    .number()
+    .int()
+    .min(1, "Escolha ao menos 1 dia")
+    .max(7),
+  emphasizedMuscles: z
+    .array(z.enum(EMPHASIZED_MUSCLES))
+    .max(2, "Escolha no máximo 2 grupos musculares"),
 })
 
-export const createBodyMeasurementsSchema = (unitSystem: UnitSystem) => {
-  const measureText = getMeasureText(unitSystem)
+type StepValues = Record<string, unknown>
 
-  return z.record(
-    z.string(),
-    z
-      .string()
-      .refine(
-        value => !value.trim() || measureText.safeParse(value).success,
-        `Medida ${describeRange(unitSystem, "measure")}`,
-      ),
-  )
+export const stepSchema = (
+  step: number,
+  unitSystem: UnitSystem,
+): z.ZodType<StepValues, StepValues> => {
+  if (step === 0) {
+    return z.object({
+      profile: profileSchema(unitSystem),
+    })
+  }
+
+  if (step === 1) {
+    return z.object({
+      dietPreference: dietPreferenceSchema,
+    })
+  }
+
+  return z.object({
+    workoutPreference: workoutPreferenceSchema,
+    bodyMeasurements: bodyMeasurementsSchema(unitSystem),
+  })
 }
 
-type ProfileSchema = ReturnType<typeof createProfileSchema>
+type ProfileSchema = ReturnType<typeof profileSchema>
+type DietPreferenceSchema = z.input<typeof dietPreferenceSchema>
+type WorkoutPreferenceSchema = z.input<typeof workoutPreferenceSchema>
 
-export type ProfileDraft = {
+export type ProfileSchemaDraft = {
   [K in keyof z.input<ProfileSchema>]: z.input<ProfileSchema>[K] | undefined
 }
 
-export type DietPreferenceDraft = Partial<z.input<typeof dietPreferenceSchema>> &
-  Pick<z.input<typeof dietPreferenceSchema>, "mealsPerDay" | "restrictions" | "allergies">
+export type DietPreferenceSchemaDraft = Partial<DietPreferenceSchema> &
+  Pick<DietPreferenceSchema, "mealsPerDay" | "restrictions" | "allergies">
 
-export type WorkoutPreferenceDraft = z.input<typeof workoutPreferenceSchema>
+export type WorkoutPreferenceSchemaDraft = WorkoutPreferenceSchema
 
-export type BodyMeasurementsDraft = Partial<Record<EmphasizedMuscle, string>>
+export type BodyMeasurementsSchemaDraft = Partial<
+  Record<BodyMeasurementSite, string>
+>
+
+export interface OnboardingSchemaDraft {
+  profile: ProfileSchemaDraft
+  dietPreference: DietPreferenceSchemaDraft
+  workoutPreference: WorkoutPreferenceSchemaDraft
+  bodyMeasurements: BodyMeasurementsSchemaDraft
+}

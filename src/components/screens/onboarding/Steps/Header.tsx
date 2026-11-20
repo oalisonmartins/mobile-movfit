@@ -1,15 +1,15 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
+import { StepCopy } from "@/copies/screens/onboarding"
 
-type Props = {
+interface HeaderProps {
   step?: number
   total?: number
-  title: string
-  description: string
+  copy: StepCopy
 }
 
-export const Header = ({ step, total, title, description }: Props) => {
+export const Header = ({ step, total, copy }: HeaderProps) => {
   const {
     theme: { spacing },
   } = useUnistyles()
@@ -23,11 +23,11 @@ export const Header = ({ step, total, title, description }: Props) => {
       ) : null}
 
       <Text variant="pageTitle" accessibilityRole="header">
-        {title}
+        {copy.title}
       </Text>
 
       <Text variant="bodyLg" tone="muted">
-        {description}
+        {copy.description}
       </Text>
     </View>
   )

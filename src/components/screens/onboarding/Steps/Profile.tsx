@@ -1,41 +1,57 @@
 import { Globe, Languages } from "lucide-react-native"
+import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
 import { View } from "react-native"
-import { useUnistyles } from "react-native-unistyles"
-import { Field, Input, SegmentedTabs, Select, SingleChoice, UnitInput } from "@/components/common/Input"
+import {
+  Field,
+  Input,
+  SegmentedTabs,
+  Select,
+  SingleChoice,
+  UnitInput,
+} from "@/components/common/Input"
 import { Settings } from "@/components/common/Settings"
 import { LANGUAGE_OPTIONS } from "@/constants/labels"
-import { ACTIVITY_OPTIONS, BIOLOGICAL_SEX_OPTIONS, GOAL_OPTIONS, UNIT_SYSTEM_OPTIONS } from "@/constants/options"
+import {
+  ACTIVITY_OPTIONS,
+  BIOLOGICAL_SEX_OPTIONS,
+  GOAL_OPTIONS,
+  UNIT_SYSTEM_OPTIONS,
+} from "@/constants/options"
+import { spacing } from "@/constants/theme"
 import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
-import { ProfileDraft } from "@/schemas/onboarding"
+import { ProfileSchemaDraft } from "@/schemas/onboarding"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { maskInputDate } from "@/utils/masks/mask-input-date"
-import { Errors } from "../draft"
 
 const TIMEZONES = getTimezoneOptions()
 
-type Props = {
-  value: ProfileDraft
-  onChange: (draft: ProfileDraft) => void
-  errors: Errors
+interface ProfileProps {
+  value: ProfileSchemaDraft
+  onChange: (draft: ProfileSchemaDraft) => void
+  errors?: Merge<FieldError, FieldErrorsImpl<ProfileSchemaDraft>>
 }
 
-export const Profile = ({ value, onChange, errors }: Props) => {
-  const {
-    theme: { spacing },
-  } = useUnistyles()
-  const set = <K extends keyof ProfileDraft>(key: K, fieldValue: ProfileDraft[K]) =>
-    onChange({ ...value, [key]: fieldValue })
+export const Profile = ({ value, onChange, errors }: ProfileProps) => {
+  const set = <K extends keyof ProfileSchemaDraft>(
+    key: K,
+    fieldValue: ProfileSchemaDraft[K],
+  ) => onChange({ ...value, [key]: fieldValue })
+
   const units = UNIT_LABELS[value.unitSystem ?? DEFAULT_UNIT_SYSTEM]
   const isImperial = value.unitSystem === "IMPERIAL"
 
   return (
     <>
       <Settings.Section title="Objetivo" variant="plain">
-        <SingleChoice options={GOAL_OPTIONS} value={value.goal} onChange={goal => set("goal", goal)} />
+        <SingleChoice
+          options={GOAL_OPTIONS}
+          value={value.goal}
+          onChange={goal => set("goal", goal)}
+        />
       </Settings.Section>
 
       <Settings.Section title="Seu corpo" variant="form">
-        <Field label="Sexo biológico" error={errors.biologicalSex}>
+        <Field label="Sexo biológico" error={errors?.biologicalSex?.message}>
           <SegmentedTabs
             fullWidth
             options={BIOLOGICAL_SEX_OPTIONS}
@@ -50,11 +66,11 @@ export const Profile = ({ value, onChange, errors }: Props) => {
           keyboardType="number-pad"
           value={value.birthDate}
           onChangeText={birthDate => set("birthDate", maskInputDate(birthDate))}
-          error={errors.birthDate}
+          error={errors?.birthDate?.message}
           maxLength={10}
         />
 
-        <Field label="Sistema de medidas" error={errors.unitSystem}>
+        <Field label="Sistema de medidas" error={errors?.unitSystem?.message}>
           <SegmentedTabs
             fullWidth
             options={UNIT_SYSTEM_OPTIONS}
@@ -72,7 +88,7 @@ export const Profile = ({ value, onChange, errors }: Props) => {
               keyboardType="number-pad"
               value={value.height}
               onChangeText={height => set("height", height)}
-              error={errors.height}
+              error={errors?.height?.message}
             />
           </View>
           <View style={{ flex: 1 }}>
@@ -81,8 +97,10 @@ export const Profile = ({ value, onChange, errors }: Props) => {
               unit={units.weight}
               placeholder={isImperial ? "172,8" : "78,4"}
               value={value.currentWeight}
-              onChangeText={currentWeight => set("currentWeight", currentWeight)}
-              error={errors.currentWeight}
+              onChangeText={currentWeight =>
+                set("currentWeight", currentWeight)
+              }
+              error={errors?.currentWeight?.message}
             />
           </View>
         </View>
@@ -94,7 +112,7 @@ export const Profile = ({ value, onChange, errors }: Props) => {
           hint="Opcional. Ajuda a acompanhar sua evolução."
           value={value.targetWeight}
           onChangeText={targetWeight => set("targetWeight", targetWeight)}
-          error={errors.targetWeight}
+          error={errors?.targetWeight?.message}
         />
 
         <Select
@@ -103,13 +121,16 @@ export const Profile = ({ value, onChange, errors }: Props) => {
           options={ACTIVITY_OPTIONS}
           value={value.activityLevel}
           onChange={activityLevel => set("activityLevel", activityLevel)}
-          error={errors.activityLevel}
+          error={errors?.activityLevel?.message}
         />
       </Settings.Section>
 
       <Settings.Section
         title="Região e idioma"
-        footer={errors.timezone ?? "Detectados no seu aparelho. Usamos o fuso para fechar o seu dia no horário certo."}
+        footer={
+          errors?.timezone?.message ??
+          "Detectados no seu aparelho. Usamos o fuso para fechar o seu dia no horário certo."
+        }
       >
         <Settings.SelectRow
           isFirst

@@ -28,7 +28,7 @@ import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { getHeightText, getWeightText } from "@/schemas/profile"
+import { heightText, weightText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { joinLabels } from "@/utils/join-labels"
@@ -113,10 +113,10 @@ export const PreferencesScreen = () => {
 
   const submit = () => {
     const nextErrors: Record<string, string> = {}
-    const weightText = getWeightText(unitSystem)
-    const height = getHeightText(unitSystem).safeParse(form.height)
-    const currentWeight = weightText.safeParse(form.currentWeight)
-    const targetWeight = form.targetWeight.trim() ? weightText.safeParse(form.targetWeight) : null
+    const weightSchema = weightText(unitSystem)
+    const height = heightText(unitSystem).safeParse(form.height)
+    const currentWeight = weightSchema.safeParse(form.currentWeight)
+    const targetWeight = form.targetWeight.trim() ? weightSchema.safeParse(form.targetWeight) : null
 
     if (!height.success) nextErrors.height = height.error.issues[0]?.message ?? ""
     if (!currentWeight.success) nextErrors.currentWeight = currentWeight.error.issues[0]?.message ?? ""

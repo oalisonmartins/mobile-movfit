@@ -11,7 +11,7 @@ import { Text } from "@/components/common/Text"
 import { INPUT_DATE_FORMAT } from "@/constants/dates"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { getWeightText } from "@/schemas/profile"
+import { weightText } from "@/schemas/profile"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
@@ -33,7 +33,7 @@ export const RegisterWeightForm = ({ onOpenReminder }: Props) => {
   const [errors, setErrors] = useState<{ weight?: string; date?: string }>({})
 
   const submit = () => {
-    const w = getWeightText(unitSystem).safeParse(weight)
+    const w = weightText(unitSystem).safeParse(weight)
     const iso = parseInputDate(date)
     const next = {
       weight: w.success ? undefined : w.error.issues[0]?.message,

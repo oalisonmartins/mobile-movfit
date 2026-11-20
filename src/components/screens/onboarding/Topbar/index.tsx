@@ -4,8 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-
-export const ONBOARDING_STEPS = ["Sobre você", "Alimentação", "Treino"]
+import { ONBOARDING_STEPS } from "@/constants/onboarding"
 
 type Props = {
   step: number
@@ -14,7 +13,12 @@ type Props = {
   onSignout: () => void
 }
 
-export const Topbar = ({ step, isBackDisabled = false, onBack, onSignout }: Props) => {
+export const Topbar = ({
+  step,
+  isBackDisabled = false,
+  onBack,
+  onSignout,
+}: Props) => {
   const {
     theme: { colors, radii, sizes, spacing, motion },
   } = useUnistyles()
@@ -59,7 +63,10 @@ export const Topbar = ({ step, isBackDisabled = false, onBack, onSignout }: Prop
               {
                 height: sizes.progress.heightSm,
                 borderRadius: radii.full,
-                backgroundColor: index <= step ? colors.onboarding.stepDone : colors.onboarding.stepPending,
+                backgroundColor:
+                  index <= step
+                    ? colors.onboarding.stepDone
+                    : colors.onboarding.stepPending,
               },
             ]}
           />
@@ -73,7 +80,11 @@ export const Topbar = ({ step, isBackDisabled = false, onBack, onSignout }: Prop
         hitSlop={spacing[2]}
         style={({ pressed }) => [
           styles.signout,
-          { minWidth: sizes.iconButton, minHeight: sizes.iconButton, opacity: pressed ? motion.pressedOpacity : 1 },
+          {
+            minWidth: sizes.iconButton,
+            minHeight: sizes.iconButton,
+            opacity: pressed ? motion.pressedOpacity : 1,
+          },
         ]}
       >
         <Text variant="label" tone="muted">

@@ -89,7 +89,7 @@ export const RootStack = () => {
           guard={isAuthenticated && !onboarded}
           redirectTo={isSignedIn ? "/" : "/welcome"}
         >
-          <Stack.Screen name="(onboarding)" />
+          <Stack.Screen name="onboarding" />
         </Stack.Protected>
 
         <Stack.Protected

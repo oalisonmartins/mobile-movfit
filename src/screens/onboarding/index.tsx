@@ -1,0 +1,163 @@
+import { RefObject } from "react"
+import { Control, Controller, FieldErrors } from "react-hook-form"
+import { View } from "react-native"
+import {
+  KeyboardAwareScrollView,
+  KeyboardAwareScrollViewRef,
+} from "react-native-keyboard-controller"
+import { EdgeInsets } from "react-native-safe-area-context"
+import { useUnistyles } from "react-native-unistyles"
+import { Button } from "@/components/common/Button"
+import { StickyFooter } from "@/components/common/Layout"
+import { Steps } from "@/components/screens/onboarding/Steps"
+import { Topbar } from "@/components/screens/onboarding/Topbar"
+import { ONBOARDING_STEPS_COUNT } from "@/constants/onboarding"
+import { sizes, spacing } from "@/constants/theme"
+import { ONBOARDING_COPY } from "@/copies/screens/onboarding"
+import { UnitSystem } from "@/enums/profile"
+import { EmphasizedMuscle } from "@/enums/workout"
+import { OnboardingSchemaDraft } from "@/schemas/onboarding"
+
+interface OnboardingScreenProps {
+  control: Control<OnboardingSchemaDraft, { step: number }>
+  draft: OnboardingSchemaDraft
+  emphasizedMuscles: EmphasizedMuscle[]
+  unitSystem: UnitSystem
+  safeAreaInsets: EdgeInsets
+  step: number
+  errors: FieldErrors<OnboardingSchemaDraft>
+  scroll: RefObject<KeyboardAwareScrollViewRef | null>
+  isReady: boolean
+  isSubmitting: boolean
+  buttonLabel: string
+  advance: () => Promise<void>
+  goTo: (nextStep: number) => void
+  signout: () => Promise<void>
+}
+
+export const OnboardingScreen = ({
+  control,
+  draft,
+  emphasizedMuscles,
+  unitSystem,
+  safeAreaInsets,
+  step,
+  errors,
+  scroll,
+  isReady,
+  isSubmitting,
+  buttonLabel,
+  advance,
+  goTo,
+  signout,
+}: OnboardingScreenProps) => {
+  const {
+    theme: { colors },
+  } = useUnistyles()
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
+      {isReady ? (
+        <View style={{ height: safeAreaInsets.top + spacing[4] }} />
+      ) : (
+        <Topbar
+          step={step}
+          isBackDisabled={isSubmitting}
+          onBack={() => goTo(step - 1)}
+          onSignout={() => signout()}
+        />
+      )}
+
+      <KeyboardAwareScrollView
+        ref={scroll}
+        bottomOffset={sizes.button.lg + spacing[8]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingHorizontal: sizes.screen.paddingX,
+          paddingTop: spacing[2],
+          paddingBottom:
+            sizes.screen.contentBottomWithFooter + safeAreaInsets.bottom,
+          gap: spacing[5],
+        }}
+      >
+        {isReady ? (
+          <Steps.Ready draft={draft} />
+        ) : (
+          <Steps.Header
+            step={step + 1}
+            total={ONBOARDING_STEPS_COUNT}
+            copy={ONBOARDING_COPY[step]}
+          />
+        )}
+
+        {step === 0 && (
+          <Controller
+            control={control}
+            name="profile"
+            render={({ field }) => (
+              <Steps.Profile
+                value={field.value}
+                onChange={field.onChange}
+                errors={errors.profile}
+              />
+            )}
+          />
+        )}
+
+        {step === 1 && (
+          <Controller
+            control={control}
+            name="dietPreference"
+            render={({ field }) => (
+              <Steps.Diet
+                value={field.value}
+                onChange={field.onChange}
+                errors={errors.dietPreference}
+              />
+            )}
+          />
+        )}
+
+        {step === 2 && (
+          <>
+            <Controller
+              control={control}
+              name="workoutPreference"
+              render={({ field }) => (
+                <Steps.Workout
+                  value={field.value}
+                  onChange={field.onChange}
+                  errors={errors.workoutPreference}
+                />
+              )}
+            />
+            <Controller
+              control={control}
+              name="bodyMeasurements"
+              render={({ field }) => (
+                <Steps.BodyMeasurements
+                  value={field.value}
+                  onChange={field.onChange}
+                  errors={errors.bodyMeasurements}
+                  emphasizedMuscles={emphasizedMuscles}
+                  unitSystem={unitSystem}
+                />
+              )}
+            />
+          </>
+        )}
+      </KeyboardAwareScrollView>
+
+      <StickyFooter>
+        <Button
+          label={buttonLabel}
+          size="lg"
+          onPress={advance}
+          loading={isSubmitting}
+          style={{ flex: 1 }}
+        />
+      </StickyFooter>
+    </View>
+  )
+}
