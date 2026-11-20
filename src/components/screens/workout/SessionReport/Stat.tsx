@@ -6,9 +6,10 @@ import { styles } from "./styles"
 type Props = {
   label: string
   value: string
+  isFullWidth?: boolean
 }
 
-export const Stat = ({ label, value }: Props) => {
+export const Stat = ({ label, value, isFullWidth = false }: Props) => {
   const {
     theme: { spacing },
   } = useUnistyles()
@@ -17,7 +18,7 @@ export const Stat = ({ label, value }: Props) => {
     <View
       accessible
       accessibilityLabel={`${label}: ${value}`}
-      style={[styles.stat, { gap: spacing[0.5] }]}
+      style={[isFullWidth ? null : styles.stat, { gap: spacing[0.5] }]}
     >
       <Text variant="caption" tone="muted">
         {label}
