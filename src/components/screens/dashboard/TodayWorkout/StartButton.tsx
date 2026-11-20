@@ -6,7 +6,7 @@ import { useTodayWorkout } from "./context"
 export const StartButton = () => {
   const { workoutDay, isRestDay } = useTodayWorkout()
 
-  if (isRestDay || !workoutDay) {
+  if (isRestDay) {
     return null
   }
 
@@ -15,7 +15,12 @@ export const StartButton = () => {
       label="Iniciar treino"
       icon={Play}
       fullWidth
-      onPress={() => router.navigate({ pathname: "/workout/execute", params: { day: workoutDay.id } })}
+      onPress={() =>
+        router.navigate({
+          pathname: "/workout/execute",
+          params: { day: workoutDay.id },
+        })
+      }
     />
   )
 }

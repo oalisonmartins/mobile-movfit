@@ -6,8 +6,6 @@ type Props = {
   refetchFn: () => void
   isRefetching: boolean
   errorMessage: string
-  userLocale: string
-  userName: string
 }
 
 export const DashboardErrorIndicator = ({ refetchFn, errorMessage, isRefetching }: Props) => {
