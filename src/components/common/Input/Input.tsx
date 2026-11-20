@@ -6,9 +6,14 @@ import { Text } from "@/components/common/Text"
 import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
 import { Field } from "./Field"
 
+const DEFAULT_BORDER_WIDTH = 1
+const ERROR_BORDER_WIDTH = 1.5
+const FOCUS_BORDER_WIDTH = 2
+
 export type InputProps = TextInputProps & {
   ref?: ComponentProps<typeof TextInput>["ref"]
   label?: string
+  aside?: string
   hint?: string
   error?: string
   icon?: LucideIcon
@@ -20,6 +25,7 @@ export type InputProps = TextInputProps & {
 export const Input = ({
   ref,
   label,
+  aside,
   hint,
   error,
   icon: Icon,
@@ -40,14 +46,21 @@ export const Input = ({
 
   const [isFocused, setIsFocused] = useState(false)
 
+  const getBorderWidth = () => {
+    if (error) return ERROR_BORDER_WIDTH
+    if (isFocused) return FOCUS_BORDER_WIDTH
+
+    return DEFAULT_BORDER_WIDTH
+  }
+
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} aside={aside} hint={hint} error={error}>
       <View
         style={[
           styles.container,
           multiline && styles.containerMultiline,
           {
-            borderWidth: isFocused ? 1.5 : 1,
+            borderWidth: getBorderWidth(),
             borderColor: error
               ? input.borderError
               : isFocused
@@ -67,6 +80,7 @@ export const Input = ({
           maxFontSizeMultiplier={1.3}
           textAlignVertical={multiline ? "top" : "center"}
           accessibilityLabel={label}
+          accessibilityHint={error ?? hint}
           multiline={multiline}
           onFocus={event => {
             setIsFocused(true)
@@ -86,7 +100,7 @@ export const Input = ({
 
         {unit && (
           <Text
-            variant="bodyStrong"
+            variant="bodyLg"
             color={input.unit}
             numberOfLines={1}
             style={styles.unit}
@@ -121,7 +135,7 @@ const styles = StyleSheet.create({
     minHeight: sizes.input.height - 2,
     paddingVertical: 0,
     fontFamily: fonts.medium,
-    fontSize: fontSize.md,
+    fontSize: fontSize.lg,
   },
   inputMultiline: {
     minHeight: 72,

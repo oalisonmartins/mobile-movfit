@@ -270,7 +270,8 @@ const input = (p: Palette) => ({
   icon: p.muted2,
   unit: p.muted2,
   hint: p.muted2,
-  error: p.danger,
+  error: p.dangerInk,
+  errorIcon: p.danger,
   selection: p.brand,
 })
 
@@ -956,7 +957,7 @@ export const sizes = {
   },
   iconButton: 44,
   iconBox: { sm: 32, md: 40 },
-  input: { height: 48, paddingX: 14, textAreaMinHeight: 96 },
+  input: { height: 52, paddingX: 16, textAreaMinHeight: 96 },
   icon: { xs: 14, sm: 16, md: 18, lg: 22, xl: 24 },
   avatar: 40,
   dock: {

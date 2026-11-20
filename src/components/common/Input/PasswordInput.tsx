@@ -1,7 +1,8 @@
-import { Eye, EyeOff, Lock } from "lucide-react-native"
 import { useState } from "react"
-import { Pressable } from "react-native"
+import { Pressable, StyleSheet } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { Icon } from "@/components/common/Icon"
+import { sizes } from "@/constants/theme"
 import { Input, type InputProps } from "./Input"
 
 export type PasswordInputProps = Omit<
@@ -11,14 +12,12 @@ export type PasswordInputProps = Omit<
 
 export const PasswordInput = (props: PasswordInputProps) => {
   const {
-    theme: { colors, sizes, spacing },
+    theme: { colors, motion },
   } = useUnistyles()
   const [isVisible, setIsVisible] = useState(false)
-  const VisibilityIcon = isVisible ? EyeOff : Eye
 
   return (
     <Input
-      icon={Lock}
       autoCapitalize="none"
       autoCorrect={false}
       {...props}
@@ -28,12 +27,28 @@ export const PasswordInput = (props: PasswordInputProps) => {
           onPress={() => setIsVisible(current => !current)}
           accessibilityRole="button"
           accessibilityLabel={isVisible ? "Ocultar senha" : "Mostrar senha"}
-          hitSlop={spacing[3]}
-          style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+          style={({ pressed }) => [
+            styles.toggle,
+            { opacity: pressed ? motion.pressedOpacity : 1 },
+          ]}
         >
-          <VisibilityIcon size={sizes.icon.md} color={colors.input.icon} />
+          <Icon
+            name={isVisible ? "eyeOff" : "eye"}
+            size={sizes.icon.md}
+            color={colors.input.icon}
+          />
         </Pressable>
       }
     />
   )
 }
+
+const styles = StyleSheet.create({
+  toggle: {
+    width: sizes.minTouch,
+    height: sizes.minTouch,
+    marginRight: -sizes.input.paddingX + 4,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})
