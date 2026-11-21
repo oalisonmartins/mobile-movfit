@@ -857,3 +857,7 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 6 · Primeiro dia | Lista guardada por usuário no aparelho; café e água marcam sozinhos quando há registro no dia; o treino marca ao abrir o dia | `/users/me` não informa a data de criação da conta |
 | Bloco 6 · Resumo | "Na meta" da dieta = calorias entre 90% e 110% da meta; água em dia = média ≥ 90% da meta; barras do peso sem conceito de "cheia"; compartilhar usa o `Share` do sistema com texto | O canvas não define as regras nem o conteúdo compartilhado |
 | Bloco 6 · Resumo | Treinos da semana vêm do histórico local | Mesmo motivo do "Treinar" |
+| Bloco 7 · Água | `WaterBottle` foi criado do zero (não existia); a linha tracejada fica a 79% da altura e a água pode passar dela até encher a garrafa (126% da meta) | O canvas trava o enchimento na meta e não mostra o excesso |
+| Bloco 7 · Água | Gráfico de 7 dias e anel saíram da tela; o fluxo `charts.yaml` deixou de passar por ela | O canvas não tem gráfico; a semana de água está no resumo da semana (H4) |
+| Bloco 7 · Ajustes | O ícone de ajustes abre um sheet com a meta diária (só leitura, calculada pelo perfil), o lembrete de água e "Ajustar metas", que leva a Metas e preferências | A meta de água não é editável no back-end e o lembrete é só uma preferência local |
+| Bloco 7 · Registro | Tocar em +250, +500 ou Outro não mostra toast de sucesso, só erro; remover mostra toast com "Desfazer" | A garrafa enchendo já confirma o registro |
