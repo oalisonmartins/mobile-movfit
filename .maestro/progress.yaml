@@ -1,0 +1,58 @@
+appId: com.omartinsalison.movfit
+name: Progresso com peso, nova medição e lembrete quinzenal
+tags:
+  - progress
+---
+- tapOn: "Progresso"
+- extendedWaitUntil:
+    visible: "Registrar"
+    timeout: 15000
+
+- tapOn: "Peso de hoje.*"
+- inputText: "70,5"
+- hideKeyboard
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Peso registrado.*"
+    timeout: 10000
+
+- tapOn: "Lembrete de pesagem"
+- extendedWaitUntil:
+    visible: "Pesar sempre no mesmo dia da semana.*"
+    timeout: 5000
+- runFlow:
+    when:
+      notVisible: "A cada 2 semanas"
+    commands:
+      - tapOn: "Ativar lembrete"
+- tapOn: "Quarta-feira"
+- assertVisible: "Próximos: qua, .* e qua, .*"
+- takeScreenshot: progress-reminder
+- tapOn: "Salvar lembrete"
+- extendedWaitUntil:
+    visible: "Lembrete de pesagem salvo"
+    timeout: 10000
+
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Evolução"
+    timeout: 15000
+- tapOn: "Nova medição"
+- extendedWaitUntil:
+    visible: "Medida 1 de .*"
+    timeout: 10000
+- inputText: "40,5"
+- tapOn: "Próxima"
+- extendedWaitUntil:
+    visible: "Medida 2 de .*"
+    timeout: 5000
+- repeat:
+    while:
+      notVisible: "Salvar medição"
+    commands:
+      - tapOn: "Pular"
+- tapOn: "Salvar medição"
+- extendedWaitUntil:
+    visible: "Medidas salvas com sucesso!"
+    timeout: 10000
+- assertVisible: "Evolução"
