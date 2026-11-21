@@ -831,3 +831,8 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 1 · Avisos | Erro que fica até tocar ainda não aplicado | O `Toaster` do `sonner-native` não tem duração por tipo; entra no bloco 16 junto com a revisão das chamadas de `toast` |
 | Bloco 1 · `Icon` | Nomes sem abreviação (`chevronRight`, `close`, `settings`, `arrowUp`) e sem `ig` | Regra de nomes; o lucide 1.x não tem mais ícones de marca |
 | Bloco 1 · Radar | Rótulo do grupo com meta semanal batida ganha "✓" além do verde | Significado nunca só pela cor |
+| Bloco 2 · Ordem | Folha de ações rápidas commitada antes do Dock novo | O `+` do Dock precisa abrir a folha no mesmo commit para o app não ficar com botão sem ação |
+| Bloco 2 · Avatar | A rota do avatar para `/profile` entrou no commit da pilha de perfil; o commit do avatar só ajusta rótulo e `push` | A troca de links de `/settings` levou junto o avatar |
+| Bloco 2 · Ações rápidas | Sem "Escanear" e "Alimento" abre a aba Dieta | Leitor (D3) e Adicionar alimento (D2) só existem no bloco 8; entram na folha lá |
+| Bloco 2 · Perfil | `profile/index` provisório (lista simples) e sem `profile/change-password` | U1 e U5 são do bloco 15; a troca de senha segue na folha das configurações até lá |
+| Bloco 2 · Progresso | Peso e Medidas movidos para `src/screens/weight` e `src/screens/body-measurements` com seletor no cabeçalho | Provisório até o bloco 14 |
