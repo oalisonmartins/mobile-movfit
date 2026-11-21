@@ -603,6 +603,18 @@ const onboarding = (p: Palette) => ({
 })
 
 const workout = (p: Palette) => ({
+  guide: {
+    step: p.brandText,
+    idealCell: p.track,
+    cell: mixColors(p.card, p.track, 0.4),
+    idealText: p.ink,
+    text: p.muted2,
+    idealMark: p.line2,
+    progressionBackground: p.background,
+    bar: p.line,
+    topBar: p.brandBar,
+    increment: p.brandText,
+  },
   day: {
     background: p.card,
     border: p.line,

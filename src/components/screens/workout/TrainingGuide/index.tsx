@@ -1,4 +1,5 @@
 import { Card } from "./Card"
+import { Progression } from "./Progression"
 import { RirScale } from "./RirScale"
 import { Section } from "./Section"
 import { SetTypes } from "./SetTypes"
@@ -10,4 +11,5 @@ export const TrainingGuide = {
   Section,
   SetTypes,
   RirScale,
+  Progression,
 }

@@ -1,7 +1,9 @@
-import { View } from "react-native"
-import { useUnistyles } from "react-native-unistyles"
+import { StyleSheet, View } from "react-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
+import { spacing } from "@/constants/theme"
+import { TRAINING_GUIDE_COPY } from "@/copies/screens/training-guide"
+import { Progression } from "./Progression"
 import { RirScale } from "./RirScale"
 import { Section } from "./Section"
 import { SetTypes } from "./SetTypes"
@@ -11,44 +13,43 @@ type Props = {
   onClose: () => void
 }
 
-export const Sheet = ({ visible, onClose }: Props) => {
-  const {
-    theme: { spacing },
-  } = useUnistyles()
+export const Sheet = ({ visible, onClose }: Props) => (
+  <BottomSheet
+    visible={visible}
+    onClose={onClose}
+    title={TRAINING_GUIDE_COPY.title}
+  >
+    <View style={styles.content}>
+      <Section
+        title={TRAINING_GUIDE_COPY.setTypes.title}
+        description={TRAINING_GUIDE_COPY.setTypes.description}
+      >
+        <SetTypes />
+      </Section>
+      <Section
+        title={TRAINING_GUIDE_COPY.repsInReserve.title}
+        description={TRAINING_GUIDE_COPY.repsInReserve.description}
+      >
+        <RirScale />
+      </Section>
+      <Section
+        title={TRAINING_GUIDE_COPY.progression.title}
+        description={TRAINING_GUIDE_COPY.progression.description}
+      >
+        <Progression />
+      </Section>
+      <Button
+        label={TRAINING_GUIDE_COPY.confirm}
+        size="lg"
+        fullWidth
+        onPress={onClose}
+      />
+    </View>
+  </BottomSheet>
+)
 
-  return (
-    <BottomSheet
-      visible={visible}
-      onClose={onClose}
-      title="Como funciona o treino"
-    >
-      <View style={{ gap: spacing[5] }}>
-        <Section
-          title="Tipos de série"
-          description="Você define no plano. Só a série válida conta para volume e progressão."
-        >
-          <SetTypes />
-        </Section>
-
-        <Section
-          title="RIR"
-          description="Quantas repetições ainda sairiam ao terminar a série. Mire entre 1 e 3."
-        >
-          <RirScale />
-        </Section>
-
-        <Section
-          title="Progressão"
-          description="Bateu o topo da faixa de repetições em todas as séries válidas? A próxima sessão sugere mais carga."
-        />
-
-        <Section
-          title="Descanso"
-          description="O cronômetro começa sozinho quando você conclui uma série."
-        />
-
-        <Button label="Entendi" size="lg" fullWidth onPress={onClose} />
-      </View>
-    </BottomSheet>
-  )
-}
+const styles = StyleSheet.create({
+  content: {
+    gap: spacing[4],
+  },
+})
