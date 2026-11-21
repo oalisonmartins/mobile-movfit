@@ -1,0 +1,106 @@
+import { SearchX, X } from "lucide-react-native"
+import { ScrollView, StyleSheet } from "react-native"
+import { Button } from "@/components/common/Button"
+import { ChoiceChip } from "@/components/common/ChoiceChip"
+import { EmptyState } from "@/components/common/Feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
+import { SearchField } from "@/components/common/SearchField"
+import { PickerList } from "@/components/screens/exercise-picker/PickerList"
+import { spacing } from "@/constants/theme"
+import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
+import type { ExercisePickerState } from "@/hooks/useExercisePicker"
+
+const { picker: COPY } = WORKOUT_PLAN_EDITOR_COPY
+
+type Props = ExercisePickerState
+
+export const ExercisePickerScreen = ({
+  onClose,
+  search,
+  muscleFilters,
+  resultsTitle,
+  isFetching,
+  errorMessage,
+  hasNoResults,
+  results,
+  submit,
+}: Props) => (
+  <Screen
+    withDock={false}
+    contentStyle={styles.content}
+    header={
+      <BackHeader
+        title={COPY.title}
+        backIcon={X}
+        backLabel={COPY.close}
+        onBack={onClose}
+      />
+    }
+    footer={
+      <StickyFooter>
+        <Button
+          label={submit.label}
+          size="lg"
+          disabled={submit.isDisabled}
+          style={styles.submit}
+          onPress={submit.onPress}
+        />
+      </StickyFooter>
+    }
+  >
+    <SearchField
+      {...search}
+      placeholder={COPY.searchPlaceholder}
+      accessibilityLabel={COPY.searchLabel}
+    />
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      accessibilityRole="radiogroup"
+      accessibilityLabel={COPY.filterLabel}
+      contentContainerStyle={styles.chips}
+      style={styles.chipsScroll}
+    >
+      {muscleFilters.map(({ key, ...filter }) => (
+        <ChoiceChip key={key} {...filter} />
+      ))}
+    </ScrollView>
+    {hasNoResults ? (
+      <EmptyState
+        variant="inline"
+        icon={SearchX}
+        title={errorMessage ?? COPY.noResults}
+        description={errorMessage ? undefined : COPY.noResultsHint}
+      />
+    ) : (
+      <PickerList.Root title={resultsTitle} isFetching={isFetching}>
+        {results.map(({ key, ...exercise }, exerciseIndex) => (
+          <PickerList.Row
+            key={key}
+            isFirst={exerciseIndex === 0}
+            inPlanLabel={COPY.inPlan}
+            {...exercise}
+          />
+        ))}
+      </PickerList.Root>
+    )}
+  </Screen>
+)
+
+const styles = StyleSheet.create({
+  content: {
+    gap: spacing[3.5],
+  },
+  chipsScroll: {
+    flexGrow: 0,
+    marginHorizontal: -spacing[4],
+  },
+  chips: {
+    gap: spacing[2],
+    paddingHorizontal: spacing[4],
+  },
+  submit: {
+    flex: 1,
+  },
+})
