@@ -81,6 +81,7 @@ const useProfileOverview = () => {
       planName: currentPlan?.name,
       onOpenPreferences: () => router.push("/profile/preferences"),
       onOpenSettings: () => router.push("/profile/settings"),
+      onOpenChangePassword: () => router.push("/profile/change-password"),
     },
   }
 }

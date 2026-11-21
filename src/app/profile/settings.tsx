@@ -27,7 +27,6 @@ import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader, PageHeader, Screen } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
 import { Text } from "@/components/common/Text"
-import { PasswordSheet } from "@/components/screens/settings/PasswordSheet"
 import { GOAL_LABELS, LANGUAGE_OPTIONS } from "@/constants/labels"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { type ToneName } from "@/constants/theme"
@@ -94,7 +93,6 @@ export const SettingsScreen = () => {
   const setNotifications = usePreferences(state => state.setNotifications)
 
   const [options, setOptions] = useState<Options | null>(null)
-  const [isPasswordOpen, setIsPasswordOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
   const [isSignoutOpen, setIsSignoutOpen] = useState(false)
 
@@ -194,7 +192,7 @@ export const SettingsScreen = () => {
         <Settings.Row
           icon={KeyRound}
           label="Alterar senha"
-          onPress={() => setIsPasswordOpen(true)}
+          onPress={() => router.push("/profile/change-password")}
         />
       </Settings.Section>
 
@@ -308,10 +306,6 @@ export const SettingsScreen = () => {
         </View>
       ) : null}
 
-      <PasswordSheet
-        visible={isPasswordOpen}
-        onClose={() => setIsPasswordOpen(false)}
-      />
       <ConfirmSheet
         visible={isSignoutOpen}
         onClose={() => setIsSignoutOpen(false)}

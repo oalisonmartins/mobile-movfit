@@ -1,4 +1,9 @@
-import { Crown, Settings as SettingsIcon, Target } from "lucide-react-native"
+import {
+  Crown,
+  KeyRound,
+  Settings as SettingsIcon,
+  Target,
+} from "lucide-react-native"
 import { StyleSheet } from "react-native"
 import { BackHeader, Screen } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
@@ -53,6 +58,11 @@ export const ProfileScreen = ({
         icon={SettingsIcon}
         label={PROFILE_COPY.rows.settings}
         onPress={rows.onOpenSettings}
+      />
+      <Settings.Row
+        icon={KeyRound}
+        label={PROFILE_COPY.rows.changePassword}
+        onPress={rows.onOpenChangePassword}
       />
     </Settings.Section>
   </Screen>

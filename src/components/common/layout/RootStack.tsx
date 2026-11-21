@@ -93,6 +93,7 @@ export const RootStack = () => {
           <Stack.Screen name="profile/preferences/[section]" />
           <Stack.Screen name="profile/subscription" />
           <Stack.Screen name="profile/settings" />
+          <Stack.Screen name="profile/change-password" />
           <Stack.Screen name="diet/new" />
           <Stack.Screen name="diet/edit" />
           <Stack.Screen name="diet/history" />

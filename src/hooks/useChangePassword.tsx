@@ -1,21 +1,22 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
+import { router } from "expo-router"
+import { useState } from "react"
+import { useForm, useWatch } from "react-hook-form"
 import { toast } from "sonner-native"
 import { ApiError } from "@/api/errors"
-import { ChangePasswordSchema, changePasswordSchema } from "@/schemas/auth"
+import { CHANGE_PASSWORD_COPY } from "@/copies/screens/change-password"
+import { useMe } from "@/hooks/queries/user/use-me"
+import { type ChangePasswordSchema, changePasswordSchema } from "@/schemas/auth"
 import { authService } from "@/services/auth-service"
 import { useSession } from "@/stores/session"
 
-interface UseChangePasswordParams {
-  onSuccess?: () => void
-}
-
-const useChangePassword = ({ onSuccess }: UseChangePasswordParams) => {
+const useChangePassword = () => {
   const { setTokens } = useSession()
+  const { data: me } = useMe()
+  const [isSendingReset, setIsSendingReset] = useState(false)
 
   const {
     control,
-    reset,
     setError,
     handleSubmit,
     formState: { isSubmitting },
@@ -26,39 +27,65 @@ const useChangePassword = ({ onSuccess }: UseChangePasswordParams) => {
     defaultValues: {
       currentPassword: "",
       newPassword: "",
+      confirmPassword: "",
     },
   })
 
-  const onSubmit = async (data: ChangePasswordSchema) => {
-    try {
-      const tokens = await authService.changePassword(data)
-      setTokens(tokens)
+  const newPassword = useWatch({ control, name: "newPassword" })
 
-      toast.success("Senha alterada")
-      reset()
-      onSuccess?.()
+  const submit = async ({
+    currentPassword,
+    newPassword: password,
+  }: ChangePasswordSchema) => {
+    try {
+      const tokens = await authService.changePassword({
+        currentPassword,
+        newPassword: password,
+      })
+      setTokens(tokens)
+      toast.success(CHANGE_PASSWORD_COPY.saved)
+      router.back()
     } catch (error) {
       if (
         error instanceof ApiError &&
         error.code === "INCORRECT_CURRENT_PASSWORD"
       ) {
-        return setError("currentPassword", { message: error.message })
+        setError("currentPassword", { message: error.message })
+        return
       }
 
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Não foi possível alterar a senha. Tente novamente.",
+        error instanceof Error ? error.message : CHANGE_PASSWORD_COPY.saveError,
       )
     }
   }
 
+  const requestReset = async () => {
+    setIsSendingReset(true)
+
+    try {
+      await authService.forgotPassword({ email: me.email })
+      toast.success(CHANGE_PASSWORD_COPY.resetSent)
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : CHANGE_PASSWORD_COPY.saveError,
+      )
+    } finally {
+      setIsSendingReset(false)
+    }
+  }
+
   return {
+    onBack: router.back,
     control,
+    newPassword,
     isSubmitting,
-    handleSubmit,
-    onSubmit,
+    onSubmit: handleSubmit(submit),
+    isSendingReset,
+    onForgot: requestReset,
   }
 }
+
+export type ChangePasswordState = ReturnType<typeof useChangePassword>
 
 export default useChangePassword
