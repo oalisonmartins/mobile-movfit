@@ -1,0 +1,50 @@
+appId: com.omartinsalison.movfit
+name: Receitas com grade de capas, detalhe e editor
+tags:
+  - recipes
+---
+- tapOn: "Dieta"
+- extendedWaitUntil:
+    visible: "Receitas"
+    timeout: 15000
+- tapOn: "Receitas"
+- extendedWaitUntil:
+    visible: "Buscar nas suas receitas"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-recipes
+
+- runFlow:
+    when:
+      visible: ".*kcal · P .* g.*"
+    commands:
+      - tapOn: ".*kcal · P .* g.*"
+      - extendedWaitUntil:
+          visible: "Registrar.*kcal"
+          timeout: 10000
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-recipe-detail
+      - tapOn: "2"
+      - assertVisible: ".*valores de 2 porções"
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-recipe-portion
+      - tapOn: "Editar receita"
+      - extendedWaitUntil:
+          visible: "Salvar receita"
+          timeout: 10000
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-recipe-edit
+      - tapOn: "Cancelar"
+      - tapOn: "Voltar"
+
+- tapOn: "Nova receita"
+- extendedWaitUntil:
+    visible: "Salvar receita"
+    timeout: 10000
+- tapOn: "Salvar receita"
+- assertVisible: "Use pelo menos 3 letras no nome"
+- assertVisible: "Adicione pelo menos um ingrediente"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-recipe-new-errors
+- tapOn: "Adicionar ingrediente"
+- extendedWaitUntil:
+    visible: "Adicionar à receita|Sugestões|Recentes"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-recipe-ingredient-search
+- back
+- tapOn: "Cancelar"
