@@ -821,6 +821,21 @@ const scanner = () => ({
   buttonBorder: "rgba(255,255,255,0.4)",
 })
 
+const dietDetail = (p: Palette) => ({
+  card: p.card,
+  divider: p.track,
+  macroLabel: p.ink2,
+  macroValue: p.ink,
+  mealIcon: { background: p.track, icon: p.ink2 },
+  chevron: p.line2,
+  gap: {
+    warning: { text: p.warningInk, icon: p.warning },
+    within: { text: p.successInk, icon: p.success },
+  },
+  confirmTile: { background: p.warningSoft, icon: p.warning },
+  statBackground: p.background,
+})
+
 const productSheet = (p: Palette) => ({
   tile: { background: p.successSoft, icon: p.success },
   portionBackground: p.background,
@@ -1025,6 +1040,7 @@ const buildColors = (p: Palette) => ({
   water: water(p),
   addFood: addFood(p),
   productSheet: productSheet(p),
+  dietDetail: dietDetail(p),
   scanner: scanner(),
   plan: plan(p),
   status: status(p),

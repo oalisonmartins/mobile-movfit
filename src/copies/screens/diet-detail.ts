@@ -1,0 +1,55 @@
+const DIET_DETAIL_COPY = {
+  back: "Voltar",
+  defaultDietName: "Dieta sem nome",
+  describeMealsCount: (count: number) =>
+    `${count} ${count === 1 ? "refeição" : "refeições"}`,
+  describeCreatedAt: (date: string) => `Criada em ${date}`,
+  inUse: "Em uso",
+  caloriesPerDay: "kcal por dia",
+  macros: {
+    proteins: "Proteína",
+    carbohydrates: "Carbo",
+    fats: "Gordura",
+  },
+  gap: {
+    describeBelow: (target: string, difference: string) =>
+      `Sua meta hoje é ${target} kcal: esta dieta fica ${difference} kcal abaixo.`,
+    describeAbove: (target: string, difference: string) =>
+      `Sua meta hoje é ${target} kcal: esta dieta fica ${difference} kcal acima.`,
+    describeWithin: (target: string) =>
+      `Perto da sua meta de hoje, ${target} kcal.`,
+  },
+  meals: "Refeições",
+  describeMealMeta: (time: string, foodsCount: number) =>
+    `${time} · ${foodsCount} ${foodsCount === 1 ? "alimento" : "alimentos"}`,
+  describeMealLabel: (name: string, meta: string, calories: string) =>
+    `${name}, ${meta}, ${calories} kcal`,
+  describeFoodMeta: (amount: string, calories: string) =>
+    `${amount} · ${calories} kcal`,
+  use: "Usar esta dieta",
+  useHint: "A dieta atual vai para Anteriores, sem perder o histórico.",
+  edit: "Editar dieta",
+  activated: "Dieta em uso",
+  confirm: {
+    describeTitle: (isBelow: boolean) =>
+      isBelow
+        ? "Usar uma dieta abaixo da sua meta?"
+        : "Usar uma dieta acima da sua meta?",
+    describeDescription: (name: string, calories: string, target: string) =>
+      `${name} tem ${calories} kcal. Sua meta atual é ${target} kcal.`,
+    describeDescriptionWithGoal: (
+      name: string,
+      calories: string,
+      target: string,
+      goal: string,
+    ) =>
+      `${name} tem ${calories} kcal. Sua meta atual é ${target} kcal, calculada para ${goal.toLowerCase()}.`,
+    thisDiet: "Esta dieta",
+    yourGoal: "Sua meta",
+    useAnyway: "Usar mesmo assim",
+    adjust: "Ajustar antes de usar",
+    cancel: "Cancelar",
+  },
+} as const
+
+export { DIET_DETAIL_COPY }
