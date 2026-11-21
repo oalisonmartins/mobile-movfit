@@ -1,17 +1,9 @@
 import { useMutation } from "@tanstack/react-query"
-import { protectedApi } from "@/lib/axios/protected-api"
 import { invalidate } from "@/lib/query/optimistic/diet"
-import { toApiError } from "@/utils/to-api-error"
+import { dietService } from "@/services/diet-service"
 
-export const useDeactivateDiet = () => {
-  return useMutation({
-    mutationFn: async () => {
-      try {
-        await protectedApi.patch<void>("/diets/me/active")
-      } catch (err) {
-        throw toApiError(err)
-      }
-    },
+export const useDeactivateDiet = () =>
+  useMutation({
+    mutationFn: dietService.deactivate,
     onSuccess: invalidate,
   })
-}

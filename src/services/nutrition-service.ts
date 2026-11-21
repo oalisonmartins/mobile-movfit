@@ -14,6 +14,29 @@ interface NutritionEntriesResponse {
   nutritionEntries: NutritionEntry[]
 }
 
+interface NutritionEntryResponse {
+  nutritionEntry: NutritionEntry
+}
+
+export interface CreateNutritionEntryInput {
+  consumedAt: string
+  amountConsumed: number
+  foodId: string
+  mealId?: string
+  dietId?: string
+}
+
+const postEntry = async (input: CreateNutritionEntryInput) => {
+  const {
+    data: { nutritionEntry },
+  } = await protectedApi.post<NutritionEntryResponse>(
+    "/nutrition-entries/me",
+    input,
+  )
+
+  return nutritionEntry
+}
+
 export const nutritionService = {
   getProgress: async (date: string) => {
     try {
@@ -46,6 +69,20 @@ export const nutritionService = {
       return nutritionEntries.filter(
         entry => toApiDate(new Date(entry.date)) === day,
       )
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  createEntry: async (input: CreateNutritionEntryInput) => {
+    try {
+      return await postEntry(input)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  createEntries: async (inputs: CreateNutritionEntryInput[]) => {
+    try {
+      return await Promise.all(inputs.map(postEntry))
     } catch (error) {
       throw toApiError(error)
     }

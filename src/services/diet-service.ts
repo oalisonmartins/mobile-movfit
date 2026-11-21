@@ -1,0 +1,132 @@
+import { protectedApi } from "@/lib/axios/protected-api"
+import type {
+  Diet,
+  DietMeal,
+  DietPreference,
+  SerializedDiet,
+  SerializedDietSummary,
+} from "@/types/diet"
+import type { DietInput } from "@/types/diet-input"
+import { parseDiet, parseDietSummary } from "@/utils/diets/parse-diet"
+import { toApiError } from "@/utils/to-api-error"
+
+interface DietResponse {
+  diet: SerializedDiet
+}
+
+interface DietsResponse {
+  diets: SerializedDiet[]
+}
+
+interface DietSummariesResponse {
+  diets: SerializedDietSummary[]
+}
+
+interface DietMealsResponse {
+  meals: DietMeal[]
+}
+
+interface DietPreferenceResponse {
+  dietPreference: DietPreference
+}
+
+interface UpdateDietInput {
+  dietId: string
+  diet: DietInput
+}
+
+export const dietService = {
+  getActive: async (): Promise<Diet | null> => {
+    try {
+      const {
+        data: { diets },
+      } = await protectedApi.get<DietsResponse>("/diets/me/active")
+      const [activeDiet] = diets
+
+      return activeDiet ? parseDiet(activeDiet) : null
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getAll: async () => {
+    try {
+      const {
+        data: { diets },
+      } = await protectedApi.get<DietSummariesResponse>("/diets/me")
+
+      return diets.map(parseDietSummary)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getById: async (dietId: string) => {
+    try {
+      const {
+        data: { diet },
+      } = await protectedApi.get<DietResponse>(`/diets/me/${dietId}`)
+
+      return parseDiet(diet)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getMeals: async (dietId: string) => {
+    try {
+      const {
+        data: { meals },
+      } = await protectedApi.get<DietMealsResponse>(`/diets/me/${dietId}/meals`)
+
+      return meals
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getPreference: async () => {
+    try {
+      const {
+        data: { dietPreference },
+      } = await protectedApi.get<DietPreferenceResponse>("/diet-preferences/me")
+
+      return dietPreference
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  create: async (input: DietInput) => {
+    try {
+      const {
+        data: { diet },
+      } = await protectedApi.post<DietResponse>("/diets", input)
+
+      return parseDiet(diet)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  update: async ({ dietId, diet }: UpdateDietInput) => {
+    try {
+      const { data } = await protectedApi.put<DietResponse>(
+        `/diets/me/${dietId}`,
+        diet,
+      )
+
+      return parseDiet(data.diet)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  activate: async (dietId: string) => {
+    try {
+      await protectedApi.patch<void>(`/diets/me/${dietId}/activate`)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  deactivate: async () => {
+    try {
+      await protectedApi.patch<void>("/diets/me/active")
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+}
