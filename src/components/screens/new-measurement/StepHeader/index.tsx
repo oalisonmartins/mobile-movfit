@@ -56,7 +56,7 @@ export const StepHeader = ({ steps, onClose }: Props) => {
               styles.step,
               {
                 backgroundColor: step.isReached
-                  ? colors.area.progress.ink
+                  ? colors.area.progress.accent
                   : colors.progress.track,
               },
             ]}

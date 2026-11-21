@@ -67,7 +67,10 @@ export const NewMeasurementScreen = ({
       ) : (
         <>
           <View style={styles.heading}>
-            <Text variant="label" style={{ color: colors.area.progress.ink }}>
+            <Text
+              variant="label"
+              style={{ color: colors.area.progress.accent }}
+            >
               {position}
             </Text>
             <Text style={styles.name} accessibilityRole="header">
