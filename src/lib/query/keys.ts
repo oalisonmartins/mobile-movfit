@@ -76,6 +76,13 @@ export const keys = {
     search: (term: string) => ["foods", term] as const,
     barcode: (barcode: string) => ["foods", "barcode", barcode] as const,
   },
+  recipes: {
+    all: () => ["recipes"] as const,
+    list: (isArchived: boolean) =>
+      [...keys.recipes.all(), "list", isArchived] as const,
+    detail: (recipeId: string) =>
+      [...keys.recipes.all(), "detail", recipeId] as const,
+  },
   exercises: {
     all: () => ["exercises"] as const,
     search: (term: string, muscle: string = "") =>
