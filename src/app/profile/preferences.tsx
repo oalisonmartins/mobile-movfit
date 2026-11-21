@@ -388,7 +388,7 @@ export const PreferencesScreen = () => {
             icon={RefreshCw}
             tone="neutral"
             label="Gerar novo plano"
-            onPress={() => router.navigate("/workout/new")}
+            onPress={() => router.navigate("/workout/editor")}
           />
         </Settings.Section>
       ) : null}

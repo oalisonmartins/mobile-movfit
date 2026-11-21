@@ -101,8 +101,10 @@ export const RootStack = () => {
           <Stack.Screen name="recipes/[id]/index" />
           <Stack.Screen name="recipes/[id]/edit" />
           <Stack.Screen name="recipes/new/index" />
-          <Stack.Screen name="workout/new" />
-          <Stack.Screen name="workout/edit" />
+          <Stack.Screen name="workout/editor/index" />
+          <Stack.Screen name="workout/editor/day/[weekDay]" />
+          <Stack.Screen name="workout/editor/exercises" />
+          <Stack.Screen name="workout/editor/exercise/[exerciseKey]" />
           <Stack.Screen name="workout/plans/index" />
           <Stack.Screen name="workout/plans/[id]" />
           <Stack.Screen name="workout/execute" />

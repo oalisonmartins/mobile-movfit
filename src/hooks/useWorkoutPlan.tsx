@@ -79,7 +79,8 @@ const useWorkoutPlan = () => {
       planDays.refetch()
     },
     onBack: router.back,
-    onEdit: isActive ? () => router.navigate("/workout/edit") : undefined,
+    onEdit: () =>
+      router.navigate({ pathname: "/workout/editor", params: { planId: id } }),
     name: workoutPlan?.name || WORKOUT_PLAN_COPY.defaultName,
     meta: workoutPlan
       ? WORKOUT_PLAN_COPY.describeMeta(

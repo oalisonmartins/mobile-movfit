@@ -107,7 +107,8 @@ const useTrainingDay = () => {
       planDays.refetch()
     },
     onBack: router.back,
-    onEdit: isPlanActive ? () => router.navigate("/workout/edit") : undefined,
+    onEdit: () =>
+      router.navigate({ pathname: "/workout/editor", params: { planId } }),
     title: {
       letter: splitDay?.letter ?? "",
       title: workoutDay?.name ?? TRAINING_DAY_COPY.fallbackTitle,

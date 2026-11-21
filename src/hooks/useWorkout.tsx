@@ -326,7 +326,13 @@ const useWorkout = () => {
       initials: getInitials(me.name ?? "") || "·",
       progress: dailyProgress.progress,
       onAvatarPress: () => router.push("/profile"),
-      onEdit: activePlan ? () => router.navigate("/workout/edit") : undefined,
+      onEdit: activePlan
+        ? () =>
+            router.navigate({
+              pathname: "/workout/editor",
+              params: { planId: activePlan.id },
+            })
+        : undefined,
       onMore: activePlan ? () => setIsMenuOpen(true) : undefined,
     },
     summary: {
@@ -366,8 +372,12 @@ const useWorkout = () => {
     nextWorkout: buildNextWorkout(),
     emptyState: {
       description: describeEmptyState(),
-      onGenerate: () => router.navigate("/workout/new"),
-      onScratch: () => router.navigate("/workout/new"),
+      onGenerate: () => router.navigate("/workout/editor"),
+      onScratch: () =>
+        router.navigate({
+          pathname: "/workout/editor",
+          params: { isBlank: "true" },
+        }),
       onPlans:
         (plans.data?.length ?? 0) > 0
           ? () => router.navigate("/workout/plans")
@@ -390,7 +400,7 @@ const useWorkout = () => {
         }),
       onOpenHistory: () => navigateFromMenu("/workout/history"),
       onOpenPlans: () => navigateFromMenu("/workout/plans"),
-      onGenerate: () => navigateFromMenu("/workout/new"),
+      onGenerate: () => navigateFromMenu("/workout/editor"),
       onOpenPreferences: () => navigateFromMenu("/profile/preferences"),
     },
   }
