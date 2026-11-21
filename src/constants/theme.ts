@@ -180,7 +180,7 @@ const surface = (p: Palette) => ({
 
 const dock = (p: Palette) => ({
   background: p.dockSurface,
-  border: p.line,
+  border: p.track,
   shadow: p.shadow,
   blurTint: p === darkPalette ? "dark" : "light",
   item: {
@@ -1072,9 +1072,9 @@ export const sizes = {
   icon: { xs: 14, sm: 16, md: 18, lg: 22, xl: 24 },
   avatar: 40,
   dock: {
-    padding: 7,
-    itemWidth: 68,
-    itemHeight: 48,
+    padding: 6,
+    itemWidth: 70,
+    itemHeight: 52,
     iconSize: 22,
     bottomOffset: 16,
     sideGutter: 12,

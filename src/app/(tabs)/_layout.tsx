@@ -20,10 +20,9 @@ const TabsLayout = () => {
         sceneStyle: { backgroundColor: colors.surface.background },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: "Dashboard" }} />
+      <Tabs.Screen name="index" options={{ title: "Hoje" }} />
       <Tabs.Screen name="diet" options={{ title: "Dieta" }} />
       <Tabs.Screen name="workout" options={{ title: "Treino" }} />
-      <Tabs.Screen name="more" options={{ title: "Mais" }} />
       <Tabs.Screen name="progress" options={{ title: "Progresso" }} />
     </Tabs>
   )

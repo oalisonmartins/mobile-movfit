@@ -1,5 +1,6 @@
 const QUICK_ACTIONS_COPY = {
   title: "Registrar",
+  openLabel: "Registrar rápido",
   food: { label: "Alimento", description: "Buscar na base" },
   workout: {
     label: "Treino",

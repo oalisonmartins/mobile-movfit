@@ -1,41 +1,31 @@
 import * as Haptics from "expo-haptics"
 import type { BottomTabBarProps } from "expo-router/tabs"
-import { useState } from "react"
-import {
-  DOCK_SLOTS,
-  Dock,
-  MORE_ROUTES,
-  useDockMetrics,
-} from "@/components/common/Dock"
-import { MoreDock } from "@/components/common/MoreDock"
-import { MORE_ITEMS, MoreSheet } from "@/components/common/MoreSheet"
+import { useUnistyles } from "react-native-unistyles"
+import { BottomSheet } from "@/components/common/BottomSheet"
+import { DOCK_SLOTS, Dock, useDockMetrics } from "@/components/common/Dock"
+import { QuickActionsSheet } from "@/components/screens/dashboard/QuickActionsSheet"
+import { QUICK_ACTIONS_COPY } from "@/copies/screens/quick-actions"
+import useQuickActions from "@/hooks/useQuickActions"
 
 export const TabBar = ({
   state,
   emitter,
   navigateToTab,
 }: BottomTabBarProps) => {
-  const { itemWidth, moreButtonSize, gap } = useDockMetrics()
+  const {
+    theme: { colors },
+  } = useUnistyles()
+  const { itemWidth, quickAddButtonSize, gap } = useDockMetrics()
+  const quickActions = useQuickActions()
 
-  const [moreOpen, setMoreOpen] = useState(false)
+  const currentRouteName = state.routes[state.index]?.name ?? "index"
+  const activeSlot =
+    DOCK_SLOTS.find(slot => slot.name === currentRouteName) ?? DOCK_SLOTS[0]
 
-  const current = state.routes[state.index]?.name ?? "index"
-  const active = moreOpen || MORE_ROUTES.includes(current) ? "more" : current
+  const goToTab = (name: string) => {
+    const route = state.routes.find(tabRoute => tabRoute.name === name)
 
-  const go = (name: string) => {
-    if (name === "more") {
-      Haptics.selectionAsync()
-      setMoreOpen(open => !open)
-      return
-    }
-
-    setMoreOpen(false)
-
-    const route = state.routes.find(r => r.name === name)
-
-    if (!route) {
-      return
-    }
+    if (!route) return
 
     const event = emitter.emit({
       type: "tabPress",
@@ -43,44 +33,90 @@ export const TabBar = ({
       canPreventDefault: true,
     })
 
-    if (event.defaultPrevented) {
-      return
-    }
+    if (event.defaultPrevented) return
 
-    if (name !== current) {
+    if (name !== currentRouteName) {
       Haptics.selectionAsync()
     }
 
     navigateToTab(route.key)
   }
 
+  const openQuickActions = () => {
+    Haptics.selectionAsync()
+    quickActions.open()
+  }
+
   return (
     <>
-      <MoreSheet.Root visible={moreOpen} onClose={() => setMoreOpen(false)}>
-        <MoreSheet.Scrim />
-        <MoreSheet.Content>
-          <MoreSheet.List items={MORE_ITEMS} activeRouteName={current} />
-        </MoreSheet.Content>
-      </MoreSheet.Root>
-
-      <Dock.Root trailingInset={moreButtonSize + gap}>
+      <Dock.Root trailingInset={quickAddButtonSize + gap}>
         <Dock.Bar>
-          <Dock.Pill active={active} itemWidth={itemWidth} />
+          <Dock.Pill
+            active={activeSlot.name}
+            itemWidth={itemWidth}
+            color={colors.area[activeSlot.area].soft}
+          />
 
           {DOCK_SLOTS.map(slot => (
             <Dock.Item
               key={slot.name}
               label={slot.label}
               icon={slot.icon}
+              area={slot.area}
               width={itemWidth}
-              isActive={active === slot.name}
-              onPress={() => go(slot.name)}
+              isActive={activeSlot.name === slot.name}
+              onPress={() => goToTab(slot.name)}
             />
           ))}
         </Dock.Bar>
       </Dock.Root>
 
-      <MoreDock isOpen={moreOpen} onPress={() => go("more")} />
+      <Dock.QuickAdd
+        accessibilityLabel={QUICK_ACTIONS_COPY.openLabel}
+        isExpanded={quickActions.isOpen}
+        onPress={openQuickActions}
+      />
+
+      <BottomSheet
+        visible={quickActions.isOpen}
+        onClose={quickActions.close}
+        title={QUICK_ACTIONS_COPY.title}
+        scroll={false}
+      >
+        <QuickActionsSheet.Grid>
+          <QuickActionsSheet.Action
+            icon="search"
+            area="diet"
+            label={QUICK_ACTIONS_COPY.food.label}
+            description={QUICK_ACTIONS_COPY.food.description}
+            onPress={quickActions.onFoodPress}
+          />
+          <QuickActionsSheet.Action
+            icon="play"
+            area="workout"
+            label={QUICK_ACTIONS_COPY.workout.label}
+            description={QUICK_ACTIONS_COPY.workout.description(
+              quickActions.nextWorkoutLetter,
+            )}
+            onPress={quickActions.onWorkoutPress}
+          />
+          <QuickActionsSheet.Action
+            icon="scale"
+            area="progress"
+            label={QUICK_ACTIONS_COPY.weight.label}
+            description={QUICK_ACTIONS_COPY.weight.description}
+            onPress={quickActions.onWeightPress}
+          />
+        </QuickActionsSheet.Grid>
+        <QuickActionsSheet.WaterRow
+          title={QUICK_ACTIONS_COPY.water.label}
+          summary={quickActions.waterSummary}
+          amountOptions={quickActions.waterAmountOptions}
+          customLabel={QUICK_ACTIONS_COPY.water.custom}
+          onAddAmount={quickActions.onAddWater}
+          onCustom={quickActions.onCustomWaterPress}
+        />
+      </BottomSheet>
     </>
   )
 }

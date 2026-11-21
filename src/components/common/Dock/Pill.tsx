@@ -6,11 +6,12 @@ import { usePillAnimation } from "./use-pill-animation"
 type Props = {
   active: string
   itemWidth: number
+  color: string
 }
 
-export const Pill = ({ active, itemWidth }: Props) => {
+export const Pill = ({ active, itemWidth, color }: Props) => {
   const {
-    theme: { colors, sizes, radii },
+    theme: { sizes, radii },
   } = useUnistyles()
   const pillStyle = usePillAnimation({ active, itemWidth })
 
@@ -22,7 +23,7 @@ export const Pill = ({ active, itemWidth }: Props) => {
           top: sizes.dock.padding,
           height: sizes.dock.itemHeight,
           borderRadius: radii.full,
-          backgroundColor: colors.dock.itemActive.background,
+          backgroundColor: color,
         },
         pillStyle,
       ]}
