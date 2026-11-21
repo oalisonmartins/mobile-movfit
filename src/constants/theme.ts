@@ -776,6 +776,44 @@ const water = (p: Palette) => ({
   removeIcon: p.muted2,
 })
 
+const folder = (p: Palette) => {
+  const idle = {
+    back: withAlpha(p.track, 0.5),
+    sheet: p.track,
+    sheetText: p.ink2,
+    front: p.card,
+    frontLine: p.line,
+    meta: p.muted2,
+  }
+
+  return {
+    workout: {
+      idle: { ...idle, accent: p.brandText },
+      active: {
+        back: p.brandTint,
+        sheet: p.brandSoft,
+        sheetText: p.brandText,
+        front: p.featured,
+        frontLine: p.featuredLine,
+        meta: p.ink2,
+        accent: p.brandInk,
+      },
+    },
+    diet: {
+      idle: { ...idle, accent: p.successInk },
+      active: {
+        back: p.successSoft,
+        sheet: withAlpha(p.success, 0.24),
+        sheetText: p.successInk,
+        front: withAlpha(p.success, 0.12),
+        frontLine: p.success,
+        meta: p.ink2,
+        accent: p.successInk,
+      },
+    },
+  }
+}
+
 const plan = (p: Palette) => ({
   default: {
     background: p.card,
@@ -901,6 +939,7 @@ const buildColors = (p: Palette) => ({
   plan: plan(p),
   status: status(p),
   area: area(p),
+  folder: folder(p),
 })
 
 export type Colors = ReturnType<typeof buildColors>
