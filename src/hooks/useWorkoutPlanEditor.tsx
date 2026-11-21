@@ -19,6 +19,7 @@ import { useWorkoutPlan } from "@/hooks/queries/workout/use-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
+import { useGuideAutoOpen } from "@/hooks/use-guide-auto-open"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import {
   toDraftSnapshot,
@@ -49,7 +50,7 @@ const useWorkoutPlanEditor = () => {
   const draft = useWorkoutPlanDraftStore()
   const startDraft = useWorkoutPlanDraftStore(state => state.start)
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [isGuideOpen, setIsGuideOpen] = useState(false)
+  const guide = useGuideAutoOpen()
   const [isDiscardOpen, setIsDiscardOpen] = useState(false)
 
   const isReady =
@@ -247,7 +248,7 @@ const useWorkoutPlanEditor = () => {
       planDays.refetch()
     },
     onCancel: () => (isDirty ? setIsDiscardOpen(true) : leave()),
-    onOpenGuide: () => setIsGuideOpen(true),
+    onOpenGuide: guide.openGuide,
     isSuggested: draft.isSuggested,
     name: {
       value: draft.name,
@@ -313,8 +314,8 @@ const useWorkoutPlanEditor = () => {
     isSubmitting: createPlan.isPending || updatePlan.isPending,
     onSubmit: submit,
     guideSheet: {
-      visible: isGuideOpen,
-      onClose: () => setIsGuideOpen(false),
+      visible: guide.isGuideOpen,
+      onClose: guide.closeGuide,
     },
     discardSheet: {
       visible: isDiscardOpen,
