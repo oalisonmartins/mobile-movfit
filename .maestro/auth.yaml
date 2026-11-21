@@ -1,0 +1,47 @@
+appId: com.omartinsalison.movfit
+name: Entrada com boas-vindas, login, cadastro e recuperação de senha
+tags:
+  - auth
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Criar minha conta"
+    timeout: 15000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-welcome
+
+- tapOn: "Já tenho conta"
+- assertVisible: "Que bom te ver de novo"
+- tapOn: "voce@email.com"
+- inputText: "naoexiste@movfit.app"
+- tapOn: "Sua senha"
+- inputText: "SenhaErrada1!"
+- hideKeyboard
+- tapOn: "Entrar"
+- extendedWaitUntil:
+    visible: "E-mail ou senha incorretos.*"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-signin-error
+
+- tapOn: "Esqueci a senha"
+- assertVisible: "Esqueceu a senha?"
+- tapOn: "voce@email.com"
+- inputText: "naoexiste@movfit.app"
+- hideKeyboard
+- tapOn: "Enviar link"
+- extendedWaitUntil:
+    visible: "Confira seu e-mail"
+    timeout: 10000
+- assertVisible: "naoexiste@movfit.app"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-forgot-sent
+- tapOn: "Corrigir e-mail"
+- assertVisible: "Esqueceu a senha?"
+- tapOn: "Voltar"
+
+- tapOn: "Criar conta"
+- assertVisible: "Crie sua conta"
+- tapOn: "Crie uma senha"
+- inputText: "Movfit2"
+- assertVisible: "Um símbolo: pendente"
+- assertVisible: "Uma letra maiúscula: atendido"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-signup-rules

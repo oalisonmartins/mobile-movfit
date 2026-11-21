@@ -836,3 +836,9 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 2 · Ações rápidas | Sem "Escanear" e "Alimento" abre a aba Dieta | Leitor (D3) e Adicionar alimento (D2) só existem no bloco 8; entram na folha lá |
 | Bloco 2 · Perfil | `profile/index` provisório (lista simples) e sem `profile/change-password` | U1 e U5 são do bloco 15; a troca de senha segue na folha das configurações até lá |
 | Bloco 2 · Progresso | Peso e Medidas movidos para `src/screens/weight` e `src/screens/body-measurements` com seletor no cabeçalho | Provisório até o bloco 14 |
+| Bloco 3 · Splash | Imagem única (símbolo + nome em branco) sobre `#7240f5` nos dois temas, gerada a partir dos paths do `BrandMark` | O splash nativo só aceita imagem estática |
+| Bloco 3 · Cabeçalho | `Auth.Panel` virou contêiner simples e o cabeçalho ganhou `Auth.Navigation` (voltar ou fechar) e `icon` opcional | E4 e E6 têm o bloco de ícone; E6 e E7 fecham para o login em vez de voltar |
+| Bloco 3 · Termos | "Termos de uso" e "Política de privacidade" aparecem em destaque, mas sem link | Ainda não há URL publicada; viram links quando existirem |
+| Bloco 3 · Halo | Círculo de E5 com cor sólida (`brandSoft`) em vez do degradê radial | Mesmo componente atende E5 e E7; diferença mínima no escuro |
+| Bloco 3 · Link inválido | E7 também aparece quando o backend recusa o token (`INVALID_JWT`, `REVOKED_JWT`), não só sem token | O texto fala em link "já usado", então precisa cobrir o token revogado |
+| Bloco 3 · Banner | `CredentialErrorBanner` só aparece para `INVALID_EMAIL_OR_PASSWORD`; demais erros seguem em aviso | Mensagem genérica vale só para credencial errada |
