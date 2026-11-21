@@ -1,29 +1,20 @@
 import * as Haptics from "expo-haptics"
 import { router, useLocalSearchParams } from "expo-router"
 import { useState } from "react"
-import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
-import { FOOD_AMOUNT_INPUT } from "@/constants/food-amount"
-import { FOOD_SOURCE_LABELS } from "@/constants/food-sources"
-import { ADD_FOOD_COPY, PRODUCT_SHEET_COPY } from "@/copies/screens/add-food"
+import { IS_BARCODE_LOOKUP_ENABLED } from "@/constants/features"
+import { ADD_FOOD_COPY } from "@/copies/screens/add-food"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
 import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
-import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
-import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useFoodSearch } from "@/hooks/queries/food/use-food-search"
-import { useNutritionEntries } from "@/hooks/queries/nutrition/use-nutrition-entries"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
+import { useLoggingMeal } from "@/hooks/use-logging-meal"
+import { toLogErrorMessage, useProductSheet } from "@/hooks/use-product-sheet"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useRecentFoodsStore } from "@/stores/recent-foods"
 import type { DietMealFood, Food } from "@/types/diet"
-import { getSecondsSinceMidnight } from "@/utils/dates/get-seconds-since-midnight"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
 import { scaleMacros } from "@/utils/foods/scale-macros"
-import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
-import { clamp } from "@/utils/numbers/clamp"
 import { formatNumber } from "@/utils/numbers/format-number"
-import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { formatFoodAmount } from "@/utils/units/format-food-amount"
 import { fromGrams } from "@/utils/units/from-grams"
 import { toGrams } from "@/utils/units/to-grams"
@@ -35,98 +26,40 @@ type SearchParams = {
   date?: string
 }
 
-const toErrorMessage = (error: unknown) =>
-  error instanceof Error ? error.message : ADD_FOOD_COPY.logError
+const celebrate = (message: string) => {
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+  toast.success(message)
+}
 
 const useAddFood = () => {
-  const {
-    theme: { colors },
-  } = useUnistyles()
   const params = useLocalSearchParams<SearchParams>()
-  const now = nowInTimezone()
-  const today = toApiDate(now)
-  const date = params.date ?? today
-  const isToday = date === today
-
   const { unitSystem } = useUnitSystem()
-  const amountInput = FOOD_AMOUNT_INPUT[unitSystem]
-  const diet = useActiveDiet()
-  const dietMeals = useDietMeals(diet.data?.id ?? "")
-  const entries = useNutritionEntries(date)
+  const loggingMeal = useLoggingMeal({
+    date: params.date,
+    mealId: params.mealId,
+  })
+  const { meals, selectedMeal, dietId } = loggingMeal
   const recentFoods = useRecentFoodsStore(state => state.items)
-  const addRecentFood = useRecentFoodsStore(state => state.add)
   const createEntry = useCreateNutritionEntry()
   const createEntries = useCreateNutritionEntries()
+  const productSheet = useProductSheet({
+    loggingMeal,
+    icon: "utensils",
+    onAdded: router.back,
+  })
 
   const [term, setTerm] = useState("")
   const debouncedTerm = useDebouncedValue(term.trim())
   const search = useFoodSearch(debouncedTerm)
-  const [chosenMealId, setChosenMealId] = useState(params.mealId)
-  const [productFood, setProductFood] = useState<Food | null>(null)
-  const [productAmount, setProductAmount] = useState<number>(
-    amountInput.initial,
-  )
-
-  const meals = dietMeals.data ?? []
-  const mealStatuses = getMealStatuses({
-    meals,
-    entries: entries.data ?? [],
-    isToday,
-    nowInSeconds: getSecondsSinceMidnight(now),
-  })
-  const suggestedMeal =
-    meals.find(meal => mealStatuses.get(meal.id) === "current") ??
-    meals.find(meal => mealStatuses.get(meal.id) === "next") ??
-    meals[0]
-  const selectedMeal =
-    meals.find(meal => meal.id === chosenMealId) ?? suggestedMeal
-  const dietId = diet.data?.id
-
-  const consumedAt = () =>
-    getConsumedAt({
-      date,
-      isToday,
-      scheduledTimeInSeconds: selectedMeal?.scheduledTimeInSeconds,
-    })
-
-  const recentGramsByFoodId = new Map(
-    recentFoods.map(recent => [recent.food.id, recent.grams]),
-  )
-
-  const getDefaultAmount = (food: Food) => {
-    const recentGrams = recentGramsByFoodId.get(food.id)
-
-    if (recentGrams === undefined) return amountInput.initial
-
-    return clamp(
-      Math.round(fromGrams(recentGrams, unitSystem)),
-      amountInput.min,
-      amountInput.max,
-    )
-  }
-
-  const celebrate = (message: string) => {
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-    toast.success(message)
-  }
-
-  const addFood = async (food: Food, grams: number) => {
-    await createEntry.mutateAsync({
-      foodId: food.id,
-      amountConsumed: fromGrams(grams, unitSystem),
-      consumedAt: consumedAt(),
-      mealId: selectedMeal?.id,
-      dietId,
-    })
-    addRecentFood({ food, grams })
-    celebrate(ADD_FOOD_COPY.describeAdded(food.name))
-  }
 
   const quickAdd = async (food: Food) => {
     try {
-      await addFood(food, toGrams(getDefaultAmount(food), unitSystem))
+      await productSheet.addFood(
+        food,
+        toGrams(productSheet.getDefaultAmount(food), unitSystem),
+      )
     } catch (error) {
-      toast.error(toErrorMessage(error))
+      toast.error(toLogErrorMessage(error))
     }
   }
 
@@ -135,13 +68,13 @@ const useAddFood = () => {
       await createEntry.mutateAsync({
         foodId: food.foodId,
         amountConsumed: food.amount,
-        consumedAt: consumedAt(),
+        consumedAt: loggingMeal.getConsumedAt(),
         mealId: selectedMeal?.id,
         dietId,
       })
       celebrate(ADD_FOOD_COPY.describeLoggedFood(food.name))
     } catch (error) {
-      toast.error(toErrorMessage(error))
+      toast.error(toLogErrorMessage(error))
     }
   }
 
@@ -149,13 +82,13 @@ const useAddFood = () => {
     if (!selectedMeal) return
 
     try {
-      const mealConsumedAt = consumedAt()
+      const consumedAt = loggingMeal.getConsumedAt()
 
       await createEntries.mutateAsync(
         selectedMeal.foods.map(food => ({
           foodId: food.foodId,
           amountConsumed: food.amount,
-          consumedAt: mealConsumedAt,
+          consumedAt,
           mealId: selectedMeal.id,
           dietId,
         })),
@@ -163,26 +96,7 @@ const useAddFood = () => {
       celebrate(ADD_FOOD_COPY.describeLoggedMeal(selectedMeal.name))
       router.back()
     } catch (error) {
-      toast.error(toErrorMessage(error))
-    }
-  }
-
-  const openProduct = (food: Food) => {
-    setProductFood(food)
-    setProductAmount(getDefaultAmount(food))
-  }
-
-  const closeProduct = () => setProductFood(null)
-
-  const confirmProduct = async () => {
-    if (!productFood) return
-
-    try {
-      await addFood(productFood, toGrams(productAmount, unitSystem))
-      closeProduct()
-      router.back()
-    } catch (error) {
-      toast.error(toErrorMessage(error))
+      toast.error(toLogErrorMessage(error))
     }
   }
 
@@ -203,20 +117,15 @@ const useAddFood = () => {
       action: {
         tone: "brand" as const,
         accessibilityLabel: ADD_FOOD_COPY.describeQuickAdd(food.name),
-        isDisabled: createEntry.isPending,
+        isDisabled: productSheet.isAdding,
         onPress: () => quickAdd(food),
       },
-      onPress: () => openProduct(food),
+      onPress: () => productSheet.open(food),
     }
   }
 
   const isSearching = debouncedTerm !== ""
   const results = search.data ?? []
-  const productGrams = toGrams(productAmount, unitSystem)
-  const productMacros = productFood
-    ? scaleMacros(productFood, productGrams)
-    : null
-  const macroColors = colors.progress.macros
 
   return {
     onClose: router.back,
@@ -225,13 +134,26 @@ const useAddFood = () => {
         ? {
             options: meals.map(meal => ({ id: meal.id, label: meal.name })),
             selectedId: selectedMeal?.id,
-            onChange: setChosenMealId,
+            onChange: loggingMeal.selectMeal,
           }
         : null,
     search: {
       value: term,
       onChangeText: setTerm,
     },
+    onScan: IS_BARCODE_LOOKUP_ENABLED
+      ? () =>
+          router.push({
+            pathname: "/diet/scanner",
+            params: selectedMeal
+              ? {
+                  date: loggingMeal.date,
+                  mealId: selectedMeal.id,
+                  origin: "add-food",
+                }
+              : { date: loggingMeal.date, origin: "add-food" },
+          })
+      : undefined,
     isSearching,
     isSearchFetching: search.isFetching,
     searchError: search.error,
@@ -239,7 +161,7 @@ const useAddFood = () => {
       ? ADD_FOOD_COPY.describeResults(debouncedTerm)
       : ADD_FOOD_COPY.suggestions,
     results: results.map(food =>
-      toFoodRow(food, toGrams(getDefaultAmount(food), unitSystem)),
+      toFoodRow(food, toGrams(productSheet.getDefaultAmount(food), unitSystem)),
     ),
     hasNoResults: !search.isPending && results.length === 0,
     plannedFoods:
@@ -269,64 +191,7 @@ const useAddFood = () => {
     recentFoods: isSearching
       ? []
       : recentFoods.map(recent => toFoodRow(recent.food, recent.grams)),
-    productSheet: {
-      visible: productFood !== null,
-      icon: "utensils" as const,
-      title: productFood?.name ?? "",
-      subtitle: productFood
-        ? [productFood.brand, FOOD_SOURCE_LABELS[productFood.source]]
-            .filter(Boolean)
-            .join(" · ")
-        : "",
-      amountLabel: formatFoodAmount(productAmount, unitSystem),
-      canDecrease: productAmount - amountInput.step >= amountInput.min,
-      canIncrease: productAmount + amountInput.step <= amountInput.max,
-      facts: productMacros
-        ? [
-            {
-              key: "calories",
-              value: formatNumber(productMacros.calories),
-              label: PRODUCT_SHEET_COPY.calories,
-              color: colors.text.primary,
-            },
-            {
-              key: "proteins",
-              value: formatNumber(
-                productMacros.proteins,
-                MACRO_FRACTION_DIGITS,
-              ),
-              label: PRODUCT_SHEET_COPY.proteins,
-              color: macroColors.protein,
-            },
-            {
-              key: "carbs",
-              value: formatNumber(productMacros.carbs, MACRO_FRACTION_DIGITS),
-              label: PRODUCT_SHEET_COPY.carbs,
-              color: macroColors.carbs,
-            },
-            {
-              key: "fats",
-              value: formatNumber(productMacros.fats, MACRO_FRACTION_DIGITS),
-              label: PRODUCT_SHEET_COPY.fats,
-              color: macroColors.fat,
-            },
-          ]
-        : [],
-      confirmLabel: selectedMeal
-        ? PRODUCT_SHEET_COPY.describeAddTo(selectedMeal.name)
-        : PRODUCT_SHEET_COPY.add,
-      isLoading: createEntry.isPending,
-      onDecrease: () =>
-        setProductAmount(amount =>
-          Math.max(amountInput.min, amount - amountInput.step),
-        ),
-      onIncrease: () =>
-        setProductAmount(amount =>
-          Math.min(amountInput.max, amount + amountInput.step),
-        ),
-      onConfirm: confirmProduct,
-      onClose: closeProduct,
-    },
+    productSheet: productSheet.sheet,
   }
 }
 

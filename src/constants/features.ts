@@ -7,8 +7,7 @@ export const IS_WORKOUT_STREAK_API_ENABLED = false
 // TODO: habilitar quando o POST /auth/social estiver publicado no backend
 export const IS_SOCIAL_AUTH_ENABLED = false
 
-// TODO: habilitar quando o GET /foods/barcode/:barcode estiver publicado no backend
-export const IS_BARCODE_LOOKUP_ENABLED = false
+export const IS_BARCODE_LOOKUP_ENABLED = true
 
 // TODO: habilitar quando o POST /uploads/images estiver publicado no backend
 export const IS_IMAGE_UPLOAD_ENABLED = false

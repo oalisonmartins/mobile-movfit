@@ -6,6 +6,7 @@ import { BackHeader, Screen } from "@/components/common/Layout"
 import { SearchField } from "@/components/common/SearchField"
 import { FoodList } from "@/components/screens/add-food/FoodList"
 import { MealSelector } from "@/components/screens/add-food/MealSelector"
+import { ScanButton } from "@/components/screens/add-food/ScanButton"
 import { ProductSheet } from "@/components/screens/diet/ProductSheet"
 import { spacing } from "@/constants/theme"
 import { ADD_FOOD_COPY } from "@/copies/screens/add-food"
@@ -19,6 +20,7 @@ export const AddFoodScreen = ({
   onClose,
   mealSelector,
   search,
+  onScan,
   isSearching,
   isSearchFetching,
   searchError,
@@ -75,6 +77,7 @@ export const AddFoodScreen = ({
         {...search}
         placeholder={ADD_FOOD_COPY.searchPlaceholder}
         accessibilityLabel={ADD_FOOD_COPY.searchLabel}
+        trailing={onScan ? <ScanButton onPress={onScan} /> : null}
       />
 
       {plannedFoods ? (

@@ -8,6 +8,10 @@ interface FoodsResponse {
   foods: Food[]
 }
 
+interface FoodResponse {
+  food: Food
+}
+
 export const foodService = {
   search: async (term: string) => {
     try {
@@ -22,6 +26,17 @@ export const foodService = {
       })
 
       return foods
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getByBarcode: async (barcode: string) => {
+    try {
+      const {
+        data: { food },
+      } = await protectedApi.get<FoodResponse>(`/foods/barcode/${barcode}`)
+
+      return food
     } catch (error) {
       throw toApiError(error)
     }

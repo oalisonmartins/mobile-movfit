@@ -5,6 +5,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import type { DietTab } from "@/components/screens/diet/DietTabs"
 import type { MealTimelineTone } from "@/components/screens/diet/MealTimeline/Meal"
+import { IS_BARCODE_LOOKUP_ENABLED } from "@/constants/features"
 import type { MealStatus } from "@/constants/meal-status"
 import { MEAL_TEMPLATES } from "@/constants/meals"
 import { DIET_COPY } from "@/copies/screens/diet"
@@ -255,6 +256,13 @@ const useDiet = () => {
     }),
     logFoodActions: {
       onLogFood: () => openAddFood(),
+      onScan: IS_BARCODE_LOOKUP_ENABLED
+        ? () =>
+            router.push({
+              pathname: "/diet/scanner",
+              params: { date: selectedDate },
+            })
+        : undefined,
     },
     days: recentDays.map(day => {
       const date = toApiDate(day)

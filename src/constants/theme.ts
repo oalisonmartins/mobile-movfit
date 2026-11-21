@@ -806,6 +806,16 @@ const addFood = (p: Palette) => ({
   brandAction: { background: p.brand, icon: "#ffffff" },
 })
 
+const scanner = () => ({
+  background: darkPalette.background,
+  overlay: darkPalette.scrim,
+  frame: darkPalette.success,
+  text: "#ffffff",
+  mutedText: "rgba(255,255,255,0.75)",
+  button: darkPalette.scrim,
+  buttonBorder: "rgba(255,255,255,0.4)",
+})
+
 const productSheet = (p: Palette) => ({
   tile: { background: p.successSoft, icon: p.success },
   portionBackground: p.background,
@@ -1010,6 +1020,7 @@ const buildColors = (p: Palette) => ({
   water: water(p),
   addFood: addFood(p),
   productSheet: productSheet(p),
+  scanner: scanner(),
   plan: plan(p),
   status: status(p),
   area: area(p),
