@@ -112,6 +112,7 @@ export const RootStack = () => {
           <Stack.Screen name="workout/session/[id]/share" />
           <Stack.Screen name="workout/history" />
           <Stack.Screen name="workout/day/[id]" />
+          <Stack.Screen name="progress/new-measurement" />
         </Stack.Protected>
       </Stack>
     </>

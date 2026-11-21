@@ -5,6 +5,7 @@ const PROGRESS_COPY = {
   ],
   tabsLabel: "Progresso",
   reminder: "Lembrete de pesagem",
+  newMeasurement: "Nova medição",
   weight: {
     lastSevenDays: "nos últimos 7 dias",
     noRecentChange: "sem variação nos últimos 7 dias",

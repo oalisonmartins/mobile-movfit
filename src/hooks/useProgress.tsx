@@ -107,6 +107,10 @@ const useProgress = () => {
       progress: dailyProgress.progress,
       onAvatarPress: () => router.push("/profile"),
       onReminder: () => setIsReminderOpen(true),
+      onNewMeasurement:
+        view === "measurements"
+          ? () => router.push("/progress/new-measurement")
+          : undefined,
     },
     isPending: evolution.isPending,
     errorMessage: evolution.isError ? evolution.error.message : null,

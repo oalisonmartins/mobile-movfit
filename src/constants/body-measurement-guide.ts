@@ -2,12 +2,6 @@ import type { BodyMeasurementSite } from "@/enums/body-measurement"
 
 export const MEASUREMENT_INTERVAL_DAYS = 14
 
-export const BODY_MEASUREMENT_GENERAL_TIPS = [
-  "Meça de manhã, antes de comer e de treinar.",
-  "Fita firme na pele, sem apertar, logo depois de soltar o ar.",
-  "Sempre no mesmo ponto do corpo e do mesmo lado.",
-] as const
-
 export const BODY_MEASUREMENT_SITE_TIPS: Record<BodyMeasurementSite, string> = {
   NECK: "Logo abaixo do pomo de Adão, com a fita reta.",
   CHEST: "Na linha dos mamilos, com os braços soltos ao lado do corpo.",
@@ -28,3 +22,13 @@ export const BODY_MEASUREMENT_SITE_TIPS: Record<BodyMeasurementSite, string> = {
   CALVES: "No ponto mais grosso da panturrilha, em pé.",
   LOWER_BACK: "Na altura da lombar, logo acima do quadril.",
 }
+
+export const DEFAULT_MEASUREMENT_FLOW_SITES: BodyMeasurementSite[] = [
+  "SHOULDERS",
+  "CHEST",
+  "BICEPS",
+  "WAIST",
+  "HIPS",
+  "QUADRICEPS",
+  "CALVES",
+]

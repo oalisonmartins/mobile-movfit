@@ -14,7 +14,6 @@ import { Screen } from "@/components/common/Layout"
 import { Text } from "@/components/common/Text"
 import { MeasurementComparison } from "@/components/screens/body-measurement/MeasurementComparison"
 import { MeasurementInsight } from "@/components/screens/body-measurement/MeasurementInsight"
-import { NewBodyMeasurementForm } from "@/components/screens/body-measurement/NewBodyMeasurementForm"
 import { PeriodPills } from "@/components/screens/progress/PeriodPills"
 import { MEASUREMENT_INTERVAL_DAYS } from "@/constants/body-measurement-guide"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
@@ -247,7 +246,7 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
           <HistoryHint.Root icon={Ruler}>
             <HistoryHint.Title>Acompanhe suas medidas</HistoryHint.Title>
             <HistoryHint.Description>
-              Registre suas medidas logo abaixo. Repita a cada 2 a 4 semanas
+              Toque em Nova medição para registrar. Repita a cada 2 a 4 semanas
               para ver o que mudou em cada músculo.
             </HistoryHint.Description>
             <HistoryHint.Count
@@ -260,8 +259,7 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
           <HistoryHint.Root icon={Ruler} tone="neutral">
             <HistoryHint.Title>Nenhuma medição neste período</HistoryHint.Title>
             <HistoryHint.Description>
-              Escolha um período maior acima ou registre novas medidas logo
-              abaixo.
+              Escolha um período maior acima ou toque em Nova medição.
             </HistoryHint.Description>
           </HistoryHint.Root>
         ) : !hasChart ? (
@@ -326,21 +324,11 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
         />
       </View>
 
-      <NewBodyMeasurementForm
-        sites={selected.length ? selected : available.slice(0, 4)}
-        olderBodyMeasurements={Object.fromEntries(
-          (latest.data?.measurements ?? []).map(measurement => [
-            measurement.site,
-            measurement.value,
-          ]),
-        )}
-        lastMeasuredAt={
-          latest.data
-            ? formatApiDate(latest.data.date, CHART_DATE_FORMAT)
-            : undefined
-        }
-        nextMeasurementHint={getNextMeasurementHint()}
-      />
+      {getNextMeasurementHint() ? (
+        <Text variant="caption" tone="muted" style={styles.hint}>
+          {getNextMeasurementHint()}
+        </Text>
+      ) : null}
     </Screen>
   )
 }
@@ -367,5 +355,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.extrabold,
+  },
+  hint: {
+    textAlign: "center",
   },
 })

@@ -1,7 +1,7 @@
-import { Bell } from "lucide-react-native"
+import { Bell, Plus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { IconButton } from "@/components/common/Button"
+import { Button, IconButton } from "@/components/common/Button"
 import { Topbar } from "@/components/common/Topbar"
 import { sizes, spacing } from "@/constants/theme"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
@@ -11,6 +11,7 @@ type Props = {
   progress: number
   onAvatarPress: () => void
   onReminder: () => void
+  onNewMeasurement?: () => void
 }
 
 export const ProgressHeader = ({
@@ -18,6 +19,7 @@ export const ProgressHeader = ({
   progress,
   onAvatarPress,
   onReminder,
+  onNewMeasurement,
 }: Props) => {
   const {
     theme: { colors },
@@ -31,14 +33,23 @@ export const ProgressHeader = ({
         onPress={onAvatarPress}
       />
       <View style={styles.spacer} />
-      <IconButton
-        icon={Bell}
-        tone="ghost"
-        iconSize={sizes.icon.lg}
-        iconColor={colors.text.secondary}
-        accessibilityLabel={PROGRESS_COPY.reminder}
-        onPress={onReminder}
-      />
+      {onNewMeasurement ? (
+        <Button
+          label={PROGRESS_COPY.newMeasurement}
+          icon={Plus}
+          size="sm"
+          onPress={onNewMeasurement}
+        />
+      ) : (
+        <IconButton
+          icon={Bell}
+          tone="ghost"
+          iconSize={sizes.icon.lg}
+          iconColor={colors.text.secondary}
+          accessibilityLabel={PROGRESS_COPY.reminder}
+          onPress={onReminder}
+        />
+      )}
     </View>
   )
 }
