@@ -5,6 +5,11 @@ export const keys = {
     profile: (userId: string) =>
       [...keys.users.all(), userId, "profile"] as const,
   },
+  dashboard: {
+    all: () => ["dashboard"] as const,
+    weeklySummary: (weekStart: string) =>
+      [...keys.dashboard.all(), "weekly-summary", weekStart] as const,
+  },
   hydrations: {
     all: () => ["hydrations"] as const,
     logs: (from: string, to: string) =>

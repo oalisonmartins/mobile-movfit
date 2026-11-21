@@ -5,6 +5,7 @@ import { toast } from "sonner-native"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { TODAY_COPY } from "@/copies/screens/today"
+import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
@@ -17,6 +18,7 @@ import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { useWeekSummaryData } from "@/hooks/useWeeklySummary"
 import {
   type FirstDayItem,
   useFirstDayChecklistStore,
@@ -85,6 +87,7 @@ const useToday = () => {
   const createHydrationEntry = useCreateHydrationEntry()
   const createNutritionEntries = useCreateNutritionEntries()
   const [isLoggingMeal, setIsLoggingMeal] = useState(false)
+  const { summary: weekSummary } = useWeekSummaryData(0)
   const completedFirstDayItems = useFirstDayChecklistStore(
     state => state.completedItemsByUser[me.id] ?? NO_COMPLETED_ITEMS,
   )
@@ -442,6 +445,17 @@ const useToday = () => {
     nextAction: describeNextAction(),
     agenda,
     firstDayChecklist,
+    weekSummaryLink: weekSummary
+      ? {
+          title: WEEKLY_SUMMARY_COPY.todayLink.title,
+          description: WEEKLY_SUMMARY_COPY.todayLink.describe(
+            weekSummary.workout.done,
+            weekSummary.workout.planned,
+            weekSummary.diet.daysOnTarget,
+          ),
+          onPress: () => router.push("/weekly-summary"),
+        }
+      : null,
     onEatPress: () => router.navigate("/diet"),
     onDrinkPress: () => router.push("/hydration"),
     onTrainPress: () => router.navigate("/workout"),

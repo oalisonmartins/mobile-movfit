@@ -7,6 +7,7 @@ import { FirstDayChecklist } from "@/components/screens/dashboard/FirstDayCheckl
 import { NextActionCard } from "@/components/screens/dashboard/NextActionCard"
 import { TodayAgenda } from "@/components/screens/dashboard/TodayAgenda"
 import { TodayHeader } from "@/components/screens/dashboard/TodayHeader"
+import { WeekSummaryLink } from "@/components/screens/dashboard/WeekSummaryLink"
 import { spacing } from "@/constants/theme"
 import type { TodayState } from "@/hooks/useToday"
 
@@ -22,6 +23,7 @@ export const TodayScreen = ({
   nextAction,
   agenda,
   firstDayChecklist,
+  weekSummaryLink,
   onEatPress,
   onDrinkPress,
   onTrainPress,
@@ -56,6 +58,9 @@ export const TodayScreen = ({
               <>
                 <NextActionCard nextAction={nextAction} />
                 <TodayAgenda agenda={agenda} />
+                {weekSummaryLink ? (
+                  <WeekSummaryLink {...weekSummaryLink} />
+                ) : null}
               </>
             )}
           </>
