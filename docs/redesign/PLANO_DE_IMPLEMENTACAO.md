@@ -842,3 +842,7 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 3 · Halo | Círculo de E5 com cor sólida (`brandSoft`) em vez do degradê radial | Mesmo componente atende E5 e E7; diferença mínima no escuro |
 | Bloco 3 · Link inválido | E7 também aparece quando o backend recusa o token (`INVALID_JWT`, `REVOKED_JWT`), não só sem token | O texto fala em link "já usado", então precisa cobrir o token revogado |
 | Bloco 3 · Banner | `CredentialErrorBanner` só aparece para `INVALID_EMAIL_OR_PASSWORD`; demais erros seguem em aviso | Mensagem genérica vale só para credencial errada |
+| Bloco 4 · Config | `app.config.ts` só aplica o plugin do Google quando `GOOGLE_IOS_URL_SCHEME` está definida | Sem opções, o plugin cai na variante com Firebase e quebra o prebuild; o client ID ainda não existe |
+| Bloco 4 · Web | Botões sociais escondidos na web | Os SDKs nativos de Apple e Google não rodam no `react-native-web` |
+| Bloco 4 · Flag | `IS_SOCIAL_AUTH_ENABLED` segue `false` | Precisa do backend com `POST /auth/social` publicado e dos client IDs no `.env` |
+| Bloco 4 · Erros | Erros do SDK (sem token, Play Services) viram aviso genérico; erros da API mostram a mensagem do backend | Mensagem do SDK é técnica e em inglês |
