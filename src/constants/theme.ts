@@ -1064,7 +1064,7 @@ const plan = (p: Palette) => ({
 
 const status = (p: Palette) => ({
   error: { iconBackground: p.dangerSoft, icon: p.danger },
-  notFound: { code: p.brandText },
+  notFound: { brand: p.line2, halo: p.card, icon: p.muted2 },
   activityIndicator: p.brandBar,
 })
 
