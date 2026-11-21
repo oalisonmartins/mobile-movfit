@@ -851,3 +851,9 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 5 · Criando | Itens de O7 avançam por tempo (calorias e semana) e "Meta de água" fica calculando até a resposta; mostram "pronto" em vez dos números | As metas só existem depois do `POST /onboarding`; a semana de treino vem do rascunho |
 | Bloco 5 · Resumo | Título sem o primeiro nome e sem o halo do topo | `/users/me` só responde depois de concluir, e buscar antes trocaria a rota pelo Hoje |
 | Bloco 5 · `OptionCard` | Novo layout `row` (nível de atividade) e parte `Texts` | Evita um segundo componente de opção |
+| Bloco 6 · Serviços | Leituras de nutrição, água e peso foram para `nutrition-service`, `hydration-service` e `weight-service`; o `dashboard-service` só tem `getWeeklySummary` | O dashboard não tinha chamada própria; cada serviço fica com a sua área |
+| Bloco 6 · Agora | Próxima ação por regra: refeição do plano nas próximas 2 h (ou atrasada até 1 h 30), depois treino pendente, depois refeição mais tarde, depois água, senão "Tudo em dia" | O canvas mostra só o caso da refeição |
+| Bloco 6 · Treinar | O status do treino de hoje vem do histórico local de sessões | O app ainda não envia sessões ao backend (o endpoint já existe na `dev` do backend) |
+| Bloco 6 · Primeiro dia | Lista guardada por usuário no aparelho; café e água marcam sozinhos quando há registro no dia; o treino marca ao abrir o dia | `/users/me` não informa a data de criação da conta |
+| Bloco 6 · Resumo | "Na meta" da dieta = calorias entre 90% e 110% da meta; água em dia = média ≥ 90% da meta; barras do peso sem conceito de "cheia"; compartilhar usa o `Share` do sistema com texto | O canvas não define as regras nem o conteúdo compartilhado |
+| Bloco 6 · Resumo | Treinos da semana vêm do histórico local | Mesmo motivo do "Treinar" |
