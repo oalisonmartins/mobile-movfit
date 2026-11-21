@@ -3,7 +3,6 @@ import { useState } from "react"
 import { toast } from "sonner-native"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
 import { QUICK_ACTIONS_COPY } from "@/copies/screens/quick-actions"
-import { WEEK_DAYS } from "@/enums/workout"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
@@ -15,13 +14,7 @@ import { formatVolume } from "@/utils/units/format-volume"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
 import { findNextWorkoutDay } from "@/utils/workouts/find-next-workout-day"
 import { findWeekSplitDay } from "@/utils/workouts/find-week-split-day"
-import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
-
-const getYesterdayWeekDay = () => {
-  const todayPosition = WEEK_DAYS.indexOf(getTodayWeekDay())
-
-  return WEEK_DAYS[(todayPosition - 1 + WEEK_DAYS.length) % WEEK_DAYS.length]
-}
+import { getYesterdayWeekDay } from "@/utils/workouts/get-yesterday-week-day"
 
 const useQuickActions = () => {
   const [isOpen, setIsOpen] = useState(false)
