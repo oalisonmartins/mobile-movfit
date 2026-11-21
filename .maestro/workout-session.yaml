@@ -5,7 +5,7 @@ tags:
 ---
 - runFlow:
     when:
-      notVisible: "Ver exercícios"
+      notVisible: "Exercícios do treino"
     commands:
       - tapOn: "Treino"
 - runFlow:
@@ -15,39 +15,61 @@ tags:
       - tapOn: "Continuar treino"
 - runFlow:
     when:
-      notVisible: "Ver exercícios"
+      notVisible: "Exercícios do treino"
     commands:
       - tapOn: "Segunda-feira.*"
       - tapOn: "Iniciar este treino|Começar treino"
 - extendedWaitUntil:
-    visible: "Ver exercícios"
+    visible: "Exercícios do treino"
     timeout: 20000
-- scrollUntilVisible:
-    element: "Ver orientações de .*"
-    direction: UP
+- assertVisible: "Exercício 1 de .*"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-session
-- scrollUntilVisible:
-    element: "Meta de hoje.*"
+- tapOn: "Meta de hoje.*"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-progression
+
+- tapOn: "Concluir série 1"
+- extendedWaitUntil:
+    visible: "Descanso.*"
+    timeout: 5000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-rest
+- tapOn: "Adicionar 15 segundos"
+- tapOn: "Pular descanso"
+
+- tapOn: "Adicionar RIR ou nota na série .*"
+- extendedWaitUntil:
+    visible: "Nota da série"
+    timeout: 5000
+- tapOn: "RIR 2"
+- tapOn: "\\+ Com pausa"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-set-details
+- tapOn: "Salvar"
+- assertVisible: "Editar RIR e nota da série .*"
 
 - scrollUntilVisible:
     element: "Adicionar série"
 - tapOn: "Adicionar série"
 - tapOn: "Série .*, tipo Válida. Alterar tipo"
 - assertVisible: "Preparação"
-- assertVisible: "Séries válidas"
+- assertVisible: "Trabalho"
 - tapOn: "Aquecimento.*"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-type-changed
+- swipe:
+    from:
+      id: "Reordenar série 1"
+    direction: DOWN
+    duration: 900
+- takeScreenshot: ${SHOTS}/${SUFFIX}-set-dragged
 
-- tapOn: "Ver exercícios"
-- assertVisible: "Exercícios do treino"
+- tapOn: "Exercícios do treino"
+- assertVisible: ".* · .* exercícios"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-exercise-list
 - tapOn: "Concluir treino"
-- runFlow:
-    when:
-      visible: "Concluir o treino agora?"
-    commands:
-      - tapOn: "Concluir treino"
+- extendedWaitUntil:
+    visible: "Concluir o treino agora?"
+    timeout: 5000
+- assertVisible: "falta.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-finish-pending
+- tapOn: "Concluir treino"
 - extendedWaitUntil:
     visible: "Resumo do treino"
     timeout: 15000
