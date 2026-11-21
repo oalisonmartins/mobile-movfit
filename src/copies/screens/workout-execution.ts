@@ -81,6 +81,13 @@ const WORKOUT_EXECUTION_COPY = {
     save: "Salvar",
     remove: "Remover série",
   },
+  setType: {
+    title: "Tipo da série",
+    describeTitle: (label: string) => `Tipo da série ${label}`,
+    describeDescription: (exercise: string) =>
+      `${exercise} · série adicionada hoje`,
+    plannedNote: "Séries que vieram do plano mantêm o tipo definido nele.",
+  },
   footer: {
     previous: "Exercício anterior",
     next: "Próximo exercício",

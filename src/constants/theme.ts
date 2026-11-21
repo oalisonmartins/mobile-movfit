@@ -728,6 +728,14 @@ const workout = (p: Palette) => ({
       addBorder: p.line,
       addText: p.brandText,
     },
+    setType: {
+      groupBackground: p.background,
+      divider: p.track,
+      radioBorder: p.line2,
+      radioSelectedBorder: p.brand,
+      radioDot: p.brandBar,
+      action: p.brandText,
+    },
     details: {
       optionBorder: p.line,
       optionText: p.ink2,

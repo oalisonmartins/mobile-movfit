@@ -1,10 +1,16 @@
+import { StyleSheet } from "react-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { SetTypePicker } from "@/components/common/SetTypePicker"
+import { Text } from "@/components/common/Text"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
+import { spacing } from "@/constants/theme"
+import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { SetTypeOption } from "@/types/set-type"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
+
+const { setType: COPY } = WORKOUT_EXECUTION_COPY
 
 export const SetTypeSheet = () => {
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
@@ -40,8 +46,8 @@ export const SetTypeSheet = () => {
     <BottomSheet
       visible={!!workoutSet}
       onClose={closeSetEditor}
-      title={label ? `Tipo da série ${label}` : "Tipo da série"}
-      description={exercise.name}
+      title={label ? COPY.describeTitle(label) : COPY.title}
+      description={COPY.describeDescription(exercise.name)}
     >
       <SetTypePicker
         isVisible={isVisible}
@@ -49,6 +55,15 @@ export const SetTypeSheet = () => {
         onSelect={selectType}
         onRemoveCustom={resetRemovedType}
       />
+      <Text variant="caption" tone="muted" style={styles.note}>
+        {COPY.plannedNote}
+      </Text>
     </BottomSheet>
   )
 }
+
+const styles = StyleSheet.create({
+  note: {
+    paddingHorizontal: spacing[1.5],
+  },
+})

@@ -5,7 +5,7 @@ import { fonts } from "@/constants/theme"
 import { getSetTypeBackground } from "@/utils/workouts/sessions/get-set-type-background"
 import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
 
-const DIMENSIONS = { sm: 26, md: 28 } as const
+const DIMENSIONS = { sm: 26, md: 28, lg: 32 } as const
 const BADGE_RADIUS = 9
 
 type Props = {

@@ -10,6 +10,7 @@ import type {
   WeekDay,
   WorkoutPlanMode,
 } from "@/enums/workout"
+import type { SetTypeCategory } from "@/types/set-type"
 
 export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = {
   MALE: "Masculino",
@@ -147,6 +148,12 @@ export const SET_TYPE_DESCRIPTIONS: Record<SetType, string> = {
   NORMAL: "Série de trabalho que conta para a evolução",
   DROP_SET: "Reduz a carga logo após a série, sem descanso",
   FAILURE: "Repetições até não conseguir mais",
+}
+
+export const SET_TYPE_CATEGORY_LABELS: Record<SetTypeCategory, string> = {
+  preparation: "Preparação",
+  working: "Trabalho",
+  technique: "Técnica",
 }
 
 export const LANGUAGE_OPTIONS = [

@@ -6,7 +6,9 @@ import { toast } from "sonner-native"
 import { Button } from "@/components/common/Button"
 import { Input } from "@/components/common/Input"
 import { Text } from "@/components/common/Text"
+import { SET_TYPE_CATEGORY_LABELS } from "@/constants/labels"
 import { CUSTOM_SET_TYPE_LABEL_MAX_LENGTH } from "@/constants/set-types"
+import { fonts, spacing } from "@/constants/theme"
 import { useCreateWorkoutSetType } from "@/hooks/mutations/workout/use-create-workout-set-type"
 import { useDeleteWorkoutSetType } from "@/hooks/mutations/workout/use-delete-workout-set-type"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
@@ -14,7 +16,8 @@ import type { SetTypeCategory, SetTypeOption } from "@/types/set-type"
 import { SetTypeOptionRow } from "./OptionRow"
 
 const CUSTOM_LABEL_MIN_LENGTH = 2
-const CREATE_ICON_WIDTH = 28
+const CREATE_ICON_WIDTH = 32
+const GROUP_RADIUS = 18
 
 const CATEGORY_ORDER: SetTypeCategory[] = [
   "preparation",
@@ -36,7 +39,7 @@ export const SetTypePicker = ({
   onRemoveCustom,
 }: Props) => {
   const {
-    theme: { colors, radii, sizes, spacing },
+    theme: { colors, motion, sizes },
   } = useUnistyles()
   const setTypeOptions = useSetTypeOptions()
   const createWorkoutSetType = useCreateWorkoutSetType()
@@ -93,23 +96,44 @@ export const SetTypePicker = ({
         accessibilityLabel="Tipos de série"
         style={{ gap: spacing[3] }}
       >
-        {CATEGORY_ORDER.map(category => (
-          <View key={category} style={{ gap: spacing[1] }}>
-            {setTypeOptions
-              .filter(option => option.category === category)
-              .map(option => (
-                <SetTypeOptionRow
-                  key={option.id}
-                  option={option}
-                  isSelected={selectedId === option.id}
-                  onSelect={() => onSelect(option.id)}
-                  onRemove={
-                    option.isCustom ? () => removeCustomType(option) : undefined
-                  }
-                />
-              ))}
-          </View>
-        ))}
+        {CATEGORY_ORDER.map(category => {
+          const options = setTypeOptions.filter(
+            option => option.category === category,
+          )
+
+          if (options.length === 0) return null
+
+          return (
+            <View key={category} style={{ gap: spacing[1] }}>
+              <Text variant="caption" tone="muted" style={styles.groupTitle}>
+                {SET_TYPE_CATEGORY_LABELS[category]}
+              </Text>
+              <View
+                style={[
+                  styles.group,
+                  {
+                    backgroundColor: colors.workout.run.setType.groupBackground,
+                  },
+                ]}
+              >
+                {options.map((option, optionIndex) => (
+                  <SetTypeOptionRow
+                    key={option.id}
+                    option={option}
+                    isSelected={selectedId === option.id}
+                    isFirst={optionIndex === 0}
+                    onSelect={() => onSelect(option.id)}
+                    onRemove={
+                      option.isCustom
+                        ? () => removeCustomType(option)
+                        : undefined
+                    }
+                  />
+                ))}
+              </View>
+            </View>
+          )
+        })}
       </View>
 
       {isCreating ? (
@@ -147,23 +171,20 @@ export const SetTypePicker = ({
             styles.createButton,
             {
               gap: spacing[3],
-              minHeight: sizes.minTouch,
-              paddingHorizontal: spacing[3],
-              borderRadius: radii.control,
-              backgroundColor: pressed
-                ? colors.panel.link.pressed
-                : "transparent",
+              minHeight: sizes.button.default,
+              paddingHorizontal: spacing[1.5],
+              opacity: pressed ? motion.pressedOpacity : 1,
             },
           ]}
         >
           <View style={styles.createIcon}>
             <Plus
               size={sizes.icon.sm}
-              color={colors.addButton.text}
+              color={colors.workout.run.setType.action}
               strokeWidth={2.4}
             />
           </View>
-          <Text variant="label" color={colors.addButton.text}>
+          <Text variant="bodyStrong" color={colors.workout.run.setType.action}>
             Criar tipo personalizado
           </Text>
         </Pressable>
@@ -173,6 +194,15 @@ export const SetTypePicker = ({
 }
 
 const styles = StyleSheet.create({
+  groupTitle: {
+    paddingHorizontal: spacing[1],
+    fontFamily: fonts.bold,
+  },
+  group: {
+    borderRadius: GROUP_RADIUS,
+    paddingVertical: spacing[0.5],
+    paddingHorizontal: spacing[1.5],
+  },
   createRow: {
     flexDirection: "row",
     alignItems: "flex-start",
