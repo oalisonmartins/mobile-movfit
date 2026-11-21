@@ -1,35 +1,62 @@
 import { useUnistyles } from "react-native-unistyles"
 import { Toaster } from "sonner-native"
+import { ToastIcon } from "./ToastIcon"
+
+const TOAST_MIN_HEIGHT = 56
 
 export const ThemedToaster = () => {
   const {
-    theme: { colors, scheme, motion, radii, fonts, typography },
+    theme: {
+      colors,
+      scheme,
+      motion,
+      radii,
+      fonts,
+      typography,
+      shadows,
+      spacing,
+    },
   } = useUnistyles()
-  const t = colors.toast
+  const toastColors = colors.toast
+
   return (
     <Toaster
       theme={scheme}
       position="top-center"
       duration={motion.toast}
+      visibleToasts={1}
       maxFontSizeMultiplier={1.4}
+      icons={{
+        success: <ToastIcon kind="success" />,
+        error: <ToastIcon kind="error" />,
+        info: <ToastIcon kind="info" />,
+        warning: <ToastIcon kind="warning" />,
+      }}
       toastOptions={{
         style: {
-          backgroundColor: t.background,
-          borderColor: t.border,
-          borderWidth: 1,
-          borderRadius: radii.card,
+          minHeight: TOAST_MIN_HEIGHT,
+          paddingVertical: spacing[2],
+          paddingLeft: spacing[3],
+          paddingRight: spacing[2],
+          backgroundColor: toastColors.background,
+          borderWidth: 0,
+          borderRadius: radii.tile,
+          ...shadows.cardHover,
         },
         titleStyle: {
-          ...typography.bodyStrong,
-          color: t.text,
-          fontFamily: fonts.bold,
+          ...typography.body,
+          color: toastColors.text,
+          fontFamily: fonts.semibold,
         },
         descriptionStyle: { ...typography.caption, color: colors.text.muted },
         actionButtonStyle: {
-          backgroundColor: t.action.background,
+          backgroundColor: toastColors.action.background,
           borderRadius: radii.full,
         },
-        actionButtonTextStyle: { ...typography.label, color: t.action.text },
+        actionButtonTextStyle: {
+          ...typography.label,
+          color: toastColors.action.text,
+        },
       }}
     />
   )

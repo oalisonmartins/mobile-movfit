@@ -448,12 +448,13 @@ const sheet = (p: Palette) => ({
 })
 
 const toast = (p: Palette) => ({
-  background: p.card,
+  background: p === darkPalette ? p.track : p.card,
   border: p.line,
   text: p.ink,
-  success: { iconBackground: p.successSoft, icon: p.success },
+  success: { iconBackground: p.brandSoft, icon: p.brandText },
   error: { iconBackground: p.dangerSoft, icon: p.danger },
-  info: { iconBackground: p.infoSoft, icon: p.info },
+  info: { iconBackground: p.infoSoft, icon: p.infoInk },
+  warning: { iconBackground: p.warningSoft, icon: p.warning },
   action: { background: p.brandSoft, text: p.brandText },
 })
 
@@ -1063,7 +1064,7 @@ export const motion = {
   ring: 400,
   chart: 700,
   shimmer: 1600,
-  toast: 2400,
+  toast: 4000,
   easeOut: [0.2, 0.8, 0.2, 1] as const,
   pressedScale: 0.98,
   // Retorno ao toque dos controles que não trocam de cor ao ser pressionados
