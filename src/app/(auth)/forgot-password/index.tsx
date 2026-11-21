@@ -2,27 +2,9 @@ import useForgotPassword from "@/hooks/useForgotPassword"
 import { ForgotPasswordScreen } from "@/screens/forgot-password"
 
 const ForgotPasswordContainer = () => {
-  const {
-    sentEmail,
-    control,
-    isSubmitting,
-    handleSubmit,
-    sendLink,
-    resendLink,
-    backToSignin,
-  } = useForgotPassword()
+  const forgotPassword = useForgotPassword()
 
-  return (
-    <ForgotPasswordScreen
-      sentEmail={sentEmail}
-      control={control}
-      isSubmitting={isSubmitting}
-      handleSubmit={handleSubmit}
-      sendLink={sendLink}
-      resendLink={resendLink}
-      backToSignin={backToSignin}
-    />
-  )
+  return <ForgotPasswordScreen {...forgotPassword} />
 }
 
 export default ForgotPasswordContainer

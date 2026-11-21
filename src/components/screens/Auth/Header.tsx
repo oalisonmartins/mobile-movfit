@@ -1,52 +1,66 @@
-import { useNavigation } from "expo-router"
-import { Pressable, StyleSheet, View } from "react-native"
+import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Icon } from "@/components/common/Icon"
+import type { IconName } from "@/components/common/Icon/icons"
 import { Text } from "@/components/common/Text"
-import { sizes, spacing } from "@/constants/theme"
+import { radii, sizes, spacing } from "@/constants/theme"
+import { Navigation } from "./Navigation"
+
+const ICON_TILE_SIZE = 56
+const ICON_SIZE = 26
 
 type Props = {
   title: string
   subtitle: string
+  icon?: IconName
   backLabel?: string
+  closeLabel?: string
+  onClose?: () => void
 }
 
-export const Header = ({ title, subtitle, backLabel = "Voltar" }: Props) => {
+export const Header = ({
+  title,
+  subtitle,
+  icon,
+  backLabel,
+  closeLabel,
+  onClose,
+}: Props) => {
   const {
-    theme: { colors, motion },
+    theme: { colors },
   } = useUnistyles()
-  const navigation = useNavigation()
-  const canGoBack = navigation.canGoBack()
+  const iconColors = colors.auth.headerIcon
 
   return (
     <View style={styles.container}>
-      <View style={styles.navigation}>
-        {canGoBack ? (
-          <Pressable
-            onPress={() => navigation.goBack()}
-            accessibilityRole="button"
-            accessibilityLabel={backLabel}
-            style={({ pressed }) => [
-              styles.backButton,
-              { opacity: pressed ? motion.pressedOpacity : 1 },
+      <Navigation
+        backLabel={backLabel}
+        closeLabel={closeLabel}
+        onClose={onClose}
+      />
+
+      <View style={styles.content}>
+        {icon ? (
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={[
+              styles.iconTile,
+              { backgroundColor: iconColors.background },
             ]}
           >
-            <Icon
-              name="chevronLeft"
-              size={sizes.icon.xl}
-              color={colors.text.primary}
-            />
-          </Pressable>
+            <Icon name={icon} size={ICON_SIZE} color={iconColors.icon} />
+          </View>
         ) : null}
-      </View>
 
-      <View style={styles.texts}>
-        <Text variant="pageTitle" accessibilityRole="header">
-          {title}
-        </Text>
-        <Text variant="bodyLg" tone="secondary">
-          {subtitle}
-        </Text>
+        <View style={styles.texts}>
+          <Text variant="pageTitle" accessibilityRole="header">
+            {title}
+          </Text>
+          <Text variant="bodyLg" tone="secondary">
+            {subtitle}
+          </Text>
+        </View>
       </View>
     </View>
   )
@@ -56,19 +70,18 @@ const styles = StyleSheet.create({
   container: {
     gap: spacing[1],
   },
-  navigation: {
-    minHeight: sizes.minTouch,
-    paddingHorizontal: spacing[2],
-    flexDirection: "row",
+  content: {
+    gap: spacing[5],
+    paddingHorizontal: sizes.screen.paddingX + spacing[1],
   },
-  backButton: {
-    width: sizes.minTouch,
-    height: sizes.minTouch,
+  iconTile: {
+    width: ICON_TILE_SIZE,
+    height: ICON_TILE_SIZE,
+    borderRadius: radii.tile,
     alignItems: "center",
     justifyContent: "center",
   },
   texts: {
     gap: spacing[1.5],
-    paddingHorizontal: sizes.screen.paddingX + spacing[1],
   },
 })

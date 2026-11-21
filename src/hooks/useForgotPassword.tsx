@@ -3,6 +3,7 @@ import { router } from "expo-router"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner-native"
+import { FORGOT_PASSWORD_COPY } from "@/copies/screens/forgot-password"
 import { ForgotPasswordSchema, forgotPasswordSchema } from "@/schemas/auth"
 import { authService } from "@/services/auth-service"
 
@@ -33,7 +34,7 @@ const useForgotPassword = () => {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Algo deu errado. Tente novamente.",
+          : FORGOT_PASSWORD_COPY.genericError,
       )
       return false
     }
@@ -43,9 +44,13 @@ const useForgotPassword = () => {
     const isSent = await sendLink(data)
 
     if (isSent) {
-      toast.success("Enviamos o link novamente")
+      toast.success(FORGOT_PASSWORD_COPY.resendSuccess)
     }
   })
+
+  const correctEmail = () => {
+    setSentEmail(null)
+  }
 
   const backToSignin = () => {
     if (router.canGoBack()) {
@@ -61,6 +66,7 @@ const useForgotPassword = () => {
     handleSubmit,
     sendLink,
     resendLink,
+    correctEmail,
     backToSignin,
   }
 }

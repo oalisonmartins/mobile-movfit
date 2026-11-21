@@ -1,7 +1,9 @@
 import { Control, UseFormHandleSubmit } from "react-hook-form"
+import { StyleSheet } from "react-native"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
 import { Auth } from "@/components/screens/Auth"
+import { FORGOT_PASSWORD_COPY } from "@/copies/screens/forgot-password"
 import { ForgotPasswordSchema } from "@/schemas/auth"
 
 interface ForgotPasswordScreenProps {
@@ -11,6 +13,7 @@ interface ForgotPasswordScreenProps {
   handleSubmit: UseFormHandleSubmit<ForgotPasswordSchema>
   sendLink: (data: ForgotPasswordSchema) => Promise<boolean>
   resendLink: () => Promise<void>
+  correctEmail: () => void
   backToSignin: () => void
 }
 
@@ -21,39 +24,51 @@ export const ForgotPasswordScreen = ({
   handleSubmit,
   sendLink,
   resendLink,
+  correctEmail,
   backToSignin,
 }: ForgotPasswordScreenProps) => {
   if (sentEmail) {
     return (
       <Auth.Root>
-        <Auth.Header
-          title="Confira seu e-mail"
-          subtitle={`Se houver uma conta com ${sentEmail}, você vai receber um link para criar uma nova senha.`}
-        />
+        <Auth.Navigation />
 
-        <Auth.Panel>
-          <Auth.Form>
-            <Button
-              label="Voltar para o login"
-              size="lg"
-              fullWidth
-              onPress={backToSignin}
-            />
+        <Auth.ResultMessage.Root>
+          <Auth.ResultMessage.Halo icon="mail" />
+          <Auth.ResultMessage.Texts
+            title={FORGOT_PASSWORD_COPY.sentTitle}
+            message={FORGOT_PASSWORD_COPY.sentMessage}
+          />
+          <Auth.SentEmailCard
+            email={sentEmail}
+            correctLabel={FORGOT_PASSWORD_COPY.correctEmail}
+            correctAccessibilityLabel={
+              FORGOT_PASSWORD_COPY.correctEmailAccessibilityLabel
+            }
+            onCorrect={correctEmail}
+          />
+        </Auth.ResultMessage.Root>
 
-            <Button
-              label="Reenviar link"
-              variant="ghost"
-              size="lg"
-              fullWidth
-              onPress={resendLink}
-              loading={isSubmitting}
-            />
-          </Auth.Form>
+        <Auth.Footer>
+          <Button
+            label={FORGOT_PASSWORD_COPY.backToSignin}
+            size="lg"
+            fullWidth
+            onPress={backToSignin}
+          />
 
-          <Text variant="caption" tone="muted" style={{ textAlign: "center" }}>
-            Não chegou? Olhe também a caixa de spam.
+          <Button
+            label={FORGOT_PASSWORD_COPY.resend}
+            variant="quiet"
+            size="lg"
+            fullWidth
+            onPress={resendLink}
+            loading={isSubmitting}
+          />
+
+          <Text variant="caption" tone="muted" style={styles.spamHint}>
+            {FORGOT_PASSWORD_COPY.spamHint}
           </Text>
-        </Auth.Panel>
+        </Auth.Footer>
       </Auth.Root>
     )
   }
@@ -61,8 +76,9 @@ export const ForgotPasswordScreen = ({
   return (
     <Auth.Root>
       <Auth.Header
-        title="Esqueceu a senha?"
-        subtitle="Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha."
+        icon="key"
+        title={FORGOT_PASSWORD_COPY.title}
+        subtitle={FORGOT_PASSWORD_COPY.subtitle}
       />
 
       <Auth.Panel>
@@ -70,7 +86,7 @@ export const ForgotPasswordScreen = ({
           <Auth.ForgotPasswordFields control={control} />
 
           <Button
-            label="Enviar link"
+            label={FORGOT_PASSWORD_COPY.submit}
             size="lg"
             fullWidth
             loading={isSubmitting}
@@ -79,11 +95,17 @@ export const ForgotPasswordScreen = ({
         </Auth.Form>
 
         <Auth.SwitchLink
-          label="Lembrou a senha?"
-          action="Entrar"
+          label={FORGOT_PASSWORD_COPY.switchLabel}
+          action={FORGOT_PASSWORD_COPY.switchAction}
           href="/(auth)/signin"
         />
       </Auth.Panel>
     </Auth.Root>
   )
 }
+
+const styles = StyleSheet.create({
+  spamHint: {
+    textAlign: "center",
+  },
+})

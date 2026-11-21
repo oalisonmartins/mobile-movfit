@@ -558,6 +558,12 @@ const auth = (p: Palette) => ({
     pending: p.muted2,
     pendingIcon: p.placeholder,
   },
+  headerIcon: { background: p.brandSoft, icon: p.brandText },
+  result: {
+    brand: { background: p.brandSoft, icon: p.brandInk },
+    warning: { background: p.warningSoft, icon: p.warning },
+  },
+  sentEmail: { background: p.card, icon: p.muted2 },
 })
 
 const onboarding = (p: Palette) => ({
