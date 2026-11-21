@@ -9,6 +9,7 @@ import Animated, {
 import { useUnistyles } from "react-native-unistyles"
 import { Delta } from "@/components/common/Delta"
 import { Text } from "@/components/common/Text"
+import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatDaysAgo } from "@/utils/dates/format-days-ago"
@@ -19,6 +20,8 @@ import { formatWorkingSetsSummary } from "@/utils/workouts/sessions/format-worki
 import { useWorkoutSession } from "./context"
 import { Steps } from "./Steps"
 import { styles } from "./styles"
+
+const { target: COPY } = WORKOUT_EXECUTION_COPY
 
 const ROTATE_TRANSITION = {
   transitionProperty: "transform",
@@ -31,7 +34,7 @@ const getTopWeight = (sets: ExercisePerformance["sets"]) =>
 const getTopReps = (sets: ExercisePerformance["sets"]) =>
   Math.max(0, ...sets.map(workoutSet => workoutSet.reps ?? 0))
 
-export const Progression = () => {
+export const TodayTargetCard = () => {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -87,10 +90,8 @@ export const Progression = () => {
     <Animated.View
       layout={LinearTransition.duration(reduceMotion ? 0 : 220)}
       style={{
-        borderRadius: radii.field,
-        borderWidth: 1,
-        borderColor: colors.surface.border,
-        backgroundColor: colors.panel.background,
+        borderRadius: radii.tile,
+        backgroundColor: colors.surface.card,
         overflow: "hidden",
       }}
     >
@@ -98,23 +99,21 @@ export const Progression = () => {
         onPress={() => setIsExpanded(currentValue => !currentValue)}
         accessibilityRole="button"
         accessibilityState={{ expanded: isExpanded }}
-        accessibilityLabel={`Meta de hoje: ${headline}${
+        accessibilityLabel={COPY.describeLabel(
+          headline,
           weightDifference
-            ? `, ${weightDifference > 0 ? "mais" : "menos"} ${Math.abs(weightDifference)} ${units.weight}`
-            : ""
-        }`}
-        accessibilityHint={
-          isExpanded
-            ? "Toque para recolher"
-            : "Toque para ver o motivo e as últimas sessões"
-        }
+            ? COPY.describeDifference(weightDifference, units.weight)
+            : null,
+        )}
+        accessibilityHint={isExpanded ? COPY.collapseHint : COPY.expandHint}
         style={({ pressed }) => [
           styles.summary,
           {
             gap: spacing[3],
             minHeight: sizes.minTouch + spacing[2],
-            paddingHorizontal: spacing[3.5],
-            paddingVertical: spacing[2],
+            paddingLeft: spacing[3.5],
+            paddingRight: spacing[2.5],
+            paddingVertical: spacing[2.5],
             backgroundColor: pressed
               ? colors.panel.link.pressed
               : "transparent",
@@ -129,7 +128,7 @@ export const Progression = () => {
 
         <View style={[styles.flex, { gap: spacing[0.5] }]}>
           <Text variant="caption" tone="muted">
-            Meta de hoje
+            {COPY.title}
           </Text>
           <View style={[styles.headline, { gap: spacing[2] }]}>
             <Text
@@ -202,7 +201,7 @@ export const Progression = () => {
             </View>
           ) : (
             <Text variant="caption" tone="muted">
-              Primeira vez neste exercício.
+              {COPY.firstTime}
             </Text>
           )}
         </Animated.View>
