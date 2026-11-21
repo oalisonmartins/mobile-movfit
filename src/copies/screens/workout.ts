@@ -1,4 +1,5 @@
 const WORKOUT_COPY = {
+  loading: "Carregando seu treino",
   edit: "Editar plano",
   more: "Mais opções do plano",
   describeEyebrow: (planName: string) => `Treino · ${planName}`,

@@ -1,7 +1,8 @@
 import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { ProgressHeader } from "@/components/screens/progress/ProgressHeader"
 import { ProgressTabs } from "@/components/screens/progress/ProgressTabs"
 import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
@@ -37,7 +38,14 @@ export const ProgressScreen = ({
   )
 
   const renderContent = () => {
-    if (isPending) return <ScreenSkeleton cards={2} />
+    if (isPending)
+      return (
+        <PageSkeleton.Root accessibilityLabel={PROGRESS_COPY.loading}>
+          <PageSkeleton.Label width={120} />
+          <PageSkeleton.Chart />
+          <PageSkeleton.Action />
+        </PageSkeleton.Root>
+      )
     if (errorMessage)
       return <ErrorState message={errorMessage} onRetry={onRetry} />
 

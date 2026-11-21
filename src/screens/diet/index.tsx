@@ -1,8 +1,9 @@
 import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
 import { DayPicker } from "@/components/screens/diet/DayPicker"
 import { DietEmptyState } from "@/components/screens/diet/DietEmptyState"
@@ -71,7 +72,14 @@ export const DietScreen = ({
 
   const renderContent = () => {
     if (selectedTab === "recipes") return <RecipesScreen {...recipes} />
-    if (isPending) return <ScreenSkeleton cards={3} />
+    if (isPending)
+      return (
+        <PageSkeleton.Root accessibilityLabel={DIET_COPY.loading}>
+          <PageSkeleton.Stats columns={4} />
+          <PageSkeleton.Label />
+          <PageSkeleton.List rows={4} />
+        </PageSkeleton.Root>
+      )
     if (error) return <ErrorState message={error.message} onRetry={refresh} />
 
     return renderToday()

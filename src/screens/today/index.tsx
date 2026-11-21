@@ -1,7 +1,8 @@
 import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { DailyGoals } from "@/components/screens/dashboard/DailyGoals"
 import { FirstDayChecklist } from "@/components/screens/dashboard/FirstDayChecklist"
 import { NextActionCard } from "@/components/screens/dashboard/NextActionCard"
@@ -9,6 +10,7 @@ import { TodayAgenda } from "@/components/screens/dashboard/TodayAgenda"
 import { TodayHeader } from "@/components/screens/dashboard/TodayHeader"
 import { WeekSummaryLink } from "@/components/screens/dashboard/WeekSummaryLink"
 import { spacing } from "@/constants/theme"
+import { TODAY_COPY } from "@/copies/screens/today"
 import type { TodayState } from "@/hooks/useToday"
 
 type Props = TodayState
@@ -38,7 +40,15 @@ export const TodayScreen = ({
       >
         <TodayHeader {...header} />
 
-        {isPending ? <ScreenSkeleton cards={3} /> : null}
+        {isPending ? (
+          <PageSkeleton.Root accessibilityLabel={TODAY_COPY.loading}>
+            <PageSkeleton.Stats />
+            <PageSkeleton.Label />
+            <PageSkeleton.Action />
+            <PageSkeleton.Label width={80} />
+            <PageSkeleton.List />
+          </PageSkeleton.Root>
+        ) : null}
 
         {!isPending && error ? (
           <ErrorState message={error.message} onRetry={refresh} />

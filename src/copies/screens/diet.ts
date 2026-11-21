@@ -1,4 +1,5 @@
 const DIET_COPY = {
+  loading: "Carregando sua dieta",
   defaultDietName: "Minha dieta",
   edit: "Editar dieta",
   more: "Mais opções da dieta",

@@ -1,7 +1,8 @@
 import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { NextWorkoutRow } from "@/components/screens/workout/NextWorkoutRow"
 import { WeekSummary } from "@/components/screens/workout/WeekSummary"
 import { WeekTrail } from "@/components/screens/workout/WeekTrail"
@@ -30,7 +31,14 @@ export const WorkoutScreen = ({
   menuSheet,
 }: Props) => {
   const renderContent = () => {
-    if (isPending) return <ScreenSkeleton cards={3} />
+    if (isPending)
+      return (
+        <PageSkeleton.Root accessibilityLabel={WORKOUT_COPY.loading}>
+          <PageSkeleton.Trail />
+          <PageSkeleton.Action />
+          <PageSkeleton.List rows={1} />
+        </PageSkeleton.Root>
+      )
     if (error) return <ErrorState message={error.message} onRetry={refresh} />
     if (!hasPlan) return <WorkoutEmptyState {...emptyState} />
 

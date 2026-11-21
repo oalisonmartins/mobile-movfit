@@ -1,4 +1,5 @@
 const PROGRESS_COPY = {
+  loading: "Carregando seu progresso",
   views: [
     { value: "weight", label: "Peso" },
     { value: "measurements", label: "Medidas" },

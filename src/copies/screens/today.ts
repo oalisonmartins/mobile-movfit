@@ -1,4 +1,5 @@
 const TODAY_COPY = {
+  loading: "Carregando o seu dia",
   goals: {
     eat: "Comer",
     drink: "Beber",
