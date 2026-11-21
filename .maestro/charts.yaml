@@ -5,13 +5,12 @@ tags:
 ---
 - tapOn: "Hoje"
 - extendedWaitUntil:
-    visible: "Macros de hoje"
+    visible: "Comer.*"
     timeout: 15000
-- assertVisible: ".*quilocalorias.*"
 - waitForAnimationToEnd
 - takeScreenshot: ${SHOTS}/${SUFFIX}-dashboard
 
-- tapOn: "Ver hidratação"
+- tapOn: "Beber.*"
 - extendedWaitUntil:
     visible: "Gráfico de consumo com 7 dias"
     timeout: 15000

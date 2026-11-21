@@ -1,0 +1,43 @@
+appId: com.omartinsalison.movfit
+name: Hoje, notificações e resumo da semana
+tags:
+  - today
+---
+- tapOn: "Hoje"
+- extendedWaitUntil:
+    visible: "Comer.*"
+    timeout: 15000
+- assertVisible: "Beber.*"
+- assertVisible: "Treinar.*"
+- runFlow:
+    when:
+      visible: "Seu primeiro dia"
+    commands:
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-first-day
+      - tapOn: "Beber o primeiro copo.*"
+- runFlow:
+    when:
+      visible: "Agora"
+    commands:
+      - assertVisible: "Ainda hoje"
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-today
+      - scrollUntilVisible:
+          element: "Sua semana até aqui.*"
+      - tapOn: "Sua semana até aqui.*"
+      - extendedWaitUntil:
+          visible: "Sua semana"
+          timeout: 15000
+      - assertVisible: "Barras: segunda a domingo.*"
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-weekly-summary
+      - tapOn: "Semana anterior"
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-weekly-summary-previous
+      - tapOn: "Voltar"
+- scrollUntilVisible:
+    element: "Notificações.*"
+    direction: UP
+- tapOn: "Notificações.*"
+- extendedWaitUntil:
+    visible: "Notificações"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-notifications
+- tapOn: "Voltar"
