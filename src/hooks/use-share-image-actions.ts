@@ -1,17 +1,15 @@
-import * as Clipboard from "expo-clipboard"
-import { Asset, usePermissions } from "expo-media-library"
-import * as Sharing from "expo-sharing"
+import { usePermissions } from "expo-media-library"
 import { type ComponentRef, type RefObject, useState } from "react"
 import type { View } from "react-native"
-import { captureRef } from "react-native-view-shot"
 import { toast } from "sonner-native"
+import { shareService } from "@/services/share-service"
 
 type ShareAction = "save" | "copy" | "share"
 
 const CAPTURE_ERROR_MESSAGE =
   "Não foi possível gerar a imagem. Tente de novo em instantes."
 
-export const useShareImage = (
+export const useShareImageActions = (
   target: RefObject<ComponentRef<typeof View> | null>,
 ) => {
   const [busyAction, setBusyAction] = useState<ShareAction | null>(null)
@@ -19,9 +17,6 @@ export const useShareImage = (
     writeOnly: true,
     granularPermissions: ["photo"],
   })
-
-  const capture = (result: "tmpfile" | "base64") =>
-    captureRef(target, { format: "png", quality: 1, result })
 
   const run = async (action: ShareAction, task: () => Promise<void>) => {
     if (busyAction) return
@@ -49,8 +44,7 @@ export const useShareImage = (
       }
 
       try {
-        const uri = await capture("tmpfile")
-        await Asset.create(uri)
+        await shareService.saveToGallery(target)
         toast.success("Imagem salva na galeria")
       } catch {
         toast.error(CAPTURE_ERROR_MESSAGE)
@@ -60,8 +54,7 @@ export const useShareImage = (
   const copyToClipboard = () =>
     run("copy", async () => {
       try {
-        const base64 = await capture("base64")
-        await Clipboard.setImageAsync(base64)
+        await shareService.copyToClipboard(target)
         toast.success("Imagem copiada")
       } catch {
         toast.error(
@@ -72,7 +65,7 @@ export const useShareImage = (
 
   const shareImage = () =>
     run("share", async () => {
-      const isAvailable = await Sharing.isAvailableAsync()
+      const isAvailable = await shareService.isSharingAvailable()
 
       if (!isAvailable) {
         toast.error(
@@ -82,12 +75,7 @@ export const useShareImage = (
       }
 
       try {
-        const uri = await capture("tmpfile")
-        await Sharing.shareAsync(uri, {
-          mimeType: "image/png",
-          UTI: "public.png",
-          dialogTitle: "Compartilhar treino",
-        })
+        await shareService.share({ target, dialogTitle: "Compartilhar treino" })
       } catch {
         toast.error(CAPTURE_ERROR_MESSAGE)
       }

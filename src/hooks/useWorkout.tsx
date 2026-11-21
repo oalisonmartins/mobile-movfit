@@ -262,7 +262,7 @@ const useWorkout = () => {
       onShare: session
         ? () =>
             router.navigate({
-              pathname: "/workout/share/[id]",
+              pathname: "/workout/session/[id]/share",
               params: { id: session.id },
             })
         : undefined,
