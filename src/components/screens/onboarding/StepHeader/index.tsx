@@ -3,13 +3,13 @@ import { Text } from "@/components/common/Text"
 import { spacing } from "@/constants/theme"
 import { describeStepPosition, StepCopy } from "@/copies/screens/onboarding"
 
-interface HeaderProps {
+interface StepHeaderProps {
   step?: number
   total?: number
   copy: StepCopy
 }
 
-export const Header = ({ step, total, copy }: HeaderProps) => {
+export const StepHeader = ({ step, total, copy }: StepHeaderProps) => {
   return (
     <View style={styles.container}>
       {step && total ? (

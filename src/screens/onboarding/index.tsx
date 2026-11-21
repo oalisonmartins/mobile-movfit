@@ -16,7 +16,7 @@ import { FocusStep } from "@/components/screens/onboarding/FocusStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { PlanSummary } from "@/components/screens/onboarding/PlanSummary"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
-import { Steps } from "@/components/screens/onboarding/Steps"
+import { StepHeader } from "@/components/screens/onboarding/StepHeader"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
 import { TrainingStep } from "@/components/screens/onboarding/TrainingStep"
 import {
@@ -103,7 +103,7 @@ export const OnboardingScreen = ({
         {isReady ? <PlanSummary draft={draft} /> : null}
 
         {questionStep ? (
-          <Steps.Header
+          <StepHeader
             step={step + 1}
             total={ONBOARDING_STEPS_COUNT}
             copy={ONBOARDING_COPY[questionStep]}
