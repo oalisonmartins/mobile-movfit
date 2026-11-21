@@ -43,6 +43,12 @@ export const styles = StyleSheet.create(theme => ({
               ? 0
               : 1,
         },
+        featured: {
+          backgroundColor: theme.colors.button.featured.background,
+          borderColor: theme.colors.button.featured.border,
+          borderWidth:
+            theme.colors.button.featured.border === "transparent" ? 0 : 1,
+        },
       },
       size: {
         sm: { height: theme.sizes.button.sm },

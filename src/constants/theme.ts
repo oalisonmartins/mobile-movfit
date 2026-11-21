@@ -253,6 +253,12 @@ const button = (p: Palette) => ({
     text: p.danger,
     border: "transparent",
   },
+  featured: {
+    background: p.featuredGhost,
+    backgroundPressed: p.featuredTrack,
+    text: p.featuredTitle,
+    border: "transparent",
+  },
 })
 
 const input = (p: Palette) => ({
@@ -670,6 +676,14 @@ const workout = (p: Palette) => ({
     pending: { background: p.brandSoft, icon: p.brandText },
   },
   record: { background: p.brandSoft, icon: p.brandText },
+  emptyPlan: {
+    sideBackground: mixColors(p.background, p.card, 0.5),
+    sideBorder: p.line,
+    sideText: p.line,
+    centerBackground: p.card,
+    centerBorder: p.line2,
+    centerText: p.line2,
+  },
   streak: {
     title: p.ink,
     text: p.muted2,

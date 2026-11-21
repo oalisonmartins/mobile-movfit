@@ -1,6 +1,10 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { Icon } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
+
+const DONE_CHECK_SIZE = 14
+const DONE_CHECK_STROKE_WIDTH = 3
 
 type Props = {
   overline: string
@@ -11,20 +15,32 @@ type Props = {
 
 export const Heading = ({ overline, title, description, isDone }: Props) => {
   const {
-    theme: { colors, spacing },
+    theme: { colors, fonts, spacing },
   } = useUnistyles()
   const featured = colors.panel.featured
+  const overlineColor = isDone ? colors.workout.hero.done : featured.accent
 
   return (
     <View style={{ gap: spacing[1] }}>
-      <Text variant="overline" color={featured.accent}>
-        {overline}
+      <View
+        style={{ flexDirection: "row", alignItems: "center", gap: spacing[1] }}
+      >
         {isDone ? (
-          <Text variant="overline" color={colors.workout.hero.done}>
-            {"  ✓ Feito"}
-          </Text>
+          <Icon
+            name="check"
+            size={DONE_CHECK_SIZE}
+            color={overlineColor}
+            strokeWidth={DONE_CHECK_STROKE_WIDTH}
+          />
         ) : null}
-      </Text>
+        <Text
+          variant="captionStrong"
+          color={overlineColor}
+          style={{ fontFamily: fonts.extrabold }}
+        >
+          {overline}
+        </Text>
+      </View>
       <Text
         variant="pageTitle"
         color={featured.title}

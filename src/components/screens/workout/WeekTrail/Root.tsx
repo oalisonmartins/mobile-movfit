@@ -7,22 +7,37 @@ const DAYS_COUNT = 7
 const LINE_INSET = `${100 / (DAYS_COUNT * 2)}%` as const
 
 type Props = {
+  accessibilityLabel?: string
   children: ReactNode
 }
 
-export const Root = ({ children }: Props) => {
+export const Root = ({ accessibilityLabel, children }: Props) => {
   const {
-    theme: { colors, spacing, typography },
+    theme: { colors, radii, spacing, typography },
   } = useUnistyles()
 
   return (
-    <View accessibilityRole="tablist" style={styles.container}>
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={accessibilityLabel}
+      style={[
+        styles.container,
+        {
+          paddingTop: spacing[3.5],
+          paddingBottom: spacing[2.5],
+          paddingHorizontal: spacing[1.5],
+          borderRadius: radii["2xl"],
+          backgroundColor: colors.surface.card,
+        },
+      ]}
+    >
       <View
         pointerEvents="none"
         style={[
           styles.line,
           {
             top:
+              spacing[3.5] +
               typography.micro.lineHeight +
               spacing[2] +
               NODE_SIZE / 2 -

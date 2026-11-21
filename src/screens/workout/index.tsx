@@ -1,0 +1,76 @@
+import { StyleSheet, View } from "react-native"
+import { AreaGlow } from "@/components/common/AreaGlow"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { Screen } from "@/components/common/Layout"
+import { NextWorkoutRow } from "@/components/screens/workout/NextWorkoutRow"
+import { PlanActionsSheet } from "@/components/screens/workout/PlanActionsSheet"
+import { WeekSummary } from "@/components/screens/workout/WeekSummary"
+import { WeekTrail } from "@/components/screens/workout/WeekTrail"
+import { WorkoutDayHero } from "@/components/screens/workout/WorkoutDayHero"
+import { WorkoutEmptyState } from "@/components/screens/workout/WorkoutEmptyState"
+import { WorkoutHeader } from "@/components/screens/workout/WorkoutHeader"
+import { spacing } from "@/constants/theme"
+import { WORKOUT_COPY } from "@/copies/screens/workout"
+import type { WorkoutState } from "@/hooks/useWorkout"
+
+type Props = WorkoutState
+
+export const WorkoutScreen = ({
+  isPending,
+  error,
+  isRefreshing,
+  refresh,
+  hasPlan,
+  header,
+  summary,
+  trail,
+  hero,
+  nextWorkout,
+  emptyState,
+  menuSheet,
+}: Props) => {
+  const renderContent = () => {
+    if (isPending) return <ScreenSkeleton cards={3} />
+    if (error) return <ErrorState message={error.message} onRetry={refresh} />
+    if (!hasPlan) return <WorkoutEmptyState {...emptyState} />
+
+    return (
+      <>
+        <WeekTrail.Root accessibilityLabel={WORKOUT_COPY.weekLabel}>
+          {trail.map(({ key, ...day }) => (
+            <WeekTrail.Day key={key} {...day} />
+          ))}
+        </WeekTrail.Root>
+        {hero ? <WorkoutDayHero hero={hero} /> : null}
+        {nextWorkout ? <NextWorkoutRow {...nextWorkout} /> : null}
+      </>
+    )
+  }
+
+  return (
+    <View style={styles.container}>
+      <Screen
+        withDock
+        onRefresh={refresh}
+        refreshing={isRefreshing}
+        contentStyle={styles.content}
+      >
+        <WorkoutHeader {...header} />
+        <WeekSummary {...summary} />
+        {renderContent()}
+      </Screen>
+      <AreaGlow area="workout" />
+      {hasPlan ? <PlanActionsSheet {...menuSheet} /> : null}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    paddingTop: spacing[3],
+    gap: spacing[4],
+  },
+})
