@@ -29,6 +29,20 @@ export const styles = StyleSheet.create(theme => ({
           borderWidth:
             theme.colors.button.destructive.border === "transparent" ? 0 : 1,
         },
+        quiet: {
+          backgroundColor: theme.colors.button.quiet.background,
+          borderColor: theme.colors.button.quiet.border,
+          borderWidth:
+            theme.colors.button.quiet.border === "transparent" ? 0 : 1,
+        },
+        destructiveQuiet: {
+          backgroundColor: theme.colors.button.destructiveQuiet.background,
+          borderColor: theme.colors.button.destructiveQuiet.border,
+          borderWidth:
+            theme.colors.button.destructiveQuiet.border === "transparent"
+              ? 0
+              : 1,
+        },
       },
       size: {
         sm: { height: theme.sizes.button.sm },
@@ -82,6 +96,13 @@ export const styles = StyleSheet.create(theme => ({
         destructive: {
           backgroundColor: theme.colors.button.destructive.backgroundPressed,
         },
+        quiet: {
+          backgroundColor: theme.colors.button.quiet.backgroundPressed,
+        },
+        destructiveQuiet: {
+          backgroundColor:
+            theme.colors.button.destructiveQuiet.backgroundPressed,
+        },
       },
       isBlocked: {
         true: {
@@ -107,6 +128,12 @@ export const styles = StyleSheet.create(theme => ({
         },
         destructive: {
           color: theme.colors.button.destructive.text,
+        },
+        quiet: {
+          color: theme.colors.button.quiet.text,
+        },
+        destructiveQuiet: {
+          color: theme.colors.button.destructiveQuiet.text,
         },
       },
       isBlocked: {

@@ -256,6 +256,18 @@ const button = (p: Palette) => ({
     text: "#ffffff",
     border: "transparent",
   },
+  quiet: {
+    background: "transparent",
+    backgroundPressed: p.track,
+    text: p.ink,
+    border: "transparent",
+  },
+  destructiveQuiet: {
+    background: "transparent",
+    backgroundPressed: p.dangerSoft,
+    text: p.danger,
+    border: "transparent",
+  },
 })
 
 const input = (p: Palette) => ({
