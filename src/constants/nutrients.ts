@@ -21,3 +21,9 @@ export const SECONDARY_NUTRIENTS: NutrientConfig[] = [
   { key: "total_sugars", label: "Açúcares totais", isLimit: true },
   { key: "added_sugars", label: "Açúcares adicionados", isLimit: true },
 ]
+
+export const CALORIES_PER_GRAM: Record<MacroKey, number> = {
+  proteins: 4,
+  carbohydrates: 4,
+  fats: 9,
+}
