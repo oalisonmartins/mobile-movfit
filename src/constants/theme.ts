@@ -571,6 +571,8 @@ const onboarding = (p: Palette) => ({
   stepDone: p.brand,
   stepPending: p.track,
   readyIcon: { background: p.successSoft, icon: p.success },
+  activityMeter: { filled: p.ink2, selectedFilled: p.brandText, empty: p.line },
+  region: { background: p.card, icon: p.muted2 },
 })
 
 const workout = (p: Palette) => ({

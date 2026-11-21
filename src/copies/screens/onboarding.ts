@@ -68,6 +68,19 @@ const ONBOARDING_BODY_COPY = {
 
 const describeAge = (age: number) => (age === 1 ? "1 ano" : `${age} anos`)
 
+const ONBOARDING_ROUTINE_COPY = {
+  activityLevel: "Nível de atividade",
+  regionHint: "Seu dia fecha à meia-noite desse fuso.",
+  change: "Alterar",
+  changeAccessibilityLabel: "Alterar região, idioma e unidades",
+  close: "Fechar",
+  closeAccessibilityLabel: "Fechar ajustes de região",
+  timezone: "Fuso",
+  timezoneSheetTitle: "Escolha seu fuso horário",
+  language: "Idioma",
+  unitSystem: "Unidades",
+} as const
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
@@ -94,6 +107,7 @@ export {
   ONBOARDING_COPY,
   ONBOARDING_GOAL_COPY,
   ONBOARDING_GOAL_GROUP_LABEL,
+  ONBOARDING_ROUTINE_COPY,
   ONBOARDING_SUMMARY_COPY,
   type StepCopy,
 }

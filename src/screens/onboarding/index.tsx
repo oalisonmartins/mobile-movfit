@@ -11,6 +11,7 @@ import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
 import { BodyStep } from "@/components/screens/onboarding/BodyStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
+import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
 import {
@@ -126,7 +127,7 @@ export const OnboardingScreen = ({
             control={control}
             name="profile"
             render={({ field }) => (
-              <Steps.Profile
+              <RoutineStep
                 value={field.value}
                 onChange={field.onChange}
                 errors={errors.profile}

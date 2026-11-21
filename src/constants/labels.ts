@@ -26,9 +26,9 @@ export const ACTIVITY_LEVEL_LABELS: Record<ActivityLevel, string> = {
 
 export const ACTIVITY_LEVEL_DESCRIPTIONS: Record<ActivityLevel, string> = {
   SEDENTARY: "Pouco ou nenhum exercício",
-  LIGHTLY_ACTIVE: "Exercício leve 1–3x por semana",
-  MODERATELY_ACTIVE: "Exercício moderado 3–5x por semana",
-  VERY_ACTIVE: "Exercício intenso 6–7x por semana",
+  LIGHTLY_ACTIVE: "Exercício leve 1 a 3 vezes por semana",
+  MODERATELY_ACTIVE: "Exercício moderado 3 a 5 vezes por semana",
+  VERY_ACTIVE: "Exercício intenso 6 a 7 vezes por semana",
   EXTREMELY_ACTIVE: "Treino pesado diário ou trabalho físico",
 }
 
