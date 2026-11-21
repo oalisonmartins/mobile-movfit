@@ -1,10 +1,10 @@
-import { useSafeAreaInsets } from "react-native-safe-area-context"
+import useWelcome from "@/hooks/useWelcome"
 import { WelcomeScreen } from "@/screens/welcome"
 
 const WelcomeContainer = () => {
-  const safeAreaInsets = useSafeAreaInsets()
+  const welcome = useWelcome()
 
-  return <WelcomeScreen safeAreaInsets={safeAreaInsets} />
+  return <WelcomeScreen {...welcome} />
 }
 
 export default WelcomeContainer

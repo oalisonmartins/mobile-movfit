@@ -1,18 +1,23 @@
-import { router } from "expo-router"
 import { ScrollView, View } from "react-native"
-import { EdgeInsets } from "react-native-safe-area-context"
+import type { EdgeInsets } from "react-native-safe-area-context"
 import { StyleSheet } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
-import { Logo } from "@/components/common/Logo"
 import { Text } from "@/components/common/Text"
-import { Auth } from "@/components/screens/Auth"
+import { BrandHero } from "@/components/screens/Auth/BrandHero"
 import { sizes, spacing } from "@/constants/theme"
+import { WELCOME_COPY } from "@/copies/screens/welcome"
 
 interface WelcomeScreenProps {
   safeAreaInsets: EdgeInsets
+  onCreateAccountPress: () => void
+  onSigninPress: () => void
 }
 
-export const WelcomeScreen = ({ safeAreaInsets }: WelcomeScreenProps) => {
+export const WelcomeScreen = ({
+  safeAreaInsets,
+  onCreateAccountPress,
+  onSigninPress,
+}: WelcomeScreenProps) => {
   return (
     <View style={styles.container}>
       <ScrollView
@@ -20,40 +25,39 @@ export const WelcomeScreen = ({ safeAreaInsets }: WelcomeScreenProps) => {
         contentContainerStyle={{
           flexGrow: 1,
           gap: spacing[6],
-          paddingTop: safeAreaInsets.top + spacing[4],
-          paddingBottom: Math.max(safeAreaInsets.bottom, spacing[4]),
+          paddingTop: safeAreaInsets.top + spacing[8],
+          paddingBottom:
+            Math.max(safeAreaInsets.bottom, spacing[4]) + spacing[3],
           paddingHorizontal: sizes.screen.paddingX,
         }}
       >
-        <Logo />
+        <BrandHero
+          brandLabel={WELCOME_COPY.brandLabel}
+          areas={WELCOME_COPY.areas}
+        />
 
-        <View style={styles.hero}>
-          <Auth.Tiles variant="hero" />
-        </View>
-
-        <View style={{ gap: spacing[3] }}>
+        <View style={styles.texts}>
           <Text variant="price" accessibilityRole="header">
-            Treino, dieta, água e peso. Tudo no mesmo lugar.
+            {WELCOME_COPY.title}
           </Text>
-          <Text variant="bodyLg" tone="muted">
-            Responda algumas perguntas e receba metas calculadas para o seu
-            corpo e o seu objetivo.
+          <Text variant="bodyLg" tone="secondary">
+            {WELCOME_COPY.description}
           </Text>
         </View>
 
-        <View style={{ gap: spacing[2] }}>
+        <View style={styles.actions}>
           <Button
-            label="Entrar"
+            label={WELCOME_COPY.createAccount}
             size="lg"
             fullWidth
-            onPress={() => router.push("/(auth)/signin")}
+            onPress={onCreateAccountPress}
           />
           <Button
-            label="Não tenho conta"
-            variant="ghost"
+            label={WELCOME_COPY.signin}
+            variant="outline"
             size="lg"
             fullWidth
-            onPress={() => router.push("/(auth)/signup")}
+            onPress={onSigninPress}
           />
         </View>
       </ScrollView>
@@ -66,9 +70,11 @@ const styles = StyleSheet.create(theme => ({
     flex: 1,
     backgroundColor: theme.colors.surface.background,
   },
-  hero: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+  texts: {
+    gap: theme.spacing[2.5],
+    paddingHorizontal: theme.spacing[1],
+  },
+  actions: {
+    gap: theme.spacing[2.5],
   },
 }))
