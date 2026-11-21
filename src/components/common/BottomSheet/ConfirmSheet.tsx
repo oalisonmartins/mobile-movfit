@@ -99,6 +99,12 @@ export const ConfirmSheet = ({
             fullWidth
           />
         ) : null}
+        <Button
+          label={cancelLabel}
+          variant="quiet"
+          onPress={onClose}
+          fullWidth
+        />
         {destructiveAction ? (
           <Button
             label={destructiveAction.label}
@@ -109,12 +115,6 @@ export const ConfirmSheet = ({
             fullWidth
           />
         ) : null}
-        <Button
-          label={cancelLabel}
-          variant="quiet"
-          onPress={onClose}
-          fullWidth
-        />
       </View>
     </BottomSheet>
   )

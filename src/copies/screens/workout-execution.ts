@@ -117,6 +117,34 @@ const WORKOUT_EXECUTION_COPY = {
       down: "abaixo da última vez",
     },
   },
+  leave: {
+    title: "Sair do treino?",
+    describeDescription: (name: string) =>
+      `Seu progresso fica salvo e você pode continuar depois de onde parou. ${name} segue aberto no topo da aba Treino.`,
+    confirm: "Sair e continuar depois",
+    cancel: "Voltar ao treino",
+    discard: "Descartar treino",
+    describeTime: (time: string) => [time, " de treino"],
+    describeSets: (done: number, total: number) => [
+      `${done} de ${total}`,
+      " séries",
+    ],
+    describeExercises: (done: number, total: number) => [
+      `${done} de ${total}`,
+      " exercícios",
+    ],
+  },
+  finish: {
+    title: "Concluir o treino agora?",
+    describePending: (count: number) =>
+      `${count} ${count === 1 ? "série ainda não foi concluída e não será salva" : "séries ainda não foram concluídas e não serão salvas"}.`,
+    describeComplete: (count: number) =>
+      `Você registrou ${count === 1 ? "a série" : `as ${count} séries`} do treino. Depois de concluir, dá para ver o resumo e compartilhar.`,
+    describeLeft: (count: number) =>
+      `${count === 1 ? "falta" : "faltam"} ${count}`,
+    confirm: "Concluir treino",
+    cancel: "Continuar treinando",
+  },
   footer: {
     previous: "Exercício anterior",
     next: "Próximo exercício",

@@ -1,8 +1,6 @@
 import { Flag, X } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button } from "@/components/common/Button"
 import {
   EmptyState,
   ErrorState,
@@ -64,10 +62,6 @@ export const WorkoutExecutionScreen = ({
     )
   }
 
-  const { pendingSetsCount, completedSetsCount, ...finishSheetProps } =
-    finishSheet
-  const { onDiscard, ...leaveSheetProps } = leaveSheet
-
   return (
     <WorkoutSession.Root session={session}>
       <WorkoutSession.SessionHeader onLeave={onLeave} />
@@ -81,25 +75,8 @@ export const WorkoutExecutionScreen = ({
       <WorkoutSession.SetDetailsSheet />
       <WorkoutSession.SessionExercisesSheet onFinish={onFinish} />
       <WorkoutSession.GuideSheet />
-      <ConfirmSheet
-        {...finishSheetProps}
-        title="Concluir o treino agora?"
-        description={
-          pendingSetsCount > 0
-            ? `${pendingSetsCount} ${pendingSetsCount === 1 ? "série ainda não foi concluída e não será salva" : "séries ainda não foram concluídas e não serão salvas"}.`
-            : `Você registrou ${completedSetsCount === 1 ? "a série" : `as ${completedSetsCount} séries`} do treino. Depois de concluir, dá para ver o resumo e compartilhar.`
-        }
-        confirmLabel="Concluir treino"
-        cancelLabel="Continuar treinando"
-      />
-      <ConfirmSheet
-        {...leaveSheetProps}
-        title="Sair do treino?"
-        description="Seu progresso fica salvo e você pode continuar depois de onde parou."
-        confirmLabel="Sair e continuar depois"
-      >
-        <Button label="Descartar treino" variant="ghost" onPress={onDiscard} />
-      </ConfirmSheet>
+      <WorkoutSession.FinishSheet {...finishSheet} />
+      <WorkoutSession.LeaveSheet {...leaveSheet} />
     </WorkoutSession.Root>
   )
 }

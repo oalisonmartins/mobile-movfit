@@ -140,8 +140,6 @@ const useWorkoutExecution = () => {
     onFinish: requestFinish,
     finishSheet: {
       visible: isFinishOpen,
-      completedSetsCount,
-      pendingSetsCount: sets.length - completedSetsCount,
       onClose: () => setIsFinishOpen(false),
       onConfirm: finish,
     },

@@ -728,6 +728,13 @@ const workout = (p: Palette) => ({
       addBorder: p.line,
       addText: p.brandText,
     },
+    summary: {
+      background: p.background,
+      divider: p.track,
+      value: p.ink,
+      text: p.ink2,
+      pending: p.warningInk,
+    },
     setType: {
       groupBackground: p.background,
       divider: p.track,
