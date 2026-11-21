@@ -81,6 +81,22 @@ const ONBOARDING_ROUTINE_COPY = {
   unitSystem: "Unidades",
 } as const
 
+const ONBOARDING_DIET_COPY = {
+  dietType: "Tipo de dieta",
+  mealsPerDay: "Refeições por dia",
+  restrictions: "Restrições",
+  allergies: "Alergias",
+  optional: "opcional",
+  allergiesHint: "Deixamos de fora do plano os alimentos que você marcar.",
+} as const
+
+const MEALS_PER_DAY_DESCRIPTIONS: Record<number, string> = {
+  3: "café, almoço e jantar",
+  4: "café, almoço, lanche e jantar",
+  5: "café, lanche, almoço, lanche e jantar",
+  6: "café, lanche, almoço, lanche, jantar e ceia",
+}
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
@@ -102,9 +118,11 @@ const describeStepPosition = (step: number, total: number) =>
 export {
   describeAge,
   describeStepPosition,
+  MEALS_PER_DAY_DESCRIPTIONS,
   ONBOARDING_ACTIONS_COPY,
   ONBOARDING_BODY_COPY,
   ONBOARDING_COPY,
+  ONBOARDING_DIET_COPY,
   ONBOARDING_GOAL_COPY,
   ONBOARDING_GOAL_GROUP_LABEL,
   ONBOARDING_ROUTINE_COPY,

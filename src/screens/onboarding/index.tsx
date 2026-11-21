@@ -10,6 +10,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
 import { BodyStep } from "@/components/screens/onboarding/BodyStep"
+import { DietStep } from "@/components/screens/onboarding/DietStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { Steps } from "@/components/screens/onboarding/Steps"
@@ -141,7 +142,7 @@ export const OnboardingScreen = ({
             control={control}
             name="dietPreference"
             render={({ field }) => (
-              <Steps.Diet
+              <DietStep
                 value={field.value}
                 onChange={field.onChange}
                 errors={errors.dietPreference}
