@@ -1,28 +1,24 @@
 import type { ReactNode } from "react"
 import { StyleSheet, View } from "react-native"
-import { useUnistyles } from "react-native-unistyles"
 
 type Props = {
+  accessibilityLabel: string
   children: ReactNode
 }
 
-export const Root = ({ children }: Props) => {
-  const {
-    theme: { spacing },
-  } = useUnistyles()
-
-  return (
-    <View
-      accessibilityRole="tablist"
-      style={[styles.container, { gap: spacing[1.5] }]}
-    >
-      {children}
-    </View>
-  )
-}
+export const Root = ({ accessibilityLabel, children }: Props) => (
+  <View
+    accessibilityRole="tablist"
+    accessibilityLabel={accessibilityLabel}
+    style={styles.container}
+  >
+    {children}
+  </View>
+)
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
+    justifyContent: "space-between",
   },
 })

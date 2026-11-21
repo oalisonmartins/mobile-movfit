@@ -73,6 +73,29 @@ export const nutritionService = {
       throw toApiError(error)
     }
   },
+  getLoggedDays: async (from: string, to: string) => {
+    try {
+      const {
+        data: { nutritionEntries },
+      } = await protectedApi.get<NutritionEntriesResponse>(
+        "/nutrition-entries/me",
+        {
+          params: {
+            from,
+            to: toApiDate(addDays(parseApiDate(to), 1)),
+          },
+        },
+      )
+
+      return [
+        ...new Set(
+          nutritionEntries.map(entry => toApiDate(new Date(entry.date))),
+        ),
+      ]
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
   createEntry: async (input: CreateNutritionEntryInput) => {
     try {
       return await postEntry(input)

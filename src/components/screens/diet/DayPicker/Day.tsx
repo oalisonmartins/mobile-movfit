@@ -1,15 +1,22 @@
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
+import { fonts, motion, radii, spacing } from "@/constants/theme"
 
-const TODAY_DOT_SIZE = 5
+const DAY_WIDTH = 44
+const DAY_HEIGHT = 62
+const DAY_RADIUS = 16
+const SELECTED_BORDER_WIDTH = 1.5
+const LOGGED_DOT_SIZE = 5
+const WEEK_DAY_FONT_SIZE = 11
+const DAY_OF_MONTH_FONT_SIZE = 15
 
 type Props = {
   weekDay: string
   dayOfMonth: string
   accessibilityLabel: string
   isSelected: boolean
-  isToday: boolean
+  isLogged: boolean
   onPress: () => void
 }
 
@@ -18,14 +25,13 @@ export const Day = ({
   dayOfMonth,
   accessibilityLabel,
   isSelected,
-  isToday,
+  isLogged,
   onPress,
 }: Props) => {
   const {
-    theme: { colors, radii, sizes, spacing },
+    theme: { colors },
   } = useUnistyles()
   const dayColors = colors.diet.day
-
   const textColor = isSelected ? dayColors.selectedText : dayColors.text
 
   return (
@@ -36,41 +42,25 @@ export const Day = ({
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
         styles.container,
-        {
-          gap: spacing[0.5],
-          minHeight: sizes.minTouch + spacing[5],
-          borderRadius: radii.tile,
-          borderWidth: 1,
-          borderColor: isSelected
-            ? dayColors.selectedBackground
-            : dayColors.border,
-          backgroundColor: isSelected
-            ? dayColors.selectedBackground
-            : dayColors.background,
-          opacity: pressed ? 0.8 : 1,
+        isSelected && {
+          backgroundColor: dayColors.selectedBackground,
+          borderWidth: SELECTED_BORDER_WIDTH,
+          borderColor: dayColors.selectedBorder,
         },
+        pressed && styles.pressed,
       ]}
     >
-      <Text
-        variant="micro"
-        color={isSelected ? dayColors.selectedMuted : dayColors.muted}
-      >
+      <Text style={styles.weekDay} color={textColor}>
         {weekDay}
       </Text>
-      <Text variant="panelTitle" color={textColor}>
+      <Text style={styles.dayOfMonth} color={textColor}>
         {dayOfMonth}
       </Text>
       <View
-        style={{
-          width: TODAY_DOT_SIZE,
-          height: TODAY_DOT_SIZE,
-          borderRadius: radii.full,
-          backgroundColor: isToday
-            ? isSelected
-              ? dayColors.selectedText
-              : dayColors.todayDot
-            : "transparent",
-        }}
+        style={[
+          styles.dot,
+          isLogged && { backgroundColor: dayColors.loggedDot },
+        ]}
       />
     </Pressable>
   )
@@ -78,8 +68,29 @@ export const Day = ({
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    width: DAY_WIDTH,
+    height: DAY_HEIGHT,
+    borderRadius: DAY_RADIUS,
     alignItems: "center",
     justifyContent: "center",
+    gap: 1,
+  },
+  pressed: {
+    opacity: motion.pressedOpacity,
+  },
+  weekDay: {
+    fontFamily: fonts.bold,
+    fontSize: WEEK_DAY_FONT_SIZE,
+    opacity: 0.8,
+  },
+  dayOfMonth: {
+    fontFamily: fonts.extrabold,
+    fontSize: DAY_OF_MONTH_FONT_SIZE,
+  },
+  dot: {
+    width: LOGGED_DOT_SIZE,
+    height: LOGGED_DOT_SIZE,
+    borderRadius: radii.full,
+    marginTop: spacing[0.5] + 1,
   },
 })

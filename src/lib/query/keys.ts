@@ -23,6 +23,8 @@ export const keys = {
       [...keys.nutritions.all(), "progress", day] as const,
     entries: (from: string, to: string) =>
       [...keys.nutritions.all(), "entries", from, to] as const,
+    loggedDays: (from: string, to: string) =>
+      [...keys.nutritions.all(), "logged-days", from, to] as const,
   },
   workouts: {
     all: () => ["workouts"] as const,

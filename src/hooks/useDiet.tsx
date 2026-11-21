@@ -1,0 +1,392 @@
+import * as Haptics from "expo-haptics"
+import { router } from "expo-router"
+import { useState } from "react"
+import { useUnistyles } from "react-native-unistyles"
+import { toast } from "sonner-native"
+import type { FoodSelection } from "@/components/common/FoodSheet"
+import type { DietTab } from "@/components/screens/diet/DietTabs"
+import type { MealTimelineTone } from "@/components/screens/diet/MealTimeline/Meal"
+import type { MealStatus } from "@/constants/meal-status"
+import { MEAL_TEMPLATES } from "@/constants/meals"
+import { DIET_COPY } from "@/copies/screens/diet"
+import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
+import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
+import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
+import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
+import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
+import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import { useDiets } from "@/hooks/queries/diet/use-diets"
+import { useNutritionEntries } from "@/hooks/queries/nutrition/use-nutrition-entries"
+import { useNutritionLoggedDays } from "@/hooks/queries/nutrition/use-nutrition-logged-days"
+import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useMe } from "@/hooks/queries/user/use-me"
+import { useDailyProgress } from "@/hooks/use-daily-progress"
+import { useUnitSystem } from "@/hooks/use-unit-system"
+import { useRecentFoodsStore } from "@/stores/recent-foods"
+import type { DietMeal } from "@/types/diet"
+import type { NutritionEntry } from "@/types/nutrition-entry"
+import { capitalize } from "@/utils/capitalize"
+import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
+import { formatInTimezone } from "@/utils/dates/format-in-timezone"
+import { getRecentDays } from "@/utils/dates/get-recent-days"
+import { getSecondsSinceMidnight } from "@/utils/dates/get-seconds-since-midnight"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { parseApiDate } from "@/utils/dates/parse-api-date"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { getInitials } from "@/utils/get-initials"
+import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
+import { pickMealIcon } from "@/utils/meals/pick-meal-icon"
+import { formatNumber } from "@/utils/numbers/format-number"
+import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
+import { pickProgress } from "@/utils/nutrition/pick-progress"
+import { fromGrams } from "@/utils/units/from-grams"
+
+const RECENT_DAYS_COUNT = 7
+const WEEK_DAY_LABEL_LENGTH = 3
+
+const MEAL_TONES: Record<MealStatus, MealTimelineTone> = {
+  done: "logged",
+  partial: "logged",
+  current: "next",
+  next: "next",
+  upcoming: "upcoming",
+  missed: "missed",
+}
+
+const MACROS = [
+  { key: "proteins", colorKey: "protein" },
+  { key: "carbohydrates", colorKey: "carbs" },
+  { key: "fats", colorKey: "fat" },
+] as const
+
+interface FoodSheetState {
+  isOpen: boolean
+  mealId?: string
+}
+
+const sumPlannedCalories = (meal: DietMeal) =>
+  meal.foods.reduce((total, food) => total + food.calories, 0)
+
+const sumLoggedCalories = (entries: NutritionEntry[]) =>
+  entries.reduce((total, entry) => total + entry.macros.calories, 0)
+
+const describeMealStatus = (
+  status: MealStatus,
+  plannedCalories: number,
+  entriesCount: number,
+) => {
+  const { mealStatus } = DIET_COPY
+
+  if (status === "done" || status === "partial")
+    return mealStatus.describeLogged(entriesCount)
+  if (plannedCalories === 0) return mealStatus.noPlan
+
+  const calories = formatNumber(plannedCalories)
+
+  if (status === "next") return mealStatus.describeNext(calories)
+  if (status === "current") return mealStatus.describeCurrent(calories)
+  if (status === "missed") return mealStatus.describeMissed(calories)
+
+  return mealStatus.describePlanned(calories)
+}
+
+const describeDate = (date: string, isToday: boolean) => {
+  const label = capitalize(
+    formatInTimezone(parseApiDate(date), "EEEE, d 'de' MMMM"),
+  )
+
+  return isToday ? `${DIET_COPY.todayPrefix} · ${label}` : label
+}
+
+const useDiet = () => {
+  const {
+    theme: { colors },
+  } = useUnistyles()
+  const now = nowInTimezone()
+  const today = toApiDate(now)
+  const recentDays = getRecentDays(RECENT_DAYS_COUNT, now)
+  const firstRecentDay = toApiDate(recentDays[0])
+  const [selectedDate, setSelectedDate] = useState(today)
+  const [selectedTab, setSelectedTab] = useState<DietTab>("today")
+  const [foodSheet, setFoodSheet] = useState<FoodSheetState>({ isOpen: false })
+  const [loggingMealId, setLoggingMealId] = useState<string | null>(null)
+  const [isActionsOpen, setIsActionsOpen] = useState(false)
+  const [isDeactivateOpen, setIsDeactivateOpen] = useState(false)
+  const [isDeactivateRequested, setIsDeactivateRequested] = useState(false)
+  const isToday = selectedDate === today
+
+  const { data: me } = useMe()
+  const dailyProgress = useDailyProgress()
+  const { unitSystem } = useUnitSystem()
+  const diet = useActiveDiet()
+  const diets = useDiets()
+  const dietMeals = useDietMeals(diet.data?.id ?? "")
+  const preference = useDietPreference()
+  const progress = useNutritionProgress(selectedDate)
+  const entries = useNutritionEntries(selectedDate)
+  const loggedDays = useNutritionLoggedDays(firstRecentDay, today)
+  const createEntry = useCreateNutritionEntry()
+  const createEntries = useCreateNutritionEntries()
+  const deactivate = useDeactivateDiet()
+  const addRecentFood = useRecentFoodsStore(state => state.add)
+
+  const queries = [diet, dietMeals, preference, progress, entries, loggedDays]
+  const isRefreshing = queries.some(query => query.isRefetching)
+
+  const refresh = () => {
+    for (const query of queries) query.refetch()
+  }
+
+  const activeDiet = diet.data ?? null
+  const dietName = activeDiet?.name || DIET_COPY.defaultDietName
+  const meals = dietMeals.data ?? []
+  const dayEntries = entries.data ?? []
+  const calories = pickProgress(progress.data, "calories")
+  const calorieTarget = calories?.target ?? 0
+  const caloriesConsumed = calories?.consumed ?? 0
+  const caloriesRemaining = calorieTarget - caloriesConsumed
+  const isOver = caloriesRemaining < 0
+  const remainingValue = formatNumber(Math.abs(caloriesRemaining))
+  const remainingLabel = isOver ? DIET_COPY.over : DIET_COPY.remaining
+  const consumedLabel = DIET_COPY.describeConsumed(
+    formatNumber(caloriesConsumed),
+    formatNumber(calorieTarget),
+  )
+  const mealStatuses = getMealStatuses({
+    meals,
+    entries: dayEntries,
+    isToday,
+    nowInSeconds: getSecondsSinceMidnight(now),
+  })
+
+  const openFoodSheet = (mealId?: string) =>
+    setFoodSheet({ isOpen: true, mealId })
+
+  const logPlannedMeal = async (meal: DietMeal) => {
+    if (!activeDiet) return
+
+    const consumedAt = getConsumedAt({
+      date: selectedDate,
+      isToday,
+      scheduledTimeInSeconds: meal.scheduledTimeInSeconds,
+    })
+
+    setLoggingMealId(meal.id)
+
+    try {
+      await createEntries.mutateAsync(
+        meal.foods.map(food => ({
+          foodId: food.foodId,
+          amountConsumed: food.amount,
+          consumedAt,
+          mealId: meal.id,
+          dietId: activeDiet.id,
+        })),
+      )
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+      toast.success(
+        meal.foods.length === 1
+          ? DIET_COPY.describeLoggedFood(meal.foods[0].name)
+          : DIET_COPY.describeLoggedMeal(meal.name),
+      )
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : DIET_COPY.logError)
+    } finally {
+      setLoggingMealId(null)
+    }
+  }
+
+  const addFood = ({ food, grams, mealId }: FoodSelection) => {
+    const meal = meals.find(item => item.id === mealId)
+
+    createEntry.mutate(
+      {
+        foodId: food.id,
+        amountConsumed: fromGrams(grams, unitSystem),
+        consumedAt: getConsumedAt({
+          date: selectedDate,
+          isToday,
+          scheduledTimeInSeconds: meal?.scheduledTimeInSeconds,
+        }),
+        mealId,
+        dietId: activeDiet?.id,
+      },
+      {
+        onSuccess: () => {
+          addRecentFood({ food, grams })
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+          toast.success(DIET_COPY.describeAddedFood(food.name))
+          setFoodSheet({ isOpen: false })
+        },
+        onError: error => toast.error(error.message),
+      },
+    )
+  }
+
+  const confirmDeactivate = () =>
+    deactivate.mutate(undefined, {
+      onSuccess: () => {
+        setIsDeactivateOpen(false)
+        toast.success(DIET_COPY.deactivate.success)
+      },
+      onError: error => toast.error(error.message),
+    })
+
+  const mealsPerDay = preference.data?.mealsPerDay ?? 0
+  const emptySlots = MEAL_TEMPLATES[mealsPerDay] ?? []
+  const hasPreviousDiets = (diets.data ?? []).length > 0
+
+  return {
+    isPending: diet.isPending || preference.isPending,
+    error: diet.error ?? preference.error,
+    isRefreshing,
+    refresh,
+    hasDiet: activeDiet !== null,
+    selectedTab,
+    onTabChange: setSelectedTab,
+    header: {
+      initials: getInitials(me.name ?? "") || "·",
+      progress: dailyProgress.progress,
+      onAvatarPress: () => router.push("/profile"),
+      onEdit: activeDiet ? () => router.navigate("/diet/edit") : undefined,
+      onMore: activeDiet ? () => setIsActionsOpen(true) : undefined,
+    },
+    budget: {
+      dietLabel: DIET_COPY.describeDietLabel(dietName),
+      remainingValue,
+      remainingLabel,
+      consumedLabel,
+      progress: calorieTarget > 0 ? caloriesConsumed / calorieTarget : 0,
+      isOver,
+      accessibilityLabel: DIET_COPY.describeBudget(
+        remainingValue,
+        remainingLabel,
+        consumedLabel,
+      ),
+    },
+    macros: MACROS.map(({ key, colorKey }) => {
+      const macro = pickProgress(progress.data, key)
+      const consumed = formatNumber(macro?.consumed ?? 0)
+      const target = `${formatNumber(macro?.target ?? 0)} g`
+      const name = DIET_COPY.macros[key]
+
+      return {
+        key,
+        name,
+        color: colors.progress.macros[colorKey],
+        consumedLabel: consumed,
+        targetLabel: target,
+        progress: macro?.target ? macro.consumed / macro.target : 0,
+        accessibilityLabel: DIET_COPY.describeMacro(
+          name,
+          `${consumed} g`,
+          target,
+        ),
+      }
+    }),
+    logFoodActions: {
+      onLogFood: () => openFoodSheet(),
+    },
+    days: recentDays.map(day => {
+      const date = toApiDate(day)
+      const isLogged = (loggedDays.data ?? []).includes(date)
+
+      return {
+        date,
+        weekDay: capitalize(
+          formatInTimezone(day, "EEE").slice(0, WEEK_DAY_LABEL_LENGTH),
+        ),
+        dayOfMonth: formatInTimezone(day, "d"),
+        accessibilityLabel: DIET_COPY.describeDay(
+          describeDate(date, date === today),
+          isLogged,
+        ),
+        isSelected: date === selectedDate,
+        isLogged,
+        onPress: () => setSelectedDate(date),
+      }
+    }),
+    timeline: meals.map(meal => {
+      const status = mealStatuses.get(meal.id) ?? "upcoming"
+      const mealEntries = dayEntries.filter(entry => entry.mealId === meal.id)
+      const plannedCalories = sumPlannedCalories(meal)
+      const time = formatClockFromSeconds(meal.scheduledTimeInSeconds)
+      const statusLabel = describeMealStatus(
+        status,
+        plannedCalories,
+        mealEntries.length,
+      )
+      const canLogFromPlan = status === "current" && meal.foods.length > 0
+
+      return {
+        id: meal.id,
+        name: meal.name,
+        time,
+        status: statusLabel,
+        tone: MEAL_TONES[status],
+        icon: pickMealIcon(meal.scheduledTimeInSeconds),
+        kcalLabel: formatNumber(sumLoggedCalories(mealEntries)),
+        accessibilityLabel: DIET_COPY.describeMealLabel(
+          meal.name,
+          time,
+          statusLabel,
+        ),
+        planAction: canLogFromPlan
+          ? {
+              label: DIET_COPY.logFromPlan,
+              isLoading: loggingMealId === meal.id,
+              onPress: () => logPlannedMeal(meal),
+            }
+          : undefined,
+        onPress: () => openFoodSheet(meal.id),
+      }
+    }),
+    emptyState: {
+      description:
+        calorieTarget > 0
+          ? DIET_COPY.empty.describe(formatNumber(calorieTarget))
+          : DIET_COPY.empty.describeWithoutGoal,
+      slots: emptySlots.map(slot => ({ name: slot.name, time: slot.time })),
+      onCreateDiet: () => router.navigate("/diet/new"),
+      onOpenHistory: hasPreviousDiets
+        ? () => router.navigate("/diet/history")
+        : undefined,
+    },
+    foodSheet: {
+      visible: foodSheet.isOpen,
+      onClose: () => setFoodSheet({ isOpen: false }),
+      meals,
+      initialMealId: foodSheet.mealId,
+      loading: createEntry.isPending,
+      description: isToday
+        ? undefined
+        : DIET_COPY.describeLoggingOn(describeDate(selectedDate, false)),
+      onConfirm: addFood,
+    },
+    actionsSheet: {
+      visible: isActionsOpen,
+      dietName,
+      onClose: () => setIsActionsOpen(false),
+      onDeactivate: () => {
+        setIsDeactivateRequested(true)
+        setIsActionsOpen(false)
+      },
+      onDismiss: () => {
+        if (!isDeactivateRequested) return
+
+        setIsDeactivateRequested(false)
+        setIsDeactivateOpen(true)
+      },
+    },
+    deactivateSheet: {
+      visible: isDeactivateOpen,
+      onClose: () => setIsDeactivateOpen(false),
+      loading: deactivate.isPending,
+      onConfirm: confirmDeactivate,
+    },
+  }
+}
+
+export type DietState = ReturnType<typeof useDiet>
+
+export default useDiet
