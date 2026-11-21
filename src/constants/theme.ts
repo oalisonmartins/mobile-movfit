@@ -434,8 +434,8 @@ const emptyState = (p: Palette) => ({
 })
 
 const skeleton = (p: Palette) => ({
-  base: p.track,
-  highlight: p.shimmer,
+  base: withAlpha(p.track, 0.45),
+  highlight: p.track,
 })
 
 const sheet = (p: Palette) => ({

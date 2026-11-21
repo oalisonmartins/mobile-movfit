@@ -4,23 +4,39 @@ import { Skeleton } from "./Skeleton"
 
 type Props = {
   cards?: number
+  accessibilityLabel?: string
 }
 
-export const ScreenSkeleton = ({ cards = 3 }: Props) => {
+export const ScreenSkeleton = ({
+  cards = 3,
+  accessibilityLabel = "Carregando",
+}: Props) => {
   const {
     theme: { sizes, spacing, radii },
   } = useUnistyles()
+  const cardKeys = Array.from(
+    { length: cards },
+    (_, position) => `skeleton-card-${position}`,
+  )
 
   return (
-    <View style={{ gap: sizes.screen.sectionGap }}>
+    <View
+      accessible
+      accessibilityRole="progressbar"
+      accessibilityLabel={accessibilityLabel}
+      style={{ gap: sizes.screen.sectionGap }}
+    >
       <View style={{ gap: spacing[2] }}>
         <Skeleton width="40%" />
         <Skeleton width="70%" height={sizes.skeleton.title} />
         <Skeleton width="90%" />
       </View>
-      {Array.from({ length: cards }, (_, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: lista estática
-        <Skeleton key={i} height={sizes.skeleton.card} radius={radii["2xl"]} />
+      {cardKeys.map(cardKey => (
+        <Skeleton
+          key={cardKey}
+          height={sizes.skeleton.card}
+          radius={radii.card}
+        />
       ))}
     </View>
   )

@@ -11,6 +11,8 @@ import {
 import { useUnistyles } from "react-native-unistyles"
 import { useReduceMotion } from "@/hooks/use-reduce-motion"
 
+const SHIMMER_WIDTH = 300
+
 type Props = {
   width?: DimensionValue
   height?: number
@@ -23,11 +25,13 @@ export const Skeleton = ({ width = "100%", height, radius, style }: Props) => {
     theme: { colors, motion, radii, sizes },
   } = useUnistyles()
   const reduceMotion = useReduceMotion()
-  const x = useRef(new Animated.Value(0)).current
+  const shimmerProgress = useRef(new Animated.Value(0)).current
+
   useEffect(() => {
     if (reduceMotion) return
+
     const loop = Animated.loop(
-      Animated.timing(x, {
+      Animated.timing(shimmerProgress, {
         toValue: 1,
         duration: motion.shimmer,
         easing: Easing.inOut(Easing.ease),
@@ -35,28 +39,32 @@ export const Skeleton = ({ width = "100%", height, radius, style }: Props) => {
       }),
     )
     loop.start()
+
     return () => loop.stop()
-  }, [reduceMotion, x, motion.shimmer])
-  const translateX = x.interpolate({
+  }, [reduceMotion, shimmerProgress, motion.shimmer])
+
+  const translateX = shimmerProgress.interpolate({
     inputRange: [0, 1],
-    outputRange: [-300, 300],
+    outputRange: [-SHIMMER_WIDTH, SHIMMER_WIDTH],
   })
-  const s = colors.skeleton
+  const skeletonColors = colors.skeleton
+
   return (
     <View
-      accessibilityLabel="Carregando"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
       style={[
         {
           width,
           height: height ?? sizes.skeleton.line,
-          borderRadius: radius ?? radii.sm,
-          backgroundColor: s.base,
+          borderRadius: radius ?? radii.md,
+          backgroundColor: skeletonColors.base,
           overflow: "hidden",
         },
         style,
       ]}
     >
-      {!reduceMotion && (
+      {reduceMotion ? null : (
         <Animated.View
           style={{
             position: "absolute",
@@ -67,10 +75,14 @@ export const Skeleton = ({ width = "100%", height, radius, style }: Props) => {
           }}
         >
           <LinearGradient
-            colors={[s.base, s.highlight, s.base]}
+            colors={[
+              skeletonColors.base,
+              skeletonColors.highlight,
+              skeletonColors.base,
+            ]}
             start={{ x: 0, y: 0.5 }}
             end={{ x: 1, y: 0.5 }}
-            style={{ flex: 1, width: 300 }}
+            style={{ flex: 1, width: SHIMMER_WIDTH }}
           />
         </Animated.View>
       )}
