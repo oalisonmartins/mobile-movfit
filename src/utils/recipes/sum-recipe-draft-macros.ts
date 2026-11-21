@@ -1,0 +1,22 @@
+import type { RecipeIngredientDraft, RecipeMacros } from "@/types/recipe-draft"
+import { parseDecimal } from "@/utils/numbers/parse-decimal"
+
+export const sumRecipeDraftMacros = (
+  ingredients: RecipeIngredientDraft[],
+): RecipeMacros =>
+  ingredients.reduce(
+    (total, ingredient) => {
+      const amount = parseDecimal(ingredient.amount)
+      const safeAmount = Number.isFinite(amount) ? amount : 0
+
+      return {
+        calories:
+          total.calories + ingredient.macrosPerUnit.calories * safeAmount,
+        proteins:
+          total.proteins + ingredient.macrosPerUnit.proteins * safeAmount,
+        carbs: total.carbs + ingredient.macrosPerUnit.carbs * safeAmount,
+        fats: total.fats + ingredient.macrosPerUnit.fats * safeAmount,
+      }
+    },
+    { calories: 0, proteins: 0, carbs: 0, fats: 0 },
+  )
