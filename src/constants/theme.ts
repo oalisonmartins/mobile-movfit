@@ -1,3 +1,4 @@
+import { mixColors } from "@/utils/colors/mix-colors"
 import { withAlpha } from "@/utils/colors/with-alpha"
 
 const lightPalette = {
@@ -918,7 +919,7 @@ const water = (p: Palette) => ({
 
 const folder = (p: Palette) => {
   const idle = {
-    back: withAlpha(p.track, 0.5),
+    back: mixColors(p.background, p.track, 0.5),
     sheet: p.track,
     sheetText: p.ink2,
     front: p.card,
@@ -943,9 +944,9 @@ const folder = (p: Palette) => {
       idle: { ...idle, accent: p.successInk },
       active: {
         back: p.successSoft,
-        sheet: withAlpha(p.success, 0.24),
+        sheet: mixColors(p.successSoft, p.success, 0.18),
         sheetText: p.successInk,
-        front: withAlpha(p.success, 0.12),
+        front: mixColors(p.successSoft, p.success, 0.08),
         frontLine: p.success,
         meta: p.ink2,
         accent: p.successInk,

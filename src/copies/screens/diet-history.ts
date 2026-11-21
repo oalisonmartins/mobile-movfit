@@ -2,7 +2,7 @@ const DIET_HISTORY_COPY = {
   title: "Minhas dietas",
   newDiet: "Nova dieta",
   current: "Em uso",
-  activeLabel: "em uso",
+  activeLabel: "Em uso",
   describePrevious: (count: number) => `Anteriores · ${count}`,
   defaultDietName: "Dieta sem nome",
   describeCalories: (calories: string) => `${calories} kcal`,
