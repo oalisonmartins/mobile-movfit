@@ -567,6 +567,15 @@ const auth = (p: Palette) => ({
   divider: { line: p.track, text: p.muted2 },
 })
 
+const today = (p: Palette) => ({
+  bellDot: p.danger,
+  bellDotRing: p.background,
+  goalTrack: p.track,
+  agendaDivider: p.track,
+  doneBackground: p.successStrong,
+  doneIcon: "#ffffff",
+})
+
 const onboarding = (p: Palette) => ({
   stepDone: p.brand,
   stepPending: p.track,
@@ -941,6 +950,7 @@ const buildColors = (p: Palette) => ({
   shareCard: shareCard(p),
   auth: auth(p),
   onboarding: onboarding(p),
+  today: today(p),
   workout: workout(p),
   meal: meal(p),
   diet: diet(p),

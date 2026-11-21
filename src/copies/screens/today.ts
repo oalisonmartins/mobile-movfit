@@ -1,0 +1,54 @@
+const TODAY_COPY = {
+  goals: {
+    eat: "Comer",
+    drink: "Beber",
+    train: "Treinar",
+    describeTarget: (target: string) => `de ${target}`,
+    workoutDone: "Feito",
+    workoutPending: "Hoje",
+    restDay: "Descanso",
+    noPlan: "Sem plano",
+    restDayDescription: "Dia de recuperar",
+    noPlanDescription: "Crie seu plano",
+  },
+  now: "Agora",
+  later: "Ainda hoje",
+  nextAction: {
+    describeMeal: (name: string, time: string) => `${name}, às ${time}`,
+    describeMealDetails: (foodsCount: number, calories: string) =>
+      `${foodsCount === 1 ? "1 alimento" : `${foodsCount} alimentos`} do plano · ${calories} kcal`,
+    logMeal: (name: string) => `Registrar ${name.toLowerCase()} do plano`,
+    describeWorkout: (letter: string, name: string) =>
+      `Treino ${letter} · ${name}`,
+    workoutDetails: "É dia de treino. Bora?",
+    startWorkout: "Ver treino de hoje",
+    waterTitle: "Hora de beber água",
+    describeWaterDetails: (remaining: string) =>
+      `Faltam ${remaining} para a meta`,
+    addWater: (amount: string) => `Beber ${amount}`,
+    doneTitle: "Tudo em dia",
+    doneDetails: "Metas de hoje cumpridas. Aproveite o descanso.",
+  },
+  agenda: {
+    water: "Água",
+    describeWaterRemaining: (remaining: string) =>
+      `Faltam ${remaining} para a meta`,
+    waterDone: "Meta de hoje batida",
+    describeWorkout: (letter: string) => `Treino ${letter}`,
+    describeWorkoutDone: (time: string) => `Concluído às ${time}`,
+    workoutPending: "Ainda não feito",
+    startWorkout: "Começar",
+    weight: "Pesagem",
+    weightOff: "Lembrete desligado",
+    today: "Hoje",
+    tomorrow: "Amanhã",
+  },
+  mealLogged: (name: string) => `${name} registrado como planejado`,
+  waterAdded: (amount: string) => `${amount} registrados`,
+  notificationsLabel: (count: number) =>
+    count === 0
+      ? "Notificações"
+      : `Notificações, ${count === 1 ? "1 nova" : `${count} novas`}`,
+} as const
+
+export { TODAY_COPY }
