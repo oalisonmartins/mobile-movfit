@@ -2,7 +2,7 @@ import * as Haptics from "expo-haptics"
 import {
   Check,
   ChevronDown,
-  MessageSquarePlus,
+  NotebookPen,
   PencilLine,
 } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
@@ -10,6 +10,15 @@ import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
+import {
+  fontSize,
+  fonts,
+  motion,
+  radii,
+  sizes,
+  spacing,
+} from "@/constants/theme"
+import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import type { UnitSystem } from "@/enums/profile"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutSessionStore } from "@/stores/workout"
@@ -22,8 +31,17 @@ import { useWorkoutSession } from "./context"
 import { SetInput } from "./SetInput"
 
 export const SET_ROW_HANDLE_WIDTH = 32
-export const SET_ROW_LABEL_WIDTH = 44
-export const SET_ROW_CHECK_SIZE = 40
+export const SET_ROW_LABEL_WIDTH = 40
+export const SET_ROW_CHECK_SIZE = 44
+export const SET_ROW_GAP = 6
+
+const ROW_RADIUS = 14
+const ROW_BORDER_WIDTH = 1.5
+const CHECK_BORDER_WIDTH = 1.5
+const CHEVRON_STROKE_WIDTH = 2.6
+const DETAILS_MIN_HEIGHT = 28
+
+const { grid: COPY } = WORKOUT_EXECUTION_COPY
 
 type Props = {
   workoutSet: WorkoutSessionSet
@@ -39,7 +57,7 @@ const formatPlaceholder = (value: number | null | undefined) =>
 
 export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
   const {
-    theme: { colors, radii, sizes, spacing },
+    theme: { colors },
   } = useUnistyles()
   const {
     exercise,
@@ -58,6 +76,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
   )
 
   const run = colors.workout.run
+  const set = run.set
   const isCompleted = workoutSet.completedAt !== null
   const isCurrent = workoutSet.id === nextPendingSetId
   const previousSet = previousExercise?.sets[setIndex]
@@ -78,7 +97,6 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
     workoutSet.notes,
   ].filter(detail => detail !== null)
   const hasDetails = details.length > 0
-  const canAddDetails = isCompleted || isCurrent
   const canChangeType = !workoutSet.isPlanned
 
   const toggleCompleted = () => {
@@ -95,7 +113,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
     const weightInKg = workoutSet.weightInKg ?? suggestedWeightInKg
 
     if (reps === null) {
-      toast.error("Informe as repetições da série")
+      toast.error(COPY.missingReps)
       return
     }
 
@@ -116,26 +134,34 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
     dismissRestPrompt()
   }
 
+  const getCheckColor = () => {
+    if (isCompleted) return run.setDone.check
+    if (isCurrent) return set.addText
+
+    return set.border
+  }
+
   const openDetails = () =>
     openSetEditor({ setId: workoutSet.id, mode: "details" })
 
   return (
-    <View
-      style={{
-        gap: spacing[1],
-        marginBottom: spacing[1.5],
-        paddingVertical: spacing[1.5],
-        paddingRight: spacing[1.5],
-        borderRadius: radii.field,
-        borderWidth: 1.5,
-        borderColor: isCurrent ? run.set.currentBorder : "transparent",
-        backgroundColor: isCompleted
-          ? run.setDone.background
-          : colors.panel.background,
+    <SortableList.Surface
+      liftedStyle={{
+        backgroundColor: set.liftedBackground,
+        borderColor: set.liftedBorder,
       }}
+      style={[
+        styles.container,
+        {
+          borderColor: isCurrent ? set.currentBorder : "transparent",
+          backgroundColor: isCompleted
+            ? run.setDone.background
+            : colors.surface.card,
+        },
+      ]}
     >
-      <View style={[styles.row, { gap: spacing[1.5] }]}>
-        <SortableList.Handle accessibilityLabel={`Reordenar série ${label}`} />
+      <View style={styles.row}>
+        <SortableList.Handle accessibilityLabel={COPY.describeReorder(label)} />
 
         {canChangeType ? (
           <Pressable
@@ -143,36 +169,33 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
               openSetEditor({ setId: workoutSet.id, mode: "type" })
             }
             accessibilityRole="button"
-            accessibilityLabel={`Série ${label}, tipo ${option?.label ?? ""}. Alterar tipo`}
-            hitSlop={spacing[1]}
-            style={({ pressed }) => [
-              styles.label,
-              {
-                width: SET_ROW_LABEL_WIDTH,
-                gap: spacing[0.5],
-                borderRadius: radii.control,
-                backgroundColor: pressed
-                  ? colors.panel.link.pressed
-                  : "transparent",
-              },
-            ]}
+            accessibilityLabel={COPY.describeType(
+              label,
+              option?.label ?? "",
+              true,
+            )}
+            style={({ pressed }) => [styles.label, pressed && styles.pressed]}
           >
-            <Text variant="bodyStrong" color={typeColor}>
+            <Text color={typeColor} style={styles.labelText}>
               {label}
             </Text>
             <ChevronDown
-              size={sizes.icon.xs - 2}
+              size={sizes.icon.xs}
               color={typeColor}
-              strokeWidth={2.6}
+              strokeWidth={CHEVRON_STROKE_WIDTH}
             />
           </Pressable>
         ) : (
           <View
             accessible
-            accessibilityLabel={`Série ${label}, tipo ${option?.label ?? ""}`}
-            style={[styles.label, { width: SET_ROW_LABEL_WIDTH }]}
+            accessibilityLabel={COPY.describeType(
+              label,
+              option?.label ?? "",
+              false,
+            )}
+            style={styles.label}
           >
-            <Text variant="bodyStrong" color={typeColor}>
+            <Text color={typeColor} style={styles.labelText}>
               {label}
             </Text>
           </View>
@@ -184,8 +207,8 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
             toDisplayWeight(suggestedWeightInKg, unitSystem),
           )}
           isDecimal
-          isDisabled={isCompleted}
-          accessibilityLabel={`Carga da série ${label} em ${units.weight}`}
+          isCompleted={isCompleted}
+          accessibilityLabel={COPY.describeWeight(label, units.weight)}
           onCommit={weight =>
             updateSet({
               exerciseIndex,
@@ -201,8 +224,8 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
         <SetInput
           value={workoutSet.reps}
           placeholder={formatPlaceholder(suggestedReps)}
-          isDisabled={isCompleted}
-          accessibilityLabel={`Repetições da série ${label}`}
+          isCompleted={isCompleted}
+          accessibilityLabel={COPY.describeReps(label)}
           onCommit={reps =>
             updateSet({ exerciseIndex, setId: workoutSet.id, patch: { reps } })
           }
@@ -212,93 +235,104 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
           onPress={toggleCompleted}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: isCompleted }}
-          accessibilityLabel={`Concluir série ${label}`}
+          accessibilityLabel={COPY.describeComplete(label)}
           style={({ pressed }) => [
             styles.check,
-            {
-              width: SET_ROW_CHECK_SIZE,
-              height: SET_ROW_CHECK_SIZE,
-              borderRadius: radii.control,
-              borderWidth: isCompleted ? 0 : 1.5,
-              borderColor: isCurrent ? run.set.currentBorder : run.set.border,
-              backgroundColor: isCompleted
-                ? run.setDone.checkBackground
-                : "transparent",
-              opacity: pressed ? 0.7 : 1,
-            },
+            isCompleted
+              ? { backgroundColor: run.setDone.checkBackground }
+              : {
+                  borderWidth: CHECK_BORDER_WIDTH,
+                  borderColor: isCurrent ? set.currentBorder : set.border,
+                },
+            pressed && styles.pressed,
           ]}
         >
           <Check
             size={sizes.icon.md}
-            color={
-              isCompleted
-                ? run.setDone.check
-                : isCurrent
-                  ? run.set.currentBorder
-                  : run.set.check
-            }
+            color={getCheckColor()}
             strokeWidth={isCompleted ? 3 : 2.4}
           />
         </Pressable>
       </View>
 
-      {hasDetails || canAddDetails ? (
+      {hasDetails || isCurrent ? (
         <Pressable
           onPress={openDetails}
           accessibilityRole="button"
           accessibilityLabel={
             hasDetails
-              ? `Editar RIR e nota da série ${label}: ${details.join(", ")}`
-              : `Adicionar RIR ou nota na série ${label}`
+              ? COPY.describeEditDetails(label, details.join(", "))
+              : COPY.describeAddDetails(label)
           }
-          hitSlop={spacing[1]}
-          style={({ pressed }) => [
-            styles.row,
-            {
-              gap: spacing[1],
-              paddingLeft: SET_ROW_HANDLE_WIDTH + spacing[1.5] + spacing[2],
-              opacity: pressed ? 0.6 : 1,
-            },
-          ]}
+          style={({ pressed }) => [styles.details, pressed && styles.pressed]}
         >
           {hasDetails ? (
             <PencilLine size={sizes.icon.xs} color={colors.text.muted} />
           ) : (
-            <MessageSquarePlus
-              size={sizes.icon.xs}
-              color={colors.addButton.text}
-            />
+            <NotebookPen size={sizes.icon.xs} color={set.addText} />
           )}
           <Text
             variant="caption"
-            color={hasDetails ? colors.text.muted : colors.addButton.text}
+            color={hasDetails ? colors.text.muted : set.addText}
             numberOfLines={2}
-            style={styles.detailsText}
+            style={hasDetails ? styles.detailsText : styles.detailsAdd}
           >
-            {hasDetails ? details.join(" · ") : "Adicionar RIR ou nota"}
+            {hasDetails ? details.join(" · ") : COPY.addDetails}
           </Text>
         </Pressable>
       ) : null}
-    </View>
+    </SortableList.Surface>
   )
 }
 
 const styles = StyleSheet.create({
+  container: {
+    gap: spacing[0.5],
+    marginTop: spacing[1],
+    paddingVertical: spacing[1],
+    paddingRight: spacing[1],
+    borderRadius: ROW_RADIUS,
+    borderWidth: ROW_BORDER_WIDTH,
+  },
   row: {
     flexDirection: "row",
     alignItems: "center",
+    gap: SET_ROW_GAP,
   },
   label: {
-    height: SET_ROW_CHECK_SIZE,
+    width: SET_ROW_LABEL_WIDTH,
+    height: sizes.minTouch,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    gap: 1,
+  },
+  labelText: {
+    fontFamily: fonts.extrabold,
+    fontSize: fontSize.md,
   },
   check: {
+    width: SET_ROW_CHECK_SIZE,
+    height: SET_ROW_CHECK_SIZE,
+    borderRadius: radii.full,
     alignItems: "center",
     justifyContent: "center",
   },
+  pressed: {
+    opacity: motion.pressedOpacity,
+  },
+  details: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[1.5],
+    minHeight: DETAILS_MIN_HEIGHT,
+    paddingLeft: SET_ROW_HANDLE_WIDTH + SET_ROW_LABEL_WIDTH + SET_ROW_GAP * 2,
+  },
   detailsText: {
     flex: 1,
+  },
+  detailsAdd: {
+    flex: 1,
+    fontFamily: fonts.bold,
   },
 })

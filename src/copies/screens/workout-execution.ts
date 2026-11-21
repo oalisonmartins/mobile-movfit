@@ -21,6 +21,24 @@ const WORKOUT_EXECUTION_COPY = {
       `Exercício ${exercise} de ${exercises} · ${doneSets} de ${sets} ${sets === 1 ? "série" : "séries"}`,
     guide: "Orientações de execução",
   },
+  grid: {
+    set: "Série",
+    reps: "Reps",
+    addSet: "Adicionar série",
+    addDetails: "Adicionar RIR ou nota",
+    describeReorder: (label: string) => `Reordenar série ${label}`,
+    describeType: (label: string, type: string, canChange: boolean) =>
+      `Série ${label}, tipo ${type}${canChange ? ". Alterar tipo" : ""}`,
+    describeWeight: (label: string, unit: string) =>
+      `Carga da série ${label} em ${unit}`,
+    describeReps: (label: string) => `Repetições da série ${label}`,
+    describeComplete: (label: string) => `Concluir série ${label}`,
+    describeEditDetails: (label: string, details: string) =>
+      `Editar RIR e nota da série ${label}: ${details}`,
+    describeAddDetails: (label: string) =>
+      `Adicionar RIR ou nota na série ${label}`,
+    missingReps: "Informe as repetições da série",
+  },
   target: {
     title: "Meta de hoje",
     describeLabel: (headline: string, difference: string | null) =>

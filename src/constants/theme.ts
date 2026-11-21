@@ -721,6 +721,12 @@ const workout = (p: Palette) => ({
       text: p.ink,
       check: p.placeholder,
       currentBorder: p.brand,
+      field: p.background,
+      hint: p.line2,
+      liftedBackground: p.track,
+      liftedBorder: p.brand,
+      addBorder: p.line,
+      addText: p.brandText,
     },
     setDone: {
       background: p.successSoft,

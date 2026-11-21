@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react"
 import { StyleSheet, TextInput } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { fontSize, fonts } from "@/constants/theme"
 
-const INPUT_HEIGHT = 40
+const INPUT_HEIGHT = 44
+const INPUT_RADIUS = 12
 const MAX_LENGTH = 6
 
 type Props = {
   value: number | null
   placeholder: string
   isDecimal?: boolean
-  isDisabled?: boolean
+  isCompleted?: boolean
   accessibilityLabel: string
   onCommit: (value: number | null) => void
 }
@@ -33,16 +35,17 @@ export const SetInput = ({
   value,
   placeholder,
   isDecimal = false,
-  isDisabled = false,
+  isCompleted = false,
   accessibilityLabel,
   onCommit,
 }: Props) => {
   const {
-    theme: { colors, radii, typography },
+    theme: { colors },
   } = useUnistyles()
   const [text, setText] = useState(formatValue(value))
   const [isFocused, setIsFocused] = useState(false)
   const input = colors.input
+  const set = colors.workout.run.set
 
   useEffect(() => {
     setText(currentText =>
@@ -62,10 +65,10 @@ export const SetInput = ({
       value={text}
       onChangeText={changeText}
       placeholder={placeholder}
-      placeholderTextColor={input.placeholder}
+      placeholderTextColor={set.hint}
       keyboardType={isDecimal ? "decimal-pad" : "number-pad"}
       maxLength={MAX_LENGTH}
-      editable={!isDisabled}
+      editable={!isCompleted}
       selectTextOnFocus
       accessibilityLabel={accessibilityLabel}
       selectionColor={input.selection}
@@ -74,17 +77,10 @@ export const SetInput = ({
       onBlur={() => setIsFocused(false)}
       style={[
         styles.input,
-        typography.bodyStrong,
         {
-          color: input.text,
-          borderRadius: radii.control,
-          borderWidth: isFocused ? 1.5 : 1,
-          borderColor: isFocused
-            ? input.borderFocus
-            : isDisabled
-              ? "transparent"
-              : input.border,
-          backgroundColor: isDisabled ? "transparent" : input.backgroundSubtle,
+          color: isCompleted ? colors.workout.run.setDone.text : input.text,
+          borderColor: isFocused ? input.borderFocus : "transparent",
+          backgroundColor: set.field,
         },
       ]}
     />
@@ -95,7 +91,12 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     height: INPUT_HEIGHT,
+    minWidth: 0,
     paddingVertical: 0,
+    borderRadius: INPUT_RADIUS,
+    borderWidth: 1.5,
+    fontFamily: fonts.extrabold,
+    fontSize: fontSize.md,
     textAlign: "center",
     fontVariant: ["tabular-nums"],
   },
