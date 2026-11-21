@@ -4,6 +4,7 @@ import { protectedApi } from "@/lib/axios/protected-api"
 import { publicApi } from "@/lib/axios/public-api"
 import { queryClient } from "@/lib/query/client"
 import { Tokens, useSession } from "@/stores/session"
+import type { SocialCredential } from "@/types/social-sign-in"
 import { toApiError } from "@/utils/to-api-error"
 import { sessionService } from "./session-service"
 
@@ -58,6 +59,20 @@ export const authService = {
     } catch (err) {
       useSession.getState().clearSession()
       throw toApiError(err)
+    }
+  },
+  signinWithSocialProvider: async (credential: SocialCredential) => {
+    try {
+      const { data: tokens } = await publicApi.post<Tokens>("/auth/social", {
+        provider: credential.provider,
+        identityToken: credential.identityToken,
+        name: credential.name,
+      })
+
+      await sessionService.startSession(tokens)
+    } catch (error) {
+      useSession.getState().clearSession()
+      throw toApiError(error)
     }
   },
   signout: async () => {
