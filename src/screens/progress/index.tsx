@@ -29,8 +29,12 @@ export const ProgressScreen = ({
     <ProgressTabs {...view} accessibilityLabel={PROGRESS_COPY.tabsLabel} />
   )
 
-  if (view.value === "measurements")
-    return <BodyMeasurementScreen headerAccessory={tabs} />
+  const top = (
+    <>
+      <ProgressHeader {...header} />
+      {tabs}
+    </>
+  )
 
   const renderContent = () => {
     if (isPending) return <ScreenSkeleton cards={2} />
@@ -48,16 +52,19 @@ export const ProgressScreen = ({
 
   return (
     <View style={styles.container}>
-      <Screen
-        withDock
-        onRefresh={onRetry}
-        refreshing={isRefreshing}
-        contentStyle={styles.content}
-      >
-        <ProgressHeader {...header} />
-        {tabs}
-        {renderContent()}
-      </Screen>
+      {view.value === "measurements" ? (
+        <BodyMeasurementScreen header={top} />
+      ) : (
+        <Screen
+          withDock
+          onRefresh={onRetry}
+          refreshing={isRefreshing}
+          contentStyle={styles.content}
+        >
+          {top}
+          {renderContent()}
+        </Screen>
+      )}
       <AreaGlow area="progress" />
       <WeightReminderSheet.Root {...reminderSheet}>
         <WeightReminderSheet.PermissionToggler />

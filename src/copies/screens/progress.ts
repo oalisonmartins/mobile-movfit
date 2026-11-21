@@ -33,6 +33,17 @@ const PROGRESS_COPY = {
     registered: "Peso registrado, suas metas foram recalculadas",
     tooltip: "Peso",
   },
+  measurements: {
+    title: "Evolução",
+    describeDescription: (unit: string) =>
+      `Quanto cada medida mudou, em ${unit}`,
+    periodLabel: "Período",
+    periods: [
+      { value: "30", label: "30d" },
+      { value: "90", label: "90d" },
+      { value: "all", label: "Tudo" },
+    ],
+  },
 } as const
 
 export { PROGRESS_COPY }

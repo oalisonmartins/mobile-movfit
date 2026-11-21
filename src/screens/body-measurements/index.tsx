@@ -1,21 +1,21 @@
 import { addDays, subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
 import { type ReactNode, useEffect, useMemo, useState } from "react"
+import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { AppTopbar } from "@/components/common/AppTopbar"
 import {
   EmptyState,
   ErrorState,
   ScreenSkeleton,
 } from "@/components/common/Feedback"
 import { HistoryHint } from "@/components/common/HistoryHint"
-import { ChipGroup, SegmentedTabs } from "@/components/common/Input"
-import { PageHeader, Screen } from "@/components/common/Layout"
-import { Panel } from "@/components/common/Panel"
+import { ChipGroup } from "@/components/common/Input"
+import { Screen } from "@/components/common/Layout"
 import { Text } from "@/components/common/Text"
 import { MeasurementComparison } from "@/components/screens/body-measurement/MeasurementComparison"
 import { MeasurementInsight } from "@/components/screens/body-measurement/MeasurementInsight"
 import { NewBodyMeasurementForm } from "@/components/screens/body-measurement/NewBodyMeasurementForm"
+import { PeriodPills } from "@/components/screens/progress/PeriodPills"
 import { MEASUREMENT_INTERVAL_DAYS } from "@/constants/body-measurement-guide"
 import { CHART_DATE_FORMAT } from "@/constants/dates"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
@@ -24,7 +24,9 @@ import {
   MEASUREMENT_COMPARISON_LIMIT,
   MEASUREMENT_COMPARISON_MAX_GROUPS,
 } from "@/constants/progress-history"
+import { fonts, spacing } from "@/constants/theme"
 import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
+import { PROGRESS_COPY } from "@/copies/screens/progress"
 import {
   BODY_MEASUREMENT_SITES,
   type BodyMeasurementSite,
@@ -43,18 +45,16 @@ import { toApiDate } from "@/utils/dates/to-api-date"
 import { describeMeasurementProgress } from "@/utils/progress/describe-measurement-progress"
 import { getDeltaTone } from "@/utils/progress/get-delta-tone"
 
-const PERIODS = [
-  { value: "30", label: "30d" },
-  { value: "90", label: "90d" },
-  { value: "all", label: "Tudo" },
-] as const
+const { measurements: COPY } = PROGRESS_COPY
+const PERIODS = COPY.periods
+const CARD_RADIUS = 24
 type Period = (typeof PERIODS)[number]["value"]
 
 type Props = {
-  headerAccessory?: ReactNode
+  header: ReactNode
 }
 
-export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
+export const BodyMeasurementScreen = ({ header }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -107,11 +107,10 @@ export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
     evolution.refetch()
   }
 
-  const header = <PageHeader title="Progresso" actions={headerAccessory} />
-
   if (latest.isPending || suggested.isPending) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen withDock contentStyle={styles.content}>
+        {header}
         <ScreenSkeleton cards={3} />
       </Screen>
     )
@@ -120,7 +119,8 @@ export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
   if (latest.isError) {
     return (
       <Screen
-        header={<AppTopbar />}
+        withDock
+        contentStyle={styles.content}
         onRefresh={refetch}
         refreshing={latest.isRefetching}
       >
@@ -206,23 +206,29 @@ export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
 
   return (
     <Screen
-      header={<AppTopbar />}
+      withDock
+      contentStyle={styles.content}
       onRefresh={refetch}
       refreshing={latest.isRefetching || evolution.isRefetching}
     >
       {header}
-
-      <Panel.Root>
-        <Panel.Header
-          title="Evolução"
-          description={`Quanto cada músculo mudou, em ${lengthUnit}`}
-        />
-        <SegmentedTabs
-          fullWidth
-          options={[...PERIODS]}
-          value={period}
-          onChange={setPeriod}
-        />
+      <View style={[styles.card, { backgroundColor: colors.surface.card }]}>
+        <View style={styles.cardHeader}>
+          <View style={styles.cardTitle}>
+            <Text variant="bodyLg" style={styles.title}>
+              {COPY.title}
+            </Text>
+            <Text variant="caption" tone="muted">
+              {COPY.describeDescription(lengthUnit)}
+            </Text>
+          </View>
+          <PeriodPills
+            options={PERIODS}
+            value={period}
+            onChange={setPeriod}
+            accessibilityLabel={COPY.periodLabel}
+          />
+        </View>
 
         {selected.length === 0 ? (
           <EmptyState
@@ -318,7 +324,7 @@ export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
             selected.includes(site) ? seriesColors[slotOf(site)] : undefined
           }
         />
-      </Panel.Root>
+      </View>
 
       <NewBodyMeasurementForm
         sites={selected.length ? selected : available.slice(0, 4)}
@@ -338,3 +344,28 @@ export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
     </Screen>
   )
 }
+
+const styles = StyleSheet.create({
+  content: {
+    paddingTop: spacing[3],
+    gap: spacing[4],
+  },
+  card: {
+    gap: spacing[3],
+    padding: spacing[4],
+    borderRadius: CARD_RADIUS,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: spacing[2],
+  },
+  cardTitle: {
+    flex: 1,
+    gap: spacing[0.5],
+  },
+  title: {
+    fontFamily: fonts.extrabold,
+  },
+})

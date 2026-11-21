@@ -1,12 +1,12 @@
-import { Pressable, StyleSheet, View } from "react-native"
+import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Chart as ChartPrimitive } from "@/components/common/Charts"
 import { Text } from "@/components/common/Text"
-import { fonts, radii, spacing } from "@/constants/theme"
+import { PeriodPills } from "@/components/screens/progress/PeriodPills"
+import { spacing } from "@/constants/theme"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
 
 const CARD_RADIUS = 24
-const PILL_HEIGHT = 32
 const AREA_FROM_OPACITY = 0.28
 
 type Period<T extends string> = {
@@ -39,36 +39,10 @@ export const Chart = <T extends string>({
 
   return (
     <View style={[styles.card, { backgroundColor: colors.surface.card }]}>
-      <View
-        accessibilityRole="radiogroup"
+      <PeriodPills
+        {...period}
         accessibilityLabel={PROGRESS_COPY.weight.periodLabel}
-        style={styles.periods}
-      >
-        {period.options.map(option => {
-          const isSelected = option.value === period.value
-
-          return (
-            <Pressable
-              key={option.value}
-              onPress={() => period.onChange(option.value)}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: isSelected }}
-              style={[
-                styles.pill,
-                isSelected && { backgroundColor: area.soft },
-              ]}
-            >
-              <Text
-                variant="sm"
-                color={isSelected ? area.ink : colors.text.muted}
-                style={styles.pillText}
-              >
-                {option.label}
-              </Text>
-            </Pressable>
-          )
-        })}
-      </View>
+      />
       {hint ? (
         <Text variant="sm" tone="muted" style={styles.hint}>
           {hint}
@@ -115,19 +89,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[3.5],
     paddingBottom: spacing[2.5],
     borderRadius: CARD_RADIUS,
-  },
-  periods: {
-    flexDirection: "row",
-    gap: spacing[1.5],
-  },
-  pill: {
-    height: PILL_HEIGHT,
-    paddingHorizontal: spacing[3.5],
-    borderRadius: radii.full,
-    justifyContent: "center",
-  },
-  pillText: {
-    fontFamily: fonts.bold,
   },
   hint: {
     paddingVertical: spacing[6],
