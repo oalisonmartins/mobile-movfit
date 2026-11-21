@@ -2,6 +2,7 @@ const DIET_COPY = {
   defaultDietName: "Minha dieta",
   edit: "Editar dieta",
   more: "Mais opções da dieta",
+  newRecipe: "Nova receita",
   tabs: {
     label: "Dieta",
     today: "Hoje",
@@ -55,10 +56,6 @@ const DIET_COPY = {
       "Monte suas refeições uma vez e registre cada uma com um toque.",
     createDiet: "Montar uma dieta",
     openHistory: "Ver minhas dietas",
-  },
-  recipesSoon: {
-    title: "Suas receitas aparecem aqui",
-    description: "Guarde receitas e registre uma porção com um toque.",
   },
   menu: {
     label: "Opções da dieta",

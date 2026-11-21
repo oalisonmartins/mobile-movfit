@@ -1,12 +1,7 @@
-import { BookOpen } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
-import {
-  EmptyState,
-  ErrorState,
-  ScreenSkeleton,
-} from "@/components/common/Feedback"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
 import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
 import { DayPicker } from "@/components/screens/diet/DayPicker"
@@ -20,8 +15,12 @@ import { MealTimeline } from "@/components/screens/diet/MealTimeline"
 import { spacing } from "@/constants/theme"
 import { DIET_COPY } from "@/copies/screens/diet"
 import type { DietState } from "@/hooks/useDiet"
+import type { RecipesState } from "@/hooks/useRecipes"
+import { RecipesScreen } from "@/screens/recipes"
 
-type Props = DietState
+type Props = DietState & {
+  recipes: RecipesState
+}
 
 export const DietScreen = ({
   isPending,
@@ -40,6 +39,7 @@ export const DietScreen = ({
   emptyState,
   menuSheet,
   deactivateSheet,
+  recipes,
 }: Props) => {
   const renderToday = () => {
     if (!hasDiet) return <DietEmptyState {...emptyState} />
@@ -68,17 +68,9 @@ export const DietScreen = ({
   }
 
   const renderContent = () => {
+    if (selectedTab === "recipes") return <RecipesScreen {...recipes} />
     if (isPending) return <ScreenSkeleton cards={3} />
     if (error) return <ErrorState message={error.message} onRetry={refresh} />
-    if (selectedTab === "recipes")
-      return (
-        <EmptyState
-          icon={BookOpen}
-          tone="success"
-          title={DIET_COPY.recipesSoon.title}
-          description={DIET_COPY.recipesSoon.description}
-        />
-      )
 
     return renderToday()
   }
@@ -91,7 +83,14 @@ export const DietScreen = ({
         refreshing={isRefreshing}
         contentStyle={styles.content}
       >
-        <DietHeader {...header} />
+        <DietHeader
+          {...header}
+          onEdit={selectedTab === "today" ? header.onEdit : undefined}
+          onMore={selectedTab === "today" ? header.onMore : undefined}
+          onNewRecipe={
+            selectedTab === "recipes" ? recipes.onNewRecipe : undefined
+          }
+        />
         <DietTabs selectedTab={selectedTab} onChange={onTabChange} />
         {renderContent()}
       </Screen>

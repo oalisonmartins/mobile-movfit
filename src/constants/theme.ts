@@ -853,6 +853,28 @@ const dietEditor = (p: Palette) => ({
   addMeal: p.brandText,
 })
 
+const recipes = (p: Palette) => ({
+  card: p.card,
+  divider: p.track,
+  badgeBackground: withAlpha(p.background, 0.82),
+  badgeIcon: p.success,
+  badgeText: p.successInk,
+  coverButton: withAlpha(p.background, 0.7),
+  coverButtonIcon: p.ink,
+  portionSelectedBackground: p.successSoft,
+  portionSelectedBorder: p.success,
+  portionSelectedText: p.successInk,
+  portionBorder: p.line,
+  portionText: p.ink2,
+  coverPickerBorder: p.line2,
+  coverPickerBackground: p.card,
+  coverPickerText: p.ink2,
+  amountBackground: p.background,
+  amountBorder: p.line,
+  removeIcon: p.muted2,
+  summaryBorder: p.track,
+})
+
 const productSheet = (p: Palette) => ({
   tile: { background: p.successSoft, icon: p.success },
   portionBackground: p.background,
@@ -1057,6 +1079,7 @@ const buildColors = (p: Palette) => ({
   water: water(p),
   addFood: addFood(p),
   productSheet: productSheet(p),
+  recipes: recipes(p),
   dietEditor: dietEditor(p),
   dietDetail: dietDetail(p),
   scanner: scanner(),

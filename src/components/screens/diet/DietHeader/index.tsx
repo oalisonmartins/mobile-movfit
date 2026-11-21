@@ -1,4 +1,4 @@
-import { Ellipsis, Pencil } from "lucide-react-native"
+import { Ellipsis, Pencil, Plus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { IconButton } from "@/components/common/Button"
@@ -12,6 +12,7 @@ type Props = {
   onAvatarPress: () => void
   onEdit?: () => void
   onMore?: () => void
+  onNewRecipe?: () => void
 }
 
 export const DietHeader = ({
@@ -20,6 +21,7 @@ export const DietHeader = ({
   onAvatarPress,
   onEdit,
   onMore,
+  onNewRecipe,
 }: Props) => {
   const {
     theme: { colors },
@@ -41,6 +43,16 @@ export const DietHeader = ({
           iconColor={colors.text.secondary}
           accessibilityLabel={DIET_COPY.edit}
           onPress={onEdit}
+        />
+      ) : null}
+      {onNewRecipe ? (
+        <IconButton
+          icon={Plus}
+          tone="ghost"
+          iconSize={sizes.icon.xl}
+          iconColor={colors.text.secondary}
+          accessibilityLabel={DIET_COPY.newRecipe}
+          onPress={onNewRecipe}
         />
       ) : null}
       {onMore ? (
