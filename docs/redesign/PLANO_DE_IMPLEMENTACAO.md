@@ -819,4 +819,15 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 
 | Tela | Desvio | Motivo |
 | --- | --- | --- |
-| — | — | — |
+| Bloco 0 | Commit `style: format codebase with 80 line width` antes das pendências e merge da `main` pulado | A `main` já falhava no lint (largura 80 sem reformatar) e as pendências já estavam sobre a `main` atual |
+| Bloco 1 · `ConfirmSheet`, `Skeleton`, `ErrorState`, `TextField` | Estendidos no lugar (`BottomSheet/ConfirmSheet`, `Feedback/*`, `Input/*`) em vez de criar arquivos novos | Já existiam e são usados por várias telas; evita duplicação |
+| Bloco 1 · `LetterTile` | Em `src/components/common/LetterTile` | É usado pelo `WeekDayPicker` (comum) e por onboarding e treino |
+| Bloco 1 · `MacroBar` | Chama-se `MacroSplitBar` | `Progress/MacroBar` já existe com outro papel (progresso de um macro) |
+| Bloco 1 · `EmptyState` | Novo em `common/EmptyState` convive com `Feedback/EmptyState` até o bloco 16 | O antigo é cartão e ainda é usado pelas telas não redesenhadas |
+| Bloco 1 · `Stepper` | `common/Stepper` (em linha) convive com `Input/Stepper` (campo) | Formatos diferentes; o de campo sai na limpeza se ficar sem uso |
+| Bloco 1 · `PlanFolder`, `Skeleton`, `IdealRangeBars` | Tons do canvas fora da paleta (`#1f1e2c`, `#0f2a18`, `#1d4a2b`, `#163a22`) derivados de tokens existentes com transparência | Regra de não criar cor nova |
+| Bloco 1 · Letreiro | Degradê lilás→violeta só no escuro; no claro, violeta→violeta profundo | Contraste do lilás sobre o fundo claro |
+| Bloco 1 · Botão Apple | Branco no escuro e preto no claro; cores do logotipo do Google ficam no componente | Regras de marca da Apple e do Google |
+| Bloco 1 · Avisos | Erro que fica até tocar ainda não aplicado | O `Toaster` do `sonner-native` não tem duração por tipo; entra no bloco 16 junto com a revisão das chamadas de `toast` |
+| Bloco 1 · `Icon` | Nomes sem abreviação (`chevronRight`, `close`, `settings`, `arrowUp`) e sem `ig` | Regra de nomes; o lucide 1.x não tem mais ícones de marca |
+| Bloco 1 · Radar | Rótulo do grupo com meta semanal batida ganha "✓" além do verde | Significado nunca só pela cor |
