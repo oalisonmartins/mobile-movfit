@@ -1,4 +1,3 @@
-import { Mail } from "lucide-react-native"
 import { Control, UseFormSetFocus } from "react-hook-form"
 import {
   ControlledInput,
@@ -18,7 +17,6 @@ export const SigninFields = ({ control, setFocus }: Props) => {
         control={control}
         name="email"
         label="E-mail"
-        icon={Mail}
         placeholder="voce@email.com"
         autoCapitalize="none"
         autoComplete="email"

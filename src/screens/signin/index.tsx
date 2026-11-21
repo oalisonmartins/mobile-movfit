@@ -1,13 +1,21 @@
 import { Link } from "expo-router"
-import { Control, UseFormHandleSubmit, UseFormSetFocus } from "react-hook-form"
+import type {
+  Control,
+  UseFormHandleSubmit,
+  UseFormSetFocus,
+} from "react-hook-form"
+import { StyleSheet } from "react-native"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
 import { Auth } from "@/components/screens/Auth"
+import { CredentialErrorBanner } from "@/components/screens/Auth/CredentialErrorBanner"
 import { spacing } from "@/constants/theme"
-import { SigninSchema } from "@/schemas/auth"
+import { SIGNIN_COPY } from "@/copies/screens/signin"
+import type { SigninSchema } from "@/schemas/auth"
 
 interface SigninScreenProps {
   isSubmitting: boolean
+  hasCredentialError: boolean
   control: Control<SigninSchema>
   onSubmit: (data: SigninSchema) => Promise<void>
   handleSubmit: UseFormHandleSubmit<SigninSchema>
@@ -16,6 +24,7 @@ interface SigninScreenProps {
 
 export const SigninScreen = ({
   isSubmitting,
+  hasCredentialError,
   control,
   onSubmit,
   handleSubmit,
@@ -23,41 +32,50 @@ export const SigninScreen = ({
 }: SigninScreenProps) => {
   return (
     <Auth.Root>
-      <Auth.Header
-        title="Que bom te ver de novo"
-        subtitle="Entre para continuar de onde parou."
-      />
+      <Auth.Header title={SIGNIN_COPY.title} subtitle={SIGNIN_COPY.subtitle} />
 
       <Auth.Panel>
+        {hasCredentialError ? (
+          <CredentialErrorBanner message={SIGNIN_COPY.credentialError} />
+        ) : null}
+
         <Auth.Form>
           <Auth.SigninFields control={control} setFocus={setFocus} />
 
           <Link href="/(auth)/forgot-password" asChild>
             <Text
-              variant="label"
+              variant="bodyStrong"
               tone="brand"
               accessibilityRole="link"
-              style={{ alignSelf: "flex-end", paddingVertical: spacing[1] }}
+              style={styles.forgotPassword}
             >
-              Esqueci a senha
+              {SIGNIN_COPY.forgotPassword}
             </Text>
           </Link>
-
-          <Button
-            label="Entrar"
-            size="lg"
-            fullWidth
-            loading={isSubmitting}
-            onPress={handleSubmit(onSubmit)}
-          />
         </Auth.Form>
 
+        <Button
+          label={SIGNIN_COPY.submit}
+          size="lg"
+          fullWidth
+          loading={isSubmitting}
+          onPress={handleSubmit(onSubmit)}
+        />
+
         <Auth.SwitchLink
-          label="Ainda não tem conta?"
-          action="Criar conta"
+          label={SIGNIN_COPY.switchLabel}
+          action={SIGNIN_COPY.switchAction}
           href="/(auth)/signup"
         />
       </Auth.Panel>
     </Auth.Root>
   )
 }
+
+const styles = StyleSheet.create({
+  forgotPassword: {
+    alignSelf: "flex-end",
+    paddingVertical: spacing[1.5],
+    paddingHorizontal: spacing[1],
+  },
+})

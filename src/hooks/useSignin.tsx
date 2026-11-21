@@ -1,10 +1,18 @@
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner-native"
+import { ApiError } from "@/api/errors"
+import { INVALID_CREDENTIALS_ERROR_CODE } from "@/constants/auth/error-codes"
+import { SIGNIN_COPY } from "@/copies/screens/signin"
 import { SigninSchema, signinSchema } from "@/schemas/auth"
 import { authService } from "@/services/auth-service"
 
+const isCredentialError = (error: unknown) =>
+  error instanceof ApiError && error.code === INVALID_CREDENTIALS_ERROR_CODE
+
 const useSignin = () => {
+  const [hasCredentialError, setHasCredentialError] = useState(false)
   const {
     control,
     handleSubmit,
@@ -21,13 +29,18 @@ const useSignin = () => {
   })
 
   const onSubmit = async (data: SigninSchema) => {
+    setHasCredentialError(false)
+
     try {
       await authService.signin(data)
     } catch (error) {
+      if (isCredentialError(error)) {
+        setHasCredentialError(true)
+        return
+      }
+
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Algo deu errado. Tente novamente.",
+        error instanceof Error ? error.message : SIGNIN_COPY.genericError,
       )
     }
   }
@@ -38,6 +51,7 @@ const useSignin = () => {
     isSubmitting,
     handleSubmit,
     setFocus,
+    hasCredentialError,
   }
 }
 
