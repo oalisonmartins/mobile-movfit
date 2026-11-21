@@ -23,14 +23,15 @@ export const Sheets = ({ sheets, size, palette }: Props) => {
     theme: { shadows },
   } = useUnistyles()
   const dimensions = FOLDER_DIMENSIONS[size]
-  const middlePosition = (sheets.length - 1) / 2
+  const visibleSheets = sheets.slice(0, dimensions.maxSheets)
+  const middlePosition = (visibleSheets.length - 1) / 2
 
-  return sheets.map((sheet, position) => (
+  return visibleSheets.map((sheet, position) => (
     <View
       key={sheet.id}
       style={[
         styles.sheet,
-        shadows.card,
+        dimensions.hasSheetShadow && shadows.card,
         {
           top: dimensions.sheetTop + (position % 2) * SHEET_STAGGER,
           left: dimensions.sheetLeft + position * dimensions.sheetStep,

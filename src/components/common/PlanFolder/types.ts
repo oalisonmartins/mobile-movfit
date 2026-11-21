@@ -31,6 +31,9 @@ export const FOLDER_DIMENSIONS = {
     sheetTilt: 2.5,
     sheetFontSize: 20,
     frontHeight: 126,
+    maxSheets: 7,
+    hasSheetShadow: true,
+    frontShadow: "cardHover",
   },
   sm: {
     height: 164,
@@ -45,5 +48,8 @@ export const FOLDER_DIMENSIONS = {
     sheetTilt: 3,
     sheetFontSize: 15,
     frontHeight: 96,
+    maxSheets: 5,
+    hasSheetShadow: false,
+    frontShadow: "card",
   },
 } as const

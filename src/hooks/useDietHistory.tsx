@@ -1,4 +1,4 @@
-import { useQueries } from "@tanstack/react-query"
+import { type UseQueryResult, useQueries } from "@tanstack/react-query"
 import { router } from "expo-router"
 import type { PlanFolderSheet } from "@/components/common/PlanFolder"
 import { DIET_HISTORY_COPY } from "@/copies/screens/diet-history"
@@ -17,6 +17,9 @@ const toSheets = (meals: DietMeal[]): PlanFolderSheet[] =>
     name: pickMealIcon(meal.scheduledTimeInSeconds),
   }))
 
+const toSheetsByDiet = (results: UseQueryResult<DietMeal[]>[]) =>
+  results.map(result => toSheets(result.data ?? []))
+
 const sortByNewest = (diets: DietSummary[]) =>
   [...diets].sort(
     (first, second) => second.createdAt.getTime() - first.createdAt.getTime(),
@@ -28,22 +31,20 @@ const openDiet = (dietId: string) =>
 const useDietHistory = () => {
   const diets = useDiets()
   const allDiets = diets.data ?? []
-  const mealsQueries = useQueries({
+  const sheetsByDiet = useQueries({
     queries: allDiets.map(diet => ({
       queryKey: keys.diets.meals(diet.id),
       queryFn: () => dietService.getMeals(diet.id),
     })),
+    combine: toSheetsByDiet,
   })
-  const mealsByDietId = new Map(
-    allDiets.map((diet, dietIndex) => [
-      diet.id,
-      mealsQueries[dietIndex]?.data ?? [],
-    ]),
+  const sheetsByDietId = new Map(
+    allDiets.map((diet, dietIndex) => [diet.id, sheetsByDiet[dietIndex] ?? []]),
   )
 
   const toFolder = (diet: DietSummary) => {
-    const meals = mealsByDietId.get(diet.id) ?? []
-    const mealsLabel = DIET_HISTORY_COPY.describeMealsCount(meals.length)
+    const sheets = sheetsByDietId.get(diet.id) ?? []
+    const mealsLabel = DIET_HISTORY_COPY.describeMealsCount(sheets.length)
 
     return {
       id: diet.id,
@@ -51,7 +52,7 @@ const useDietHistory = () => {
       value: DIET_HISTORY_COPY.describeCalories(
         formatNumber(diet.totalCalories),
       ),
-      sheets: toSheets(meals),
+      sheets,
       macroGrams: {
         proteins: diet.totalProteinsInGrams,
         carbohydrates: diet.totalCarbohydratesInGrams,

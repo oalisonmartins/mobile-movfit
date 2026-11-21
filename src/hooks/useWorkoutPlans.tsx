@@ -1,4 +1,4 @@
-import { useQueries } from "@tanstack/react-query"
+import { type UseQueryResult, useQueries } from "@tanstack/react-query"
 import { router } from "expo-router"
 import type { PlanFolderSheet } from "@/components/common/PlanFolder"
 import { GOAL_LABELS } from "@/constants/labels"
@@ -19,6 +19,9 @@ const toSheets = (workoutDays: WorkoutDay[]): PlanFolderSheet[] =>
       : [],
   )
 
+const toSheetsByPlan = (results: UseQueryResult<WorkoutDay[]>[]) =>
+  results.map(result => toSheets(result.data ?? []))
+
 const sortByNewest = (plans: WorkoutPlan[]) =>
   [...plans].sort(
     (first, second) => second.createdAt.getTime() - first.createdAt.getTime(),
@@ -33,21 +36,19 @@ const openPlan = (workoutPlanId: string) =>
 const useWorkoutPlans = () => {
   const plans = useWorkoutPlansQuery()
   const allPlans = plans.data ?? []
-  const daysQueries = useQueries({
+  const sheetsByPlan = useQueries({
     queries: allPlans.map(plan => ({
       queryKey: keys.workouts.planDays(plan.id),
       queryFn: () => workoutService.getPlanDays(plan.id),
     })),
+    combine: toSheetsByPlan,
   })
-  const daysByPlanId = new Map(
-    allPlans.map((plan, planIndex) => [
-      plan.id,
-      daysQueries[planIndex]?.data ?? [],
-    ]),
+  const sheetsByPlanId = new Map(
+    allPlans.map((plan, planIndex) => [plan.id, sheetsByPlan[planIndex] ?? []]),
   )
 
   const toFolder = (plan: WorkoutPlan) => {
-    const sheets = toSheets(daysByPlanId.get(plan.id) ?? [])
+    const sheets = sheetsByPlanId.get(plan.id) ?? []
 
     return {
       id: plan.id,

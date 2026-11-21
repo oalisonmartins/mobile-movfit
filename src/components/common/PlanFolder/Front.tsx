@@ -43,7 +43,7 @@ export const Front = ({
     <View
       style={[
         styles.front,
-        shadows.cardHover,
+        shadows[dimensions.frontShadow],
         {
           height: dimensions.frontHeight,
           paddingVertical: isLarge ? spacing[3.5] : spacing[2.5],
