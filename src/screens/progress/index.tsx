@@ -67,8 +67,9 @@ export const ProgressScreen = ({
       )}
       <AreaGlow area="progress" />
       <WeightReminderSheet.Root {...reminderSheet}>
-        <WeightReminderSheet.PermissionToggler />
-        <WeightReminderSheet.Config />
+        <WeightReminderSheet.Header />
+        <WeightReminderSheet.DayPicker />
+        <WeightReminderSheet.Schedule />
         <WeightReminderSheet.SubmitButton />
       </WeightReminderSheet.Root>
     </View>

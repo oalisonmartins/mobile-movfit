@@ -1,13 +1,12 @@
-import { createContext, Dispatch, SetStateAction, use } from "react"
-import { ReminderConfig } from "@/stores/weight-reminder"
+import { createContext, use } from "react"
+import type { WeekDay } from "@/enums/workout"
 
 interface WeightReminderSheetContextData {
-  remindersConfig: ReminderConfig
-  setRemindersConfig: Dispatch<SetStateAction<ReminderConfig>>
-  remindersTime: string
-  setRemindersTime: Dispatch<SetStateAction<string>>
-  timeError?: string
-  toggleReminderPermission: (isAllowed: boolean) => void
+  isEnabled: boolean
+  setIsEnabled: (isEnabled: boolean) => void
+  weekDay: WeekDay
+  setWeekDay: (weekDay: WeekDay) => void
+  nextDates: string[]
   submit: () => Promise<void>
 }
 

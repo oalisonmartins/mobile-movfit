@@ -6,6 +6,30 @@ const PROGRESS_COPY = {
   tabsLabel: "Progresso",
   reminder: "Lembrete de pesagem",
   newMeasurement: "Nova medição",
+  reminderSheet: {
+    title: "Lembrete de pesagem",
+    description:
+      "Pesar sempre no mesmo dia da semana deixa a curva mais confiável.",
+    toggle: "Ativar lembrete",
+    weekDay: "Dia da semana",
+    weekDayLabel: "Dia da semana do lembrete",
+    weekDayLetters: {
+      MONDAY: "S",
+      TUESDAY: "T",
+      WEDNESDAY: "Q",
+      THURSDAY: "Q",
+      FRIDAY: "S",
+      SATURDAY: "S",
+      SUNDAY: "D",
+    },
+    frequency: "A cada 2 semanas",
+    describeNext: (dates: string[]) => `Próximos: ${dates.join(" e ")}`,
+    save: "Salvar lembrete",
+    saved: "Lembrete de pesagem salvo",
+    disabled: "Lembrete desativado",
+    permissionDenied:
+      "Permita as notificações do Movfit para receber o lembrete",
+  },
   weight: {
     lastSevenDays: "nos últimos 7 dias",
     noRecentChange: "sem variação nos últimos 7 dias",

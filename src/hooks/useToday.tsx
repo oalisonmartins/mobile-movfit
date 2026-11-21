@@ -28,7 +28,6 @@ import { useNotificationsStore } from "@/stores/notifications"
 import { useWeightReminder } from "@/stores/weight-reminder"
 import type { DietMeal } from "@/types/diet"
 import { findNextPlanMeal } from "@/utils/dashboard/find-next-plan-meal"
-import { getNextWeightReminder } from "@/utils/dashboard/get-next-weight-reminder"
 import { pickNextAction } from "@/utils/dashboard/pick-next-action"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
@@ -43,6 +42,7 @@ import { getInitials } from "@/utils/get-initials"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
+import { getWeightReminderOccurrences } from "@/utils/progress/get-weight-reminder-occurrences"
 import { formatVolume } from "@/utils/units/format-volume"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
 import { findNextWorkoutDay } from "@/utils/workouts/find-next-workout-day"
@@ -83,7 +83,7 @@ const useToday = () => {
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const sessions = useWorkoutHistory()
-  const reminderConfig = useWeightReminder(state => state.config)
+  const reminderSettings = useWeightReminder(state => state.settings)
   const createHydrationEntry = useCreateHydrationEntry()
   const createNutritionEntries = useCreateNutritionEntries()
   const [isLoggingMeal, setIsLoggingMeal] = useState(false)
@@ -164,11 +164,12 @@ const useToday = () => {
       isFirstDayItemDone("water") &&
       isFirstDayItemDone("workout"))
 
-  const nextReminder = reminderConfig.isAllowed
-    ? getNextWeightReminder({
-        weekDays: reminderConfig.allowedWeekDays,
-        timeInSeconds: reminderConfig.allowedTimeInSeconds,
-      })
+  const nextReminder = reminderSettings.isEnabled
+    ? (getWeightReminderOccurrences({
+        weekDay: reminderSettings.weekDay,
+        startsOn: reminderSettings.startsOn,
+        count: 1,
+      })[0] ?? null)
     : null
 
   const describeTrainingGoal = () => {

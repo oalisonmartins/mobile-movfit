@@ -8,6 +8,12 @@ export const WEIGHT_REMINDER_CHANNEL = {
 
 export const WEIGHT_REMINDER_ID_PREFIX = "weight-reminder-"
 
+export const WEIGHT_REMINDER_TIME_IN_SECONDS = 7 * 3600
+
+export const WEIGHT_REMINDER_INTERVAL_DAYS = 14
+
+export const WEIGHT_REMINDER_SCHEDULED_COUNT = 6
+
 export const NOTIFICATION_TYPES = ["weight", "water", "workout"] as const
 
 export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {

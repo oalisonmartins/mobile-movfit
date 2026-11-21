@@ -1,10 +1,20 @@
-import { ReactNode, useEffect, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import { toast } from "sonner-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
-import { useWeightReminder } from "@/stores/weight-reminder"
-import { isValidClock } from "@/utils/dates/is-valid-clock"
+import { WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
+import { PROGRESS_COPY } from "@/copies/screens/progress"
+import {
+  getWeightReminderStart,
+  useWeightReminder,
+} from "@/stores/weight-reminder"
+import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { requestNotificationPermission } from "@/utils/notifications/request-notification-permission"
+import { getWeightReminderOccurrences } from "@/utils/progress/get-weight-reminder-occurrences"
 import { WeightReminderSheetContext } from "./context"
+
+const { reminderSheet: COPY } = PROGRESS_COPY
+const PREVIEW_COUNT = 2
+const SHORT_DATE_FORMAT = "d MMM"
 
 type Props = {
   isVisible: boolean
@@ -13,85 +23,57 @@ type Props = {
 }
 
 export const Root = ({ isVisible, closeSheet, children }: Props) => {
-  const { config, setConfig } = useWeightReminder()
-
-  const [remindersConfig, setRemindersConfig] = useState(config)
-  const [remindersTime, setRemindersTime] = useState(
-    maskTime(remindersConfig.allowedTimeInSeconds),
-  )
+  const { settings, setSettings } = useWeightReminder()
+  const [isEnabled, setIsEnabled] = useState(settings.isEnabled)
+  const [weekDay, setWeekDay] = useState(settings.weekDay)
 
   useEffect(() => {
-    if (isVisible) setRemindersConfig(config)
-  }, [isVisible, config])
+    if (!isVisible) return
 
-  const timeError =
-    remindersConfig.isAllowed && !isValidClock(remindersTime)
-      ? "Horário inválido"
-      : undefined
+    setIsEnabled(settings.isEnabled)
+    setWeekDay(settings.weekDay)
+  }, [isVisible, settings])
+
+  const canKeepStart =
+    settings.isEnabled && settings.weekDay === weekDay && settings.startsOn
+  const startsOn = canKeepStart
+    ? settings.startsOn
+    : getWeightReminderStart(weekDay)
+
+  const nextDates = getWeightReminderOccurrences({
+    weekDay,
+    startsOn,
+    count: PREVIEW_COUNT,
+  }).map(
+    date =>
+      `${WEEK_DAY_SHORT_LABELS[weekDay].toLowerCase()}, ${formatInTimezone(date, SHORT_DATE_FORMAT)}`,
+  )
 
   const submit = async () => {
-    if (timeError) return
-
-    const isNotificationsAllowed = await requestNotificationPermission()
-
-    if (remindersConfig.isAllowed && !isNotificationsAllowed) {
-      toast.error("Permita as notificações do Movfit para receber o lembrete")
+    if (isEnabled && !(await requestNotificationPermission())) {
+      toast.error(COPY.permissionDenied)
       return
     }
 
-    setConfig({
-      ...remindersConfig,
-      allowedTimeInSeconds: timeToSeconds(remindersTime),
-    })
-
-    toast.success(
-      remindersConfig.isAllowed
-        ? "Lembrete de pesagem salvo"
-        : "Lembrete desativado",
-    )
-
+    setSettings({ isEnabled, weekDay, startsOn })
+    toast.success(isEnabled ? COPY.saved : COPY.disabled)
     closeSheet()
-  }
-
-  const toggleReminderPermission = (isAllowed: boolean) => {
-    setRemindersConfig(config => ({ ...config, isAllowed }))
   }
 
   return (
     <WeightReminderSheetContext
       value={{
-        remindersConfig,
-        setRemindersConfig,
-        remindersTime,
-        setRemindersTime,
-        timeError,
-        toggleReminderPermission,
+        isEnabled,
+        setIsEnabled,
+        weekDay,
+        setWeekDay,
+        nextDates,
         submit,
       }}
     >
-      <BottomSheet
-        visible={isVisible}
-        onClose={closeSheet}
-        title="Lembrete de pesagem"
-        description="Escolha os dias e o horário para lembrarmos você."
-      >
+      <BottomSheet visible={isVisible} onClose={closeSheet}>
         {children}
       </BottomSheet>
     </WeightReminderSheetContext>
   )
-}
-
-const maskTime = (timeInSeconds: number) => {
-  const hours = Math.floor(timeInSeconds / 3600)
-  const minutes = Math.floor((timeInSeconds % 3600) / 60)
-
-  const time = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`
-
-  return time
-}
-
-const timeToSeconds = (time: string): number => {
-  const [hours, minutes] = time.split(":").map(Number)
-
-  return hours * 3600 + minutes * 60
 }

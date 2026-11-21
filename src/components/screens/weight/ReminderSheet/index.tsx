@@ -1,11 +1,13 @@
-import { Config } from "./Config"
-import { PermissionToggler } from "./PermissionToggler"
+import { DayPicker } from "./DayPicker"
+import { Header } from "./Header"
 import { Root } from "./Root"
+import { Schedule } from "./Schedule"
 import { SubmitButton } from "./SubmitButton"
 
 export const WeightReminderSheet = {
   Root,
-  PermissionToggler,
-  Config,
+  Header,
+  DayPicker,
+  Schedule,
   SubmitButton,
 }
