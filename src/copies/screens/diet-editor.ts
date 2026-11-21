@@ -1,0 +1,63 @@
+const DIET_EDITOR_COPY = {
+  newTitle: "Nova dieta",
+  editTitle: "Editar dieta",
+  cancelNew: "Cancelar",
+  cancelEdit: "Cancelar edição",
+  nameLabel: "Nome da dieta",
+  namePlaceholder: "Ex.: Cutting de verão",
+  plannedVersusGoal: "Planejado × meta diária",
+  describeTarget: (target: string) => ` / ${target} kcal`,
+  describeRemaining: (remaining: string) =>
+    `Faltam ${remaining} kcal para fechar o dia.`,
+  describeExceeded: (exceeded: string) =>
+    `${exceeded} kcal acima da meta do dia.`,
+  onTarget: "Na meta",
+  noTarget: "Sem meta calculada ainda.",
+  meals: "Refeições",
+  addMeal: "Adicionar refeição",
+  addFood: "Alimento",
+  addRecipe: "Receita",
+  describeAddFood: (mealName: string) => `Adicionar alimento ao ${mealName}`,
+  describeAddRecipe: (mealName: string) => `Adicionar receita ao ${mealName}`,
+  describeMealSettings: (mealName: string) => `Ajustar ${mealName}`,
+  describeToggleMeal: (mealName: string, isExpanded: boolean) =>
+    isExpanded ? `Recolher ${mealName}` : `Mostrar alimentos de ${mealName}`,
+  describeMealMeta: (time: string, itemsCount: number) =>
+    `${time} · ${itemsCount} ${itemsCount === 1 ? "item" : "itens"}`,
+  describeKcal: (calories: string) => `${calories} kcal`,
+  describeFoodAmount: (amount: string) => amount,
+  describeRemoveFood: (foodName: string) => `Remover ${foodName}`,
+  describeRemovedFood: (foodName: string) => `${foodName} removido`,
+  undo: "Desfazer",
+  saveNew: "Salvar dieta",
+  saveEdit: "Salvar alterações",
+  created: "Dieta criada",
+  updated: "Dieta atualizada",
+  reviewFields: "Revise os campos destacados",
+  duplicatedFood: "Esse alimento já está nesta refeição",
+  duplicatedIngredient: "Esse ingrediente já está nesta receita",
+  addToMeal: "Adicionar à refeição",
+  addToRecipe: "Adicionar à receita",
+  noActiveDiet: "Você não tem uma dieta ativa para editar",
+  addMealSheet: {
+    title: "Adicionar refeição",
+    description: "Escolha uma refeição ou crie outra.",
+    createMeal: "Criar refeição",
+    allUsed: "Todas as refeições sugeridas já estão na dieta.",
+  },
+  mealSettings: {
+    timeLabel: "Horário",
+    timePlaceholder: "07:00",
+    save: "Salvar",
+    remove: "Remover refeição",
+    invalidTime: "Horário inválido",
+    duplicatedTime: "Horário repetido",
+  },
+  discard: {
+    title: "Descartar alterações?",
+    description: "O que você mudou nesta dieta não será salvo.",
+    confirm: "Descartar",
+  },
+} as const
+
+export { DIET_EDITOR_COPY }

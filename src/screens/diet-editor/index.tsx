@@ -1,0 +1,177 @@
+import { Plus, X } from "lucide-react-native"
+import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
+import { ConfirmSheet } from "@/components/common/BottomSheet"
+import { Button } from "@/components/common/Button"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { FoodSheet } from "@/components/common/FoodSheet"
+import { Input } from "@/components/common/Input"
+import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
+import { Text } from "@/components/common/Text"
+import { DietBuilder } from "@/components/screens/diet/DietBuilder"
+import { MealTypePicker } from "@/components/screens/diet/MealTypePicker"
+import { AddMealSheet } from "@/components/screens/diet-editor/AddMealSheet"
+import { MealBlock } from "@/components/screens/diet-editor/MealBlock"
+import { MealSettingsSheet } from "@/components/screens/diet-editor/MealSettingsSheet"
+import { PlannedVersusGoal } from "@/components/screens/diet-editor/PlannedVersusGoal"
+import { motion, sizes, spacing } from "@/constants/theme"
+import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
+import type { DietEditorState } from "@/hooks/useDietEditor"
+
+type Props = DietEditorState
+
+export const DietEditorScreen = ({
+  title,
+  cancelLabel,
+  submitLabel,
+  isPending,
+  errorMessage,
+  refresh,
+  onCancel,
+  name,
+  planned,
+  mealsError,
+  meals,
+  onAddMeal,
+  isSubmitting,
+  onSubmit,
+  foodSheet,
+  addMealSheet,
+  createMealSheet,
+  mealSettingsSheet,
+  discardSheet,
+}: Props) => {
+  const {
+    theme: { colors },
+  } = useUnistyles()
+
+  const renderContent = () => {
+    if (isPending) return <ScreenSkeleton cards={3} />
+    if (errorMessage)
+      return <ErrorState message={errorMessage} onRetry={refresh} />
+
+    return (
+      <>
+        <Input
+          label={DIET_EDITOR_COPY.nameLabel}
+          placeholder={DIET_EDITOR_COPY.namePlaceholder}
+          {...name}
+        />
+        <PlannedVersusGoal {...planned} />
+        <View style={styles.meals}>
+          <Text
+            variant="label"
+            tone="secondary"
+            accessibilityRole="header"
+            style={styles.mealsTitle}
+          >
+            {DIET_EDITOR_COPY.meals}
+          </Text>
+          {mealsError ? (
+            <Text variant="caption" tone="danger">
+              {mealsError}
+            </Text>
+          ) : null}
+          {meals.map(({ key, foods, recipes, actions, ...meal }) => (
+            <MealBlock.Root key={key} {...meal}>
+              {foods.map(({ key: foodKey, ...food }) => (
+                <MealBlock.Food key={foodKey} {...food} />
+              ))}
+              {recipes.map(({ key: recipeKey, ...recipe }) => (
+                <View key={recipeKey} style={styles.recipe}>
+                  <DietBuilder.RecipeCard {...recipe} />
+                </View>
+              ))}
+              <MealBlock.Actions {...actions} />
+            </MealBlock.Root>
+          ))}
+          <Pressable
+            onPress={onAddMeal}
+            accessibilityRole="button"
+            style={({ pressed }) => [styles.addMeal, pressed && styles.pressed]}
+          >
+            <Plus size={sizes.icon.md} color={colors.dietEditor.addMeal} />
+            <Text variant="bodyLg" color={colors.dietEditor.addMeal}>
+              {DIET_EDITOR_COPY.addMeal}
+            </Text>
+          </Pressable>
+        </View>
+      </>
+    )
+  }
+
+  return (
+    <View style={styles.container}>
+      <Screen
+        withDock={false}
+        contentStyle={styles.content}
+        header={
+          <BackHeader
+            title={title}
+            backIcon={X}
+            backLabel={cancelLabel}
+            onBack={onCancel}
+          />
+        }
+        footer={
+          isPending || errorMessage ? undefined : (
+            <StickyFooter>
+              <Button
+                label={submitLabel}
+                size="lg"
+                loading={isSubmitting}
+                onPress={onSubmit}
+                style={styles.submit}
+              />
+            </StickyFooter>
+          )
+        }
+      >
+        {renderContent()}
+      </Screen>
+      <FoodSheet {...foodSheet} />
+      <AddMealSheet {...addMealSheet} />
+      <MealTypePicker.CreateSheet {...createMealSheet} />
+      <MealSettingsSheet {...mealSettingsSheet} />
+      <ConfirmSheet
+        {...discardSheet}
+        title={DIET_EDITOR_COPY.discard.title}
+        description={DIET_EDITOR_COPY.discard.description}
+        confirmLabel={DIET_EDITOR_COPY.discard.confirm}
+        destructive
+      />
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    gap: spacing[4],
+  },
+  meals: {
+    gap: spacing[2.5],
+  },
+  mealsTitle: {
+    paddingHorizontal: spacing[1],
+  },
+  recipe: {
+    paddingVertical: spacing[2],
+  },
+  addMeal: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: spacing[2],
+    minHeight: sizes.minTouch,
+    paddingHorizontal: spacing[1],
+  },
+  pressed: {
+    opacity: motion.pressedOpacity,
+  },
+  submit: {
+    flex: 1,
+  },
+})
