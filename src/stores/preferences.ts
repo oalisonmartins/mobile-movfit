@@ -27,26 +27,16 @@ export const NOTIFICATION_OPTIONS = [
 
 export type NotificationOptionId = (typeof NOTIFICATION_OPTIONS)[number]["id"]
 
-export interface WeightReminder {
-  enabled: boolean
-  days: number[]
-  time: string
-}
-
 interface PreferencesState {
   notifications: Record<NotificationOptionId, boolean>
-  weightReminder: WeightReminder
   setNotifications: (n: Record<NotificationOptionId, boolean>) => void
-  setWeightReminder: (r: WeightReminder) => void
 }
 
 export const usePreferences = create<PreferencesState>()(
   persist(
     set => ({
       notifications: { workout: true, water: true, meals: false, weekly: true },
-      weightReminder: { enabled: false, days: [0], time: "07:00" },
       setNotifications: notifications => set({ notifications }),
-      setWeightReminder: weightReminder => set({ weightReminder }),
     }),
     {
       name: "movfit:preferences",

@@ -12,11 +12,6 @@ interface ProfileResponse {
   profile: Profile
 }
 
-interface SavePreferencesInput {
-  profile: UpdateProfileInput
-  dietPreference: UpdateDietPreferenceInput
-}
-
 const updateProfile = async (input: UpdateProfileInput) => {
   try {
     const {
@@ -65,9 +60,4 @@ export const profileService = {
   updateProfile,
 
   updateDietPreference,
-
-  savePreferences: async (input: SavePreferencesInput) => {
-    await updateProfile(input.profile)
-    await updateDietPreference(input.dietPreference)
-  },
 }

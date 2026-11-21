@@ -294,21 +294,6 @@ const panel = (p: Palette) => ({
   },
 })
 
-const statCard = (p: Palette) => ({
-  background: p.card,
-  border: p.line,
-  label: p.muted2,
-  value: p.ink,
-  unit: p.muted2,
-  sub: p.muted2,
-  spark: {
-    calories: p.brandBar,
-    protein: p.success,
-    water: p.info,
-    weight: p.pink,
-  },
-})
-
 const progress = (p: Palette) => ({
   track: p.track,
   fill: p.brandBar,
@@ -389,20 +374,6 @@ const switchColors = (p: Palette) => ({
   trackOff: p.line2,
   trackOn: p.brand,
   thumb: "#ffffff",
-})
-
-const infoNote = (p: Palette) => ({
-  info: { background: p.infoSoft, text: p.infoInk, icon: p.infoInk },
-  warning: {
-    background: p.warningSoft,
-    text: p.warningInk,
-    icon: p.warningInk,
-  },
-  success: {
-    background: p.successSoft,
-    text: p.successInk,
-    icon: p.successInk,
-  },
 })
 
 const emptyState = (p: Palette) => ({
@@ -793,11 +764,6 @@ const workout = (p: Palette) => ({
   },
 })
 
-const addButton = (p: Palette) => ({
-  border: p.line2,
-  text: p.brandText,
-})
-
 const meal = (p: Palette) => ({
   iconBackground: p.brandSoft,
   icon: p.brandText,
@@ -1025,41 +991,16 @@ const folder = (p: Palette) => {
 const plan = (p: Palette) => ({
   default: {
     background: p.card,
-    border: p.line,
     title: p.ink,
     text: p.muted2,
     eyebrow: p.brandText,
     check: p.success,
-    buttonBackground: p.card,
-    buttonBorder: p.line2,
-    buttonText: p.ink,
-  },
-  current: {
-    background: p.card,
-    border: p.brand,
-    title: p.ink,
-    text: p.muted2,
-    eyebrow: p.brandText,
-    check: p.success,
-    buttonBackground: p.track,
-    buttonText: p.muted2,
   },
   recommended: {
     background: p.featured,
-    border: p.featuredLine,
     title: p.featuredTitle,
     text: p.featuredText,
     eyebrow: p.featuredAccent,
-    check: p.featuredAccent,
-    buttonGradient: brandGradient(p).brand,
-    buttonText: "#ffffff",
-  },
-  discount: p.successInk,
-  faq: {
-    question: p.ink,
-    answer: p.muted2,
-    chevron: p.muted2,
-    divider: p.line,
   },
 })
 
@@ -1121,18 +1062,15 @@ const buildColors = (p: Palette) => ({
   button: button(p),
   input: input(p),
   panel: panel(p),
-  statCard: statCard(p),
   progress: progress(p),
   segmented: segmented(p),
   chip: chip(p),
   choice: choice(p),
   switch: switchColors(p),
   disabled: disabled(p),
-  infoNote: infoNote(p),
   emptyState: emptyState(p),
   skeleton: skeleton(p),
   sheet: sheet(p),
-  addButton: addButton(p),
   toast: toast(p),
   notification: notification(p),
   chart: chart(p),
@@ -1414,6 +1352,4 @@ export type Theme = typeof lightTheme | typeof darkTheme
 export type Scheme = Theme["scheme"]
 
 export const theme = { light: lightTheme, dark: darkTheme }
-export const getTheme = (scheme: Scheme): Theme => theme[scheme]
-
 export default theme

@@ -1,1 +1,0 @@
-export const PLAN_TARGET_TOLERANCE = 0.05

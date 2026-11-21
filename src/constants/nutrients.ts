@@ -16,12 +16,6 @@ export interface NutrientConfig {
   isLimit: boolean
 }
 
-export const SECONDARY_NUTRIENTS: NutrientConfig[] = [
-  { key: "fibers", label: "Fibras", isLimit: false },
-  { key: "total_sugars", label: "Açúcares totais", isLimit: true },
-  { key: "added_sugars", label: "Açúcares adicionados", isLimit: true },
-]
-
 export const CALORIES_PER_GRAM: Record<MacroKey, number> = {
   proteins: 4,
   carbohydrates: 4,

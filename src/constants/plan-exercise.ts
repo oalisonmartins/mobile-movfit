@@ -3,8 +3,6 @@ import type { UnitSystem } from "@/enums/profile"
 export const REST_STEP_IN_SECONDS = 15
 export const MIN_REST_IN_SECONDS = 0
 export const MAX_REST_IN_SECONDS = 600
-export const MIN_REPS = 1
-export const MAX_REPS = 50
 export const MIN_REPS_IN_RESERVE = 0
 export const MAX_REPS_IN_RESERVE = 5
 export const MIN_SETS = 1

@@ -8,7 +8,6 @@ import type {
   SessionsDuration,
   SetType,
   WeekDay,
-  WorkoutPlanMode,
 } from "@/enums/workout"
 import type { SetTypeCategory } from "@/types/set-type"
 
@@ -33,16 +32,6 @@ export const ACTIVITY_LEVEL_DESCRIPTIONS: Record<ActivityLevel, string> = {
   EXTREMELY_ACTIVE: "Treino pesado diário ou trabalho físico",
 }
 
-export const WORKOUT_PLAN_MODE_LABELS: Record<WorkoutPlanMode, string> = {
-  BASIC: "Básico",
-  ADVANCED: "Avançado",
-}
-
-export const WORKOUT_PLAN_MODE_DESCRIPTIONS: Record<WorkoutPlanMode, string> = {
-  BASIC: "Só séries padrão. Ideal para quem está começando.",
-  ADVANCED: "Aquecimento, preparação, drop set e falha em cada série.",
-}
-
 export const UNIT_SYSTEM_LABELS: Record<UnitSystem, string> = {
   METRIC: "Métrico (kg, cm, ml)",
   IMPERIAL: "Imperial (lb, in, fl oz)",
@@ -53,13 +42,6 @@ export const GOAL_LABELS: Record<Goal, string> = {
   GAIN_MUSCLE: "Ganhar massa muscular",
   RECOMPOSITION: "Recomposição corporal",
   MAINTENANCE: "Manutenção",
-}
-
-export const GOAL_DESCRIPTIONS: Record<Goal, string> = {
-  LOSE_FAT: "Reduzir gordura com déficit calórico, preservando músculo.",
-  GAIN_MUSCLE: "Ganhar massa com superávit calórico controlado.",
-  RECOMPOSITION: "Perder gordura e ganhar músculo ao mesmo tempo.",
-  MAINTENANCE: "Manter o peso atual e a composição corporal.",
 }
 
 export const DIET_TYPE_LABELS: Record<DietType, string> = {
