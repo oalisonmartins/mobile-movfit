@@ -1,12 +1,32 @@
 import { protectedApi } from "@/lib/axios/protected-api"
-import type { WeightEvolution } from "@/types/weight"
+import type { WeightEvolution, WeightLog } from "@/types/weight"
 import { toApiError } from "@/utils/to-api-error"
+
+interface RegisterWeightInput {
+  weight: number
+  date: string
+}
+
+interface WeightLogResponse {
+  weightLog: WeightLog
+}
 
 interface WeightEvolutionResponse {
   weightEvolution: WeightEvolution
 }
 
 export const weightService = {
+  register: async (input: RegisterWeightInput) => {
+    try {
+      const {
+        data: { weightLog },
+      } = await protectedApi.post<WeightLogResponse>("/weight-log", input)
+
+      return weightLog
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
   getEvolution: async (from?: string, to?: string) => {
     try {
       const {
