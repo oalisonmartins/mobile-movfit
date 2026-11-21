@@ -5,8 +5,10 @@ import { toast } from "sonner-native"
 import { SIGNUP_COPY } from "@/copies/screens/signup"
 import { SignupSchema, signupSchema } from "@/schemas/auth"
 import { authService } from "@/services/auth-service"
+import useSocialSignIn from "./useSocialSignIn"
 
 const useSignup = () => {
+  const socialSignIn = useSocialSignIn()
   const [passwordRulesHeight, setPasswordRulesHeight] = useState(0)
 
   const {
@@ -39,6 +41,7 @@ const useSignup = () => {
   }
 
   return {
+    socialSignIn,
     control,
     password,
     passwordRulesHeight,

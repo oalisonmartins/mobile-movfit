@@ -11,9 +11,11 @@ import { Auth } from "@/components/screens/Auth"
 import { CredentialErrorBanner } from "@/components/screens/Auth/CredentialErrorBanner"
 import { spacing } from "@/constants/theme"
 import { SIGNIN_COPY } from "@/copies/screens/signin"
+import type { SocialSignInState } from "@/hooks/useSocialSignIn"
 import type { SigninSchema } from "@/schemas/auth"
 
 interface SigninScreenProps {
+  socialSignIn: SocialSignInState
   isSubmitting: boolean
   hasCredentialError: boolean
   control: Control<SigninSchema>
@@ -29,12 +31,15 @@ export const SigninScreen = ({
   onSubmit,
   handleSubmit,
   setFocus,
+  socialSignIn,
 }: SigninScreenProps) => {
   return (
     <Auth.Root>
       <Auth.Header title={SIGNIN_COPY.title} subtitle={SIGNIN_COPY.subtitle} />
 
       <Auth.Panel>
+        <Auth.SocialButtons socialSignIn={socialSignIn} />
+
         {hasCredentialError ? (
           <CredentialErrorBanner message={SIGNIN_COPY.credentialError} />
         ) : null}

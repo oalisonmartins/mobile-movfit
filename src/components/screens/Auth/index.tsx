@@ -10,6 +10,7 @@ import { Root } from "./Root"
 import { SentEmailCard } from "./SentEmailCard"
 import { SigninFields } from "./SigninFields"
 import { SignupFields } from "./SignupFields"
+import { SocialButtons } from "./SocialButtons"
 import { SwitchLink } from "./SwitchLink"
 import { TermsNotice } from "./TermsNotice"
 
@@ -22,6 +23,7 @@ export const Auth = {
   Footer,
   ResultMessage,
   SentEmailCard,
+  SocialButtons,
   PasswordRules,
   SwitchLink,
   TermsNotice,

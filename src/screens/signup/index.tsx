@@ -4,9 +4,11 @@ import { Button } from "@/components/common/Button"
 import { Auth } from "@/components/screens/Auth"
 import { sizes, spacing } from "@/constants/theme"
 import { SIGNUP_COPY } from "@/copies/screens/signup"
+import type { SocialSignInState } from "@/hooks/useSocialSignIn"
 import { SignupSchema } from "@/schemas/auth"
 
 interface SignupScreenProps {
+  socialSignIn: SocialSignInState
   control: Control<SignupSchema>
   password: string
   passwordRulesHeight: number
@@ -26,6 +28,7 @@ export const SignupScreen = ({
   onSubmit,
   setFocus,
   setPasswordRulesHeight,
+  socialSignIn,
 }: SignupScreenProps) => {
   return (
     <Auth.Root
@@ -36,6 +39,8 @@ export const SignupScreen = ({
       <Auth.Header title={SIGNUP_COPY.title} subtitle={SIGNUP_COPY.subtitle} />
 
       <Auth.Panel>
+        <Auth.SocialButtons socialSignIn={socialSignIn} />
+
         <Auth.Form>
           <Auth.SignupFields control={control} setFocus={setFocus} />
 

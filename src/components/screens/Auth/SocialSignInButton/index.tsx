@@ -2,12 +2,11 @@ import { ActivityIndicator, Pressable, StyleSheet } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { fontSize, radii, sizes, spacing } from "@/constants/theme"
+import type { SocialProvider } from "@/types/social-sign-in"
 import { AppleLogo } from "./AppleLogo"
 import { GoogleLogo } from "./GoogleLogo"
 
 const LOGO_SIZE = 20
-
-export type SocialProvider = "apple" | "google"
 
 type Props = {
   provider: SocialProvider
@@ -28,7 +27,7 @@ export const SocialSignInButton = ({
     theme: { colors, motion },
   } = useUnistyles()
   const { apple, google } = colors.auth.social
-  const isApple = provider === "apple"
+  const isApple = provider === "APPLE"
   const textColor = isApple ? apple.text : google.text
 
   return (

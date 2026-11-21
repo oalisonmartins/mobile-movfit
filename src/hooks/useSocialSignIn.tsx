@@ -71,4 +71,6 @@ const useSocialSignIn = () => {
   }
 }
 
+export type SocialSignInState = ReturnType<typeof useSocialSignIn>
+
 export default useSocialSignIn

@@ -564,6 +564,7 @@ const auth = (p: Palette) => ({
     warning: { background: p.warningSoft, icon: p.warning },
   },
   sentEmail: { background: p.card, icon: p.muted2 },
+  divider: { line: p.track, text: p.muted2 },
 })
 
 const onboarding = (p: Palette) => ({
