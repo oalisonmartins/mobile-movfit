@@ -85,6 +85,7 @@ export const RootStack = () => {
           redirectTo={isSignedIn ? "/onboarding" : "/welcome"}
         >
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="hydration/index" />
           <Stack.Screen name="diet/new" />
           <Stack.Screen name="diet/edit" />
           <Stack.Screen name="diet/history" />

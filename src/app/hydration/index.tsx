@@ -1,12 +1,12 @@
 import { format, subDays } from "date-fns"
+import { router } from "expo-router"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/common/AppTopbar"
 import { Chart, RingChart } from "@/components/common/Charts"
 import { DrinkWater } from "@/components/common/DrinkWater"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { PageHeader, Screen } from "@/components/common/Layout"
+import { BackHeader, PageHeader, Screen } from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { CustomAmountSheet } from "@/components/screens/hydration/CustomAmountSheet"
@@ -45,7 +45,7 @@ const HydrationScreen = () => {
 
   if (hydrationProgress.isPending) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen header={<BackHeader title="Hidratação" onBack={router.back} />}>
         <ScreenSkeleton cards={3} />
       </Screen>
     )
@@ -54,7 +54,7 @@ const HydrationScreen = () => {
   if (hydrationProgress.isError) {
     return (
       <Screen
-        header={<AppTopbar />}
+        header={<BackHeader title="Hidratação" onBack={router.back} />}
         onRefresh={refetch}
         refreshing={hydrationProgress.isRefetching}
       >
@@ -112,7 +112,7 @@ const HydrationScreen = () => {
 
   return (
     <Screen
-      header={<AppTopbar />}
+      header={<BackHeader title="Hidratação" onBack={router.back} />}
       onRefresh={refetch}
       refreshing={hydrationProgress.isRefetching || hydrationLogs.isRefetching}
     >
