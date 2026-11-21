@@ -431,7 +431,7 @@ const sheet = (p: Palette) => ({
   handle: p.line2,
   scrim: p.scrim,
   title: p.ink,
-  description: p.muted2,
+  description: p.ink2,
   closeButton: { background: p.track, icon: p.ink2 },
 })
 

@@ -191,14 +191,12 @@ export const BottomSheet = ({
                 bounces={false}
                 keyboardShouldPersistTaps="handled"
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ gap: spacing[3.5] }}
+                contentContainerStyle={{ gap: spacing[4] }}
               >
                 {children}
               </KeyboardAwareScrollView>
             ) : (
-              <View style={{ gap: spacing[3.5], flexShrink: 1 }}>
-                {children}
-              </View>
+              <View style={{ gap: spacing[4], flexShrink: 1 }}>{children}</View>
             )}
           </Animated.View>
         </View>
