@@ -147,6 +147,17 @@ const TRAINING_WEEK_COPY = {
 const describeTrainingDaysCount = (count: number) =>
   count === 1 ? "1 dia" : `${count} dias`
 
+const ONBOARDING_FOCUS_COPY = {
+  muscles: "Foco muscular",
+  musclesHint: "Nenhum? Tudo bem: o plano fica equilibrado.",
+  measurementsTitle: "Medidas de hoje",
+  optional: "· opcional",
+  measurementsDescription: "Assim você vê a evolução desde o primeiro dia.",
+  measurementPlaceholder: "0,0",
+} as const
+
+const describeFocusCount = (count: number, max: number) => `${count} de ${max}`
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
@@ -167,6 +178,7 @@ const describeStepPosition = (step: number, total: number) =>
 
 export {
   describeAge,
+  describeFocusCount,
   describeStepPosition,
   describeTrainingDaysCount,
   EXPERIENCE_LEVEL_HINTS,
@@ -175,6 +187,7 @@ export {
   ONBOARDING_BODY_COPY,
   ONBOARDING_COPY,
   ONBOARDING_DIET_COPY,
+  ONBOARDING_FOCUS_COPY,
   ONBOARDING_GOAL_COPY,
   ONBOARDING_GOAL_GROUP_LABEL,
   ONBOARDING_ROUTINE_COPY,

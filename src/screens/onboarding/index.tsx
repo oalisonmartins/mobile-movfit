@@ -11,6 +11,7 @@ import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
 import { BodyStep } from "@/components/screens/onboarding/BodyStep"
 import { DietStep } from "@/components/screens/onboarding/DietStep"
+import { FocusStep } from "@/components/screens/onboarding/FocusStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { Steps } from "@/components/screens/onboarding/Steps"
@@ -23,13 +24,11 @@ import {
 import { sizes, spacing } from "@/constants/theme"
 import { ONBOARDING_COPY } from "@/copies/screens/onboarding"
 import { UnitSystem } from "@/enums/profile"
-import { EmphasizedMuscle } from "@/enums/workout"
 import { OnboardingSchemaDraft } from "@/schemas/onboarding"
 
 interface OnboardingScreenProps {
   control: Control<OnboardingSchemaDraft, { step: number }>
   draft: OnboardingSchemaDraft
-  emphasizedMuscles: EmphasizedMuscle[]
   unitSystem: UnitSystem
   safeAreaInsets: EdgeInsets
   step: number
@@ -46,7 +45,6 @@ interface OnboardingScreenProps {
 export const OnboardingScreen = ({
   control,
   draft,
-  emphasizedMuscles,
   unitSystem,
   safeAreaInsets,
   step,
@@ -169,28 +167,24 @@ export const OnboardingScreen = ({
         {questionStep === "focus" ? (
           <Controller
             control={control}
-            name="workoutPreference"
-            render={({ field }) => (
-              <Steps.Workout
-                value={field.value}
-                onChange={field.onChange}
-                errors={errors.workoutPreference}
-              />
-            )}
-          />
-        ) : null}
-
-        {questionStep === "focus" ? (
-          <Controller
-            control={control}
-            name="bodyMeasurements"
-            render={({ field }) => (
-              <Steps.BodyMeasurements
-                value={field.value}
-                onChange={field.onChange}
-                errors={errors.bodyMeasurements}
-                emphasizedMuscles={emphasizedMuscles}
-                unitSystem={unitSystem}
+            name="workoutPreference.emphasizedMuscles"
+            render={({ field: musclesField }) => (
+              <Controller
+                control={control}
+                name="bodyMeasurements"
+                render={({ field: measurementsField }) => (
+                  <FocusStep
+                    muscles={musclesField.value}
+                    measurements={measurementsField.value}
+                    unitSystem={unitSystem}
+                    musclesError={
+                      errors.workoutPreference?.emphasizedMuscles?.message
+                    }
+                    measurementsErrors={errors.bodyMeasurements}
+                    onMusclesChange={musclesField.onChange}
+                    onMeasurementsChange={measurementsField.onChange}
+                  />
+                )}
               />
             )}
           />

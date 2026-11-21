@@ -62,11 +62,6 @@ const useOnboarding = () => {
     },
   })
 
-  const emphasizedMuscles = useWatch({
-    control,
-    name: "workoutPreference.emphasizedMuscles",
-  })
-
   const unitSystem =
     useWatch({
       control,
@@ -146,7 +141,6 @@ const useOnboarding = () => {
     isReady,
     buttonLabel,
     isSubmitting: isSubmitting || isFinishing,
-    emphasizedMuscles,
     unitSystem,
     draft: getValues(),
     advance,
