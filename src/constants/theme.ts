@@ -791,6 +791,28 @@ const diet = (p: Palette) => ({
   },
 })
 
+const addFood = (p: Palette) => ({
+  mealSelector: {
+    background: p.card,
+    selectedBackground: p.track,
+    selectedText: p.ink,
+    text: p.muted2,
+  },
+  scan: { background: p.successSoft, icon: p.success },
+  card: p.card,
+  divider: p.track,
+  sectionAction: p.brandText,
+  outlineAction: { border: p.line2, icon: p.ink },
+  brandAction: { background: p.brand, icon: "#ffffff" },
+})
+
+const productSheet = (p: Palette) => ({
+  tile: { background: p.successSoft, icon: p.success },
+  portionBackground: p.background,
+  stepperBorder: p.line2,
+  stepperIcon: p.ink,
+})
+
 const searchResult = (p: Palette) => ({
   background: p.card,
   border: p.line,
@@ -986,6 +1008,8 @@ const buildColors = (p: Palette) => ({
   diet: diet(p),
   searchResult: searchResult(p),
   water: water(p),
+  addFood: addFood(p),
+  productSheet: productSheet(p),
   plan: plan(p),
   status: status(p),
   area: area(p),

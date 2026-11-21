@@ -1,5 +1,5 @@
 import { Search, X } from "lucide-react-native"
-import { useState } from "react"
+import { type ReactNode, useState } from "react"
 import { Pressable, StyleSheet, TextInput, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { fontSize, fonts } from "@/constants/theme"
@@ -9,6 +9,7 @@ type Props = {
   placeholder: string
   accessibilityLabel: string
   onChangeText: (value: string) => void
+  trailing?: ReactNode
 }
 
 export const SearchField = ({
@@ -16,6 +17,7 @@ export const SearchField = ({
   placeholder,
   accessibilityLabel,
   onChangeText,
+  trailing,
 }: Props) => {
   const {
     theme: { colors, radii, sizes, spacing },
@@ -76,6 +78,7 @@ export const SearchField = ({
           <X size={sizes.icon.xs} color={input.icon} strokeWidth={2.6} />
         </Pressable>
       ) : null}
+      {trailing}
     </View>
   )
 }

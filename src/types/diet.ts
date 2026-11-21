@@ -74,6 +74,7 @@ export type Food = {
     caloriesPer100g: number
     proteinsPer100g: number
     carbsPer100g: number
+    fatsPer100g: number
     fibersPer100g: number
     addedSugarsPer100g: number
     totalSugarsPer100g: number

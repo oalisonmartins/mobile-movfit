@@ -55,7 +55,8 @@ const useQuickActions = () => {
     navigate()
   }
 
-  const openFood = () => navigateAfterClosing(() => router.navigate("/diet"))
+  const openFood = () =>
+    navigateAfterClosing(() => router.navigate("/diet/add-food"))
 
   const openWeight = () =>
     navigateAfterClosing(() => router.navigate("/progress"))

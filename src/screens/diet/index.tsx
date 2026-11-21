@@ -7,7 +7,6 @@ import {
   ErrorState,
   ScreenSkeleton,
 } from "@/components/common/Feedback"
-import { FoodSheet } from "@/components/common/FoodSheet"
 import { Screen } from "@/components/common/Layout"
 import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
 import { DayPicker } from "@/components/screens/diet/DayPicker"
@@ -39,7 +38,6 @@ export const DietScreen = ({
   days,
   timeline,
   emptyState,
-  foodSheet,
   menuSheet,
   deactivateSheet,
 }: Props) => {
@@ -100,7 +98,6 @@ export const DietScreen = ({
       <AreaGlow area="diet" />
       {hasDiet ? (
         <>
-          <FoodSheet {...foodSheet} />
           <DietMenuSheet {...menuSheet} />
           <ConfirmSheet
             {...deactivateSheet}

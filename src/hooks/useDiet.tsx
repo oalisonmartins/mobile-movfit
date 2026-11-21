@@ -3,7 +3,6 @@ import { type Href, router } from "expo-router"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
-import type { FoodSelection } from "@/components/common/FoodSheet"
 import type { DietTab } from "@/components/screens/diet/DietTabs"
 import type { MealTimelineTone } from "@/components/screens/diet/MealTimeline/Meal"
 import type { MealStatus } from "@/constants/meal-status"
@@ -11,7 +10,6 @@ import { MEAL_TEMPLATES } from "@/constants/meals"
 import { DIET_COPY } from "@/copies/screens/diet"
 import { useDeactivateDiet } from "@/hooks/mutations/diet/use-deactive-diet"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
-import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-nutrition-entry"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
@@ -21,8 +19,6 @@ import { useNutritionLoggedDays } from "@/hooks/queries/nutrition/use-nutrition-
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
-import { useUnitSystem } from "@/hooks/use-unit-system"
-import { useRecentFoodsStore } from "@/stores/recent-foods"
 import type { DietMeal } from "@/types/diet"
 import type { NutritionEntry } from "@/types/nutrition-entry"
 import { capitalize } from "@/utils/capitalize"
@@ -39,7 +35,6 @@ import { pickMealIcon } from "@/utils/meals/pick-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
-import { fromGrams } from "@/utils/units/from-grams"
 
 const RECENT_DAYS_COUNT = 7
 const WEEK_DAY_LABEL_LENGTH = 3
@@ -58,11 +53,6 @@ const MACROS = [
   { key: "carbohydrates", colorKey: "carbs" },
   { key: "fats", colorKey: "fat" },
 ] as const
-
-interface FoodSheetState {
-  isOpen: boolean
-  mealId?: string
-}
 
 const sumPlannedCalories = (meal: DietMeal) =>
   meal.foods.reduce((total, food) => total + food.calories, 0)
@@ -108,7 +98,6 @@ const useDiet = () => {
   const firstRecentDay = toApiDate(recentDays[0])
   const [selectedDate, setSelectedDate] = useState(today)
   const [selectedTab, setSelectedTab] = useState<DietTab>("today")
-  const [foodSheet, setFoodSheet] = useState<FoodSheetState>({ isOpen: false })
   const [loggingMealId, setLoggingMealId] = useState<string | null>(null)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isDeactivateOpen, setIsDeactivateOpen] = useState(false)
@@ -117,7 +106,6 @@ const useDiet = () => {
 
   const { data: me } = useMe()
   const dailyProgress = useDailyProgress()
-  const { unitSystem } = useUnitSystem()
   const diet = useActiveDiet()
   const diets = useDiets()
   const dietMeals = useDietMeals(diet.data?.id ?? "")
@@ -125,10 +113,8 @@ const useDiet = () => {
   const progress = useNutritionProgress(selectedDate)
   const entries = useNutritionEntries(selectedDate)
   const loggedDays = useNutritionLoggedDays(firstRecentDay, today)
-  const createEntry = useCreateNutritionEntry()
   const createEntries = useCreateNutritionEntries()
   const deactivate = useDeactivateDiet()
-  const addRecentFood = useRecentFoodsStore(state => state.add)
 
   const queries = [diet, dietMeals, preference, progress, entries, loggedDays]
   const isRefreshing = queries.some(query => query.isRefetching)
@@ -159,8 +145,11 @@ const useDiet = () => {
     nowInSeconds: getSecondsSinceMidnight(now),
   })
 
-  const openFoodSheet = (mealId?: string) =>
-    setFoodSheet({ isOpen: true, mealId })
+  const openAddFood = (mealId?: string) =>
+    router.push({
+      pathname: "/diet/add-food",
+      params: mealId ? { date: selectedDate, mealId } : { date: selectedDate },
+    })
 
   const logPlannedMeal = async (meal: DietMeal) => {
     if (!activeDiet) return
@@ -194,33 +183,6 @@ const useDiet = () => {
     } finally {
       setLoggingMealId(null)
     }
-  }
-
-  const addFood = ({ food, grams, mealId }: FoodSelection) => {
-    const meal = meals.find(item => item.id === mealId)
-
-    createEntry.mutate(
-      {
-        foodId: food.id,
-        amountConsumed: fromGrams(grams, unitSystem),
-        consumedAt: getConsumedAt({
-          date: selectedDate,
-          isToday,
-          scheduledTimeInSeconds: meal?.scheduledTimeInSeconds,
-        }),
-        mealId,
-        dietId: activeDiet?.id,
-      },
-      {
-        onSuccess: () => {
-          addRecentFood({ food, grams })
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-          toast.success(DIET_COPY.describeAddedFood(food.name))
-          setFoodSheet({ isOpen: false })
-        },
-        onError: error => toast.error(error.message),
-      },
-    )
   }
 
   const closeMenu = () => setIsMenuOpen(false)
@@ -292,7 +254,7 @@ const useDiet = () => {
       }
     }),
     logFoodActions: {
-      onLogFood: () => openFoodSheet(),
+      onLogFood: () => openAddFood(),
     },
     days: recentDays.map(day => {
       const date = toApiDate(day)
@@ -345,7 +307,7 @@ const useDiet = () => {
               onPress: () => logPlannedMeal(meal),
             }
           : undefined,
-        onPress: () => openFoodSheet(meal.id),
+        onPress: () => openAddFood(meal.id),
       }
     }),
     emptyState: {
@@ -358,17 +320,6 @@ const useDiet = () => {
       onOpenHistory: hasPreviousDiets
         ? () => router.navigate("/diet/history")
         : undefined,
-    },
-    foodSheet: {
-      visible: foodSheet.isOpen,
-      onClose: () => setFoodSheet({ isOpen: false }),
-      meals,
-      initialMealId: foodSheet.mealId,
-      loading: createEntry.isPending,
-      description: isToday
-        ? undefined
-        : DIET_COPY.describeLoggingOn(describeDate(selectedDate, false)),
-      onConfirm: addFood,
     },
     menuSheet: {
       visible: isMenuOpen,
