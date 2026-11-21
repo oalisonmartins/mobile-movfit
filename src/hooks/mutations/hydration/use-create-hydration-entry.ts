@@ -1,40 +1,22 @@
 import { useMutation } from "@tanstack/react-query"
-import { protectedApi } from "@/lib/axios/protected-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
 import { invalidate, patchProgress } from "@/lib/query/optimistic/hydration"
 import { rollback } from "@/lib/query/optimistic/rollback"
-import { HydrationEntry } from "@/types/hydration-entry"
-import { toApiError } from "@/utils/to-api-error"
+import { hydrationService } from "@/services/hydration-service"
 
 interface Input {
   amount: number
 }
 
-interface ApiResponse {
-  hydrationEntry: HydrationEntry
-}
-
 export const useCreateHydrationEntry = () => {
   return useMutation({
-    mutationFn: async (input: Input) => {
-      try {
-        const {
-          data: { hydrationEntry },
-        } = await protectedApi.post<ApiResponse>("/hydration-entries/me", {
-          amount: input.amount,
-        })
-
-        return hydrationEntry
-      } catch (err) {
-        throw toApiError(err)
-      }
-    },
+    mutationFn: ({ amount }: Input) => hydrationService.createEntry({ amount }),
     onMutate: async ({ amount }) => {
       await queryClient.cancelQueries({ queryKey: keys.hydrations.all() })
       return patchProgress(amount)
     },
-    onError: (_e, _v, snapshot) => rollback(snapshot),
+    onError: (_error, _input, snapshot) => rollback(snapshot),
     onSettled: invalidate,
   })
 }
