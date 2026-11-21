@@ -793,8 +793,21 @@ const water = (p: Palette) => ({
     border: `${p.info}40`,
     text: p.infoInk,
   },
-  historyIcon: { background: p.infoSoft, icon: p.info },
-  removeIcon: p.muted2,
+  bottle: {
+    background: p.card,
+    border: p.track,
+    cap: p.track,
+    fill: p.info,
+    goalLine: withAlpha(p.ink, 0.35),
+  },
+  quickAmount: {
+    background: p.infoSoft,
+    text: p.infoInk,
+    otherBorder: p.line2,
+    otherText: p.ink,
+  },
+  status: { pending: p.infoInk, done: p.successInk },
+  timeline: { background: p.card, divider: p.track, icon: p.muted2 },
 })
 
 const folder = (p: Palette) => {
