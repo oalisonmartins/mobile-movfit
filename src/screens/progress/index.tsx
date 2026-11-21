@@ -1,0 +1,79 @@
+import { StyleSheet, View } from "react-native"
+import { AreaGlow } from "@/components/common/AreaGlow"
+import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
+import { Screen } from "@/components/common/Layout"
+import { ProgressHeader } from "@/components/screens/progress/ProgressHeader"
+import { ProgressTabs } from "@/components/screens/progress/ProgressTabs"
+import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
+import { WeightPanel } from "@/components/screens/weight/WeightPanel"
+import { spacing } from "@/constants/theme"
+import { PROGRESS_COPY } from "@/copies/screens/progress"
+import type { ProgressState } from "@/hooks/useProgress"
+import { BodyMeasurementScreen } from "@/screens/body-measurements"
+
+type Props = ProgressState
+
+export const ProgressScreen = ({
+  view,
+  header,
+  isPending,
+  errorMessage,
+  onRetry,
+  isRefreshing,
+  summary,
+  chart,
+  register,
+  reminderSheet,
+}: Props) => {
+  const tabs = (
+    <ProgressTabs {...view} accessibilityLabel={PROGRESS_COPY.tabsLabel} />
+  )
+
+  if (view.value === "measurements")
+    return <BodyMeasurementScreen headerAccessory={tabs} />
+
+  const renderContent = () => {
+    if (isPending) return <ScreenSkeleton cards={2} />
+    if (errorMessage)
+      return <ErrorState message={errorMessage} onRetry={onRetry} />
+
+    return (
+      <>
+        <WeightPanel.Summary {...summary} />
+        <WeightPanel.Chart {...chart} />
+        <WeightPanel.Register {...register} />
+      </>
+    )
+  }
+
+  return (
+    <View style={styles.container}>
+      <Screen
+        withDock
+        onRefresh={onRetry}
+        refreshing={isRefreshing}
+        contentStyle={styles.content}
+      >
+        <ProgressHeader {...header} />
+        {tabs}
+        {renderContent()}
+      </Screen>
+      <AreaGlow area="progress" />
+      <WeightReminderSheet.Root {...reminderSheet}>
+        <WeightReminderSheet.PermissionToggler />
+        <WeightReminderSheet.Config />
+        <WeightReminderSheet.SubmitButton />
+      </WeightReminderSheet.Root>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    paddingTop: spacing[3],
+    gap: spacing[4],
+  },
+})

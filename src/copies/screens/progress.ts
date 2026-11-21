@@ -3,6 +3,36 @@ const PROGRESS_COPY = {
     { value: "weight", label: "Peso" },
     { value: "measurements", label: "Medidas" },
   ],
+  tabsLabel: "Progresso",
+  reminder: "Lembrete de pesagem",
+  weight: {
+    lastSevenDays: "nos últimos 7 dias",
+    noRecentChange: "sem variação nos últimos 7 dias",
+    describeGoal: (goal: string, remaining: string) =>
+      `meta ${goal} (faltam ${remaining})`,
+    describeGoalReached: (goal: string) => `meta ${goal} alcançada`,
+    noRecords: "Registre seu peso para começar a acompanhar.",
+    periodLabel: "Período",
+    periods: [
+      { value: "7", label: "7d" },
+      { value: "30", label: "30d" },
+      { value: "90", label: "90d" },
+    ],
+    describeChartLabel: (days: string, current: string) =>
+      `Peso dos últimos ${days} dias, último ${current}`,
+    oneRecordHint:
+      "Registre seu peso de novo nos próximos dias para ver a linha da sua evolução.",
+    noRecordsInPeriod:
+      "Nenhuma pesagem neste período. Escolha um período maior ou registre o peso de hoje.",
+    emptyChart:
+      "Seu gráfico aparece aqui a partir do segundo registro de peso.",
+    placeholder: "Peso de hoje",
+    describeInputLabel: (unit: string) => `Peso de hoje em ${unit}`,
+    register: "Registrar",
+    replaceHint: "Registrar de novo hoje substitui o valor.",
+    registered: "Peso registrado, suas metas foram recalculadas",
+    tooltip: "Peso",
+  },
 } as const
 
 export { PROGRESS_COPY }
