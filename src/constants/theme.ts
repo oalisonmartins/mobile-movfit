@@ -815,6 +815,47 @@ const status = (p: Palette) => ({
   activityIndicator: p.brandBar,
 })
 
+const area = (p: Palette) => ({
+  today: {
+    accent: p.ink,
+    soft: p.track,
+    ink: p.ink,
+    glow: { color: p.ink, opacity: 0.08, centerX: "20%", height: 260 },
+  },
+  diet: {
+    accent: p.success,
+    soft: p.successSoft,
+    ink: p.successInk,
+    glow: { color: p.success, opacity: 0.16, centerX: "15%", height: 300 },
+  },
+  water: {
+    accent: p.info,
+    soft: p.infoSoft,
+    ink: p.infoInk,
+    glow: { color: p.info, opacity: 0.16, centerX: "50%", height: 320 },
+  },
+  workout: {
+    accent: p.brandText,
+    soft: p.brandSoft,
+    ink: p.brandText,
+    glow: { color: p.brand, opacity: 0.22, centerX: "15%", height: 300 },
+  },
+  progress: {
+    accent: p.pink,
+    soft: p.pinkSoft,
+    ink: p.pinkInk,
+    glow: { color: p.pink, opacity: 0.15, centerX: "15%", height: 300 },
+  },
+  profile: {
+    accent: p.ink2,
+    soft: p.track,
+    ink: p.ink,
+    glow: { color: p.ink, opacity: 0.08, centerX: "20%", height: 260 },
+  },
+})
+
+export type AreaName = keyof ReturnType<typeof area>
+
 const buildColors = (p: Palette) => ({
   palette: p,
   tones: tones(p),
@@ -851,6 +892,7 @@ const buildColors = (p: Palette) => ({
   water: water(p),
   plan: plan(p),
   status: status(p),
+  area: area(p),
 })
 
 export type Colors = ReturnType<typeof buildColors>
