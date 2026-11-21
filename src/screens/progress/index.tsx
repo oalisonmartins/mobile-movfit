@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
 import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { OfflineBanner } from "@/components/common/OfflineBanner"
 import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { ProgressHeader } from "@/components/screens/progress/ProgressHeader"
 import { ProgressTabs } from "@/components/screens/progress/ProgressTabs"
@@ -33,6 +34,7 @@ export const ProgressScreen = ({
   const top = (
     <>
       <ProgressHeader {...header} />
+      <OfflineBanner />
       {tabs}
     </>
   )

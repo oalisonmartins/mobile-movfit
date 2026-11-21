@@ -3,6 +3,7 @@ import { AreaGlow } from "@/components/common/AreaGlow"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { OfflineBanner } from "@/components/common/OfflineBanner"
 import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
 import { DayPicker } from "@/components/screens/diet/DayPicker"
@@ -101,6 +102,7 @@ export const DietScreen = ({
             selectedTab === "recipes" ? recipes.onNewRecipe : undefined
           }
         />
+        <OfflineBanner />
         <DietTabs selectedTab={selectedTab} onChange={onTabChange} />
         {renderContent()}
       </Screen>

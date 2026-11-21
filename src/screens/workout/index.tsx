@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
 import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { OfflineBanner } from "@/components/common/OfflineBanner"
 import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { NextWorkoutRow } from "@/components/screens/workout/NextWorkoutRow"
 import { WeekSummary } from "@/components/screens/workout/WeekSummary"
@@ -64,6 +65,7 @@ export const WorkoutScreen = ({
         contentStyle={styles.content}
       >
         <WorkoutHeader {...header} />
+        <OfflineBanner />
         <WeekSummary {...summary} />
         {renderContent()}
       </Screen>

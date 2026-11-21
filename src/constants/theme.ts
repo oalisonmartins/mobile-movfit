@@ -385,6 +385,12 @@ const emptyState = (p: Palette) => ({
   inline: { border: p.line2, text: p.muted2, icon: p.muted2 },
 })
 
+const offline = (p: Palette) => ({
+  background: p.track,
+  icon: p.ink2,
+  text: p.ink,
+})
+
 const skeleton = (p: Palette) => ({
   base: withAlpha(p.track, 0.45),
   highlight: p.track,
@@ -1070,6 +1076,7 @@ const buildColors = (p: Palette) => ({
   disabled: disabled(p),
   emptyState: emptyState(p),
   skeleton: skeleton(p),
+  offline: offline(p),
   sheet: sheet(p),
   toast: toast(p),
   notification: notification(p),

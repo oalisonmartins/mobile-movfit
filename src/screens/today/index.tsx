@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native"
 import { AreaGlow } from "@/components/common/AreaGlow"
 import { ErrorState } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
+import { OfflineBanner } from "@/components/common/OfflineBanner"
 import { PageSkeleton } from "@/components/common/PageSkeleton"
 import { DailyGoals } from "@/components/screens/dashboard/DailyGoals"
 import { FirstDayChecklist } from "@/components/screens/dashboard/FirstDayChecklist"
@@ -39,6 +40,7 @@ export const TodayScreen = ({
         contentStyle={styles.content}
       >
         <TodayHeader {...header} />
+        <OfflineBanner />
 
         {isPending ? (
           <PageSkeleton.Root accessibilityLabel={TODAY_COPY.loading}>
