@@ -49,7 +49,7 @@ export const PlanActionsSheet = ({ visible, planName, onClose }: Props) => {
           tone="brand"
           label="Ajustar preferências de treino"
           description="Dias, duração e músculos em foco"
-          onPress={() => navigate("/preferences")}
+          onPress={() => navigate("/profile/preferences")}
         />
         <Settings.Row
           icon={History}

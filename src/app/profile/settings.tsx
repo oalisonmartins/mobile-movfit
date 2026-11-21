@@ -21,11 +21,10 @@ import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/common/AppTopbar"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
 import { BrandMark } from "@/components/common/BrandMark"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { PageHeader, Screen } from "@/components/common/Layout"
+import { BackHeader, PageHeader, Screen } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
 import { Text } from "@/components/common/Text"
 import { PasswordSheet } from "@/components/screens/settings/PasswordSheet"
@@ -112,7 +111,9 @@ export const SettingsScreen = () => {
 
   if (profile.isPending || (profile && !options)) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen
+        header={<BackHeader title="Configurações" onBack={router.back} />}
+      >
         <ScreenSkeleton cards={3} />
       </Screen>
     )
@@ -120,7 +121,9 @@ export const SettingsScreen = () => {
 
   if (profile.isError || !profile.data || !options) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen
+        header={<BackHeader title="Configurações" onBack={router.back} />}
+      >
         <ErrorState
           message={profile.error?.message}
           onRetry={() => profile.refetch()}
@@ -163,13 +166,13 @@ export const SettingsScreen = () => {
   }
 
   return (
-    <Screen header={<AppTopbar />}>
+    <Screen header={<BackHeader title="Configurações" onBack={router.back} />}>
       <PageHeader title="Configurações" />
 
       <Settings.Profile
         name={user.name}
         email={user.email}
-        onPress={() => router.navigate("/preferences")}
+        onPress={() => router.navigate("/profile/preferences")}
       />
 
       <Settings.Section title="Conta">
@@ -179,14 +182,14 @@ export const SettingsScreen = () => {
           tone="brand"
           label="Perfil e metas"
           value={GOAL_LABELS[profile.data.goal]}
-          onPress={() => router.navigate("/preferences")}
+          onPress={() => router.navigate("/profile/preferences")}
         />
         <Settings.Row
           icon={Crown}
           tone="warning"
           label="Assinatura"
           value={currentPlan?.name}
-          onPress={() => router.navigate("/subscription")}
+          onPress={() => router.navigate("/profile/subscription")}
         />
         <Settings.Row
           icon={KeyRound}

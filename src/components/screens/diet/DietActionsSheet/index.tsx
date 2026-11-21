@@ -46,7 +46,7 @@ export const DietActionsSheet = ({
           tone="brand"
           label="Ajustar preferências da dieta"
           description="Objetivo, refeições e restrições"
-          onPress={() => navigate("/preferences")}
+          onPress={() => navigate("/profile/preferences")}
         />
         <Settings.Row
           icon={Pause}

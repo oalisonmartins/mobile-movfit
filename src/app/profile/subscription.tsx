@@ -1,13 +1,18 @@
+import { router } from "expo-router"
 import { CreditCard } from "lucide-react-native"
 import { useState } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
 import { FAQ } from "@/api/mocks"
-import { AppTopbar } from "@/components/common/AppTopbar"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { SegmentedTabs } from "@/components/common/Input"
-import { ListRow, PageHeader, Screen } from "@/components/common/Layout"
+import {
+  BackHeader,
+  ListRow,
+  PageHeader,
+  Screen,
+} from "@/components/common/Layout"
 import { Panel } from "@/components/common/Panel"
 import { Text } from "@/components/common/Text"
 import { FaqItem } from "@/components/screens/subscription/FaqItem"
@@ -33,14 +38,14 @@ export const SubscriptionScreen = () => {
 
   if (subscription.isPending) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen header={<BackHeader title="Assinatura" onBack={router.back} />}>
         <ScreenSkeleton cards={3} />
       </Screen>
     )
   }
   if (subscription.isError) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen header={<BackHeader title="Assinatura" onBack={router.back} />}>
         <ErrorState
           message={subscription.error.message}
           onRetry={() => subscription.refetch()}
@@ -54,7 +59,7 @@ export const SubscriptionScreen = () => {
   const isPaidPlan = !!currentPlan && currentPlan.price.monthly > 0
 
   return (
-    <Screen header={<AppTopbar />}>
+    <Screen header={<BackHeader title="Assinatura" onBack={router.back} />}>
       <PageHeader title="Assinatura" />
 
       <View

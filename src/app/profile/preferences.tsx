@@ -11,7 +11,6 @@ import { useEffect, useState } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
-import { AppTopbar } from "@/components/common/AppTopbar"
 import { Button } from "@/components/common/Button"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import {
@@ -22,7 +21,12 @@ import {
   SingleChoice,
   UnitInput,
 } from "@/components/common/Input"
-import { PageHeader, Screen, StickyFooter } from "@/components/common/Layout"
+import {
+  BackHeader,
+  PageHeader,
+  Screen,
+  StickyFooter,
+} from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
 import {
   EXPERIENCE_LEVEL_LABELS,
@@ -117,7 +121,11 @@ export const PreferencesScreen = () => {
 
   if (me.isPending || (me.data && !form)) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen
+        header={
+          <BackHeader title="Metas e preferências" onBack={router.back} />
+        }
+      >
         <ScreenSkeleton cards={3} />
       </Screen>
     )
@@ -125,7 +133,11 @@ export const PreferencesScreen = () => {
 
   if (me.isError || !form || !me.data) {
     return (
-      <Screen header={<AppTopbar />}>
+      <Screen
+        header={
+          <BackHeader title="Metas e preferências" onBack={router.back} />
+        }
+      >
         <ErrorState message={me.error?.message} onRetry={() => me.refetch()} />
       </Screen>
     )
@@ -194,7 +206,7 @@ export const PreferencesScreen = () => {
 
   return (
     <Screen
-      header={<AppTopbar />}
+      header={<BackHeader title="Metas e preferências" onBack={router.back} />}
       extraBottom={isDirty ? sizes.button.default + spacing[6] : 0}
       footer={
         isDirty ? (

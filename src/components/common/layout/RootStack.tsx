@@ -86,6 +86,10 @@ export const RootStack = () => {
         >
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="hydration/index" />
+          <Stack.Screen name="profile/index" />
+          <Stack.Screen name="profile/preferences" />
+          <Stack.Screen name="profile/subscription" />
+          <Stack.Screen name="profile/settings" />
           <Stack.Screen name="diet/new" />
           <Stack.Screen name="diet/edit" />
           <Stack.Screen name="diet/history" />
