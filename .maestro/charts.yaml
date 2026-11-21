@@ -3,7 +3,7 @@ name: Gráficos das telas principais
 tags:
   - charts
 ---
-- tapOn: "Início"
+- tapOn: "Hoje"
 - extendedWaitUntil:
     visible: "Macros de hoje"
     timeout: 15000
@@ -23,6 +23,7 @@ tags:
 - takeScreenshot: ${SHOTS}/${SUFFIX}-hydration-tooltip
 - back
 
+- tapOn: "Progresso"
 - tapOn: "Peso"
 - scrollUntilVisible:
     element: "Gráfico de peso com .* registros"
@@ -42,4 +43,4 @@ tags:
 - tapOn: "Gráfico de barras comparando a variação de .* músculos em .* medições"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-measurements-selected
 
-- tapOn: "Início"
+- tapOn: "Hoje"

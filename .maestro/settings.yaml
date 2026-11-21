@@ -3,8 +3,7 @@ name: Configurações e Preferências em lista agrupada
 tags:
   - settings
 ---
-- tapOn:
-    point: "88%,92%"
+- tapOn: "Abrir perfil.*"
 - tapOn: "Configurações"
 - assertVisible: "Perfil e metas.*"
 - assertVisible: "Tema.*"

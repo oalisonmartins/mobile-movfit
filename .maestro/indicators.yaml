@@ -13,6 +13,7 @@ tags:
 - waitForAnimationToEnd
 - takeScreenshot: ${SHOTS}/${SUFFIX}-diet
 
+- tapOn: "Progresso"
 - tapOn: "Peso"
 - extendedWaitUntil:
     visible: "(Aumento|Redução) de .* kg"
@@ -32,7 +33,7 @@ tags:
     centerElement: true
 - takeScreenshot: ${SHOTS}/${SUFFIX}-measurements
 
-- tapOn: "Abrir mais opções"
+- tapOn: "Abrir perfil.*"
 - tapOn: "Assinatura"
 - extendedWaitUntil:
     visible: "Até 33% off no anual"
@@ -41,4 +42,6 @@ tags:
 - scroll
 - takeScreenshot: ${SHOTS}/${SUFFIX}-subscription-plans
 
-- tapOn: "Início"
+- tapOn: "Voltar"
+- tapOn: "Voltar"
+- tapOn: "Hoje"
