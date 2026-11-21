@@ -79,7 +79,7 @@ export const WorkoutExecutionScreen = ({
       <WorkoutSession.ExerciseFooter onFinish={onFinish} />
       <WorkoutSession.SetTypeSheet />
       <WorkoutSession.SetDetailsSheet />
-      <WorkoutSession.ExerciseList onFinish={onFinish} />
+      <WorkoutSession.SessionExercisesSheet onFinish={onFinish} />
       <WorkoutSession.GuideSheet />
       <ConfirmSheet
         {...finishSheetProps}

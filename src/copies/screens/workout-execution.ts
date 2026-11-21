@@ -88,6 +88,35 @@ const WORKOUT_EXECUTION_COPY = {
       `${exercise} · série adicionada hoje`,
     plannedNote: "Séries que vieram do plano mantêm o tipo definido nele.",
   },
+  exercises: {
+    describeTitle: (name: string, count: number) =>
+      `${name} · ${count} ${count === 1 ? "exercício" : "exercícios"}`,
+    description: "Toque para ir até um exercício ou arraste para mudar a ordem",
+    close: "Fechar",
+    comparedTo: "Comparado à última vez:",
+    describeAbove: (count: number) => `${count} acima`,
+    describeSame: (count: number) =>
+      `${count} ${count === 1 ? "igual" : "iguais"}`,
+    describeBelow: (count: number) => `${count} abaixo`,
+    describeSets: (done: number, total: number) =>
+      `${done}/${total} ${total === 1 ? "série" : "séries"}`,
+    now: "agora",
+    describeBefore: (summary: string) => `antes ${summary}`,
+    firstTime: "primeira vez",
+    describeReorder: (name: string) => `Reordenar ${name}`,
+    describeLabel: (
+      name: string,
+      done: number,
+      total: number,
+      trend: string | null,
+    ) =>
+      `${name}, ${done} de ${total} séries concluídas${trend ? `, ${trend}` : ""}`,
+    trends: {
+      up: "acima da última vez",
+      same: "igual à última vez",
+      down: "abaixo da última vez",
+    },
+  },
   footer: {
     previous: "Exercício anterior",
     next: "Próximo exercício",

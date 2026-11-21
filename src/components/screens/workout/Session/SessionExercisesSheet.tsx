@@ -1,17 +1,12 @@
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Check,
-  Flag,
-  type LucideIcon,
-  Minus,
-} from "lucide-react-native"
+import { Check, Flag, X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
-import { Button } from "@/components/common/Button"
+import { Button, IconButton } from "@/components/common/Button"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
+import { fonts, sizes, spacing } from "@/constants/theme"
+import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSessionStore } from "@/stores/workout"
@@ -25,19 +20,12 @@ import { findRecentExercisePerformances } from "@/utils/workouts/sessions/find-r
 import { formatWorkingSetsSummary } from "@/utils/workouts/sessions/format-working-sets-summary"
 import { useWorkoutSession } from "./context"
 
-const INDEX_SIZE = 28
+const { exercises: COPY, footer: FOOTER_COPY } = WORKOUT_EXECUTION_COPY
 
-const TREND_ICONS: Record<PerformanceTrend, LucideIcon> = {
-  up: ArrowUpRight,
-  same: Minus,
-  down: ArrowDownRight,
-}
-
-const TREND_LABELS: Record<PerformanceTrend, string> = {
-  up: "acima da última vez",
-  same: "igual à última vez",
-  down: "abaixo da última vez",
-}
+const INDEX_SIZE = 32
+const INDEX_RADIUS = 10
+const CURRENT_BORDER_WIDTH = 1.5
+const TITLE_FONT_SIZE = 20
 
 interface ExerciseOverview {
   comparison: PerformanceComparison | undefined
@@ -48,9 +36,9 @@ type Props = {
   onFinish: () => void
 }
 
-export const ExerciseList = ({ onFinish }: Props) => {
+export const SessionExercisesSheet = ({ onFinish }: Props) => {
   const {
-    theme: { colors, radii, sizes, spacing },
+    theme: { colors },
   } = useUnistyles()
   const {
     session,
@@ -116,17 +104,60 @@ export const ExerciseList = ({ onFinish }: Props) => {
   )
   const hasComparisons =
     trendCounts.up + trendCounts.same + trendCounts.down > 0
-  const description = hasComparisons
-    ? `Em relação à última vez: ${trendCounts.up} acima · ${trendCounts.same} ${trendCounts.same === 1 ? "igual" : "iguais"} · ${trendCounts.down} abaixo`
-    : "Toque para ir até um exercício ou arraste para mudar a ordem"
+  const set = colors.workout.run.set
 
   return (
     <BottomSheet
       visible={isExerciseListOpen}
       onClose={closeExerciseList}
-      title="Exercícios do treino"
-      description={description}
+      showClose={false}
     >
+      <View style={styles.header}>
+        <View style={styles.texts}>
+          <Text accessibilityRole="header" style={styles.title}>
+            {COPY.describeTitle(session.name, session.exercises.length)}
+          </Text>
+          <Text variant="sm" tone="muted">
+            {COPY.description}
+          </Text>
+        </View>
+        <IconButton
+          icon={X}
+          tone="track"
+          size={sizes.button.sm}
+          iconColor={colors.text.primary}
+          accessibilityLabel={COPY.close}
+          onPress={closeExerciseList}
+        />
+      </View>
+      {hasComparisons ? (
+        <View style={styles.comparison}>
+          <Text variant="caption" tone="muted" style={styles.comparisonLabel}>
+            {COPY.comparedTo}
+          </Text>
+          <Text
+            variant="caption"
+            color={trendColors.up}
+            style={styles.comparisonValue}
+          >
+            {COPY.describeAbove(trendCounts.up)}
+          </Text>
+          <Text
+            variant="caption"
+            color={trendColors.same}
+            style={styles.comparisonValue}
+          >
+            {COPY.describeSame(trendCounts.same)}
+          </Text>
+          <Text
+            variant="caption"
+            color={trendColors.down}
+            style={styles.comparisonValue}
+          >
+            {COPY.describeBelow(trendCounts.down)}
+          </Text>
+        </View>
+      ) : null}
       <SortableList.Root onReorder={(from, to) => moveExercise({ from, to })}>
         {session.exercises.map((exercise, index) => {
           const completedSetsCount = exercise.sets.filter(
@@ -140,34 +171,36 @@ export const ExerciseList = ({ onFinish }: Props) => {
             comparison: undefined,
             lastSummary: undefined,
           }
-          const TrendIcon = comparison
-            ? TREND_ICONS[comparison.trend]
-            : undefined
           const meta = [
-            `${completedSetsCount}/${exercise.sets.length} séries`,
-            isCurrent ? "agora" : null,
-            !comparison && lastSummary ? `antes ${lastSummary}` : null,
-            !lastSummary ? "primeira vez" : null,
+            COPY.describeSets(completedSetsCount, exercise.sets.length),
+            isCurrent ? COPY.now : null,
+            !comparison && lastSummary
+              ? COPY.describeBefore(lastSummary)
+              : null,
+            !lastSummary ? COPY.firstTime : null,
           ]
             .filter(item => item !== null)
             .join(" · ")
 
           return (
             <SortableList.Item key={exercise.workoutExerciseId} index={index}>
-              <View
+              <SortableList.Surface
+                liftedStyle={{
+                  backgroundColor: set.liftedBackground,
+                  borderColor: set.liftedBorder,
+                }}
                 style={[
                   styles.row,
+                  styles.item,
                   {
-                    gap: spacing[2],
-                    paddingVertical: spacing[2],
-                    borderTopWidth: index === 0 ? 0 : 1,
-                    borderTopColor: colors.surface.divider,
+                    borderTopColor:
+                      index === 0 ? "transparent" : colors.surface.divider,
                     backgroundColor: colors.sheet.background,
                   },
                 ]}
               >
                 <SortableList.Handle
-                  accessibilityLabel={`Reordenar ${exercise.name}`}
+                  accessibilityLabel={COPY.describeReorder(exercise.name)}
                 />
                 <Pressable
                   onPress={() => {
@@ -176,28 +209,37 @@ export const ExerciseList = ({ onFinish }: Props) => {
                   }}
                   accessibilityRole="button"
                   accessibilityState={{ selected: isCurrent }}
-                  accessibilityLabel={`${exercise.name}, ${completedSetsCount} de ${exercise.sets.length} séries concluídas${
+                  accessibilityLabel={COPY.describeLabel(
+                    exercise.name,
+                    completedSetsCount,
+                    exercise.sets.length,
                     comparison
-                      ? `, ${comparison.label}, ${TREND_LABELS[comparison.trend]}`
-                      : ""
-                  }`}
+                      ? `${comparison.label}, ${COPY.trends[comparison.trend]}`
+                      : null,
+                  )}
                   style={({ pressed }) => [
                     styles.row,
                     styles.pressable,
-                    { gap: spacing[3], opacity: pressed ? 0.7 : 1 },
+                    pressed && styles.pressed,
                   ]}
                 >
                   <View
                     style={[
                       styles.index,
-                      {
-                        borderRadius: radii.md,
-                        backgroundColor: isDone
-                          ? colors.workout.run.setDone.checkBackground
-                          : isCurrent
-                            ? colors.workout.day.selectedBackground
-                            : exerciseColors.indexBackground,
+                      isDone && {
+                        backgroundColor:
+                          colors.workout.run.setDone.checkBackground,
                       },
+                      isCurrent &&
+                        !isDone && {
+                          backgroundColor: colors.tones.brand.soft,
+                          borderWidth: CURRENT_BORDER_WIDTH,
+                          borderColor: set.currentBorder,
+                        },
+                      !isDone &&
+                        !isCurrent && {
+                          backgroundColor: colors.tones.neutral.soft,
+                        },
                     ]}
                   >
                     {isDone ? (
@@ -208,12 +250,10 @@ export const ExerciseList = ({ onFinish }: Props) => {
                       />
                     ) : (
                       <Text
-                        variant="label"
                         color={
-                          isCurrent
-                            ? colors.workout.day.selectedText
-                            : exerciseColors.indexText
+                          isCurrent ? colors.text.brand : colors.text.secondary
                         }
+                        style={styles.indexText}
                       >
                         {index + 1}
                       </Text>
@@ -235,32 +275,26 @@ export const ExerciseList = ({ onFinish }: Props) => {
                       {meta}
                     </Text>
                   </View>
-                  {comparison && TrendIcon ? (
-                    <View style={[styles.row, { gap: spacing[0.5] }]}>
-                      <TrendIcon
-                        size={sizes.icon.xs}
-                        color={trendColors[comparison.trend]}
-                        strokeWidth={2.6}
-                      />
-                      <Text
-                        variant="label"
-                        color={trendColors[comparison.trend]}
-                        style={styles.tabular}
-                      >
-                        {comparison.label}
-                      </Text>
-                    </View>
+                  {comparison ? (
+                    <Text
+                      variant="sm"
+                      color={trendColors[comparison.trend]}
+                      style={styles.trend}
+                    >
+                      {comparison.label}
+                    </Text>
                   ) : null}
                 </Pressable>
-              </View>
+              </SortableList.Surface>
             </SortableList.Item>
           )
         })}
       </SortableList.Root>
 
       <Button
-        label="Concluir treino"
+        label={FOOTER_COPY.finish}
         icon={Flag}
+        size="lg"
         fullWidth
         onPress={() => {
           closeExerciseList()
@@ -272,23 +306,61 @@ export const ExerciseList = ({ onFinish }: Props) => {
 }
 
 const styles = StyleSheet.create({
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[3],
+    paddingHorizontal: spacing[1],
+  },
+  title: {
+    fontFamily: fonts.extrabold,
+    fontSize: TITLE_FONT_SIZE,
+    lineHeight: TITLE_FONT_SIZE + spacing[1],
+  },
+  comparison: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: spacing[2],
+    paddingHorizontal: spacing[1],
+  },
+  comparisonLabel: {
+    fontFamily: fonts.semibold,
+  },
+  comparisonValue: {
+    fontFamily: fonts.bold,
+  },
   row: {
     flexDirection: "row",
     alignItems: "center",
   },
+  item: {
+    gap: spacing[1],
+    paddingVertical: spacing[2],
+    paddingRight: spacing[2],
+    borderTopWidth: 1,
+  },
   pressable: {
     flex: 1,
+    gap: spacing[3],
+  },
+  pressed: {
+    opacity: 0.7,
   },
   index: {
     width: INDEX_SIZE,
     height: INDEX_SIZE,
+    borderRadius: INDEX_RADIUS,
     alignItems: "center",
     justifyContent: "center",
+  },
+  indexText: {
+    fontFamily: fonts.extrabold,
   },
   texts: {
     flex: 1,
   },
-  tabular: {
+  trend: {
+    fontFamily: fonts.extrabold,
     fontVariant: ["tabular-nums"],
   },
 })
