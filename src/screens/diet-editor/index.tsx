@@ -7,6 +7,7 @@ import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { FoodSheet } from "@/components/common/FoodSheet"
 import { Input } from "@/components/common/Input"
 import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
+import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
 import { DietBuilder } from "@/components/screens/diet/DietBuilder"
 import { MealTypePicker } from "@/components/screens/diet/MealTypePicker"
@@ -72,19 +73,25 @@ export const DietEditorScreen = ({
               {mealsError}
             </Text>
           ) : null}
-          {meals.map(({ key, foods, recipes, actions, ...meal }) => (
-            <MealBlock.Root key={key} {...meal}>
-              {foods.map(({ key: foodKey, ...food }) => (
-                <MealBlock.Food key={foodKey} {...food} />
-              ))}
-              {recipes.map(({ key: recipeKey, ...recipe }) => (
-                <View key={recipeKey} style={styles.recipe}>
-                  <DietBuilder.RecipeCard {...recipe} />
-                </View>
-              ))}
-              <MealBlock.Actions {...actions} />
-            </MealBlock.Root>
-          ))}
+          {meals.map(
+            ({ key, foods, recipes, actions, onReorderFoods, ...meal }) => (
+              <MealBlock.Root key={key} {...meal}>
+                <SortableList.Root onReorder={onReorderFoods}>
+                  {foods.map(({ key: foodKey, ...food }, foodIndex) => (
+                    <SortableList.Item key={foodKey} index={foodIndex}>
+                      <MealBlock.Food {...food} isSortable={foods.length > 1} />
+                    </SortableList.Item>
+                  ))}
+                </SortableList.Root>
+                {recipes.map(({ key: recipeKey, ...recipe }) => (
+                  <View key={recipeKey} style={styles.recipe}>
+                    <DietBuilder.RecipeCard {...recipe} />
+                  </View>
+                ))}
+                <MealBlock.Actions {...actions} />
+              </MealBlock.Root>
+            ),
+          )}
           <Pressable
             onPress={onAddMeal}
             accessibilityRole="button"

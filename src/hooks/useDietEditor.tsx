@@ -487,6 +487,15 @@ const useDietEditor = (mode: DietEditorMode) => {
         kcalLabel: formatNumber(calculateFoodDraftCalories(food)),
         onRemove: () => removeFood(meal, food),
       })),
+      onReorderFoods: (from: number, to: number) => {
+        const foods = [...meal.foods]
+        const [movedFood] = foods.splice(from, 1)
+
+        if (!movedFood) return
+
+        foods.splice(to, 0, movedFood)
+        updateMeal(meal.key, { foods })
+      },
       recipes: meal.recipes.map(recipe => ({
         key: recipe.key,
         recipe,

@@ -1,6 +1,7 @@
 import { X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
 import { fonts, sizes, spacing } from "@/constants/theme"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
@@ -12,17 +13,37 @@ type Props = {
   name: string
   amountLabel: string
   kcalLabel: string
+  isSortable: boolean
   onRemove: () => void
 }
 
-export const Food = ({ name, amountLabel, kcalLabel, onRemove }: Props) => {
+export const Food = ({
+  name,
+  amountLabel,
+  kcalLabel,
+  isSortable,
+  onRemove,
+}: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
   const { dietEditor } = colors
 
   return (
-    <View style={[styles.row, { borderTopColor: dietEditor.divider }]}>
+    <View
+      style={[
+        styles.row,
+        {
+          borderTopColor: dietEditor.divider,
+          backgroundColor: dietEditor.card,
+        },
+      ]}
+    >
+      {isSortable ? (
+        <SortableList.Handle
+          accessibilityLabel={DIET_EDITOR_COPY.describeReorderFood(name)}
+        />
+      ) : null}
       <View style={styles.texts}>
         <Text variant="body" style={styles.name} numberOfLines={1}>
           {name}

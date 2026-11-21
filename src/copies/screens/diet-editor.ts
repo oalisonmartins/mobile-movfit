@@ -26,6 +26,7 @@ const DIET_EDITOR_COPY = {
     `${time} · ${itemsCount} ${itemsCount === 1 ? "item" : "itens"}`,
   describeKcal: (calories: string) => `${calories} kcal`,
   describeFoodAmount: (amount: string) => amount,
+  describeReorderFood: (name: string) => `Reordenar ${name}`,
   describeRemoveFood: (foodName: string) => `Remover ${foodName}`,
   describeRemovedFood: (foodName: string) => `${foodName} removido`,
   undo: "Desfazer",
