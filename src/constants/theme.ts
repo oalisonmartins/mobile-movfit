@@ -798,11 +798,6 @@ const diet = (p: Palette) => ({
     kcal: p.muted2,
   },
   placeholder: { border: p.track, text: p.line2 },
-  newDietCell: {
-    border: p.line,
-    iconBackground: p.successSoft,
-    accent: p.success,
-  },
   mealChip: { background: p.card, border: p.line2, text: p.ink2 },
   mealChipActive: {
     background: p.brandTint,
@@ -942,6 +937,11 @@ const folder = (p: Palette) => {
   }
 
   return {
+    newCell: {
+      border: p.line,
+      workout: { iconBackground: p.brandTint, accent: p.brandText },
+      diet: { iconBackground: p.successSoft, accent: p.success },
+    },
     workout: {
       idle: { ...idle, accent: p.brandText },
       active: {

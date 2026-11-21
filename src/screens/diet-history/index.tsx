@@ -7,9 +7,9 @@ import {
   ScreenSkeleton,
 } from "@/components/common/Feedback"
 import { BackHeader, Screen } from "@/components/common/Layout"
+import { NewFolderCell } from "@/components/common/NewFolderCell"
 import { PlanFolder } from "@/components/common/PlanFolder"
 import { Text } from "@/components/common/Text"
-import { NewDietCell } from "@/components/screens/diet-history/NewDietCell"
 import { spacing } from "@/constants/theme"
 import { DIET_HISTORY_COPY } from "@/copies/screens/diet-history"
 import type { DietHistoryState } from "@/hooks/useDietHistory"
@@ -49,7 +49,14 @@ export const DietHistoryScreen = ({
 
   const renderCell = (cell: GridCell) => {
     if (cell.kind === "new")
-      return <NewDietCell key="new" onPress={onNewDiet} />
+      return (
+        <NewFolderCell
+          key="new"
+          label={DIET_HISTORY_COPY.newDiet}
+          area="diet"
+          onPress={onNewDiet}
+        />
+      )
 
     const { id, mealsLabel, ...folder } = cell.folder
 
