@@ -5,11 +5,8 @@ tags:
 ---
 - tapOn: "Dieta"
 - extendedWaitUntil:
-    visible: ".*quilocalorias planejadas"
+    visible: "Café.*|Almoço.*|Jantar.*"
     timeout: 15000
-- scrollUntilVisible:
-    element: ".*quilocalorias planejadas"
-    centerElement: true
 - waitForAnimationToEnd
 - takeScreenshot: ${SHOTS}/${SUFFIX}-diet
 
@@ -19,24 +16,17 @@ tags:
     visible: "(Aumento|Redução) de .* kg"
     timeout: 15000
 - takeScreenshot: ${SHOTS}/${SUFFIX}-weight
-- scrollUntilVisible:
-    element: "Registros recentes"
-- scroll
-- takeScreenshot: ${SHOTS}/${SUFFIX}-weight-history
 
 - tapOn: "Medidas"
 - extendedWaitUntil:
-    visible: "(Aumento|Redução|Sem variação,) .* cm"
+    visible: "Evolução"
     timeout: 15000
-- scrollUntilVisible:
-    element: "(Aumento|Redução|Sem variação,) .* cm"
-    centerElement: true
 - takeScreenshot: ${SHOTS}/${SUFFIX}-measurements
 
 - tapOn: "Abrir perfil.*"
-- tapOn: "Assinatura"
+- tapOn: "Assinatura.*"
 - extendedWaitUntil:
-    visible: "Até 33% off no anual"
+    visible: "Anual · até 33% off"
     timeout: 15000
 - takeScreenshot: ${SHOTS}/${SUFFIX}-subscription
 - scroll
