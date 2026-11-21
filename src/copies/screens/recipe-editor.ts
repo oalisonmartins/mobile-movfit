@@ -5,6 +5,10 @@ const RECIPE_EDITOR_COPY = {
   cover: "Capa",
   addCover: "Adicionar foto de capa",
   changeCover: "Trocar foto de capa",
+  coverUpload: {
+    tooLarge: "A imagem deve ter até 5 MB.",
+    failed: "Não foi possível enviar a foto. Tente de novo.",
+  },
   nameLabel: "Nome da receita",
   namePlaceholder: "Ex.: Bowl de grão-de-bico",
   descriptionLabel: "Descrição",

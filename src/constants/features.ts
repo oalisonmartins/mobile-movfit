@@ -9,8 +9,7 @@ export const IS_SOCIAL_AUTH_ENABLED = false
 
 export const IS_BARCODE_LOOKUP_ENABLED = true
 
-// TODO: habilitar quando o POST /uploads/images estiver publicado no backend
-export const IS_IMAGE_UPLOAD_ENABLED = false
+export const IS_IMAGE_UPLOAD_ENABLED = true
 
 // TODO: habilitar quando o PATCH /workouts/preferences/me estiver publicado no backend
 export const IS_WORKOUT_PREFERENCE_UPDATE_ENABLED = false

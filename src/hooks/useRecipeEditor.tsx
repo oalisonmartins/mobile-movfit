@@ -2,12 +2,14 @@ import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner-native"
 import type { FoodSelection } from "@/components/common/FoodSheet"
+import { IS_IMAGE_UPLOAD_ENABLED } from "@/constants/features"
 import { RECIPE_CATEGORIES } from "@/constants/recipe-categories"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
 import { RECIPE_CATEGORY_LABELS } from "@/copies/screens/recipes"
 import { useCreateRecipe } from "@/hooks/mutations/recipe/use-create-recipe"
 import { useUpdateRecipe } from "@/hooks/mutations/recipe/use-update-recipe"
 import { useRecipe } from "@/hooks/queries/recipe/use-recipe"
+import { useCoverImagePicker } from "@/hooks/use-cover-image-picker"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { recipeDraftSchema } from "@/schemas/recipe"
 import type { RecipeDraft, RecipeIngredientDraft } from "@/types/recipe-draft"
@@ -44,6 +46,11 @@ const useRecipeEditor = (mode: Mode) => {
   const [isDiscardOpen, setIsDiscardOpen] = useState(false)
 
   const isReady = isNew || recipeQuery.isSuccess
+  const coverImagePicker = useCoverImagePicker(coverImageUrl =>
+    setDraft(currentDraft =>
+      currentDraft ? { ...currentDraft, coverImageUrl } : currentDraft,
+    ),
+  )
 
   useEffect(() => {
     if (!isReady || draft) return
@@ -202,6 +209,8 @@ const useRecipeEditor = (mode: Mode) => {
     cover: {
       imageUrl: draft?.coverImageUrl ?? null,
       category: draft?.category ?? null,
+      isUploading: coverImagePicker.isUploading,
+      onPress: IS_IMAGE_UPLOAD_ENABLED ? coverImagePicker.pickCover : undefined,
     },
     name: {
       value: draft?.name ?? "",
@@ -248,7 +257,10 @@ const useRecipeEditor = (mode: Mode) => {
       formatNumber(totals.carbs),
       formatNumber(totals.fats),
     ),
-    isSubmitting: createRecipe.isPending || updateRecipe.isPending,
+    isSubmitting:
+      createRecipe.isPending ||
+      updateRecipe.isPending ||
+      coverImagePicker.isUploading,
     onSubmit: submit,
     foodSheet: {
       visible: isFoodSheetOpen,
