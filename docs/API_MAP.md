@@ -18,15 +18,18 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | POST | `/auth/signup` | — | `{ name, email, password }` | `{ accessToken, refreshToken }` | Criar conta (`AuthProvider.signup`) |
 | POST | `/auth/signin` | — | `{ email, password }` | `{ accessToken, refreshToken }` | Entrar (`AuthProvider.signin`) |
 | POST | `/auth/refresh` | — | `{ refreshToken }` | `{ accessToken, refreshToken }` | Interceptor do `protectedApi` |
-| POST | `/auth/signout` | ✓ | `{ refreshToken }` | 204 | Sheet "Mais" → Sair, Onboarding → Sair (`AuthProvider.signout`) |
+| POST | `/auth/signout` | ✓ | `{ refreshToken }` | 204 | Configurações → Sair da conta, Onboarding → Sair (`useSignout`) |
+| POST | `/auth/forgot-password` | — | `{ email }` | 204 | Esqueci a senha, Alterar senha → "Esqueci a senha atual" (`authService.forgotPassword`) |
+| POST | `/auth/reset-password` | — | `{ token, newPassword }` | 204 | Redefinir senha pelo link do e-mail (`useResetPassword`) |
+| PATCH | `/auth/change-password` | ✓ | `{ currentPassword, newPassword }` | `{ accessToken, refreshToken }`; 400 `INCORRECT_CURRENT_PASSWORD` | Perfil → Alterar senha (`useChangePassword`) |
 | GET | `/onboarding/status` | ✓ | — | `{ totalSteps, totalCompletedSteps, totalRemainingSteps, isOnboardingCompleted, statusByStep{ profile, dietPreference, workoutPreference, bodyMeasurement } }` | Guard do `RootStack` (`useOnboardingStatus`) |
 | POST | `/onboarding` | ✓ | `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` | sem corpo | Onboarding → "Criar meu plano", no último passo de perguntas (`useCompleteOnboarding`) |
-| GET | `/users/me` | ✓ | — | `{ user: { id, name, email, hasCompletedOnboarding, profile{ language, locale, timezone } } }` | Topbar, Dashboard, Medidas, Peso, Preferências, Configurações (`useMe`); no `AuthProvider` (restauração e prefetch do login) e no Onboarding → "Começar a usar o Movfit" (`useFinishOnboarding`) |
-| GET | `/profiles/me` | ✓ | — | `{ profile }` | Medidas, Peso, Preferências, Configurações (`useProfile`) |
-| PATCH | `/profiles/me` | ✓ | `UpdateProfile` parcial | `{ profile }` | Preferências, Configurações (`useUpdateProfile`, `useSavePreferences`) |
-| GET | `/diet-preferences/me` | ✓ | — | `{ dietPreference }` | Dieta, Nova dieta, Editar dieta, Preferências (`useDietPreference`) |
-| PATCH | `/diet-preferences/me` | ✓ | parcial | sem corpo | Preferências (`useSavePreferences`) |
-| GET | `/workouts/preferences/me` | ✓ | — | `{ workoutPreference }` | Treino, Novo treino, Editar treino, Preferências (`useWorkoutPreference`) |
+| GET | `/users/me` | ✓ | — | `{ user: { id, name, email, hasCompletedOnboarding, profile{ language, locale, timezone } } }` | Cabeçalhos das abas, Perfil, Progresso, Metas e preferências, Configurações (`useMe`); no `AuthProvider` (restauração e prefetch do login) e no Onboarding → "Começar a usar o Movfit" (`useFinishOnboarding`) |
+| GET | `/profiles/me` | ✓ | — | `{ profile }` | Perfil, Progresso, Metas e preferências, Configurações (`useProfile`) |
+| PATCH | `/profiles/me` | ✓ | `UpdateProfile` parcial | `{ profile }` | Metas e preferências → Objetivo e Corpo e rotina, Configurações → unidades, idioma e fuso (`useUpdateProfile`) |
+| GET | `/diet-preferences/me` | ✓ | — | `{ dietPreference }` | Dieta, Editor de dieta, Metas e preferências (`useDietPreference`) |
+| PATCH | `/diet-preferences/me` | ✓ | parcial | sem corpo | Metas e preferências → Alimentação (`useUpdateDietPreference`) |
+| GET | `/workouts/preferences/me` | ✓ | — | `{ workoutPreference }` (na `dev` traz também `availableWeekDays`) | Treino, Editor de plano, Metas e preferências (`useWorkoutPreference`) |
 | GET | `/diets/me/active` | ✓ | — | `{ diets[] }` só com os totais (lista vazia = sem dieta ativa) | Dieta, Editar dieta (`useActiveDiet`) |
 | GET | `/diets/me` | ✓ | — | `{ diets[] }` (`DietSummary`, com `createdAt`) | Histórico de dietas (`useDiets`) |
 | GET | `/diets/me/:id` | ✓ | — | `{ diet }` só com os totais | Detalhe da dieta (`useDiet`) |
@@ -36,7 +39,15 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | PATCH | `/diets/me/:id/activate` | ✓ | — | sem corpo (204) | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
 | PATCH | `/diets/me/active` | ✓ | — | sem corpo (204) | Dieta → Desativar (`useDeactivateDiet`) |
 | GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` (macros por 100 g, com `fatsPer100g`) | Adicionar alimento, busca com debounce (`useFoodSearch`) |
-| GET | `/foods/barcode/:barcode` | ✓ | código de 8 a 14 dígitos | `{ food }`; 404 `FOOD_NOT_FOUND_BY_BARCODE` | Leitor de código de barras (`fetchFoodByBarcode`) |
+| GET | `/foods/barcode/:barcode` | ✓ | código de 8 a 14 dígitos | `{ food }`; 404 `FOOD_NOT_FOUND_BY_BARCODE` | Leitor de código de barras (`fetchFoodByBarcode`), ligado por `IS_BARCODE_LOOKUP_ENABLED` |
+| POST | `/uploads/images` | ✓ | `{ contentType, sizeInBytes }` | URL assinada (5 min) para o `PUT` da imagem e a URL pública | Capa da receita (`imageUploadService`), ligado por `IS_IMAGE_UPLOAD_ENABLED` |
+| GET | `/recipes/me` | ✓ | `archived?` | `{ recipes[] }` | Receitas (`useRecipeList`) |
+| GET | `/recipes/me/:recipeId` | ✓ | — | `{ recipe }` com ingredientes e `name` do alimento | Detalhe da receita, Editor de receita (`useRecipe`) |
+| POST | `/recipes` | ✓ | `{ name, description?, coverImageUrl?, category?, ingredientFoods[{ foodId, amount }] }` | `{ recipe }` | Nova receita (`useCreateRecipe`) |
+| PUT | `/recipes/me/:recipeId` | ✓ | mesmo corpo do `POST /recipes` | `{ recipe }` | Editar receita (`useUpdateRecipe`) |
+| PATCH | `/recipes/me/:recipeId/archive` e `/unarchive` | ✓ | — | 204 | Detalhe da receita → Arquivar (`useArchiveRecipe`) |
+| DELETE | `/recipes/me/:recipeId` | ✓ | — | 204 | Detalhe da receita → Apagar (`useDeleteRecipe`) |
+| POST / DELETE | `/meals/me/:mealId/recipes` e `/meals/me/:mealId/recipes/:recipeId` | ✓ | `{ recipeId }` no POST | 204 | Hooks prontos (`useAddRecipeToMeal`, `useRemoveRecipeFromMeal`), ainda sem tela |
 | GET | `/me/nutrition-logs/progress` | ✓ | `date` | `{ nutritionProgress[{ key, label, unit, target, consumed, progress }] }` | Dashboard, Dieta, Preferências, Onboarding → Pronto (`useNutritionProgress`) |
 | GET | `/nutrition-entries/me` | ✓ | `from`, `to` (= dia + 1) | `{ nutritionEntries[] }` | Dieta — itens das refeições do dia escolhido (`useNutritionEntries`) |
 | POST | `/nutrition-entries/me` | ✓ | `{ foodId, amountConsumed, consumedAt, mealId?, dietId? }` | `{ nutritionEntry }` | Sheet de alimento (`useCreateNutritionEntry`). "Registrar tudo" do plano dispara um POST por alimento em paralelo (`useCreateNutritionEntries`) |
@@ -71,6 +82,8 @@ Estão implementados com a chamada real pronta e uma flag que decide entre mock 
 | GET | `/exercises` | `name?`, `muscle?`, `limit`, `offset` | `{ exercises[] }` | `USE_EXERCISE_MOCKS` (`src/constants/exercises.ts`) | `useExerciseSearch` |
 | GET | `/workout-exercises/:id/progression` | — | `{ progression: { action, title, description, target{ weightInKg, reps }, variationName } }` | `USE_PROGRESSION_MOCKS` (`src/constants/progression.ts`) | `useExerciseProgression` |
 | GET (SSE) | `/notification/stream` | — | evento `weight-log-notification` | `IS_NOTIFICATION_STREAM_ENABLED` (`src/constants/features.ts`, hoje `false`) | `useNotificationStream` |
+| POST | `/auth/social` | `{ provider, identityToken, name? }` | `{ accessToken, refreshToken }` | `IS_SOCIAL_AUTH_ENABLED` (hoje `false`; precisa do endpoint publicado e dos client IDs no `.env`) | `useSocialSignIn` |
+| PATCH | `/workouts/preferences/me` | `{ experienceLevel?, sessionsDuration?, availableWeekDays?, emphasizedMuscles? }` | `{ workoutPreference }` | `IS_WORKOUT_PREFERENCE_UPDATE_ENABLED` (hoje `false`; com a flag desligada, a linha Treino abre o editor de plano) | `useUpdateWorkoutPreference` |
 
 ## TODO(api) — sem endpoint no backend
 
@@ -83,17 +96,14 @@ Implementados com mock tipado (`src/api/mocks/`) ou armazenamento local, sempre 
 | Progressão de carga e repetições | Calculada no app a partir do histórico local, com progressão dupla: exercício com carga soma reps até `maxReps` e sobe o `weightIncrement` (convertido para kg na sessão); peso corporal soma reps e depois sugere variação mais difícil ou carga extra; duas sessões abaixo de `minReps` geram deload | `utils/workouts/progression`, `api/mocks/progression.ts` |
 | Variações de exercícios de peso corporal (mais fácil / mais difícil) | Mock por nome do exercício | `api/mocks/bodyweight-variations.ts` |
 | Catálogo de exercícios | Mock em `api/mocks/exercises.ts` | `utils/exercises/search-exercises-mock.ts`, Novo treino |
-| Assinatura, planos e checkout | Planos mockados; botões mostram "em breve" | `hooks/queries/subscription/use-subscription.ts`, `app/(tabs)/subscription.tsx` |
-| Esqueci a senha | Mock (sem envio) | `hooks/mutations/auth/use-forgot-password.ts` |
-| Troca de senha | Mock | `hooks/mutations/auth/use-change-password.ts`, Configurações |
-| Excluir conta | Mock + `clearSession()` | `hooks/mutations/auth/use-delete-account.ts` |
-| Exportar dados | Mock | `hooks/mutations/settings/use-export-data.ts` |
+| Assinatura, planos e checkout | Planos mockados; botões mostram "em breve" | `services/settings-service.ts`, `hooks/useSubscriptionPlans.tsx` |
+| Excluir conta | Mock + `clearSession()` | `services/settings-service.ts`, `hooks/mutations/auth/use-delete-account.ts` |
+| Exportar dados | Mock | `services/settings-service.ts`, `hooks/mutations/settings/use-export-data.ts` |
 | Preferências de notificação | Salvas localmente (`movfit:preferences`) | `stores/preferences.ts` |
 | Lista de notificações / marcar como lida | Guardadas localmente (`@movfit:notifications`), alimentadas pelas notificações locais do Notifee; o stream SSE está desligado | `stores/notifications.ts`, `utils/notifications/` |
-| Lembrete de pesagem | Notificação local semanal agendada com Notifee (`TriggerType.TIMESTAMP` + `RepeatFrequency.WEEKLY`) | `utils/notifications/sync-weight-reminders.ts`, `hooks/use-weight-reminder-sync.ts`, `stores/weight-reminder.ts` |
+| Lembrete de pesagem | Notificações locais a cada 2 semanas às 07:00 no dia escolhido: as próximas 6 ocorrências são agendadas com Notifee (`TriggerType.TIMESTAMP`, sem repetição) e refeitas a cada abertura do app. A âncora do ciclo fica em `startsOn` | `services/weight-reminder-service.ts`, `hooks/use-weight-reminder-sync.ts`, `stores/weight-reminder.ts` |
 | Notificações do descanso entre séries | Locais (Notifee): contagem regressiva fixa no Android e aviso "Descanso concluído" com ações "Ir para a próxima série" e "+30s", agendados só com o app em segundo plano | `utils/notifications/rest-timer`, `hooks/use-rest-timer-notifications.ts` |
 | Registro de push token | Não implementado | — |
-| Atualizar preferência de treino (não há PATCH) | Preferências mostra só o resumo | Preferências |
 | Atualizar nome / e-mail | Somente leitura | Configurações |
 | DELETE de registro de peso | Não implementado | — |
 | Excluir ou editar entrada de alimento (não há DELETE/PATCH em `/nutrition-entries/me`) | Não implementado; entradas só podem ser adicionadas | Dieta |
