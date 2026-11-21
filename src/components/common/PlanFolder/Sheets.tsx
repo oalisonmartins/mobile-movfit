@@ -27,7 +27,7 @@ export const Sheets = ({ sheets, size, palette }: Props) => {
 
   return sheets.map((sheet, position) => (
     <View
-      key={sheet.kind === "letter" ? sheet.value : sheet.name}
+      key={`${position}-${sheet.kind === "letter" ? sheet.value : sheet.name}`}
       style={[
         styles.sheet,
         shadows.card,

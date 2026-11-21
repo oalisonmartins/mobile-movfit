@@ -12,6 +12,7 @@ import {
 } from "./types"
 
 const ACTIVE_CHECK_STROKE_WIDTH = 2.6
+const COMPACT_VALUE_LINE_HEIGHT = 20
 
 type Props = {
   size: PlanFolderSize
@@ -85,6 +86,7 @@ export const Front = ({
           variant="value"
           style={{
             fontSize: isLarge ? fontSize["2xl"] : fontSize.lg,
+            lineHeight: isLarge ? undefined : COMPACT_VALUE_LINE_HEIGHT,
             fontVariant: ["tabular-nums"],
           }}
         >

@@ -1,0 +1,105 @@
+import { useQueries } from "@tanstack/react-query"
+import { router } from "expo-router"
+import type { PlanFolderSheet } from "@/components/common/PlanFolder"
+import { DIET_HISTORY_COPY } from "@/copies/screens/diet-history"
+import { useDiets } from "@/hooks/queries/diet/use-diets"
+import { keys } from "@/lib/query/keys"
+import { dietService } from "@/services/diet-service"
+import type { DietMeal, DietSummary } from "@/types/diet"
+import { formatInTimezone } from "@/utils/dates/format-in-timezone"
+import { pickMealIcon } from "@/utils/meals/pick-meal-icon"
+import { formatNumber } from "@/utils/numbers/format-number"
+
+const toSheets = (meals: DietMeal[]): PlanFolderSheet[] =>
+  meals.map(meal => ({
+    kind: "icon",
+    name: pickMealIcon(meal.scheduledTimeInSeconds),
+  }))
+
+const sortByNewest = (diets: DietSummary[]) =>
+  [...diets].sort(
+    (first, second) => second.createdAt.getTime() - first.createdAt.getTime(),
+  )
+
+const openDiet = (dietId: string) =>
+  router.navigate({ pathname: "/diet/[id]", params: { id: dietId } })
+
+const useDietHistory = () => {
+  const diets = useDiets()
+  const allDiets = diets.data ?? []
+  const mealsQueries = useQueries({
+    queries: allDiets.map(diet => ({
+      queryKey: keys.diets.meals(diet.id),
+      queryFn: () => dietService.getMeals(diet.id),
+    })),
+  })
+  const mealsByDietId = new Map(
+    allDiets.map((diet, dietIndex) => [
+      diet.id,
+      mealsQueries[dietIndex]?.data ?? [],
+    ]),
+  )
+
+  const toFolder = (diet: DietSummary) => {
+    const meals = mealsByDietId.get(diet.id) ?? []
+    const mealsLabel = DIET_HISTORY_COPY.describeMealsCount(meals.length)
+
+    return {
+      id: diet.id,
+      name: diet.name || DIET_HISTORY_COPY.defaultDietName,
+      value: DIET_HISTORY_COPY.describeCalories(
+        formatNumber(diet.totalCalories),
+      ),
+      sheets: toSheets(meals),
+      macroGrams: {
+        proteins: diet.totalProteinsInGrams,
+        carbohydrates: diet.totalCarbohydratesInGrams,
+        fats: diet.totalFatsInGrams,
+      },
+      mealsLabel,
+      onPress: () => openDiet(diet.id),
+    }
+  }
+
+  const activeDiet = allDiets.find(diet => diet.isActive)
+  const currentFolder = activeDiet ? toFolder(activeDiet) : null
+
+  return {
+    isPending: diets.isPending,
+    error: diets.error,
+    isEmpty: !diets.isPending && allDiets.length === 0,
+    onBack: router.back,
+    onNewDiet: () => router.navigate("/diet/new"),
+    current: currentFolder
+      ? {
+          ...currentFolder,
+          meta: DIET_HISTORY_COPY.describeCurrentMeta(
+            currentFolder.mealsLabel,
+            formatNumber(currentFolder.macroGrams.proteins),
+            formatNumber(currentFolder.macroGrams.carbohydrates),
+            formatNumber(currentFolder.macroGrams.fats),
+          ),
+          activeLabel: DIET_HISTORY_COPY.activeLabel,
+          onPress: () => router.navigate("/diet"),
+        }
+      : null,
+    previous: sortByNewest(allDiets.filter(diet => !diet.isActive)).map(
+      diet => {
+        const folder = toFolder(diet)
+
+        return {
+          ...folder,
+          meta: DIET_HISTORY_COPY.describePreviousMeta(
+            folder.mealsLabel,
+            formatInTimezone(diet.createdAt, "d MMM"),
+          ),
+        }
+      },
+    ),
+    refresh: () => diets.refetch(),
+  }
+}
+
+export type DietHistoryState = ReturnType<typeof useDietHistory>
+
+export default useDietHistory

@@ -783,6 +783,11 @@ const diet = (p: Palette) => ({
     kcal: p.muted2,
   },
   placeholder: { border: p.track, text: p.line2 },
+  newDietCell: {
+    border: p.line,
+    iconBackground: p.successSoft,
+    accent: p.success,
+  },
   mealChip: { background: p.card, border: p.line2, text: p.ink2 },
   mealChipActive: {
     background: p.brandTint,
