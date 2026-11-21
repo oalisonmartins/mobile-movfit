@@ -518,6 +518,7 @@ const chart = (p: Palette) => ({
     vertexRing: p.card,
     activeVertex: "#ffffff",
     activeVertexRing: p.brand,
+    goalReachedLabel: p.success,
   },
   radarSticker: {
     area: p.brandText,
@@ -530,6 +531,7 @@ const chart = (p: Palette) => ({
     vertexRing: "transparent",
     activeVertex: "#ffffff",
     activeVertexRing: p.brandText,
+    goalReachedLabel: p.onBrand,
   },
 })
 

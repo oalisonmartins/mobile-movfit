@@ -6,16 +6,11 @@ import {
   View,
 } from "react-native"
 import Animated, { useAnimatedProps } from "react-native-reanimated"
-import Svg, {
-  Line,
-  Path,
-  Polygon,
-  Text as SvgText,
-  TSpan,
-} from "react-native-svg"
+import Svg, { Path, Polygon, Text as SvgText, TSpan } from "react-native-svg"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { colors as themeColors } from "@/constants/theme"
+import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
 import { useChartReveal } from "@/hooks/charts/use-chart-reveal"
 import type { RadarAxis } from "@/types/training-volume"
 import { getRadarPoint } from "@/utils/charts/get-radar-point"
@@ -49,6 +44,7 @@ type Props = {
   showValues?: boolean
   palette?: MuscleRadarPalette
   isInteractive?: boolean
+  weekAxes?: RadarAxis[]
 }
 
 const toPoints = (points: Point[]) =>
@@ -65,6 +61,7 @@ export const MuscleRadar = ({
   showValues = true,
   palette = "theme",
   isInteractive = true,
+  weekAxes,
 }: Props) => {
   const {
     theme: { colors, fonts, radii, spacing },
@@ -83,8 +80,18 @@ export const MuscleRadar = ({
   const scale = size / VIEW_WIDTH
   const height = VIEW_HEIGHT * scale
   const count = axes.length
-  const maxValue = Math.max(1, ...axes.map(axis => axis.value))
-  const signature = axes.map(axis => `${axis.groupId}:${axis.value}`).join("|")
+  const weekValueByGroup = new Map(
+    (weekAxes ?? []).map(axis => [axis.groupId, axis.value]),
+  )
+  const hasWeekComparison = weekAxes !== undefined
+  const maxValue = Math.max(
+    1,
+    ...axes.map(axis => axis.value),
+    ...weekValueByGroup.values(),
+  )
+  const signature = [...axes, ...(weekAxes ?? [])]
+    .map(axis => `${axis.groupId}:${axis.value}`)
+    .join("|")
   const progress = useChartReveal(signature)
 
   const getPoint = (index: number, radius: number) =>
@@ -94,6 +101,18 @@ export const MuscleRadar = ({
     getPoint(index, RADIUS * Math.max(axis.value / maxValue, MIN_RADIUS_RATIO)),
   )
   const labels = axes.map((_, index) => getPoint(index, LABEL_RADIUS))
+  const weekVertices = axes.map((axis, index) =>
+    getPoint(
+      index,
+      RADIUS *
+        Math.max(
+          (weekValueByGroup.get(axis.groupId) ?? 0) / maxValue,
+          MIN_RADIUS_RATIO,
+        ),
+    ),
+  )
+  const hasReachedWeeklyGoal = (axis: RadarAxis) =>
+    (weekValueByGroup.get(axis.groupId) ?? 0) >= WEEKLY_SETS_RANGE.min
 
   const areaProps = useAnimatedProps(() => {
     const ratio = progress.get()
@@ -112,8 +131,11 @@ export const MuscleRadar = ({
   })
 
   const accessibilityLabel = `Distribuição muscular: ${axes
-    .map(axis => `${axis.label.toLowerCase()} ${axis.value}`)
-    .join(", ")} séries`
+    .map(
+      axis =>
+        `${axis.label.toLowerCase()} ${axis.value}${hasWeekComparison && hasReachedWeeklyGoal(axis) ? ", meta da semana batida" : ""}`,
+    )
+    .join("; ")} séries`
 
   const toggleAxis = (index: number) =>
     setActiveIndex(current => (current === index ? null : index))
@@ -199,23 +221,16 @@ export const MuscleRadar = ({
                 strokeWidth={1}
               />
             ))}
-            {axes.map((axis, index) => {
-              const end = getPoint(index, RADIUS)
-
-              return (
-                <Line
-                  key={axis.groupId}
-                  x1={CENTER.x}
-                  y1={CENTER.y}
-                  x2={end.x}
-                  y2={end.y}
-                  stroke={radar.grid}
-                  strokeWidth={1}
-                />
-              )
-            })}
+            {hasWeekComparison ? (
+              <Polygon
+                points={toPoints(weekVertices)}
+                fill={radar.area}
+                fillOpacity={radar.fillOpacity}
+                stroke="none"
+              />
+            ) : null}
             <AnimatedPath
-              fill={radar.area}
+              fill={hasWeekComparison ? "none" : radar.area}
               fillOpacity={radar.fillOpacity}
               stroke={radar.area}
               strokeWidth={2}
@@ -244,6 +259,13 @@ export const MuscleRadar = ({
             {axes.map((axis, index) => {
               const label = labels[index]
               const isZero = axis.value === 0
+              const isGoalReached =
+                hasWeekComparison && hasReachedWeeklyGoal(axis)
+              const labelColor = isGoalReached
+                ? radar.goalReachedLabel
+                : isZero
+                  ? radar.zeroLabel
+                  : radar.label
 
               return (
                 <SvgText
@@ -253,12 +275,20 @@ export const MuscleRadar = ({
                   textAnchor={getLabelAnchor(label)}
                   fontSize={LABEL_FONT_SIZE}
                   fontFamily={isZero ? fonts.semibold : fonts.bold}
-                  fill={isZero ? radar.zeroLabel : radar.label}
+                  fill={labelColor}
                 >
                   {axis.label}
                   {showValues ? (
-                    <TSpan fill={isZero ? radar.zeroLabel : radar.value}>
-                      {` ${axis.value}`}
+                    <TSpan
+                      fill={
+                        isGoalReached
+                          ? radar.goalReachedLabel
+                          : isZero
+                            ? radar.zeroLabel
+                            : radar.value
+                      }
+                    >
+                      {` ${axis.value}${isGoalReached ? " ✓" : ""}`}
                     </TSpan>
                   ) : null}
                 </SvgText>
