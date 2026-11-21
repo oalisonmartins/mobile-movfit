@@ -1,0 +1,33 @@
+appId: com.omartinsalison.movfit
+name: Perfil, metas e preferências, assinatura e senha
+tags:
+  - profile
+---
+- tapOn: "Abrir perfil.*"
+- assertVisible: ".*sequência"
+- assertVisible: "Metas e preferências.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-profile
+
+- tapOn: "Metas e preferências.*"
+- assertVisible: "kcal por dia"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-preferences
+- tapOn: "Alimentação.*"
+- assertVisible: "Tipo de dieta"
+- tapOn: "Voltar"
+- tapOn: "Corpo e rotina.*"
+- assertVisible: "Data de nascimento"
+- tapOn: "Voltar"
+- tapOn: "Voltar"
+
+- tapOn: "Assinatura.*"
+- assertVisible: "Treine e coma sem digitar metas"
+- tapOn: "Mensal"
+- assertVisible: "Cobrado todo mês"
+- tapOn: "Assinar Pro"
+- assertVisible: "Pagamentos chegam em breve.*"
+- tapOn: "Voltar"
+
+- tapOn: "Alterar senha"
+- assertVisible: "Repita a nova senha"
+- assertVisible: "Esqueci a senha atual"
+- tapOn: "Voltar"

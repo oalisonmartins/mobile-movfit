@@ -1,27 +1,26 @@
 appId: com.omartinsalison.movfit
-name: Configurações e Preferências em lista agrupada
+name: Configurações com tema, região, lembretes e conta
 tags:
   - settings
 ---
 - tapOn: "Abrir perfil.*"
 - tapOn: "Configurações"
-- assertVisible: "Perfil e metas.*"
-- assertVisible: "Tema.*"
+- assertVisible: "Aparência"
+- tapOn: "Claro"
+- tapOn: "Escuro"
+- assertVisible: "Unidades.*"
+- assertVisible: "Fuso horário.*"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-settings
-- tapOn: "Tema.*"
-- assertVisible: "Igual ao sistema"
+- tapOn: "Fuso horário.*"
+- assertVisible: "Escolha seu fuso horário"
 - tapOn:
     text: "Fechar"
     index: 1
+- tapOn: "Resumo da semana"
+- tapOn: "Resumo da semana"
 - scrollUntilVisible:
     element: "Excluir conta"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-settings-bottom
-
-- scrollUntilVisible:
-    element: "Perfil e metas.*"
-    direction: UP
-    centerElement: true
-- tapOn: "Perfil e metas.*"
-- assertVisible: "SUAS METAS DIÁRIAS|Suas metas diárias"
-- assertNotVisible: "Salvar preferências"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-preferences
+- tapOn: "Sair da conta"
+- assertVisible: "Sair da sua conta?"
+- tapOn: "Cancelar"
