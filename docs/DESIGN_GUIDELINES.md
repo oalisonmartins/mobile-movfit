@@ -1,8 +1,8 @@
 # Diretrizes de design — Movfit Mobile
 
-Este documento registra o refinamento de design aplicado às telas de `src/app/(tabs)/` e define os padrões que devem ser levados ao restante do app (`(auth)`, `(onboarding)`, `diet/new`, `workout/*` e futuras telas).
+Este documento define os padrões de interface do app depois do redesign de novembro de 2026. As telas seguem o canvas em `docs/redesign/canvas/*.dc.html`, e o plano com as diferenças conscientes (seção "Desvios") está em `docs/redesign/PLANO_DE_IMPLEMENTACAO.md`.
 
-A identidade visual não mudou: tema escuro roxo/índigo, painéis arredondados (`Panel`), Dock de vidro e tipografia extrabold nos títulos. O foco foi **hierarquia**, **remoção de duplicidade** e **leitura sem ambiguidade**.
+A identidade visual é a mesma: tema escuro roxo/índigo, cartões arredondados, Dock de vidro e tipografia extrabold nos títulos. As regras abaixo cuidam de **hierarquia**, **remoção de duplicidade** e **leitura sem ambiguidade**.
 
 ---
 
@@ -12,8 +12,8 @@ A identidade visual não mudou: tema escuro roxo/índigo, painéis arredondados 
 | --- | --- | --- |
 | Um título forte por tela | Topbar não compete com o título da página. Nada de eyebrow repetindo o assunto do título. | [Apple HIG — Navigation bars](https://developer.apple.com/design/human-interface-guidelines/navigation-bars) |
 | Uma ação de destaque por contexto | No máximo um botão `primary` visível por bloco. Ações secundárias são `outline`/`ghost`; destrutivas vão para o fim da tela, como `destructive`. São essas quatro variantes e nenhuma outra (G11). | [Material — Buttons / emphasis](https://material.io/go/design-buttons) |
-| Cada informação mora em um lugar | Dados que pertencem a outra tela viram um atalho (`ListRow`), não um resumo repetido. | [NN/g — Progressive disclosure](https://www.nngroup.com/videos/progressive-disclosure/) |
-| Secundário atrás de uma ação | Detalhes pouco consultados ficam recolhidos (`Disclosure`). | [NN/g — Progressive disclosure](https://www.nngroup.com/videos/progressive-disclosure/) |
+| Cada informação mora em um lugar | Dados que pertencem a outra tela viram um atalho (`Settings.Row`), não um resumo repetido. | [NN/g — Progressive disclosure](https://www.nngroup.com/videos/progressive-disclosure/) |
+| Secundário atrás de uma ação | Detalhes pouco consultados vão para uma folha (`BottomSheet`) ou para uma tela própria. | [NN/g — Progressive disclosure](https://www.nngroup.com/videos/progressive-disclosure/) |
 | Ajustes como lista | Configurações usam linhas de lista com chevron e salvam ao mudar. | [Apple HIG — Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables) |
 | Cor tem significado | Verde só quando o dado indica progresso **para o objetivo do usuário**. Fora disso, neutro. | — |
 | Números sem ambiguidade | Sempre mostrar "consumido / meta" com unidade; nunca um percentual que pareça progresso sem ser. | — |
@@ -22,24 +22,12 @@ A identidade visual não mudou: tema escuro roxo/índigo, painéis arredondados 
 
 ## 2. Padrões globais
 
-### G1 — Topbar com saudação só no Início
+### G1 — Cabeçalhos
 
-- `AppTopbar` recebe `showGreeting` (padrão `false`).
-- Só o Dashboard (e seus estados de skeleton/erro) usa `<AppTopbar showGreeting />`.
-- Nas demais telas a topbar mostra avatar à esquerda e ações à direita, e o `PageHeader` é o único título.
-
-```tsx
-<Screen header={<AppTopbar />}>
-  <PageHeader title="Peso" />
-</Screen>
-```
-
-### G2 — `PageHeader` enxuto
-
-- **Não usar `eyebrow`** em telas de primeiro nível. O título já é o nome da tela (ou o nome do recurso, ex.: nome da dieta/plano).
-- **Subtítulo só com contexto exclusivo** (ex.: "3 refeições · 2.476 kcal por dia", "5 treinos por semana"). Não repetir dados que aparecem logo abaixo.
-- **`actions` com no máximo uma ação principal.** Ações secundárias/destrutivas vão para um painel de opções no fim da tela (ver G5).
-- **Telas de plano (Treino e Dieta)**: as ações do plano ficam no topo, em `trailing`, como dois ícones (`PlanHeaderActions`: ✏️ editar e ⋯ mais opções). O ⋯ abre um `BottomSheet` com `Settings.Row`; a ação destrutiva fica por último e continua pedindo confirmação (ver G19).
+- **Abas** (Hoje, Dieta, Treino, Progresso): cabeçalho próprio da área, com o avatar (`Topbar.Avatar`, que abre o Perfil) à esquerda e no máximo duas ações à direita. Só o Hoje mostra saudação e data.
+- **Telas empilhadas**: `BackHeader` com voltar e o título da tela. Fluxos em passos (nova medição, execução do treino) usam um cabeçalho com fechar e a barra de passos.
+- **Telas de plano (Treino e Dieta)**: as ações do plano ficam no topo, como dois ícones (`PlanHeaderActions`: ✏️ editar e ⋯ mais opções). O ⋯ abre um `BottomSheet` com `Settings.Row`. A ação destrutiva fica por último e pede confirmação (ver G19).
+- Não usar `eyebrow` repetindo o assunto do título. Subtítulo só com contexto que não aparece logo abaixo.
 
 ### G3 — Cor de variação conforme o objetivo (`getDeltaTone`)
 
@@ -72,41 +60,45 @@ O app não usa badges/pílulas coloridas para dados. Seguindo Apple Health, WHOO
 
 `src/constants/hydration.ts` concentra os valores rápidos de água (`DASHBOARD_QUICK_WATER_AMOUNTS_IN_ML`, `QUICK_WATER_AMOUNTS_IN_ML`), as sugestões da folha "Outro valor" e os limites mínimo/máximo. Nada de arrays numéricos soltos nas telas.
 
-### G5 — `ListRow` para atalhos, ajustes e ações de fim de tela
+### G5 — `Settings.Row` para atalhos, ajustes e ações de fim de tela
 
-`src/components/common/Layout/`
-
-```tsx
-<Panel.Root>
-  <View>
-    <ListRow isFirst icon={SlidersHorizontal} label="Ajustar preferências da dieta" onPress={...} />
-    <ListRow icon={Pause} label="Desativar dieta" tone="danger" onPress={...} />
-  </View>
-</Panel.Root>
-```
-
-- Props: `label`, `value?`, `icon?`, `tone?: "default" | "danger"`, `isFirst?`, `isLoading?`, `onPress`.
-- `tone="danger"` remove o chevron e pinta label/ícone de vermelho.
-- Use `KeyValueRow` para dados só de leitura e `ListRow` quando a linha leva a algum lugar ou executa algo.
-
-### G6 — `MacroSummary` com consumido / meta
-
-- O donut continua mostrando a composição dos macros e, no centro, `kcal consumidas / meta`.
-- A legenda mostra **gramas consumidas / meta** de cada macro com barra fina (`ProgressTrack`, `heightSm`), em duas linhas (rótulo; barra + valor) para não truncar.
-- Antes a legenda mostrava a fatia percentual de cada macro nas calorias, o que parecia progresso.
-
-### G7 — `Disclosure` para conteúdo secundário
-
-`src/components/common/Disclosure/` (composition pattern)
+`src/components/common/Settings/`
 
 ```tsx
-<Disclosure.Root>
-  <Disclosure.Trigger openLabel="Ver mais nutrientes" closeLabel="Ocultar nutrientes" />
-  <Disclosure.Content>{...}</Disclosure.Content>
-</Disclosure.Root>
+<Settings.Section>
+  <Settings.Row isFirst icon={Target} iconStyle="tile" tone="brand" label="Objetivo" description="Ganhar massa muscular" onPress={...} />
+  <Settings.Row icon={Trash2} label="Excluir conta" isDestructive onPress={...} />
+</Settings.Section>
 ```
 
-Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" automaticamente).
+- `value` mostra o valor atual à direita e `description` mostra um resumo abaixo do rótulo.
+- `isDestructive` remove o chevron e pinta rótulo e ícone de vermelho. A ação continua pedindo confirmação (`ConfirmSheet`).
+- Escolhas abrem uma lista (`Settings.SelectRow`) e interruptores usam `Settings.SwitchRow`.
+
+### G6 — Carregamento com `PageSkeleton`
+
+`src/components/common/PageSkeleton/` (composition pattern)
+
+```tsx
+<PageSkeleton.Root accessibilityLabel={TODAY_COPY.loading}>
+  <PageSkeleton.Stats />
+  <PageSkeleton.Label />
+  <PageSkeleton.Action />
+  <PageSkeleton.List />
+</PageSkeleton.Root>
+```
+
+- O esqueleto imita o formato da tela (números, cartão de ação, lista, trilha da semana, gráfico), e o cabeçalho real aparece por cima, como no S4.
+- O `Root` é um só elemento de acessibilidade ("Carregando o seu dia"), e as peças ficam escondidas do leitor de tela.
+- O brilho respeita "reduzir movimento". Telas secundárias continuam com `ScreenSkeleton`.
+
+### G7 — Avisos (`@/lib/toast`)
+
+- Importar sempre de `@/lib/toast`, nunca direto do `sonner-native`.
+- `toast.success` confirma uma ação que a pessoa acabou de fazer. `toast.info` avisa algo que aconteceu sem a pessoa pedir.
+- `toast.error` diz o que houve e o que fazer, e fica na tela até a pessoa fechar.
+- `toast.removed(mensagem, { label, onClick })` substitui a confirmação em remoções simples e oferece "Desfazer".
+- Um aviso por vez, no topo, e sempre com ícone e texto. Erro de campo fica no próprio campo: o aviso só complementa ("Revise os campos destacados"). Ação que apaga dado usa folha de confirmação ou "Desfazer".
 
 ### G8 — `RingChart` em SVG
 
@@ -146,13 +138,14 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 - **Ponto atual em destaque**: `Chart.Marker` marca o último valor (ou o tocado) com halo.
 - **Detalhe sob demanda**: tocar ou arrastar mostra `Chart.Tooltip` como uma pílula acima do cursor.
 - **Barras**: `Chart.Root scale="zero" hasBoundaryGap` + `Chart.Bars`. Cápsulas com trilho de fundo; o dia atual (ou o tocado) fica em cor cheia e os demais atenuados; meta batida usa `chart.bar.goalReached`. `Chart.GoalLine` desenha a meta pontilhada.
-- `Sparkline` e `DonutChart` são componentes folha em SVG, sem eixos nem gestos.
+- `DonutChart` é um componente folha em SVG, sem eixos nem gestos.
 
 ### G10 — Componentes compostos novos
 
 | Componente | Partes | Uso |
 | --- | --- | --- |
-| `Disclosure` | `Root`, `Trigger`, `Content` | Conteúdo recolhível |
+| `PageSkeleton` (`src/components/common/PageSkeleton/`) | `Root`, `Stats`, `Label`, `Action`, `List`, `Trail`, `Chart` | Esqueleto das abas no formato da tela (ver G6) |
+| `PillSwitch` (`src/components/common/PillSwitch/`) | — | Escolha única em pílulas neutras, com ícone opcional (tema, cobrança) |
 | `WeekTrail` (`src/components/screens/workout/WeekTrail/`) | `Root`, `Day` | Trilha da semana: 7 nós ligados por uma linha, com feito, hoje, perdido, a fazer e descanso, e a letra do treino (ver G19) |
 | `WorkoutHero` (`src/components/screens/workout/WorkoutHero/`) | `Root`, `Heading`, `Stats`, `Stat`, `Progress`, `Note`, `Actions` | Card em destaque do dia selecionado, com a letra do treino como marca d'água |
 | `SetPips` (`src/components/screens/workout/SetPips/`) | `Row`, `Bar`, `Legend` | Barra de XP: um quadrado por série, meta de 10 marcada depois do 10º |
@@ -162,7 +155,8 @@ Animação com `FadeIn`/`FadeOut` do Reanimated (respeita "reduzir movimento" au
 | `DayPicker` (`src/components/screens/diet/DayPicker/`) | `Root`, `Day` | Últimos 7 dias da dieta, com dia da semana, número e ponto em hoje |
 | `CalorieBudget` (`src/components/screens/diet/CalorieBudget/`) | `Root`, `Summary`, `Macros`, `Nutrients` | Resumo do dia: kcal restantes no anel, macros com "Faltam X g" e nutrientes secundários (ver G15) |
 | `Meal` (`src/components/screens/diet/Meal/`) | `Root`, `Header`, `Entries`, `Planned`, `AddFood` | Refeição com status, itens registrados e itens do plano com registro rápido |
-| `Settings` (`src/components/common/Settings/`) | `Profile`, `Section`, `Row`, `SwitchRow`, `SelectRow`, `Stats` | Telas de ajustes em lista agrupada (ver G16) |
+| `Settings` (`src/components/common/Settings/`) | `Section`, `Row`, `SwitchRow`, `SelectRow` | Telas de ajustes em lista agrupada (ver G5 e G16) |
+| `WeightReminderSheet` (`src/components/screens/weight/ReminderSheet/`) | `Root`, `Header`, `DayPicker`, `Schedule`, `SubmitButton` | Lembrete de pesagem a cada 2 semanas no dia escolhido |
 
 ### G11 — Paleta: neutros com tom de roxo
 
@@ -291,7 +285,7 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 
 ### G14 — Fluxo de treino: plano simples, sessão completa
 
-- **Plano** (`workout/new`): por exercício, só **séries** e **descanso**, com arrastar para reordenar. Repetições, carga, tipo e notas ficam para a sessão; a faixa de repetições exigida pela API é enviada pelo nível de experiência.
+- **Plano** (`workout/editor`): dias da semana, treinos com exercícios e, por exercício, séries, faixa de repetições, RIR, descanso e aumento de carga. No modo Básico as séries viram um contador. O guia de treino abre na primeira visita.
 - **Sessão** (`workout/execute`): um exercício por vez (região da demonstração com "Orientações", nome, painel "Meta de hoje" com a última vez, tabela de séries). As séries são arrastáveis, e a lista de exercícios (botão no cabeçalho) também.
 - **Linha da série**: `[alça] [sigla ▾] [kg] [reps] [✓]`. A sigla é o tipo (A aquecimento, P preparatória, número = válida, D drop-set, F falha) e abre o `SetTypeSheet`, uma lista agrupada em "Preparação" e "Séries válidas", com descrição. Abaixo da série atual e das concluídas aparece "Adicionar RIR ou nota", que abre o `SetDetailsSheet`. Os campos vazios mostram em cinza o valor da última sessão; concluir sem digitar reaproveita esses valores.
 - **Série atual**: a próxima série pendente tem borda na cor da marca.
@@ -304,15 +298,15 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 - **Resumo** (`CalorieBudget`): anel com **kcal restantes** em destaque (como o "Restante" do MyFitnessPal), meta, consumido e refeições registradas ao lado. Acima da meta, o anel fica amarelo e mostra "kcal acima"; a partir de 90% da meta, verde. Macros em três colunas com "Faltam X g"; açúcares tratados como limite.
 - **Refeições** (`Meal`): status em texto colorido ao lado do horário — Concluída, Em andamento, Agora (até 2 h após o horário), Próxima, Não registrada. A refeição "Agora" ganha borda na cor da marca. Os alimentos do plano ainda não registrados aparecem em "Do seu plano", cada um com "+" e, havendo mais de um, "Registrar tudo".
 - **Busca de alimento** (`FoodSheet`): chips da refeição, campo arredondado com limpar, "Recentes" (últimos 8 com a última quantidade) e resultados em cards com inicial colorida ou foto, marca e fonte, macros com pontos coloridos, kcal da porção e "+" para adicionar direto. No detalhe, atalhos de 50/100/150/200 g. A lista tem altura fixa para o campo continuar visível com o teclado aberto.
-- **Busca de exercício** (`PlanBuilder.ExerciseSheet`): mesmo padrão de cards, miniatura na cor do grupo muscular (`MUSCLE_TONES`), ícone de halter ou de pessoa para peso corporal, filtro por músculo e estado "Adicionado".
+- **Busca de exercício** (`workout/editor/exercises`): busca, filtro por músculo e estado "No treino", com o detalhe do exercício antes de adicionar.
 - Referências: MacroFactor (busca com adicionar direto e porção lembrada), Lifesum e MyFitnessPal (orçamento calórico).
 
-### G16 — Configurações e Preferências em lista agrupada
+### G16 — Perfil, preferências e configurações
 
-- Seções com título em `overline` fora do cartão e nota de rodapé opcional, como nos Ajustes do iOS e nas diretrizes do Material.
-- Cada linha tem um ícone em quadrado colorido (`IconTile`, tons do tema), rótulo, valor atual à direita e chevron. Escolhas abrem uma lista (`SelectRow`); interruptores usam `SwitchRow`. Ações destrutivas ficam no último grupo, em vermelho e sem chevron.
-- Configurações: cartão do perfil no topo → Conta → Aparência e região → Notificações → Dados e privacidade → Sair/Excluir → versão do app.
-- Preferências: "Suas metas diárias" (`Settings.Stats`) no topo, seguidas de Objetivo, Corpo e rotina, Alimentação e Treino. O botão "Salvar preferências" só aparece quando há alteração.
+- **Perfil**: avatar, nome, objetivo e plano, três números (sequência, treinos feitos, dias com dieta), "Conheça o Pro" só no Gratuito e a lista Metas e preferências, Assinatura, Configurações e Alterar senha.
+- **Metas e preferências**: calorias em destaque, proteína, carbo, gordura e água logo abaixo, e uma linha por seção (Objetivo, Corpo e rotina, Alimentação, Treino) com o resumo atual. Cada seção abre uma tela de edição que reaproveita o passo do onboarding e recalcula as metas ao salvar.
+- **Configurações**: Aparência (tema em `PillSwitch`; unidades, idioma e fuso em `SelectRow`), Lembretes (`SwitchRow` com ícone na cor da área), conta (exportar, sair, excluir) e versão do app. Cada ajuste salva ao mudar e reverte se a API falhar.
+- **Alterar senha**: tela própria com senha atual, nova senha, repetir e requisitos em duas colunas. "Esqueci a senha atual" envia o link para o e-mail da conta.
 
 ### G17 — Progressão de carga
 
@@ -328,10 +322,10 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 - **Elemento da marca**: blocos inclinados como o logo, um por área do app (Treino em degradê da marca, Dieta, Água e Peso nos tons do Dock). `Auth.Tiles variant="hero"` na boas-vindas e `variant="compact"` na linha do voltar das demais telas. Posições em `src/constants/auth-tiles.ts`. Entram uma vez com mola (`ZoomIn`), sem animação contínua.
 - **Boas-vindas** (`(auth)/welcome`): logo, composição de blocos, título, uma linha de apoio, "Começar" (`primary`) e "Já tenho conta" (`ghost`). É o destino do guard para quem não está logado.
 - **Login, cadastro e senha** (`Auth` em `src/components/screens/Auth/`: `Root`, `Header`, `Panel`, `Form`, `PasswordRules`, `SwitchLink`, `Tiles`): cabeçalho com voltar e blocos, título e subtítulo; formulário num painel preso à base com cantos superiores arredondados; link para alternar entre login e cadastro no fim do painel. Senha com `PasswordInput` (mostrar/ocultar) e requisitos em duas colunas. "Esqueci a senha" mostra a confirmação na própria tela, com "Reenviar link".
-- **Onboarding em 3 passos** (antes 5): Sobre você → Alimentação → Treino. Fuso e idioma vêm do aparelho e ficam numa lista editável no passo 1; as medidas iniciais são uma seção opcional recolhida (`Disclosure`) no fim do passo Treino. A revisão separada saiu: tudo é editável depois em Preferências.
+- **Onboarding em 3 passos** (antes 5): Sobre você → Alimentação → Treino. Fuso e idioma vêm do aparelho e ficam numa lista editável no passo 1; as medidas iniciais ficam num passo opcional de foco muscular. A revisão separada saiu: tudo é editável depois em Preferências.
 - **Topbar do onboarding**: voltar (a partir do passo 2), barra segmentada e "Sair". Rodapé com um único botão: "Continuar", "Criar meu plano" no último passo e "Começar a usar o Movfit" na tela final.
-- **Seções**: escolhas (cards de objetivo e duração, chips) usam `Settings.Section variant="plain"`, sem card em volta, para não empilhar card dentro de card; campos de texto continuam em `variant="form"`. Escolha única em chips usa `ChipChoice` (sem "+", com ✓ no selecionado).
-- **Tela final**: metas calculadas pela API com `Settings.Stats` (o mesmo de Preferências) e o resumo do plano (objetivo, dias de treino, dieta).
+- **Seções**: escolhas (cards de objetivo e duração, chips) usam `Settings.Section variant="plain"`, sem card em volta, para não empilhar card dentro de card; campos de texto continuam em `variant="form"`. Escolha única em chips usa `ChoiceChip`.
+- **Tela final**: metas calculadas pela API e o resumo do plano (objetivo, dias de treino, dieta).
 
 ### G19 — Fluxo de treino: semana, músculos e compartilhamento
 
@@ -341,125 +335,31 @@ Antes o conteúdo de um painel ficava a 40 px da borda da tela; agora fica a 32 
 - **Resumo do treino concluído**: celebração, grade 2 × 2, metas da semana com "N novas metas" e recordes (melhor série vs. histórico). "Compartilhar treino" no rodapé e no ícone do topo.
 - **Compartilhar**: prévia escalada do `WorkoutShareCard`; a captura usa a `View` sem escala (`react-native-view-shot`). Destinos: salvar na galeria, copiar a imagem e a folha do sistema.
 
-## 3. Mudanças por tela
+## 3. Estados globais
 
-### Início (`index.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Legenda de macros em % das calorias | Gramas consumidas / meta com barra (G6) | O % parecia progresso |
-| Hidratação: anel "57% da meta" + legenda "Consumido hoje" + "1.650 / 2.884" + "Faltam" | Anel só com "57%", valor "1.650 / 2.884 ml" e "Faltam 1.234 ml" | Três formas de dizer o mesmo dado |
-| Card "Água · 7 dias" | Card "Treinos · N/planejados · Nesta semana" | Repetia o painel de hidratação logo acima; treino não tinha resumo |
-| Anel de 16 px de traço, trilho invisível | Anel SVG (G8), verde ao bater a meta | Leitura e acabamento |
-| — | Requisição de histórico de água de 7 dias removida do `useDashboard` | Deixou de ser usada |
-
-### Dieta (`diet.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow "Dieta" + título + "Recomposição corporal · 3 refeições por dia" | Título com nome da dieta + "3 refeições · 2.476 kcal por dia" | Objetivo pertence a Preferências; meta calórica é o contexto útil |
-| Ações "Desativar" e "Novo alimento" lado a lado no topo | Só "Registrar alimento" no topo; "Desativar dieta" como `ListRow` danger no fim | Ação destrutiva com mesmo peso da principal |
-| Fibras/açúcares sempre visíveis | Atrás de "Ver mais nutrientes" (G7) | Informação secundária |
-| Card de refeição: "07:00 · planejado 394 kcal" + badge "383 kcal" | "07:00" + "**383** / 394 kcal" e barra fina de progresso, verde a partir de 90% (G3.1) | Relação consumido × planejado explícita, sem badge |
-| Macros do alimento sem unidade ("P 5,5g") | "P 5,5 g · C 82 g · G 3,3 g" | Consistência de unidades |
-| Painel "Preferências da dieta" | `ListRow` "Ajustar preferências da dieta" | Duplicava Preferências |
-
-### Treino (`workout.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow + título + objetivo do plano ("Ganhar massa muscular") | Título + "5 treinos por semana" | O objetivo salvo no plano divergia do perfil |
-| "Novo plano" + "Iniciar treino de hoje" no topo | Botão de iniciar dentro do painel do dia; `primary` se for hoje, `outline` para outros dias | Ação perto do conteúdo, uma só em destaque |
-| Cronograma com cards de 92 px em rolagem horizontal | `WeekStrip` de 7 colunas com hoje, descanso e check de concluído | Dias escondidos; dupla fileira de dias com a sequência |
-| `StreakCard` com fileira própria de dias | `StreakCard` compacto (chama + dias seguidos) | Os dias concluídos agora aparecem na faixa semanal |
-| Painel "Preferências de treino" | `ListRow` "Ajustar preferências de treino" + `ListRow` "Gerar novo plano" | Duplicava Preferências |
-| — | Query `useWorkoutPreference` removida da tela | Deixou de ser usada |
-
-### Hidratação (`hydration.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow "Hidratação" + "Seu consumo" | "Hidratação" | Título duplicado |
-| Anel grosso com "57%" em destaque | Anel SVG (G8) com "1.650" em destaque, "de 2.884 ml · 57%" e texto "Faltam…" / "Meta do dia batida" | Valor absoluto é o que o usuário age sobre |
-| +250/+500/+600 e botão "Outro valor" em largura total | +250/+500/+750 e chip "Outro" na mesma fileira | O botão extra competia com as ações rápidas |
-| "Histórico do dia · 3 registros" | "Histórico do dia" | A lista já mostra a contagem |
-
-### Peso (`weight.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow + "Sua evolução" + botão "Lembrete de pesagem" | "Peso"; lembrete como ícone no painel de registro | Ação secundária perdia menos espaço |
-| 3 blocos iguais Inicial / Atual / Variação | Destaque: peso atual grande + `Delta` (G3) + "desde 61,0 kg em 10/10" | Hierarquia: o atual é o dado principal |
-| Variações sempre verde (queda) / amarelo (alta) | Cor conforme objetivo (G3) | Mensagem errada para quem quer ganhar massa |
-| Descrição longa no formulário | Dica curta abaixo do botão | Menos texto antes da ação |
-
-### Medidas (`body-measurements.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow "Medidas corporais" + "Suas medidas" | "Medidas" | Título duplicado |
-| Seletor de músculos antes do gráfico | Gráfico logo após o período; seletor "Comparar" abaixo com chips coloridos (G9) e 4 itens visíveis | O dado aparece sem rolagem; legenda duplicada removida |
-| Badges +cm em roxo, −cm em amarelo | Cor conforme objetivo e região do corpo (G3) | Significado correto |
-| Painel "Última medição" | Data da última medição na descrição de "Nova medição" | Repetia os valores já exibidos como placeholder |
-| "Primeira → última medição do período" | "No período selecionado" | Texto mais curto |
-| Gráfico de linhas com todas as séries juntas + painel "Resumo por músculo" | Um bloco por músculo (`MeasurementTrend`): nome + `Delta` e barras com a medida real; só a barra em destaque (a última, ou a tocada) mostra valor e data, e o `Delta` vai do início até ela | Leitura sem conhecimento de gráfico: cada músculo tem a própria escala e o resumo deixa de ser repetido |
-| Até 5 músculos comparados | Até 3 (`MEASUREMENT_COMPARISON_LIMIT`), sem aviso extra além do contador "3 de 3" | Menos informação ao mesmo tempo |
-| Gráfico sem interpretação | Uma frase curta acima dos músculos (`describeMeasurementProgress`), ex.: "2 de 3 avançaram no objetivo de…"; some sem objetivo ou em manutenção | "Traduzir antes de visualizar": o leigo entende o que o número significa para ele |
-| Formulário sem orientação | "Como medir" (`Disclosure`, aberto na primeira medição) com dicas gerais e o ponto de cada músculo; descrição mostra só a próxima medição (a cada 14 dias) | Medida feita do mesmo jeito é comparável; o usuário sabe quando voltar |
-
-### Preferências (`preferences.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow "Perfil e objetivos" + "Preferências" | "Preferências" | Título duplicado |
-| Painel Treino com descrição "Resumo das suas preferências de treino" | Sem descrição (o título basta); passa a ser o único lugar com esse resumo | Duplicidade |
-| Aviso longo de recálculo | "Ao salvar, recalculamos suas metas de calorias, macros e água." | Mais curto. Ficou no fim da página (acima do botão fixo) porque o rodapé `aboveDock` não tem fundo para uma legenda |
-
-### Assinatura (`subscription.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Eyebrow + "Escolha seu plano" | "Assinatura" | Título duplicado |
-| Painel "Plano atual: Gratuito" + badge "Plano atual" + botão "Seu plano" no card | Só "✓ Plano atual" em texto no card (G3.1) | Mesma informação três vezes |
-| "Gerenciar pagamento" sempre visível | `ListRow` no fim, só para plano pago | Não faz sentido no gratuito |
-| "Cobrado anualmente" | "R$ 238,80 cobrados por ano" | Total explícito |
-| `InfoNote` de cancelamento | Legenda curta abaixo dos planos | Menos peso visual |
-
-### Configurações (`settings.tsx`)
-
-| Antes | Depois | Motivo |
-| --- | --- | --- |
-| Painéis "Conta" (com "Sair") e "Senha" separados | "Conta": Nome, E-mail e `ListRow` "Alterar senha" | Lista única |
-| Notificações só salvavam ao tocar "Salvar" de outro painel | Cada interruptor salva na hora | Bug: alterações eram perdidas |
-| Unidades/idioma/fuso com botão "Salvar" | Salvam ao mudar, com toast e reversão em caso de erro | Padrão de ajustes do iOS/Android |
-| "Exportar" e "Excluir conta" como botões grandes | `ListRow` "Exportar meus dados" e `ListRow` danger "Excluir conta" | Hierarquia |
-| "Sair da conta" no topo | Botão isolado no fim | Ação rara não deve abrir a tela |
+- **Carregando** (S4): `PageSkeleton` nas abas (G6).
+- **Erro** (`ErrorState`): mensagem e "Tentar de novo". Na tela, nunca só um aviso.
+- **Vazio**: estado próprio de cada área (S1 primeiro dia, S2 treino sem plano, S3 dieta sem dieta), com uma ação principal.
+- **Tela não encontrada** (S6): marca no topo, bússola, "Esta tela não existe" e "Voltar ao início".
+- **Avisos** (S7): G7.
 
 ---
 
-## 4. Checklist para as demais telas
+## 4. Checklist para novas telas
 
 Ao criar ou revisar uma tela, verifique:
 
-- [ ] A topbar não tem saudação (exceto Início) e há **um** título.
-- [ ] Não há `eyebrow` repetindo o título.
-- [ ] O subtítulo traz só contexto que não aparece abaixo.
+- [ ] Há **um** título, e o cabeçalho segue G1.
+- [ ] Não há `eyebrow` repetindo o título, e o subtítulo traz só contexto que não aparece abaixo.
 - [ ] Há no máximo um botão `primary` visível por bloco.
-- [ ] O botão usa uma das quatro variantes (`primary`, `outline`, `ghost`, `destructive`) — sem cor nova nem degradê em controle.
-- [ ] Ações destrutivas estão no fim, como `ListRow tone="danger"` ou botão `destructive` dentro de confirmação.
-- [ ] Nenhum dado aparece duas vezes na mesma tela, nem é resumo de outra tela (use `ListRow` como atalho).
-- [ ] Números mostram consumido / meta com unidade; percentuais são detalhe, não destaque.
+- [ ] O botão usa uma das quatro variantes (`primary`, `outline`, `ghost`, `destructive`), sem cor nova nem degradê em controle.
+- [ ] Ações destrutivas estão no fim, como `Settings.Row isDestructive` ou botão `destructive` dentro de confirmação.
+- [ ] Nenhum dado aparece duas vezes na mesma tela, nem é resumo de outra tela (use `Settings.Row` como atalho).
+- [ ] Números mostram consumido / meta com unidade, e percentuais são detalhe, não destaque.
 - [ ] Variações de corpo usam `getDeltaTone`.
-- [ ] Conteúdo secundário está atrás de `Disclosure`.
-- [ ] Ajustes salvam ao mudar e confirmam com toast.
-- [ ] Gráficos aparecem antes dos seus filtros; se houver chips de seleção, eles carregam a cor da série.
-- [ ] Valores fixos (quantidades, limites) estão em `src/constants/`.
-- [ ] Nenhum dado é exibido em badge/pílula; variações usam `Delta` e status usam texto colorido (G3.1).
+- [ ] Ajustes salvam ao mudar e confirmam com aviso (G7).
+- [ ] Carregando, vazio e erro estão tratados (seção 3).
+- [ ] Gráficos aparecem antes dos seus filtros, e os chips de seleção carregam a cor da série.
+- [ ] Valores fixos (quantidades, limites) estão em `src/constants/`, e textos em `src/copies/screens/`.
+- [ ] Nenhum dado é exibido em badge/pílula: variações usam `Delta` e status usam texto colorido (G3.1).
 
-### Telas candidatas
-
-| Área | Pontos a revisar |
-| --- | --- |
-| `diet/new` | Cabeçalho sem eyebrow; `StatCard` "Refeições" repete a contagem visível nos painéis — avaliar remover; ação "Escolher refeições" duplicada no rodapé e no corpo. |
-| `workout/new`, `workout/execute` | Reaproveitar `WeekTrail`; um CTA por passo. |
-| Preferências | O campo "Peso atual" duplica o registro da tela Peso — avaliar tirar daqui ou torná-lo só leitura com atalho. |
