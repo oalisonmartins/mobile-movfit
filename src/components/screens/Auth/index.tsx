@@ -12,7 +12,6 @@ import { SigninFields } from "./SigninFields"
 import { SignupFields } from "./SignupFields"
 import { SwitchLink } from "./SwitchLink"
 import { TermsNotice } from "./TermsNotice"
-import { Tiles } from "./Tiles"
 
 export const Auth = {
   Root,
@@ -26,7 +25,6 @@ export const Auth = {
   PasswordRules,
   SwitchLink,
   TermsNotice,
-  Tiles,
   SignupFields,
   SigninFields,
   ForgotPasswordFields,
