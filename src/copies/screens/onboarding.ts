@@ -1,5 +1,10 @@
 import type { OnboardingQuestionStep } from "@/constants/onboarding"
 import type { Goal } from "@/enums/profile"
+import type {
+  ExperienceLevel,
+  SessionsDuration,
+  WeekDay,
+} from "@/enums/workout"
 
 type StepCopy = {
   title: string
@@ -97,6 +102,51 @@ const MEALS_PER_DAY_DESCRIPTIONS: Record<number, string> = {
   6: "café, lanche, almoço, lanche, jantar e ceia",
 }
 
+const ONBOARDING_TRAINING_COPY = {
+  experience: "Experiência com musculação",
+  weekDays: "Em quais dias você treina?",
+  weekDaysGroup: "Dias de treino",
+  duration: "Duração de cada treino",
+} as const
+
+const EXPERIENCE_LEVEL_HINTS: Record<ExperienceLevel, string> = {
+  BEGINNER: "Está começando agora ou voltando depois de uma pausa.",
+  INTERMEDIATE: "Treina há alguns meses e conhece os exercícios básicos.",
+  ADVANCED: "Treina há anos e domina as técnicas.",
+}
+
+const SESSIONS_DURATION_COPY: Record<SessionsDuration, StepCopy> = {
+  SHORT: { title: "Curta", description: "até 40 min" },
+  MEDIUM: { title: "Média", description: "40 a 70 min" },
+  LONG: { title: "Longa", description: "70 min ou mais" },
+}
+
+const REST_WEEK_DAY_NAMES: Record<WeekDay, string> = {
+  MONDAY: "segunda",
+  TUESDAY: "terça",
+  WEDNESDAY: "quarta",
+  THURSDAY: "quinta",
+  FRIDAY: "sexta",
+  SATURDAY: "sábado",
+  SUNDAY: "domingo",
+}
+
+const MASCULINE_WEEK_DAYS: WeekDay[] = ["SATURDAY", "SUNDAY"]
+
+const TRAINING_WEEK_COPY = {
+  chooseAtLeastOne: "Escolha ao menos 1 dia.",
+  noRestDay: "Sem dia de descanso: pense em deixar ao menos um.",
+  singleWorkout: "1 treino (A).",
+  describeWorkouts: (count: number, lastLetter: string) =>
+    `${count} treinos, de A a ${lastLetter}.`,
+  describeSingleRest: (weekDay: WeekDay) =>
+    `Descanso ${MASCULINE_WEEK_DAYS.includes(weekDay) ? "no" : "na"} ${REST_WEEK_DAY_NAMES[weekDay]}.`,
+  describeRests: (names: string) => `Descanso: ${names}.`,
+} as const
+
+const describeTrainingDaysCount = (count: number) =>
+  count === 1 ? "1 dia" : `${count} dias`
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
@@ -118,6 +168,8 @@ const describeStepPosition = (step: number, total: number) =>
 export {
   describeAge,
   describeStepPosition,
+  describeTrainingDaysCount,
+  EXPERIENCE_LEVEL_HINTS,
   MEALS_PER_DAY_DESCRIPTIONS,
   ONBOARDING_ACTIONS_COPY,
   ONBOARDING_BODY_COPY,
@@ -127,5 +179,9 @@ export {
   ONBOARDING_GOAL_GROUP_LABEL,
   ONBOARDING_ROUTINE_COPY,
   ONBOARDING_SUMMARY_COPY,
+  ONBOARDING_TRAINING_COPY,
+  REST_WEEK_DAY_NAMES,
+  SESSIONS_DURATION_COPY,
   type StepCopy,
+  TRAINING_WEEK_COPY,
 }

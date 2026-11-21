@@ -15,6 +15,7 @@ import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
+import { TrainingStep } from "@/components/screens/onboarding/TrainingStep"
 import {
   ONBOARDING_QUESTION_STEPS,
   ONBOARDING_STEPS_COUNT,
@@ -151,7 +152,21 @@ export const OnboardingScreen = ({
           />
         ) : null}
 
-        {questionStep === "training" || questionStep === "focus" ? (
+        {questionStep === "training" ? (
+          <Controller
+            control={control}
+            name="workoutPreference"
+            render={({ field }) => (
+              <TrainingStep
+                value={field.value}
+                onChange={field.onChange}
+                errors={errors.workoutPreference}
+              />
+            )}
+          />
+        ) : null}
+
+        {questionStep === "focus" ? (
           <Controller
             control={control}
             name="workoutPreference"
