@@ -98,6 +98,9 @@ export const RootStack = () => {
           <Stack.Screen name="diet/[id]" />
           <Stack.Screen name="diet/add-food/index" />
           <Stack.Screen name="diet/scanner/index" />
+          <Stack.Screen name="recipes/[id]/index" />
+          <Stack.Screen name="recipes/[id]/edit" />
+          <Stack.Screen name="recipes/new/index" />
           <Stack.Screen name="workout/new" />
           <Stack.Screen name="workout/edit" />
           <Stack.Screen name="workout/plans/index" />
