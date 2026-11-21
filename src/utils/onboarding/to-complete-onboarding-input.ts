@@ -52,6 +52,7 @@ export const toCompleteOnboardingInput = (
     },
     workoutPreference: {
       ...workoutPreference,
+      availableDaysPerWeek: workoutPreference.availableWeekDays.length,
       availableTimePerDayInSeconds:
         SESSIONS_DURATION_SECONDS[workoutPreference.sessionsDuration],
     },

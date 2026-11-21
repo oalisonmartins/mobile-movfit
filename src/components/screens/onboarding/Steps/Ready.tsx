@@ -138,7 +138,7 @@ export const Ready = ({ draft }: Props) => {
           icon={CalendarDays}
           tone="success"
           label="Treino"
-          value={`${workoutPreference.availableDaysPerWeek} dias por semana`}
+          value={`${workoutPreference.availableWeekDays.length} dias por semana`}
         />
         <Settings.Row
           icon={Salad}

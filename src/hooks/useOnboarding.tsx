@@ -55,7 +55,7 @@ const useOnboarding = () => {
       workoutPreference: {
         experienceLevel: "INTERMEDIATE",
         sessionsDuration: "MEDIUM",
-        availableDaysPerWeek: 3,
+        availableWeekDays: ["MONDAY", "WEDNESDAY", "FRIDAY"],
         emphasizedMuscles: [],
       },
       bodyMeasurements: {},

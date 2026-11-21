@@ -1,18 +1,19 @@
 import { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
 import {
   ChipChoice,
-  DaysPerWeekPicker,
   Field,
   MultiChoice,
   SingleChoice,
 } from "@/components/common/Input"
 import { Settings } from "@/components/common/Settings"
+import { WeekDayPicker } from "@/components/common/WeekDayPicker"
 import {
   EXPERIENCE_LEVEL_OPTIONS,
   MUSCLE_OPTIONS,
   SESSIONS_DURATION_OPTIONS,
 } from "@/constants/options"
 import { WorkoutPreferenceSchemaDraft } from "@/schemas/onboarding"
+import { toggleWeekDay } from "@/utils/workouts/toggle-week-day"
 
 type Props = {
   value: WorkoutPreferenceSchemaDraft
@@ -41,11 +42,15 @@ export const Workout = ({ value, onChange, errors }: Props) => {
       </Settings.Section>
 
       <Settings.Section title="Dias por semana" variant="plain">
-        <Field error={errors?.availableDaysPerWeek?.message}>
-          <DaysPerWeekPicker
-            value={value.availableDaysPerWeek}
-            onChange={availableDaysPerWeek =>
-              set("availableDaysPerWeek", availableDaysPerWeek)
+        <Field error={errors?.availableWeekDays?.message}>
+          <WeekDayPicker
+            accessibilityLabel="Dias de treino"
+            selectedWeekDays={value.availableWeekDays}
+            onToggle={weekDay =>
+              set(
+                "availableWeekDays",
+                toggleWeekDay(value.availableWeekDays, weekDay),
+              )
             }
           />
         </Field>

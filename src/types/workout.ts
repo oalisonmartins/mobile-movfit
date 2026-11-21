@@ -18,6 +18,7 @@ export interface WorkoutPreference {
 
 export interface CreateWorkoutPreferenceInput {
   availableDaysPerWeek: number
+  availableWeekDays: WeekDay[]
   availableTimePerDayInSeconds: number
   emphasizedMuscles?: EmphasizedMuscle[]
   experienceLevel: ExperienceLevel
