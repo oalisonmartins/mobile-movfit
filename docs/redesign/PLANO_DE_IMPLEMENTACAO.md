@@ -896,3 +896,4 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 12 · Detalhes | A faixa ideal do RIR é neutra; tocar de novo no RIR escolhido desmarca | Segue o T3b |
 | Bloco 12 · Tipo da série | O `SetTypePicker` comum (usado também no editor de plano) ganhou os grupos com cartões, descrição e marcador de rádio | Um só visual para as duas telas |
 | Bloco 12 · Sair e concluir | No `ConfirmSheet`, "Cancelar" vem antes da ação destrutiva; concluir sem pendências mantém o texto atual, sem a lista | Segue o T3f e o T3g |
+| Bloco 13 · Concluído e compartilhar | Resumo e compartilhar já tinham o conteúdo do T4/T5 (radar, metas da semana, recordes, estilos e ações); o bloco separou tela, hook e `share-service` e moveu o compartilhar para `workout/session/[id]/share`. As dependências já estavam instaladas e não havia mapa muscular para remover | Trabalho feito nas pendências do bloco 0 |
