@@ -1,4 +1,5 @@
 import type { OnboardingQuestionStep } from "@/constants/onboarding"
+import type { Goal } from "@/enums/profile"
 
 type StepCopy = {
   title: string
@@ -32,6 +33,27 @@ const ONBOARDING_COPY: Record<OnboardingQuestionStep, StepCopy> = {
   },
 }
 
+const ONBOARDING_GOAL_COPY: Record<Goal, StepCopy> = {
+  LOSE_FAT: {
+    title: "Perder gordura",
+    description: "Déficit calórico, preservando músculo.",
+  },
+  GAIN_MUSCLE: {
+    title: "Ganhar massa",
+    description: "Superávit calórico controlado.",
+  },
+  RECOMPOSITION: {
+    title: "Recomposição",
+    description: "Perder gordura e ganhar músculo juntos.",
+  },
+  MAINTENANCE: {
+    title: "Manutenção",
+    description: "Manter o peso e a composição atuais.",
+  },
+}
+
+const ONBOARDING_GOAL_GROUP_LABEL = "Objetivo"
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
@@ -54,6 +76,8 @@ export {
   describeStepPosition,
   ONBOARDING_ACTIONS_COPY,
   ONBOARDING_COPY,
+  ONBOARDING_GOAL_COPY,
+  ONBOARDING_GOAL_GROUP_LABEL,
   ONBOARDING_SUMMARY_COPY,
   type StepCopy,
 }
