@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react"
 
-export type OptionCardLayout = "tile" | "compact"
+export type OptionCardLayout = "tile" | "compact" | "row"
 
 interface OptionCardContextValue {
   isSelected: boolean

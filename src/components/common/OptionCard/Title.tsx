@@ -9,13 +9,12 @@ type Props = {
 
 export const Title = ({ children }: Props) => {
   const { layout } = useOptionCard()
-  const isTile = layout === "tile"
 
   return (
     <Text
-      variant="panelTitle"
+      variant={layout === "row" ? "bodyStrong" : "panelTitle"}
       tone="primary"
-      style={isTile ? styles.tile : styles.compact}
+      style={styles[layout]}
       numberOfLines={2}
     >
       {children}
@@ -30,5 +29,8 @@ const styles = StyleSheet.create({
   compact: {
     fontSize: fontSize.md,
     textAlign: "center",
+  },
+  row: {
+    fontSize: fontSize.md,
   },
 })

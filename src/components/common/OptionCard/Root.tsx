@@ -7,6 +7,7 @@ import { Marker } from "./Marker"
 
 const TILE_MIN_HEIGHT = 156
 const COMPACT_MIN_HEIGHT = 64
+const ROW_MIN_HEIGHT = 66
 const BORDER_WIDTH = 2
 
 type Props = {
@@ -47,7 +48,7 @@ export const Root = ({
         accessibilityHint={accessibilityHint}
         accessibilityState={{ checked: isSelected }}
         style={({ pressed }) => [
-          layout === "tile" ? styles.tile : styles.compact,
+          styles[layout],
           {
             backgroundColor: isSelected
               ? choice.selectedBackground
@@ -58,7 +59,7 @@ export const Root = ({
         ]}
       >
         {children}
-        {layout === "tile" ? <Marker /> : null}
+        {layout === "compact" ? null : <Marker />}
       </Pressable>
     </OptionCardContext.Provider>
   )
@@ -84,5 +85,15 @@ const styles = StyleSheet.create({
     borderWidth: BORDER_WIDTH,
     alignItems: "center",
     justifyContent: "center",
+  },
+  row: {
+    minHeight: ROW_MIN_HEIGHT,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[3.5],
+    paddingVertical: spacing[3],
+    paddingHorizontal: spacing[3.5],
+    borderRadius: radii.tile,
+    borderWidth: BORDER_WIDTH,
   },
 })

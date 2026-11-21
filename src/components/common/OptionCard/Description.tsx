@@ -25,6 +25,14 @@ export const Description = ({ children }: Props) => {
     )
   }
 
+  if (layout === "row") {
+    return (
+      <Text variant="sm" tone="muted">
+        {children}
+      </Text>
+    )
+  }
+
   return (
     <Text variant="sm" tone="secondary">
       {children}
