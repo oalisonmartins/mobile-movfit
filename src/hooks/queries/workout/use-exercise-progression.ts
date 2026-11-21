@@ -2,16 +2,10 @@ import { useQuery } from "@tanstack/react-query"
 import { buildProgressionMock } from "@/api/mocks/progression"
 import { USE_PROGRESSION_MOCKS } from "@/constants/progression"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
-import type { ExerciseProgression } from "@/types/progression"
+import { workoutSessionService } from "@/services/workout-session-service"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
-import { toApiError } from "@/utils/to-api-error"
 import { toHistoryKey } from "@/utils/workouts/to-history-key"
-
-interface ApiResponse {
-  progression: ExerciseProgression
-}
 
 interface UseExerciseProgressionInput {
   exercise: WorkoutSessionExercise
@@ -41,17 +35,9 @@ export const useExerciseProgression = ({
           unitSystem,
         })
 
-      try {
-        const {
-          data: { progression },
-        } = await protectedApi.get<ApiResponse>(
-          `/workout-exercises/${exercise.workoutExerciseId}/progression`,
-        )
-
-        return progression
-      } catch (err) {
-        throw toApiError(err)
-      }
+      return workoutSessionService.getExerciseProgression(
+        exercise.workoutExerciseId,
+      )
     },
   })
 }

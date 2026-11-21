@@ -1,0 +1,163 @@
+import { protectedApi } from "@/lib/axios/protected-api"
+import type {
+  SerializedWorkoutPlan,
+  WorkoutDay,
+  WorkoutPlan,
+  WorkoutPlanStreak,
+  WorkoutPreference,
+} from "@/types/workout"
+import type {
+  UpdateWorkoutPlanInput,
+  WorkoutPlanInput,
+} from "@/types/workout-plan-input"
+import { toApiError } from "@/utils/to-api-error"
+import { parseWorkoutPlan } from "@/utils/workouts/parse-workout-plan"
+
+interface WorkoutPlansResponse {
+  workoutPlans: SerializedWorkoutPlan[]
+}
+
+interface WorkoutPlanResponse {
+  workoutPlan: SerializedWorkoutPlan
+}
+
+interface WorkoutDaysResponse {
+  workoutDays: WorkoutDay[]
+}
+
+interface WorkoutPlanStreakResponse {
+  streak: WorkoutPlanStreak
+}
+
+interface WorkoutPreferenceResponse {
+  workoutPreference: WorkoutPreference
+}
+
+interface GetStreakInput {
+  workoutPlanId: string
+  from?: string
+  to?: string
+}
+
+interface UpdateWorkoutPlanParams {
+  workoutPlanId: string
+  workoutPlan: UpdateWorkoutPlanInput
+}
+
+export const workoutService = {
+  getActivePlan: async (): Promise<WorkoutPlan | null> => {
+    try {
+      const {
+        data: { workoutPlans },
+      } = await protectedApi.get<WorkoutPlansResponse>(
+        "/workouts/plans/me/active",
+      )
+      const [activeWorkoutPlan] = workoutPlans
+
+      return activeWorkoutPlan ? parseWorkoutPlan(activeWorkoutPlan) : null
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getPlans: async () => {
+    try {
+      const {
+        data: { workoutPlans },
+      } = await protectedApi.get<WorkoutPlansResponse>("/workouts/plans/me")
+
+      return workoutPlans.map(parseWorkoutPlan)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getPlan: async (workoutPlanId: string) => {
+    try {
+      const {
+        data: { workoutPlan },
+      } = await protectedApi.get<WorkoutPlanResponse>(
+        `/workouts/plans/me/${workoutPlanId}`,
+      )
+
+      return parseWorkoutPlan(workoutPlan)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getPlanDays: async (workoutPlanId: string) => {
+    try {
+      const {
+        data: { workoutDays },
+      } = await protectedApi.get<WorkoutDaysResponse>(
+        `/workouts/plans/me/${workoutPlanId}/days`,
+      )
+
+      return workoutDays
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getStreak: async ({ workoutPlanId, from, to }: GetStreakInput) => {
+    try {
+      const {
+        data: { streak },
+      } = await protectedApi.get<WorkoutPlanStreakResponse>(
+        `/workouts/plans/me/${workoutPlanId}/streak`,
+        { params: { from, to } },
+      )
+
+      return streak
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  getPreference: async () => {
+    try {
+      const {
+        data: { workoutPreference },
+      } = await protectedApi.get<WorkoutPreferenceResponse>(
+        "/workouts/preferences/me",
+      )
+
+      return workoutPreference
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  createPlan: async (input: WorkoutPlanInput) => {
+    try {
+      const {
+        data: { workoutPlan },
+      } = await protectedApi.post<WorkoutPlanResponse>("/workouts/plans", input)
+
+      return parseWorkoutPlan(workoutPlan)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  updatePlan: async ({
+    workoutPlanId,
+    workoutPlan,
+  }: UpdateWorkoutPlanParams) => {
+    try {
+      const {
+        data: { workoutPlan: updatedWorkoutPlan },
+      } = await protectedApi.put<WorkoutPlanResponse>(
+        `/workouts/plans/me/${workoutPlanId}`,
+        workoutPlan,
+      )
+
+      return parseWorkoutPlan(updatedWorkoutPlan)
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  activatePlan: async (workoutPlanId: string) => {
+    try {
+      await protectedApi.patch<void>(
+        `/workouts/plans/me/${workoutPlanId}/activate`,
+      )
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+}

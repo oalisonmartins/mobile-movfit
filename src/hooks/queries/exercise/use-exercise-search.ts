@@ -6,15 +6,9 @@ import {
   USE_EXERCISE_MOCKS,
 } from "@/constants/exercises"
 import type { EmphasizedMuscle } from "@/enums/workout"
-import { protectedApi } from "@/lib/axios/protected-api"
 import { keys } from "@/lib/query/keys"
-import type { Exercise } from "@/types/exercise"
+import { exerciseService } from "@/services/exercise-service"
 import { searchExercisesMock } from "@/utils/exercises/search-exercises-mock"
-import { toApiError } from "@/utils/to-api-error"
-
-interface ApiResponse {
-  exercises: Exercise[]
-}
 
 interface ExerciseSearchInput {
   term: string
@@ -32,22 +26,7 @@ export const useExerciseSearch = ({ term, muscle }: ExerciseSearchInput) => {
         )
       }
 
-      try {
-        const {
-          data: { exercises },
-        } = await protectedApi.get<ApiResponse>("/exercises", {
-          params: {
-            name: term || undefined,
-            muscle,
-            limit: EXERCISE_SEARCH_LIMIT,
-            offset: 0,
-          },
-        })
-
-        return exercises
-      } catch (err) {
-        throw toApiError(err)
-      }
+      return exerciseService.search({ term, muscle })
     },
     placeholderData: previous => previous,
     staleTime: minutesToMilliseconds(5),
