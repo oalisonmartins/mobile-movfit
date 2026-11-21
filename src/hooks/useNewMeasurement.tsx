@@ -45,6 +45,8 @@ const useNewMeasurement = () => {
   const previous = latest.data?.measurements.find(item => item.site === site)
 
   const submit = (nextValues: MeasurementValues) => {
+    if (create.isPending) return
+
     const filledSites = sites.filter(item => nextValues[item]?.trim())
 
     if (!filledSites.length) {

@@ -76,6 +76,8 @@ const useProgress = () => {
   }
 
   const submit = () => {
+    if (register.isPending) return
+
     const parsed = weightText(unitSystem).safeParse(weightInput)
 
     if (!parsed.success) {

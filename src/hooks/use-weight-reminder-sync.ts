@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { useEffect } from "react"
+import { motion } from "@/constants/theme"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { toast } from "@/lib/toast"
@@ -24,7 +25,9 @@ export const useWeightReminderSync = () => {
       try {
         await weightReminderService.sync({ settings, timezone })
       } catch {
-        toast.error(PROGRESS_COPY.reminderSheet.scheduleError)
+        toast.error(PROGRESS_COPY.reminderSheet.scheduleError, {
+          duration: motion.toast,
+        })
       }
     }
 
