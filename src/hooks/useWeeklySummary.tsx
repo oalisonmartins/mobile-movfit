@@ -6,7 +6,7 @@ import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
 import { useWeeklySummary as useWeeklySummaryQuery } from "@/hooks/queries/dashboard/use-weekly-summary"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
-import { useWorkoutHistoryStore } from "@/stores/workout"
+import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { buildWeeklyHeadline } from "@/utils/dashboard/build-weekly-headline"
 import { summarizeWeek } from "@/utils/dashboard/summarize-week"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
@@ -22,7 +22,7 @@ export const useWeekSummaryData = (weekOffset: number) => {
   const query = useWeeklySummaryQuery(toApiDate(weekStart))
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
-  const sessions = useWorkoutHistoryStore(state => state.sessions)
+  const sessions = useWorkoutHistory()
   const trainingWeekDays = (planDays.data ?? [])
     .filter(day => !day.isRest)
     .map(day => day.weekDay)

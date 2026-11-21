@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 import { useEffect, useState } from "react"
 import { create } from "zustand"
 import { createJSONStorage, persist } from "zustand/middleware"
+import { workoutSessionService } from "@/services/workout-session-service"
 import type {
   RestTimer,
   WorkoutSession,
@@ -13,29 +14,7 @@ import { createSessionSet } from "@/utils/workouts/sessions/create-session-set"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
 import { toCompletedSession } from "@/utils/workouts/sessions/to-completed-session"
 
-const HISTORY_LIMIT = 200
 const MILLISECONDS_IN_SECOND = 1000
-
-interface HistoryState {
-  sessions: WorkoutSession[]
-  add: (session: WorkoutSession) => void
-}
-
-export const useWorkoutHistoryStore = create<HistoryState>()(
-  persist(
-    set => ({
-      sessions: [],
-      add: session =>
-        set(state => ({
-          sessions: [session, ...state.sessions].slice(0, HISTORY_LIMIT),
-        })),
-    }),
-    {
-      name: "movfit:workout-sessions",
-      storage: createJSONStorage(() => AsyncStorage),
-    },
-  ),
-)
 
 interface MoveInput {
   from: number
@@ -279,7 +258,7 @@ export const useWorkoutSessionStore = create<SessionState>()(
 
         const completedSession = toCompletedSession(session)
 
-        useWorkoutHistoryStore.getState().add(completedSession)
+        workoutSessionService.saveCompletedSession(completedSession)
         set(EMPTY_SESSION_STATE)
 
         return completedSession

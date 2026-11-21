@@ -18,6 +18,7 @@ import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWeekSummaryData } from "@/hooks/useWeeklySummary"
 import {
   type FirstDayItem,
@@ -25,7 +26,6 @@ import {
 } from "@/stores/first-day-checklist"
 import { useNotificationsStore } from "@/stores/notifications"
 import { useWeightReminder } from "@/stores/weight-reminder"
-import { useWorkoutHistoryStore } from "@/stores/workout"
 import type { DietMeal } from "@/types/diet"
 import { findNextPlanMeal } from "@/utils/dashboard/find-next-plan-meal"
 import { getNextWeightReminder } from "@/utils/dashboard/get-next-weight-reminder"
@@ -82,7 +82,7 @@ const useToday = () => {
   const entries = useNutritionEntries(date)
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
-  const sessions = useWorkoutHistoryStore(state => state.sessions)
+  const sessions = useWorkoutHistory()
   const reminderConfig = useWeightReminder(state => state.config)
   const createHydrationEntry = useCreateHydrationEntry()
   const createNutritionEntries = useCreateNutritionEntries()
