@@ -7,7 +7,8 @@ import type { ToneName } from "@/constants/theme"
 import { IconTile } from "./IconTile"
 
 type Props = {
-  icon: LucideIcon
+  icon?: LucideIcon
+  iconStyle?: "plain" | "tile"
   tone?: ToneName
   label: string
   description?: string
@@ -22,7 +23,8 @@ type Props = {
 }
 
 export const Row = ({
-  icon,
+  icon: RowIcon,
+  iconStyle = "plain",
   tone = "neutral",
   label,
   description,
@@ -36,8 +38,14 @@ export const Row = ({
   onPress,
 }: Props) => {
   const {
-    theme: { colors, sizes, spacing },
+    theme: { colors, fonts, motion, sizes, spacing },
   } = useUnistyles()
+  const iconTone = isDestructive ? "danger" : tone
+  const plainIconColor = isDestructive
+    ? colors.text.danger
+    : iconTone === "neutral"
+      ? colors.text.secondary
+      : colors.tones[iconTone].dot
   const hasChevron = !trailing && !isDestructive && onPress !== undefined
 
   return (
@@ -53,21 +61,31 @@ export const Row = ({
         styles.container,
         {
           gap: spacing[3],
-          minHeight: sizes.minTouch + spacing[3],
+          minHeight: sizes.minTouch + spacing[2],
           paddingVertical: spacing[2],
           borderTopWidth: isFirst ? 0 : 1,
-          borderTopColor: colors.surface.divider,
-          opacity: pressed ? 0.6 : 1,
+          borderTopColor: colors.palette.track,
+          opacity: pressed ? motion.pressedOpacity : 1,
         },
       ]}
     >
-      <IconTile icon={icon} tone={isDestructive ? "danger" : tone} />
+      {RowIcon && iconStyle === "tile" ? (
+        <IconTile icon={RowIcon} tone={iconTone} />
+      ) : null}
+      {RowIcon && iconStyle === "plain" ? (
+        <RowIcon
+          size={sizes.icon.md}
+          color={plainIconColor}
+          strokeWidth={1.8}
+        />
+      ) : null}
 
       <View style={[styles.texts, value ? styles.textsWithValue : null]}>
         <Text
-          variant="bodyStrong"
+          variant="bodyLg"
           color={isDestructive ? colors.text.danger : colors.text.primary}
           numberOfLines={value ? 1 : undefined}
+          style={{ fontFamily: fonts.semibold }}
         >
           {label}
         </Text>
@@ -91,7 +109,7 @@ export const Row = ({
       ) : null}
       {trailing}
       {hasChevron ? (
-        <ChevronRight size={sizes.icon.sm} color={colors.text.muted} />
+        <ChevronRight size={sizes.icon.md} color={colors.palette.line2} />
       ) : null}
     </Pressable>
   )

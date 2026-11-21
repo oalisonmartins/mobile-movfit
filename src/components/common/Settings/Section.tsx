@@ -17,7 +17,7 @@ export const Section = ({
   children,
 }: Props) => {
   const {
-    theme: { colors, radii, shadows, sizes, spacing },
+    theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
   const isForm = variant === "form"
   const isPlain = variant === "plain"
@@ -26,7 +26,7 @@ export const Section = ({
     <View style={{ gap: spacing[2] }}>
       {title ? (
         <Text
-          variant="overline"
+          variant="label"
           tone="muted"
           accessibilityRole="header"
           style={{ paddingHorizontal: spacing[1] }}
@@ -40,13 +40,10 @@ export const Section = ({
           !isPlain && {
             gap: isForm ? sizes.panel.gap : 0,
             paddingHorizontal: sizes.panel.padding,
-            paddingVertical: isForm ? sizes.panel.padding : spacing[1],
-            borderRadius: radii.card,
-            borderWidth: 1,
-            borderColor: colors.panel.border,
+            paddingVertical: isForm ? sizes.panel.padding : spacing[0.5],
+            borderRadius: radii["2xl"],
             backgroundColor: colors.panel.background,
           },
-          !isPlain && shadows.card,
         ]}
       >
         {children}
