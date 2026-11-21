@@ -1,130 +1,131 @@
-import { Check, CircleCheck } from "lucide-react-native"
-import { View } from "react-native"
+import { Check } from "lucide-react-native"
+import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
-import { type Billing, type SubscriptionPlan } from "@/types/subscription"
-import { formatCurrency } from "@/utils/numbers/format-currency"
+import { fonts, sizes, spacing } from "@/constants/theme"
+import { SUBSCRIPTION_COPY } from "@/copies/screens/subscription"
 
-const MONTHS_IN_YEAR = 12
+const CARD_RADIUS = 24
+const NAME_FONT_SIZE = 18
+const PRICE_FONT_SIZE = 30
+const PRICE_LETTER_SPACING = -0.8
 
 type Props = {
-  plan: SubscriptionPlan
-  billing: Billing
-  current: boolean
-  recommended: boolean
+  name: string
+  badge: string | null
+  price: string
+  charge: string
+  features: string[]
+  isRecommended: boolean
+  isCurrent: boolean
   onSubscribe: () => void
 }
 
 export const PlanCard = ({
-  plan,
-  billing,
-  current,
-  recommended,
+  name,
+  badge,
+  price,
+  charge,
+  features,
+  isRecommended,
+  isCurrent,
   onSubscribe,
 }: Props) => {
   const {
-    theme: { colors, radii, spacing, sizes, shadows },
+    theme: { colors },
   } = useUnistyles()
-  const p = recommended
-    ? colors.plan.recommended
-    : current
-      ? colors.plan.current
-      : colors.plan.default
-  const price = plan.price[billing]
+  const tone = isRecommended ? colors.plan.recommended : colors.plan.default
 
   return (
-    <View
-      style={[
-        {
-          backgroundColor: p.background,
-          borderRadius: radii["2xl"],
-          borderWidth: current || recommended ? 1.5 : 1,
-          borderColor: p.border,
-          padding: sizes.panel.padding,
-          gap: spacing[3],
-        },
-        recommended ? shadows.glow : shadows.card,
-      ]}
-    >
-      <View style={{ gap: spacing[0.5] }}>
-        {recommended ? (
-          <Text variant="overline" color={p.eyebrow}>
-            {plan.badge ?? "Recomendado"}
+    <View style={[styles.container, { backgroundColor: tone.background }]}>
+      <View style={styles.header}>
+        <Text style={[styles.name, { color: tone.title }]}>{name}</Text>
+        {badge ? (
+          <Text variant="captionStrong" color={tone.eyebrow}>
+            {badge}
           </Text>
         ) : null}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: spacing[2],
-          }}
-        >
-          <Text variant="sectionTitle" color={p.title}>
-            {plan.name}
-          </Text>
-          {current ? (
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: spacing[1],
-              }}
-            >
-              <CircleCheck size={sizes.icon.sm} color={p.eyebrow} />
-              <Text variant="captionStrong" color={p.eyebrow}>
-                Plano atual
-              </Text>
-            </View>
-          ) : null}
-        </View>
       </View>
-      <Text variant="sm" color={p.text}>
-        {plan.tagline}
+      <View style={styles.price}>
+        <Text style={[styles.priceValue, { color: tone.title }]}>{price}</Text>
+        <Text variant="body" color={tone.text}>
+          {SUBSCRIPTION_COPY.perMonth}
+        </Text>
+      </View>
+      <Text variant="caption" tone="muted">
+        {charge}
       </Text>
-      <View>
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "baseline",
-            gap: spacing[1],
-          }}
-        >
-          <Text variant="price" color={p.title}>
-            {price === 0 ? "Grátis" : formatCurrency(price)}
-          </Text>
-          {price > 0 ? (
-            <Text variant="sm" color={p.text}>
-              /mês
-            </Text>
-          ) : null}
-        </View>
-        {price > 0 && billing === "annual" ? (
-          <Text variant="caption" color={p.text}>
-            {formatCurrency(price * MONTHS_IN_YEAR)} cobrados por ano
-          </Text>
-        ) : null}
-      </View>
-      <View style={{ gap: spacing[2] }}>
-        {plan.features.map(f => (
-          <View key={f} style={{ flexDirection: "row", gap: spacing[2] }}>
-            <Check size={sizes.icon.sm} color={p.check} strokeWidth={2.6} />
-            <Text variant="sm" color={p.text} style={{ flex: 1 }}>
-              {f}
+      <View style={styles.features}>
+        {features.map(feature => (
+          <View key={feature} style={styles.feature}>
+            <Check
+              size={sizes.icon.sm}
+              strokeWidth={2.6}
+              color={colors.plan.default.check}
+            />
+            <Text variant="sm" color={tone.title} style={styles.featureText}>
+              {feature}
             </Text>
           </View>
         ))}
       </View>
-      {current ? null : recommended ? (
-        <Button label={`Assinar ${plan.name}`} onPress={onSubscribe} />
-      ) : (
-        <Button
-          label={`Assinar ${plan.name}`}
-          variant="outline"
-          onPress={onSubscribe}
-        />
-      )}
+      <Button
+        label={
+          isCurrent
+            ? SUBSCRIPTION_COPY.current
+            : SUBSCRIPTION_COPY.describeSubscribe(name)
+        }
+        variant={isRecommended ? "primary" : "outline"}
+        size="lg"
+        disabled={isCurrent}
+        fullWidth
+        style={styles.cta}
+        onPress={onSubscribe}
+      />
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    gap: spacing[1.5],
+    padding: spacing[4] + spacing[0.5],
+    borderRadius: CARD_RADIUS,
+  },
+  header: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: spacing[2],
+  },
+  name: {
+    flex: 1,
+    fontFamily: fonts.extrabold,
+    fontSize: NAME_FONT_SIZE,
+  },
+  price: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: spacing[1],
+  },
+  priceValue: {
+    fontFamily: fonts.extrabold,
+    fontSize: PRICE_FONT_SIZE,
+    letterSpacing: PRICE_LETTER_SPACING,
+    fontVariant: ["tabular-nums"],
+  },
+  features: {
+    gap: spacing[1.5],
+    paddingTop: spacing[1],
+  },
+  feature: {
+    flexDirection: "row",
+    gap: spacing[2],
+  },
+  featureText: {
+    flex: 1,
+  },
+  cta: {
+    marginTop: spacing[2],
+  },
+})
