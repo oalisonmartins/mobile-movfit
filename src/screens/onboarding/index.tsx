@@ -10,9 +10,11 @@ import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
 import { BodyStep } from "@/components/screens/onboarding/BodyStep"
+import { CreatingPlan } from "@/components/screens/onboarding/CreatingPlan"
 import { DietStep } from "@/components/screens/onboarding/DietStep"
 import { FocusStep } from "@/components/screens/onboarding/FocusStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
+import { PlanSummary } from "@/components/screens/onboarding/PlanSummary"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
@@ -35,6 +37,7 @@ interface OnboardingScreenProps {
   errors: FieldErrors<OnboardingSchemaDraft>
   scroll: RefObject<KeyboardAwareScrollViewRef | null>
   isReady: boolean
+  isCreating: boolean
   isSubmitting: boolean
   buttonLabel: string
   advance: () => Promise<void>
@@ -51,6 +54,7 @@ export const OnboardingScreen = ({
   errors,
   scroll,
   isReady,
+  isCreating,
   isSubmitting,
   buttonLabel,
   advance,
@@ -61,6 +65,14 @@ export const OnboardingScreen = ({
     theme: { colors },
   } = useUnistyles()
   const questionStep = ONBOARDING_QUESTION_STEPS.at(step)
+
+  if (isCreating) {
+    return (
+      <CreatingPlan
+        trainingWeekDays={draft.workoutPreference.availableWeekDays}
+      />
+    )
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -88,7 +100,7 @@ export const OnboardingScreen = ({
           gap: spacing[5],
         }}
       >
-        {isReady ? <Steps.Ready draft={draft} /> : null}
+        {isReady ? <PlanSummary draft={draft} /> : null}
 
         {questionStep ? (
           <Steps.Header

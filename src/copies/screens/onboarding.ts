@@ -142,6 +142,8 @@ const TRAINING_WEEK_COPY = {
   describeSingleRest: (weekDay: WeekDay) =>
     `Descanso ${MASCULINE_WEEK_DAYS.includes(weekDay) ? "no" : "na"} ${REST_WEEK_DAY_NAMES[weekDay]}.`,
   describeRests: (names: string) => `Descanso: ${names}.`,
+  describeWorkoutRange: (count: number, lastLetter: string) =>
+    count === 1 ? "1 treino (A)" : `${count} treinos, de A a ${lastLetter}`,
 } as const
 
 const describeTrainingDaysCount = (count: number) =>
@@ -158,10 +160,31 @@ const ONBOARDING_FOCUS_COPY = {
 
 const describeFocusCount = (count: number, max: number) => `${count} de ${max}`
 
+const ONBOARDING_CREATING_COPY = {
+  title: "Montando seu plano",
+  description: "Leva só alguns segundos.",
+  calories: "Calorias e macros",
+  training: "Semana de treino",
+  water: "Meta de água",
+  calculating: "calculando…",
+  done: "pronto",
+} as const
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
+  calories: "Calorias por dia",
+  caloriesUnit: "kcal",
+  water: "Água por dia",
+  liters: "litros",
+  training: "Treino",
+  weight: "Peso",
+  footer: "Dá para ajustar tudo depois em Perfil › Metas e preferências.",
+  loadError: "Não conseguimos carregar suas metas agora.",
+  macroShort: { proteins: "Proteína", carbohydrates: "Carbo", fats: "Gordura" },
 } as const
+
+const describeWorkoutsPerWeek = (count: number) => `${count} por semana`
 
 const ONBOARDING_ACTIONS_COPY = {
   continue: "Continuar",
@@ -181,11 +204,13 @@ export {
   describeFocusCount,
   describeStepPosition,
   describeTrainingDaysCount,
+  describeWorkoutsPerWeek,
   EXPERIENCE_LEVEL_HINTS,
   MEALS_PER_DAY_DESCRIPTIONS,
   ONBOARDING_ACTIONS_COPY,
   ONBOARDING_BODY_COPY,
   ONBOARDING_COPY,
+  ONBOARDING_CREATING_COPY,
   ONBOARDING_DIET_COPY,
   ONBOARDING_FOCUS_COPY,
   ONBOARDING_GOAL_COPY,

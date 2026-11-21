@@ -5,7 +5,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { toast } from "sonner-native"
 import { ApiError } from "@/api/errors"
 import { FALLBACK_ERROR_MESSAGE } from "@/constants/fallback-error-message"
-import { LAST_QUESTION_STEP, SUMMARY_STEP } from "@/constants/onboarding"
+import {
+  CREATING_STEP,
+  LAST_QUESTION_STEP,
+  SUMMARY_STEP,
+} from "@/constants/onboarding"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
 import { ONBOARDING_ACTIONS_COPY } from "@/copies/screens/onboarding"
 import { OnboardingSchemaDraft } from "@/schemas/onboarding"
@@ -13,7 +17,10 @@ import { onboardingService } from "@/services/onboarding-service"
 import { getDeviceTimezone } from "@/utils/dates/get-device-timezone"
 import { onboardingStepResolver } from "@/utils/onboarding/step-resolver"
 import { toCompleteOnboardingInput } from "@/utils/onboarding/to-complete-onboarding-input"
+import { wait } from "@/utils/wait"
 import useSignout from "./useSignout"
+
+const MIN_CREATING_DURATION = 1200
 
 const useOnboarding = () => {
   const [step, setStep] = useState(0)
@@ -71,6 +78,7 @@ const useOnboarding = () => {
   const { signout } = useSignout()
 
   const isReady = step === SUMMARY_STEP
+  const isCreating = step === CREATING_STEP
 
   const goTo = (nextStep: number) => {
     clearErrors()
@@ -87,12 +95,16 @@ const useOnboarding = () => {
       return goTo(step + 1)
     }
 
+    goTo(CREATING_STEP)
+
     try {
-      await onboardingService.completeOnboarding(
-        toCompleteOnboardingInput(draft),
-      )
+      await Promise.all([
+        onboardingService.completeOnboarding(toCompleteOnboardingInput(draft)),
+        wait(MIN_CREATING_DURATION),
+      ])
       goTo(SUMMARY_STEP)
     } catch (error) {
+      goTo(LAST_QUESTION_STEP)
       toast.error(
         error instanceof ApiError ? error.message : FALLBACK_ERROR_MESSAGE,
       )
@@ -139,6 +151,7 @@ const useOnboarding = () => {
     errors,
     scroll,
     isReady,
+    isCreating,
     buttonLabel,
     isSubmitting: isSubmitting || isFinishing,
     unitSystem,

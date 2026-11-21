@@ -1,0 +1,194 @@
+import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
+import { BrandMark } from "@/components/common/BrandMark"
+import { ErrorState, Skeleton } from "@/components/common/Feedback"
+import { MacroSplitBar } from "@/components/common/MacroSplitBar"
+import { Text } from "@/components/common/Text"
+import { radii, sizes, spacing } from "@/constants/theme"
+import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
+import {
+  describeWorkoutsPerWeek,
+  ONBOARDING_SUMMARY_COPY,
+} from "@/copies/screens/onboarding"
+import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
+import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import type { OnboardingSchemaDraft } from "@/schemas/onboarding"
+import { nowInTimezone } from "@/utils/dates/now-in-timezone"
+import { toApiDate } from "@/utils/dates/to-api-date"
+import { splitWaterTarget } from "@/utils/hydration/split-water-target"
+import { formatNumber } from "@/utils/numbers/format-number"
+import { pickProgress } from "@/utils/nutrition/pick-progress"
+import { MacroLegend } from "./MacroLegend"
+import { SummaryRow } from "./SummaryRow"
+import { ValueWithUnit } from "./ValueWithUnit"
+import { WeekLetters } from "./WeekLetters"
+
+const SYMBOL_HEIGHT = 30
+const MACRO_BAR_HEIGHT = 8
+
+type Props = {
+  draft: OnboardingSchemaDraft
+}
+
+export const PlanSummary = ({ draft }: Props) => {
+  const {
+    theme: { colors, gradients },
+  } = useUnistyles()
+  const today = toApiDate(nowInTimezone())
+  const nutrition = useNutritionProgress(today)
+  const water = useHydrationProgress(today)
+
+  const { profile, workoutPreference } = draft
+  const unitSystem = profile.unitSystem ?? DEFAULT_UNIT_SYSTEM
+  const weightUnit = UNIT_LABELS[unitSystem].weight
+  const readTarget = (
+    key: "calories" | "proteins" | "carbohydrates" | "fats",
+  ) => pickProgress(nutrition.data, key)?.target ?? 0
+  const macroGrams = {
+    proteins: readTarget("proteins"),
+    carbohydrates: readTarget("carbohydrates"),
+    fats: readTarget("fats"),
+  }
+  const waterTarget = water.data
+    ? splitWaterTarget(
+        water.data.targetConsumption,
+        water.data.unitSystem,
+        ONBOARDING_SUMMARY_COPY.liters,
+      )
+    : null
+  const isLoading = nutrition.isPending || water.isPending
+  const hasError = nutrition.isError || water.isError
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <BrandMark
+          variant="symbol"
+          height={SYMBOL_HEIGHT}
+          gradient={gradients.wordmark}
+        />
+        <Text
+          variant="pageTitle"
+          accessibilityRole="header"
+          style={styles.title}
+        >
+          {ONBOARDING_SUMMARY_COPY.title}
+        </Text>
+        <Text variant="bodyLg" tone="secondary">
+          {ONBOARDING_SUMMARY_COPY.description}
+        </Text>
+      </View>
+
+      {hasError ? (
+        <ErrorState
+          message={ONBOARDING_SUMMARY_COPY.loadError}
+          onRetry={() => {
+            nutrition.refetch()
+            water.refetch()
+          }}
+        />
+      ) : null}
+
+      {isLoading && !hasError ? (
+        <Skeleton height={sizes.skeleton.card} />
+      ) : null}
+
+      {!isLoading && !hasError ? (
+        <View style={[styles.card, { backgroundColor: colors.surface.card }]}>
+          <SummaryRow
+            isFirst
+            icon="utensils"
+            tone="success"
+            label={ONBOARDING_SUMMARY_COPY.calories}
+            value={
+              <ValueWithUnit
+                value={formatNumber(readTarget("calories"))}
+                unit={ONBOARDING_SUMMARY_COPY.caloriesUnit}
+              />
+            }
+          >
+            <MacroSplitBar macroGrams={macroGrams} height={MACRO_BAR_HEIGHT} />
+            <MacroLegend macroGrams={macroGrams} />
+          </SummaryRow>
+
+          {waterTarget ? (
+            <SummaryRow
+              icon="droplet"
+              tone="info"
+              label={ONBOARDING_SUMMARY_COPY.water}
+              value={
+                <ValueWithUnit
+                  value={waterTarget.value}
+                  unit={waterTarget.unit}
+                />
+              }
+            />
+          ) : null}
+
+          <SummaryRow
+            icon="dumbbell"
+            tone="brand"
+            label={ONBOARDING_SUMMARY_COPY.training}
+            value={describeWorkoutsPerWeek(
+              workoutPreference.availableWeekDays.length,
+            )}
+          >
+            <WeekLetters
+              trainingWeekDays={workoutPreference.availableWeekDays}
+            />
+          </SummaryRow>
+
+          <SummaryRow
+            icon="trend"
+            tone="pink"
+            label={ONBOARDING_SUMMARY_COPY.weight}
+            value={
+              <>
+                <ValueWithUnit
+                  value={profile.currentWeight ?? ""}
+                  unit={weightUnit}
+                />
+                {profile.targetWeight ? (
+                  <>
+                    <Text variant="panelTitle" tone="muted">
+                      {" → "}
+                    </Text>
+                    <ValueWithUnit
+                      value={profile.targetWeight}
+                      unit={weightUnit}
+                    />
+                  </>
+                ) : null}
+              </>
+            }
+          />
+        </View>
+      ) : null}
+
+      <Text variant="caption" tone="muted" style={styles.footer}>
+        {ONBOARDING_SUMMARY_COPY.footer}
+      </Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    gap: spacing[4],
+  },
+  header: {
+    gap: spacing[2],
+    paddingHorizontal: spacing[1],
+  },
+  title: {
+    paddingTop: spacing[2],
+  },
+  card: {
+    paddingVertical: spacing[0.5],
+    paddingHorizontal: spacing[4],
+    borderRadius: radii["2xl"] + spacing[1],
+  },
+  footer: {
+    paddingHorizontal: spacing[1],
+  },
+})
