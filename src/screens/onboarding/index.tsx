@@ -9,6 +9,7 @@ import { EdgeInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
+import { BodyStep } from "@/components/screens/onboarding/BodyStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
@@ -106,7 +107,21 @@ export const OnboardingScreen = ({
           />
         ) : null}
 
-        {questionStep === "body" || questionStep === "routine" ? (
+        {questionStep === "body" ? (
+          <Controller
+            control={control}
+            name="profile"
+            render={({ field }) => (
+              <BodyStep
+                value={field.value}
+                onChange={field.onChange}
+                errors={errors.profile}
+              />
+            )}
+          />
+        ) : null}
+
+        {questionStep === "routine" ? (
           <Controller
             control={control}
             name="profile"

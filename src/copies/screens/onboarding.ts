@@ -54,6 +54,20 @@ const ONBOARDING_GOAL_COPY: Record<Goal, StepCopy> = {
 
 const ONBOARDING_GOAL_GROUP_LABEL = "Objetivo"
 
+const ONBOARDING_BODY_COPY = {
+  biologicalSex: "Sexo biológico",
+  biologicalSexHint: "Usado só no cálculo do metabolismo.",
+  birthDate: "Data de nascimento",
+  birthDatePlaceholder: "DD/MM/AAAA",
+  height: "Altura",
+  currentWeight: "Peso atual",
+  targetWeight: "Peso alvo",
+  optional: "opcional",
+  targetWeightHint: "Ajuda a acompanhar sua evolução até lá.",
+} as const
+
+const describeAge = (age: number) => (age === 1 ? "1 ano" : `${age} anos`)
+
 const ONBOARDING_SUMMARY_COPY = {
   title: "Seu plano está pronto",
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
@@ -73,8 +87,10 @@ const describeStepPosition = (step: number, total: number) =>
   `Passo ${step} de ${total}`
 
 export {
+  describeAge,
   describeStepPosition,
   ONBOARDING_ACTIONS_COPY,
+  ONBOARDING_BODY_COPY,
   ONBOARDING_COPY,
   ONBOARDING_GOAL_COPY,
   ONBOARDING_GOAL_GROUP_LABEL,
