@@ -10,18 +10,6 @@ tags:
 - waitForAnimationToEnd
 - takeScreenshot: ${SHOTS}/${SUFFIX}-dashboard
 
-- tapOn: "Beber.*"
-- extendedWaitUntil:
-    visible: "Gráfico de consumo com 7 dias"
-    timeout: 15000
-- scrollUntilVisible:
-    element: "Gráfico de consumo com 7 dias"
-    centerElement: true
-- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration
-- tapOn: "Gráfico de consumo com 7 dias"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration-tooltip
-- back
-
 - tapOn: "Progresso"
 - tapOn: "Peso"
 - scrollUntilVisible:

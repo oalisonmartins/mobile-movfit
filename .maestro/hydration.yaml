@@ -1,0 +1,51 @@
+appId: com.omartinsalison.movfit
+name: Água com garrafa, atalhos e linha do tempo
+tags:
+  - hydration
+---
+- tapOn: "Hoje"
+- extendedWaitUntil:
+    visible: "Beber.*"
+    timeout: 15000
+- tapOn: "Beber.*"
+- extendedWaitUntil:
+    visible: "A linha tracejada é a meta."
+    timeout: 15000
+- assertVisible: "Garrafa com .*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration
+
+- tapOn: "Registrar 250 ml"
+- extendedWaitUntil:
+    visible: "Remover registro das .*"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration-added
+
+- tapOn: "Registrar outro valor"
+- extendedWaitUntil:
+    visible: "Outro valor"
+    timeout: 5000
+- inputText: "150"
+- tapOn: "Registrar"
+- waitForAnimationToEnd
+
+- tapOn:
+    text: "Remover registro das .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Desfazer"
+    timeout: 5000
+- tapOn: "Desfazer"
+
+- tapOn: "Ajustar meta e lembretes"
+- extendedWaitUntil:
+    visible: "Meta e lembretes"
+    timeout: 5000
+- assertVisible: "Meta diária"
+- assertVisible: "Lembrete de água"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-hydration-settings
+- tapOn: "Ajustar metas"
+- extendedWaitUntil:
+    visible: "Metas e preferências"
+    timeout: 10000
+- back
+- tapOn: "Voltar"
