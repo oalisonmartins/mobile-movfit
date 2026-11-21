@@ -694,6 +694,14 @@ const workout = (p: Palette) => ({
     FAILURE: p.dangerInk,
     custom: p.brandText,
   },
+  setTypeBackground: {
+    WARM_UP: p.warningSoft,
+    FEEDER: p.infoSoft,
+    NORMAL: p.track,
+    DROP_SET: p.pinkSoft,
+    FAILURE: p.dangerSoft,
+    custom: p.brandSoft,
+  },
 })
 
 const addButton = (p: Palette) => ({
