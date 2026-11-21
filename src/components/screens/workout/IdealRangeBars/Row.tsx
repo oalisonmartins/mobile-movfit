@@ -43,54 +43,72 @@ export const Row = ({ row, mode, scaleMax, onPress }: Props) => {
       disabled={!onPress}
       accessibilityRole={onPress ? "button" : "text"}
       accessibilityLabel={accessibilityLabel}
-      style={styles.row}
+      accessibilityState={
+        row.isExpanded === undefined ? undefined : { expanded: row.isExpanded }
+      }
+      style={styles.container}
     >
-      <Text
-        variant="sm"
-        color={row.sets > 0 ? rangeColors.label : rangeColors.emptyLabel}
-        numberOfLines={1}
-        style={styles.label}
-      >
-        {row.label}
-      </Text>
-      <View style={[styles.track, { backgroundColor: rangeColors.track }]}>
-        {!isWeek && row.contextSets ? (
-          <View
-            style={[
-              styles.fill,
-              {
-                width: toWidth(row.contextSets),
-                backgroundColor: rangeColors.contextFill,
-              },
-            ]}
-          />
-        ) : null}
-        {row.sets > 0 ? (
-          <View
-            style={[
-              styles.fill,
-              {
-                width: toWidth(row.sets),
-                backgroundColor: hasReachedRange
-                  ? rangeColors.reached
-                  : rangeColors.fill,
-              },
-            ]}
-          />
-        ) : null}
+      <View style={styles.row}>
+        <Text
+          variant="sm"
+          color={row.sets > 0 ? rangeColors.label : rangeColors.emptyLabel}
+          numberOfLines={1}
+          style={styles.label}
+        >
+          {row.label}
+        </Text>
+        <View style={[styles.track, { backgroundColor: rangeColors.track }]}>
+          {!isWeek && row.contextSets ? (
+            <View
+              style={[
+                styles.fill,
+                {
+                  width: toWidth(row.contextSets),
+                  backgroundColor: rangeColors.contextFill,
+                },
+              ]}
+            />
+          ) : null}
+          {row.sets > 0 ? (
+            <View
+              style={[
+                styles.fill,
+                {
+                  width: toWidth(row.sets),
+                  backgroundColor: hasReachedRange
+                    ? rangeColors.reached
+                    : rangeColors.fill,
+                },
+              ]}
+            />
+          ) : null}
+        </View>
+        <Text
+          variant="sm"
+          color={
+            hasReachedRange ? rangeColors.reachedValue : colors.text.primary
+          }
+          style={styles.value}
+        >
+          {valueLabel}
+        </Text>
       </View>
-      <Text
-        variant="sm"
-        color={hasReachedRange ? rangeColors.reachedValue : colors.text.primary}
-        style={styles.value}
-      >
-        {valueLabel}
-      </Text>
+      {row.isExpanded && row.detail ? (
+        <Text variant="caption" tone="muted" style={styles.detail}>
+          {row.detail}
+        </Text>
+      ) : null}
     </Pressable>
   )
 }
 
 const styles = StyleSheet.create({
+  container: {
+    gap: spacing[1],
+  },
+  detail: {
+    paddingLeft: IDEAL_RANGE_LABEL_WIDTH + spacing[2],
+  },
   row: {
     flexDirection: "row",
     alignItems: "center",

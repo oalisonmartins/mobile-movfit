@@ -1,0 +1,179 @@
+import { Moon, Pencil } from "lucide-react-native"
+import { StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
+import { Button, IconButton } from "@/components/common/Button"
+import {
+  EmptyState,
+  ErrorState,
+  ScreenSkeleton,
+} from "@/components/common/Feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
+import { Text } from "@/components/common/Text"
+import { IdealRangeBars } from "@/components/screens/workout/IdealRangeBars"
+import { PlanWeek } from "@/components/screens/workout-plan/PlanWeek"
+import { fonts, radii, sizes, spacing } from "@/constants/theme"
+import { WORKOUT_PLAN_COPY } from "@/copies/screens/workout-plan"
+import type { WorkoutPlanState } from "@/hooks/useWorkoutPlan"
+
+const TITLE_FONT_SIZE = 26
+const TITLE_LINE_HEIGHT = 30
+const TITLE_LETTER_SPACING = -0.6
+
+type Props = WorkoutPlanState
+
+export const WorkoutPlanScreen = ({
+  isPending,
+  errorMessage,
+  refresh,
+  onBack,
+  onEdit,
+  name,
+  meta,
+  hasTrainingDays,
+  week,
+  days,
+  muscles,
+  footer,
+}: Props) => {
+  const {
+    theme: { colors },
+  } = useUnistyles()
+
+  const renderContent = () => {
+    if (isPending) return <ScreenSkeleton cards={3} />
+    if (errorMessage)
+      return <ErrorState message={errorMessage} onRetry={refresh} />
+
+    return (
+      <>
+        <View style={styles.heading}>
+          <Text style={styles.title} accessibilityRole="header">
+            {name}
+          </Text>
+          <Text variant="sm" tone="muted">
+            {meta}
+          </Text>
+        </View>
+        {hasTrainingDays ? (
+          <>
+            <PlanWeek.Root {...week}>
+              {days.map(({ key, ...day }) => (
+                <PlanWeek.Day key={key} {...day} />
+              ))}
+            </PlanWeek.Root>
+            <View
+              style={[styles.muscles, { backgroundColor: colors.surface.card }]}
+            >
+              <View style={styles.musclesHeading}>
+                <Text variant="bodyStrong" accessibilityRole="header">
+                  {WORKOUT_PLAN_COPY.musclesTitle}
+                </Text>
+                <Text variant="sm" tone="secondary">
+                  {muscles.summary}
+                </Text>
+              </View>
+              <IdealRangeBars
+                rows={muscles.rows}
+                rangeLabel={muscles.rangeLabel}
+                onRowPress={muscles.onRowPress}
+              />
+              <Text variant="micro" tone="muted">
+                {WORKOUT_PLAN_COPY.musclesHint}
+              </Text>
+            </View>
+          </>
+        ) : (
+          <EmptyState
+            variant="inline"
+            icon={Moon}
+            title={WORKOUT_PLAN_COPY.noTrainingDays}
+          />
+        )}
+      </>
+    )
+  }
+
+  return (
+    <View style={styles.container}>
+      <Screen
+        withDock={false}
+        contentStyle={styles.content}
+        header={
+          <BackHeader
+            title=""
+            onBack={onBack}
+            backLabel={WORKOUT_PLAN_COPY.back}
+            right={
+              onEdit ? (
+                <IconButton
+                  icon={Pencil}
+                  tone="ghost"
+                  iconSize={sizes.icon.lg}
+                  iconColor={colors.text.secondary}
+                  accessibilityLabel={WORKOUT_PLAN_COPY.edit}
+                  onPress={onEdit}
+                />
+              ) : undefined
+            }
+          />
+        }
+        footer={
+          footer && !isPending && !errorMessage ? (
+            <StickyFooter>
+              <View style={styles.footer}>
+                <Button
+                  label={WORKOUT_PLAN_COPY.use}
+                  size="lg"
+                  fullWidth
+                  loading={footer.isLoading}
+                  onPress={footer.onUse}
+                />
+                <Text variant="caption" tone="muted" style={styles.hint}>
+                  {WORKOUT_PLAN_COPY.useHint}
+                </Text>
+              </View>
+            </StickyFooter>
+          ) : undefined
+        }
+      >
+        {renderContent()}
+      </Screen>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  content: {
+    gap: spacing[3.5],
+  },
+  heading: {
+    gap: spacing[0.5],
+    paddingHorizontal: spacing[1],
+  },
+  title: {
+    fontFamily: fonts.extrabold,
+    fontSize: TITLE_FONT_SIZE,
+    lineHeight: TITLE_LINE_HEIGHT,
+    letterSpacing: TITLE_LETTER_SPACING,
+  },
+  muscles: {
+    borderRadius: radii["2xl"],
+    paddingTop: spacing[3.5],
+    paddingBottom: spacing[3],
+    paddingHorizontal: spacing[3.5],
+    gap: spacing[1.5],
+  },
+  musclesHeading: {
+    gap: spacing[0.5],
+  },
+  footer: {
+    flex: 1,
+    gap: spacing[2],
+  },
+  hint: {
+    textAlign: "center",
+  },
+})

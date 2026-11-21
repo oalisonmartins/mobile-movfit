@@ -1,0 +1,185 @@
+import { router, useLocalSearchParams } from "expo-router"
+import { useState } from "react"
+import { toast } from "sonner-native"
+import {
+  GOAL_LABELS,
+  MUSCLE_LABELS,
+  WEEK_DAY_SHORT_LABELS,
+} from "@/constants/labels"
+import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WORKOUT_PLAN_COPY } from "@/copies/screens/workout-plan"
+import type { EmphasizedMuscle } from "@/enums/workout"
+import { WEEK_DAYS } from "@/enums/workout"
+import { useActivateWorkoutPlan } from "@/hooks/mutations/workout/use-activate-workout-plan"
+import { useWorkoutPlan as useWorkoutPlanQuery } from "@/hooks/queries/workout/use-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
+import { useWorkoutStreak } from "@/hooks/use-workout-streak"
+import { formatInTimezone } from "@/utils/dates/format-in-timezone"
+import { buildWeekSplit } from "@/utils/workouts/build-week-split"
+import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
+import { getWeeklySetsByMuscle } from "@/utils/workouts/get-weekly-sets-by-muscle"
+
+const CREATED_AT_FORMAT = "MMMM 'de' yyyy"
+
+const useWorkoutPlan = () => {
+  const { id = "" } = useLocalSearchParams<{ id: string }>()
+  const plan = useWorkoutPlanQuery(id)
+  const planDays = useWorkoutPlanDays(id)
+  const activatePlan = useActivateWorkoutPlan()
+  const streak = useWorkoutStreak()
+  const [expandedMuscle, setExpandedMuscle] = useState<EmphasizedMuscle | null>(
+    null,
+  )
+
+  const workoutPlan = plan.data
+  const isActive = workoutPlan?.isActive ?? false
+  const weekSplit = buildWeekSplit(planDays.data ?? [])
+  const trainingDays = weekSplit.days.filter(day => day.workoutDay !== null)
+  const todayIndex = WEEK_DAYS.indexOf(getTodayWeekDay())
+  const doneCount = trainingDays.filter(
+    day => streak.week[WEEK_DAYS.indexOf(day.weekDay)],
+  ).length
+  const weeklyMuscles = getWeeklySetsByMuscle(weekSplit)
+  const inRangeCount = weeklyMuscles.filter(
+    item =>
+      item.sets >= WEEKLY_SETS_RANGE.min && item.sets <= WEEKLY_SETS_RANGE.max,
+  ).length
+  const belowCount = weeklyMuscles.filter(
+    item => item.sets < WEEKLY_SETS_RANGE.min,
+  ).length
+
+  const describeStatus = (dayIndex: number, isTraining: boolean) => {
+    if (!isActive || !isTraining) return null
+
+    const isDone = streak.week[dayIndex] ?? false
+
+    if (isDone)
+      return dayIndex === todayIndex
+        ? WORKOUT_PLAN_COPY.doneToday
+        : WORKOUT_PLAN_COPY.done
+    if (dayIndex < todayIndex) return WORKOUT_PLAN_COPY.missed
+
+    return null
+  }
+
+  const activate = () =>
+    activatePlan.mutate(id, {
+      onSuccess: () => {
+        toast.success(WORKOUT_PLAN_COPY.activated)
+        router.dismissTo("/workout")
+      },
+      onError: error => toast.error(error.message),
+    })
+
+  return {
+    isPending: plan.isPending || planDays.isPending,
+    errorMessage: (plan.error ?? planDays.error)?.message ?? null,
+    refresh: () => {
+      plan.refetch()
+      planDays.refetch()
+    },
+    onBack: router.back,
+    onEdit: isActive ? () => router.navigate("/workout/edit") : undefined,
+    name: workoutPlan?.name || WORKOUT_PLAN_COPY.defaultName,
+    meta: workoutPlan
+      ? WORKOUT_PLAN_COPY.describeMeta(
+          trainingDays.length,
+          GOAL_LABELS[workoutPlan.goal],
+          isActive
+            ? null
+            : formatInTimezone(workoutPlan.createdAt, CREATED_AT_FORMAT),
+        )
+      : "",
+    hasTrainingDays: trainingDays.length > 0,
+    week: {
+      title: isActive
+        ? WORKOUT_PLAN_COPY.thisWeek
+        : WORKOUT_PLAN_COPY.previewWeek,
+      countLabel: isActive
+        ? WORKOUT_PLAN_COPY.describeDone(doneCount, trainingDays.length)
+        : WORKOUT_PLAN_COPY.describeTrainings(trainingDays.length),
+      isCountHighlighted: isActive,
+    },
+    days: weekSplit.days.map((day, dayIndex) => {
+      const workoutDay = day.workoutDay
+      const statusLabel = describeStatus(dayIndex, workoutDay !== null)
+      const name = workoutDay?.name ?? WORKOUT_PLAN_COPY.rest
+      const dayLabel = WEEK_DAY_SHORT_LABELS[day.weekDay]
+
+      return {
+        key: day.weekDay,
+        dayLabel,
+        letter: day.letter,
+        name,
+        statusLabel,
+        isDone:
+          statusLabel === WORKOUT_PLAN_COPY.doneToday ||
+          statusLabel === WORKOUT_PLAN_COPY.done,
+        isToday: isActive && dayIndex === todayIndex,
+        isFirst: dayIndex === 0,
+        accessibilityLabel: WORKOUT_PLAN_COPY.describeDayLabel(
+          dayLabel,
+          day.letter,
+          name,
+          statusLabel,
+        ),
+        onPress: workoutDay
+          ? () =>
+              router.navigate({
+                pathname: "/workout/day/[id]",
+                params: { id: workoutDay.id, planId: id },
+              })
+          : undefined,
+      }
+    }),
+    muscles: {
+      summary: WORKOUT_PLAN_COPY.describeMusclesSummary(
+        inRangeCount,
+        weeklyMuscles.length,
+        belowCount,
+      ),
+      rangeLabel: WORKOUT_PLAN_COPY.describeRangeLabel(
+        WEEKLY_SETS_RANGE.min,
+        WEEKLY_SETS_RANGE.max,
+      ),
+      rows: weeklyMuscles.map(item => ({
+        key: item.muscle,
+        label: MUSCLE_LABELS[item.muscle],
+        sets: item.sets,
+        isExpanded: expandedMuscle === item.muscle,
+        detail:
+          item.sources.length > 0
+            ? WORKOUT_PLAN_COPY.describeSources(
+                item.sources
+                  .map(source =>
+                    WORKOUT_PLAN_COPY.describeSource(
+                      source.letter,
+                      source.sets,
+                    ),
+                  )
+                  .join(" · "),
+              )
+            : WORKOUT_PLAN_COPY.noSources,
+      })),
+      onRowPress: (row: { key: string }) => {
+        const muscle = weeklyMuscles.find(
+          item => item.muscle === row.key,
+        )?.muscle
+
+        if (!muscle) return
+
+        setExpandedMuscle(current => (current === muscle ? null : muscle))
+      },
+    },
+    footer: isActive
+      ? null
+      : {
+          isLoading: activatePlan.isPending,
+          onUse: activate,
+        },
+  }
+}
+
+export type WorkoutPlanState = ReturnType<typeof useWorkoutPlan>
+
+export default useWorkoutPlan

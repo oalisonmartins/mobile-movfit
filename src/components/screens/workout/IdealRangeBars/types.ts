@@ -3,6 +3,8 @@ export interface IdealRangeRow {
   label: string
   sets: number
   contextSets?: number
+  detail?: string
+  isExpanded?: boolean
 }
 
 export type IdealRangeMode = "week" | "contribution"
