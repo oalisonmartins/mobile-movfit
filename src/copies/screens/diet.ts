@@ -41,6 +41,15 @@ const DIET_COPY = {
   describeMealLabel: (name: string, time: string, status: string) =>
     `${name}, ${time}. ${status}`,
   logFromPlan: "Registrar do plano",
+  addFood: "Adicionar alimento",
+  describeAddFoodTo: (mealName: string) => `Adicionar alimento em ${mealName}`,
+  describeReorderFood: (foodName: string) => `Reordenar ${foodName}`,
+  describeEntryDetail: (
+    amount: string,
+    proteins: string,
+    carbs: string,
+    fats: string,
+  ) => `${amount} · P ${proteins} · C ${carbs} · G ${fats}`,
   describeLoggedFood: (foodName: string) => `${foodName} registrado`,
   describeLoggedMeal: (mealName: string) =>
     `${mealName} registrado como planejado`,

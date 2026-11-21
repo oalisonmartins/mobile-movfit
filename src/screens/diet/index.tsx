@@ -59,8 +59,10 @@ export const DietScreen = ({
           ))}
         </DayPicker.Root>
         <MealTimeline.Root>
-          {timeline.map(({ id, ...meal }) => (
-            <MealTimeline.Meal key={id} {...meal} />
+          {timeline.map(({ id, entries, ...meal }) => (
+            <MealTimeline.Meal key={id} {...meal}>
+              <MealTimeline.Entries {...entries} />
+            </MealTimeline.Meal>
           ))}
         </MealTimeline.Root>
       </>

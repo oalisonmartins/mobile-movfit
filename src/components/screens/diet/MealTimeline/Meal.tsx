@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
@@ -27,7 +28,9 @@ type Props = {
   kcalLabel: string
   accessibilityLabel: string
   planAction?: PlanAction
+  isExpanded?: boolean
   onPress: () => void
+  children?: ReactNode
 }
 
 export const Meal = ({
@@ -39,7 +42,9 @@ export const Meal = ({
   kcalLabel,
   accessibilityLabel,
   planAction,
+  isExpanded,
   onPress,
+  children,
 }: Props) => {
   const {
     theme: { colors },
@@ -78,6 +83,9 @@ export const Meal = ({
           onPress={onPress}
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
+          accessibilityState={
+            isExpanded === undefined ? undefined : { expanded: isExpanded }
+          }
           style={({ pressed }) => [styles.content, pressed && styles.pressed]}
         >
           <View style={styles.texts}>
@@ -97,7 +105,15 @@ export const Meal = ({
           >
             {kcalLabel}
           </Text>
+          {isExpanded === undefined ? null : (
+            <Icon
+              name={isExpanded ? "chevronUp" : "chevronDown"}
+              size={sizes.icon.sm}
+              color={colors.text.muted}
+            />
+          )}
         </Pressable>
+        {isExpanded ? children : null}
         {planAction ? (
           <Button
             label={planAction.label}

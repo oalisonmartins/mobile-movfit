@@ -20,6 +20,11 @@ import { useNutritionLoggedDays } from "@/hooks/queries/nutrition/use-nutrition-
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
+import { useUnitSystem } from "@/hooks/use-unit-system"
+import {
+  getEntryOrderKey,
+  useMealEntryOrderStore,
+} from "@/stores/meal-entry-order"
 import type { DietMeal } from "@/types/diet"
 import type { NutritionEntry } from "@/types/nutrition-entry"
 import { capitalize } from "@/utils/capitalize"
@@ -36,6 +41,8 @@ import { pickMealIcon } from "@/utils/meals/pick-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
+import { sortEntriesByOrder } from "@/utils/nutrition/sort-entries-by-order"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
 
 const RECENT_DAYS_COUNT = 7
 const WEEK_DAY_LABEL_LENGTH = 3
@@ -54,6 +61,11 @@ const MACROS = [
   { key: "carbohydrates", colorKey: "carbs" },
   { key: "fats", colorKey: "fat" },
 ] as const
+
+const MACRO_FRACTION_DIGITS = 1
+
+const formatGrams = (value: number | null) =>
+  `${formatNumber(value ?? 0, MACRO_FRACTION_DIGITS)} g`
 
 const sumPlannedCalories = (meal: DietMeal) =>
   meal.foods.reduce((total, food) => total + food.calories, 0)
@@ -113,6 +125,10 @@ const useDiet = () => {
   const preference = useDietPreference()
   const progress = useNutritionProgress(selectedDate)
   const entries = useNutritionEntries(selectedDate)
+  const { unitSystem } = useUnitSystem()
+  const entryOrders = useMealEntryOrderStore(state => state.entryOrders)
+  const setEntryOrder = useMealEntryOrderStore(state => state.setEntryOrder)
+  const [expandedMealIds, setExpandedMealIds] = useState<string[]>([])
   const loggedDays = useNutritionLoggedDays(firstRecentDay, today)
   const createEntries = useCreateNutritionEntries()
   const deactivate = useDeactivateDiet()
@@ -145,6 +161,13 @@ const useDiet = () => {
     isToday,
     nowInSeconds: getSecondsSinceMidnight(now),
   })
+
+  const toggleMeal = (mealId: string) =>
+    setExpandedMealIds(currentIds =>
+      currentIds.includes(mealId)
+        ? currentIds.filter(currentId => currentId !== mealId)
+        : [...currentIds, mealId],
+    )
 
   const openAddFood = (mealId?: string) =>
     router.push({
@@ -285,7 +308,13 @@ const useDiet = () => {
     }),
     timeline: meals.map(meal => {
       const status = mealStatuses.get(meal.id) ?? "upcoming"
-      const mealEntries = dayEntries.filter(entry => entry.mealId === meal.id)
+      const orderKey = getEntryOrderKey(selectedDate, meal.id)
+      const mealEntries = sortEntriesByOrder(
+        dayEntries.filter(entry => entry.mealId === meal.id),
+        entryOrders[orderKey],
+      )
+      const isLogged = mealEntries.length > 0
+      const isExpanded = expandedMealIds.includes(meal.id)
       const plannedCalories = sumPlannedCalories(meal)
       const time = formatClockFromSeconds(meal.scheduledTimeInSeconds)
       const statusLabel = describeMealStatus(
@@ -315,7 +344,32 @@ const useDiet = () => {
               onPress: () => logPlannedMeal(meal),
             }
           : undefined,
-        onPress: () => openAddFood(meal.id),
+        isExpanded: isLogged ? isExpanded : undefined,
+        onPress: () => (isLogged ? toggleMeal(meal.id) : openAddFood(meal.id)),
+        entries: {
+          mealName: meal.name,
+          entries: mealEntries.map(entry => ({
+            id: entry.id,
+            name: entry.food.name,
+            detail: DIET_COPY.describeEntryDetail(
+              formatFoodAmount(entry.amountConsumed, unitSystem),
+              formatGrams(entry.macros.proteinsInGrams),
+              formatGrams(entry.macros.carbohydratesInGrams),
+              formatGrams(entry.macros.fatsInGrams),
+            ),
+            kcalLabel: formatNumber(entry.macros.calories),
+          })),
+          onReorder: (from: number, to: number) => {
+            const entryIds = mealEntries.map(entry => entry.id)
+            const [movedId] = entryIds.splice(from, 1)
+
+            if (!movedId) return
+
+            entryIds.splice(to, 0, movedId)
+            setEntryOrder({ orderKey, entryIds })
+          },
+          onAddFood: () => openAddFood(meal.id),
+        },
       }
     }),
     emptyState: {
