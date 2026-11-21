@@ -16,12 +16,12 @@ export const SwitchLink = ({ label, action, href }: Props) => {
 
   return (
     <View style={[styles.container, { gap: spacing[1.5] }]}>
-      <Text variant="sm" tone="muted">
+      <Text variant="body" tone="secondary">
         {label}
       </Text>
       <Link href={href} replace asChild>
         <Text
-          variant="label"
+          variant="bodyStrong"
           tone="brand"
           accessibilityRole="link"
           style={{ paddingVertical: spacing[2.5] }}

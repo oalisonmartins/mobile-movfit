@@ -27,7 +27,7 @@ export const Root = ({ keyboardBottomOffset, children }: Props) => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + spacing[2], gap: spacing[6] },
+          { paddingTop: insets.top + spacing[3], gap: spacing[5] },
         ]}
       >
         {children}

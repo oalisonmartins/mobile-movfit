@@ -1,43 +1,50 @@
 import { useNavigation } from "expo-router"
-import { ChevronLeft } from "lucide-react-native"
-import { StyleSheet, View } from "react-native"
+import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { IconButton } from "@/components/common/Button"
+import { Icon } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
-import { Tiles } from "./Tiles"
+import { sizes, spacing } from "@/constants/theme"
 
 type Props = {
   title: string
   subtitle: string
+  backLabel?: string
 }
 
-export const Header = ({ title, subtitle }: Props) => {
+export const Header = ({ title, subtitle, backLabel = "Voltar" }: Props) => {
   const {
-    theme: { sizes, spacing },
+    theme: { colors, motion },
   } = useUnistyles()
   const navigation = useNavigation()
   const canGoBack = navigation.canGoBack()
 
   return (
-    <View style={{ paddingHorizontal: sizes.screen.paddingX, gap: spacing[4] }}>
+    <View style={styles.container}>
       <View style={styles.navigation}>
-        <View>
-          {canGoBack ? (
-            <IconButton
-              icon={ChevronLeft}
-              onPress={() => navigation.goBack()}
-              accessibilityLabel="Voltar"
+        {canGoBack ? (
+          <Pressable
+            onPress={() => navigation.goBack()}
+            accessibilityRole="button"
+            accessibilityLabel={backLabel}
+            style={({ pressed }) => [
+              styles.backButton,
+              { opacity: pressed ? motion.pressedOpacity : 1 },
+            ]}
+          >
+            <Icon
+              name="chevronLeft"
+              size={sizes.icon.xl}
+              color={colors.text.primary}
             />
-          ) : null}
-        </View>
-        <Tiles variant="compact" />
+          </Pressable>
+        ) : null}
       </View>
 
-      <View style={{ gap: spacing[2] }}>
+      <View style={styles.texts}>
         <Text variant="pageTitle" accessibilityRole="header">
           {title}
         </Text>
-        <Text variant="bodyLg" tone="muted">
+        <Text variant="bodyLg" tone="secondary">
           {subtitle}
         </Text>
       </View>
@@ -46,9 +53,22 @@ export const Header = ({ title, subtitle }: Props) => {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    gap: spacing[1],
+  },
   navigation: {
+    minHeight: sizes.minTouch,
+    paddingHorizontal: spacing[2],
     flexDirection: "row",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
+  },
+  backButton: {
+    width: sizes.minTouch,
+    height: sizes.minTouch,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  texts: {
+    gap: spacing[1.5],
+    paddingHorizontal: sizes.screen.paddingX + spacing[1],
   },
 })
