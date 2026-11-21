@@ -35,7 +35,8 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | PUT | `/diets/me/:id` | ✓ | mesmo corpo do `POST /diets` (substitui as refeições) | `{ diet }` | Editar dieta (`useUpdateDiet`) |
 | PATCH | `/diets/me/:id/activate` | ✓ | — | sem corpo (204) | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
 | PATCH | `/diets/me/active` | ✓ | — | sem corpo (204) | Dieta → Desativar (`useDeactivateDiet`) |
-| GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` | Sheet de alimento, busca com debounce (`useFoodSearch`) |
+| GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` (macros por 100 g, com `fatsPer100g`) | Adicionar alimento, busca com debounce (`useFoodSearch`) |
+| GET | `/foods/barcode/:barcode` | ✓ | código de 8 a 14 dígitos | `{ food }`; 404 `FOOD_NOT_FOUND_BY_BARCODE` | Leitor de código de barras (`fetchFoodByBarcode`) |
 | GET | `/me/nutrition-logs/progress` | ✓ | `date` | `{ nutritionProgress[{ key, label, unit, target, consumed, progress }] }` | Dashboard, Dieta, Preferências, Onboarding → Pronto (`useNutritionProgress`) |
 | GET | `/nutrition-entries/me` | ✓ | `from`, `to` (= dia + 1) | `{ nutritionEntries[] }` | Dieta — itens das refeições do dia escolhido (`useNutritionEntries`) |
 | POST | `/nutrition-entries/me` | ✓ | `{ foodId, amountConsumed, consumedAt, mealId?, dietId? }` | `{ nutritionEntry }` | Sheet de alimento (`useCreateNutritionEntry`). "Registrar tudo" do plano dispara um POST por alimento em paralelo (`useCreateNutritionEntries`) |

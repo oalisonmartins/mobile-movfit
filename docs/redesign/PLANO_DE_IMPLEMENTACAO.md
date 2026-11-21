@@ -861,3 +861,11 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 7 · Água | Gráfico de 7 dias e anel saíram da tela; o fluxo `charts.yaml` deixou de passar por ela | O canvas não tem gráfico; a semana de água está no resumo da semana (H4) |
 | Bloco 7 · Ajustes | O ícone de ajustes abre um sheet com a meta diária (só leitura, calculada pelo perfil), o lembrete de água e "Ajustar metas", que leva a Metas e preferências | A meta de água não é editável no back-end e o lembrete é só uma preferência local |
 | Bloco 7 · Registro | Tocar em +250, +500 ou Outro não mostra toast de sucesso, só erro; remover mostra toast com "Desfazer" | A garrafa enchendo já confirma o registro |
+| Bloco 8 · Hoje | Aba Receitas mostra um aviso até o bloco 9; "Registrar do plano" aparece só na refeição "Agora"; tocar numa refeição abre Adicionar alimento já nela | O canvas não mostra a ação nem o conteúdo da aba Receitas |
+| Bloco 8 · Sem dieta | S3 ganhou "Ver minhas dietas" quando há dietas anteriores | Sem dieta ativa não há menu para chegar às anteriores |
+| Bloco 8 · Adicionar | `PlannedFoodsCard` e `RecentFoods` viraram um `FoodList` genérico; `RecipeShortcuts` fica para o bloco 9 (não há serviço de receitas ainda); sem recentes, aparecem sugestões | Mesma lista nas três seções |
+| Bloco 8 · Produto | `ProductSheet` nasceu no passo 4 (porção de qualquer alimento) e o leitor só acrescenta "Escanear outro"; leitor e sheet foram um commit só | A busca também precisa escolher a porção |
+| Bloco 8 · Leitor | `IS_BARCODE_LOOKUP_ENABLED` ligado (endpoint na `dev` do back-end); back-end passou a devolver `fatsPer100g` | A gordura do produto não vinha na resposta |
+| Bloco 8 · Pastas | Sem toque longo nas pastas (o texto "Segure uma pasta" saiu) | O canvas não define as opções |
+| Bloco 8 · Anterior | Sem menu "⋯" na dieta anterior; refeições abrem e fecham mostrando os alimentos; data mostrada é a de criação | Não há ações definidas nem data de uso no back-end |
+| Bloco 8 · Editor | Ordem das refeições segue o horário (mudar o horário reordena); refeição se ajusta tocando no nome (horário e remover); "Receita" cria receita própria da refeição até o bloco 9; sair com mudanças pede confirmação | A API agenda refeições pelo horário |
