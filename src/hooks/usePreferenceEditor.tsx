@@ -1,0 +1,155 @@
+import { router, useLocalSearchParams } from "expo-router"
+import { useMemo } from "react"
+import { useForm, useWatch } from "react-hook-form"
+import { toast } from "sonner-native"
+import { ONBOARDING_QUESTION_STEPS } from "@/constants/onboarding"
+import {
+  isPreferenceSection,
+  PREFERENCE_SECTION_STEPS,
+} from "@/constants/preferences"
+import { PREFERENCES_COPY } from "@/copies/screens/preferences"
+import { useUpdateDietPreference } from "@/hooks/mutations/profile/use-update-diet-preference"
+import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
+import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
+import { useProfile } from "@/hooks/queries/profile/use-profile"
+import { useMe } from "@/hooks/queries/user/use-me"
+import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import {
+  dietPreferenceSchema,
+  type OnboardingSchemaDraft,
+  profileSchema,
+} from "@/schemas/onboarding"
+import { parseInputDate } from "@/utils/dates/parse-input-date"
+import { parseDecimal } from "@/utils/numbers/parse-decimal"
+import { onboardingStepResolver } from "@/utils/onboarding/step-resolver"
+import { toPreferenceDraft } from "@/utils/preferences/to-preference-draft"
+
+const BODY_FIELDS = {
+  biologicalSex: true,
+  birthDate: true,
+  height: true,
+  currentWeight: true,
+  targetWeight: true,
+  activityLevel: true,
+} as const
+
+const usePreferenceEditor = () => {
+  const { section: sectionParam } = useLocalSearchParams<{ section: string }>()
+  const section = isPreferenceSection(sectionParam) ? sectionParam : null
+  const { data: me } = useMe()
+  const profile = useProfile(me.id)
+  const dietPreference = useDietPreference()
+  const workoutPreference = useWorkoutPreference()
+  const updateProfile = useUpdateProfile()
+  const updateDietPreference = useUpdateDietPreference()
+
+  const draft = useMemo(
+    () =>
+      profile.data && dietPreference.data
+        ? toPreferenceDraft({
+            profile: profile.data,
+            dietPreference: dietPreference.data,
+            workoutPreference: workoutPreference.data,
+          })
+        : undefined,
+    [profile.data, dietPreference.data, workoutPreference.data],
+  )
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<OnboardingSchemaDraft, { step: number }>({
+    resolver: onboardingStepResolver,
+    context: {
+      step: ONBOARDING_QUESTION_STEPS.indexOf(
+        PREFERENCE_SECTION_STEPS[section ?? "objective"],
+      ),
+    },
+    mode: "onSubmit",
+    reValidateMode: "onChange",
+    values: draft,
+  })
+
+  const formProfile = useWatch({ control, name: "profile" })
+
+  const callbacks = {
+    onSuccess: () => {
+      toast.success(PREFERENCES_COPY.saved)
+      router.back()
+    },
+    onError: (error: Error) => toast.error(error.message),
+  }
+
+  const save = (values: OnboardingSchemaDraft) => {
+    const unitSystem = profile.data?.unitSystem
+
+    if (section === "objective" && values.profile.goal) {
+      updateProfile.mutate({ goal: values.profile.goal }, callbacks)
+      return
+    }
+
+    if (section === "body" && unitSystem) {
+      const body = profileSchema(unitSystem)
+        .pick(BODY_FIELDS)
+        .safeParse(values.profile)
+
+      if (!body.success) return
+
+      const birthDate = parseInputDate(body.data.birthDate)
+
+      updateProfile.mutate(
+        {
+          biologicalSex: body.data.biologicalSex,
+          height: body.data.height,
+          currentWeight: body.data.currentWeight,
+          activityLevel: body.data.activityLevel,
+          ...(birthDate ? { birthDate } : {}),
+          ...(body.data.targetWeight
+            ? { targetWeight: parseDecimal(body.data.targetWeight) }
+            : {}),
+        },
+        callbacks,
+      )
+      return
+    }
+
+    if (section === "diet") {
+      const diet = dietPreferenceSchema.safeParse(values.dietPreference)
+
+      if (diet.success) updateDietPreference.mutate(diet.data, callbacks)
+    }
+  }
+
+  const isLoading =
+    profile.isPending || dietPreference.isPending || !formProfile
+
+  const getErrorMessage = () => {
+    if (!section) return PREFERENCES_COPY.invalidSection
+    if (profile.isError) return profile.error.message
+    if (dietPreference.isError) return dietPreference.error.message
+
+    return null
+  }
+
+  return {
+    section,
+    title: section ? PREFERENCES_COPY.sections[section].title : "",
+    description: section ? PREFERENCES_COPY.sections[section].description : "",
+    onBack: router.back,
+    isLoading: Boolean(section) && isLoading,
+    errorMessage: getErrorMessage(),
+    onRetry: () => {
+      profile.refetch()
+      dietPreference.refetch()
+    },
+    control,
+    errors,
+    isSaving: updateProfile.isPending || updateDietPreference.isPending,
+    onSave: handleSubmit(save),
+  }
+}
+
+export type PreferenceEditorState = ReturnType<typeof usePreferenceEditor>
+
+export default usePreferenceEditor

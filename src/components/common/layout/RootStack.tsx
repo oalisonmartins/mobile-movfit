@@ -90,6 +90,7 @@ export const RootStack = () => {
           <Stack.Screen name="weekly-summary/index" />
           <Stack.Screen name="profile/index" />
           <Stack.Screen name="profile/preferences" />
+          <Stack.Screen name="profile/preferences/[section]" />
           <Stack.Screen name="profile/subscription" />
           <Stack.Screen name="profile/settings" />
           <Stack.Screen name="diet/new" />

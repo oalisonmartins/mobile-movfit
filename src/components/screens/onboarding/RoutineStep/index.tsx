@@ -13,9 +13,15 @@ type Props = {
   value: ProfileSchemaDraft
   onChange: (value: ProfileSchemaDraft) => void
   errors?: Merge<FieldError, FieldErrorsImpl<ProfileSchemaDraft>>
+  showRegion?: boolean
 }
 
-export const RoutineStep = ({ value, onChange, errors }: Props) => {
+export const RoutineStep = ({
+  value,
+  onChange,
+  errors,
+  showRegion = true,
+}: Props) => {
   const setField = <Key extends keyof ProfileSchemaDraft>(
     key: Key,
     fieldValue: ProfileSchemaDraft[Key],
@@ -55,14 +61,16 @@ export const RoutineStep = ({ value, onChange, errors }: Props) => {
         </View>
       </Field>
 
-      <RegionCard
-        timezone={value.timezone ?? ""}
-        locale={value.locale ?? ""}
-        unitSystem={value.unitSystem}
-        onTimezoneChange={timezone => setField("timezone", timezone)}
-        onLocaleChange={locale => setField("locale", locale)}
-        onUnitSystemChange={unitSystem => setField("unitSystem", unitSystem)}
-      />
+      {showRegion ? (
+        <RegionCard
+          timezone={value.timezone ?? ""}
+          locale={value.locale ?? ""}
+          unitSystem={value.unitSystem}
+          onTimezoneChange={timezone => setField("timezone", timezone)}
+          onLocaleChange={locale => setField("locale", locale)}
+          onUnitSystemChange={unitSystem => setField("unitSystem", unitSystem)}
+        />
+      ) : null}
     </View>
   )
 }
