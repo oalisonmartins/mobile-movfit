@@ -325,11 +325,6 @@ const progress = (p: Palette) => ({
     text: p.ink,
     sub: p.muted2,
   },
-  restTimer: {
-    track: p.featuredTrack,
-    fill: p.featuredAccent,
-    text: p.featuredTitle,
-  },
 })
 
 const segmented = (p: Palette) => ({
