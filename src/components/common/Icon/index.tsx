@@ -27,8 +27,6 @@ export const Icon = ({ name, size, color, strokeWidth, isFilled }: Props) => {
       color={resolvedColor}
       fill={isFilled ? resolvedColor : "none"}
       strokeWidth={strokeWidth ?? defaultStrokeWidth}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
     />
   )
 }
