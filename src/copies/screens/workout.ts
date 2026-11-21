@@ -44,6 +44,16 @@ const WORKOUT_COPY = {
     describeAccessibility: (letter: string, name: string, when: string) =>
       `Próximo treino ${letter}, ${name}, ${when}`,
   },
+  menu: {
+    label: "Opções do plano",
+    describeDescription: (trainingDays: number, goal: string) =>
+      `${trainingDays} ${trainingDays === 1 ? "treino" : "treinos"} por semana · ${goal.toLowerCase()}`,
+    plan: "Ver o plano da semana",
+    history: "Histórico de treinos",
+    plans: "Meus planos",
+    generate: "Gerar novo plano",
+    preferences: "Preferências de treino",
+  },
   empty: {
     title: "Você ainda não tem um plano",
     describe: (days: number, minMinutes: number, maxMinutes: number) =>

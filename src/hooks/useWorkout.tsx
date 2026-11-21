@@ -1,6 +1,10 @@
-import { router } from "expo-router"
+import { type Href, router } from "expo-router"
 import { useState } from "react"
-import { WEEK_DAY_LABELS, WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
+import {
+  GOAL_LABELS,
+  WEEK_DAY_LABELS,
+  WEEK_DAY_SHORT_LABELS,
+} from "@/constants/labels"
 import { WORKOUT_COPY } from "@/copies/screens/workout"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import { useMe } from "@/hooks/queries/user/use-me"
@@ -300,6 +304,11 @@ const useWorkout = () => {
     )
   }
 
+  const navigateFromMenu = (href: Href) => {
+    setIsMenuOpen(false)
+    router.navigate(href)
+  }
+
   const refresh = () => {
     plan.refetch()
     planDays.refetch()
@@ -366,8 +375,23 @@ const useWorkout = () => {
     },
     menuSheet: {
       visible: isMenuOpen,
-      planName: activePlan?.name ?? "",
+      title: planName,
+      description: activePlan
+        ? WORKOUT_COPY.menu.describeDescription(
+            trainingDays.length,
+            GOAL_LABELS[activePlan.goal],
+          )
+        : "",
       onClose: () => setIsMenuOpen(false),
+      onOpenPlan: () =>
+        navigateFromMenu({
+          pathname: "/workout/plans/[id]",
+          params: { id: activePlan?.id ?? "" },
+        }),
+      onOpenHistory: () => navigateFromMenu("/workout/history"),
+      onOpenPlans: () => navigateFromMenu("/workout/plans"),
+      onGenerate: () => navigateFromMenu("/workout/new"),
+      onOpenPreferences: () => navigateFromMenu("/profile/preferences"),
     },
   }
 }

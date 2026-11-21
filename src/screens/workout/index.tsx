@@ -3,12 +3,12 @@ import { AreaGlow } from "@/components/common/AreaGlow"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
 import { NextWorkoutRow } from "@/components/screens/workout/NextWorkoutRow"
-import { PlanActionsSheet } from "@/components/screens/workout/PlanActionsSheet"
 import { WeekSummary } from "@/components/screens/workout/WeekSummary"
 import { WeekTrail } from "@/components/screens/workout/WeekTrail"
 import { WorkoutDayHero } from "@/components/screens/workout/WorkoutDayHero"
 import { WorkoutEmptyState } from "@/components/screens/workout/WorkoutEmptyState"
 import { WorkoutHeader } from "@/components/screens/workout/WorkoutHeader"
+import { WorkoutPlanMenuSheet } from "@/components/screens/workout/WorkoutPlanMenuSheet"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_COPY } from "@/copies/screens/workout"
 import type { WorkoutState } from "@/hooks/useWorkout"
@@ -60,7 +60,7 @@ export const WorkoutScreen = ({
         {renderContent()}
       </Screen>
       <AreaGlow area="workout" />
-      {hasPlan ? <PlanActionsSheet {...menuSheet} /> : null}
+      {hasPlan ? <WorkoutPlanMenuSheet {...menuSheet} /> : null}
     </View>
   )
 }
