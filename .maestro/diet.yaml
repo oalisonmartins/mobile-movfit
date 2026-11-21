@@ -1,29 +1,54 @@
 appId: com.omartinsalison.movfit
-name: Dieta com dia, resumo, refeições e busca de alimento
+name: Dieta com orçamento, linha do tempo, busca e menu
 tags:
   - diet
 ---
 - tapOn: "Dieta"
-- scrollUntilVisible:
-    element: "Registrar alimento"
-    direction: UP
-- assertVisible: ".*kcal restantes.*|.*kcal acima.*"
+- extendedWaitUntil:
+    visible: ".*kcal restantes.*|.*kcal acima.*|Nenhuma dieta ainda"
+    timeout: 15000
 - takeScreenshot: ${SHOTS}/${SUFFIX}-diet-today
 
-- tapOn: ".*Sábado.*|.*Sexta-feira.*|.*Quinta-feira.*"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-diet-past-day
+- runFlow:
+    when:
+      visible: "Registrar alimento"
+    commands:
+      - tapOn: ".*Sexta-feira.*|.*Quinta-feira.*|.*Quarta-feira.*"
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-diet-past-day
+      - tapOn: "Registrar alimento"
+      - extendedWaitUntil:
+          visible: "Adicionar alimento"
+          timeout: 10000
+      - assertVisible: "Sugestões|Recentes|Do seu plano.*"
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-food-search
+      - tapOn:
+          id: "Buscar alimento"
+          optional: true
+      - inputText: "arroz"
+      - extendedWaitUntil:
+          visible: "Resultados para .*"
+          timeout: 10000
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-food-results
+      - tapOn: "Fechar"
+      - tapOn: "Mais opções da dieta"
+      - extendedWaitUntil:
+          visible: "Minhas dietas"
+          timeout: 5000
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-diet-menu
+      - tapOn: "Minhas dietas"
+      - extendedWaitUntil:
+          visible: "Em uso"
+          timeout: 10000
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-diet-folders
+      - tapOn: "Voltar"
 
-- scrollUntilVisible:
-    element: "Registrar alimento"
-    direction: UP
-- tapOn: "Registrar alimento"
-- assertVisible: "Registrando em .*"
-- assertVisible: "SUGESTÕES|Sugestões|RECENTES|Recentes"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-food-search
-- tapOn: ".*quilocalorias em .*Ver detalhes"
-- assertVisible: "100 gramas"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-food-detail
-- tapOn: "Voltar à busca"
-- tapOn:
-    text: "Fechar"
-    index: 1
+- runFlow:
+    when:
+      visible: "Nenhuma dieta ainda"
+    commands:
+      - tapOn: "Montar uma dieta"
+      - extendedWaitUntil:
+          visible: "Salvar dieta"
+          timeout: 10000
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-diet-new
+      - tapOn: "Cancelar"

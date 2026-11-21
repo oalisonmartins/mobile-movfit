@@ -1,0 +1,47 @@
+appId: com.omartinsalison.movfit
+name: Leitor de código de barras com código digitado
+tags:
+  - diet
+  - scanner
+---
+- tapOn: "Dieta"
+- extendedWaitUntil:
+    visible: "Registrar alimento"
+    timeout: 15000
+- tapOn: "Escanear código de barras"
+- runFlow:
+    when:
+      visible: "Permitir câmera|Allow|Permitir"
+    commands:
+      - tapOn:
+          text: "While using the app|Durante o uso do app|Permitir"
+          optional: true
+- extendedWaitUntil:
+    visible: "Digitar o código"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-scanner
+- tapOn: "Digitar o código"
+- inputText: "123"
+- tapOn: "Buscar"
+- assertVisible: "Digite de 8 a 14 números."
+- eraseText: 3
+- inputText: "7891000100103"
+- tapOn: "Buscar"
+- extendedWaitUntil:
+    visible: "Adicionar ao .*|Adicionar|Não encontramos este produto"
+    timeout: 15000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-scanner-result
+- runFlow:
+    when:
+      visible: "Escanear outro"
+    commands:
+      - tapOn: "Escanear outro"
+- runFlow:
+    when:
+      visible: "Não encontramos este produto"
+    commands:
+      - tapOn: "Buscar pelo nome"
+      - extendedWaitUntil:
+          visible: "Adicionar alimento"
+          timeout: 10000
+- back
