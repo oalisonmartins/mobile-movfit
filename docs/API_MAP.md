@@ -41,7 +41,7 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` (macros por 100 g, com `fatsPer100g`) | Adicionar alimento, busca com debounce (`useFoodSearch`) |
 | GET | `/foods/barcode/:barcode` | ✓ | código de 8 a 14 dígitos | `{ food }`; 404 `FOOD_NOT_FOUND_BY_BARCODE` | Leitor de código de barras (`fetchFoodByBarcode`), ligado por `IS_BARCODE_LOOKUP_ENABLED` |
 | POST | `/uploads/images` | ✓ | `{ contentType, sizeInBytes }` | URL assinada (5 min) para o `PUT` da imagem e a URL pública | Capa da receita (`imageUploadService`), ligado por `IS_IMAGE_UPLOAD_ENABLED` |
-| GET | `/recipes/me` | ✓ | `archived?` | `{ recipes[] }` | Receitas (`useRecipeList`) |
+| GET | `/recipes/me` | ✓ | `isArchived?` | `{ recipes[] }` | Receitas (`useRecipeList`) |
 | GET | `/recipes/me/:recipeId` | ✓ | — | `{ recipe }` com ingredientes e `name` do alimento | Detalhe da receita, Editor de receita (`useRecipe`) |
 | POST | `/recipes` | ✓ | `{ name, description?, coverImageUrl?, category?, ingredientFoods[{ foodId, amount }] }` | `{ recipe }` | Nova receita (`useCreateRecipe`) |
 | PUT | `/recipes/me/:recipeId` | ✓ | mesmo corpo do `POST /recipes` | `{ recipe }` | Editar receita (`useUpdateRecipe`) |
