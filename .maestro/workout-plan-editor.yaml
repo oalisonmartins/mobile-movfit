@@ -1,0 +1,72 @@
+appId: com.omartinsalison.movfit
+name: Editor de plano com treino, exercícios e configuração
+tags:
+  - workout
+---
+- tapOn: "Treino"
+- runFlow:
+    when:
+      visible: "Gerar meu plano"
+    commands:
+      - tapOn: "Gerar meu plano"
+- runFlow:
+    when:
+      notVisible: "Salvar plano"
+    commands:
+      - tapOn: "Opções do plano"
+      - tapOn: "Gerar novo plano"
+- extendedWaitUntil:
+    visible: "Salvar plano"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Entendi"
+    commands:
+      - takeScreenshot: ${SHOTS}/${SUFFIX}-plan-guide
+      - tapOn: "Entendi"
+- assertVisible: "Montamos este plano.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-plan-editor
+
+- tapOn: "Treino A, .*"
+- extendedWaitUntil:
+    visible: "Adicionar exercício"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-plan-day
+- tapOn: "Adicionar exercício"
+- extendedWaitUntil:
+    visible: "Selecione os exercícios"
+    timeout: 10000
+- tapOn: "Costas"
+- extendedWaitUntil:
+    visible: "Costas · .*"
+    timeout: 10000
+- tapOn:
+    text: "Remada baixa.*"
+    optional: true
+- tapOn:
+    text: "Barra fixa.*"
+    optional: true
+- takeScreenshot: ${SHOTS}/${SUFFIX}-exercise-picker
+- tapOn: "Adicionar .* exercício.*"
+- extendedWaitUntil:
+    visible: "Pronto"
+    timeout: 10000
+
+- scrollUntilVisible:
+    element: "Barra fixa.*|Remada baixa.*"
+- tapOn: "Barra fixa.*|Remada baixa.*"
+- extendedWaitUntil:
+    visible: "Metas para as séries válidas"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-plan-exercise
+- scrollUntilVisible:
+    element: "Aumentar RIR alvo"
+- tapOn: "Aumentar RIR alvo"
+- tapOn: "Pronto"
+- tapOn: "Pronto"
+
+- tapOn: "Salvar plano"
+- extendedWaitUntil:
+    visible: "Plano de treino criado"
+    timeout: 15000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-plan-saved
