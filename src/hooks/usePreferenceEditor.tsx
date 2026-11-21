@@ -76,9 +76,14 @@ const usePreferenceEditor = () => {
     mode: "onSubmit",
     reValidateMode: "onChange",
     values: draft,
+    resetOptions: { keepDirtyValues: true },
   })
 
   const formProfile = useWatch({ control, name: "profile" })
+  const isSaving =
+    updateProfile.isPending ||
+    updateDietPreference.isPending ||
+    updateWorkoutPreference.isPending
 
   const callbacks = {
     onSuccess: () => {
@@ -89,6 +94,8 @@ const usePreferenceEditor = () => {
   }
 
   const save = (values: OnboardingSchemaDraft) => {
+    if (isSaving) return
+
     const unitSystem = profile.data?.unitSystem
 
     if (section === "objective" && values.profile.goal) {
@@ -139,12 +146,17 @@ const usePreferenceEditor = () => {
   }
 
   const isLoading =
-    profile.isPending || dietPreference.isPending || !formProfile
+    profile.isPending ||
+    dietPreference.isPending ||
+    workoutPreference.isPending ||
+    !formProfile
 
   const getErrorMessage = () => {
     if (!section) return PREFERENCES_COPY.invalidSection
     if (profile.isError) return profile.error.message
     if (dietPreference.isError) return dietPreference.error.message
+    if (section === "training" && workoutPreference.isError)
+      return workoutPreference.error.message
 
     return null
   }
@@ -159,13 +171,11 @@ const usePreferenceEditor = () => {
     onRetry: () => {
       profile.refetch()
       dietPreference.refetch()
+      workoutPreference.refetch()
     },
     control,
     errors,
-    isSaving:
-      updateProfile.isPending ||
-      updateDietPreference.isPending ||
-      updateWorkoutPreference.isPending,
+    isSaving,
     onSave: handleSubmit(save),
   }
 }

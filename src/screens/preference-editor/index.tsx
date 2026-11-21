@@ -94,9 +94,9 @@ export const PreferenceEditorScreen = ({
   }
 
   const renderContent = () => {
-    if (isLoading) return <ScreenSkeleton cards={3} />
     if (errorMessage)
       return <ErrorState message={errorMessage} onRetry={onRetry} />
+    if (isLoading) return <ScreenSkeleton cards={3} />
 
     return (
       <>

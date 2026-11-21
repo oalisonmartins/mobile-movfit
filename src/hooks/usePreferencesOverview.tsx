@@ -106,7 +106,8 @@ const usePreferencesOverview = () => {
   return {
     onBack: router.back,
     isLoading: profile.isPending || dietPreference.isPending,
-    errorMessage: profile.isError ? profile.error.message : null,
+    errorMessage:
+      profile.error?.message ?? dietPreference.error?.message ?? null,
     onRetry: () => {
       profile.refetch()
       dietPreference.refetch()
