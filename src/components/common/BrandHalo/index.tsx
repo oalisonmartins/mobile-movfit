@@ -7,7 +7,7 @@ const HALO_HEIGHT = 460
 const HALO_OVERFLOW = 40
 const HALO_OPACITY = 0.34
 
-export const Halo = () => {
+export const BrandHalo = () => {
   const {
     theme: { colors },
   } = useUnistyles()
