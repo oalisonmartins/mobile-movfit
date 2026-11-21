@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader, Screen } from "@/components/common/Layout"
+import { PillSwitch } from "@/components/common/PillSwitch"
 import { Text } from "@/components/common/Text"
-import { BillingSwitch } from "@/components/screens/subscription/BillingSwitch"
 import { PlanCard } from "@/components/screens/subscription/PlanCard"
 import { spacing } from "@/constants/theme"
 import { SUBSCRIPTION_COPY } from "@/copies/screens/subscription"
@@ -34,7 +34,7 @@ export const SubscriptionScreen = ({
             </Text>
           ) : null}
         </View>
-        <BillingSwitch {...billing} />
+        <PillSwitch {...billing} />
         {plans.map(({ id, ...plan }) => (
           <PlanCard key={id} {...plan} />
         ))}

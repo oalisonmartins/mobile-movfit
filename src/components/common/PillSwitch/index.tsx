@@ -1,13 +1,15 @@
+import type { LucideIcon } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { radii, spacing } from "@/constants/theme"
+import { radii, sizes, spacing } from "@/constants/theme"
 
 const OPTION_HEIGHT = 40
 
 type Option<T extends string> = {
   value: T
   label: string
+  icon?: LucideIcon
 }
 
 type Props<T extends string> = {
@@ -17,7 +19,7 @@ type Props<T extends string> = {
   accessibilityLabel: string
 }
 
-export const BillingSwitch = <T extends string>({
+export const PillSwitch = <T extends string>({
   options,
   value,
   onChange,
@@ -35,6 +37,7 @@ export const BillingSwitch = <T extends string>({
     >
       {options.map(option => {
         const isSelected = option.value === value
+        const OptionIcon = option.icon
 
         return (
           <Pressable
@@ -47,6 +50,12 @@ export const BillingSwitch = <T extends string>({
               isSelected && { backgroundColor: colors.progress.track },
             ]}
           >
+            {OptionIcon ? (
+              <OptionIcon
+                size={sizes.icon.sm}
+                color={isSelected ? colors.text.primary : colors.text.muted}
+              />
+            ) : null}
             <Text
               variant="label"
               tone={isSelected ? "primary" : "muted"}
@@ -70,6 +79,8 @@ const styles = StyleSheet.create({
   option: {
     flex: 1,
     height: OPTION_HEIGHT,
+    flexDirection: "row",
+    gap: spacing[1.5],
     alignItems: "center",
     justifyContent: "center",
     borderRadius: radii.full,

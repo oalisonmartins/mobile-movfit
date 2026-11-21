@@ -9,7 +9,7 @@ import { normalizeText } from "@/utils/normalize-text"
 import { Row } from "./Row"
 
 type Props<T extends string> = {
-  icon: LucideIcon
+  icon?: LucideIcon
   tone?: ToneName
   label: string
   value: T

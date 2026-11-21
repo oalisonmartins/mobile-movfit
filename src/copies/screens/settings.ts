@@ -1,0 +1,43 @@
+const SETTINGS_COPY = {
+  title: "Configurações",
+  back: "Voltar",
+  appearance: "Aparência",
+  themeLabel: "Tema",
+  themes: {
+    light: "Claro",
+    dark: "Escuro",
+    system: "Sistema",
+  },
+  units: "Unidades",
+  language: "Idioma",
+  timezone: "Fuso horário",
+  timezoneSheet: "Escolha seu fuso horário",
+  reminders: "Lembretes",
+  reminderLabels: {
+    workout: "Treino",
+    water: "Água",
+    meals: "Refeições",
+    weekly: "Resumo da semana",
+  },
+  exportData: "Exportar meus dados",
+  exportSent: "Enviaremos o arquivo para o seu e-mail.",
+  signout: "Sair da conta",
+  deleteAccount: "Excluir conta",
+  describeVersion: (version: string) => `Movfit ${version}`,
+  saved: "Configuração salva",
+  signoutSheet: {
+    title: "Sair da sua conta?",
+    description:
+      "Você precisará entrar novamente com seu e-mail e senha para acessar o Movfit.",
+    confirm: "Sair",
+  },
+  deleteSheet: {
+    title: "Excluir sua conta?",
+    description:
+      "Todos os seus dados, como treinos, dieta, peso e medidas, serão apagados. Essa ação não pode ser desfeita.",
+    confirm: "Excluir definitivamente",
+    done: "Conta excluída",
+  },
+} as const
+
+export { SETTINGS_COPY }
