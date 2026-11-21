@@ -489,6 +489,17 @@ const chart = (p: Palette) => ({
     goalLine: p.info,
     goalLabel: p.infoInk,
   },
+  idealRange: {
+    band: withAlpha(p.ink, 0.05),
+    track: withAlpha(p.track, 0.5),
+    fill: p.brandBar,
+    contextFill: withAlpha(p.brandBar, 0.28),
+    reached: p.success,
+    reachedValue: p.successInk,
+    label: p.ink2,
+    emptyLabel: p.line2,
+    scale: p.muted2,
+  },
   point: { ring: p.card },
   tooltip: {
     background: p.featured,

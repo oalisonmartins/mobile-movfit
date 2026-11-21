@@ -1,0 +1,123 @@
+import { Pressable, StyleSheet, View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
+import { Text } from "@/components/common/Text"
+import { fonts, radii, spacing } from "@/constants/theme"
+import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import {
+  IDEAL_RANGE_LABEL_WIDTH,
+  IDEAL_RANGE_ROW_HEIGHT,
+  IDEAL_RANGE_VALUE_WIDTH,
+} from "./constants"
+import type { IdealRangeMode, IdealRangeRow } from "./types"
+
+const BAR_HEIGHT = 12
+
+type Props = {
+  row: IdealRangeRow
+  mode: IdealRangeMode
+  scaleMax: number
+  onPress?: (row: IdealRangeRow) => void
+}
+
+export const Row = ({ row, mode, scaleMax, onPress }: Props) => {
+  const {
+    theme: { colors },
+  } = useUnistyles()
+  const rangeColors = colors.chart.idealRange
+  const isWeek = mode === "week"
+  const hasReachedRange = isWeek && row.sets >= WEEKLY_SETS_RANGE.min
+  const toWidth = (sets: number) =>
+    `${Math.min(sets / scaleMax, 1) * 100}%` as const
+  const valueLabel = isWeek
+    ? String(row.sets)
+    : row.sets > 0
+      ? `+${row.sets}`
+      : ""
+  const accessibilityLabel = isWeek
+    ? `${row.label}: ${row.sets} séries na semana${hasReachedRange ? ", dentro da faixa ideal" : ""}`
+    : `${row.label}: ${row.sets} séries neste treino, ${row.contextSets ?? 0} na semana`
+
+  return (
+    <Pressable
+      onPress={onPress ? () => onPress(row) : undefined}
+      disabled={!onPress}
+      accessibilityRole={onPress ? "button" : "text"}
+      accessibilityLabel={accessibilityLabel}
+      style={styles.row}
+    >
+      <Text
+        variant="sm"
+        color={row.sets > 0 ? rangeColors.label : rangeColors.emptyLabel}
+        numberOfLines={1}
+        style={styles.label}
+      >
+        {row.label}
+      </Text>
+      <View style={[styles.track, { backgroundColor: rangeColors.track }]}>
+        {!isWeek && row.contextSets ? (
+          <View
+            style={[
+              styles.fill,
+              {
+                width: toWidth(row.contextSets),
+                backgroundColor: rangeColors.contextFill,
+              },
+            ]}
+          />
+        ) : null}
+        {row.sets > 0 ? (
+          <View
+            style={[
+              styles.fill,
+              {
+                width: toWidth(row.sets),
+                backgroundColor: hasReachedRange
+                  ? rangeColors.reached
+                  : rangeColors.fill,
+              },
+            ]}
+          />
+        ) : null}
+      </View>
+      <Text
+        variant="sm"
+        color={hasReachedRange ? rangeColors.reachedValue : colors.text.primary}
+        style={styles.value}
+      >
+        {valueLabel}
+      </Text>
+    </Pressable>
+  )
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[2],
+    minHeight: IDEAL_RANGE_ROW_HEIGHT,
+  },
+  label: {
+    width: IDEAL_RANGE_LABEL_WIDTH,
+    fontFamily: fonts.semibold,
+  },
+  track: {
+    flex: 1,
+    height: BAR_HEIGHT,
+    borderRadius: radii.xs,
+    overflow: "hidden",
+  },
+  fill: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    borderRadius: radii.xs,
+  },
+  value: {
+    width: IDEAL_RANGE_VALUE_WIDTH,
+    textAlign: "right",
+    fontFamily: fonts.extrabold,
+    fontVariant: ["tabular-nums"],
+  },
+})

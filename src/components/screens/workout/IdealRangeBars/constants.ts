@@ -1,0 +1,4 @@
+export const IDEAL_RANGE_LABEL_WIDTH = 84
+export const IDEAL_RANGE_VALUE_WIDTH = 30
+export const IDEAL_RANGE_ROW_HEIGHT = 26
+export const IDEAL_RANGE_SCALE_MAX = 24
