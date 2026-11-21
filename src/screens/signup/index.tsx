@@ -3,6 +3,7 @@ import { Control, UseFormHandleSubmit, UseFormSetFocus } from "react-hook-form"
 import { Button } from "@/components/common/Button"
 import { Auth } from "@/components/screens/Auth"
 import { sizes, spacing } from "@/constants/theme"
+import { SIGNUP_COPY } from "@/copies/screens/signup"
 import { SignupSchema } from "@/schemas/auth"
 
 interface SignupScreenProps {
@@ -32,10 +33,7 @@ export const SignupScreen = ({
         sizes.input.height / 2 + spacing[4] + passwordRulesHeight + spacing[4]
       }
     >
-      <Auth.Header
-        title="Crie sua conta"
-        subtitle="Leva menos de um minuto. Depois, três passos rápidos para calcular suas metas."
-      />
+      <Auth.Header title={SIGNUP_COPY.title} subtitle={SIGNUP_COPY.subtitle} />
 
       <Auth.Panel>
         <Auth.Form>
@@ -47,19 +45,27 @@ export const SignupScreen = ({
               setPasswordRulesHeight(nativeEvent.layout.height)
             }
           />
-
-          <Button
-            label="Criar conta"
-            size="lg"
-            fullWidth
-            loading={isSubmitting}
-            onPress={handleSubmit(onSubmit)}
-          />
         </Auth.Form>
 
+        <Button
+          label={SIGNUP_COPY.submit}
+          size="lg"
+          fullWidth
+          loading={isSubmitting}
+          onPress={handleSubmit(onSubmit)}
+        />
+
+        <Auth.TermsNotice
+          prefix={SIGNUP_COPY.termsPrefix}
+          termsOfUse={SIGNUP_COPY.termsOfUse}
+          connector={SIGNUP_COPY.termsConnector}
+          privacyPolicy={SIGNUP_COPY.privacyPolicy}
+          suffix={SIGNUP_COPY.termsSuffix}
+        />
+
         <Auth.SwitchLink
-          label="Já tem conta?"
-          action="Entrar"
+          label={SIGNUP_COPY.switchLabel}
+          action={SIGNUP_COPY.switchAction}
           href="/(auth)/signin"
         />
       </Auth.Panel>

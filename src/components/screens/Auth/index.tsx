@@ -7,6 +7,7 @@ import { Root } from "./Root"
 import { SigninFields } from "./SigninFields"
 import { SignupFields } from "./SignupFields"
 import { SwitchLink } from "./SwitchLink"
+import { TermsNotice } from "./TermsNotice"
 import { Tiles } from "./Tiles"
 
 export const Auth = {
@@ -16,6 +17,7 @@ export const Auth = {
   Form,
   PasswordRules,
   SwitchLink,
+  TermsNotice,
   Tiles,
   SignupFields,
   SigninFields,
