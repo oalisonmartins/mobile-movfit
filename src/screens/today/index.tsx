@@ -3,6 +3,7 @@ import { AreaGlow } from "@/components/common/AreaGlow"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
 import { DailyGoals } from "@/components/screens/dashboard/DailyGoals"
+import { FirstDayChecklist } from "@/components/screens/dashboard/FirstDayChecklist"
 import { NextActionCard } from "@/components/screens/dashboard/NextActionCard"
 import { TodayAgenda } from "@/components/screens/dashboard/TodayAgenda"
 import { TodayHeader } from "@/components/screens/dashboard/TodayHeader"
@@ -20,6 +21,7 @@ export const TodayScreen = ({
   goals,
   nextAction,
   agenda,
+  firstDayChecklist,
   onEatPress,
   onDrinkPress,
   onTrainPress,
@@ -48,8 +50,14 @@ export const TodayScreen = ({
               onDrinkPress={onDrinkPress}
               onTrainPress={onTrainPress}
             />
-            <NextActionCard nextAction={nextAction} />
-            <TodayAgenda agenda={agenda} />
+            {firstDayChecklist ? (
+              <FirstDayChecklist checklist={firstDayChecklist} />
+            ) : (
+              <>
+                <NextActionCard nextAction={nextAction} />
+                <TodayAgenda agenda={agenda} />
+              </>
+            )}
           </>
         ) : null}
       </Screen>

@@ -1,8 +1,9 @@
 import { isToday as isDateToday, isTomorrow } from "date-fns"
 import { router } from "expo-router"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "sonner-native"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
+import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { TODAY_COPY } from "@/copies/screens/today"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
@@ -16,6 +17,10 @@ import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import {
+  type FirstDayItem,
+  useFirstDayChecklistStore,
+} from "@/stores/first-day-checklist"
 import { useNotificationsStore } from "@/stores/notifications"
 import { useWeightReminder } from "@/stores/weight-reminder"
 import { useWorkoutHistoryStore } from "@/stores/workout"
@@ -38,9 +43,11 @@ import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { formatVolume } from "@/utils/units/format-volume"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
+import { findNextWorkoutDay } from "@/utils/workouts/find-next-workout-day"
 import { findTodaySession } from "@/utils/workouts/find-today-session"
 import { findWeekSplitDay } from "@/utils/workouts/find-week-split-day"
 import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
+import { getYesterdayWeekDay } from "@/utils/workouts/get-yesterday-week-day"
 
 const describeReminderDate = (date: Date) => {
   const time = formatTime(date)
@@ -50,6 +57,8 @@ const describeReminderDate = (date: Date) => {
 
   return `${formatWeekDayName(date)}, ${time}`
 }
+
+const NO_COMPLETED_ITEMS: FirstDayItem[] = []
 
 const sumMealCalories = (meal: DietMeal) =>
   meal.foods.reduce((total, food) => total + food.calories, 0)
@@ -76,6 +85,15 @@ const useToday = () => {
   const createHydrationEntry = useCreateHydrationEntry()
   const createNutritionEntries = useCreateNutritionEntries()
   const [isLoggingMeal, setIsLoggingMeal] = useState(false)
+  const completedFirstDayItems = useFirstDayChecklistStore(
+    state => state.completedItemsByUser[me.id] ?? NO_COMPLETED_ITEMS,
+  )
+  const hasFirstDayHydrated = useFirstDayChecklistStore(
+    state => state.hasHydrated,
+  )
+  const completeFirstDayItem = useFirstDayChecklistStore(
+    state => state.complete,
+  )
 
   const queries = [nutrition, water, diet, dietMeals, entries, plan, planDays]
   const isPending = nutrition.isPending || water.isPending
@@ -117,6 +135,31 @@ const useToday = () => {
       workoutDay && isWorkoutDay && !todaySession ? workoutDay : null,
     isWaterGoalReached,
   })
+
+  const hasLoggedFood = (entries.data?.length ?? 0) > 0
+  const hasDrunkWater = consumedWater > 0
+
+  useEffect(() => {
+    if (hasLoggedFood) completeFirstDayItem(me.id, "breakfast")
+    if (hasDrunkWater) completeFirstDayItem(me.id, "water")
+  }, [completeFirstDayItem, hasDrunkWater, hasLoggedFood, me.id])
+
+  const nextWorkoutDay = findNextWorkoutDay(
+    planDays.data,
+    getYesterdayWeekDay(),
+  )
+  const nextWorkoutLetter =
+    planDays.data && nextWorkoutDay
+      ? (findWeekSplitDay(buildWeekSplit(planDays.data), nextWorkoutDay.id)
+          ?.letter ?? "")
+      : ""
+  const isFirstDayItemDone = (item: FirstDayItem) =>
+    completedFirstDayItems.includes(item)
+  const isFirstDayFinished =
+    !hasFirstDayHydrated ||
+    (isFirstDayItemDone("breakfast") &&
+      isFirstDayItemDone("water") &&
+      isFirstDayItemDone("workout"))
 
   const nextReminder = reminderConfig.isAllowed
     ? getNextWeightReminder({
@@ -211,6 +254,20 @@ const useToday = () => {
     } finally {
       setIsLoggingMeal(false)
     }
+  }
+
+  const openNextWorkoutDay = () => {
+    completeFirstDayItem(me.id, "workout")
+
+    if (!nextWorkoutDay) {
+      router.navigate("/workout")
+      return
+    }
+
+    router.push({
+      pathname: "/workout/day/[id]",
+      params: { id: nextWorkoutDay.id },
+    })
   }
 
   const openWorkoutDay = () => {
@@ -318,6 +375,53 @@ const useToday = () => {
     },
   }
 
+  const firstDayChecklist = isFirstDayFinished
+    ? null
+    : {
+        items: [
+          {
+            key: "breakfast",
+            title: TODAY_COPY.firstDay.breakfast,
+            description: TODAY_COPY.firstDay.breakfastDescription,
+            icon: "utensils" as const,
+            area: "diet" as const,
+            isDone: isFirstDayItemDone("breakfast"),
+            onPress: () => router.navigate("/diet"),
+          },
+          {
+            key: "water",
+            title: TODAY_COPY.firstDay.water,
+            description: TODAY_COPY.firstDay.describeWater(
+              formatVolume(quickWaterAmount, unitSystem),
+            ),
+            icon: "droplet" as const,
+            area: "water" as const,
+            isDone: isFirstDayItemDone("water"),
+            onPress: addWater,
+          },
+          {
+            key: "workout",
+            title: nextWorkoutDay
+              ? TODAY_COPY.firstDay.describeWorkout(
+                  WEEK_DAY_LABELS[nextWorkoutDay.weekDay]
+                    .replace("-feira", "")
+                    .toLowerCase(),
+                )
+              : TODAY_COPY.firstDay.workoutFallback,
+            description: nextWorkoutDay
+              ? TODAY_COPY.firstDay.describeWorkoutDetails(
+                  nextWorkoutLetter,
+                  nextWorkoutDay.name,
+                )
+              : TODAY_COPY.firstDay.workoutFallbackDescription,
+            icon: "dumbbell" as const,
+            area: "workout" as const,
+            isDone: isFirstDayItemDone("workout"),
+            onPress: openNextWorkoutDay,
+          },
+        ],
+      }
+
   return {
     isPending,
     error,
@@ -327,13 +431,16 @@ const useToday = () => {
       initials: getInitials(me.name ?? "") || "·",
       progress: dailyProgress.progress,
       dateLabel: `${formatWeekDayName(now)}, ${formatInTimezone(now, "d 'de' MMMM")}`,
-      greeting: `${getGreetingByHour(now)}, ${getFirstName(me.name ?? "")}`,
+      greeting: firstDayChecklist
+        ? TODAY_COPY.firstDay.welcome(getFirstName(me.name ?? ""))
+        : `${getGreetingByHour(now)}, ${getFirstName(me.name ?? "")}`,
       unreadNotificationsCount,
       onAvatarPress: () => router.push("/profile"),
     },
     goals,
     nextAction: describeNextAction(),
     agenda,
+    firstDayChecklist,
     onEatPress: () => router.navigate("/diet"),
     onDrinkPress: () => router.push("/hydration"),
     onTrainPress: () => router.navigate("/workout"),
