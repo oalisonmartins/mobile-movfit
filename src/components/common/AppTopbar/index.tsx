@@ -42,7 +42,7 @@ export const AppTopbar = ({ showGreeting = false }: Props) => {
         <Topbar.Avatar
           initials={getInitials(name) || "·"}
           progress={dailyProgress.progress}
-          onPress={() => router.navigate("/profile")}
+          onPress={() => router.push("/profile")}
         />
         {showGreeting ? (
           <Topbar.Greeting name={name} summary={summary} />

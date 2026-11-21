@@ -19,7 +19,7 @@ export const Avatar = ({ initials, progress, onPress }: Props) => {
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Abrir sua conta. ${Math.round(progress * 100)}% do dia concluído`}
+      accessibilityLabel={`Abrir perfil. ${Math.round(progress * 100)}% do dia concluído`}
       style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
     >
       <View
