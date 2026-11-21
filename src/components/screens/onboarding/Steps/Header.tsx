@@ -1,7 +1,7 @@
-import { View } from "react-native"
-import { useUnistyles } from "react-native-unistyles"
+import { StyleSheet, View } from "react-native"
 import { Text } from "@/components/common/Text"
-import { StepCopy } from "@/copies/screens/onboarding"
+import { spacing } from "@/constants/theme"
+import { describeStepPosition, StepCopy } from "@/copies/screens/onboarding"
 
 interface HeaderProps {
   step?: number
@@ -10,15 +10,11 @@ interface HeaderProps {
 }
 
 export const Header = ({ step, total, copy }: HeaderProps) => {
-  const {
-    theme: { spacing },
-  } = useUnistyles()
-
   return (
-    <View style={{ gap: spacing[1.5] }}>
+    <View style={styles.container}>
       {step && total ? (
-        <Text variant="captionStrong" tone="brand">
-          Passo {step} de {total}
+        <Text variant="label" tone="brand">
+          {describeStepPosition(step, total)}
         </Text>
       ) : null}
 
@@ -26,9 +22,16 @@ export const Header = ({ step, total, copy }: HeaderProps) => {
         {copy.title}
       </Text>
 
-      <Text variant="bodyLg" tone="muted">
+      <Text variant="bodyLg" tone="secondary">
         {copy.description}
       </Text>
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  container: {
+    gap: spacing[1.5],
+    paddingHorizontal: spacing[1],
+  },
+})

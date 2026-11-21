@@ -11,7 +11,10 @@ import { Button } from "@/components/common/Button"
 import { StickyFooter } from "@/components/common/Layout"
 import { Steps } from "@/components/screens/onboarding/Steps"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
-import { ONBOARDING_STEPS_COUNT } from "@/constants/onboarding"
+import {
+  ONBOARDING_QUESTION_STEPS,
+  ONBOARDING_STEPS_COUNT,
+} from "@/constants/onboarding"
 import { sizes, spacing } from "@/constants/theme"
 import { ONBOARDING_COPY } from "@/copies/screens/onboarding"
 import { UnitSystem } from "@/enums/profile"
@@ -54,6 +57,7 @@ export const OnboardingScreen = ({
   const {
     theme: { colors },
   } = useUnistyles()
+  const questionStep = ONBOARDING_QUESTION_STEPS.at(step)
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.surface.background }}>
@@ -81,17 +85,19 @@ export const OnboardingScreen = ({
           gap: spacing[5],
         }}
       >
-        {isReady ? (
-          <Steps.Ready draft={draft} />
-        ) : (
+        {isReady ? <Steps.Ready draft={draft} /> : null}
+
+        {questionStep ? (
           <Steps.Header
             step={step + 1}
             total={ONBOARDING_STEPS_COUNT}
-            copy={ONBOARDING_COPY[step]}
+            copy={ONBOARDING_COPY[questionStep]}
           />
-        )}
+        ) : null}
 
-        {step === 0 && (
+        {questionStep === "goal" ||
+        questionStep === "body" ||
+        questionStep === "routine" ? (
           <Controller
             control={control}
             name="profile"
@@ -103,9 +109,9 @@ export const OnboardingScreen = ({
               />
             )}
           />
-        )}
+        ) : null}
 
-        {step === 1 && (
+        {questionStep === "diet" ? (
           <Controller
             control={control}
             name="dietPreference"
@@ -117,36 +123,37 @@ export const OnboardingScreen = ({
               />
             )}
           />
-        )}
+        ) : null}
 
-        {step === 2 && (
-          <>
-            <Controller
-              control={control}
-              name="workoutPreference"
-              render={({ field }) => (
-                <Steps.Workout
-                  value={field.value}
-                  onChange={field.onChange}
-                  errors={errors.workoutPreference}
-                />
-              )}
-            />
-            <Controller
-              control={control}
-              name="bodyMeasurements"
-              render={({ field }) => (
-                <Steps.BodyMeasurements
-                  value={field.value}
-                  onChange={field.onChange}
-                  errors={errors.bodyMeasurements}
-                  emphasizedMuscles={emphasizedMuscles}
-                  unitSystem={unitSystem}
-                />
-              )}
-            />
-          </>
-        )}
+        {questionStep === "training" || questionStep === "focus" ? (
+          <Controller
+            control={control}
+            name="workoutPreference"
+            render={({ field }) => (
+              <Steps.Workout
+                value={field.value}
+                onChange={field.onChange}
+                errors={errors.workoutPreference}
+              />
+            )}
+          />
+        ) : null}
+
+        {questionStep === "focus" ? (
+          <Controller
+            control={control}
+            name="bodyMeasurements"
+            render={({ field }) => (
+              <Steps.BodyMeasurements
+                value={field.value}
+                onChange={field.onChange}
+                errors={errors.bodyMeasurements}
+                emphasizedMuscles={emphasizedMuscles}
+                unitSystem={unitSystem}
+              />
+            )}
+          />
+        ) : null}
       </KeyboardAwareScrollView>
 
       <StickyFooter>

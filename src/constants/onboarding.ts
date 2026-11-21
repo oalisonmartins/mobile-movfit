@@ -1,12 +1,24 @@
-const ONBOARDING_STEPS = ["Sobre você", "Alimentação", "Treino"] as const
+const ONBOARDING_QUESTION_STEPS = [
+  "goal",
+  "body",
+  "routine",
+  "diet",
+  "training",
+  "focus",
+] as const
 
-const ONBOARDING_STEPS_COUNT = ONBOARDING_STEPS.length
-const LAST_QUESTION_STEP = ONBOARDING_STEPS.length - 1
-const SUMMARY_STEP = ONBOARDING_STEPS.length
+type OnboardingQuestionStep = (typeof ONBOARDING_QUESTION_STEPS)[number]
+
+const ONBOARDING_STEPS_COUNT = ONBOARDING_QUESTION_STEPS.length
+const LAST_QUESTION_STEP = ONBOARDING_STEPS_COUNT - 1
+const CREATING_STEP = ONBOARDING_STEPS_COUNT
+const SUMMARY_STEP = ONBOARDING_STEPS_COUNT + 1
 
 export {
+  CREATING_STEP,
   LAST_QUESTION_STEP,
-  ONBOARDING_STEPS,
+  ONBOARDING_QUESTION_STEPS,
   ONBOARDING_STEPS_COUNT,
+  type OnboardingQuestionStep,
   SUMMARY_STEP,
 }

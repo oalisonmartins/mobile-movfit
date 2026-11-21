@@ -569,7 +569,7 @@ const auth = (p: Palette) => ({
 
 const onboarding = (p: Palette) => ({
   stepDone: p.brand,
-  stepPending: p.line2,
+  stepPending: p.track,
   readyIcon: { background: p.successSoft, icon: p.success },
 })
 

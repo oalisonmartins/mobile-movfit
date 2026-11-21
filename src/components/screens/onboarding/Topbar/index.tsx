@@ -1,10 +1,11 @@
-import { ChevronLeft } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { IconButton } from "@/components/common/Button"
+import { Icon } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
-import { ONBOARDING_STEPS } from "@/constants/onboarding"
+import { sizes, spacing } from "@/constants/theme"
+import { ONBOARDING_ACTIONS_COPY } from "@/copies/screens/onboarding"
+import { StepProgress } from "../StepProgress"
 
 type Props = {
   step: number
@@ -20,75 +21,56 @@ export const Topbar = ({
   onSignout,
 }: Props) => {
   const {
-    theme: { colors, radii, sizes, spacing, motion },
+    theme: { colors, motion },
   } = useUnistyles()
   const insets = useSafeAreaInsets()
-  const total = ONBOARDING_STEPS.length
+  const canGoBack = step > 0
 
   return (
     <View
       style={[
         styles.container,
         {
-          gap: spacing[3],
-          paddingTop: insets.top + spacing[2],
-          paddingBottom: spacing[2],
-          paddingHorizontal: spacing[3],
-          backgroundColor: colors.surface.glass,
+          paddingTop: insets.top + spacing[3],
+          backgroundColor: colors.surface.background,
         },
       ]}
     >
-      <View style={{ width: sizes.iconButton }}>
-        {step > 0 ? (
-          <IconButton
-            icon={ChevronLeft}
-            tone="ghost"
-            onPress={isBackDisabled ? undefined : onBack}
-            accessibilityLabel="Voltar ao passo anterior"
-          />
+      <View style={styles.side}>
+        {canGoBack ? (
+          <Pressable
+            onPress={onBack}
+            disabled={isBackDisabled}
+            accessibilityRole="button"
+            accessibilityLabel={ONBOARDING_ACTIONS_COPY.back}
+            accessibilityState={{ disabled: isBackDisabled }}
+            style={({ pressed }) => [
+              styles.button,
+              { opacity: pressed ? motion.pressedOpacity : 1 },
+            ]}
+          >
+            <Icon
+              name="chevronLeft"
+              size={sizes.icon.xl}
+              color={colors.text.primary}
+            />
+          </Pressable>
         ) : null}
       </View>
 
-      <View
-        accessibilityRole="progressbar"
-        accessibilityLabel={`Passo ${step + 1} de ${total}: ${ONBOARDING_STEPS[step]}`}
-        accessibilityValue={{ min: 1, max: total, now: step + 1 }}
-        style={[styles.progress, { gap: spacing[1.5] }]}
-      >
-        {ONBOARDING_STEPS.map((label, index) => (
-          <View
-            key={label}
-            style={[
-              styles.segment,
-              {
-                height: sizes.progress.heightSm,
-                borderRadius: radii.full,
-                backgroundColor:
-                  index <= step
-                    ? colors.onboarding.stepDone
-                    : colors.onboarding.stepPending,
-              },
-            ]}
-          />
-        ))}
-      </View>
+      <StepProgress step={step} />
 
       <Pressable
         onPress={onSignout}
         accessibilityRole="button"
-        accessibilityLabel="Sair da conta"
-        hitSlop={spacing[2]}
+        accessibilityLabel={ONBOARDING_ACTIONS_COPY.signoutAccessibilityLabel}
         style={({ pressed }) => [
           styles.signout,
-          {
-            minWidth: sizes.iconButton,
-            minHeight: sizes.iconButton,
-            opacity: pressed ? motion.pressedOpacity : 1,
-          },
+          { opacity: pressed ? motion.pressedOpacity : 1 },
         ]}
       >
-        <Text variant="label" tone="muted">
-          Sair
+        <Text variant="bodyStrong" tone="muted">
+          {ONBOARDING_ACTIONS_COPY.signout}
         </Text>
       </Pressable>
     </View>
@@ -99,16 +81,22 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
+    gap: spacing[2],
+    paddingHorizontal: spacing[2],
   },
-  progress: {
-    flex: 1,
-    flexDirection: "row",
+  side: {
+    width: sizes.minTouch,
+    height: sizes.minTouch,
   },
-  segment: {
-    flex: 1,
+  button: {
+    width: sizes.minTouch,
+    height: sizes.minTouch,
+    alignItems: "center",
+    justifyContent: "center",
   },
   signout: {
-    alignItems: "center",
+    height: sizes.minTouch,
+    paddingHorizontal: spacing[2.5],
     justifyContent: "center",
   },
 })

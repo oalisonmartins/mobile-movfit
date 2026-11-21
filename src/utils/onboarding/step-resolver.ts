@@ -1,5 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Resolver } from "react-hook-form"
+import {
+  LAST_QUESTION_STEP,
+  ONBOARDING_QUESTION_STEPS,
+} from "@/constants/onboarding"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
 import { OnboardingSchemaDraft, stepSchema } from "@/schemas/onboarding"
 
@@ -8,7 +12,7 @@ export const onboardingStepResolver: Resolver<
   { step: number }
 > = (values, context, options) => {
   const schema = stepSchema(
-    context?.step ?? 0,
+    ONBOARDING_QUESTION_STEPS[Math.min(context?.step ?? 0, LAST_QUESTION_STEP)],
     values.profile.unitSystem ?? DEFAULT_UNIT_SYSTEM,
   )
 

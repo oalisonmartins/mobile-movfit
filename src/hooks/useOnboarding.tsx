@@ -7,6 +7,7 @@ import { ApiError } from "@/api/errors"
 import { FALLBACK_ERROR_MESSAGE } from "@/constants/fallback-error-message"
 import { LAST_QUESTION_STEP, SUMMARY_STEP } from "@/constants/onboarding"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
+import { ONBOARDING_ACTIONS_COPY } from "@/copies/screens/onboarding"
 import { OnboardingSchemaDraft } from "@/schemas/onboarding"
 import { onboardingService } from "@/services/onboarding-service"
 import { getDeviceTimezone } from "@/utils/dates/get-device-timezone"
@@ -104,7 +105,7 @@ const useOnboarding = () => {
   }
 
   const onInvalid = () => {
-    toast.error("Revise os campos destacados")
+    toast.error(ONBOARDING_ACTIONS_COPY.invalidFields)
   }
 
   const advance = async () => {
@@ -116,9 +117,9 @@ const useOnboarding = () => {
       try {
         setIsFinishing(true)
         await onboardingService.finishOnboarding()
-      } catch (err) {
+      } catch (error) {
         toast.error(
-          err instanceof ApiError ? err.message : FALLBACK_ERROR_MESSAGE,
+          error instanceof ApiError ? error.message : FALLBACK_ERROR_MESSAGE,
         )
       } finally {
         setIsFinishing(false)
@@ -131,10 +132,10 @@ const useOnboarding = () => {
   }
 
   const buttonLabel = isReady
-    ? "Começar a usar o Movfit"
+    ? ONBOARDING_ACTIONS_COPY.start
     : step === LAST_QUESTION_STEP
-      ? "Criar meu plano"
-      : "Continuar"
+      ? ONBOARDING_ACTIONS_COPY.createPlan
+      : ONBOARDING_ACTIONS_COPY.continue
 
   return {
     control,

@@ -1,5 +1,6 @@
 import z from "zod"
 import { MEASUREMENT_RANGES } from "@/constants/body-measurement"
+import type { OnboardingQuestionStep } from "@/constants/onboarding"
 import { UNIT_LABELS } from "@/constants/units"
 import {
   BODY_MEASUREMENT_SITES,
@@ -95,24 +96,47 @@ export const workoutPreferenceSchema = z.object({
 
 type StepValues = Record<string, unknown>
 
+const STEP_PROFILE_FIELDS = {
+  goal: { goal: true },
+  body: {
+    biologicalSex: true,
+    birthDate: true,
+    unitSystem: true,
+    height: true,
+    currentWeight: true,
+    targetWeight: true,
+  },
+  routine: { activityLevel: true, timezone: true, locale: true },
+} as const
+
 export const stepSchema = (
-  step: number,
+  step: OnboardingQuestionStep,
   unitSystem: UnitSystem,
 ): z.ZodType<StepValues, StepValues> => {
-  if (step === 0) {
+  if (step === "goal" || step === "body" || step === "routine") {
     return z.object({
-      profile: profileSchema(unitSystem),
+      profile: profileSchema(unitSystem).pick(STEP_PROFILE_FIELDS[step]),
     })
   }
 
-  if (step === 1) {
+  if (step === "diet") {
     return z.object({
       dietPreference: dietPreferenceSchema,
     })
   }
 
+  if (step === "training") {
+    return z.object({
+      workoutPreference: workoutPreferenceSchema.omit({
+        emphasizedMuscles: true,
+      }),
+    })
+  }
+
   return z.object({
-    workoutPreference: workoutPreferenceSchema,
+    workoutPreference: workoutPreferenceSchema.pick({
+      emphasizedMuscles: true,
+    }),
     bodyMeasurements: bodyMeasurementsSchema(unitSystem),
   })
 }
