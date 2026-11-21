@@ -58,7 +58,7 @@ export const PreferencesScreen = ({
             icon={Dumbbell}
             iconStyle="tile"
             tone="brand"
-            label={PREFERENCES_COPY.training}
+            label={PREFERENCES_COPY.sections.training.title}
             description={rows.training}
             onPress={onOpenTraining}
           />

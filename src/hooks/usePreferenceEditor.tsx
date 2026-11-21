@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from "expo-router"
 import { useMemo } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { toast } from "sonner-native"
+import { IS_WORKOUT_PREFERENCE_UPDATE_ENABLED } from "@/constants/features"
 import { ONBOARDING_QUESTION_STEPS } from "@/constants/onboarding"
 import {
   isPreferenceSection,
@@ -10,6 +11,7 @@ import {
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import { useUpdateDietPreference } from "@/hooks/mutations/profile/use-update-diet-preference"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
+import { useUpdateWorkoutPreference } from "@/hooks/mutations/workout/use-update-workout-preference"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
@@ -18,6 +20,7 @@ import {
   dietPreferenceSchema,
   type OnboardingSchemaDraft,
   profileSchema,
+  workoutPreferenceSchema,
 } from "@/schemas/onboarding"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
@@ -35,13 +38,17 @@ const BODY_FIELDS = {
 
 const usePreferenceEditor = () => {
   const { section: sectionParam } = useLocalSearchParams<{ section: string }>()
-  const section = isPreferenceSection(sectionParam) ? sectionParam : null
+  const isAvailable =
+    sectionParam !== "training" || IS_WORKOUT_PREFERENCE_UPDATE_ENABLED
+  const section =
+    isPreferenceSection(sectionParam) && isAvailable ? sectionParam : null
   const { data: me } = useMe()
   const profile = useProfile(me.id)
   const dietPreference = useDietPreference()
   const workoutPreference = useWorkoutPreference()
   const updateProfile = useUpdateProfile()
   const updateDietPreference = useUpdateDietPreference()
+  const updateWorkoutPreference = useUpdateWorkoutPreference()
 
   const draft = useMemo(
     () =>
@@ -118,6 +125,16 @@ const usePreferenceEditor = () => {
       const diet = dietPreferenceSchema.safeParse(values.dietPreference)
 
       if (diet.success) updateDietPreference.mutate(diet.data, callbacks)
+      return
+    }
+
+    if (section === "training") {
+      const training = workoutPreferenceSchema
+        .omit({ emphasizedMuscles: true })
+        .safeParse(values.workoutPreference)
+
+      if (training.success)
+        updateWorkoutPreference.mutate(training.data, callbacks)
     }
   }
 
@@ -145,7 +162,10 @@ const usePreferenceEditor = () => {
     },
     control,
     errors,
-    isSaving: updateProfile.isPending || updateDietPreference.isPending,
+    isSaving:
+      updateProfile.isPending ||
+      updateDietPreference.isPending ||
+      updateWorkoutPreference.isPending,
     onSave: handleSubmit(save),
   }
 }

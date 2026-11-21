@@ -1,6 +1,11 @@
 import type { OnboardingQuestionStep } from "@/constants/onboarding"
 
-export const PREFERENCE_SECTIONS = ["objective", "body", "diet"] as const
+export const PREFERENCE_SECTIONS = [
+  "objective",
+  "body",
+  "diet",
+  "training",
+] as const
 
 export type PreferenceSection = (typeof PREFERENCE_SECTIONS)[number]
 
@@ -11,6 +16,7 @@ export const PREFERENCE_SECTION_STEPS: Record<
   objective: "goal",
   body: "body",
   diet: "diet",
+  training: "training",
 }
 
 export const isPreferenceSection = (

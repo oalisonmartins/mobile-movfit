@@ -1,5 +1,6 @@
 import { router } from "expo-router"
 import { useUnistyles } from "react-native-unistyles"
+import { IS_WORKOUT_PREFERENCE_UPDATE_ENABLED } from "@/constants/features"
 import {
   ACTIVITY_LEVEL_LABELS,
   DIET_TYPE_LABELS,
@@ -8,6 +9,7 @@ import {
   MUSCLE_LABELS,
   SESSIONS_DURATION_LABELS,
 } from "@/constants/labels"
+import type { PreferenceSection } from "@/constants/preferences"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
@@ -24,6 +26,12 @@ import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { formatVolume } from "@/utils/units/format-volume"
 
 const SEPARATOR = " · "
+
+const onOpenSection = (section: PreferenceSection) =>
+  router.push({
+    pathname: "/profile/preferences/[section]",
+    params: { section },
+  })
 
 const usePreferencesOverview = () => {
   const {
@@ -144,12 +152,15 @@ const usePreferencesOverview = () => {
       diet: describeDiet(),
       training: describeTraining(),
     },
-    onOpenSection: (section: "objective" | "body" | "diet") =>
-      router.push({
-        pathname: "/profile/preferences/[section]",
-        params: { section },
-      }),
-    onOpenTraining: () => router.push("/workout/editor"),
+    onOpenSection,
+    onOpenTraining: () => {
+      if (IS_WORKOUT_PREFERENCE_UPDATE_ENABLED) {
+        onOpenSection("training")
+        return
+      }
+
+      router.push("/workout/editor")
+    },
   }
 }
 

@@ -14,6 +14,10 @@ const PREFERENCES_COPY = {
       title: "Alimentação",
       description: "Ajusta as sugestões de refeições e alimentos.",
     },
+    training: {
+      title: "Treino",
+      description: "Vale para os próximos planos gerados para você.",
+    },
   },
   caloriesUnit: "kcal por dia",
   goals: {
@@ -30,7 +34,6 @@ const PREFERENCES_COPY = {
   noRestrictions: "sem restrições",
   describeDays: (count: number) =>
     count === 1 ? "1 dia por semana" : `${count} dias por semana`,
-  training: "Treino",
   save: "Salvar",
   saved: "Preferências salvas e metas recalculadas",
   invalidSection: "Esta seção não existe.",

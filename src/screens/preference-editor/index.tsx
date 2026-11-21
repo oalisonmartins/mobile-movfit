@@ -8,6 +8,7 @@ import { BodyStep } from "@/components/screens/onboarding/BodyStep"
 import { DietStep } from "@/components/screens/onboarding/DietStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
+import { TrainingStep } from "@/components/screens/onboarding/TrainingStep"
 import { spacing } from "@/constants/theme"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import type { PreferenceEditorState } from "@/hooks/usePreferenceEditor"
@@ -58,6 +59,21 @@ export const PreferenceEditorScreen = ({
                 showRegion={false}
               />
             </View>
+          )}
+        />
+      )
+
+    if (section === "training")
+      return (
+        <Controller
+          control={control}
+          name="workoutPreference"
+          render={({ field }) => (
+            <TrainingStep
+              value={field.value}
+              onChange={field.onChange}
+              errors={errors.workoutPreference}
+            />
           )}
         />
       )

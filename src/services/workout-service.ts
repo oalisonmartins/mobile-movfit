@@ -1,3 +1,9 @@
+import type {
+  EmphasizedMuscle,
+  ExperienceLevel,
+  SessionsDuration,
+  WeekDay,
+} from "@/enums/workout"
 import { protectedApi } from "@/lib/axios/protected-api"
 import type {
   SerializedWorkoutPlan,
@@ -37,6 +43,13 @@ interface GetStreakInput {
   workoutPlanId: string
   from?: string
   to?: string
+}
+
+export interface UpdateWorkoutPreferenceInput {
+  experienceLevel?: ExperienceLevel
+  sessionsDuration?: SessionsDuration
+  availableWeekDays?: WeekDay[]
+  emphasizedMuscles?: EmphasizedMuscle[]
 }
 
 interface UpdateWorkoutPlanParams {
@@ -116,6 +129,20 @@ export const workoutService = {
         data: { workoutPreference },
       } = await protectedApi.get<WorkoutPreferenceResponse>(
         "/workouts/preferences/me",
+      )
+
+      return workoutPreference
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  updatePreference: async (input: UpdateWorkoutPreferenceInput) => {
+    try {
+      const {
+        data: { workoutPreference },
+      } = await protectedApi.patch<WorkoutPreferenceResponse>(
+        "/workouts/preferences/me",
+        input,
       )
 
       return workoutPreference
