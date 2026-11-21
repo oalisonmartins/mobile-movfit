@@ -55,6 +55,32 @@ const WORKOUT_EXECUTION_COPY = {
     close: "Fechar aviso de descanso",
     goToNext: "Ir para a próxima série",
   },
+  details: {
+    describeTitle: (label: string) => `Série ${label}`,
+    describeDialog: (label: string) => `Série ${label}: RIR e nota`,
+    describeDescription: (exercise: string, performance: string | null) =>
+      performance ? `${exercise} · ${performance}` : exercise,
+    close: "Fechar",
+    repsInReserveTitle: "Quantas repetições ainda caberiam?",
+    repsInReserveHint:
+      "RIR: repetições na reserva. Nas séries válidas, o ideal costuma ficar entre 1 e 3.",
+    repsInReserveLabel: "Repetições na reserva",
+    describeOption: (value: string, caption: string) =>
+      `RIR ${value}${caption ? `, ${caption}` : ""}`,
+    idealRange: "faixa ideal",
+    noteTitle: "Nota da série",
+    notePlaceholder: "Como foi esta série?",
+    describeCount: (count: number, maximum: number) => `${count}/${maximum}`,
+    describeSuggestion: (suggestion: string) => `+ ${suggestion}`,
+    suggestions: [
+      "Pegada fechada",
+      "Com pausa",
+      "Senti dor",
+      "Técnica a melhorar",
+    ],
+    save: "Salvar",
+    remove: "Remover série",
+  },
   footer: {
     previous: "Exercício anterior",
     next: "Próximo exercício",

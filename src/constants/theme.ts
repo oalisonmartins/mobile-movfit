@@ -728,6 +728,16 @@ const workout = (p: Palette) => ({
       addBorder: p.line,
       addText: p.brandText,
     },
+    details: {
+      optionBorder: p.line,
+      optionText: p.ink2,
+      selectedBackground: p.brandTint,
+      selectedBorder: p.brand,
+      selectedText: p.ink,
+      idealMark: p.line,
+      suggestionBorder: p.line,
+      suggestionText: p.ink2,
+    },
     setDone: {
       background: p.successSoft,
       border: "transparent",

@@ -4,33 +4,24 @@ import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
-import { ChoiceChip } from "@/components/common/ChoiceChip"
-import { Field, Input } from "@/components/common/Input"
+import { spacing } from "@/constants/theme"
+import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
-import { useWorkoutSession } from "./context"
+import { getSetTypeBackground } from "@/utils/workouts/sessions/get-set-type-background"
+import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
+import { useWorkoutSession } from "../context"
+import { Header } from "./Header"
+import { NoteField } from "./NoteField"
+import { RepsInReservePicker } from "./RepsInReservePicker"
 
-const NOTES_MAX_LENGTH = 200
-const REPS_IN_RESERVE_OPTIONS = [
-  { value: 0, label: "0 · falha" },
-  { value: 1, label: "1" },
-  { value: 2, label: "2" },
-  { value: 3, label: "3" },
-  { value: 4, label: "4+" },
-]
-const NOTE_SUGGESTIONS = [
-  "Pegada fechada",
-  "Pegada aberta",
-  "Com pausa",
-  "Senti dor",
-  "Técnica a melhorar",
-]
+const { details: COPY } = WORKOUT_EXECUTION_COPY
 
 export const SetDetailsSheet = () => {
   const {
-    theme: { spacing },
+    theme: { colors },
   } = useUnistyles()
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
     useWorkoutSession()
@@ -45,8 +36,10 @@ export const SetDetailsSheet = () => {
     workoutSet => workoutSet.id === setEditor?.setId,
   )
   const workoutSet = isVisible ? exercise.sets[setIndex] : undefined
-  const label = getSetLabels(exercise.sets, setTypeOptions)[setIndex]
+  const label = getSetLabels(exercise.sets, setTypeOptions)[setIndex] ?? ""
   const workoutSetId = workoutSet?.id
+  const isCompleted = !!workoutSet?.completedAt
+  const done = colors.workout.run.setDone
 
   useEffect(() => {
     if (!workoutSetId) return
@@ -77,13 +70,12 @@ export const SetDetailsSheet = () => {
     closeSetEditor()
   }
 
-  const appendSuggestion = (suggestion: string) => {
+  const addSuggestion = (suggestion: string) =>
     setNotes(currentNotes =>
       currentNotes.trim()
         ? `${currentNotes.trim()}, ${suggestion.toLowerCase()}`
         : suggestion,
     )
-  }
 
   const performance =
     workoutSet && workoutSet.reps !== null
@@ -93,78 +85,55 @@ export const SetDetailsSheet = () => {
           unitSystem,
         })
       : null
+  const typeId = workoutSet?.typeId ?? ""
 
   return (
     <BottomSheet
       visible={!!workoutSet}
       onClose={closeSetEditor}
-      title={label ? `Série ${label}` : "Série"}
-      description={
-        performance ? `${exercise.name} · ${performance}` : exercise.name
-      }
+      showClose={false}
     >
-      <Field
-        label="Quantas repetições ainda caberiam?"
-        hint="RIR: repetições na reserva. Nas séries válidas, o ideal costuma ficar entre 1 e 3"
-      >
-        <View
-          style={[styles.chips, { gap: spacing[1.5] }]}
-          accessibilityRole="radiogroup"
-        >
-          {REPS_IN_RESERVE_OPTIONS.map(option => (
-            <ChoiceChip
-              key={option.value}
-              label={option.label}
-              isSelected={repsInReserve === option.value}
-              onPress={() =>
-                setRepsInReserve(
-                  repsInReserve === option.value ? null : option.value,
-                )
-              }
-            />
-          ))}
-        </View>
-      </Field>
-
-      <View style={{ gap: spacing[2] }}>
-        <Input
-          label="Nota da série"
-          placeholder="Como foi esta série?"
-          multiline
+      <View style={styles.content}>
+        <Header
+          label={label}
+          title={COPY.describeTitle(label)}
+          description={COPY.describeDescription(exercise.name, performance)}
+          badgeColor={isCompleted ? done.text : getSetTypeColor(colors, typeId)}
+          badgeBackground={
+            isCompleted ? done.background : getSetTypeBackground(colors, typeId)
+          }
+          closeLabel={COPY.close}
+          onClose={closeSetEditor}
+        />
+        <RepsInReservePicker
+          value={repsInReserve}
+          onChange={setRepsInReserve}
+        />
+        <NoteField
           value={notes}
-          onChangeText={setNotes}
-          maxLength={NOTES_MAX_LENGTH}
-          hint={`${notes.length}/${NOTES_MAX_LENGTH}`}
+          onChange={setNotes}
+          onAddSuggestion={addSuggestion}
         />
-        <View style={[styles.chips, { gap: spacing[1.5] }]}>
-          {NOTE_SUGGESTIONS.map(suggestion => (
-            <ChoiceChip
-              key={suggestion}
-              label={`+ ${suggestion}`}
-              isSelected={false}
-              onPress={() => appendSuggestion(suggestion)}
-            />
-          ))}
+        <View style={styles.actions}>
+          <Button label={COPY.save} size="lg" fullWidth onPress={save} />
+          <Button
+            label={COPY.remove}
+            icon={Trash2}
+            variant="destructiveQuiet"
+            fullWidth
+            onPress={remove}
+          />
         </View>
-      </View>
-
-      <View style={{ gap: spacing[2] }}>
-        <Button label="Salvar" onPress={save} fullWidth />
-        <Button
-          label="Remover série"
-          icon={Trash2}
-          variant="ghost"
-          onPress={remove}
-          fullWidth
-        />
       </View>
     </BottomSheet>
   )
 }
 
 const styles = StyleSheet.create({
-  chips: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+  content: {
+    gap: spacing[4],
+  },
+  actions: {
+    gap: spacing[1],
   },
 })
