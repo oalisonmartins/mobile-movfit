@@ -4,8 +4,8 @@ export type PlanFolderSize = "lg" | "sm"
 export type PlanFolderArea = "workout" | "diet"
 
 export type PlanFolderSheet =
-  | { kind: "letter"; value: string }
-  | { kind: "icon"; name: IconName }
+  | { id: string; kind: "letter"; value: string }
+  | { id: string; kind: "icon"; name: IconName }
 
 export interface PlanFolderPalette {
   back: string

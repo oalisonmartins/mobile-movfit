@@ -12,6 +12,7 @@ import { formatNumber } from "@/utils/numbers/format-number"
 
 const toSheets = (meals: DietMeal[]): PlanFolderSheet[] =>
   meals.map(meal => ({
+    id: meal.id,
     kind: "icon",
     name: pickMealIcon(meal.scheduledTimeInSeconds),
   }))
