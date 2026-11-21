@@ -9,6 +9,7 @@ const NOTIFICATIONS_COPY = {
   emptyTitle: "Nenhum aviso por aqui",
   emptyDescription: "Lembretes de água, pesagem e treino aparecem nesta tela.",
   trayError: "Não foi possível remover a notificação da bandeja",
+  updateError: "Não foi possível atualizar suas notificações",
   unread: "não lida",
   titles: {
     weight: "Hora de se pesar",

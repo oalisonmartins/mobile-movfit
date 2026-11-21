@@ -1,7 +1,6 @@
 import { secondsToMinutes } from "date-fns"
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useState } from "react"
-import { toast } from "sonner-native"
 import { getWeekDayLetters } from "@/components/common/WeekDayPicker"
 import { WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
@@ -21,6 +20,7 @@ import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-prefer
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useGuideAutoOpen } from "@/hooks/use-guide-auto-open"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { toast } from "@/lib/toast"
 import {
   toDraftSnapshot,
   useWorkoutPlanDraftStore,

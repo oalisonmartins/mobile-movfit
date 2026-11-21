@@ -7,13 +7,14 @@ const BLOCK_SIZE = 32
 const ICON_SIZE = 17
 const ICON_STROKE_WIDTH = 2.4
 
-export type ToastKind = "success" | "error" | "info" | "warning"
+export type ToastKind = "success" | "error" | "info" | "warning" | "removed"
 
 const ICON_BY_KIND: Record<ToastKind, IconName> = {
   success: "check",
   error: "alert",
   info: "info",
   warning: "alert",
+  removed: "trash",
 }
 
 type Props = {

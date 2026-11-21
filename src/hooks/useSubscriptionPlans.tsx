@@ -1,8 +1,8 @@
 import { router } from "expo-router"
 import { useState } from "react"
-import { toast } from "sonner-native"
 import { SUBSCRIPTION_COPY } from "@/copies/screens/subscription"
 import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
+import { toast } from "@/lib/toast"
 import type { Billing } from "@/types/subscription"
 import { formatCurrency } from "@/utils/numbers/format-currency"
 
@@ -48,7 +48,7 @@ const useSubscriptionPlans = () => {
         isRecommended: plan.id === RECOMMENDED_PLAN_ID,
         isCurrent: plan.id === currentPlanId,
         // TODO: não há assinatura/checkout no backend
-        onSubscribe: () => toast(SUBSCRIPTION_COPY.soon),
+        onSubscribe: () => toast.info(SUBSCRIPTION_COPY.soon),
       })),
   }
 }

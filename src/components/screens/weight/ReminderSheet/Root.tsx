@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useState } from "react"
-import { toast } from "sonner-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
+import { toast } from "@/lib/toast"
 import {
   getWeightReminderStart,
   useWeightReminder,

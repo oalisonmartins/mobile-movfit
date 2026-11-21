@@ -2,8 +2,9 @@ import notifee, { Event, EventType } from "@notifee/react-native"
 import { router } from "expo-router"
 import { useEffect } from "react"
 import { AppState } from "react-native"
-import { toast } from "sonner-native"
 import { NOTIFICATION_ROUTES } from "@/constants/notifications"
+import { NOTIFICATIONS_COPY } from "@/copies/screens/notifications"
+import { toast } from "@/lib/toast"
 import { handleNotificationEvent } from "@/utils/notifications/handle-notification-event"
 import {
   handleRestTimerEvent,
@@ -40,7 +41,7 @@ const openInitialNotification = async () => {
 }
 
 const showNotificationsError = () => {
-  toast.error("Não foi possível atualizar suas notificações")
+  toast.error(NOTIFICATIONS_COPY.updateError)
 }
 
 export const useNotificationEvents = () => {

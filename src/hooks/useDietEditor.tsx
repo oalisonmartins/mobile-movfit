@@ -1,6 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useRef, useState } from "react"
-import { toast } from "sonner-native"
 import type { FoodSelection } from "@/components/common/FoodSheet"
 import type { PlannedStatus } from "@/components/screens/diet-editor/PlannedVersusGoal"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
@@ -13,6 +12,7 @@ import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { toast } from "@/lib/toast"
 import { useCustomMealTypes } from "@/stores/custom-meal-types"
 import type {
   MealDraft,
@@ -218,23 +218,21 @@ const useDietEditor = (mode: DietEditorMode) => {
         currentFood => currentFood.foodId !== food.foodId,
       ),
     })
-    toast(DIET_EDITOR_COPY.describeRemovedFood(food.name), {
-      action: {
-        label: DIET_EDITOR_COPY.undo,
-        onClick: () =>
-          updateMeals(currentMeals =>
-            currentMeals.map(currentMeal => {
-              if (currentMeal.key !== meal.key) return currentMeal
-              if (currentMeal.foods.some(item => item.foodId === food.foodId))
-                return currentMeal
+    toast.removed(DIET_EDITOR_COPY.describeRemovedFood(food.name), {
+      label: DIET_EDITOR_COPY.undo,
+      onClick: () =>
+        updateMeals(currentMeals =>
+          currentMeals.map(currentMeal => {
+            if (currentMeal.key !== meal.key) return currentMeal
+            if (currentMeal.foods.some(item => item.foodId === food.foodId))
+              return currentMeal
 
-              const foods = [...currentMeal.foods]
-              foods.splice(foodIndex, 0, food)
+            const foods = [...currentMeal.foods]
+            foods.splice(foodIndex, 0, food)
 
-              return { ...currentMeal, foods }
-            }),
-          ),
-      },
+            return { ...currentMeal, foods }
+          }),
+        ),
     })
   }
 

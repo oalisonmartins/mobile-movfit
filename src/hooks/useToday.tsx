@@ -1,7 +1,6 @@
 import { isToday as isDateToday, isTomorrow } from "date-fns"
 import { router } from "expo-router"
 import { useEffect, useState } from "react"
-import { toast } from "sonner-native"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { TODAY_COPY } from "@/copies/screens/today"
@@ -20,6 +19,7 @@ import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWeekSummaryData } from "@/hooks/useWeeklySummary"
+import { toast } from "@/lib/toast"
 import {
   type FirstDayItem,
   useFirstDayChecklistStore,

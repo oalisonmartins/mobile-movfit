@@ -1,6 +1,5 @@
 import { router } from "expo-router"
 import { useState } from "react"
-import { toast } from "sonner-native"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
 import { HYDRATION_COPY } from "@/copies/screens/hydration"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
@@ -9,6 +8,7 @@ import { useUndoHydrationEntryDeletion } from "@/hooks/mutations/hydration/use-u
 import { useHydrationLogs } from "@/hooks/queries/hydration/use-hydration-logs"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { toast } from "@/lib/toast"
 import { usePreferences } from "@/stores/preferences"
 import type { HydrationEntry } from "@/types/hydration-entry"
 import { formatTime } from "@/utils/dates/format-time"
@@ -62,15 +62,13 @@ const useHydration = () => {
       { hydrationEntry },
       {
         onSuccess: () =>
-          toast(
+          toast.removed(
             HYDRATION_COPY.describeRemoved(
               formatVolume(hydrationEntry.amountConsumed, unitSystem),
             ),
             {
-              action: {
-                label: HYDRATION_COPY.undo,
-                onClick: () => undoEntryDeletion({ hydrationEntry }),
-              },
+              label: HYDRATION_COPY.undo,
+              onClick: () => undoEntryDeletion({ hydrationEntry }),
             },
           ),
         onError: error => toast.error(error.message),

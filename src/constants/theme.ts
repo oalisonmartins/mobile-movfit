@@ -436,6 +436,7 @@ const toast = (p: Palette) => ({
   error: { iconBackground: p.dangerSoft, icon: p.danger },
   info: { iconBackground: p.infoSoft, icon: p.infoInk },
   warning: { iconBackground: p.warningSoft, icon: p.warning },
+  removed: { iconBackground: p.line, icon: p.ink2 },
   action: { background: p.brandSoft, text: p.brandText },
 })
 

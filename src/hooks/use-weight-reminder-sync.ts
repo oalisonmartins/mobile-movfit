@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query"
 import { useEffect } from "react"
-import { toast } from "sonner-native"
+import { PROGRESS_COPY } from "@/copies/screens/progress"
 import { meOptions } from "@/hooks/queries/user/use-me"
+import { toast } from "@/lib/toast"
 import { weightReminderService } from "@/services/weight-reminder-service"
 import {
   useWeightReminder,
@@ -23,7 +24,7 @@ export const useWeightReminderSync = () => {
       try {
         await weightReminderService.sync({ settings, timezone })
       } catch {
-        toast.error("Não foi possível agendar o lembrete de pesagem")
+        toast.error(PROGRESS_COPY.reminderSheet.scheduleError)
       }
     }
 

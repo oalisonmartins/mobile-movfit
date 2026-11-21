@@ -1,7 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { useMemo } from "react"
 import { useForm, useWatch } from "react-hook-form"
-import { toast } from "sonner-native"
 import { IS_WORKOUT_PREFERENCE_UPDATE_ENABLED } from "@/constants/features"
 import { ONBOARDING_QUESTION_STEPS } from "@/constants/onboarding"
 import {
@@ -16,6 +15,7 @@ import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import { toast } from "@/lib/toast"
 import {
   dietPreferenceSchema,
   type OnboardingSchemaDraft,

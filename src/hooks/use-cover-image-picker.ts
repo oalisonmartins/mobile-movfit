@@ -1,6 +1,5 @@
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator"
 import * as ImagePicker from "expo-image-picker"
-import { toast } from "sonner-native"
 import {
   COVER_IMAGE_ASPECT,
   COVER_IMAGE_COMPRESSION,
@@ -9,6 +8,7 @@ import {
 } from "@/constants/image-upload"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
 import { useUploadImage } from "@/hooks/mutations/upload/use-upload-image"
+import { toast } from "@/lib/toast"
 
 const prepareCover = async (uri: string) => {
   const context = ImageManipulator.manipulate(uri)

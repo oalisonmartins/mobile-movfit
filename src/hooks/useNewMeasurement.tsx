@@ -1,6 +1,5 @@
 import { router } from "expo-router"
 import { useState } from "react"
-import { toast } from "sonner-native"
 import {
   BODY_MEASUREMENT_SITE_TIPS,
   DEFAULT_MEASUREMENT_FLOW_SITES,
@@ -12,6 +11,7 @@ import { useCreateMeasurement } from "@/hooks/mutations/body-measurement/use-cre
 import { useLatestBodyMeasurementLog } from "@/hooks/queries/body-measurement/use-latest-body-measurement-log"
 import { useSuggestedMuscles } from "@/hooks/queries/body-measurement/use-suggested-muscles"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { toast } from "@/lib/toast"
 import { measurementText } from "@/schemas/profile"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"

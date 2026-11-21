@@ -1,7 +1,7 @@
 import { usePermissions } from "expo-media-library"
 import { type ComponentRef, type RefObject, useState } from "react"
 import type { View } from "react-native"
-import { toast } from "sonner-native"
+import { toast } from "@/lib/toast"
 import { shareService } from "@/services/share-service"
 
 type ShareAction = "save" | "copy" | "share"

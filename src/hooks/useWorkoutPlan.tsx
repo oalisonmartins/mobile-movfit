@@ -1,6 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { useState } from "react"
-import { toast } from "sonner-native"
 import {
   GOAL_LABELS,
   MUSCLE_LABELS,
@@ -14,6 +13,7 @@ import { useActivateWorkoutPlan } from "@/hooks/mutations/workout/use-activate-w
 import { useWorkoutPlan as useWorkoutPlanQuery } from "@/hooks/queries/workout/use-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
+import { toast } from "@/lib/toast"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
 import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"

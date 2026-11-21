@@ -2,7 +2,6 @@ import * as Haptics from "expo-haptics"
 import { type Href, router } from "expo-router"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
-import { toast } from "sonner-native"
 import type { DietTab } from "@/components/screens/diet/DietTabs"
 import type { MealTimelineTone } from "@/components/screens/diet/MealTimeline/Meal"
 import { IS_BARCODE_LOOKUP_ENABLED } from "@/constants/features"
@@ -21,6 +20,7 @@ import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-pr
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { toast } from "@/lib/toast"
 import {
   getEntryOrderKey,
   useMealEntryOrderStore,

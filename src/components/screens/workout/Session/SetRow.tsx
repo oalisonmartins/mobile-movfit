@@ -7,7 +7,6 @@ import {
 } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { toast } from "sonner-native"
 import { SortableList } from "@/components/common/SortableList"
 import { Text } from "@/components/common/Text"
 import {
@@ -21,6 +20,7 @@ import {
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import type { UnitSystem } from "@/enums/profile"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { toast } from "@/lib/toast"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WorkoutSessionSet } from "@/types/workout-session"
 import { fromKilograms } from "@/utils/units/from-kilograms"

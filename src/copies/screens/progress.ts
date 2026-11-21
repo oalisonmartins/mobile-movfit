@@ -28,6 +28,7 @@ const PROGRESS_COPY = {
     save: "Salvar lembrete",
     saved: "Lembrete de pesagem salvo",
     disabled: "Lembrete desativado",
+    scheduleError: "Não foi possível agendar o lembrete de pesagem",
     permissionDenied:
       "Permita as notificações do Movfit para receber o lembrete",
   },
