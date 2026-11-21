@@ -60,6 +60,15 @@ const DIET_COPY = {
     title: "Suas receitas aparecem aqui",
     description: "Guarde receitas e registre uma porção com um toque.",
   },
+  menu: {
+    label: "Opções da dieta",
+    edit: "Editar dieta",
+    history: "Minhas dietas",
+    preferences: "Metas e preferências",
+    deactivate: "Desativar dieta",
+    describe: (calories: string, mealsCount: number, since: string) =>
+      `${calories} kcal · ${mealsCount} ${mealsCount === 1 ? "refeição" : "refeições"} · desde ${since}`,
+  },
   deactivate: {
     title: "Desativar a dieta atual?",
     description:

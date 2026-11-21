@@ -11,9 +11,9 @@ import { FoodSheet } from "@/components/common/FoodSheet"
 import { Screen } from "@/components/common/Layout"
 import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
 import { DayPicker } from "@/components/screens/diet/DayPicker"
-import { DietActionsSheet } from "@/components/screens/diet/DietActionsSheet"
 import { DietEmptyState } from "@/components/screens/diet/DietEmptyState"
 import { DietHeader } from "@/components/screens/diet/DietHeader"
+import { DietMenuSheet } from "@/components/screens/diet/DietMenuSheet"
 import { DietTabs } from "@/components/screens/diet/DietTabs"
 import { LogFoodActions } from "@/components/screens/diet/LogFoodActions"
 import { MacroRow } from "@/components/screens/diet/MacroRow"
@@ -40,7 +40,7 @@ export const DietScreen = ({
   timeline,
   emptyState,
   foodSheet,
-  actionsSheet,
+  menuSheet,
   deactivateSheet,
 }: Props) => {
   const renderToday = () => {
@@ -101,7 +101,7 @@ export const DietScreen = ({
       {hasDiet ? (
         <>
           <FoodSheet {...foodSheet} />
-          <DietActionsSheet {...actionsSheet} />
+          <DietMenuSheet {...menuSheet} />
           <ConfirmSheet
             {...deactivateSheet}
             title={DIET_COPY.deactivate.title}

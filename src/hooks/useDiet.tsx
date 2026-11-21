@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics"
-import { router } from "expo-router"
+import { type Href, router } from "expo-router"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
 import { toast } from "sonner-native"
@@ -110,7 +110,7 @@ const useDiet = () => {
   const [selectedTab, setSelectedTab] = useState<DietTab>("today")
   const [foodSheet, setFoodSheet] = useState<FoodSheetState>({ isOpen: false })
   const [loggingMealId, setLoggingMealId] = useState<string | null>(null)
-  const [isActionsOpen, setIsActionsOpen] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isDeactivateOpen, setIsDeactivateOpen] = useState(false)
   const [isDeactivateRequested, setIsDeactivateRequested] = useState(false)
   const isToday = selectedDate === today
@@ -223,6 +223,13 @@ const useDiet = () => {
     )
   }
 
+  const closeMenu = () => setIsMenuOpen(false)
+
+  const navigateFromMenu = (href: Href) => {
+    closeMenu()
+    router.navigate(href)
+  }
+
   const confirmDeactivate = () =>
     deactivate.mutate(undefined, {
       onSuccess: () => {
@@ -249,7 +256,7 @@ const useDiet = () => {
       progress: dailyProgress.progress,
       onAvatarPress: () => router.push("/profile"),
       onEdit: activeDiet ? () => router.navigate("/diet/edit") : undefined,
-      onMore: activeDiet ? () => setIsActionsOpen(true) : undefined,
+      onMore: activeDiet ? () => setIsMenuOpen(true) : undefined,
     },
     budget: {
       dietLabel: DIET_COPY.describeDietLabel(dietName),
@@ -363,13 +370,23 @@ const useDiet = () => {
         : DIET_COPY.describeLoggingOn(describeDate(selectedDate, false)),
       onConfirm: addFood,
     },
-    actionsSheet: {
-      visible: isActionsOpen,
-      dietName,
-      onClose: () => setIsActionsOpen(false),
+    menuSheet: {
+      visible: isMenuOpen,
+      title: dietName,
+      description: activeDiet
+        ? DIET_COPY.menu.describe(
+            formatNumber(activeDiet.totalCalories),
+            meals.length,
+            formatInTimezone(activeDiet.createdAt, "d MMM"),
+          )
+        : "",
+      onClose: closeMenu,
+      onEdit: () => navigateFromMenu("/diet/edit"),
+      onOpenHistory: () => navigateFromMenu("/diet/history"),
+      onOpenPreferences: () => navigateFromMenu("/profile/preferences"),
       onDeactivate: () => {
         setIsDeactivateRequested(true)
-        setIsActionsOpen(false)
+        closeMenu()
       },
       onDismiss: () => {
         if (!isDeactivateRequested) return
