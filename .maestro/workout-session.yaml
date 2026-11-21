@@ -18,7 +18,7 @@ tags:
       notVisible: "Ver exercícios"
     commands:
       - tapOn: "Segunda-feira.*"
-      - tapOn: "Iniciar este treino"
+      - tapOn: "Iniciar este treino|Começar treino"
 - extendedWaitUntil:
     visible: "Ver exercícios"
     timeout: 20000
@@ -54,7 +54,30 @@ tags:
 - assertVisible: "Treino concluído"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-summary
 - tapOn: "Fechar resumo"
-- tapOn: ".*séries válidas. Ver detalhes"
+- assertVisible: ".*de .* treinos"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-workout-tab
+- tapOn: "Mais opções do plano"
+- tapOn: "Ver o plano da semana"
+- extendedWaitUntil:
+    visible: "Esta semana"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-plan
+- back
+- tapOn: "Mais opções do plano"
+- tapOn: "Histórico de treinos"
+- extendedWaitUntil:
+    visible: ".* · .* treinos?"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-history
+- tapOn: ".*Ver resumo"
 - assertVisible: "Detalhes do treino"
 - takeScreenshot: ${SHOTS}/${SUFFIX}-history-detail
+- back
+- back
+- tapOn: "Mais opções do plano"
+- tapOn: "Meus planos"
+- extendedWaitUntil:
+    visible: "Em uso"
+    timeout: 10000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-plans
 - back
