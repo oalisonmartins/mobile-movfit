@@ -24,8 +24,7 @@ const TabsLayout = () => {
       <Tabs.Screen name="diet" options={{ title: "Dieta" }} />
       <Tabs.Screen name="workout" options={{ title: "Treino" }} />
       <Tabs.Screen name="more" options={{ title: "Mais" }} />
-      <Tabs.Screen name="weight" />
-      <Tabs.Screen name="body-measurements" />
+      <Tabs.Screen name="progress" options={{ title: "Progresso" }} />
       <Tabs.Screen name="preferences" />
       <Tabs.Screen name="subscription" />
       <Tabs.Screen name="settings" />

@@ -1,6 +1,6 @@
 import { subDays } from "date-fns"
 import { Scale } from "lucide-react-native"
-import { useState } from "react"
+import { type ReactNode, useState } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
@@ -42,7 +42,11 @@ const PERIODS = [
 
 type Period = (typeof PERIODS)[number]["value"]
 
-export const WeightScreen = () => {
+type Props = {
+  headerAccessory?: ReactNode
+}
+
+export const WeightScreen = ({ headerAccessory }: Props) => {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
@@ -250,7 +254,7 @@ export const WeightScreen = () => {
       onRefresh={() => evolution.refetch()}
       refreshing={evolution.isRefetching}
     >
-      <PageHeader title="Peso" />
+      <PageHeader title="Progresso" actions={headerAccessory} />
       {body()}
       <WeightReminderSheet.Root
         isVisible={reminderOpen}
@@ -263,5 +267,3 @@ export const WeightScreen = () => {
     </Screen>
   )
 }
-
-export default WeightScreen

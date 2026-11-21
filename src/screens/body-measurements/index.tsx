@@ -1,6 +1,6 @@
 import { addDays, subDays } from "date-fns"
 import { Ruler } from "lucide-react-native"
-import { useEffect, useMemo, useState } from "react"
+import { type ReactNode, useEffect, useMemo, useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
 import { AppTopbar } from "@/components/common/AppTopbar"
 import {
@@ -50,7 +50,11 @@ const PERIODS = [
 ] as const
 type Period = (typeof PERIODS)[number]["value"]
 
-export const BodyMeasurementScreen = () => {
+type Props = {
+  headerAccessory?: ReactNode
+}
+
+export const BodyMeasurementScreen = ({ headerAccessory }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -103,7 +107,7 @@ export const BodyMeasurementScreen = () => {
     evolution.refetch()
   }
 
-  const header = <PageHeader title="Medidas" />
+  const header = <PageHeader title="Progresso" actions={headerAccessory} />
 
   if (latest.isPending || suggested.isPending) {
     return (
@@ -334,5 +338,3 @@ export const BodyMeasurementScreen = () => {
     </Screen>
   )
 }
-
-export default BodyMeasurementScreen

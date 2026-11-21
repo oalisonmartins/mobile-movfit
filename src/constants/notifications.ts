@@ -11,7 +11,7 @@ export const WEIGHT_REMINDER_ID_PREFIX = "weight-reminder-"
 export const NOTIFICATION_TYPES = ["weight", "water", "workout"] as const
 
 export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
-  weight: "/weight",
+  weight: "/progress",
   water: "/hydration",
   workout: "/workout",
 }

@@ -2,8 +2,7 @@ import {
   Dumbbell,
   Home,
   type LucideIcon,
-  RulerDimensionLine,
-  Scale,
+  TrendingUp,
   Utensils,
 } from "lucide-react-native"
 
@@ -17,8 +16,7 @@ export const DOCK_SLOTS: DockSlot[] = [
   { name: "index", label: "Início", icon: Home },
   { name: "diet", label: "Dieta", icon: Utensils },
   { name: "workout", label: "Treino", icon: Dumbbell },
-  { name: "weight", label: "Peso", icon: Scale },
-  { name: "body-measurements", label: "Medidas", icon: RulerDimensionLine },
+  { name: "progress", label: "Progresso", icon: TrendingUp },
 ]
 
 export const MORE_ROUTES = ["preferences", "subscription", "settings"]

@@ -23,7 +23,7 @@ export const WeightStatCard = () => {
     UNIT_LABELS[weightEvolution?.unitSystem ?? DEFAULT_UNIT_SYSTEM].weight
 
   return (
-    <StatCard.Root onPress={() => router.navigate("/weight")}>
+    <StatCard.Root onPress={() => router.navigate("/progress")}>
       <StatCard.Header label="Peso · 30 dias" />
 
       <StatCard.Value
