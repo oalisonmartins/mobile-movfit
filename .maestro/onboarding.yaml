@@ -1,0 +1,61 @@
+appId: com.omartinsalison.movfit
+name: Primeiros passos do cadastro até o Hoje
+tags:
+  - onboarding
+---
+- launchApp:
+    clearState: true
+- tapOn: "Criar minha conta"
+- tapOn: "Como podemos te chamar"
+- inputText: "Maestro"
+- tapOn: "voce@email.com"
+- inputRandomEmail
+- tapOn: "Crie uma senha"
+- inputText: "Movfit2026!"
+- hideKeyboard
+- tapOn: "Criar conta"
+
+- extendedWaitUntil:
+    visible: "Qual é o seu objetivo?"
+    timeout: 15000
+- tapOn: "Ganhar massa.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-onboarding-goal
+- tapOn: "Continuar"
+
+- assertVisible: "Seu corpo"
+- tapOn: "DD/MM/AAAA"
+- inputText: "12031997"
+- tapOn: "178"
+- inputText: "178"
+- tapOn: "78,4"
+- inputText: "78,4"
+- hideKeyboard
+- tapOn: "Continuar"
+
+- assertVisible: "Quanto você se movimenta?"
+- tapOn: "Moderadamente ativo.*"
+- tapOn: "Continuar"
+
+- assertVisible: "Sua alimentação"
+- tapOn: "Sem lactose"
+- tapOn: "Continuar"
+
+- assertVisible: "Seu treino"
+- tapOn: "Terça-feira, descanso"
+- tapOn: "Quinta-feira, descanso"
+- assertVisible: "5 treinos, de A a E.*"
+- takeScreenshot: ${SHOTS}/${SUFFIX}-onboarding-training
+- tapOn: "Continuar"
+
+- assertVisible: "Algum músculo em foco?"
+- tapOn: "Peito"
+- tapOn: "Criar meu plano"
+
+- extendedWaitUntil:
+    visible: "Seu plano está pronto"
+    timeout: 20000
+- takeScreenshot: ${SHOTS}/${SUFFIX}-onboarding-summary
+- tapOn: "Começar a usar o Movfit"
+- extendedWaitUntil:
+    visible: "Abrir perfil.*"
+    timeout: 15000
