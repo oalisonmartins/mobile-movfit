@@ -1,8 +1,6 @@
-import { useState } from "react"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Icon } from "@/components/common/Icon"
-import { NotificationsSheet } from "@/components/common/NotificationsSheet"
 import { Text } from "@/components/common/Text"
 import { Topbar } from "@/components/common/Topbar"
 import { fonts, radii, sizes, spacing } from "@/constants/theme"
@@ -21,6 +19,7 @@ type Props = {
   greeting: string
   unreadNotificationsCount: number
   onAvatarPress: () => void
+  onNotificationsPress: () => void
 }
 
 export const TodayHeader = ({
@@ -30,11 +29,11 @@ export const TodayHeader = ({
   greeting,
   unreadNotificationsCount,
   onAvatarPress,
+  onNotificationsPress,
 }: Props) => {
   const {
     theme: { colors, motion },
   } = useUnistyles()
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
   const todayColors = colors.today
 
   return (
@@ -58,7 +57,7 @@ export const TodayHeader = ({
         </Text>
       </View>
       <Pressable
-        onPress={() => setIsNotificationsOpen(true)}
+        onPress={onNotificationsPress}
         accessibilityRole="button"
         accessibilityLabel={TODAY_COPY.notificationsLabel(
           unreadNotificationsCount,
@@ -81,11 +80,6 @@ export const TodayHeader = ({
           />
         ) : null}
       </Pressable>
-
-      <NotificationsSheet
-        visible={isNotificationsOpen}
-        onClose={() => setIsNotificationsOpen(false)}
-      />
     </View>
   )
 }

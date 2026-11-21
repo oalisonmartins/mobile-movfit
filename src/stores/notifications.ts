@@ -28,6 +28,7 @@ interface NotificationsState {
   receive: (input: ReceiveNotificationInput) => void
   markAsRead: (id: string) => void
   markSourceAsRead: (sourceId: string) => void
+  removeOlderThan: (limit: Date) => void
 }
 
 export const useNotificationsStore = create<NotificationsState>()(
@@ -67,6 +68,10 @@ export const useNotificationsStore = create<NotificationsState>()(
           items: state.items.map(item =>
             item.id === id ? { ...item, read: true } : item,
           ),
+        })),
+      removeOlderThan: limit =>
+        set(state => ({
+          items: state.items.filter(item => new Date(item.receivedAt) >= limit),
         })),
       markSourceAsRead: sourceId =>
         set(state => ({

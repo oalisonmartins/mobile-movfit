@@ -1,9 +1,7 @@
 import { router } from "expo-router"
 import { Bell, Moon, Sun } from "lucide-react-native"
-import { useState } from "react"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { NotificationsSheet } from "@/components/common/NotificationsSheet"
 import { Topbar } from "@/components/common/Topbar"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
@@ -24,8 +22,6 @@ export const AppTopbar = ({ showGreeting = false }: Props) => {
   const { data: me } = useMe()
   const dailyProgress = useDailyProgress()
 
-  const [open, setOpen] = useState(false)
-
   const unreadNotificationsCount = useNotificationsStore(
     state => state.items.filter(item => !item.read).length,
   )
@@ -37,37 +33,33 @@ export const AppTopbar = ({ showGreeting = false }: Props) => {
     : undefined
 
   return (
-    <>
-      <Topbar.Root>
-        <Topbar.Avatar
-          initials={getInitials(name) || "·"}
-          progress={dailyProgress.progress}
-          onPress={() => router.push("/profile")}
+    <Topbar.Root>
+      <Topbar.Avatar
+        initials={getInitials(name) || "·"}
+        progress={dailyProgress.progress}
+        onPress={() => router.push("/profile")}
+      />
+      {showGreeting ? (
+        <Topbar.Greeting name={name} summary={summary} />
+      ) : (
+        <View style={styles.spacer} />
+      )}
+      <Topbar.Actions>
+        <Topbar.Action
+          icon={scheme === "dark" ? Sun : Moon}
+          onPress={() => setMode(scheme === "dark" ? "light" : "dark")}
+          accessibilityLabel={
+            scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+          }
         />
-        {showGreeting ? (
-          <Topbar.Greeting name={name} summary={summary} />
-        ) : (
-          <View style={styles.spacer} />
-        )}
-        <Topbar.Actions>
-          <Topbar.Action
-            icon={scheme === "dark" ? Sun : Moon}
-            onPress={() => setMode(scheme === "dark" ? "light" : "dark")}
-            accessibilityLabel={
-              scheme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
-            }
-          />
-          <Topbar.Action
-            icon={Bell}
-            onPress={() => setOpen(true)}
-            accessibilityLabel={`Notificações, ${unreadNotificationsCount} não lidas`}
-            badge={unreadNotificationsCount}
-          />
-        </Topbar.Actions>
-      </Topbar.Root>
-
-      <NotificationsSheet visible={open} onClose={() => setOpen(false)} />
-    </>
+        <Topbar.Action
+          icon={Bell}
+          onPress={() => router.push("/notifications")}
+          accessibilityLabel={`Notificações, ${unreadNotificationsCount} não lidas`}
+          badge={unreadNotificationsCount}
+        />
+      </Topbar.Actions>
+    </Topbar.Root>
   )
 }
 

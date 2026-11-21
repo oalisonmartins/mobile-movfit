@@ -436,6 +436,7 @@ const useToday = () => {
         : `${getGreetingByHour(now)}, ${getFirstName(me.name ?? "")}`,
       unreadNotificationsCount,
       onAvatarPress: () => router.push("/profile"),
+      onNotificationsPress: () => router.push("/notifications"),
     },
     goals,
     nextAction: describeNextAction(),

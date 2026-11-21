@@ -18,6 +18,8 @@ export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
 
 export const MAX_STORED_NOTIFICATIONS = 30
 
+export const MAX_NOTIFICATION_AGE_IN_DAYS = 30
+
 export const REST_TIMER_CHANNEL = {
   id: "rest-timer",
   name: "Fim do descanso",

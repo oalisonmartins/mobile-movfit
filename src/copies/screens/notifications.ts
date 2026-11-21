@@ -1,0 +1,20 @@
+import type { AppNotification } from "@/types/notification"
+
+const NOTIFICATIONS_COPY = {
+  title: "Notificações",
+  settings: "Ajustar lembretes",
+  today: "Hoje",
+  yesterday: "Ontem",
+  footer: "Avisos mais antigos que 30 dias são apagados.",
+  emptyTitle: "Nenhum aviso por aqui",
+  emptyDescription: "Lembretes de água, pesagem e treino aparecem nesta tela.",
+  trayError: "Não foi possível remover a notificação da bandeja",
+  unread: "não lida",
+  titles: {
+    weight: "Hora de se pesar",
+    water: "Hora de beber água",
+    workout: "Treino",
+  } satisfies Record<AppNotification["type"], string>,
+} as const
+
+export { NOTIFICATIONS_COPY }

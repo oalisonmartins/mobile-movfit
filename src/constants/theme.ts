@@ -444,6 +444,8 @@ const notification = (p: Palette) => ({
   text: p.muted2,
   time: p.muted2,
   unreadDot: p.brandBar,
+  cardBackground: p.card,
+  unreadCardBackground: withAlpha(p.brandSoft, 0.45),
   types: {
     weight: { background: p.pinkSoft, icon: p.pink },
     water: { background: p.infoSoft, icon: p.info },
