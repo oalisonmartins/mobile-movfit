@@ -741,6 +741,10 @@ const workout = (p: Palette) => ({
       title: p.featuredTitle,
       ghostBorder: p.featuredLine,
       ghostBackground: p.featuredGhost,
+      track: withAlpha(p.onBrand, 0.16),
+      fill: p.onBrand,
+      primaryBackground: p.onBrand,
+      primaryText: p.featured,
     },
     progress: { track: p.track, fill: p.brandBar },
     imagePlaceholder: {

@@ -7,10 +7,11 @@ import { clampProgress } from "@/utils/numbers/clamp-progress"
 type Props = {
   value: number
   color?: string
+  trackColor?: string
   height?: number
 }
 
-export const ProgressTrack = ({ value, color, height }: Props) => {
+export const ProgressTrack = ({ value, color, trackColor, height }: Props) => {
   const {
     theme: { colors, motion, sizes },
   } = useUnistyles()
@@ -35,7 +36,7 @@ export const ProgressTrack = ({ value, color, height }: Props) => {
       style={{
         height: h,
         borderRadius: h / 2,
-        backgroundColor: colors.progress.track,
+        backgroundColor: trackColor ?? colors.progress.track,
         overflow: "hidden",
       }}
     >

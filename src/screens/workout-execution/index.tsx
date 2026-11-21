@@ -76,7 +76,7 @@ export const WorkoutExecutionScreen = ({
         <WorkoutSession.TodayTargetCard />
         <WorkoutSession.SetGrid />
       </WorkoutSession.Content>
-      <WorkoutSession.Footer onFinish={onFinish} />
+      <WorkoutSession.ExerciseFooter onFinish={onFinish} />
       <WorkoutSession.SetTypeSheet />
       <WorkoutSession.SetDetailsSheet />
       <WorkoutSession.ExerciseList onFinish={onFinish} />

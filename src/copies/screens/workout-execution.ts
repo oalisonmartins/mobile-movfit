@@ -39,6 +39,27 @@ const WORKOUT_EXECUTION_COPY = {
       `Adicionar RIR ou nota na série ${label}`,
     missingReps: "Informe as repetições da série",
   },
+  rest: {
+    title: "Descanso",
+    describeNext: (label: string) => `Descanso · próxima: série ${label}`,
+    describeRemaining: (seconds: number) =>
+      `Descanso, faltam ${seconds} segundos`,
+    describeExtend: (seconds: number) => `+${seconds} s`,
+    describeExtendLabel: (seconds: number) => `Adicionar ${seconds} segundos`,
+    skip: "Pular",
+    skipLabel: "Pular descanso",
+    done: "Descanso concluído",
+    describeNextSet: (label: string, exercise: string, last: string | null) =>
+      `Próxima: série ${label} · ${exercise}${last ? ` · última vez ${last}` : ""}`,
+    allDone: "Todas as séries foram concluídas",
+    close: "Fechar aviso de descanso",
+    goToNext: "Ir para a próxima série",
+  },
+  footer: {
+    previous: "Exercício anterior",
+    next: "Próximo exercício",
+    finish: "Concluir treino",
+  },
   target: {
     title: "Meta de hoje",
     describeLabel: (headline: string, difference: string | null) =>

@@ -1,18 +1,30 @@
 import { Timer } from "lucide-react-native"
-import { Pressable, StyleSheet, View } from "react-native"
+import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { ProgressTrack } from "@/components/common/Progress"
 import { Text } from "@/components/common/Text"
+import { fonts, sizes, spacing } from "@/constants/theme"
+import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useRestCountdown } from "@/hooks/use-rest-countdown"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
+import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
+import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
+import { useWorkoutSession } from "./context"
+import { RestPill } from "./RestPill"
+
+const { rest: COPY } = WORKOUT_EXECUTION_COPY
 
 const EXTRA_REST_IN_SECONDS = 15
+const TIMER_FONT_SIZE = 20
+const PANEL_RADIUS = 18
+const TRACK_HEIGHT = 4
 
 export const RestBar = () => {
   const {
-    theme: { colors, radii, sizes, spacing, motion },
+    theme: { colors },
   } = useUnistyles()
+  const { session, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const countdown = useRestCountdown()
   const extendRest = useWorkoutSessionStore(state => state.extendRest)
   const finishRest = useWorkoutSessionStore(state => state.finishRest)
@@ -20,97 +32,77 @@ export const RestBar = () => {
   if (!countdown) return null
 
   const restPanel = colors.workout.run.restPanel
-  const buttonStyle = {
-    height: sizes.button.sm,
-    paddingHorizontal: spacing[3],
-    borderRadius: radii.control,
-    borderWidth: 1,
-    borderColor: restPanel.ghostBorder,
-    backgroundColor: restPanel.ghostBackground,
-  }
+  const nextPendingSet = findNextPendingSet(session, exerciseIndex)
+  const nextLabel = nextPendingSet
+    ? getSetLabels(nextPendingSet.exercise.sets, setTypeOptions)[
+        nextPendingSet.setIndex
+      ]
+    : undefined
 
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          gap: spacing[2],
-          padding: spacing[3],
-          borderRadius: radii.card,
-          backgroundColor: restPanel.background,
-        },
-      ]}
-    >
-      <View style={[styles.row, { gap: spacing[2] }]}>
-        <Timer size={sizes.icon.md} color={restPanel.text} />
+    <View style={[styles.panel, { backgroundColor: restPanel.background }]}>
+      <View style={styles.row}>
+        <Timer size={sizes.icon.lg} color={restPanel.text} />
         <View style={styles.texts}>
-          <Text variant="micro" color={restPanel.text}>
-            Descanso
+          <Text variant="micro" color={restPanel.text} style={styles.caption}>
+            {nextLabel ? COPY.describeNext(nextLabel) : COPY.title}
           </Text>
           <Text
-            variant="sectionTitle"
             color={restPanel.title}
             accessibilityLiveRegion="polite"
-            accessibilityLabel={`Descanso, faltam ${countdown.remainingSeconds} segundos`}
+            accessibilityLabel={COPY.describeRemaining(
+              countdown.remainingSeconds,
+            )}
             style={styles.timer}
           >
             {formatTimerFromSeconds(countdown.remainingSeconds)}
           </Text>
         </View>
-        <Pressable
+        <RestPill
+          label={COPY.describeExtend(EXTRA_REST_IN_SECONDS)}
+          accessibilityLabel={COPY.describeExtendLabel(EXTRA_REST_IN_SECONDS)}
           onPress={() => extendRest(EXTRA_REST_IN_SECONDS)}
-          accessibilityRole="button"
-          accessibilityLabel={`Adicionar ${EXTRA_REST_IN_SECONDS} segundos`}
-          style={({ pressed }) => [
-            styles.button,
-            buttonStyle,
-            { opacity: pressed ? motion.pressedOpacity : 1 },
-          ]}
-        >
-          <Text variant="label" color={restPanel.title}>
-            +{EXTRA_REST_IN_SECONDS}s
-          </Text>
-        </Pressable>
-        <Pressable
+        />
+        <RestPill
+          label={COPY.skip}
+          accessibilityLabel={COPY.skipLabel}
           onPress={finishRest}
-          accessibilityRole="button"
-          accessibilityLabel="Pular descanso"
-          style={({ pressed }) => [
-            styles.button,
-            buttonStyle,
-            { opacity: pressed ? motion.pressedOpacity : 1 },
-          ]}
-        >
-          <Text variant="label" color={restPanel.title}>
-            Pular
-          </Text>
-        </Pressable>
+        />
       </View>
       <ProgressTrack
         value={countdown.progress}
-        color={colors.progress.restTimer.fill}
-        height={sizes.progress.heightSm}
+        color={restPanel.fill}
+        trackColor={restPanel.track}
+        height={TRACK_HEIGHT}
       />
     </View>
   )
 }
 
 const styles = StyleSheet.create({
-  container: {
+  panel: {
+    gap: spacing[2],
+    paddingVertical: spacing[2.5],
+    paddingLeft: spacing[3.5],
+    paddingRight: spacing[3],
+    borderRadius: PANEL_RADIUS,
     overflow: "hidden",
   },
   row: {
     flexDirection: "row",
     alignItems: "center",
+    gap: spacing[2.5],
   },
   texts: {
     flex: 1,
   },
-  timer: {
-    fontVariant: ["tabular-nums"],
+  caption: {
+    fontFamily: fonts.bold,
   },
-  button: {
-    alignItems: "center",
-    justifyContent: "center",
+  timer: {
+    fontFamily: fonts.extrabold,
+    fontSize: TIMER_FONT_SIZE,
+    lineHeight: TIMER_FONT_SIZE + spacing[1],
+    fontVariant: ["tabular-nums"],
   },
 })

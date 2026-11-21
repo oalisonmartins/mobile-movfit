@@ -1,7 +1,7 @@
 import { Content } from "./Content"
+import { ExerciseFooter } from "./ExerciseFooter"
 import { ExerciseList } from "./ExerciseList"
 import { ExerciseTitle } from "./ExerciseTitle"
-import { Footer } from "./Footer"
 import { GuideSheet } from "./GuideSheet"
 import { Root } from "./Root"
 import { SessionHeader } from "./SessionHeader"
@@ -17,7 +17,7 @@ export const WorkoutSession = {
   ExerciseTitle,
   TodayTargetCard,
   SetGrid,
-  Footer,
+  ExerciseFooter,
   SetTypeSheet,
   SetDetailsSheet,
   ExerciseList,
