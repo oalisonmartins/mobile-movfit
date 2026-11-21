@@ -1,14 +1,14 @@
-import { router } from "expo-router"
 import { Dispatch, SetStateAction } from "react"
 import { Control, UseFormHandleSubmit } from "react-hook-form"
 import { Button } from "@/components/common/Button"
 import { ControlledPasswordInput } from "@/components/common/Input"
 import { Auth } from "@/components/screens/Auth"
 import { sizes, spacing } from "@/constants/theme"
+import { RESET_PASSWORD_COPY } from "@/copies/screens/reset-password"
 import { ResetPasswordSchema } from "@/schemas/auth"
 
 interface ResetPasswordScreenProps {
-  token?: string
+  isLinkInvalid: boolean
   control: Control<ResetPasswordSchema>
   newPassword: string
   passwordRulesHeight: number
@@ -16,10 +16,12 @@ interface ResetPasswordScreenProps {
   handleSubmit: UseFormHandleSubmit<ResetPasswordSchema>
   onSubmit: (data: ResetPasswordSchema) => Promise<void>
   setPasswordRulesHeight: Dispatch<SetStateAction<number>>
+  requestNewLink: () => void
+  backToSignin: () => void
 }
 
 export const ResetPasswordScreen = ({
-  token,
+  isLinkInvalid,
   control,
   newPassword,
   isSubmitting,
@@ -27,25 +29,38 @@ export const ResetPasswordScreen = ({
   handleSubmit,
   onSubmit,
   setPasswordRulesHeight,
+  requestNewLink,
+  backToSignin,
 }: ResetPasswordScreenProps) => {
-  if (!token) {
+  if (isLinkInvalid) {
     return (
       <Auth.Root>
-        <Auth.Header
-          title="Link inválido"
-          subtitle="Este link de redefinição de senha é inválido ou incompleto. Solicite um novo link."
-        />
+        <Auth.Navigation onClose={backToSignin} />
 
-        <Auth.Panel>
-          <Auth.Form>
-            <Button
-              label="Solicitar novo link"
-              size="lg"
-              fullWidth
-              onPress={() => router.replace("/forgot-password")}
-            />
-          </Auth.Form>
-        </Auth.Panel>
+        <Auth.ResultMessage.Root tone="warning">
+          <Auth.ResultMessage.Halo icon="link" />
+          <Auth.ResultMessage.Texts
+            title={RESET_PASSWORD_COPY.invalidTitle}
+            message={RESET_PASSWORD_COPY.invalidMessage}
+          />
+        </Auth.ResultMessage.Root>
+
+        <Auth.Footer>
+          <Button
+            label={RESET_PASSWORD_COPY.requestNewLink}
+            size="lg"
+            fullWidth
+            onPress={requestNewLink}
+          />
+
+          <Button
+            label={RESET_PASSWORD_COPY.backToSignin}
+            variant="quiet"
+            size="lg"
+            fullWidth
+            onPress={backToSignin}
+          />
+        </Auth.Footer>
       </Auth.Root>
     )
   }
@@ -57,8 +72,10 @@ export const ResetPasswordScreen = ({
       }
     >
       <Auth.Header
-        title="Crie uma nova senha"
-        subtitle="Depois de salvar, entre novamente com a nova senha."
+        icon="lock"
+        title={RESET_PASSWORD_COPY.title}
+        subtitle={RESET_PASSWORD_COPY.subtitle}
+        onClose={backToSignin}
       />
 
       <Auth.Panel>
@@ -66,8 +83,8 @@ export const ResetPasswordScreen = ({
           <ControlledPasswordInput
             control={control}
             name="newPassword"
-            label="Nova senha"
-            placeholder="Crie uma senha"
+            label={RESET_PASSWORD_COPY.passwordLabel}
+            placeholder={RESET_PASSWORD_COPY.passwordPlaceholder}
             autoComplete="new-password"
             textContentType="newPassword"
             enterKeyHint="done"
@@ -80,20 +97,14 @@ export const ResetPasswordScreen = ({
               setPasswordRulesHeight(nativeEvent.layout.height)
             }
           />
-
-          <Button
-            label="Salvar nova senha"
-            size="lg"
-            fullWidth
-            loading={isSubmitting}
-            onPress={handleSubmit(onSubmit)}
-          />
         </Auth.Form>
 
-        <Auth.SwitchLink
-          label="Lembrou a senha?"
-          action="Entrar"
-          href="/(auth)/signin"
+        <Button
+          label={RESET_PASSWORD_COPY.submit}
+          size="lg"
+          fullWidth
+          loading={isSubmitting}
+          onPress={handleSubmit(onSubmit)}
         />
       </Auth.Panel>
     </Auth.Root>

@@ -1,1 +1,6 @@
 export const INVALID_CREDENTIALS_ERROR_CODE = "INVALID_EMAIL_OR_PASSWORD"
+
+export const INVALID_RESET_LINK_ERROR_CODES: readonly string[] = [
+  "INVALID_JWT",
+  "REVOKED_JWT",
+]
