@@ -846,3 +846,8 @@ Lista de diferenças conscientes entre o canvas e o app, preenchida durante a im
 | Bloco 4 · Web | Botões sociais escondidos na web | Os SDKs nativos de Apple e Google não rodam no `react-native-web` |
 | Bloco 4 · Flag | `IS_SOCIAL_AUTH_ENABLED` segue `false` | Precisa do backend com `POST /auth/social` publicado e dos client IDs no `.env` |
 | Bloco 4 · Erros | Erros do SDK (sem token, Play Services) viram aviso genérico; erros da API mostram a mensagem do backend | Mensagem do SDK é técnica e em inglês |
+| Bloco 5 · Unidades | Sistema de medidas saiu do passo "Seu corpo" e foi para "Alterar" no cartão de região (O3), junto de fuso e idioma | O2 não tem o seletor; o cartão de região já agrupa os ajustes detectados do aparelho |
+| Bloco 5 · Região | "Alterar" expande os ajustes logo abaixo do cartão em vez de abrir uma folha | Os seletores de fuso e idioma já abrem a própria folha; folha dentro de folha atrapalha |
+| Bloco 5 · Criando | Itens de O7 avançam por tempo (calorias e semana) e "Meta de água" fica calculando até a resposta; mostram "pronto" em vez dos números | As metas só existem depois do `POST /onboarding`; a semana de treino vem do rascunho |
+| Bloco 5 · Resumo | Título sem o primeiro nome e sem o halo do topo | `/users/me` só responde depois de concluir, e buscar antes trocaria a rota pelo Hoje |
+| Bloco 5 · `OptionCard` | Novo layout `row` (nível de atividade) e parte `Texts` | Evita um segundo componente de opção |
