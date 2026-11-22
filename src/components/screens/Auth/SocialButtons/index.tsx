@@ -22,7 +22,7 @@ export const SocialButtons = ({ socialSignIn }: Props) => {
   return (
     <View style={styles.container}>
       <View style={styles.buttons}>
-        {isAppleAvailable ? (
+        {isAppleAvailable && (
           <SocialSignInButton
             provider="APPLE"
             label={SOCIAL_SIGN_IN_COPY.apple}
@@ -30,7 +30,8 @@ export const SocialButtons = ({ socialSignIn }: Props) => {
             isDisabled={isBusy}
             onPress={() => socialSignIn.signInWithProvider("APPLE")}
           />
-        ) : null}
+        )}
+
         <SocialSignInButton
           provider="GOOGLE"
           label={SOCIAL_SIGN_IN_COPY.google}
