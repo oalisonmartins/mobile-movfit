@@ -49,7 +49,7 @@ Visão geral das pastas principais dentro de `src/`:
 
 | Pasta | Conteúdo |
 | --- | --- |
-| `app/` | Telas e rotas (Expo Router), organizadas em grupos como `(auth)`, `(onboarding)` e `(tabs)` |
+| `app/` | Telas e rotas (Expo Router), organizadas em grupos como `(auth)`, `(onboarding)` e `(panel)` |
 | `components/` | Componentes de UI reutilizáveis |
 | `api/` | Tratamento de erros e mocks da API |
 | `hooks/` | Hooks personalizados, incluindo `queries` e `mutations` |

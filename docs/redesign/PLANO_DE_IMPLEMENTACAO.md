@@ -102,7 +102,7 @@ Fluxo: `Container → Hook da tela → Hooks de dados → Service → API`.
 ### 3.2 Esqueleto de referência
 
 ```tsx
-// src/app/(tabs)/workout.tsx
+// src/app/(panel)/workout.tsx
 import useWorkout from "@/hooks/useWorkout"
 import { WorkoutScreen } from "@/screens/workout"
 
@@ -311,12 +311,12 @@ Você cria o bucket no Cloudflare R2, a chave de API e os client IDs no Google C
 | E4, E5 Esqueci a senha / e-mail enviado | `(auth)/forgot-password` | `(auth)/forgot-password` | tela com 2 estados |
 | E6, E7 Nova senha / link inválido | `reset-password` | `reset-password` | tela com 2 estados |
 | O1–O8 Primeiros passos | `onboarding` | `onboarding` | tela com 8 passos |
-| H1 Hoje (+ S1 primeiro dia) | `(tabs)/index` | `(tabs)/index` | aba |
+| H1 Hoje (+ S1 primeiro dia) | `(panel)/index` | `(panel)/index` | aba |
 | H2 Registrar rápido (+) | `MoreDock`/`AddButton` | folha aberta pelo `+` do `Dock` | folha |
 | H3 Notificações | `NotificationsSheet` | `notifications` | tela |
 | H4 Resumo da semana | — | `weekly-summary` | tela |
-| A1 Hidratação | `(tabs)/hydration` | `hydration` (fora das abas) | tela |
-| D1 Dieta (Hoje) + R1 Receitas | `(tabs)/diet` | `(tabs)/diet` com abas internas Hoje/Receitas | aba |
+| A1 Hidratação | `(panel)/hydration` | `hydration` (fora das abas) | tela |
+| D1 Dieta (Hoje) + R1 Receitas | `(panel)/diet` | `(panel)/diet` com abas internas Hoje/Receitas | aba |
 | D2 Adicionar alimento | `FoodSheet` | `diet/add-food` | tela |
 | D3 Leitor | — | `diet/scanner` | tela |
 | D4 Produto | — | folha sobre `diet/scanner` | folha |
@@ -327,7 +327,7 @@ Você cria o bucket no Cloudflare R2, a chave de API e os client IDs no Google C
 | D9 Nova dieta | `diet/new` | `diet/new` | tela |
 | R2 Receita | — | `recipes/[id]` | tela |
 | R3 Nova / editar receita | — | `recipes/new`, `recipes/[id]/edit` | tela |
-| T1 Treino (+ S2 sem plano) | `(tabs)/workout` | `(tabs)/workout` | aba |
+| T1 Treino (+ S2 sem plano) | `(panel)/workout` | `(panel)/workout` | aba |
 | T2 Treino selecionado | `workout/day/[id]` (não commitado) | `workout/day/[id]` | tela |
 | T3–T3g Execução e folhas | `workout/execute` | `workout/execute` | tela + folhas |
 | T4 Concluído | `workout/session/[id]` | `workout/session/[id]` | tela |
@@ -341,13 +341,13 @@ Você cria o bucket no Cloudflare R2, a chave de API e os client IDs no Google C
 | C3 Adicionar exercício | `ExerciseSheet` | `workout/editor/exercises` | tela modal |
 | C4 Exercício do plano | `PlanBuilder/Exercise` | `workout/editor/exercise/[exerciseKey]` | tela |
 | C5 Como funciona o treino | `TrainingGuide/Sheet` | folha | folha |
-| P1 Peso / P2 Medidas | `(tabs)/weight`, `(tabs)/body-measurements` | `(tabs)/progress` com abas internas Peso/Medidas | aba |
+| P1 Peso / P2 Medidas | `(panel)/weight`, `(panel)/body-measurements` | `(panel)/progress` com abas internas Peso/Medidas | aba |
 | P3 Nova medição | `NewBodyMeasurementForm` | `progress/new-measurement` | tela |
 | P4 Lembrete de pesagem | `ReminderSheet` | folha | folha |
-| U1 Perfil | `(tabs)/more` | `profile/index` | tela |
-| U2 Metas e preferências | `(tabs)/preferences` | `profile/preferences` (+ telas de edição por seção) | tela |
-| U3 Assinatura | `(tabs)/subscription` | `profile/subscription` | tela |
-| U4 Configurações | `(tabs)/settings` | `profile/settings` | tela |
+| U1 Perfil | `(panel)/more` | `profile/index` | tela |
+| U2 Metas e preferências | `(panel)/preferences` | `profile/preferences` (+ telas de edição por seção) | tela |
+| U3 Assinatura | `(panel)/subscription` | `profile/subscription` | tela |
+| U4 Configurações | `(panel)/settings` | `profile/settings` | tela |
 | U5 Alterar senha | `PasswordSheet` | `profile/change-password` | tela |
 | S6 Não encontrada | `+not-found` | `+not-found` | tela |
 
@@ -465,9 +465,9 @@ Validação: tela de catálogo temporária só em desenvolvimento **não** entra
 ### Bloco 2 — Navegação e casca
 
 1. `refactor(navigation): move hydration out of tabs` — `src/app/hydration/index.tsx`.
-2. `feat(navigation): add progress tab with weight and measurements` — `src/app/(tabs)/progress.tsx` (provisório reaproveitando as telas atuais, até o bloco 14).
+2. `feat(navigation): add progress tab with weight and measurements` — `src/app/(panel)/progress.tsx` (provisório reaproveitando as telas atuais, até o bloco 14).
 3. `refactor(navigation): move profile screens under profile stack` — `profile/index`, `profile/preferences`, `profile/subscription`, `profile/settings`, `profile/change-password` (provisório com as telas atuais).
-4. `feat(navigation): add four-tab dock with quick add button` — ✏️ `src/app/(tabs)/_layout.tsx`, ✏️ `src/components/common/Dock`; ➖ `MoreDock`, `MoreSheet`, `(tabs)/more.tsx`, `(tabs)/weight.tsx`, `(tabs)/body-measurements.tsx`, `(tabs)/preferences.tsx`, `(tabs)/settings.tsx`, `(tabs)/subscription.tsx`.
+4. `feat(navigation): add four-tab dock with quick add button` — ✏️ `src/app/(panel)/_layout.tsx`, ✏️ `src/components/common/Dock`; ➖ `MoreDock`, `MoreSheet`, `(panel)/more.tsx`, `(panel)/weight.tsx`, `(panel)/body-measurements.tsx`, `(panel)/preferences.tsx`, `(panel)/settings.tsx`, `(panel)/subscription.tsx`.
 5. `feat(today): add quick actions sheet` (H2) — ➕ `src/components/screens/dashboard/QuickActionsSheet`, ➕ `src/hooks/useQuickActions.tsx`. Ações: alimento (D2), escanear (D3), água (+250, +500, outro), treino (T2 do próximo dia), peso (P1).
 6. `feat(navigation): open profile from avatar` — avatar no topo de Hoje, Dieta, Treino e Progresso.
 
@@ -570,7 +570,7 @@ Validação: Maestro novo `onboarding.yaml`, do passo 1 ao Hoje.
 Canvas: `H1-Hoje`, `S1-PrimeiroDia`, `H3-Notificacoes`, `H4-ResumoSemanal` (H2 já no bloco 2).
 
 1. `refactor(dashboard): move api calls into dashboard service` — ➕ `src/services/dashboard-service.ts`, ➕ `nutrition-service.ts`, ➕ `hydration-service.ts` (leitura), hooks de dados existentes passam a usá-los.
-2. **Hoje (H1):** ✏️ `src/app/(tabs)/index.tsx` (container), ➕ `src/screens/today/index.tsx`, ➕ `src/hooks/useToday.tsx`. Componentes ➕ em `src/components/screens/dashboard/`: `TodayHeader` (avatar, data, saudação, sino com ponto), `DailyGoals` (comer, beber, treinar), `NextActionCard` ("Agora", com a ação principal do momento), `TodayAgenda` ("Ainda hoje"), `WeekSummaryLink`. ➖ seções antigas do dashboard que deixarem de ser usadas.
+2. **Hoje (H1):** ✏️ `src/app/(panel)/index.tsx` (container), ➕ `src/screens/today/index.tsx`, ➕ `src/hooks/useToday.tsx`. Componentes ➕ em `src/components/screens/dashboard/`: `TodayHeader` (avatar, data, saudação, sino com ponto), `DailyGoals` (comer, beber, treinar), `NextActionCard` ("Agora", com a ação principal do momento), `TodayAgenda` ("Ainda hoje"), `WeekSummaryLink`. ➖ seções antigas do dashboard que deixarem de ser usadas.
    - `feat(today): redesign today screen around next action`
 3. **Primeiro dia (S1):** ➕ `FirstDayChecklist` (registrar café, primeiro copo, ver o treino de segunda; some quando os três forem feitos, guardado em ➕ `src/stores/first-day-checklist.ts`).
    - `feat(today): add first day checklist`
@@ -605,7 +605,7 @@ Módulo `food`.
 Canvas: `D1-Dieta`, `D2-AdicionarAlimento`, `D3-Scanner`, `D4-Produto`, `D5-MenuDieta`, `D6-MinhasDietas`, `D7-EditarDieta`, `D8-DietaAnterior`, `D8b-UsarDieta`, `D9-NovaDieta`, `S3-DietaSemDieta`.
 
 1. `refactor(diet): move api calls into diet and food services` — ➕ `diet-service.ts`, ➕ `food-service.ts`, ✏️ `nutrition-service.ts`.
-2. **Dieta, aba Hoje (D1 + S3):** ✏️ `src/app/(tabs)/diet.tsx`, ➕ `src/screens/diet/index.tsx`, ➕ `src/hooks/useDiet.tsx`. Componentes: `DietTabs` (Hoje / Receitas), `CalorieBudget` revisado (número de restantes + barra), `MacroRow`, `MealTimeline` (linha do tempo das refeições com "registrar do plano"), `DietEmptyState` (S3).
+2. **Dieta, aba Hoje (D1 + S3):** ✏️ `src/app/(panel)/diet.tsx`, ➕ `src/screens/diet/index.tsx`, ➕ `src/hooks/useDiet.tsx`. Componentes: `DietTabs` (Hoje / Receitas), `CalorieBudget` revisado (número de restantes + barra), `MacroRow`, `MealTimeline` (linha do tempo das refeições com "registrar do plano"), `DietEmptyState` (S3).
    - `feat(diet): redesign diet day with calorie budget and timeline`
 3. **Menu (D5):** ➕ `DietMenuSheet` (editar, minhas dietas, metas e preferências, desativar).
    - `feat(diet): add diet menu sheet`
@@ -655,7 +655,7 @@ Validação: Maestro novo `recipes.yaml`; `security-review` do upload.
 Canvas: `T1-Treino`, `S2-TreinoSemPlano`, `T2-TreinoDia`, `T6-Plano`, `T6b-PlanoAnterior`, `T7-MeusPlanos`, `T8-Historico`, `T9-MenuPlano`.
 
 1. `refactor(workout): move api calls into workout services` — ➕ `workout-service.ts`, `exercise-service.ts`, `set-type-service.ts`, `workout-session-service.ts`.
-2. **Treino (T1 + S2):** ✏️ `src/app/(tabs)/workout.tsx`, ➕ `src/screens/workout/index.tsx`, ➕ `src/hooks/useWorkout.tsx`. Componentes: `WeekTrail` revisado, `WorkoutHero` (letra grande, estado do dia), `NextWorkoutRow`, `WorkoutEmptyState` ("Gerar meu plano" e "Montar do zero").
+2. **Treino (T1 + S2):** ✏️ `src/app/(panel)/workout.tsx`, ➕ `src/screens/workout/index.tsx`, ➕ `src/hooks/useWorkout.tsx`. Componentes: `WeekTrail` revisado, `WorkoutHero` (letra grande, estado do dia), `NextWorkoutRow`, `WorkoutEmptyState` ("Gerar meu plano" e "Montar do zero").
    - `feat(workout): redesign workout tab with week trail and hero`
 3. **Treino selecionado (T2):** ✏️ `src/app/workout/day/[id].tsx`, ➕ `src/screens/training-day/index.tsx`, ➕ `src/hooks/useTrainingDay.tsx`. Resumo por grupo muscular, lista de exercícios, "Começar treino".
    - `feat(workout): redesign training day screen`
@@ -727,7 +727,7 @@ Canvas: `T4-Concluido`, `T5-Compartilhar`, `M0-Radar`.
 Canvas: `P1-Peso`, `P2-Medidas`, `P3-NovaMedicao`, `P4-Lembrete`.
 
 1. `refactor(progress): move api calls into weight and measurement services`
-2. **Peso (P1):** ✏️ `src/app/(tabs)/progress.tsx`, ➕ `src/screens/progress/index.tsx`, ➕ `src/hooks/useProgress.tsx` (aba interna Peso/Medidas), ➕ `src/components/screens/weight/WeightPanel/index.tsx`. Número atual, variação em 7 dias, meta, curva com períodos, "Registrar" (registrar de novo no mesmo dia substitui).
+2. **Peso (P1):** ✏️ `src/app/(panel)/progress.tsx`, ➕ `src/screens/progress/index.tsx`, ➕ `src/hooks/useProgress.tsx` (aba interna Peso/Medidas), ➕ `src/components/screens/weight/WeightPanel/index.tsx`. Número atual, variação em 7 dias, meta, curva com períodos, "Registrar" (registrar de novo no mesmo dia substitui).
    - `feat(progress): redesign weight panel with curve`
 3. **Medidas (P2):** gráfico de barras agrupadas "Evolução" (períodos 30d/90d/Tudo, comparar até 3 medidas, linhas de valor), mantendo a leitura do gráfico atual.
    - `feat(progress): redesign measurements evolution chart`

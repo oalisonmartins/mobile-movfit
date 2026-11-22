@@ -1286,7 +1286,7 @@ function App() {
 **Correct: expo-router native tabs**
 
 ```tsx
-// app/(tabs)/_layout.tsx
+// app/(panel)/_layout.tsx
 import { NativeTabs } from 'expo-router/unstable-native-tabs'
 
 export default function TabLayout() {
