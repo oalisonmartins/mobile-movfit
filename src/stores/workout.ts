@@ -258,7 +258,7 @@ export const useWorkoutSessionStore = create<SessionState>()(
 
         const completedSession = toCompletedSession(session)
 
-        workoutSessionService.saveCompletedSession(completedSession)
+        void workoutSessionService.saveCompletedSession(completedSession)
         set(EMPTY_SESSION_STATE)
 
         return completedSession

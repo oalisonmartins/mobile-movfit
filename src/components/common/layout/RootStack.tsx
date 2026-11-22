@@ -9,6 +9,7 @@ import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
+import { useWorkoutSessionSync } from "@/hooks/use-workout-session-sync"
 import useRestoreSession from "@/hooks/useRestoreSession"
 import { useSession } from "@/stores/session"
 import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
@@ -33,6 +34,7 @@ export const RootStack = () => {
     IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded,
   )
   useRestTimerNotifications()
+  useWorkoutSessionSync(isAuthenticated && onboarded)
 
   useEffect(() => {
     if (!isLoading) {
