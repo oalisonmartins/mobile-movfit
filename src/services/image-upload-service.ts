@@ -46,8 +46,9 @@ export const imageUploadService = {
   upload: async ({ uri, contentType }: UploadImageInput) => {
     const file = await readFile(uri)
 
-    if (file.size > MAX_IMAGE_SIZE_IN_BYTES)
+    if (file.size > MAX_IMAGE_SIZE_IN_BYTES) {
       throw new Error(RECIPE_EDITOR_COPY.coverUpload.tooLarge)
+    }
 
     const imageUpload = await createUploadUrl(contentType, file.size)
 
@@ -63,7 +64,9 @@ export const imageUploadService = {
       body: file,
     })
 
-    if (!response.ok) throw new Error(RECIPE_EDITOR_COPY.coverUpload.failed)
+    if (!response.ok) {
+      throw new Error(RECIPE_EDITOR_COPY.coverUpload.failed)
+    }
 
     return imageUpload.publicUrl
   },

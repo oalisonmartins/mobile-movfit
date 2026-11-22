@@ -50,9 +50,13 @@ export const RecipeEditorScreen = ({
   }
 
   const renderContent = () => {
-    if (isPending) return <ScreenSkeleton cards={2} />
-    if (errorMessage)
+    if (isPending) {
+      return <ScreenSkeleton cards={2} />
+    }
+
+    if (errorMessage) {
       return <ErrorState message={errorMessage} onRetry={refresh} />
+    }
 
     return (
       <>

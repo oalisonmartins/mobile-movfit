@@ -29,10 +29,11 @@ export const CoverPicker = ({
   const { recipes } = colors
 
   const renderContent = () => {
-    if (isUploading)
+    if (isUploading) {
       return <ActivityIndicator color={recipes.coverPickerText} />
+    }
 
-    if (imageUrl)
+    if (imageUrl) {
       return (
         <RecipeCover
           imageUrl={imageUrl}
@@ -41,6 +42,7 @@ export const CoverPicker = ({
           iconSize={ICON_SIZE}
         />
       )
+    }
 
     return (
       <>
@@ -61,7 +63,9 @@ export const CoverPicker = ({
     imageUrl ? styles.filled : styles.empty,
   ]
 
-  if (!onPress) return <View style={boxStyle}>{renderContent()}</View>
+  if (!onPress) {
+    return <View style={boxStyle}>{renderContent()}</View>
+  }
 
   return (
     <Pressable
