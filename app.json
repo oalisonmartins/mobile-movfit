@@ -80,8 +80,14 @@
         "expo-image-picker",
         {
           "photosPermission": "O Movfit usa suas fotos para definir a capa das suas receitas.",
-          "cameraPermission": false,
+          "cameraPermission": "O Movfit usa a câmera para ler o código de barras dos alimentos.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.729352247561-hpdu0orduocniaj7fr1ah87dhcoebnsm"
         }
       ]
     ],
