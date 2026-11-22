@@ -54,6 +54,7 @@ export const RecipeCover = ({
 
 const styles = StyleSheet.create({
   cover: {
+    alignSelf: "stretch",
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
