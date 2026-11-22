@@ -1,12 +1,10 @@
 import { useMutation } from "@tanstack/react-query"
+import { localUserDataService } from "@/services/local-user-data-service"
 import { settingsService } from "@/services/settings-service"
-import { useSession } from "@/stores/session"
 
 export const useDeleteAccount = () => {
-  const clearSession = useSession(state => state.clearSession)
-
   return useMutation({
     mutationFn: settingsService.deleteAccount,
-    onSuccess: clearSession,
+    onSuccess: localUserDataService.clear,
   })
 }

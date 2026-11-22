@@ -124,10 +124,13 @@ const useSettings = () => {
     exportData: {
       isLoading: exportData.isPending,
       onPress: () =>
-        exportData.mutate(undefined, {
-          onSuccess: () => toast.success(SETTINGS_COPY.exportSent),
-          onError: error => toast.error(error.message),
-        }),
+        exportData.mutate(
+          { dialogTitle: SETTINGS_COPY.exportDialogTitle },
+          {
+            onSuccess: () => toast.success(SETTINGS_COPY.exportReady),
+            onError: error => toast.error(error.message),
+          },
+        ),
     },
     signoutSheet: {
       visible: isSignoutOpen,

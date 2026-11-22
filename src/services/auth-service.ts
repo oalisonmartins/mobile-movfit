@@ -1,12 +1,11 @@
-import AsyncStorage from "@react-native-async-storage/async-storage"
-import { authTokensKeys } from "@/constants/auth/tokens-keys"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { publicApi } from "@/lib/axios/public-api"
-import { queryClient } from "@/lib/query/client"
 import { Tokens, useSession } from "@/stores/session"
 import type { SocialCredential } from "@/types/social-sign-in"
 import { toApiError } from "@/utils/to-api-error"
+import { localUserDataService } from "./local-user-data-service"
 import { sessionService } from "./session-service"
+import { workoutSessionService } from "./workout-session-service"
 
 interface SigninInput {
   email: string
@@ -80,6 +79,7 @@ export const authService = {
 
     try {
       if (tokens) {
+        await workoutSessionService.syncPending()
         await protectedApi.post("/auth/signout", {
           accessToken: tokens.accessToken,
           refreshToken: tokens.refreshToken,
@@ -87,12 +87,7 @@ export const authService = {
       }
     } catch {
     } finally {
-      await Promise.all([
-        AsyncStorage.removeItem(authTokensKeys.accessToken),
-        AsyncStorage.removeItem(authTokensKeys.refreshToken),
-      ])
-      useSession.getState().clearSession()
-      queryClient.clear()
+      await localUserDataService.clear()
     }
   },
   forgotPassword: async (input: ForgotPasswordInput) => {
