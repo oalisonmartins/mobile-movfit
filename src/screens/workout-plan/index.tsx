@@ -1,4 +1,4 @@
-import { Moon, Pencil } from "lucide-react-native"
+import { Dumbbell, Moon, Pencil } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Button, IconButton } from "@/components/common/Button"
@@ -22,8 +22,10 @@ const TITLE_LETTER_SPACING = -0.6
 type Props = WorkoutPlanState
 
 export const WorkoutPlanScreen = ({
+  hasPlan,
   isPending,
   errorMessage,
+  onCreate,
   refresh,
   onBack,
   onEdit,
@@ -40,6 +42,16 @@ export const WorkoutPlanScreen = ({
   } = useUnistyles()
 
   const renderContent = () => {
+    if (!hasPlan)
+      return (
+        <EmptyState
+          icon={Dumbbell}
+          title={WORKOUT_PLAN_COPY.noPlanTitle}
+          description={WORKOUT_PLAN_COPY.noPlanDescription}
+          actionLabel={WORKOUT_PLAN_COPY.create}
+          onAction={onCreate}
+        />
+      )
     if (isPending) return <ScreenSkeleton cards={3} />
     if (errorMessage)
       return <ErrorState message={errorMessage} onRetry={refresh} />
@@ -104,7 +116,7 @@ export const WorkoutPlanScreen = ({
             onBack={onBack}
             backLabel={WORKOUT_PLAN_COPY.back}
             right={
-              onEdit ? (
+              hasPlan && onEdit ? (
                 <IconButton
                   icon={Pencil}
                   tone="ghost"

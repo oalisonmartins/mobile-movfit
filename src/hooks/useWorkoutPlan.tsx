@@ -15,6 +15,7 @@ import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-day
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { toast } from "@/lib/toast"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
+import { isUuid } from "@/utils/is-uuid"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
 import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 import { getWeeklySetsByMuscle } from "@/utils/workouts/get-weekly-sets-by-muscle"
@@ -31,6 +32,7 @@ const useWorkoutPlan = () => {
     null,
   )
 
+  const hasPlan = isUuid(id)
   const workoutPlan = plan.data
   const isActive = workoutPlan?.isActive ?? false
   const weekSplit = buildWeekSplit(planDays.data ?? [])
@@ -72,13 +74,15 @@ const useWorkoutPlan = () => {
     })
 
   return {
-    isPending: plan.isPending || planDays.isPending,
+    hasPlan,
+    isPending: hasPlan && (plan.isPending || planDays.isPending),
     errorMessage: (plan.error ?? planDays.error)?.message ?? null,
     refresh: () => {
       plan.refetch()
       planDays.refetch()
     },
     onBack: router.back,
+    onCreate: () => router.navigate("/workout/editor"),
     onEdit: () =>
       router.navigate({ pathname: "/workout/editor", params: { planId: id } }),
     name: workoutPlan?.name || WORKOUT_PLAN_COPY.defaultName,

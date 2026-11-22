@@ -1,6 +1,10 @@
 const WORKOUT_PLAN_COPY = {
   back: "Voltar",
   edit: "Editar plano",
+  noPlanTitle: "Você ainda não tem um plano de treino",
+  noPlanDescription:
+    "Crie o seu primeiro plano para ver a semana e acompanhar o seu progresso.",
+  create: "Criar plano de treino",
   notFound: "Plano de treino não encontrado",
   defaultName: "Plano sem nome",
   describeMeta: (
