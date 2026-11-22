@@ -1,6 +1,8 @@
 import {
   GoogleSignin,
   isCancelledResponse,
+  isErrorWithCode,
+  statusCodes,
 } from "@react-native-google-signin/google-signin"
 import * as AppleAuthentication from "expo-apple-authentication"
 import { Platform } from "react-native"
@@ -12,6 +14,9 @@ const isAppleCancellation = (error: unknown) =>
   error instanceof Error &&
   "code" in error &&
   error.code === APPLE_CANCELED_ERROR_CODE
+
+const isGoogleCancellation = (error: unknown) =>
+  isErrorWithCode(error) && error.code === statusCodes.SIGN_IN_CANCELLED
 
 const joinNameParts = (parts: (string | null | undefined)[]) => {
   const name = parts.filter(Boolean).join(" ").trim()
@@ -59,22 +64,30 @@ const signInWithApple = async (): Promise<SocialCredential | null> => {
 const signInWithGoogle = async (): Promise<SocialCredential | null> => {
   configureGoogleSignIn()
 
-  await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true })
+  try {
+    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true })
 
-  const response = await GoogleSignin.signIn()
+    const response = await GoogleSignin.signIn()
 
-  if (isCancelledResponse(response)) {
-    return null
-  }
+    if (isCancelledResponse(response)) {
+      return null
+    }
 
-  if (!response.data.idToken) {
-    throw new Error("Google did not return an identity token")
-  }
+    if (!response.data.idToken) {
+      throw new Error("Google did not return an identity token")
+    }
 
-  return {
-    provider: "GOOGLE",
-    identityToken: response.data.idToken,
-    name: joinNameParts([response.data.user.name]),
+    return {
+      provider: "GOOGLE",
+      identityToken: response.data.idToken,
+      name: joinNameParts([response.data.user.name]),
+    }
+  } catch (error) {
+    if (isGoogleCancellation(error)) {
+      return null
+    }
+
+    throw error
   }
 }
 
