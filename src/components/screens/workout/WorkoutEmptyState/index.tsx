@@ -1,4 +1,4 @@
-import { Sparkle } from "lucide-react-native"
+import { Plus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
@@ -37,18 +37,11 @@ const TILES = [
 ] as const
 
 type Props = {
-  description: string
-  onGenerate: () => void
   onScratch: () => void
   onPlans?: () => void
 }
 
-export const WorkoutEmptyState = ({
-  description,
-  onGenerate,
-  onScratch,
-  onPlans,
-}: Props) => {
+export const WorkoutEmptyState = ({ onScratch, onPlans }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -93,21 +86,15 @@ export const WorkoutEmptyState = ({
           {WORKOUT_COPY.empty.title}
         </Text>
         <Text variant="bodyLg" tone="secondary" style={styles.description}>
-          {description}
+          {WORKOUT_COPY.empty.description}
         </Text>
       </View>
       <View style={styles.actions}>
         <Button
-          label={WORKOUT_COPY.empty.generate}
+          label={WORKOUT_COPY.empty.scratch}
           size="lg"
           fullWidth
-          icon={Sparkle}
-          onPress={onGenerate}
-        />
-        <Button
-          label={WORKOUT_COPY.empty.scratch}
-          variant="quiet"
-          fullWidth
+          icon={Plus}
           onPress={onScratch}
         />
         {onPlans ? (

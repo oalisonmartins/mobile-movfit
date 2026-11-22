@@ -11,7 +11,6 @@ import { useMe } from "@/hooks/queries/user/use-me"
 import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutPlans } from "@/hooks/queries/workout/use-workout-plans"
-import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
@@ -26,9 +25,6 @@ import { describeRelativeWeekDay } from "@/utils/workouts/describe-relative-week
 import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
 import { getWeekTrailStatus } from "@/utils/workouts/get-week-trail-status"
 import { filterSessionsInWeek } from "@/utils/workouts/sessions/filter-sessions-in-week"
-
-const SECONDS_PER_MINUTE = 60
-const SESSION_DURATION_SPREAD_IN_MINUTES = 15
 
 type HeroAction = {
   label: string
@@ -87,7 +83,6 @@ const useWorkout = () => {
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const plans = useWorkoutPlans()
-  const preference = useWorkoutPreference()
   const history = useWorkoutHistory()
   const streak = useWorkoutStreak()
   const { data: me } = useMe()
@@ -290,20 +285,6 @@ const useWorkout = () => {
     }
   }
 
-  const describeEmptyState = () => {
-    if (!preference.data) return WORKOUT_COPY.empty.fallback
-
-    const minutes = Math.round(
-      preference.data.availableTimePerDayInSeconds / SECONDS_PER_MINUTE,
-    )
-
-    return WORKOUT_COPY.empty.describe(
-      preference.data.availableDaysPerWeek,
-      Math.max(minutes - SESSION_DURATION_SPREAD_IN_MINUTES, 0),
-      minutes + SESSION_DURATION_SPREAD_IN_MINUTES,
-    )
-  }
-
   const navigateFromMenu = (href: Href) => {
     setIsMenuOpen(false)
     router.navigate(href)
@@ -371,13 +352,7 @@ const useWorkout = () => {
     hero: buildHero(),
     nextWorkout: buildNextWorkout(),
     emptyState: {
-      description: describeEmptyState(),
-      onGenerate: () => router.navigate("/workout/editor"),
-      onScratch: () =>
-        router.navigate({
-          pathname: "/workout/editor",
-          params: { isBlank: "true" },
-        }),
+      onScratch: () => router.navigate("/workout/editor"),
       onPlans:
         (plans.data?.length ?? 0) > 0
           ? () => router.navigate("/workout/plans")
@@ -400,7 +375,6 @@ const useWorkout = () => {
         }),
       onOpenHistory: () => navigateFromMenu("/workout/history"),
       onOpenPlans: () => navigateFromMenu("/workout/plans"),
-      onGenerate: () => navigateFromMenu("/workout/editor"),
       onOpenPreferences: () => navigateFromMenu("/profile/preferences"),
     },
   }

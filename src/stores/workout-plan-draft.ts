@@ -8,7 +8,6 @@ interface StartDraftInput {
   name: string
   mode: WorkoutPlanMode
   days: DayDraft[]
-  isSuggested: boolean
 }
 
 interface UpdateExerciseInput {
@@ -28,7 +27,6 @@ interface WorkoutPlanDraftState {
   name: string
   mode: WorkoutPlanMode
   days: DayDraft[]
-  isSuggested: boolean
   isStarted: boolean
   initialSnapshot: string
   start: (input: StartDraftInput) => void
@@ -44,13 +42,7 @@ interface WorkoutPlanDraftState {
 
 type DraftData = Pick<
   WorkoutPlanDraftState,
-  | "planId"
-  | "name"
-  | "mode"
-  | "days"
-  | "isSuggested"
-  | "isStarted"
-  | "initialSnapshot"
+  "planId" | "name" | "mode" | "days" | "isStarted" | "initialSnapshot"
 >
 
 const INITIAL_STATE: DraftData = {
@@ -58,7 +50,6 @@ const INITIAL_STATE: DraftData = {
   name: "",
   mode: "BASIC",
   days: [],
-  isSuggested: false,
   isStarted: false,
   initialSnapshot: "",
 }
@@ -80,13 +71,12 @@ export const useWorkoutPlanDraftStore = create<WorkoutPlanDraftState>()(set => {
 
   return {
     ...INITIAL_STATE,
-    start: ({ planId, name, mode, days, isSuggested }) =>
+    start: ({ planId, name, mode, days }) =>
       set({
         planId,
         name,
         mode,
         days,
-        isSuggested,
         isStarted: true,
         initialSnapshot: toDraftSnapshot({ name, mode, days }),
       }),

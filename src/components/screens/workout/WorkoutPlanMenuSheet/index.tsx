@@ -3,7 +3,6 @@ import {
   Folder,
   History,
   SlidersHorizontal,
-  Sparkle,
 } from "lucide-react-native"
 import { View } from "react-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
@@ -20,7 +19,6 @@ type Props = {
   onOpenPlan: () => void
   onOpenHistory: () => void
   onOpenPlans: () => void
-  onGenerate: () => void
   onOpenPreferences: () => void
 }
 
@@ -32,7 +30,6 @@ export const WorkoutPlanMenuSheet = ({
   onOpenPlan,
   onOpenHistory,
   onOpenPlans,
-  onGenerate,
   onOpenPreferences,
 }: Props) => (
   <BottomSheet
@@ -60,12 +57,6 @@ export const WorkoutPlanMenuSheet = ({
         tone="brand"
         label={COPY.plans}
         onPress={onOpenPlans}
-      />
-      <Settings.Row
-        icon={Sparkle}
-        tone="brand"
-        label={COPY.generate}
-        onPress={onGenerate}
       />
       <Settings.Row
         icon={SlidersHorizontal}

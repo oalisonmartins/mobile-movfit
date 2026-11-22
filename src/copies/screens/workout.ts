@@ -52,16 +52,13 @@ const WORKOUT_COPY = {
     plan: "Ver o plano da semana",
     history: "Histórico de treinos",
     plans: "Meus planos",
-    generate: "Gerar novo plano",
     preferences: "Preferências de treino",
   },
   empty: {
     title: "Você ainda não tem um plano",
-    describe: (days: number, minMinutes: number, maxMinutes: number) =>
-      `Montamos um com as suas respostas: ${days} ${days === 1 ? "treino" : "treinos"} por semana, de ${minMinutes} a ${maxMinutes} min. Depois é só ajustar.`,
-    fallback: "Montamos um com as suas respostas. Depois é só ajustar.",
-    generate: "Gerar meu plano",
-    scratch: "Montar do zero",
+    description:
+      "Escolha os dias e os exercícios da sua semana. Depois é só ajustar quando quiser.",
+    scratch: "Montar meu plano",
     plans: "Ver meus planos",
   },
 } as const

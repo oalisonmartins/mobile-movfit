@@ -3,7 +3,6 @@ const WORKOUT_PLAN_EDITOR_COPY = {
   editTitle: "Editar plano",
   cancel: "Cancelar",
   guide: "Como funciona o treino",
-  suggested: "Montamos este plano com as suas respostas. Ajuste o que quiser.",
   nameLabel: "Nome do plano",
   namePlaceholder: "Ex.: Meu plano",
   defaultName: "Meu plano",

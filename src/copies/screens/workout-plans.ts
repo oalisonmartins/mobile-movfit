@@ -1,6 +1,6 @@
 const WORKOUT_PLANS_COPY = {
   title: "Meus planos",
-  newPlan: "Gerar novo plano",
+  newPlan: "Criar novo plano",
   current: "Em uso",
   activeLabel: "Em uso",
   describePrevious: (count: number) => `Anteriores · ${count}`,
@@ -13,7 +13,7 @@ const WORKOUT_PLANS_COPY = {
     title: "Nenhum plano ainda",
     description:
       "Os planos que você montar ficam guardados aqui para consultar ou voltar a usar.",
-    action: "Gerar meu plano",
+    action: "Montar meu plano",
   },
 } as const
 

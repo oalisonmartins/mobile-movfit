@@ -28,8 +28,3 @@ export interface DayDraft {
   minutes: string
   exercises: ExerciseDraft[]
 }
-
-export interface WorkoutTemplate {
-  name: string
-  exercises: ExerciseDraft[]
-}

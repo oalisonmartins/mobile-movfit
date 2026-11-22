@@ -31,14 +31,10 @@ import { buildWorkoutPlanInput } from "@/utils/workouts/build-workout-plan-input
 import { countWorkingSets } from "@/utils/workouts/count-working-sets"
 import { createDayDraftsFromPlan } from "@/utils/workouts/create-day-drafts-from-plan"
 import { hasSystemSetTypes } from "@/utils/workouts/set-types/has-system-set-types"
-import { suggestWorkoutPlan } from "@/utils/workouts/suggest-workout-plan"
 import { validateWorkoutPlanDraft } from "@/utils/workouts/validate-workout-plan-draft"
 
 const useWorkoutPlanEditor = () => {
-  const { planId = "", isBlank } = useLocalSearchParams<{
-    planId?: string
-    isBlank?: string
-  }>()
+  const { planId = "" } = useLocalSearchParams<{ planId?: string }>()
   const isEditing = planId.length > 0
   const preference = useWorkoutPreference()
   const plan = useWorkoutPlan(planId)
@@ -73,7 +69,6 @@ const useWorkoutPlanEditor = () => {
           workoutSetTypes.data ?? [],
           unitSystem,
         ),
-        isSuggested: false,
       })
       return
     }
@@ -83,23 +78,18 @@ const useWorkoutPlanEditor = () => {
       name: WORKOUT_PLAN_EDITOR_COPY.defaultName,
       mode:
         preference.data.experienceLevel === "BEGINNER" ? "BASIC" : "ADVANCED",
-      days:
-        isBlank === "true"
-          ? WEEK_DAYS.map(weekDay => ({
-              weekDay,
-              isRest: true,
-              name: "",
-              minutes: "0",
-              exercises: [],
-            }))
-          : suggestWorkoutPlan(preference.data, unitSystem),
-      isSuggested: isBlank !== "true",
+      days: WEEK_DAYS.map(weekDay => ({
+        weekDay,
+        isRest: true,
+        name: "",
+        minutes: "0",
+        exercises: [],
+      })),
     })
   }, [
     isReady,
     isDraftForThisPlan,
     isEditing,
-    isBlank,
     planId,
     plan.data,
     planDays.data,
@@ -249,7 +239,6 @@ const useWorkoutPlanEditor = () => {
     },
     onCancel: () => (isDirty ? setIsDiscardOpen(true) : leave()),
     onOpenGuide: guide.openGuide,
-    isSuggested: draft.isSuggested,
     name: {
       value: draft.name,
       error: errors.name,

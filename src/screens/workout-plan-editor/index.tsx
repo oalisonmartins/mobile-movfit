@@ -10,7 +10,6 @@ import { SegmentedControl } from "@/components/common/SegmentedControl"
 import { Text } from "@/components/common/Text"
 import { WeekDayPicker } from "@/components/common/WeekDayPicker"
 import { TrainingGuide } from "@/components/screens/workout/TrainingGuide"
-import { SuggestedNotice } from "@/components/screens/workout-plan-editor/SuggestedNotice"
 import { TrainingList } from "@/components/screens/workout-plan-editor/TrainingList"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
@@ -25,7 +24,6 @@ export const WorkoutPlanEditorScreen = ({
   refresh,
   onCancel,
   onOpenGuide,
-  isSuggested,
   name,
   days,
   trainings,
@@ -47,9 +45,6 @@ export const WorkoutPlanEditorScreen = ({
 
     return (
       <>
-        {isSuggested ? (
-          <SuggestedNotice text={WORKOUT_PLAN_EDITOR_COPY.suggested} />
-        ) : null}
         <Input
           label={WORKOUT_PLAN_EDITOR_COPY.nameLabel}
           placeholder={WORKOUT_PLAN_EDITOR_COPY.namePlaceholder}
