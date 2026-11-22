@@ -35,7 +35,9 @@ export const BarcodeScannerScreen = ({
   const { scanner } = colors
 
   const renderContent = () => {
-    if (isPermissionPending) return null
+    if (isPermissionPending) {
+      return null
+    }
 
     if (!isGranted)
       return (
@@ -52,11 +54,13 @@ export const BarcodeScannerScreen = ({
     return (
       <>
         <CameraView style={StyleSheet.absoluteFill} facing="back" {...camera} />
+
         <View style={StyleSheet.absoluteFill}>
           <View
             style={[styles.topArea, { backgroundColor: scanner.overlay }]}
           />
           <ScanFrame isScanning={isScanning} />
+
           <View
             style={[styles.bottomArea, { backgroundColor: scanner.overlay }]}
           >

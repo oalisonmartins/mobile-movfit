@@ -78,7 +78,7 @@ export const RecipeCard = ({
         </Pressable>
       </View>
 
-      {isExistingRecipe ? null : (
+      {!isExistingRecipe && (
         <Input
           label="Nome da receita"
           placeholder="Ex.: Panqueca proteica"
@@ -99,22 +99,22 @@ export const RecipeCard = ({
               calories={calculateFoodDraftCalories(ingredient)}
               isFirst={ingredientIndex === 0}
               onRemove={
-                isExistingRecipe
-                  ? undefined
-                  : () => onRemoveIngredient(ingredient.foodId)
+                !isExistingRecipe
+                  ? () => onRemoveIngredient(ingredient.foodId)
+                  : undefined
               }
             />
           ))}
         </View>
       )}
 
-      {ingredientsError ? (
+      {ingredientsError && (
         <Text variant="caption" tone="danger">
           {ingredientsError}
         </Text>
-      ) : null}
+      )}
 
-      {isExistingRecipe ? null : (
+      {!isExistingRecipe && (
         <AddFoodLink
           mealName={recipeName}
           label="Adicionar ingrediente"

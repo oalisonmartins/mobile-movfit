@@ -57,7 +57,13 @@ export const RecipeEditorScreen = ({
     return (
       <>
         <View style={styles.identity}>
-          <CoverPicker {...cover} />
+          <CoverPicker
+            isUploading={cover.isUploading}
+            imageUrl={cover.imageUrl}
+            onPress={cover.onPress}
+            category={cover.category}
+          />
+
           <View style={styles.fields}>
             <TextInput
               value={name.value}
@@ -84,6 +90,7 @@ export const RecipeEditorScreen = ({
             />
           </View>
         </View>
+
         {name.error ? (
           <Text variant="caption" color={colors.text.danger}>
             {name.error}
