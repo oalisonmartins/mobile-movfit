@@ -39,10 +39,18 @@ export const TodayScreen = ({
         refreshing={isRefreshing}
         contentStyle={styles.content}
       >
-        <TodayHeader {...header} />
+        <TodayHeader
+          dateLabel={header.dateLabel}
+          greeting={header.greeting}
+          initials={header.initials}
+          onAvatarPress={header.onAvatarPress}
+          onNotificationsPress={header.onNotificationsPress}
+          progress={header.progress}
+          unreadNotificationsCount={header.unreadNotificationsCount}
+        />
         <OfflineBanner />
 
-        {isPending ? (
+        {isPending && (
           <PageSkeleton.Root accessibilityLabel={TODAY_COPY.loading}>
             <PageSkeleton.Stats />
             <PageSkeleton.Label />
@@ -50,13 +58,13 @@ export const TodayScreen = ({
             <PageSkeleton.Label width={80} />
             <PageSkeleton.List />
           </PageSkeleton.Root>
-        ) : null}
+        )}
 
-        {!isPending && error ? (
+        {!isPending && error && (
           <ErrorState message={error.message} onRetry={refresh} />
-        ) : null}
+        )}
 
-        {!isPending && !error ? (
+        {!isPending && !error && (
           <>
             <DailyGoals
               goals={goals}
@@ -64,20 +72,27 @@ export const TodayScreen = ({
               onDrinkPress={onDrinkPress}
               onTrainPress={onTrainPress}
             />
+
             {firstDayChecklist ? (
               <FirstDayChecklist checklist={firstDayChecklist} />
             ) : (
               <>
                 <NextActionCard nextAction={nextAction} />
                 <TodayAgenda agenda={agenda} />
-                {weekSummaryLink ? (
-                  <WeekSummaryLink {...weekSummaryLink} />
-                ) : null}
+
+                {weekSummaryLink && (
+                  <WeekSummaryLink
+                    description={weekSummaryLink.description}
+                    title={weekSummaryLink.title}
+                    onPress={weekSummaryLink.onPress}
+                  />
+                )}
               </>
             )}
           </>
-        ) : null}
+        )}
       </Screen>
+
       <AreaGlow area="today" />
     </View>
   )

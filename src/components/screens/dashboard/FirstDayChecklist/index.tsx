@@ -36,6 +36,7 @@ export const FirstDayChecklist = ({ checklist }: Props) => {
         <Text variant="sm" tone="muted" style={styles.description}>
           {TODAY_COPY.firstDay.description}
         </Text>
+
         <View>
           {checklist.items.map(({ key, ...item }, index) => (
             <Item key={key} isFirst={index === 0} {...item} />

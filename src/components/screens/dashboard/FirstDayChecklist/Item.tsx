@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from "react-native"
-import { useUnistyles } from "react-native-unistyles"
+import { Pressable, View } from "react-native"
+import { StyleSheet, useUnistyles } from "react-native-unistyles"
 import { Icon, type IconName } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
-import { type AreaName, radii, spacing } from "@/constants/theme"
+import { type AreaName, motion, radii, spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
 
 const ITEM_MIN_HEIGHT = 62
@@ -34,9 +34,14 @@ export const Item = ({
   onPress,
 }: Props) => {
   const {
-    theme: { colors, motion },
+    theme: { colors },
   } = useUnistyles()
-  const areaColors = colors.area[area]
+
+  styles.useVariants({
+    area,
+    isDone,
+    isFirst,
+  })
 
   return (
     <Pressable
@@ -45,38 +50,25 @@ export const Item = ({
       accessibilityLabel={`${title}, ${isDone ? TODAY_COPY.firstDay.done : TODAY_COPY.firstDay.pending}. ${description}`}
       style={({ pressed }) => [
         styles.item,
-        !isFirst && {
-          borderTopWidth: StyleSheet.hairlineWidth * 2,
-          borderTopColor: colors.today.agendaDivider,
-        },
         { opacity: pressed ? motion.pressedOpacity : 1 },
       ]}
     >
-      <View
-        style={[
-          styles.marker,
-          isDone
-            ? { backgroundColor: colors.today.doneBackground }
-            : {
-                borderWidth: MARKER_BORDER_WIDTH,
-                borderColor: colors.choice.border,
-              },
-        ]}
-      >
-        {isDone ? (
+      <View style={styles.marker}>
+        {isDone && (
           <Icon
             name="check"
             size={CHECK_SIZE}
             color={colors.today.doneIcon}
             strokeWidth={CHECK_STROKE_WIDTH}
           />
-        ) : null}
+        )}
       </View>
+
       <View style={styles.texts}>
         <Text
           variant="bodyStrong"
           tone={isDone ? "muted" : "primary"}
-          style={isDone ? styles.doneTitle : undefined}
+          style={isDone && styles.doneTitle}
         >
           {title}
         </Text>
@@ -84,19 +76,28 @@ export const Item = ({
           {description}
         </Text>
       </View>
-      <View style={[styles.iconTile, { backgroundColor: areaColors.soft }]}>
-        <Icon name={icon} size={ICON_SIZE} color={areaColors.accent} />
+
+      <View style={styles.iconTile}>
+        <Icon name={icon} size={ICON_SIZE} color={colors.area[area].accent} />
       </View>
     </Pressable>
   )
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create(theme => ({
   item: {
     minHeight: ITEM_MIN_HEIGHT,
     flexDirection: "row",
     alignItems: "center",
     gap: spacing[3],
+    variants: {
+      isFirst: {
+        false: {
+          borderTopWidth: StyleSheet.hairlineWidth * 2,
+          borderTopColor: theme.colors.today.agendaDivider,
+        },
+      },
+    },
   },
   marker: {
     width: MARKER_SIZE,
@@ -104,6 +105,17 @@ const styles = StyleSheet.create({
     borderRadius: radii.full,
     alignItems: "center",
     justifyContent: "center",
+    variants: {
+      isDone: {
+        true: {
+          backgroundColor: theme.colors.today.doneBackground,
+        },
+        false: {
+          borderWidth: MARKER_BORDER_WIDTH,
+          borderColor: theme.colors.choice.border,
+        },
+      },
+    },
   },
   texts: {
     flex: 1,
@@ -117,5 +129,27 @@ const styles = StyleSheet.create({
     borderRadius: ICON_TILE_RADIUS,
     alignItems: "center",
     justifyContent: "center",
+    variants: {
+      area: {
+        diet: {
+          backgroundColor: theme.colors.area.diet.soft,
+        },
+        water: {
+          backgroundColor: theme.colors.area.water.soft,
+        },
+        workout: {
+          backgroundColor: theme.colors.area.workout.soft,
+        },
+        progress: {
+          backgroundColor: theme.colors.area.progress.soft,
+        },
+        profile: {
+          backgroundColor: theme.colors.area.profile.soft,
+        },
+        today: {
+          backgroundColor: theme.colors.area.today.soft,
+        },
+      },
+    },
   },
-})
+}))
