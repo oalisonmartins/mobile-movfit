@@ -20,6 +20,7 @@ import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-pr
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import {
   getEntryOrderKey,
@@ -136,10 +137,6 @@ const useDiet = () => {
   const queries = [diet, dietMeals, preference, progress, entries, loggedDays]
   const isRefreshing = queries.some(query => query.isRefetching)
 
-  const refresh = () => {
-    for (const query of queries) query.refetch()
-  }
-
   const activeDiet = diet.data ?? null
   const dietName = activeDiet?.name || DIET_COPY.defaultDietName
   const meals = dietMeals.data ?? []
@@ -233,7 +230,7 @@ const useDiet = () => {
     isPending: diet.isPending || preference.isPending,
     error: diet.error ?? preference.error,
     isRefreshing,
-    refresh,
+    refresh: () => refetchEnabledQueries(queries),
     hasDiet: activeDiet !== null,
     selectedTab,
     onTabChange: setSelectedTab,

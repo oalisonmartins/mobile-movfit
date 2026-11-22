@@ -9,6 +9,7 @@ import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-pr
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
@@ -88,10 +89,7 @@ const useDietDetail = () => {
   return {
     isPending: diet.isPending,
     error: diet.error,
-    refresh: () => {
-      diet.refetch()
-      dietMeals.refetch()
-    },
+    refresh: () => refetchEnabledQueries([diet, dietMeals]),
     onBack: router.back,
     title: dietName,
     subtitle: selectedDiet?.isActive

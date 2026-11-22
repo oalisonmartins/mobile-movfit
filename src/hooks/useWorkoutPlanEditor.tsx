@@ -20,6 +20,7 @@ import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-prefer
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useGuideAutoOpen } from "@/hooks/use-guide-auto-open"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import {
   toDraftSnapshot,
@@ -232,11 +233,7 @@ const useWorkoutPlanEditor = () => {
     isPending: !isDraftForThisPlan && !preference.isError && !plan.isError,
     errorMessage:
       (preference.error ?? plan.error ?? planDays.error)?.message ?? null,
-    refresh: () => {
-      preference.refetch()
-      plan.refetch()
-      planDays.refetch()
-    },
+    refresh: () => refetchEnabledQueries([preference, plan, planDays]),
     onCancel: () => (isDirty ? setIsDiscardOpen(true) : leave()),
     onOpenGuide: guide.openGuide,
     name: {

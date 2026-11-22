@@ -14,6 +14,7 @@ import { useWorkoutPlans } from "@/hooks/queries/workout/use-workout-plans"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import type { WeekSplitDay, WeekTrailStatus } from "@/types/training-volume"
 import type { WorkoutSession } from "@/types/workout-session"
@@ -290,18 +291,13 @@ const useWorkout = () => {
     router.navigate(href)
   }
 
-  const refresh = () => {
-    plan.refetch()
-    planDays.refetch()
-  }
-
   const planName = activePlan?.name || WORKOUT_COPY.defaultPlanName
 
   return {
     isPending: plan.isPending || (activePlan !== null && planDays.isPending),
     error: plan.error ?? planDays.error,
     isRefreshing: plan.isRefetching || planDays.isRefetching,
-    refresh,
+    refresh: () => refetchEnabledQueries([plan, planDays]),
     hasPlan: activePlan !== null,
     header: {
       initials: getInitials(me.name ?? "") || "·",

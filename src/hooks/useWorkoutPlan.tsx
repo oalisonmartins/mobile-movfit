@@ -13,6 +13,7 @@ import { useActivateWorkoutPlan } from "@/hooks/mutations/workout/use-activate-w
 import { useWorkoutPlan as useWorkoutPlanQuery } from "@/hooks/queries/workout/use-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { isUuid } from "@/utils/is-uuid"
@@ -77,10 +78,7 @@ const useWorkoutPlan = () => {
     hasPlan,
     isPending: hasPlan && (plan.isPending || planDays.isPending),
     errorMessage: (plan.error ?? planDays.error)?.message ?? null,
-    refresh: () => {
-      plan.refetch()
-      planDays.refetch()
-    },
+    refresh: () => refetchEnabledQueries([plan, planDays]),
     onBack: router.back,
     onCreate: () => router.navigate("/workout/editor"),
     onEdit: () =>

@@ -12,6 +12,7 @@ import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import { useCustomMealTypes } from "@/stores/custom-meal-types"
 import type {
@@ -438,11 +439,7 @@ const useDietEditor = (mode: DietEditorMode) => {
     errorMessage: hasNoDietToEdit
       ? DIET_EDITOR_COPY.noActiveDiet
       : loadError?.message,
-    refresh: () => {
-      preference.refetch()
-      editedDiet.refetch()
-      dietMeals.refetch()
-    },
+    refresh: () => refetchEnabledQueries([preference, editedDiet, dietMeals]),
     onCancel: cancel,
     name: {
       value: draft?.name ?? "",

@@ -5,6 +5,7 @@ import { useWorkoutPlan } from "@/hooks/queries/workout/use-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { useWorkoutSessionStore } from "@/stores/workout"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
@@ -102,10 +103,7 @@ const useTrainingDay = () => {
   return {
     isPending,
     errorMessage,
-    refresh: () => {
-      plan.refetch()
-      planDays.refetch()
-    },
+    refresh: () => refetchEnabledQueries([plan, planDays]),
     onBack: router.back,
     onEdit: () =>
       router.navigate({ pathname: "/workout/editor", params: { planId } }),

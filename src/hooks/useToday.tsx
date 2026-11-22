@@ -18,6 +18,7 @@ import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWeekSummaryData } from "@/hooks/useWeeklySummary"
+import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import {
   type FirstDayItem,
@@ -110,9 +111,7 @@ const useToday = () => {
   const error = [nutrition, water].find(query => query.isError)?.error
   const isRefreshing = queries.some(query => query.isRefetching)
 
-  const refresh = () => {
-    for (const query of queries) query.refetch()
-  }
+  const refresh = () => refetchEnabledQueries(queries)
 
   const workoutDay = findWorkoutDay(planDays.data)
   const isWorkoutDay = workoutDay !== undefined && !workoutDay.isRest
