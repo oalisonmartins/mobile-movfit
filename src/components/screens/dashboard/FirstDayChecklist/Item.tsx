@@ -46,7 +46,9 @@ export const Item = ({
   return (
     <Pressable
       onPress={onPress}
+      disabled={isDone}
       accessibilityRole="button"
+      accessibilityState={{ disabled: isDone }}
       accessibilityLabel={`${title}, ${isDone ? TODAY_COPY.firstDay.done : TODAY_COPY.firstDay.pending}. ${description}`}
       style={({ pressed }) => [
         styles.item,

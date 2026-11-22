@@ -2,7 +2,6 @@ import { isToday as isDateToday, isTomorrow } from "date-fns"
 import { router } from "expo-router"
 import { useEffect, useState } from "react"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
-import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { TODAY_COPY } from "@/copies/screens/today"
 import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
@@ -45,11 +44,9 @@ import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { getWeightReminderOccurrences } from "@/utils/progress/get-weight-reminder-occurrences"
 import { formatVolume } from "@/utils/units/format-volume"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
-import { findNextWorkoutDay } from "@/utils/workouts/find-next-workout-day"
 import { findTodaySession } from "@/utils/workouts/find-today-session"
 import { findWeekSplitDay } from "@/utils/workouts/find-week-split-day"
 import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
-import { getYesterdayWeekDay } from "@/utils/workouts/get-yesterday-week-day"
 
 const describeReminderDate = (date: Date) => {
   const time = formatTime(date)
@@ -97,9 +94,19 @@ const useToday = () => {
   const completeFirstDayItem = useFirstDayChecklistStore(
     state => state.complete,
   )
+  const firstDayEligibility = useFirstDayChecklistStore(
+    state => state.eligibilityByUser[me.id],
+  )
+  const setFirstDayEligibility = useFirstDayChecklistStore(
+    state => state.setEligibility,
+  )
 
   const queries = [nutrition, water, diet, dietMeals, entries, plan, planDays]
-  const isPending = nutrition.isPending || water.isPending
+  const isFirstDayEligibilityPending =
+    !hasFirstDayHydrated ||
+    (!firstDayEligibility && (diet.isPending || plan.isPending))
+  const isPending =
+    nutrition.isPending || water.isPending || isFirstDayEligibilityPending
   const error = [nutrition, water].find(query => query.isError)?.error
   const isRefreshing = queries.some(query => query.isRefetching)
 
@@ -139,28 +146,45 @@ const useToday = () => {
     isWaterGoalReached,
   })
 
-  const hasLoggedFood = (entries.data?.length ?? 0) > 0
+  const hasActiveDiet = Boolean(diet.data)
   const hasDrunkWater = consumedWater > 0
+  const hasActivePlan = Boolean(plan.data)
+
+  const canResolveFirstDayEligibility =
+    hasFirstDayHydrated &&
+    !firstDayEligibility &&
+    diet.isSuccess &&
+    plan.isSuccess &&
+    water.isSuccess
 
   useEffect(() => {
-    if (hasLoggedFood) completeFirstDayItem(me.id, "breakfast")
-    if (hasDrunkWater) completeFirstDayItem(me.id, "water")
-  }, [completeFirstDayItem, hasDrunkWater, hasLoggedFood, me.id])
+    if (!canResolveFirstDayEligibility) {
+      return
+    }
 
-  const nextWorkoutDay = findNextWorkoutDay(
-    planDays.data,
-    getYesterdayWeekDay(),
-  )
-  const nextWorkoutLetter =
-    planDays.data && nextWorkoutDay
-      ? (findWeekSplitDay(buildWeekSplit(planDays.data), nextWorkoutDay.id)
-          ?.letter ?? "")
-      : ""
+    const isFirstAccess = !hasActiveDiet && !hasActivePlan && !hasDrunkWater
+
+    setFirstDayEligibility(me.id, isFirstAccess ? "eligible" : "ineligible")
+  }, [
+    canResolveFirstDayEligibility,
+    hasActiveDiet,
+    hasActivePlan,
+    hasDrunkWater,
+    me.id,
+    setFirstDayEligibility,
+  ])
+
+  useEffect(() => {
+    if (hasActiveDiet) completeFirstDayItem(me.id, "diet")
+    if (hasDrunkWater) completeFirstDayItem(me.id, "water")
+    if (hasActivePlan) completeFirstDayItem(me.id, "workout")
+  }, [completeFirstDayItem, hasActiveDiet, hasDrunkWater, hasActivePlan, me.id])
+
   const isFirstDayItemDone = (item: FirstDayItem) =>
     completedFirstDayItems.includes(item)
   const isFirstDayFinished =
-    !hasFirstDayHydrated ||
-    (isFirstDayItemDone("breakfast") &&
+    firstDayEligibility !== "eligible" ||
+    (isFirstDayItemDone("diet") &&
       isFirstDayItemDone("water") &&
       isFirstDayItemDone("workout"))
 
@@ -258,20 +282,6 @@ const useToday = () => {
     } finally {
       setIsLoggingMeal(false)
     }
-  }
-
-  const openNextWorkoutDay = () => {
-    completeFirstDayItem(me.id, "workout")
-
-    if (!nextWorkoutDay) {
-      router.navigate("/workout")
-      return
-    }
-
-    router.push({
-      pathname: "/workout/day/[id]",
-      params: { id: nextWorkoutDay.id },
-    })
   }
 
   const openWorkoutDay = () => {
@@ -384,44 +394,31 @@ const useToday = () => {
     : {
         items: [
           {
-            key: "breakfast",
-            title: TODAY_COPY.firstDay.breakfast,
-            description: TODAY_COPY.firstDay.breakfastDescription,
+            key: "diet",
+            title: TODAY_COPY.firstDay.diet,
+            description: TODAY_COPY.firstDay.dietDescription,
             icon: "utensils" as const,
             area: "diet" as const,
-            isDone: isFirstDayItemDone("breakfast"),
-            onPress: () => router.navigate("/diet"),
+            isDone: isFirstDayItemDone("diet"),
+            onPress: () => router.push("/diet/new"),
           },
           {
             key: "water",
             title: TODAY_COPY.firstDay.water,
-            description: TODAY_COPY.firstDay.describeWater(
-              formatVolume(quickWaterAmount, unitSystem),
-            ),
+            description: TODAY_COPY.firstDay.waterDescription,
             icon: "droplet" as const,
             area: "water" as const,
             isDone: isFirstDayItemDone("water"),
-            onPress: addWater,
+            onPress: () => router.push("/hydration"),
           },
           {
             key: "workout",
-            title: nextWorkoutDay
-              ? TODAY_COPY.firstDay.describeWorkout(
-                  WEEK_DAY_LABELS[nextWorkoutDay.weekDay]
-                    .replace("-feira", "")
-                    .toLowerCase(),
-                )
-              : TODAY_COPY.firstDay.workoutFallback,
-            description: nextWorkoutDay
-              ? TODAY_COPY.firstDay.describeWorkoutDetails(
-                  nextWorkoutLetter,
-                  nextWorkoutDay.name,
-                )
-              : TODAY_COPY.firstDay.workoutFallbackDescription,
+            title: TODAY_COPY.firstDay.workout,
+            description: TODAY_COPY.firstDay.workoutDescription,
             icon: "dumbbell" as const,
             area: "workout" as const,
             isDone: isFirstDayItemDone("workout"),
-            onPress: openNextWorkoutDay,
+            onPress: () => router.push("/workout/editor"),
           },
         ],
       }
