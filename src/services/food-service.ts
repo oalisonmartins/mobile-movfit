@@ -2,7 +2,7 @@ import { protectedApi } from "@/lib/axios/protected-api"
 import type { Food } from "@/types/diet"
 import { toApiError } from "@/utils/to-api-error"
 
-const SEARCH_LIMIT = 20
+const SEARCH_LIMIT = 50
 
 interface FoodsResponse {
   foods: Food[]
