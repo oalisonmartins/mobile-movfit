@@ -49,6 +49,8 @@
         "expo-build-properties",
         {
           "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }",
             "extraMavenRepos": [
               "../../node_modules/@notifee/react-native/android/libs"
             ]
@@ -94,6 +96,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a40624dc-b9a2-4f59-80e0-2ff5471a9059"
+      }
     }
   }
 }
