@@ -1,8 +1,6 @@
 import type { UnitSystem } from "@/enums/profile"
 import type { ProgressionRule } from "@/types/progression"
 
-export const USE_PROGRESSION_MOCKS = true
-
 export const DEFAULT_PROGRESSION_RULE: ProgressionRule = {
   minReps: 8,
   maxReps: 12,
