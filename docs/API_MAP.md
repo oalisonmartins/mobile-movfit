@@ -73,17 +73,24 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | POST | `/workouts/set-types` | ✓ | `{ name, isWorkingSet? }` | `{ workoutSetType }` (409 se o nome já existir) | Seletor → Criar tipo personalizado (`useCreateWorkoutSetType`) |
 | DELETE | `/workouts/set-types/:id` | ✓ | — | 204; séries planejadas voltam para "Válida" | Seletor → Remover tipo personalizado (`useDeleteWorkoutSetType`) |
 
-### Endpoints já escritos no app, mas ainda atrás de mock
+### Endpoints integrados nesta etapa
 
-Estão implementados com a chamada real pronta e uma flag que decide entre mock e rede. Trocar a flag para `false` quando o endpoint existir.
+| Método | Path | Corpo / Query | Resposta | Onde |
+|---|---|---|---|---|
+| POST | `/workouts/sessions` | `{ clientId, workoutDayId, startedAt, completedAt, totalRestedTimeInSeconds, exercises[{ workoutExerciseId, sets[{ typeId, isPlanned, reps, weight, repsInReserve, notes, completedAt }] }] }`; `weight` no sistema de unidades do perfil e `clientId` = id local da sessão (reenvio não duplica) | `{ unitSystem, workoutSession }` | `services/workout-session-service.ts` (`saveCompletedSession`, `syncPending`) |
+| GET | `/workouts/sessions/me` | `from?`, `to?` (padrão: últimos 90 dias) | `{ unitSystem, workoutSessions[] }` | `workoutSessionService.pullHistory`, mesclado ao histórico local em `useWorkoutSessionSync` |
+| POST | `/auth/social` | `{ provider, identityToken, name? }` | `{ accessToken, refreshToken }` | `useSocialSignIn` (`IS_SOCIAL_AUTH_ENABLED = true`; precisa dos client IDs no `.env`) |
+| PATCH | `/workouts/preferences/me` | `{ experienceLevel?, sessionsDuration?, availableWeekDays?, emphasizedMuscles? }` | `{ workoutPreference }` | `useUpdateWorkoutPreference` (`IS_WORKOUT_PREFERENCE_UPDATE_ENABLED = true`) |
+| GET | `/users/me/export` | — | JSON com todos os dados | Configurações → Exportar meus dados (salvo em arquivo e aberto no compartilhamento do sistema) |
+| DELETE | `/users/me` | — | 204 | Configurações → Excluir conta; em seguida limpa sessão, cache e dados locais do usuário |
 
-| Método | Path | Query | Resposta | Flag | Hook |
-|---|---|---|---|---|---|
-| GET | `/exercises` | `name?`, `muscle?`, `limit`, `offset` | `{ exercises[] }` | `USE_EXERCISE_MOCKS` (`src/constants/exercises.ts`) | `useExerciseSearch` |
-| GET | `/workout-exercises/:id/progression` | — | `{ progression: { action, title, description, target{ weightInKg, reps }, variationName } }` | `USE_PROGRESSION_MOCKS` (`src/constants/progression.ts`) | `useExerciseProgression` |
-| GET (SSE) | `/notification/stream` | — | evento `weight-log-notification` | `IS_NOTIFICATION_STREAM_ENABLED` (`src/constants/features.ts`, hoje `false`) | `useNotificationStream` |
-| POST | `/auth/social` | `{ provider, identityToken, name? }` | `{ accessToken, refreshToken }` | `IS_SOCIAL_AUTH_ENABLED` (hoje `false`; precisa do endpoint publicado e dos client IDs no `.env`) | `useSocialSignIn` |
-| PATCH | `/workouts/preferences/me` | `{ experienceLevel?, sessionsDuration?, availableWeekDays?, emphasizedMuscles? }` | `{ workoutPreference }` | `IS_WORKOUT_PREFERENCE_UPDATE_ENABLED` (hoje `false`; com a flag desligada, a linha Treino abre o editor de plano) | `useUpdateWorkoutPreference` |
+As sessões concluídas entram primeiro no histórico local (`movfit:workout-sessions`) e são enviadas em seguida. As que falham por rede ficam pendentes e são reenviadas ao abrir o app, ao voltar a conexão e antes do logout; as recusadas pelo servidor (4xx, exceto 401 e 429) não são reenviadas. A sequência (`IS_WORKOUT_STREAK_API_ENABLED = true`) vem do `/streak`, com o cálculo local como fallback.
+
+### Endpoint disponível, mas desligado
+
+| Método | Path | Motivo | Flag |
+|---|---|---|---|
+| GET (SSE) | `/notification/stream` | O lembrete de pesagem já é agendado localmente com Notifee; ligar o stream duplicaria o aviso | `IS_NOTIFICATION_STREAM_ENABLED = false` |
 
 ## TODO(api) — sem endpoint no backend
 
@@ -91,14 +98,10 @@ Implementados com mock tipado (`src/api/mocks/`) ou armazenamento local, sempre 
 
 | Funcionalidade | Como está no app | Onde |
 |---|---|---|
-| Sessões de treino (`WorkoutSession` / `WorkoutSet` existem só no schema) | Sessão em andamento e histórico salvos no aparelho (AsyncStorage: `movfit:workout-session` e `movfit:workout-sessions`) com o mesmo formato do schema: séries com tipo, reps, carga, RIR e observação. Detalhe de cada sessão em `workout/session/[id]` | `stores/workout.ts`, `types/workout-session.ts`, `components/screens/workout/Session`, `components/screens/workout/SessionReport` |
-| Sequência (streak) de treinos | Calculada a partir do histórico local enquanto `IS_WORKOUT_STREAK_API_ENABLED` for `false`; o endpoint `/streak` já está integrado, mas depende das sessões estarem no backend | `hooks/use-workout-streak.ts`, `utils/workouts/get-workout-streak.ts`, `components/screens/StreakCard.tsx` |
-| Progressão de carga e repetições | Calculada no app a partir do histórico local, com progressão dupla: exercício com carga soma reps até `maxReps` e sobe o `weightIncrement` (convertido para kg na sessão); peso corporal soma reps e depois sugere variação mais difícil ou carga extra; duas sessões abaixo de `minReps` geram deload | `utils/workouts/progression`, `api/mocks/progression.ts` |
+| Progressão de carga e repetições (não há endpoint de progressão) | Calculada no app a partir do histórico (local + sessões importadas do backend), com progressão dupla: exercício com carga soma reps até `maxReps` e sobe o `weightIncrement` (convertido para kg na sessão); peso corporal soma reps e depois sugere variação mais difícil ou carga extra; duas sessões abaixo de `minReps` geram deload | `utils/workouts/progression`, `api/mocks/progression.ts` |
 | Variações de exercícios de peso corporal (mais fácil / mais difícil) | Mock por nome do exercício | `api/mocks/bodyweight-variations.ts` |
-| Catálogo de exercícios | Mock em `api/mocks/exercises.ts` | `utils/exercises/search-exercises-mock.ts`, Novo treino |
+| Catálogo de exercícios (não há `/exercises` no backend; o exercício do plano é texto livre) | Catálogo local em `api/mocks/exercises.ts` | `utils/exercises/search-exercises-mock.ts`, Novo treino |
 | Assinatura, planos e checkout | Planos mockados; botões mostram "em breve" | `services/settings-service.ts`, `hooks/useSubscriptionPlans.tsx` |
-| Excluir conta | Mock + `clearSession()` | `services/settings-service.ts`, `hooks/mutations/auth/use-delete-account.ts` |
-| Exportar dados | Mock | `services/settings-service.ts`, `hooks/mutations/settings/use-export-data.ts` |
 | Preferências de notificação | Salvas localmente (`movfit:preferences`) | `stores/preferences.ts` |
 | Lista de notificações / marcar como lida | Guardadas localmente (`@movfit:notifications`), alimentadas pelas notificações locais do Notifee; o stream SSE está desligado | `stores/notifications.ts`, `utils/notifications/` |
 | Lembrete de pesagem | Notificações locais a cada 2 semanas às 07:00 no dia escolhido: as próximas 6 ocorrências são agendadas com Notifee (`TriggerType.TIMESTAMP`, sem repetição) e refeitas a cada abertura do app. A âncora do ciclo fica em `startsOn` | `services/weight-reminder-service.ts`, `hooks/use-weight-reminder-sync.ts`, `stores/weight-reminder.ts` |
