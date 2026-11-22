@@ -13,7 +13,10 @@ import { toast } from "@/lib/toast"
 const prepareCover = async (uri: string) => {
   const context = ImageManipulator.manipulate(uri)
 
-  context.resize({ width: COVER_IMAGE_WIDTH })
+  context.resize({
+    width: COVER_IMAGE_WIDTH,
+    height: COVER_IMAGE_WIDTH,
+  })
 
   const image = await context.renderAsync()
   const result = await image.saveAsync({
@@ -37,7 +40,9 @@ export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
 
     const asset = result.canceled ? null : result.assets[0]
 
-    if (!asset) return
+    if (!asset) {
+      return
+    }
 
     try {
       const uri = await prepareCover(asset.uri)
@@ -56,5 +61,8 @@ export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
     }
   }
 
-  return { pickCover, isUploading: uploadImage.isPending }
+  return {
+    pickCover,
+    isUploading: uploadImage.isPending,
+  }
 }
