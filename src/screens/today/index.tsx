@@ -12,15 +12,14 @@ import { TodayHeader } from "@/components/screens/dashboard/TodayHeader"
 import { WeekSummaryLink } from "@/components/screens/dashboard/WeekSummaryLink"
 import { spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
-import type { TodayState } from "@/hooks/useToday"
+import useToday from "@/hooks/useToday"
 
-type Props = TodayState
+interface TodayScreenProps extends ReturnType<typeof useToday> {}
 
 export const TodayScreen = ({
   isPending,
   error,
   isRefreshing,
-  refresh,
   header,
   goals,
   nextAction,
@@ -30,7 +29,8 @@ export const TodayScreen = ({
   onEatPress,
   onDrinkPress,
   onTrainPress,
-}: Props) => {
+  refresh,
+}: TodayScreenProps) => {
   return (
     <View style={styles.container}>
       <Screen

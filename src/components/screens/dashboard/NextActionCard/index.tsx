@@ -6,13 +6,19 @@ import { Icon, type IconName } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
 import { type AreaName, fonts, radii, sizes, spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
-import type { TodayState } from "@/hooks/useToday"
 
 const ICON_TILE_SIZE = 44
 const ICON_TILE_RADIUS = 14
 const TITLE_FONT_SIZE = 17
 
-type NextAction = TodayState["nextAction"]
+export type NextAction = {
+  kind: "water" | "done" | "workout" | "meal"
+  title: string
+  description: string
+  actionLabel: string | null
+  isLoading: boolean
+  onPress: () => void
+}
 
 const VISUALS: Record<NextAction["kind"], { icon: IconName; area: AreaName }> =
   {

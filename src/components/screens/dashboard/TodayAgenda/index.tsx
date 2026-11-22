@@ -4,15 +4,33 @@ import { Button } from "@/components/common/Button"
 import { Text } from "@/components/common/Text"
 import { radii, spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
-import type { TodayState } from "@/hooks/useToday"
 import { DoneBadge } from "./DoneBadge"
 import { Row } from "./Row"
 
-type Props = {
-  agenda: TodayState["agenda"]
+interface TodayAgendaProps {
+  agenda: {
+    water: {
+      description: string
+      isDone: boolean
+      actionLabel: string
+      isAdding: boolean
+      onAdd: () => void
+    }
+    workout: {
+      title: string
+      description: string
+      isDone: boolean
+      actionLabel: string
+      onStart: () => void
+    } | null
+    weight: {
+      description: string
+      onPress: () => void
+    }
+  }
 }
 
-export const TodayAgenda = ({ agenda }: Props) => {
+export const TodayAgenda = ({ agenda }: TodayAgendaProps) => {
   const {
     theme: { colors },
   } = useUnistyles()

@@ -4,18 +4,27 @@ import { Icon } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
 import { fonts, radii, spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
-import type { TodayState } from "@/hooks/useToday"
 import { Item } from "./Item"
 
 const TITLE_FONT_SIZE = 20
 const TITLE_LINE_HEIGHT = 25
 const HINT_ICON_SIZE = 20
 
-type Props = {
-  checklist: NonNullable<TodayState["firstDayChecklist"]>
+interface FirstDayChecklistProps {
+  checklist: {
+    items: {
+      key: string
+      title: string
+      description: string
+      icon: "utensils" | "droplet" | "dumbbell"
+      area: "diet" | "workout" | "water"
+      isDone: boolean
+      onPress: () => void
+    }[]
+  }
 }
 
-export const FirstDayChecklist = ({ checklist }: Props) => {
+export const FirstDayChecklist = ({ checklist }: FirstDayChecklistProps) => {
   const {
     theme: { colors },
   } = useUnistyles()

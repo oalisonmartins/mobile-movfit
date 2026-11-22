@@ -111,8 +111,6 @@ const useToday = () => {
   const error = [nutrition, water].find(query => query.isError)?.error
   const isRefreshing = queries.some(query => query.isRefetching)
 
-  const refresh = () => refetchEnabledQueries(queries)
-
   const workoutDay = findWorkoutDay(planDays.data)
   const isWorkoutDay = workoutDay !== undefined && !workoutDay.isRest
   const workoutLetter =
@@ -426,14 +424,14 @@ const useToday = () => {
     isPending,
     error,
     isRefreshing,
-    refresh,
+    refresh: () => refetchEnabledQueries(queries),
     header: {
-      initials: getInitials(me.name ?? "") || "·",
+      initials: getInitials(me.name) || "·",
       progress: dailyProgress.progress,
       dateLabel: `${formatWeekDayName(now)}, ${formatInTimezone(now, "d 'de' MMMM")}`,
       greeting: firstDayChecklist
-        ? TODAY_COPY.firstDay.welcome(getFirstName(me.name ?? ""))
-        : `${getGreetingByHour(now)}, ${getFirstName(me.name ?? "")}`,
+        ? TODAY_COPY.firstDay.welcome(getFirstName(me.name))
+        : `${getGreetingByHour(now)}, ${getFirstName(me.name)}`,
       unreadNotificationsCount,
       onAvatarPress: () => router.push("/profile"),
       onNotificationsPress: () => router.push("/notifications"),
@@ -442,23 +440,19 @@ const useToday = () => {
     nextAction: describeNextAction(),
     agenda,
     firstDayChecklist,
-    weekSummaryLink: weekSummary
-      ? {
-          title: WEEKLY_SUMMARY_COPY.todayLink.title,
-          description: WEEKLY_SUMMARY_COPY.todayLink.describe(
-            weekSummary.workout.done,
-            weekSummary.workout.planned,
-            weekSummary.diet.daysOnTarget,
-          ),
-          onPress: () => router.push("/weekly-summary"),
-        }
-      : null,
+    weekSummaryLink: weekSummary && {
+      title: WEEKLY_SUMMARY_COPY.todayLink.title,
+      description: WEEKLY_SUMMARY_COPY.todayLink.describe(
+        weekSummary.workout.done,
+        weekSummary.workout.planned,
+        weekSummary.diet.daysOnTarget,
+      ),
+      onPress: () => router.push("/weekly-summary"),
+    },
     onEatPress: () => router.navigate("/diet"),
     onDrinkPress: () => router.push("/hydration"),
     onTrainPress: () => router.navigate("/workout"),
   }
 }
-
-export type TodayState = ReturnType<typeof useToday>
 
 export default useToday

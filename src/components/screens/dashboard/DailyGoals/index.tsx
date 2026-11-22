@@ -2,11 +2,26 @@ import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { radii, spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
-import type { TodayState } from "@/hooks/useToday"
 import { Goal } from "./Goal"
 
 type Props = {
-  goals: TodayState["goals"]
+  goals: {
+    calories: {
+      value: string
+      description: string
+      progress: number
+    }
+    water: {
+      value: string
+      description: string
+      progress: number
+    }
+    training: {
+      value: string
+      description: string
+      progress: number
+    }
+  }
   onEatPress: () => void
   onDrinkPress: () => void
   onTrainPress: () => void
