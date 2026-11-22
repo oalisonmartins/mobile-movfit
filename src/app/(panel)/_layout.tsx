@@ -23,9 +23,9 @@ const TabsLayout = () => {
       }}
     >
       <Tabs.Screen name="index" options={{ title: "Hoje" }} />
-      <Tabs.Screen name="diet" options={{ title: "Dieta" }} />
-      <Tabs.Screen name="workout" options={{ title: "Treino" }} />
-      <Tabs.Screen name="progress" options={{ title: "Progresso" }} />
+      <Tabs.Screen name="diet/index" options={{ title: "Dieta" }} />
+      <Tabs.Screen name="workout/index" options={{ title: "Treino" }} />
+      <Tabs.Screen name="progress/index" options={{ title: "Progresso" }} />
     </Tabs>
   )
 }

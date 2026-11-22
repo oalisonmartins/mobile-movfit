@@ -10,9 +10,14 @@ export interface DockSlot {
 
 export const DOCK_SLOTS: DockSlot[] = [
   { name: "index", label: "Hoje", icon: "home", area: "today" },
-  { name: "diet", label: "Dieta", icon: "utensils", area: "diet" },
-  { name: "workout", label: "Treino", icon: "dumbbell", area: "workout" },
-  { name: "progress", label: "Progresso", icon: "trend", area: "progress" },
+  { name: "diet/index", label: "Dieta", icon: "utensils", area: "diet" },
+  { name: "workout/index", label: "Treino", icon: "dumbbell", area: "workout" },
+  {
+    name: "progress/index",
+    label: "Progresso",
+    icon: "trend",
+    area: "progress",
+  },
 ]
 
 export const getSlotIndex = (name: string) => {
