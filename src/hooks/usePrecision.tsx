@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useRef, useState } from "react"
 import type { ChoiceSheetOption } from "@/components/screens/precision/ChoiceSheet"
 import {
+  CONFIDENCE_LEVEL_LABELS,
   SWEAT_LEVEL_DESCRIPTIONS,
   SWEAT_LEVEL_LABELS,
   TRAINING_STYLE_DESCRIPTIONS,
@@ -9,13 +10,18 @@ import {
   WEIGHT_CHANGE_PACE_DESCRIPTIONS,
   WEIGHT_CHANGE_PACE_LABELS,
 } from "@/constants/labels"
-import { PRECISION_FIELDS, type PrecisionField } from "@/constants/precision"
+import {
+  MISSING_DATA_FIELD,
+  PRECISION_FIELDS,
+  type PrecisionField,
+} from "@/constants/precision"
 import {
   BODY_FAT_PERCENTAGE_RANGE,
   TARGET_DATE_MAX_YEARS,
   WEEKLY_CARDIO_MINUTES_RANGE,
   WEEKLY_WEIGHT_CHANGE_RATE,
 } from "@/constants/weight-change-pace"
+import { MACRO_TARGET_COPY } from "@/copies/screens/macro-target"
 import { PRECISION_COPY } from "@/copies/screens/precision"
 import {
   SWEAT_LEVELS,
@@ -26,6 +32,7 @@ import {
 import { TRAINING_STYLES, type TrainingStyle } from "@/enums/workout"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
 import { useUpdateWorkoutPreference } from "@/hooks/mutations/workout/use-update-workout-preference"
+import { useMacroTarget } from "@/hooks/queries/macro-target/use-macro-target"
 import { useHealthProfile } from "@/hooks/queries/profile/use-health-profile"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
@@ -74,6 +81,7 @@ const usePrecision = () => {
   const profile = useProfile(me.id)
   const workoutPreference = useWorkoutPreference()
   const healthProfile = useHealthProfile()
+  const macroTarget = useMacroTarget()
   const climate = useClimateAdjustment()
   const steps = useStepAdjustment()
   const updateProfile = useUpdateProfile()
@@ -275,6 +283,9 @@ const usePrecision = () => {
           },
         ]
       : []),
+  ]
+
+  const waterRows = [
     {
       key: "sweatLevel" as const,
       label: PRECISION_COPY.fields.sweatLevel.label,
@@ -350,6 +361,22 @@ const usePrecision = () => {
       ? editingField
       : "bodyFatPercentage"
   const valueCopy = PRECISION_COPY.fields[valueField]
+  const confidenceLevel = macroTarget.data?.confidence.level ?? "LOW"
+  const missingFields = (macroTarget.data?.confidence.missingData ?? []).map(
+    missingData => MISSING_DATA_FIELD[missingData],
+  )
+
+  const toPressableRow = (row: {
+    key: PrecisionField
+    label: string
+    value: string
+  }) => ({
+    ...row,
+    value: missingFields.includes(row.key)
+      ? `${row.value} · ${PRECISION_COPY.improvesTarget}`
+      : row.value,
+    onPress: () => openField(row.key),
+  })
 
   return {
     onBack: router.back,
@@ -361,14 +388,15 @@ const usePrecision = () => {
       workoutPreference.refetch()
       healthProfile.refetch()
     },
-    bodyRows: bodyRows.map(row => ({
-      ...row,
-      onPress: () => openField(row.key),
-    })),
-    trainingRows: trainingRows.map(row => ({
-      ...row,
-      onPress: () => openField(row.key),
-    })),
+    level: {
+      tone: confidenceLevel,
+      label: MACRO_TARGET_COPY.precision.describeLevel(
+        CONFIDENCE_LEVEL_LABELS[confidenceLevel],
+      ),
+    },
+    bodyRows: bodyRows.map(toPressableRow),
+    trainingRows: trainingRows.map(toPressableRow),
+    waterRows: waterRows.map(toPressableRow),
     climate,
     steps,
     health: {

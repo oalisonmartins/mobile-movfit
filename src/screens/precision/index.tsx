@@ -1,11 +1,11 @@
-import { Footprints, HeartPulse, Sun } from "lucide-react-native"
+import { Footprints, Gauge, HeartPulse, Sun } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader, Screen } from "@/components/common/Layout"
 import { Settings } from "@/components/common/Settings"
-import { Text } from "@/components/common/Text"
 import { ChoiceSheet } from "@/components/screens/precision/ChoiceSheet"
 import { ValueSheet } from "@/components/screens/precision/ValueSheet"
+import { CONFIDENCE_LEVEL_TONES } from "@/constants/precision"
 import { spacing } from "@/constants/theme"
 import { CLIMATE_COPY } from "@/copies/screens/climate"
 import { PRECISION_COPY } from "@/copies/screens/precision"
@@ -37,8 +37,10 @@ export const PrecisionScreen = ({
   isLoading,
   errorMessage,
   onRetry,
+  level,
   bodyRows,
   trainingRows,
+  waterRows,
   climate,
   steps,
   health,
@@ -52,17 +54,18 @@ export const PrecisionScreen = ({
 
     return (
       <>
-        <Text variant="body" tone="secondary" style={styles.intro}>
-          {PRECISION_COPY.intro}
-        </Text>
-        <Settings.Section title={PRECISION_COPY.sections.body}>
-          {renderRows(bodyRows)}
+        <Settings.Section>
+          <Settings.Row
+            isFirst
+            icon={Gauge}
+            iconStyle="tile"
+            tone={CONFIDENCE_LEVEL_TONES[level.tone]}
+            label={level.label}
+            description={PRECISION_COPY.intro}
+          />
         </Settings.Section>
-        <Settings.Section title={PRECISION_COPY.sections.training}>
-          {renderRows(trainingRows)}
-        </Settings.Section>
-        <Settings.Section title={PRECISION_COPY.sections.device}>
-          {steps.isSupported ? (
+        {steps.isSupported ? (
+          <Settings.Section title={PRECISION_COPY.sections.device}>
             <Settings.SwitchRow
               isFirst
               icon={Footprints}
@@ -72,9 +75,17 @@ export const PrecisionScreen = ({
               value={steps.isEnabled}
               onValueChange={steps.onChange}
             />
-          ) : null}
+          </Settings.Section>
+        ) : null}
+        <Settings.Section title={PRECISION_COPY.sections.body}>
+          {renderRows(bodyRows)}
+        </Settings.Section>
+        <Settings.Section title={PRECISION_COPY.sections.training}>
+          {renderRows(trainingRows)}
+        </Settings.Section>
+        <Settings.Section title={PRECISION_COPY.sections.water}>
+          {renderRows(waterRows)}
           <Settings.SwitchRow
-            isFirst={!steps.isSupported}
             icon={Sun}
             tone="warning"
             label={CLIMATE_COPY.label}
@@ -130,8 +141,5 @@ const styles = StyleSheet.create({
   content: {
     paddingTop: spacing[2],
     gap: spacing[4],
-  },
-  intro: {
-    paddingHorizontal: spacing[1],
   },
 })

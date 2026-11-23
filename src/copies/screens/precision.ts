@@ -4,6 +4,7 @@ const PRECISION_COPY = {
   intro:
     "Tudo aqui é opcional. Não sabe alguma coisa? Deixe como está e o app usa uma estimativa.",
   notInformed: "Não informado",
+  improvesTarget: "deixa a meta mais certeira",
   unknown: "Não sei",
   noDate: "Sem data definida",
   save: "Salvar",
@@ -13,6 +14,7 @@ const PRECISION_COPY = {
     body: "Corpo e objetivo",
     training: "Treino",
     device: "Do seu celular",
+    water: "Água",
     health: "Saúde",
   },
   healthFooter: "Dados sensíveis, guardados só com o seu consentimento.",
