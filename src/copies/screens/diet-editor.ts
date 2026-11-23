@@ -37,42 +37,83 @@ const DIET_EDITOR_COPY = {
     `Deixar o app calcular a quantidade de ${foodName}`,
   fixedAmount: "fixada por você",
   automaticHint:
-    "As quantidades marcadas com ✦ são calculadas para a sua meta.",
-  fit: {
+    "O app calcula as quantidades com ✦ para fechar a meta. Quer manter uma quantidade sua? Toque no cadeado para fixar.",
+  describeRemainingWithMacros: (remaining: string, macros: string) =>
+    `Faltam ${remaining} kcal para fechar o dia: ${macros}.`,
+  describeGramsOf: (grams: string, macro: string) => `${grams} g de ${macro}`,
+  dayMacroNames: {
+    proteinsInGrams: "proteína",
+    carbohydratesInGrams: "carbo",
+    fatsInGrams: "gordura",
+  },
+  mealStatus: {
     onTarget: "Na meta",
-    close: "Quase na meta",
+    describeMissingCalories: (calories: string) => `faltam ${calories} kcal`,
+    describeExceededCalories: (calories: string) => `passou ${calories} kcal`,
+    missingMacro: {
+      proteinsInGrams: "falta proteína",
+      carbohydratesInGrams: "falta carboidrato",
+      fatsInGrams: "falta gordura",
+    },
+    exceededMacro: {
+      proteinsInGrams: "proteína acima da meta",
+      carbohydratesInGrams: "carboidrato acima da meta",
+      fatsInGrams: "gordura acima da meta",
+    },
+    missingSource: {
+      MISSING_PROTEIN_SOURCE: "falta uma fonte de proteína",
+      MISSING_CARBOHYDRATE_SOURCE: "falta uma fonte de carboidrato",
+      MISSING_FAT_SOURCE: "falta uma fonte de gordura",
+    },
+    fixedAmountsExceedTarget: "as quantidades fixadas passam da meta",
   },
-  deviations: {
-    lowProtein: "Pouca proteína nesta refeição",
-    highProtein: "Proteína acima da meta desta refeição",
-    lowCarbohydrates: "Pouco carboidrato nesta refeição",
-    highCarbohydrates: "Carboidrato acima da meta desta refeição",
-    lowFats: "Pouca gordura nesta refeição",
-    highFats: "Gordura acima da meta desta refeição",
-    lowCalories: "Ainda falta para a meta desta refeição",
-    highCalories: "Passou da meta desta refeição",
+  macros: {
+    labels: {
+      proteinsInGrams: "Proteína",
+      carbohydratesInGrams: "Carbo",
+      fatsInGrams: "Gordura",
+    },
+    onTarget: "na meta",
+    describeMissing: (grams: string) => `faltam ${grams} g`,
+    describeExceeded: (grams: string) => `passou ${grams} g`,
   },
-  hints: {
-    EMPTY_MEAL: "Adicione alimentos para montar a refeição",
-    MISSING_PROTEIN_SOURCE: "Falta uma fonte de proteína",
-    MISSING_CARBOHYDRATE_SOURCE: "Falta uma fonte de carboidrato",
-    MISSING_FAT_SOURCE: "Falta uma fonte de gordura",
-    FIXED_AMOUNTS_EXCEED_TARGET: "As quantidades fixadas passam da meta",
-    TOO_MANY_CALORIES: "Passou da meta desta refeição",
-    TOO_FEW_CALORIES: "Ainda falta para a meta desta refeição",
+  guidance: {
+    missingSource: {
+      MISSING_PROTEIN_SOURCE: "Falta uma fonte de proteína",
+      MISSING_CARBOHYDRATE_SOURCE: "Falta uma fonte de carboidrato",
+      MISSING_FAT_SOURCE: "Falta uma fonte de gordura",
+    },
+    missing: "Para fechar a refeição",
+    pickSuggestion:
+      "Adicione uma destas opções. O app ajusta as quantidades para fechar a refeição.",
+    addAnyFood:
+      "Adicione mais um alimento. O app ajusta as quantidades para fechar a refeição.",
+    fixedAmountsTitle: "As quantidades fixadas passam da meta",
+    fixedAmountsDescription:
+      "Toque no cadeado de um alimento para o app voltar a calcular a quantidade dele.",
+    exceededTitle: "Esta refeição passou da meta",
+    exceededDescription:
+      "Remova um alimento ou solte um cadeado para o app reduzir as quantidades.",
   },
-  suggestionsTitle: "Para completar, que tal:",
   suggestionReasons: {
-    CLOSES_PROTEIN_GAP: "completa a proteína",
-    CLOSES_CARBOHYDRATE_GAP: "completa o carboidrato",
-    CLOSES_FAT_GAP: "completa a gordura",
-    CLOSES_CALORIE_GAP: "completa as calorias",
-    ADDS_FIBER: "adiciona fibras",
+    CLOSES_PROTEIN_GAP: "cobre a proteína que falta",
+    CLOSES_CARBOHYDRATE_GAP: "cobre o carboidrato que falta",
+    CLOSES_FAT_GAP: "cobre a gordura que falta",
+    CLOSES_CALORIE_GAP: "cobre as calorias que faltam",
+    ADDS_FIBER: "acrescenta fibras",
   },
   fromHistory: "você já come",
-  describeSuggestion: (measure: string, reason: string) =>
-    `${measure} · ${reason}`,
+  suggestionOutcomes: {
+    ON_TARGET: "Com ele, a refeição bate a meta",
+    CLOSE: "Com ele, falta pouco para a meta",
+  },
   addSuggestion: (foodName: string) => `Adicionar ${foodName}`,
+  rename: {
+    title: "Nome da dieta",
+    save: "Salvar",
+    untitled: "Dar um nome à dieta",
+    describeButton: (name: string) => `Renomear dieta ${name}`,
+  },
   describeConflict: "Pode não combinar com suas restrições",
   saveNew: "Salvar dieta",
   saveEdit: "Salvar alterações",

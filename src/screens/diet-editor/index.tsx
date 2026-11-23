@@ -1,4 +1,4 @@
-import { Plus, X } from "lucide-react-native"
+import { Pencil, Plus, X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { ConfirmSheet } from "@/components/common/BottomSheet"
@@ -15,6 +15,7 @@ import { AddMealSheet } from "@/components/screens/diet-editor/AddMealSheet"
 import { MealBlock } from "@/components/screens/diet-editor/MealBlock"
 import { MealSettingsSheet } from "@/components/screens/diet-editor/MealSettingsSheet"
 import { PlannedVersusGoal } from "@/components/screens/diet-editor/PlannedVersusGoal"
+import { RenameSheet } from "@/components/screens/diet-editor/RenameSheet"
 import { motion, sizes, spacing } from "@/constants/theme"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
 import type { DietEditorState } from "@/hooks/useDietEditor"
@@ -29,6 +30,9 @@ export const DietEditorScreen = ({
   errorMessage,
   refresh,
   onCancel,
+  isNew,
+  renameButton,
+  renameSheet,
   name,
   planned,
   automaticHint,
@@ -54,12 +58,13 @@ export const DietEditorScreen = ({
 
     return (
       <>
-        <Input
-          label={DIET_EDITOR_COPY.nameLabel}
-          placeholder={DIET_EDITOR_COPY.namePlaceholder}
-          {...name}
-        />
-        <PlannedVersusGoal {...planned} hint={automaticHint} />
+        {isNew ? (
+          <Input
+            label={DIET_EDITOR_COPY.nameLabel}
+            placeholder={DIET_EDITOR_COPY.namePlaceholder}
+            {...name}
+          />
+        ) : null}
         <View style={styles.meals}>
           <Text
             variant="label"
@@ -79,12 +84,15 @@ export const DietEditorScreen = ({
               key,
               foods,
               recipes,
+              macros,
+              guidance,
               suggestions,
               actions,
               onReorderFoods,
               ...meal
             }) => (
               <MealBlock.Root key={key} {...meal}>
+                <MealBlock.Macros macros={macros} />
                 <SortableList.Root onReorder={onReorderFoods}>
                   {foods.map(({ key: foodKey, ...food }, foodIndex) => (
                     <SortableList.Item key={foodKey} index={foodIndex}>
@@ -97,7 +105,10 @@ export const DietEditorScreen = ({
                     <DietBuilder.RecipeCard {...recipe} />
                   </View>
                 ))}
-                <MealBlock.Suggestions suggestions={suggestions} />
+                <MealBlock.Suggestions
+                  guidance={guidance}
+                  suggestions={suggestions}
+                />
                 <MealBlock.Actions {...actions} />
               </MealBlock.Root>
             ),
@@ -123,12 +134,38 @@ export const DietEditorScreen = ({
         withDock={false}
         contentStyle={styles.content}
         header={
-          <BackHeader
-            title={title}
-            backIcon={X}
-            backLabel={cancelLabel}
-            onBack={onCancel}
-          />
+          <View>
+            <BackHeader
+              title={title}
+              subtitle={
+                isNew ? undefined : (
+                  <Pressable
+                    onPress={renameButton.onPress}
+                    accessibilityRole="button"
+                    accessibilityLabel={renameButton.accessibilityLabel}
+                    hitSlop={spacing[2]}
+                    style={({ pressed }) => [
+                      styles.rename,
+                      pressed && styles.pressed,
+                    ]}
+                  >
+                    <Text variant="sm" tone="muted" numberOfLines={1}>
+                      {renameButton.label}
+                    </Text>
+                    <Pencil size={sizes.icon.xs} color={colors.text.muted} />
+                  </Pressable>
+                )
+              }
+              backIcon={X}
+              backLabel={cancelLabel}
+              onBack={onCancel}
+            />
+            {isPending || errorMessage ? null : (
+              <View style={styles.summary}>
+                <PlannedVersusGoal {...planned} hint={automaticHint} />
+              </View>
+            )}
+          </View>
         }
         footer={
           isPending || errorMessage ? undefined : (
@@ -150,6 +187,7 @@ export const DietEditorScreen = ({
       <AddMealSheet {...addMealSheet} />
       <MealTypePicker.CreateSheet {...createMealSheet} />
       <MealSettingsSheet {...mealSettingsSheet} />
+      <RenameSheet {...renameSheet} />
       <ConfirmSheet
         {...discardSheet}
         title={DIET_EDITOR_COPY.discard.title}
@@ -173,6 +211,17 @@ const styles = StyleSheet.create({
   },
   mealsTitle: {
     paddingHorizontal: spacing[1],
+  },
+  summary: {
+    paddingHorizontal: sizes.screen.paddingX,
+    paddingTop: spacing[2],
+    paddingBottom: spacing[3],
+  },
+  rename: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: spacing[1.5],
   },
   recipe: {
     paddingVertical: spacing[2],

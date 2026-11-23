@@ -81,7 +81,7 @@ export const PlannedVersusGoal = ({
         {statusLabel}
       </Text>
       {hint ? (
-        <View style={styles.hint}>
+        <View style={[styles.hint, { borderTopColor: dietEditor.divider }]}>
           <Sparkles size={HINT_ICON_SIZE} color={dietEditor.dashedIcon} />
           <Text
             variant="caption"
@@ -128,7 +128,9 @@ const styles = StyleSheet.create({
   },
   hint: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-start",
+    paddingTop: spacing[2],
+    borderTopWidth: 1,
     gap: spacing[1.5],
   },
   hintText: {
