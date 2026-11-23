@@ -40,10 +40,11 @@ export const buildDietInput = ({
     meals: meals.map(meal => ({
       name: meal.name.trim(),
       scheduledTimeInSeconds: parseClockToSeconds(meal.time),
-      foods: meal.foods.map(food => ({
-        foodId: food.foodId,
-        amount: fromGrams(food.grams, unitSystem),
-      })),
+      foods: meal.foods.map(food =>
+        food.isAmountAutomatic
+          ? { foodId: food.foodId }
+          : { foodId: food.foodId, amount: fromGrams(food.grams, unitSystem) },
+      ),
       ...(meal.recipes.length
         ? {
             recipes: meal.recipes.map(recipe =>

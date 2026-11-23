@@ -31,6 +31,7 @@ export const DietEditorScreen = ({
   onCancel,
   name,
   planned,
+  automaticHint,
   mealsError,
   meals,
   onAddMeal,
@@ -58,7 +59,7 @@ export const DietEditorScreen = ({
           placeholder={DIET_EDITOR_COPY.namePlaceholder}
           {...name}
         />
-        <PlannedVersusGoal {...planned} />
+        <PlannedVersusGoal {...planned} hint={automaticHint} />
         <View style={styles.meals}>
           <Text
             variant="label"
@@ -74,7 +75,15 @@ export const DietEditorScreen = ({
             </Text>
           ) : null}
           {meals.map(
-            ({ key, foods, recipes, actions, onReorderFoods, ...meal }) => (
+            ({
+              key,
+              foods,
+              recipes,
+              suggestions,
+              actions,
+              onReorderFoods,
+              ...meal
+            }) => (
               <MealBlock.Root key={key} {...meal}>
                 <SortableList.Root onReorder={onReorderFoods}>
                   {foods.map(({ key: foodKey, ...food }, foodIndex) => (
@@ -88,6 +97,7 @@ export const DietEditorScreen = ({
                     <DietBuilder.RecipeCard {...recipe} />
                   </View>
                 ))}
+                <MealBlock.Suggestions suggestions={suggestions} />
                 <MealBlock.Actions {...actions} />
               </MealBlock.Root>
             ),

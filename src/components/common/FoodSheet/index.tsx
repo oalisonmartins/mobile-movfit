@@ -13,9 +13,11 @@ import { Button } from "@/components/common/Button"
 import { EmptyState } from "@/components/common/Feedback"
 import { Select, Stepper } from "@/components/common/Input"
 import { SearchField } from "@/components/common/SearchField"
+import { SegmentedControl } from "@/components/common/SegmentedControl"
 import { Text } from "@/components/common/Text"
 import { FOOD_AMOUNT_INPUT } from "@/constants/food-amount"
 import { UNIT_LABELS } from "@/constants/units"
+import { FOOD_SHEET_COPY } from "@/copies/screens/food-sheet"
 import { useFoodSearch } from "@/hooks/queries/food/use-food-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useUnitSystem } from "@/hooks/use-unit-system"
@@ -39,7 +41,10 @@ export interface FoodSelection {
   food: Food
   grams: number
   mealId?: string
+  isAmountAutomatic: boolean
 }
+
+type AmountMode = "automatic" | "manual"
 
 type Props = {
   visible: boolean
@@ -50,6 +55,7 @@ type Props = {
   loading?: boolean
   confirmLabel?: string
   description?: string
+  allowsAutomaticAmount?: boolean
 }
 
 export const FoodSheet = ({
@@ -61,6 +67,7 @@ export const FoodSheet = ({
   loading = false,
   confirmLabel = "Adicionar",
   description = "Base TACO, Open Food Facts e USDA",
+  allowsAutomaticAmount = false,
 }: Props) => {
   const {
     theme: { colors, spacing, sizes },
@@ -76,6 +83,8 @@ export const FoodSheet = ({
   const [amount, setAmount] = useState(amountInput.initial)
   const grams = toGrams(amount, unitSystem)
   const [mealId, setMealId] = useState(initialMealId)
+  const [amountMode, setAmountMode] = useState<AmountMode>("automatic")
+  const isAmountAutomatic = allowsAutomaticAmount && amountMode === "automatic"
 
   useEffect(() => {
     if (visible) {
@@ -86,6 +95,7 @@ export const FoodSheet = ({
     setFood(null)
     setTerm("")
     setAmount(amountInput.initial)
+    setAmountMode("automatic")
   }, [visible, initialMealId, meals, amountInput.initial])
 
   const recentGramsByFoodId = new Map(
@@ -118,7 +128,12 @@ export const FoodSheet = ({
   }
 
   const quickAdd = (item: Food) =>
-    onConfirm({ food: item, grams: getDefaultGrams(item), mealId })
+    onConfirm({
+      food: item,
+      grams: getDefaultGrams(item),
+      mealId,
+      isAmountAutomatic: allowsAutomaticAmount,
+    })
 
   const renderTile = (item: Food) => (
     <FoodTile
@@ -168,27 +183,51 @@ export const FoodSheet = ({
               }))}
             />
           ) : null}
-          <Stepper
-            label="Quantidade"
-            value={amount}
-            onChange={setAmount}
-            step={amountInput.step}
-            min={amountInput.min}
-            max={amountInput.max}
-            unit={foodAmountUnit}
-          />
-          <GramPresets
-            value={amount}
-            presets={amountInput.presets}
-            unit={foodAmountUnit}
-            onChange={setAmount}
-          />
-          <MacroPreview food={food} grams={grams} />
+          {allowsAutomaticAmount ? (
+            <SegmentedControl
+              accessibilityLabel={FOOD_SHEET_COPY.amountMode}
+              options={[
+                { value: "automatic", label: FOOD_SHEET_COPY.automatic },
+                { value: "manual", label: FOOD_SHEET_COPY.manual },
+              ]}
+              value={amountMode}
+              onChange={setAmountMode}
+            />
+          ) : null}
+          {isAmountAutomatic ? (
+            <Text variant="body" tone="secondary">
+              {FOOD_SHEET_COPY.automaticDescription}
+            </Text>
+          ) : null}
+          {isAmountAutomatic ? null : (
+            <Stepper
+              label="Quantidade"
+              value={amount}
+              onChange={setAmount}
+              step={amountInput.step}
+              min={amountInput.min}
+              max={amountInput.max}
+              unit={foodAmountUnit}
+            />
+          )}
+          {isAmountAutomatic ? null : (
+            <GramPresets
+              value={amount}
+              presets={amountInput.presets}
+              unit={foodAmountUnit}
+              onChange={setAmount}
+            />
+          )}
+          {isAmountAutomatic ? null : (
+            <MacroPreview food={food} grams={grams} />
+          )}
           <Button
             label={confirmLabel}
             loading={loading}
-            disabled={amount < amountInput.min}
-            onPress={() => onConfirm({ food, grams, mealId })}
+            disabled={!isAmountAutomatic && amount < amountInput.min}
+            onPress={() =>
+              onConfirm({ food, grams, mealId, isAmountAutomatic })
+            }
             fullWidth
           />
         </>

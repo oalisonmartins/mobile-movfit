@@ -1,4 +1,4 @@
-import { X } from "lucide-react-native"
+import { Lock, LockOpen, Sparkles, TriangleAlert, X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { SortableList } from "@/components/common/SortableList"
@@ -8,12 +8,16 @@ import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
 
 const ROW_MIN_HEIGHT = 44
 const KCAL_FONT_SIZE = 13
+const DETAIL_ICON_SIZE = 12
 
 type Props = {
   name: string
   amountLabel: string
   kcalLabel: string
   isSortable: boolean
+  isAmountAutomatic: boolean
+  conflictLabel?: string
+  onToggleLock?: () => void
   onRemove: () => void
 }
 
@@ -22,12 +26,16 @@ export const Food = ({
   amountLabel,
   kcalLabel,
   isSortable,
+  isAmountAutomatic,
+  conflictLabel,
+  onToggleLock,
   onRemove,
 }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
   const { dietEditor } = colors
+  const LockIcon = isAmountAutomatic ? LockOpen : Lock
 
   return (
     <View
@@ -48,17 +56,60 @@ export const Food = ({
         <Text variant="body" style={styles.name} numberOfLines={1}>
           {name}
         </Text>
-        <Text variant="caption" tone="muted">
-          {amountLabel}
-        </Text>
+        <View
+          style={styles.detail}
+          accessibilityLabel={
+            isAmountAutomatic
+              ? `${DIET_EDITOR_COPY.automaticAmount}: ${amountLabel}`
+              : amountLabel
+          }
+        >
+          {isAmountAutomatic ? (
+            <Sparkles size={DETAIL_ICON_SIZE} color={dietEditor.dashedIcon} />
+          ) : null}
+          <Text
+            variant="caption"
+            color={isAmountAutomatic ? dietEditor.onTarget : undefined}
+            tone="muted"
+            style={styles.detailText}
+          >
+            {amountLabel}
+          </Text>
+        </View>
+        {conflictLabel ? (
+          <View style={styles.detail}>
+            <TriangleAlert
+              size={DETAIL_ICON_SIZE}
+              color={colors.palette.warning}
+            />
+            <Text variant="caption" tone="warning" style={styles.detailText}>
+              {conflictLabel}
+            </Text>
+          </View>
+        ) : null}
       </View>
       <Text style={styles.kcal}>{kcalLabel}</Text>
+      {onToggleLock ? (
+        <Pressable
+          onPress={onToggleLock}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isAmountAutomatic
+              ? DIET_EDITOR_COPY.lockAmount(name)
+              : DIET_EDITOR_COPY.unlockAmount(name)
+          }
+          hitSlop={spacing[2]}
+          style={styles.iconButton}
+        >
+          <LockIcon size={sizes.icon.sm} color={dietEditor.removeIcon} />
+        </Pressable>
+      ) : null}
       <Pressable
         onPress={onRemove}
         accessibilityRole="button"
         accessibilityLabel={DIET_EDITOR_COPY.describeRemoveFood(name)}
         hitSlop={spacing[2]}
-        style={styles.remove}
+        style={styles.iconButton}
       >
         <X size={sizes.icon.sm} color={dietEditor.removeIcon} />
       </Pressable>
@@ -77,16 +128,25 @@ const styles = StyleSheet.create({
   },
   texts: {
     flex: 1,
+    gap: spacing[0.5],
   },
   name: {
     fontFamily: fonts.semibold,
+  },
+  detail: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[1],
+  },
+  detailText: {
+    flexShrink: 1,
   },
   kcal: {
     fontFamily: fonts.extrabold,
     fontSize: KCAL_FONT_SIZE,
     fontVariant: ["tabular-nums"],
   },
-  remove: {
+  iconButton: {
     width: sizes.iconBox.sm,
     height: sizes.iconBox.sm,
     alignItems: "center",

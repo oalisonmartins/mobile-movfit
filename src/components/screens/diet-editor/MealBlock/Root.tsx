@@ -17,6 +17,10 @@ type Props = {
   kcalLabel: string
   isExpanded: boolean
   error?: string
+  fit?: {
+    isOnTarget: boolean
+    label: string
+  }
   onToggle: () => void
   onOpenSettings: () => void
   children: ReactNode
@@ -29,6 +33,7 @@ export const Root = ({
   kcalLabel,
   isExpanded,
   error,
+  fit,
   onToggle,
   onOpenSettings,
   children,
@@ -75,6 +80,16 @@ export const Root = ({
           />
         </Pressable>
       </View>
+      {fit && !error ? (
+        <Text
+          variant="captionStrong"
+          color={fit.isOnTarget ? dietEditor.onTarget : dietEditor.over}
+          accessibilityLiveRegion="polite"
+          style={styles.fit}
+        >
+          {fit.label}
+        </Text>
+      ) : null}
       {error ? (
         <Text variant="caption" tone="danger" style={styles.error}>
           {error}
@@ -126,6 +141,10 @@ const styles = StyleSheet.create({
     fontVariant: ["tabular-nums"],
   },
   error: {
+    paddingBottom: spacing[2],
+  },
+  fit: {
+    marginTop: -spacing[1.5],
     paddingBottom: spacing[2],
   },
 })

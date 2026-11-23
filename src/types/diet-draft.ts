@@ -5,6 +5,10 @@ export interface MealFoodDraft {
   caloriesPer100g: number
 }
 
+export interface MealPlannedFoodDraft extends MealFoodDraft {
+  isAmountAutomatic: boolean
+}
+
 export interface MealRecipeDraft {
   key: string
   /** Preenchido apenas quando a receita já existe no backend. */
@@ -19,6 +23,6 @@ export interface MealDraft {
   typeId?: string
   name: string
   time: string
-  foods: MealFoodDraft[]
+  foods: MealPlannedFoodDraft[]
   recipes: MealRecipeDraft[]
 }

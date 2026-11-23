@@ -46,6 +46,7 @@ export const createMealDraftsFromDiet = ({
           foodId: food.foodId,
           name: food.name,
           grams,
+          isAmountAutomatic: false,
           caloriesPer100g:
             grams > 0 ? (food.calories * GRAMS_REFERENCE) / grams : 0,
         }

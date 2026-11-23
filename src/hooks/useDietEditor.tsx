@@ -8,8 +8,10 @@ import { useUpdateDiet } from "@/hooks/mutations/diet/use-update-diet"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
 import { useDiet } from "@/hooks/queries/diet/use-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
+import { useDietPortionsPreview } from "@/hooks/queries/diet/use-diet-portions-preview"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
@@ -18,19 +20,28 @@ import { useCustomMealTypes } from "@/stores/custom-meal-types"
 import type {
   MealDraft,
   MealFoodDraft,
+  MealPlannedFoodDraft,
   MealRecipeDraft,
 } from "@/types/diet-draft"
+import type {
+  DietPortionPlan,
+  PlannedMeal,
+  PlannerFitDeviation,
+} from "@/types/diet-portion-plan"
 import type { MealTypeOption } from "@/types/meal-type"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { buildDietInput } from "@/utils/diets/build-diet-input"
+import { buildDietPortionsInput } from "@/utils/diets/build-diet-portions-input"
 import {
   calculateFoodDraftCalories,
   calculateMealDraftCalories,
 } from "@/utils/diets/calculate-meal-draft-calories"
 import { createMealDraftsFromDiet } from "@/utils/diets/create-meal-drafts-from-diet"
+import { findPlannedMeal } from "@/utils/diets/find-planned-meal"
+import { formatHouseholdMeasure } from "@/utils/diets/format-household-measure"
 import { getCalorieGap } from "@/utils/diets/get-calorie-gap"
 import { validateDietDraft } from "@/utils/diets/validate-diet-draft"
 import { maskClock } from "@/utils/masks/mask-clock"
@@ -40,6 +51,7 @@ import { formatNumber } from "@/utils/numbers/format-number"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { formatFoodAmount } from "@/utils/units/format-food-amount"
 import { fromGrams } from "@/utils/units/from-grams"
+import { toGrams } from "@/utils/units/to-grams"
 
 export type DietEditorMode = "new" | "edit"
 
@@ -57,6 +69,100 @@ interface MealSettingsState {
   mealKey: string
   time: string
   error?: string
+}
+
+const EMPTY_MEALS: MealDraft[] = []
+const PORTIONS_PREVIEW_DELAY_IN_MS = 600
+const GRAMS_REFERENCE = 100
+const VISIBLE_SUGGESTIONS = 2
+
+const applyPlannedAmounts = (meals: MealDraft[], plan: DietPortionPlan) => {
+  let hasChanged = false
+
+  const plannedMeals = meals.map(meal => {
+    const plannedMeal = findPlannedMeal(plan, meal)
+
+    if (!plannedMeal) return meal
+
+    const foods = meal.foods.map(food => {
+      if (!food.isAmountAutomatic) return food
+
+      const plannedFood = plannedMeal.foods.find(
+        item => item.food.id === food.foodId,
+      )
+
+      if (!plannedFood) return food
+
+      const grams = toGrams(plannedFood.amount, plan.unitSystem)
+      const caloriesPer100g =
+        food.caloriesPer100g > 0 || grams <= 0
+          ? food.caloriesPer100g
+          : (plannedFood.nutrients.calories * GRAMS_REFERENCE) / grams
+
+      if (grams === food.grams && caloriesPer100g === food.caloriesPer100g)
+        return food
+
+      hasChanged = true
+
+      return { ...food, grams, caloriesPer100g }
+    })
+
+    return { ...meal, foods }
+  })
+
+  return hasChanged ? plannedMeals : null
+}
+
+const DEVIATION_LABELS = [
+  {
+    key: "proteinsInGrams",
+    low: DIET_EDITOR_COPY.deviations.lowProtein,
+    high: DIET_EDITOR_COPY.deviations.highProtein,
+  },
+  {
+    key: "calories",
+    low: DIET_EDITOR_COPY.deviations.lowCalories,
+    high: DIET_EDITOR_COPY.deviations.highCalories,
+  },
+  {
+    key: "carbohydratesInGrams",
+    low: DIET_EDITOR_COPY.deviations.lowCarbohydrates,
+    high: DIET_EDITOR_COPY.deviations.highCarbohydrates,
+  },
+  {
+    key: "fatsInGrams",
+    low: DIET_EDITOR_COPY.deviations.lowFats,
+    high: DIET_EDITOR_COPY.deviations.highFats,
+  },
+] as const
+
+const describeLargestDeviation = (deviation: PlannerFitDeviation) => {
+  const [largest] = [...DEVIATION_LABELS].sort(
+    (first, second) =>
+      Math.abs(deviation[second.key]) - Math.abs(deviation[first.key]),
+  )
+
+  return deviation[largest.key] < 0 ? largest.low : largest.high
+}
+
+const describeFit = (plannedMeal: PlannedMeal | undefined) => {
+  if (!plannedMeal) return undefined
+
+  const { status } = plannedMeal.fit
+
+  if (status === "ON_TARGET")
+    return { isOnTarget: true, label: DIET_EDITOR_COPY.fit.onTarget }
+
+  const [firstHint] = plannedMeal.hints
+
+  return {
+    isOnTarget: false,
+    label: firstHint
+      ? DIET_EDITOR_COPY.hints[firstHint]
+      : status === "CLOSE"
+        ? DIET_EDITOR_COPY.fit.close
+        : describeLargestDeviation(plannedMeal.fit.deviation),
+  }
 }
 
 const sortByTime = (meals: MealDraft[]) =>
@@ -154,7 +260,28 @@ const useDietEditor = (mode: DietEditorMode) => {
     unitSystem,
   ])
 
-  const meals = draft?.meals ?? []
+  const meals = draft?.meals ?? EMPTY_MEALS
+  const previewMeals = useDebouncedValue(meals, PORTIONS_PREVIEW_DELAY_IN_MS)
+  const hasPlannableFoods = previewMeals.some(meal => meal.foods.length > 0)
+  const portionsPreview = useDietPortionsPreview(
+    buildDietPortionsInput({ meals: previewMeals, unitSystem }),
+    hasPlannableFoods && preference.isSuccess,
+  )
+  const portionPlan = portionsPreview.data
+
+  useEffect(() => {
+    if (!portionPlan) return
+
+    setDraft(currentDraft => {
+      if (!currentDraft) return currentDraft
+
+      const plannedMeals = applyPlannedAmounts(currentDraft.meals, portionPlan)
+
+      return plannedMeals
+        ? { ...currentDraft, meals: plannedMeals }
+        : currentDraft
+    })
+  }, [portionPlan])
 
   const updateMeals = (update: (currentMeals: MealDraft[]) => MealDraft[]) =>
     setDraft(currentDraft =>
@@ -209,7 +336,7 @@ const useDietEditor = (mode: DietEditorMode) => {
     expandMeal(mealKey)
   }
 
-  const removeFood = (meal: MealDraft, food: MealFoodDraft) => {
+  const removeFood = (meal: MealDraft, food: MealPlannedFoodDraft) => {
     const foodIndex = meal.foods.findIndex(
       currentFood => currentFood.foodId === food.foodId,
     )
@@ -266,7 +393,11 @@ const useDietEditor = (mode: DietEditorMode) => {
       ),
     )
 
-  const addFoodToTarget = ({ food, grams }: FoodSelection) => {
+  const addFoodToTarget = ({
+    food,
+    grams,
+    isAmountAutomatic,
+  }: FoodSelection) => {
     const target = foodPickerTarget
     const meal = meals.find(currentMeal => currentMeal.key === target?.mealKey)
 
@@ -306,8 +437,46 @@ const useDietEditor = (mode: DietEditorMode) => {
       return
     }
 
-    updateMeal(meal.key, { foods: [...meal.foods, foodDraft] })
+    updateMeal(meal.key, {
+      foods: [
+        ...meal.foods,
+        {
+          ...foodDraft,
+          grams: isAmountAutomatic ? 0 : grams,
+          isAmountAutomatic,
+        },
+      ],
+    })
     setFoodPickerTarget(null)
+  }
+
+  const addSuggestedFood = (meal: MealDraft, foodId: string, name: string) => {
+    if (meal.foods.some(currentFood => currentFood.foodId === foodId)) return
+
+    updateMeal(meal.key, {
+      foods: [
+        ...meal.foods,
+        {
+          foodId,
+          name,
+          grams: 0,
+          caloriesPer100g: 0,
+          isAmountAutomatic: true,
+        },
+      ],
+    })
+  }
+
+  const toggleFoodLock = (meal: MealDraft, food: MealPlannedFoodDraft) => {
+    if (food.isAmountAutomatic && food.grams <= 0) return
+
+    updateMeal(meal.key, {
+      foods: meal.foods.map(currentFood =>
+        currentFood.foodId === food.foodId
+          ? { ...currentFood, isAmountAutomatic: !food.isAmountAutomatic }
+          : currentFood,
+      ),
+    })
   }
 
   const saveMealSettings = () => {
@@ -459,62 +628,126 @@ const useDietEditor = (mode: DietEditorMode) => {
       statusLabel: plannedStatus.label,
     },
     mealsError: errors.meals,
-    meals: meals.map(meal => ({
-      key: meal.key,
-      name: meal.name,
-      time: meal.time,
-      icon: pickMealIcon(parseClockToSeconds(meal.time)),
-      kcalLabel: DIET_EDITOR_COPY.describeKcal(
-        formatNumber(calculateMealDraftCalories(meal)),
-      ),
-      isExpanded: expandedMealKeys.includes(meal.key),
-      error: errors[`${meal.key}.time`] ?? errors[`${meal.key}.foods`],
-      onToggle: () => toggleMeal(meal.key),
-      onOpenSettings: () =>
-        setMealSettings({ mealKey: meal.key, time: meal.time }),
-      foods: meal.foods.map(food => ({
-        key: food.foodId,
-        name: food.name,
-        amountLabel: formatFoodAmount(
-          fromGrams(food.grams, unitSystem),
-          unitSystem,
+    automaticHint: meals.some(meal =>
+      meal.foods.some(food => food.isAmountAutomatic),
+    )
+      ? DIET_EDITOR_COPY.automaticHint
+      : undefined,
+    meals: meals.map(meal => {
+      const plannedMeal = findPlannedMeal(portionPlan, meal)
+      const hasItems = meal.foods.length > 0 || meal.recipes.length > 0
+
+      return {
+        key: meal.key,
+        fit: hasItems ? describeFit(plannedMeal) : undefined,
+        name: meal.name,
+        time: meal.time,
+        icon: pickMealIcon(parseClockToSeconds(meal.time)),
+        kcalLabel: DIET_EDITOR_COPY.describeKcal(
+          formatNumber(calculateMealDraftCalories(meal)),
         ),
-        kcalLabel: formatNumber(calculateFoodDraftCalories(food)),
-        onRemove: () => removeFood(meal, food),
-      })),
-      onReorderFoods: (from: number, to: number) => {
-        const foods = [...meal.foods]
-        const [movedFood] = foods.splice(from, 1)
+        isExpanded: expandedMealKeys.includes(meal.key),
+        error: errors[`${meal.key}.time`] ?? errors[`${meal.key}.foods`],
+        onToggle: () => toggleMeal(meal.key),
+        onOpenSettings: () =>
+          setMealSettings({ mealKey: meal.key, time: meal.time }),
+        foods: meal.foods.map(food => {
+          const plannedFood = plannedMeal?.foods.find(
+            item => item.food.id === food.foodId,
+          )
+          const isCalculating = food.isAmountAutomatic && food.grams <= 0
+          const amountLabel = food.isAmountAutomatic
+            ? formatHouseholdMeasure({
+                measure: plannedFood?.householdMeasure ?? null,
+                amount: fromGrams(food.grams, unitSystem),
+                unitSystem,
+              })
+            : `${formatFoodAmount(fromGrams(food.grams, unitSystem), unitSystem)} · ${DIET_EDITOR_COPY.fixedAmount}`
 
-        if (!movedFood) return
+          return {
+            key: food.foodId,
+            name: food.name,
+            amountLabel: isCalculating
+              ? DIET_EDITOR_COPY.calculating
+              : amountLabel,
+            isAmountAutomatic: food.isAmountAutomatic,
+            conflictLabel: plannedFood?.conflictingTags.length
+              ? DIET_EDITOR_COPY.describeConflict
+              : undefined,
+            kcalLabel: isCalculating
+              ? ""
+              : formatNumber(calculateFoodDraftCalories(food)),
+            onToggleLock: isCalculating
+              ? undefined
+              : () => toggleFoodLock(meal, food),
+            onRemove: () => removeFood(meal, food),
+          }
+        }),
+        suggestions:
+          plannedMeal && plannedMeal.fit.status !== "ON_TARGET"
+            ? plannedMeal.suggestions
+                .filter(
+                  suggestion =>
+                    !meal.foods.some(
+                      food => food.foodId === suggestion.food.id,
+                    ),
+                )
+                .slice(0, VISIBLE_SUGGESTIONS)
+                .map(suggestion => ({
+                  key: suggestion.food.id,
+                  name: suggestion.food.name,
+                  description: DIET_EDITOR_COPY.describeSuggestion(
+                    formatHouseholdMeasure({
+                      measure: suggestion.householdMeasure,
+                      amount: suggestion.amount,
+                      unitSystem,
+                    }),
+                    suggestion.isFromHistory
+                      ? DIET_EDITOR_COPY.fromHistory
+                      : DIET_EDITOR_COPY.suggestionReasons[suggestion.reason],
+                  ),
+                  onAdd: () =>
+                    addSuggestedFood(
+                      meal,
+                      suggestion.food.id,
+                      suggestion.food.name,
+                    ),
+                }))
+            : [],
+        onReorderFoods: (from: number, to: number) => {
+          const foods = [...meal.foods]
+          const [movedFood] = foods.splice(from, 1)
 
-        foods.splice(to, 0, movedFood)
-        updateMeal(meal.key, { foods })
-      },
-      recipes: meal.recipes.map(recipe => ({
-        key: recipe.key,
-        recipe,
-        nameError: errors[`${recipe.key}.name`],
-        ingredientsError: errors[`${recipe.key}.ingredients`],
-        onChangeName: (recipeName: string) =>
-          updateRecipe(meal.key, recipe.key, { name: recipeName }),
-        onRemove: () => removeRecipe(meal.key, recipe.key),
-        onAddIngredient: () =>
-          setFoodPickerTarget({ mealKey: meal.key, recipeKey: recipe.key }),
-        onRemoveIngredient: (foodId: string) =>
-          updateRecipe(meal.key, recipe.key, {
-            ingredients: recipe.ingredients.filter(
-              ingredient => ingredient.foodId !== foodId,
-            ),
-          }),
-      })),
-      actions: {
-        mealName: meal.name,
-        hasItems: meal.foods.length > 0 || meal.recipes.length > 0,
-        onAddFood: () => setFoodPickerTarget({ mealKey: meal.key }),
-        onAddRecipe: () => addRecipe(meal.key),
-      },
-    })),
+          if (!movedFood) return
+
+          foods.splice(to, 0, movedFood)
+          updateMeal(meal.key, { foods })
+        },
+        recipes: meal.recipes.map(recipe => ({
+          key: recipe.key,
+          recipe,
+          nameError: errors[`${recipe.key}.name`],
+          ingredientsError: errors[`${recipe.key}.ingredients`],
+          onChangeName: (recipeName: string) =>
+            updateRecipe(meal.key, recipe.key, { name: recipeName }),
+          onRemove: () => removeRecipe(meal.key, recipe.key),
+          onAddIngredient: () =>
+            setFoodPickerTarget({ mealKey: meal.key, recipeKey: recipe.key }),
+          onRemoveIngredient: (foodId: string) =>
+            updateRecipe(meal.key, recipe.key, {
+              ingredients: recipe.ingredients.filter(
+                ingredient => ingredient.foodId !== foodId,
+              ),
+            }),
+        })),
+        actions: {
+          mealName: meal.name,
+          hasItems: meal.foods.length > 0 || meal.recipes.length > 0,
+          onAddFood: () => setFoodPickerTarget({ mealKey: meal.key }),
+          onAddRecipe: () => addRecipe(meal.key),
+        },
+      }
+    }),
     onAddMeal: () => setIsAddMealOpen(true),
     isSubmitting: createDiet.isPending || updateDiet.isPending,
     onSubmit: submit,
@@ -524,6 +757,7 @@ const useDietEditor = (mode: DietEditorMode) => {
       confirmLabel: foodPickerTarget?.recipeKey
         ? DIET_EDITOR_COPY.addToRecipe
         : DIET_EDITOR_COPY.addToMeal,
+      allowsAutomaticAmount: !foodPickerTarget?.recipeKey,
       onConfirm: addFoodToTarget,
     },
     addMealSheet: {

@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
@@ -6,6 +7,7 @@ import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
 
 const BAR_HEIGHT = 6
 const VALUE_FONT_SIZE = 16
+const HINT_ICON_SIZE = 14
 
 export type PlannedStatus = "under" | "onTarget" | "over" | "noTarget"
 
@@ -15,6 +17,7 @@ type Props = {
   progress: number
   status: PlannedStatus
   statusLabel: string
+  hint?: string
 }
 
 export const PlannedVersusGoal = ({
@@ -23,6 +26,7 @@ export const PlannedVersusGoal = ({
   progress,
   status,
   statusLabel,
+  hint,
 }: Props) => {
   const {
     theme: { colors },
@@ -76,6 +80,18 @@ export const PlannedVersusGoal = ({
       >
         {statusLabel}
       </Text>
+      {hint ? (
+        <View style={styles.hint}>
+          <Sparkles size={HINT_ICON_SIZE} color={dietEditor.dashedIcon} />
+          <Text
+            variant="caption"
+            color={dietEditor.onTarget}
+            style={styles.hintText}
+          >
+            {hint}
+          </Text>
+        </View>
+      ) : null}
     </View>
   )
 }
@@ -109,5 +125,13 @@ const styles = StyleSheet.create({
   fill: {
     height: BAR_HEIGHT,
     borderRadius: radii.full,
+  },
+  hint: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[1.5],
+  },
+  hintText: {
+    flexShrink: 1,
   },
 })
