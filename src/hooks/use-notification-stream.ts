@@ -1,10 +1,16 @@
 import { secondsToMilliseconds } from "date-fns"
 import { useEffect } from "react"
 import EventSource from "react-native-sse"
+import { queryClient } from "@/lib/query/client"
+import { keys } from "@/lib/query/keys"
 import { useNotificationsStore } from "@/stores/notifications"
 import { useSession } from "@/stores/session"
+import type { AppNotification } from "@/types/notification"
 
-type StreamEvent = "weight-log-notification"
+type StreamEvent =
+  | "weight-log-notification"
+  | "hydration-goal-notification"
+  | "macro-target-suggestion-notification"
 
 interface StreamPayload {
   message?: string
@@ -30,16 +36,40 @@ export const useNotificationStream = (enabled: boolean) => {
       },
     )
 
-    source.addEventListener("weight-log-notification", event => {
-      try {
-        const { message } = JSON.parse(event.data ?? "{}") as StreamPayload
+    const listen = ({
+      event,
+      type,
+      queryKey,
+    }: {
+      event: StreamEvent
+      type: AppNotification["type"]
+      queryKey?: readonly unknown[]
+    }) =>
+      source.addEventListener(event, streamEvent => {
+        try {
+          const { message } = JSON.parse(
+            streamEvent.data ?? "{}",
+          ) as StreamPayload
 
-        if (message) {
-          push({ type: "weight", message })
+          if (!message) return
+
+          push({ type, message })
+          if (queryKey) queryClient.invalidateQueries({ queryKey })
+        } catch {
+          return
         }
-      } catch {
-        return
-      }
+      })
+
+    listen({ event: "weight-log-notification", type: "weight" })
+    listen({
+      event: "hydration-goal-notification",
+      type: "water",
+      queryKey: keys.hydrations.all(),
+    })
+    listen({
+      event: "macro-target-suggestion-notification",
+      type: "target",
+      queryKey: keys.macroTarget.all(),
     })
 
     return () => {

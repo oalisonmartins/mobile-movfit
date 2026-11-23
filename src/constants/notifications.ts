@@ -14,12 +14,18 @@ export const WEIGHT_REMINDER_INTERVAL_DAYS = 14
 
 export const WEIGHT_REMINDER_SCHEDULED_COUNT = 6
 
-export const NOTIFICATION_TYPES = ["weight", "water", "workout"] as const
+export const NOTIFICATION_TYPES = [
+  "weight",
+  "water",
+  "workout",
+  "target",
+] as const
 
 export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
   weight: "/progress",
   water: "/hydration",
   workout: "/workout",
+  target: "/profile/target",
 }
 
 export const MAX_STORED_NOTIFICATIONS = 30

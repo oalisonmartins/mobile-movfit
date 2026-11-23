@@ -7,7 +7,8 @@ const NOTIFICATIONS_COPY = {
   yesterday: "Ontem",
   footer: "Avisos mais antigos que 30 dias são apagados.",
   emptyTitle: "Nenhum aviso por aqui",
-  emptyDescription: "Lembretes de água, pesagem e treino aparecem nesta tela.",
+  emptyDescription:
+    "Lembretes de água, pesagem, treino e ajustes da sua meta aparecem nesta tela.",
   trayError: "Não foi possível remover a notificação da bandeja",
   updateError: "Não foi possível atualizar suas notificações",
   unread: "não lida",
@@ -15,6 +16,7 @@ const NOTIFICATIONS_COPY = {
     weight: "Hora de se pesar",
     water: "Hora de beber água",
     workout: "Treino",
+    target: "Ajuste sugerido na sua meta",
   } satisfies Record<AppNotification["type"], string>,
 } as const
 
