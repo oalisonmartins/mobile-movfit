@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Metas mais precisas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="U2b-Preferencias.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Metas mais precisas</span>
+  </div>
+  <div style="padding: 4px 16px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="font-size: 14px; line-height: 20px; color: #bfbfca;">Tudo aqui é opcional. Não sabe? Deixe em branco e usamos uma estimativa.</span>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Corpo e objetivo</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{body}}" as="r" hint-placeholder-count="4">
+          <a href="{{r.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-top: {{r.border}}; text-decoration: none; color: inherit;">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{r.soft}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="{{r.icon}}" c="{{r.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{r.label}}</span><span style="font-size: 12px; color: {{r.valueColor}};">{{r.value}}</span></span>
+            <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Treino</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{training}}" as="r" hint-placeholder-count="2">
+          <a href="{{r.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-top: {{r.border}}; text-decoration: none; color: inherit;">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{r.soft}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="{{r.icon}}" c="{{r.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{r.label}}</span><span style="font-size: 12px; color: {{r.valueColor}};">{{r.value}}</span></span>
+            <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Do seu celular</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{device}}" as="t" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 14px; min-height: 72px; border-top: {{t.border}};">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{t.soft}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="{{t.icon}}" c="{{t.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{t.label}}</span><span style="font-size: 12px; line-height: 16px; color: #9f9ea9;">{{t.hint}}</span></span>
+            <button type="button" role="switch" aria-checked="{{t.aria}}" aria-label="{{t.label}}" onClick="{{t.toggle}}" style="{{t.track}}"><span style="width: 20px; height: 20px; border-radius: 99px; background: #ffffff; display: block;"></span></button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Saúde</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{health}}" as="r" hint-placeholder-count="1">
+          <a href="{{r.href}}" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-top: {{r.border}}; text-decoration: none; color: inherit;">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{r.soft}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="{{r.icon}}" c="{{r.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{r.label}}</span><span style="font-size: 12px; color: {{r.valueColor}};">{{r.value}}</span></span>
+            <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+          </a>
+        </sc-for>
+      </div><span style="font-size: 12px; line-height: 17px; color: #9f9ea9; padding: 0 4px;">Dados sensíveis, guardados só com o seu consentimento.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { steps: true, location: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var sw = function (on) { return 'width: 46px; height: 28px; border: none; border-radius: 99px; padding: 4px; display: flex; flex-shrink: 0; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#7240f5' : '#41414c') + ';'; };
+    var b = function (i) { return i === 0 ? 'none' : '1px solid #2c2c39'; };
+    var r = function (label, value, icon, color, soft, i, href) {
+      var empty = value === 'Não informado';
+      return { label: label, value: value, valueColor: empty ? '#95959f' : '#9f9ea9', icon: icon, color: color, soft: soft, border: b(i), href: href || 'U6b-QuantoVoceSua.dc.html' };
+    };
+    return {
+      body: [
+        r('Percentual de gordura', 'Não informado', 'user', '#f293d0', '#361c2c', 0),
+        r('Ritmo para a meta', 'Moderado · cerca de 0,45 kg por semana', 'trend', '#ada0ff', '#352b6c', 1),
+        r('Data para chegar na meta', 'Não informado', 'calendar', '#ada0ff', '#352b6c', 2),
+        r('Quanto você sua', 'Moderadamente', 'droplet', '#4cc8ee', '#022b37', 3)
+      ],
+      training: [
+        r('Estilo de treino', 'Musculação', 'dumbbell', '#ada0ff', '#352b6c', 0),
+        r('Cardio por semana', 'Não informado', 'timer', '#fbb961', '#342208', 1)
+      ],
+      device: [
+        { label: 'Passos', hint: st.steps ? 'Apple Health · média de 9.420 por dia' : 'Do Apple Health ou Health Connect', icon: 'trend', color: '#6ed08c', soft: '#122d1a', aria: st.steps ? 'true' : 'false', track: sw(st.steps), border: b(0), toggle: function () { self.setState({ steps: !st.steps }); } },
+        { label: 'Clima da sua região', hint: 'Ajusta a meta de água em dias quentes. Localização aproximada.', icon: 'sun', color: '#fbb961', soft: '#342208', aria: st.location ? 'true' : 'false', track: sw(st.location), border: b(1), toggle: function () { self.setState({ location: !st.location }); } }
+      ],
+      health: [r('Saúde e gestação', 'Não informado', 'alert', '#ff958f', '#3a1c1a', 0, 'U7-Saude.dc.html')]
+    };
+  }
+}
+</script>
+</body>
+</html>

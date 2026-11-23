@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Composição da meta de água</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #12111e;">
+  <dc-import name="A2-HidratacaoMetaDoDia" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.66);"></div>
+  <div role="dialog" aria-label="Sua meta de água hoje" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 14px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; align-items: flex-start; gap: 12px;">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 20px; font-weight: 800;">Sua meta de água hoje</span><span style="font-size: 13px; color: #9f9ea9;">Ajustada sozinha a cada dia.</span></div>
+      <a href="A2-HidratacaoMetaDoDia.dc.html" aria-label="Fechar" style="width: 40px; height: 40px; border-radius: 99px; background: #2c2c39; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="x" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import></a>
+    </div>
+    <div style="background: #12111e; border-radius: 18px; padding: 2px 14px;">
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: {{p.border}};">
+          <dc-import name="Icon" n="{{p.icon}}" c="{{p.color}}" s="{{18}}" hint-size="18px,18px"></dc-import>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{p.label}}</span><span style="font-size: 12px; color: #9f9ea9;">{{p.hint}}</span></span>
+          <span style="font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: {{p.valueColor}};">{{p.value}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; min-height: 60px;">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Ajustar pelo clima</span><span style="font-size: 12px; line-height: 16px; color: #9f9ea9;">Usa sua localização aproximada (cerca de 10 km).</span></span>
+      <button type="button" role="switch" aria-checked="{{climateAria}}" aria-label="Ajustar pelo clima" onClick="{{toggle}}" style="{{track}}"><span style="width: 20px; height: 20px; border-radius: 99px; background: #ffffff; display: block;"></span></button>
+    </div>
+    <span style="font-size: 11px; color: #9f9ea9;">Previsão do tempo: MET Norway (CC BY 4.0)</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { climate: true }; }
+  renderVals() {
+    var self = this, on = this.state.climate;
+    var sw = function (on) { return 'width: 46px; height: 28px; border: none; border-radius: 99px; padding: 4px; display: flex; flex-shrink: 0; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#7240f5' : '#41414c') + ';'; };
+    var b = function (i) { return i === 0 ? 'none' : '1px solid #2c2c39'; };
+    var parts = [
+      { label: 'Base', hint: 'Pelo seu peso e idade', value: '2,35 L', valueColor: '#e0dfea', icon: 'droplet', color: '#4cc8ee' },
+      { label: 'Treino de hoje', hint: '70 min · você sua moderadamente', value: '+500 ml', valueColor: '#a0e3fb', icon: 'dumbbell', color: '#ada0ff' }
+    ];
+    if (on) parts.push({ label: 'Calor', hint: 'Sensação de até 33 °C', value: '+500 ml', valueColor: '#a0e3fb', icon: 'sun', color: '#fbb961' });
+    parts.forEach(function (p, i) { p.border = b(i); });
+    return { parts: parts, climateAria: on ? 'true' : 'false', track: sw(on), toggle: function () { self.setState({ climate: !on }); } };
+  }
+}
+</script>
+</body>
+</html>

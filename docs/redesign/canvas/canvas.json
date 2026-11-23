@@ -55,6 +55,10 @@
    "name": "11 · Estados"
   },
   {
+   "id": "metas",
+   "name": "12 · Metas precisas"
+  },
+  {
    "id": "sistema",
    "name": "Sistema e componentes"
   }
@@ -822,6 +826,114 @@
    "title": "Componente: campo",
    "page": "sistema",
    "is_interactive": true
+  },
+  "D1b-DietaMetaDoDia.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Dieta: meta do dia + sugestão",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "D10-SuaMeta.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sua meta (cálculo, precisão, ajustes)",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "D11-SugestaoMeta.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ajuste sugerido na meta",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "D12-PorcoesAutomaticas.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova dieta: porções automáticas",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "D13-QuantidadeAlimento.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Quantidade: calcular ou definir",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "A2-HidratacaoMetaDoDia.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Água: meta do dia",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "A3-ComposicaoMeta.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Água: como a meta foi calculada",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "U2b-Preferencias.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Metas e preferências + precisão",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "U6-MetasPrecisas.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Metas mais precisas",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "U6b-QuantoVoceSua.dc.html": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Editar dado opcional (folha)",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "U7-Saude.dc.html": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Saúde e gestação",
+   "page": "metas",
+   "is_interactive": true
+  },
+  "H3b-NotificacoesMetas.dc.html": {
+   "x": 2350,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "Notificações de metas",
+   "page": "metas",
+   "is_interactive": true
   }
  },
  "order": [
@@ -909,7 +1021,19 @@
   "S7-Avisos.dc.html",
   "Brand.dc.html",
   "Social.dc.html",
-  "Field.dc.html"
+  "Field.dc.html",
+  "D1b-DietaMetaDoDia.dc.html",
+  "D10-SuaMeta.dc.html",
+  "D11-SugestaoMeta.dc.html",
+  "D12-PorcoesAutomaticas.dc.html",
+  "D13-QuantidadeAlimento.dc.html",
+  "A2-HidratacaoMetaDoDia.dc.html",
+  "A3-ComposicaoMeta.dc.html",
+  "U2b-Preferencias.dc.html",
+  "U6-MetasPrecisas.dc.html",
+  "U6b-QuantoVoceSua.dc.html",
+  "U7-Saude.dc.html",
+  "H3b-NotificacoesMetas.dc.html"
  ],
  "notes": {
   "tHoje": {
@@ -1023,6 +1147,14 @@
    "kind": "title1",
    "maxW": 3210,
    "page": "estados"
+  },
+  "tMetas": {
+   "x": 0,
+   "y": -260,
+   "text": "Metas precisas: meta do dia, sugestões pela evolução, porções automáticas, água pelo clima e dados opcionais",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "metas"
   }
  },
  "designSystems": []

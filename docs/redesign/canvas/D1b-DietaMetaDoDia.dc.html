@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dieta · meta do dia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 300px; background: radial-gradient(120% 100% at 15% 0%, rgba(110,208,140,0.16) 0%, rgba(18,17,30,0) 70%);"></div>
+
+  <div style="position: relative; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 16px;">
+    <div style="display: flex; align-items: center; gap: 4px;">
+      <a href="U1-Perfil.dc.html" aria-label="Perfil" style="width: 40px; height: 40px; border-radius: 999px; background: #352b6c; display: flex; align-items: center; justify-content: center; color: #ada0ff; font-weight: 800; font-size: 14px; text-decoration: none;">AG</a>
+      <span style="flex: 1;"></span>
+      <a href="D7-EditarDieta.dc.html" aria-label="Editar dieta" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="pencil" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+      <a href="D5-MenuDieta.dc.html" aria-label="Mais opções da dieta" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="more" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    </div>
+
+    <div role="tablist" aria-label="Dieta" style="display: flex; padding: 4px; border-radius: 999px; background: #1a1a26;">
+      <a href="D1-Dieta.dc.html" role="tab" aria-selected="true" style="flex: 1; height: 36px; border-radius: 999px; background: #122d1a; color: #b3e6bf; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-decoration: none;">Hoje</a>
+      <a href="R1-Receitas.dc.html" role="tab" aria-selected="false" style="flex: 1; height: 36px; border-radius: 999px; color: #9f9ea9; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Receitas</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <a href="D10-SuaMeta.dc.html" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #6ed08c; text-decoration: none;"><dc-import name="Icon" n="utensils" c="#6ed08c" s="{{16}}" hint-size="16px,16px"></dc-import>Dieta · Minha dietinha<dc-import name="Icon" n="chevR" c="#6ed08c" s="{{14}}" hint-size="14px,14px"></dc-import></a>
+      <div style="display: flex; align-items: baseline; gap: 8px;">
+        <span style="font-size: 44px; line-height: 48px; font-weight: 800; letter-spacing: -1.3px; font-variant-numeric: tabular-nums;">2.687</span>
+        <span style="font-size: 15px; font-weight: 600; color: #bfbfca;">kcal restantes</span>
+      </div>
+      <div style="display: flex; gap: 3px; height: 10px; margin-top: 6px;">
+        <span style="width: 15%; border-radius: 99px 0 0 99px; background: #6ed08c;"></span>
+        <span style="flex: 1; border-radius: 0 99px 99px 0; background: #2c2c39;"></span>
+      </div>
+      <span style="font-size: 12px; color: #9f9ea9; font-variant-numeric: tabular-nums;">460 consumidas de 3.147 kcal</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #bfbfca;"><dc-import name="Icon" n="dumbbell" c="#ada0ff" s="{{14}}" hint-size="14px,14px"></dc-import>Dia de treino · +180 kcal, só em carboidrato</span>
+    </div>
+
+    <a href="D11-SugestaoMeta.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: #1a1a26; text-decoration: none; color: inherit;">
+      <span style="width: 36px; height: 36px; border-radius: 12px; background: #292451; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="sparkle" c="#ada0ff" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">Ajuste sugerido na sua meta</span><span style="font-size: 12px; color: #9f9ea9;">Pela sua evolução das últimas 4 semanas</span></span>
+      <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+    </a>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+      <sc-for list="{{macros}}" as="m" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #bfbfca;"><span style="width: 8px; height: 8px; border-radius: 99px; background: {{m.color}};"></span>{{m.name}}</span>
+          <span style="font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums;">{{m.done}}<span style="font-weight: 600; color: #9f9ea9;"> / {{m.goal}} g</span></span>
+          <span style="height: 4px; border-radius: 99px; background: #2c2c39;"><span style="{{m.bar}}"></span></span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <a href="D2-AdicionarAlimento.dc.html" style="flex: 1; height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;"><dc-import name="Icon" n="plus" c="#ffffff" s="{{20}}" sw="{{2.4}}" hint-size="20px,20px"></dc-import>Registrar alimento</a>
+      <a href="D3-Scanner.dc.html" aria-label="Escanear código de barras" style="width: 52px; height: 52px; box-sizing: border-box; border-radius: 999px; border: 1px solid #676673; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="barcode" c="#e0dfea" s="{{22}}" hint-size="22px,22px"></dc-import></a>
+    </div>
+
+    <div role="tablist" aria-label="Dia" style="display: flex; justify-content: space-between;">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button type="button" role="tab" aria-selected="{{d.sel}}" style="{{d.style}}"><span style="font-size: 11px; font-weight: 700; opacity: 0.8;">{{d.w}}</span><span style="font-size: 15px; font-weight: 800;">{{d.n}}</span><span style="{{d.dot}}"></span></button>
+      </sc-for>
+    </div>
+
+    <div style="position: relative; display: flex; flex-direction: column;">
+      <span style="position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; background: #2c2c39;"></span>
+      <sc-for list="{{meals}}" as="m" hint-placeholder-count="3">
+        <div style="position: relative; display: flex; gap: 12px; padding: 8px 0;">
+          <span style="{{m.node}}"><dc-import name="Icon" n="{{m.icon}}" c="{{m.iconColor}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+          <div style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 18px; background: #1a1a26;">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 15px; font-weight: 700;">{{m.name}} <span style="font-weight: 600; color: #9f9ea9;">· {{m.time}}</span></span>
+              <span style="font-size: 12px; color: {{m.statusColor}};">{{m.status}}</span>
+            </div>
+            <span style="font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: {{m.kcalColor}};">{{m.kcal}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;"><dc-import name="Dock" active="dieta" hint-size="390px,96px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var bar = function (pct, color) { return 'display: block; width: ' + pct + '%; height: 4px; border-radius: 99px; background: ' + color + ';'; };
+    var day = function (w, n, sel, logged) {
+      return {
+        w: w, n: n, sel: sel ? 'true' : 'false',
+        style: 'width: 44px; height: 62px; border: none; border-radius: 16px; font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; ' + (sel ? 'background: #122d1a; color: #b3e6bf; box-shadow: inset 0 0 0 1.5px #6ed08c;' : 'background: transparent; color: #bfbfca;'),
+        dot: 'width: 5px; height: 5px; border-radius: 99px; margin-top: 3px; background: ' + (logged ? '#6ed08c' : 'transparent') + ';'
+      };
+    };
+    var node = function (bg, ring) { return 'position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 999px; background: ' + bg + '; box-shadow: 0 0 0 4px #12111e' + (ring ? ', inset 0 0 0 1.5px ' + ring : '') + '; display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: center;'; };
+    return {
+      macros: [
+        { name: 'Proteína', color: '#6ed08c', done: '37', goal: '223', bar: bar(17, '#6ed08c') },
+        { name: 'Carbo', color: '#4cc8ee', done: '56', goal: '416', bar: bar(13, '#4cc8ee') },
+        { name: 'Gordura', color: '#fbb961', done: '9', goal: '66', bar: bar(14, '#fbb961') }
+      ],
+      days: [day('Sáb', '14', false, true), day('Dom', '15', false, true), day('Seg', '16', false, true), day('Ter', '17', false, false), day('Qua', '18', false, true), day('Qui', '19', false, true), day('Sex', '20', true, true)],
+      meals: [
+        { name: 'Café da manhã', time: '07:00', status: 'Não registrado · 1.401 kcal no plano', statusColor: '#f7d0a1', kcal: '0', kcalColor: '#9f9ea9', icon: 'coffee', iconColor: '#fbb961', node: node('#342208') },
+        { name: 'Almoço', time: '12:30', status: 'Registrado · 4 alimentos', statusColor: '#9f9ea9', kcal: '460', kcalColor: '#b3e6bf', icon: 'check', iconColor: '#ffffff', node: node('#008542') },
+        { name: 'Jantar', time: '20:00', status: 'Próxima · 1.094 kcal no plano', statusColor: '#b3e6bf', kcal: '0', kcalColor: '#9f9ea9', icon: 'bowl', iconColor: '#6ed08c', node: node('#122d1a', '#6ed08c') }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

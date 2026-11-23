@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quantidade do alimento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #e0dfea; background: #12111e;">
+  <dc-import name="D12-PorcoesAutomaticas" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(10,7,31,0.66);"></div>
+  <div role="dialog" aria-label="Quantidade de peito de frango" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1a1a26; border-radius: 28px 28px 0 0; padding: 10px 20px 28px; display: flex; flex-direction: column; gap: 16px;">
+    <span style="align-self: center; width: 40px; height: 5px; border-radius: 99px; background: #676673;"></span>
+    <div style="display: flex; align-items: flex-start; gap: 12px;">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 20px; font-weight: 800;">Peito de frango grelhado</span><span style="font-size: 13px; color: #9f9ea9; font-variant-numeric: tabular-nums;">159 kcal · 32 g de proteína em 100 g</span></div>
+      <a href="D12-PorcoesAutomaticas.dc.html" aria-label="Fechar" style="width: 40px; height: 40px; border-radius: 99px; background: #2c2c39; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="x" c="#bfbfca" s="{{18}}" hint-size="18px,18px"></dc-import></a>
+    </div>
+    <div role="tablist" aria-label="Quantidade" style="display: flex; padding: 4px; border-radius: 999px; background: #2c2c39;">
+      <button type="button" role="tab" aria-selected="{{autoAria}}" onClick="{{setAuto}}" style="{{autoTab}}">Calcular para mim</button>
+      <button type="button" role="tab" aria-selected="{{manualAria}}" onClick="{{setManual}}" style="{{manualTab}}">Definir quantidade</button>
+    </div>
+    <sc-if value="{{isAuto}}" hint-placeholder-val="{{yes}}"><span style="font-size: 13px; line-height: 19px; color: #bfbfca;">A quantidade é ajustada com os outros alimentos da refeição para fechar a sua meta, em medidas caseiras.</span></sc-if>
+    <sc-if value="{{isManual}}" hint-placeholder-val="{{no}}">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span style="height: 36px; padding: 0 14px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px #7240f5; background: #292451; color: #ada0ff; font-size: 13px; font-weight: 700; display: flex; align-items: center;">1 filé médio · 120 g</span>
+          <span style="height: 36px; padding: 0 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px #676673; color: #bfbfca; font-size: 13px; font-weight: 700; display: flex; align-items: center;">Gramas</span>
+        </div>
+        <span style="font-size: 12px; color: #9f9ea9;">Fica fixa; os outros alimentos se ajustam em volta.</span>
+      </div>
+    </sc-if>
+    <a href="D12-PorcoesAutomaticas.dc.html" style="height: 52px; border-radius: 999px; background: #7240f5; color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none;">Adicionar ao almoço</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { auto: true }; }
+  renderVals() {
+    var self = this, a = this.state.auto;
+    var tab = function (sel) { return 'flex: 1; height: 36px; border: none; border-radius: 999px; font-family: inherit; font-size: 13px; ' + (sel ? 'background: #1a1a26; color: #e0dfea; font-weight: 800;' : 'background: transparent; color: #9f9ea9; font-weight: 700;'); };
+    return {
+      yes: true, no: false, isAuto: a, isManual: !a,
+      autoAria: a ? 'true' : 'false', manualAria: a ? 'false' : 'true',
+      autoTab: tab(a), manualTab: tab(!a),
+      setAuto: function () { self.setState({ auto: true }); },
+      setManual: function () { self.setState({ auto: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

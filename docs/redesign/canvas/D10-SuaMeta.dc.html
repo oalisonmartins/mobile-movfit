@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sua meta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 300px; background: radial-gradient(120% 100% at 15% 0%, rgba(110,208,140,0.16) 0%, rgba(18,17,30,0) 70%);"></div>
+  <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="D1b-DietaMetaDoDia.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Sua meta</span>
+  </div>
+
+  <div style="position: relative; padding: 4px 16px 24px; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; align-items: baseline; gap: 8px;"><span style="font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -1.2px; font-variant-numeric: tabular-nums;">2.967</span><span style="font-size: 15px; color: #bfbfca;">kcal por dia</span></div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+        <sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 18px; font-weight: 800; color: {{g.color}}; font-variant-numeric: tabular-nums;">{{g.v}}</span>
+            <span style="font-size: 12px; color: #9f9ea9;">{{g.l}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{byDay}}" hint-placeholder-val="{{yes}}"><span style="font-size: 12px; color: #9f9ea9; font-variant-numeric: tabular-nums;">Dia de treino 3.147 kcal · descanso 2.847 kcal. Só o carboidrato muda.</span></sc-if>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Como calculamos</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{calc}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: {{c.border}};">
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{c.label}}</span><span style="font-size: 12px; color: #9f9ea9;">{{c.hint}}</span></span>
+            <span style="font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums;">{{c.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="display: flex; justify-content: space-between; padding: 0 4px;"><span style="font-size: 13px; font-weight: 700; color: #9f9ea9;">Precisão da meta</span><span style="font-size: 13px; font-weight: 800; color: #fbb961;">Média</span></span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{missing}}" as="m" hint-placeholder-count="2">
+          <a href="U6-MetasPrecisas.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 60px; border-top: {{m.border}}; text-decoration: none; color: inherit;">
+            <span style="width: 36px; height: 36px; border-radius: 12px; background: {{m.soft}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><dc-import name="Icon" n="{{m.icon}}" c="{{m.color}}" s="{{18}}" hint-size="18px,18px"></dc-import></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{m.label}}</span><span style="font-size: 12px; color: #9f9ea9;">Não informado</span></span>
+            <dc-import name="Icon" n="chevR" c="#676673" s="{{18}}" hint-size="18px,18px"></dc-import>
+          </a>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #9f9ea9; padding: 0 4px;">Quanto mais dados, mais perto do seu gasto real. Tudo é opcional.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Ajustes da meta</span>
+      <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+        <sc-for list="{{toggles}}" as="t" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 14px; min-height: 72px; border-top: {{t.border}};">
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{t.label}}</span><span style="font-size: 12px; line-height: 16px; color: #9f9ea9;">{{t.hint}}</span></span>
+            <button type="button" role="switch" aria-checked="{{t.aria}}" aria-label="{{t.label}}" onClick="{{t.toggle}}" style="{{t.track}}"><span style="width: 20px; height: 20px; border-radius: 99px; background: #ffffff; display: block;"></span></button>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { suggest: true, byDay: true }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var sw = function (on) { return 'width: 46px; height: 28px; border: none; border-radius: 99px; padding: 4px; display: flex; flex-shrink: 0; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#7240f5' : '#41414c') + ';'; };
+    var b = function (i) { return i === 0 ? 'none' : '1px solid #2c2c39'; };
+    return {
+      yes: true, byDay: st.byDay,
+      goals: [
+        { v: '223 g', l: 'Proteína', color: '#6ed08c' },
+        { v: '371 g', l: 'Carbo', color: '#4cc8ee' },
+        { v: '66 g', l: 'Gordura', color: '#fbb961' },
+        { v: '42 g', l: 'Fibra', color: '#bfbfca' }
+      ],
+      calc: [
+        { label: 'Metabolismo basal', hint: 'O que seu corpo gasta em repouso', value: '1.842 kcal', border: b(0) },
+        { label: 'Gasto do dia a dia', hint: 'Rotina, passos e treinos', value: '3.317 kcal', border: b(1) },
+        { label: 'Ritmo esperado', hint: 'Perder gordura no ritmo moderado', value: '−0,45 kg/sem', border: b(2) }
+      ],
+      missing: [
+        { label: 'Percentual de gordura', icon: 'user', color: '#f293d0', soft: '#361c2c', border: b(0) },
+        { label: 'Passos do celular', icon: 'trend', color: '#4cc8ee', soft: '#022b37', border: b(1) }
+      ],
+      toggles: [
+        { label: 'Sugerir ajustes pela evolução', hint: 'Avisamos quando seu peso indicar outra meta. Nada muda sem o seu ok.', aria: st.suggest ? 'true' : 'false', track: sw(st.suggest), border: b(0), toggle: function () { self.setState({ suggest: !st.suggest }); } },
+        { label: 'Meta diferente em dia de treino', hint: 'Mais carboidrato nos dias de treino, menos no descanso.', aria: st.byDay ? 'true' : 'false', track: sw(st.byDay), border: b(1), toggle: function () { self.setState({ byDay: !st.byDay }); } }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

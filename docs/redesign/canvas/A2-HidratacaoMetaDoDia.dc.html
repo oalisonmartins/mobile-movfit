@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hidratação · meta do dia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: absolute; inset: 0 0 auto 0; height: 320px; background: radial-gradient(110% 100% at 50% 0%, rgba(76,200,238,0.16) 0%, rgba(18,17,30,0) 70%);"></div>
+
+  <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="H1-Hoje.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 800;"><dc-import name="Icon" n="droplet" c="#4cc8ee" s="{{18}}" hint-size="18px,18px"></dc-import>Água</span>
+    <button type="button" aria-label="Ajustar meta e lembretes" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="sliders" c="#bfbfca" s="{{22}}" hint-size="22px,22px"></dc-import></button>
+  </div>
+
+  <div style="position: relative; padding: 8px 24px 0; display: flex; align-items: center; gap: 22px;">
+    <div role="img" aria-label="{{label}}" style="position: relative; width: 132px; height: 300px; border-radius: 44px 44px 36px 36px; background: #1a1a26; box-shadow: inset 0 0 0 2px #2c2c39; overflow: hidden; flex-shrink: 0;">
+      <span style="position: absolute; left: 44px; top: -8px; width: 44px; height: 22px; border-radius: 8px; background: #2c2c39;"></span>
+      <div style="{{fill}}">
+        <svg width="132" height="14" viewBox="0 0 132 14" aria-hidden="true" style="position: absolute; top: -12px; left: 0;"><path d="M0 8 Q16 0 33 8 T66 8 T99 8 T132 8 V14 H0Z" fill="#4cc8ee"></path></svg>
+      </div>
+      <span style="position: absolute; left: 0; right: 0; top: 62px; border-top: 1.5px dashed rgba(224,223,234,0.35);"></span>
+    </div>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+      <span style="font-size: 44px; line-height: 46px; font-weight: 800; letter-spacing: -1.3px; font-variant-numeric: tabular-nums;">{{liters}}</span>
+      <span style="font-size: 15px; color: #bfbfca;">de 3,35 L hoje</span>
+      <a href="A3-ComposicaoMeta.dc.html" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #a0e3fb; text-decoration: none;"><dc-import name="Icon" n="sun" c="#4cc8ee" s="{{14}}" hint-size="14px,14px"></dc-import>+1 L hoje: calor e treino<dc-import name="Icon" n="chevR" c="#4cc8ee" s="{{14}}" hint-size="14px,14px"></dc-import></a>
+      <span style="font-size: 14px; font-weight: 700; color: {{statusColor}};">{{status}}</span>
+      <span style="font-size: 12px; color: #9f9ea9; margin-top: 8px;">A linha tracejada é a meta.</span>
+    </div>
+  </div>
+
+  <div style="position: relative; padding: 24px 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+    <button type="button" onClick="{{add250}}" style="height: 56px; border-radius: 18px; border: none; background: #022b37; color: #a0e3fb; font-family: inherit; font-size: 16px; font-weight: 800;">+250 ml</button>
+    <button type="button" onClick="{{add500}}" style="height: 56px; border-radius: 18px; border: none; background: #022b37; color: #a0e3fb; font-family: inherit; font-size: 16px; font-weight: 800;">+500 ml</button>
+    <button type="button" style="height: 56px; border-radius: 18px; border: 1px solid #676673; background: transparent; color: #e0dfea; font-family: inherit; font-size: 16px; font-weight: 700;">Outro</button>
+  </div>
+
+  <div style="position: relative; padding: 22px 16px 0; display: flex; flex-direction: column; gap: 8px;">
+    <span style="font-size: 13px; font-weight: 700; color: #9f9ea9; padding: 0 4px;">Hoje</span>
+    <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+      <sc-for list="{{log}}" as="l" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: {{l.border}};">
+          <span style="font-size: 13px; color: #9f9ea9; width: 44px; font-variant-numeric: tabular-nums;">{{l.time}}</span>
+          <span style="flex: 1; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;">{{l.ml}}</span>
+          <button type="button" aria-label="Remover registro das {{l.time}}" style="width: 40px; height: 40px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="trash" c="#9f9ea9" s="{{18}}" hint-size="18px,18px"></dc-import></button>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ml: 1973 }; }
+  renderVals() {
+    var self = this, ml = this.state.ml, goal = 3350;
+    var pct = Math.min(ml / goal, 1);
+    var left = goal - ml;
+    return {
+      liters: (Math.round(ml / 10) / 100).toFixed(2).replace('.', ',') + ' L',
+      label: 'Garrafa com ' + ml + ' de ' + goal + ' ml',
+      status: left > 0 ? 'Faltam ' + left + ' ml' : 'Meta do dia batida',
+      statusColor: left > 0 ? '#a0e3fb' : '#b3e6bf',
+      fill: 'position: absolute; left: 0; right: 0; bottom: 0; height: ' + Math.round(pct * 79) + '%; background: #4cc8ee;',
+      add250: function () { self.setState({ ml: ml + 250 }); },
+      add500: function () { self.setState({ ml: ml + 500 }); },
+      log: [
+        { time: '17:40', ml: '500 ml', border: 'none' },
+        { time: '14:05', ml: '723 ml', border: '1px solid #2c2c39' },
+        { time: '09:30', ml: '750 ml', border: '1px solid #2c2c39' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

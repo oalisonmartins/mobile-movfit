@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Saúde e gestação</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #12111e; color: #e0dfea; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden;">
+  <div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 12px 8px 4px;">
+    <a href="U6-MetasPrecisas.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;"><dc-import name="Icon" n="chevL" c="#e0dfea" s="{{24}}" hint-size="24px,24px"></dc-import></a>
+    <span style="flex: 1; font-size: 17px; font-weight: 800;">Saúde e gestação</span>
+  </div>
+  <div style="padding: 4px 16px 120px; display: flex; flex-direction: column; gap: 18px;">
+    <span style="font-size: 14px; line-height: 20px; color: #bfbfca;">Usamos para deixar as metas seguras para você. Fica só na sua conta e você pode apagar quando quiser.</span>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <span style="font-size: 13px; font-weight: 700; color: #bfbfca; padding: 0 4px;">Momento atual</span>
+      <div role="radiogroup" aria-label="Momento atual" style="display: flex; gap: 8px;">
+        <sc-for list="{{status}}" as="s" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{s.aria}}" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <sc-if value="{{isPregnant}}" hint-placeholder-val="{{yes}}"><dc-import name="Field" label="Data prevista do parto" value="14/04/2027" hint="Depois dessa data, as metas voltam ao normal." hint-size="358px,100px"></dc-import></sc-if>
+
+    <div style="background: #1a1a26; border-radius: 22px; padding: 2px 16px;">
+      <sc-for list="{{conditions}}" as="c" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-top: {{c.border}};">
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; font-weight: 700;">{{c.label}}</span><span style="font-size: 12px; line-height: 16px; color: #9f9ea9;">{{c.hint}}</span></span>
+          <button type="button" role="switch" aria-checked="{{c.aria}}" aria-label="{{c.label}}" onClick="{{c.toggle}}" style="{{c.track}}"><span style="width: 20px; height: 20px; border-radius: 99px; background: #ffffff; display: block;"></span></button>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{hasRestriction}}" hint-placeholder-val="{{no}}"><dc-import name="Field" label="Limite de líquidos por dia" value="1500" unit="ml" hint="A meta de água passa a ser esse limite." hint-size="358px,100px"></dc-import></sc-if>
+
+    <label style="display: flex; align-items: flex-start; gap: 12px; padding: 0 4px;">
+      <button type="button" role="checkbox" aria-checked="{{consentAria}}" onClick="{{toggleConsent}}" style="{{consentBox}}"><dc-import name="Icon" n="check" c="#ffffff" s="{{14}}" sw="{{2.6}}" hint-size="14px,14px"></dc-import></button>
+      <span style="font-size: 13px; line-height: 18px; color: #bfbfca;">Autorizo o Movfit a usar esses dados de saúde para calcular minhas metas.</span>
+    </label>
+    <button type="button" style="height: 48px; border-radius: 999px; border: none; background: transparent; color: #ff958f; font-family: inherit; font-size: 15px; font-weight: 700;">Apagar dados de saúde</button>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 24px; background: #12111e; border-top: 1px solid #2c2c39;"><a href="U6-MetasPrecisas.dc.html" aria-disabled="{{saveDisabled}}" style="{{saveStyle}}">Salvar</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { st: 1, diabetes: false, kidney: false, restriction: false, consent: false }; }
+  renderVals() {
+    var self = this, s = this.state;
+    var sw = function (on) { return 'width: 46px; height: 28px; border: none; border-radius: 99px; padding: 4px; display: flex; flex-shrink: 0; justify-content: ' + (on ? 'flex-end' : 'flex-start') + '; background: ' + (on ? '#7240f5' : '#41414c') + ';'; };
+    var b = function (i) { return i === 0 ? 'none' : '1px solid #2c2c39'; };
+    var toggle = function (k) { return function () { var n = {}; n[k] = !s[k]; self.setState(n); }; };
+    var cond = function (k, label, hint, i) { return { label: label, hint: hint, aria: s[k] ? 'true' : 'false', track: sw(s[k]), border: b(i), toggle: toggle(k) }; };
+    return {
+      yes: true, no: false, isPregnant: s.st === 1, hasRestriction: s.restriction,
+      status: ['Nenhum', 'Gestante', 'Amamentando'].map(function (l, i) {
+        var on = s.st === i;
+        return { label: l, aria: on ? 'true' : 'false', pick: function () { self.setState({ st: i }); },
+          style: 'flex: 1; height: 40px; border: none; border-radius: 99px; font-family: inherit; font-size: 13px; font-weight: 700; ' + (on ? 'background: #292451; color: #ada0ff; box-shadow: inset 0 0 0 1.5px #7240f5;' : 'background: transparent; color: #bfbfca; box-shadow: inset 0 0 0 1px #676673;') };
+      }),
+      conditions: [
+        cond('diabetes', 'Diabetes', 'Limita o carboidrato a 45% das calorias.', 0),
+        cond('kidney', 'Doença renal', 'Usa menos proteína, como recomendado.', 1),
+        cond('restriction', 'Restrição de líquidos', 'Indicada pelo seu médico.', 2)
+      ],
+      consentAria: s.consent ? 'true' : 'false', toggleConsent: toggle('consent'),
+      consentBox: 'width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0; ' + (s.consent ? 'border: none; background: #7240f5;' : 'border: 1.5px solid #676673; background: transparent;'),
+      saveDisabled: s.consent ? 'false' : 'true',
+      saveStyle: 'height: 52px; border-radius: 999px; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; ' + (s.consent ? 'background: #7240f5; color: #ffffff;' : 'background: #2c2c39; color: #95959f; pointer-events: none;')
+    };
+  }
+}
+</script>
+</body>
+</html>
