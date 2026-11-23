@@ -10,7 +10,10 @@
     "ios": {
       "icon": "./assets/expo.icon",
       "bundleIdentifier": "com.omartinsalison.movfit",
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSLocationDefaultAccuracyReduced": true
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -20,7 +23,13 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.omartinsalison.movfit"
+      "package": "com.omartinsalison.movfit",
+      "blockedPermissions": [
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "permissions": [
+        "android.permission.health.READ_STEPS"
+      ]
     },
     "web": {
       "output": "static",
@@ -53,7 +62,8 @@
             "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }",
             "extraMavenRepos": [
               "../../node_modules/@notifee/react-native/android/libs"
-            ]
+            ],
+            "minSdkVersion": 26
           }
         }
       ],
@@ -91,7 +101,24 @@
         {
           "iosUrlScheme": "com.googleusercontent.apps.729352247561-hpdu0orduocniaj7fr1ah87dhcoebnsm"
         }
-      ]
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O Movfit usa sua região aproximada para ajustar a meta de água em dias quentes.",
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
+      ],
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "O Movfit lê o total de passos do dia para calcular melhor o seu gasto de calorias.",
+          "NSHealthUpdateUsageDescription": false,
+          "background": false
+        }
+      ],
+      "react-native-health-connect"
     ],
     "experiments": {
       "typedRoutes": true,
