@@ -1,14 +1,27 @@
-import { StyleSheet, View } from "react-native"
+import { ChevronRight, Dumbbell, Sparkles, Sun } from "lucide-react-native"
+import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { spacing } from "@/constants/theme"
+import { motion, sizes, spacing } from "@/constants/theme"
 import { HYDRATION_COPY } from "@/copies/screens/hydration"
+
+const REASON_ICONS = {
+  heat: Sun,
+  training: Dumbbell,
+  other: Sparkles,
+} as const
 
 type Props = {
   consumedLabel: string
   targetLabel: string
   statusLabel: string
   isGoalReached: boolean
+  reason?: {
+    label: string
+    isHighlighted: boolean
+    cause: "heat" | "training" | "other"
+    onPress: () => void
+  }
 }
 
 export const HydrationStatus = ({
@@ -16,11 +29,14 @@ export const HydrationStatus = ({
   targetLabel,
   statusLabel,
   isGoalReached,
+  reason,
 }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
   const { status } = colors.water
+
+  const ReasonIcon = reason ? REASON_ICONS[reason.cause] : Sparkles
 
   return (
     <View style={styles.container}>
@@ -37,6 +53,27 @@ export const HydrationStatus = ({
       >
         {statusLabel}
       </Text>
+      {reason ? (
+        <Pressable
+          onPress={reason.onPress}
+          accessibilityRole="button"
+          accessibilityLabel={`${reason.label}. ${HYDRATION_COPY.openBreakdown}`}
+          hitSlop={spacing[2]}
+          style={({ pressed }) => [styles.reason, pressed && styles.pressed]}
+        >
+          {reason.isHighlighted ? (
+            <ReasonIcon size={sizes.icon.xs} color={colors.water.ring} />
+          ) : null}
+          <Text
+            variant="captionStrong"
+            tone={reason.isHighlighted ? "info" : "muted"}
+            style={styles.reasonText}
+          >
+            {reason.label}
+          </Text>
+          <ChevronRight size={sizes.icon.xs} color={colors.water.ring} />
+        </Pressable>
+      ) : null}
       <Text variant="caption" tone="muted" style={styles.hint}>
         {HYDRATION_COPY.goalHint}
       </Text>
@@ -54,5 +91,17 @@ const styles = StyleSheet.create({
   },
   hint: {
     marginTop: spacing[2],
+  },
+  reason: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[1],
+    minHeight: sizes.minTouch,
+  },
+  reasonText: {
+    flexShrink: 1,
+  },
+  pressed: {
+    opacity: motion.pressedOpacity,
   },
 })

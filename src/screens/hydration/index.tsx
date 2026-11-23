@@ -3,6 +3,7 @@ import { AreaGlow } from "@/components/common/AreaGlow"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
 import { CustomAmountSheet } from "@/components/screens/hydration/CustomAmountSheet"
+import { GoalBreakdownSheet } from "@/components/screens/hydration/GoalBreakdownSheet"
 import { HydrationHeader } from "@/components/screens/hydration/HydrationHeader"
 import { HydrationSettingsSheet } from "@/components/screens/hydration/HydrationSettingsSheet"
 import { HydrationStatus } from "@/components/screens/hydration/HydrationStatus"
@@ -28,6 +29,7 @@ export const HydrationScreen = ({
   timeline,
   customAmountSheet,
   settingsSheet,
+  breakdownSheet,
 }: Props) => (
   <View style={styles.container}>
     <Screen
@@ -74,6 +76,7 @@ export const HydrationScreen = ({
     <AreaGlow area="water" />
     <CustomAmountSheet {...customAmountSheet} />
     <HydrationSettingsSheet {...settingsSheet} />
+    <GoalBreakdownSheet {...breakdownSheet} />
   </View>
 )
 
