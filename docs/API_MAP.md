@@ -86,6 +86,22 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 
 As sessões concluídas entram primeiro no histórico local (`movfit:workout-sessions`) e são enviadas em seguida. As que falham por rede ficam pendentes e são reenviadas ao abrir o app, ao voltar a conexão e antes do logout; as recusadas pelo servidor (4xx, exceto 401 e 429) não são reenviadas. A sequência (`IS_WORKOUT_STREAK_API_ENABLED = true`) vem do `/streak`, com o cálculo local como fallback.
 
+### Metas mais precisas
+
+| Método | Path | Corpo / Query | Resposta | Onde |
+|---|---|---|---|---|
+| GET | `/me/macro-target` | — | `{ unitSystem, macroTarget (+ trainingDay/restDay), calculation, confidence, settings, pendingSuggestion }` | Sua meta (`useMacroTarget`), orçamento e sugestão na Dieta |
+| PATCH | `/me/macro-target/settings` | `{ allowsEvolutionSuggestions?, usesTrainingDayTargets? }` | mesmo corpo do GET | Sua meta → "Deixe o app cuidar" (`useUpdateMacroTargetSettings`, otimista) |
+| POST | `/me/macro-target/suggestions/:id/accept` | — | mesmo corpo do GET; recalcula as porções das dietas | Folha de sugestão (`useAcceptMacroTargetSuggestion`) |
+| POST | `/me/macro-target/suggestions/:id/reject` | — | 204 | Folha de sugestão → "Manter como está" |
+| GET/PUT/DELETE | `/me/health-profile` | `{ hasConsented: true, reproductiveStatus, pregnancyDueDate?, hasDiabetes, hasKidneyDisease, fluidRestriction? }` | `{ unitSystem, healthProfile }`; 404 vira `null` | Saúde e gestação (`useHealthProfile`, `useUpsertHealthProfile`, `useDeleteHealthProfile`) |
+| PUT/DELETE | `/me/step-counts` | `{ days[{ date, steps, source }] }` | 204 | Passos do celular: envio ao abrir o app (no máx. a cada 6 h; 30 dias na primeira vez, 14 depois); desligar apaga tudo |
+| PUT/DELETE | `/profiles/me/location` | `{ latitude, longitude }` | 204 | Ajustar pelo clima: localização aproximada ao abrir o app (no máx. 1x/dia); sem permissão, apaga |
+| POST | `/diets/portions` | corpo de `POST /diets` sem `name`, `amount` opcional | `{ dailyTarget, totals, fit, meals[{ fit, hints, foods[{ amount, householdMeasure, isLocked, conflictingTags }], suggestions[] }] }` | Editor de dieta: prévia com debounce de 600 ms (`useDietPortionsPreview`) |
+| GET | `/me/nutrition-logs/progress` | — | `{ nutritionProgress, dayType }` | `nutritionService.getProgress` (`dayType` mostra "Dia de treino/descanso" no orçamento) |
+
+`POST /diets` e `PUT /diets/me/:id` recebem alimentos sem `amount` (marcados como "Calcular para mim"); o backend calcula as quantidades ao salvar. O stream de notificações já trata `hydration-goal-notification` e `macro-target-suggestion-notification` (invalida água e meta), mas segue desligado pela flag abaixo.
+
 ### Endpoint disponível, mas desligado
 
 | Método | Path | Motivo | Flag |
