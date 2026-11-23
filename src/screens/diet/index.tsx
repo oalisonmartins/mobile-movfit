@@ -14,6 +14,8 @@ import { DietTabs } from "@/components/screens/diet/DietTabs"
 import { LogFoodActions } from "@/components/screens/diet/LogFoodActions"
 import { MacroRow } from "@/components/screens/diet/MacroRow"
 import { MealTimeline } from "@/components/screens/diet/MealTimeline"
+import { SuggestionRow } from "@/components/screens/macro-target/SuggestionRow"
+import { SuggestionSheet } from "@/components/screens/macro-target/SuggestionSheet"
 import { spacing } from "@/constants/theme"
 import { DIET_COPY } from "@/copies/screens/diet"
 import type { DietState } from "@/hooks/useDiet"
@@ -42,6 +44,8 @@ export const DietScreen = ({
   menuSheet,
   deactivateSheet,
   recipes,
+  suggestion,
+  suggestionSheet,
 }: Props) => {
   const renderToday = () => {
     if (!hasDiet) return <DietEmptyState {...emptyState} />
@@ -49,6 +53,9 @@ export const DietScreen = ({
     return (
       <>
         <CalorieBudget {...budget} />
+        {suggestion.isVisible ? (
+          <SuggestionRow onPress={suggestion.onPress} />
+        ) : null}
         <MacroRow.Root>
           {macros.map(({ key, ...macro }) => (
             <MacroRow.Macro key={key} {...macro} />
@@ -107,6 +114,7 @@ export const DietScreen = ({
         {renderContent()}
       </Screen>
       <AreaGlow area="diet" />
+      <SuggestionSheet {...suggestionSheet} />
       {hasDiet ? (
         <>
           <DietMenuSheet {...menuSheet} />

@@ -14,11 +14,13 @@ import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
 import { useDietMeals } from "@/hooks/queries/diet/use-diet-meals"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useDiets } from "@/hooks/queries/diet/use-diets"
+import { useMacroTarget } from "@/hooks/queries/macro-target/use-macro-target"
 import { useNutritionEntries } from "@/hooks/queries/nutrition/use-nutrition-entries"
 import { useNutritionLoggedDays } from "@/hooks/queries/nutrition/use-nutrition-logged-days"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useMe } from "@/hooks/queries/user/use-me"
 import { useDailyProgress } from "@/hooks/use-daily-progress"
+import { useMacroTargetSuggestion } from "@/hooks/use-macro-target-suggestion"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
@@ -37,6 +39,7 @@ import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { getInitials } from "@/utils/get-initials"
+import { getDayCalorieDelta } from "@/utils/macro-target/get-day-calorie-delta"
 import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
 import { pickMealIcon } from "@/utils/meals/pick-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -125,6 +128,8 @@ const useDiet = () => {
   const dietMeals = useDietMeals(diet.data?.id ?? "")
   const preference = useDietPreference()
   const progress = useNutritionProgress(selectedDate)
+  const macroTarget = useMacroTarget()
+  const suggestion = useMacroTargetSuggestion()
   const entries = useNutritionEntries(selectedDate)
   const { unitSystem } = useUnitSystem()
   const entryOrders = useMealEntryOrderStore(state => state.entryOrders)
@@ -152,6 +157,18 @@ const useDiet = () => {
     formatNumber(caloriesConsumed),
     formatNumber(calorieTarget),
   )
+  const dayType = progress.data?.dayType ?? null
+  const dayCalorieDelta =
+    dayType && macroTarget.data
+      ? getDayCalorieDelta(dayType, macroTarget.data.macroTarget)
+      : null
+  const dayLabel =
+    dayType && dayCalorieDelta
+      ? DIET_COPY.describeDayType(
+          dayType === "TRAINING",
+          formatNumber(Math.abs(dayCalorieDelta)),
+        )
+      : undefined
   const mealStatuses = getMealStatuses({
     meals,
     entries: dayEntries,
@@ -227,6 +244,11 @@ const useDiet = () => {
   const hasPreviousDiets = (diets.data ?? []).length > 0
 
   return {
+    suggestion: {
+      isVisible: suggestion.hasSuggestion && isToday,
+      onPress: suggestion.open,
+    },
+    suggestionSheet: suggestion.sheet,
     isPending: diet.isPending || preference.isPending,
     error: diet.error ?? preference.error,
     isRefreshing,
@@ -248,6 +270,8 @@ const useDiet = () => {
       consumedLabel,
       progress: calorieTarget > 0 ? caloriesConsumed / calorieTarget : 0,
       isOver,
+      dayLabel,
+      onOpenTarget: () => router.push("/profile/target"),
       accessibilityLabel: DIET_COPY.describeBudget(
         remainingValue,
         remainingLabel,

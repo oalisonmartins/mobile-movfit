@@ -1,8 +1,10 @@
-import { StyleSheet, View } from "react-native"
+import { ChevronRight, Dumbbell } from "lucide-react-native"
+import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Icon } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
+import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
+import { DIET_COPY } from "@/copies/screens/diet"
 
 const BAR_HEIGHT = 10
 const BAR_GAP = 3
@@ -15,6 +17,8 @@ type Props = {
   consumedLabel: string
   progress: number
   isOver: boolean
+  dayLabel?: string
+  onOpenTarget?: () => void
   accessibilityLabel: string
 }
 
@@ -25,6 +29,8 @@ export const CalorieBudget = ({
   consumedLabel,
   progress,
   isOver,
+  dayLabel,
+  onOpenTarget,
   accessibilityLabel,
 }: Props) => {
   const {
@@ -38,12 +44,22 @@ export const CalorieBudget = ({
 
   return (
     <View style={styles.container}>
-      <View style={styles.label}>
+      <Pressable
+        onPress={onOpenTarget}
+        disabled={!onOpenTarget}
+        accessibilityRole="button"
+        accessibilityLabel={`${dietLabel}. ${DIET_COPY.openTarget}`}
+        hitSlop={spacing[2]}
+        style={({ pressed }) => [styles.label, pressed && styles.pressed]}
+      >
         <Icon name="utensils" size={sizes.icon.sm} color={accent} />
         <Text variant="label" color={accent} numberOfLines={1}>
           {dietLabel}
         </Text>
-      </View>
+        {onOpenTarget ? (
+          <ChevronRight size={sizes.icon.xs} color={accent} />
+        ) : null}
+      </Pressable>
       <View
         accessible
         accessibilityLabel={accessibilityLabel}
@@ -89,6 +105,14 @@ export const CalorieBudget = ({
         <Text variant="caption" tone="muted" style={styles.number}>
           {consumedLabel}
         </Text>
+        {dayLabel ? (
+          <View style={styles.dayLabel}>
+            <Dumbbell size={sizes.icon.xs} color={colors.text.brand} />
+            <Text variant="captionStrong" tone="secondary">
+              {dayLabel}
+            </Text>
+          </View>
+        ) : null}
       </View>
     </View>
   )
@@ -105,6 +129,14 @@ const styles = StyleSheet.create({
   },
   texts: {
     gap: spacing[1],
+  },
+  pressed: {
+    opacity: motion.pressedOpacity,
+  },
+  dayLabel: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[1.5],
   },
   remaining: {
     flexDirection: "row",

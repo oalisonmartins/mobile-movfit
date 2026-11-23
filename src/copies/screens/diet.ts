@@ -10,6 +10,11 @@ const DIET_COPY = {
     recipes: "Receitas",
   },
   describeDietLabel: (dietName: string) => `Dieta · ${dietName}`,
+  describeDayType: (isTrainingDay: boolean, delta: string) =>
+    isTrainingDay
+      ? `Dia de treino · +${delta} kcal em carboidrato`
+      : `Dia de descanso · −${delta} kcal em carboidrato`,
+  openTarget: "Ver como sua meta é calculada",
   remaining: "kcal restantes",
   over: "kcal acima",
   describeConsumed: (consumed: string, target: string) =>

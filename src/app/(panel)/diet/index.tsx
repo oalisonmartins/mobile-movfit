@@ -20,6 +20,8 @@ const DietContainer = () => {
     timeline,
     onTabChange,
     refresh,
+    suggestion,
+    suggestionSheet,
   } = useDiet()
   const recipes = useRecipes()
 
@@ -42,6 +44,8 @@ const DietContainer = () => {
       recipes={recipes}
       onTabChange={onTabChange}
       refresh={refresh}
+      suggestion={suggestion}
+      suggestionSheet={suggestionSheet}
     />
   )
 }
