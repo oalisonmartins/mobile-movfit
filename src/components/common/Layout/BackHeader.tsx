@@ -8,6 +8,7 @@ import { Text } from "@/components/common/Text"
 
 type Props = {
   title: string
+  subtitle?: ReactNode
   onBack: () => void
   right?: ReactNode
   backIcon?: LucideIcon
@@ -16,6 +17,7 @@ type Props = {
 
 export const BackHeader = ({
   title,
+  subtitle,
   onBack,
   right,
   backIcon = ChevronLeft,
@@ -45,14 +47,12 @@ export const BackHeader = ({
         accessibilityLabel={backLabel}
         iconColor={colors.header.backButton.icon}
       />
-      <Text
-        variant="panelTitle"
-        style={{ flex: 1 }}
-        numberOfLines={1}
-        accessibilityRole="header"
-      >
-        {title}
-      </Text>
+      <View style={{ flex: 1 }}>
+        <Text variant="panelTitle" numberOfLines={1} accessibilityRole="header">
+          {title}
+        </Text>
+        {subtitle}
+      </View>
       {right}
     </View>
   )
