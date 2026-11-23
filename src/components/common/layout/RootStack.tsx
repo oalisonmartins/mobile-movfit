@@ -7,8 +7,10 @@ import { ErrorIndicator } from "@/components/common/ErrorIndicator"
 import { LoadingIndicator } from "@/components/common/LoadingIndicator"
 import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
 import { meOptions } from "@/hooks/queries/user/use-me"
+import { useClimateLocationSync } from "@/hooks/use-climate-location-sync"
 import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
+import { useStepCountSync } from "@/hooks/use-step-count-sync"
 import { useWorkoutSessionSync } from "@/hooks/use-workout-session-sync"
 import useRestoreSession from "@/hooks/useRestoreSession"
 import { useSession } from "@/stores/session"
@@ -35,6 +37,11 @@ export const RootStack = () => {
   )
   useRestTimerNotifications()
   useWorkoutSessionSync(isAuthenticated && onboarded)
+  useStepCountSync(isAuthenticated && onboarded)
+  useClimateLocationSync({
+    enabled: isAuthenticated && onboarded,
+    userId: me.data?.id,
+  })
 
   useEffect(() => {
     if (!isLoading) {
