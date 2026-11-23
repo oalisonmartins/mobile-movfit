@@ -9,19 +9,23 @@ import { useMacroTarget } from "@/hooks/queries/macro-target/use-macro-target"
 import { useMacroTargetSuggestion } from "@/hooks/use-macro-target-suggestion"
 import { toast } from "@/lib/toast"
 import type { UpdateMacroTargetSettingsInput } from "@/types/macro-target"
+import { joinWithAnd } from "@/utils/join-with-and"
 import { describeExpectedPace } from "@/utils/macro-target/describe-expected-pace"
 import { formatNumber } from "@/utils/numbers/format-number"
 
 const EVOLUTION_CALIBRATION: MacroTargetMissingData = "EVOLUTION_CALIBRATION"
 
-const openPrecision = (missingData: MacroTargetMissingData) => {
-  const field = MISSING_DATA_FIELD[missingData]
+const openPrecision = (missingData: MacroTargetMissingData | undefined) => {
+  const field = missingData ? MISSING_DATA_FIELD[missingData] : undefined
 
   router.push({
     pathname: "/profile/precision",
     params: field ? { field } : {},
   })
 }
+
+const lowercaseFirst = (text: string) =>
+  text.charAt(0).toLocaleLowerCase() + text.slice(1)
 
 const useTargetOverview = () => {
   const {
@@ -38,19 +42,13 @@ const useTargetOverview = () => {
       onError: () => toast.error(MACRO_TARGET_COPY.saveError),
     })
 
-  const describeHint = () => {
-    const trainingDay = data?.macroTarget.trainingDay
-    const restDay = data?.macroTarget.restDay
-
-    if (!trainingDay || !restDay) return MACRO_TARGET_COPY.hint
-
-    return MACRO_TARGET_COPY.describeDayTargets(
-      formatNumber(trainingDay.calories),
-      formatNumber(restDay.calories),
-    )
-  }
-
   const missingData = data?.confidence.missingData ?? []
+  const missingFields = missingData.filter(
+    item => item !== EVOLUTION_CALIBRATION,
+  )
+  const trainingDay = data?.macroTarget.trainingDay
+  const restDay = data?.macroTarget.restDay
+  const usesTrainingDayTargets = data?.settings.usesTrainingDayTargets ?? false
 
   return {
     onBack: router.back,
@@ -63,7 +61,7 @@ const useTargetOverview = () => {
     summary: {
       calories: formatNumber(data?.macroTarget.calories ?? 0),
       caloriesUnit: MACRO_TARGET_COPY.caloriesUnit,
-      hint: describeHint(),
+      hint: MACRO_TARGET_COPY.hint,
       goals: [
         {
           key: "protein",
@@ -127,21 +125,45 @@ const useTargetOverview = () => {
         MACRO_TARGET_COPY.precision.levelDescriptions[
           data?.confidence.level ?? "LOW"
         ],
-      missing: missingData
-        .filter(item => item !== EVOLUTION_CALIBRATION)
-        .map(item => ({
-          key: item,
-          label: MACRO_TARGET_COPY.precision.missingData[item],
-          onPress: () => openPrecision(item),
-        })),
-      footer: missingData.includes(EVOLUTION_CALIBRATION)
-        ? MACRO_TARGET_COPY.precision.evolutionFooter
-        : undefined,
+      improve:
+        missingFields.length > 0
+          ? {
+              description: MACRO_TARGET_COPY.precision.describeMissing(
+                joinWithAnd(
+                  missingFields.map((item, index) => {
+                    const label = MACRO_TARGET_COPY.precision.missingData[item]
+
+                    return index === 0 ? label : lowercaseFirst(label)
+                  }),
+                ),
+              ),
+              onPress: () => openPrecision(missingFields[0]),
+            }
+          : null,
     },
+    dayTargets:
+      usesTrainingDayTargets && trainingDay && restDay
+        ? [
+            {
+              key: "training",
+              label: MACRO_TARGET_COPY.dayTargets.trainingDay,
+              value: MACRO_TARGET_COPY.describeKcal(
+                formatNumber(trainingDay.calories),
+              ),
+            },
+            {
+              key: "rest",
+              label: MACRO_TARGET_COPY.dayTargets.restDay,
+              value: MACRO_TARGET_COPY.describeKcal(
+                formatNumber(restDay.calories),
+              ),
+            },
+          ]
+        : [],
     settings: {
       allowsEvolutionSuggestions:
         data?.settings.allowsEvolutionSuggestions ?? false,
-      usesTrainingDayTargets: data?.settings.usesTrainingDayTargets ?? false,
+      usesTrainingDayTargets,
       onChangeEvolutionSuggestions: (allowsEvolutionSuggestions: boolean) =>
         changeSettings({ allowsEvolutionSuggestions }),
       onChangeTrainingDayTargets: (usesTrainingDayTargets: boolean) =>

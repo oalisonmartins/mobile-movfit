@@ -6,17 +6,10 @@ import { Settings } from "@/components/common/Settings"
 import { SuggestionRow } from "@/components/screens/macro-target/SuggestionRow"
 import { SuggestionSheet } from "@/components/screens/macro-target/SuggestionSheet"
 import { GoalsSummary } from "@/components/screens/preferences/GoalsSummary"
-import type { ToneName } from "@/constants/theme"
+import { CONFIDENCE_LEVEL_TONES } from "@/constants/precision"
 import { spacing } from "@/constants/theme"
 import { MACRO_TARGET_COPY } from "@/copies/screens/macro-target"
-import type { ConfidenceLevel } from "@/enums/macro-target"
 import type { TargetOverviewState } from "@/hooks/useTargetOverview"
-
-const CONFIDENCE_TONES: Record<ConfidenceLevel, ToneName> = {
-  LOW: "neutral",
-  MEDIUM: "info",
-  HIGH: "success",
-}
 
 type Props = TargetOverviewState
 
@@ -31,6 +24,7 @@ export const TargetOverviewScreen = ({
   summary,
   calculation,
   precision,
+  dayTargets,
   settings,
 }: Props) => {
   const renderContent = () => {
@@ -42,6 +36,56 @@ export const TargetOverviewScreen = ({
       <>
         <GoalsSummary {...summary} />
         {hasSuggestion ? <SuggestionRow onPress={onOpenSuggestion} /> : null}
+        <Settings.Section
+          title={MACRO_TARGET_COPY.dayTargets.title}
+          footer={
+            dayTargets.length > 0
+              ? MACRO_TARGET_COPY.dayTargets.footer
+              : undefined
+          }
+        >
+          <Settings.SwitchRow
+            isFirst
+            icon={Dumbbell}
+            tone="brand"
+            label={MACRO_TARGET_COPY.settings.trainingDay}
+            description={MACRO_TARGET_COPY.settings.trainingDayDescription}
+            value={settings.usesTrainingDayTargets}
+            onValueChange={settings.onChangeTrainingDayTargets}
+          />
+          {dayTargets.map(item => (
+            <Settings.Row
+              key={item.key}
+              label={item.label}
+              value={item.value}
+            />
+          ))}
+        </Settings.Section>
+        <Settings.Section title={MACRO_TARGET_COPY.precision.title}>
+          <Settings.Row
+            isFirst
+            icon={Gauge}
+            iconStyle="tile"
+            tone={CONFIDENCE_LEVEL_TONES[precision.level]}
+            label={precision.levelLabel}
+            description={precision.levelDescription}
+          />
+          {precision.improve ? (
+            <Settings.Row
+              label={MACRO_TARGET_COPY.precision.improve}
+              description={precision.improve.description}
+              onPress={precision.improve.onPress}
+            />
+          ) : null}
+          <Settings.SwitchRow
+            icon={TrendingUp}
+            tone="brand"
+            label={MACRO_TARGET_COPY.settings.suggestions}
+            description={MACRO_TARGET_COPY.settings.suggestionsDescription}
+            value={settings.allowsEvolutionSuggestions}
+            onValueChange={settings.onChangeEvolutionSuggestions}
+          />
+        </Settings.Section>
         <Settings.Section title={MACRO_TARGET_COPY.calculation.title}>
           {calculation.map((item, index) => (
             <Settings.Row
@@ -52,46 +96,6 @@ export const TargetOverviewScreen = ({
               value={item.value}
             />
           ))}
-        </Settings.Section>
-        <Settings.Section
-          title={MACRO_TARGET_COPY.precision.title}
-          footer={precision.footer}
-        >
-          <Settings.Row
-            isFirst
-            icon={Gauge}
-            iconStyle="tile"
-            tone={CONFIDENCE_TONES[precision.level]}
-            label={precision.levelLabel}
-            description={precision.levelDescription}
-          />
-          {precision.missing.map(item => (
-            <Settings.Row
-              key={item.key}
-              label={item.label}
-              description={MACRO_TARGET_COPY.precision.missingDescription}
-              onPress={item.onPress}
-            />
-          ))}
-        </Settings.Section>
-        <Settings.Section title={MACRO_TARGET_COPY.settings.title}>
-          <Settings.SwitchRow
-            isFirst
-            icon={TrendingUp}
-            tone="brand"
-            label={MACRO_TARGET_COPY.settings.suggestions}
-            description={MACRO_TARGET_COPY.settings.suggestionsDescription}
-            value={settings.allowsEvolutionSuggestions}
-            onValueChange={settings.onChangeEvolutionSuggestions}
-          />
-          <Settings.SwitchRow
-            icon={Dumbbell}
-            tone="brand"
-            label={MACRO_TARGET_COPY.settings.trainingDay}
-            description={MACRO_TARGET_COPY.settings.trainingDayDescription}
-            value={settings.usesTrainingDayTargets}
-            onValueChange={settings.onChangeTrainingDayTargets}
-          />
         </Settings.Section>
       </>
     )

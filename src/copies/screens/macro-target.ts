@@ -12,8 +12,12 @@ const MACRO_TARGET_COPY = {
     fiber: "Fibra",
   },
   hint: "O app recalcula sozinho quando seu peso, treino ou rotina mudam.",
-  describeDayTargets: (trainingDay: string, restDay: string) =>
-    `Dia de treino ${trainingDay} kcal · descanso ${restDay} kcal. Só o carboidrato muda.`,
+  dayTargets: {
+    title: "Treino e descanso",
+    trainingDay: "Dia de treino",
+    restDay: "Dia de descanso",
+    footer: "Só o carboidrato muda entre os dois dias.",
+  },
   calculation: {
     title: "Como chegamos nesse número",
     basal: "Seu corpo em repouso",
@@ -38,15 +42,13 @@ const MACRO_TARGET_COPY = {
       WEIGHT_CHANGE_PACE: "Ritmo para chegar na meta",
       EVOLUTION_CALIBRATION: "Sua evolução",
     } satisfies Record<MacroTargetMissingData, string>,
-    missingDescription: "Opcional · toque para informar",
-    evolutionFooter:
-      "Com o tempo, seus registros de peso deixam a meta ainda mais certeira.",
+    improve: "Deixar mais precisa",
+    describeMissing: (labels: string) => `${labels} · tudo opcional`,
   },
   settings: {
-    title: "Deixe o app cuidar",
     suggestions: "Ajustar pela minha evolução",
     suggestionsDescription:
-      "Se o seu peso mostrar que a meta pode melhorar, a gente sugere. Nada muda sem o seu ok.",
+      "Com o tempo, seus registros de peso deixam a meta mais certeira. Se ela puder melhorar, a gente sugere. Nada muda sem o seu ok.",
     trainingDay: "Comer mais em dia de treino",
     trainingDayDescription:
       "Mais carboidrato quando você treina e menos no descanso.",

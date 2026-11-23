@@ -1,4 +1,14 @@
-import type { MacroTargetMissingData } from "@/enums/macro-target"
+import type { ToneName } from "@/constants/theme"
+import type {
+  ConfidenceLevel,
+  MacroTargetMissingData,
+} from "@/enums/macro-target"
+
+export const CONFIDENCE_LEVEL_TONES: Record<ConfidenceLevel, ToneName> = {
+  LOW: "neutral",
+  MEDIUM: "info",
+  HIGH: "success",
+}
 
 export const PRECISION_FIELDS = [
   "bodyFatPercentage",
