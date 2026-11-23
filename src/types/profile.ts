@@ -1,4 +1,11 @@
-import { ActivityLevel, BiologicalSex, Goal, UnitSystem } from "@/enums/profile"
+import {
+  ActivityLevel,
+  BiologicalSex,
+  Goal,
+  SweatLevel,
+  UnitSystem,
+  WeightChangePace,
+} from "@/enums/profile"
 
 export interface Profile {
   id: string
@@ -13,6 +20,18 @@ export interface Profile {
   timezone: string
   language: string
   locale: string
+  bodyFatPercentage?: number | null
+  sweatLevel?: SweatLevel | null
+  weightChangePace?: WeightChangePace | null
+  targetDate?: string | null
+  locationUpdatedAt?: string | null
+}
+
+export interface PrecisionProfileInput {
+  bodyFatPercentage?: number | null
+  sweatLevel?: SweatLevel | null
+  weightChangePace?: WeightChangePace | null
+  targetDate?: string | null
 }
 
 export interface CreateProfileInput {
@@ -29,4 +48,5 @@ export interface CreateProfileInput {
   unitSystem: UnitSystem
 }
 
-export type UpdateProfileInput = Partial<CreateProfileInput>
+export type UpdateProfileInput = Partial<CreateProfileInput> &
+  PrecisionProfileInput

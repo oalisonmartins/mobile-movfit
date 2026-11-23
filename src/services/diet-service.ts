@@ -7,6 +7,10 @@ import type {
   SerializedDietSummary,
 } from "@/types/diet"
 import type { DietInput } from "@/types/diet-input"
+import type {
+  DietPortionPlan,
+  DietPortionsInput,
+} from "@/types/diet-portion-plan"
 import { parseDiet, parseDietSummary } from "@/utils/diets/parse-diet"
 import { toApiError } from "@/utils/to-api-error"
 
@@ -125,6 +129,19 @@ export const dietService = {
   deactivate: async () => {
     try {
       await protectedApi.patch<void>("/diets/me/active")
+    } catch (error) {
+      throw toApiError(error)
+    }
+  },
+  previewPortions: async (input: DietPortionsInput, signal?: AbortSignal) => {
+    try {
+      const { data } = await protectedApi.post<DietPortionPlan>(
+        "/diets/portions",
+        input,
+        { signal },
+      )
+
+      return data
     } catch (error) {
       throw toApiError(error)
     }

@@ -1,4 +1,5 @@
 import type { UnitSystem } from "@/enums/profile"
+import type { HydrationGoalBreakdown } from "@/types/hydration-goal-breakdown"
 import { HydrationEntry } from "./hydration-entry"
 
 export interface HydrationLog {
@@ -8,6 +9,7 @@ export interface HydrationLog {
   unitSystem: UnitSystem
   targetConsumption: number
   totalConsumed: number
+  goalBreakdown?: HydrationGoalBreakdown | null
 }
 
 export interface HydrationLogWithEntries extends HydrationLog {

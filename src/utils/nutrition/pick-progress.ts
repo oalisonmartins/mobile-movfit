@@ -1,9 +1,11 @@
-import { NutritionProgressKey } from "@/enums/nutrition"
-import { NutritionProgressItem } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import type { NutritionProgressKey } from "@/enums/nutrition"
+import type { NutritionProgress } from "@/types/nutrition-progress"
 
 export const pickProgress = (
-  nutritionProgressItem: NutritionProgressItem[] | undefined,
+  nutritionProgress: NutritionProgress | undefined,
   nutritionProgressKey: NutritionProgressKey,
 ) => {
-  return nutritionProgressItem?.find(item => item.key === nutritionProgressKey)
+  return nutritionProgress?.items.find(
+    item => item.key === nutritionProgressKey,
+  )
 }

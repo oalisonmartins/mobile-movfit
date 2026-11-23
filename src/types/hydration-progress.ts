@@ -1,10 +1,12 @@
 import type { UnitSystem } from "@/enums/profile"
+import type { HydrationGoalBreakdown } from "@/types/hydration-goal-breakdown"
 
 export interface HydrationProgress {
   id: string
   date: string
   unitSystem: UnitSystem
   targetConsumption: number
+  goalBreakdown?: HydrationGoalBreakdown | null
   totalRemaining: {
     amount: number
     inPercentage: number

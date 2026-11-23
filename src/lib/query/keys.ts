@@ -71,6 +71,8 @@ export const keys = {
       [...keys.diets.all(), "detail", dietId] as const,
     meals: (dietId: string) => [...keys.diets.detail(dietId), "meals"] as const,
     preference: () => [...keys.diets.all(), "preference"] as const,
+    portions: (requestKey: string) =>
+      [...keys.diets.all(), "portions", requestKey] as const,
   },
   foods: {
     search: (term: string) => ["foods", term] as const,
@@ -93,5 +95,13 @@ export const keys = {
   },
   settings: {
     all: () => ["settings"] as const,
+  },
+  macroTarget: {
+    all: () => ["macro-target"] as const,
+    me: () => [...keys.macroTarget.all(), "me"] as const,
+  },
+  healthProfile: {
+    all: () => ["health-profile"] as const,
+    me: () => [...keys.healthProfile.all(), "me"] as const,
   },
 }

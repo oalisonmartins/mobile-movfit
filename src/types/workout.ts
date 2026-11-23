@@ -3,6 +3,7 @@ import {
   EmphasizedMuscle,
   ExperienceLevel,
   SessionsDuration,
+  TrainingStyle,
   WeekDay,
   WorkoutPlanMode,
 } from "@/enums/workout"
@@ -15,6 +16,8 @@ export interface WorkoutPreference {
   availableDaysPerWeek: number
   availableTimePerDayInSeconds: number
   availableWeekDays?: WeekDay[]
+  trainingStyle?: TrainingStyle | null
+  weeklyCardioMinutes?: number | null
 }
 
 export interface CreateWorkoutPreferenceInput {

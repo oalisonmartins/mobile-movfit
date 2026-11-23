@@ -1,13 +1,18 @@
 import { addDays } from "date-fns"
+import type { DayType } from "@/enums/macro-target"
 import { protectedApi } from "@/lib/axios/protected-api"
 import type { NutritionEntry } from "@/types/nutrition-entry"
-import type { NutritionProgressItem } from "@/types/nutrition-progress"
+import type {
+  NutritionProgress,
+  NutritionProgressItem,
+} from "@/types/nutrition-progress"
 import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { toApiError } from "@/utils/to-api-error"
 
 interface NutritionProgressResponse {
   nutritionProgress: NutritionProgressItem[]
+  dayType?: DayType | null
 }
 
 interface NutritionEntriesResponse {
@@ -41,13 +46,18 @@ export const nutritionService = {
   getProgress: async (date: string) => {
     try {
       const {
-        data: { nutritionProgress },
+        data: { nutritionProgress, dayType },
       } = await protectedApi.get<NutritionProgressResponse>(
         "/me/nutrition-logs/progress",
         { params: { date } },
       )
 
-      return nutritionProgress
+      const progress: NutritionProgress = {
+        items: nutritionProgress,
+        dayType: dayType ?? null,
+      }
+
+      return progress
     } catch (error) {
       throw toApiError(error)
     }

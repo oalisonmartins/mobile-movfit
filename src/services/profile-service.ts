@@ -1,5 +1,6 @@
 import { protectedApi } from "@/lib/axios/protected-api"
 import type { UpdateDietPreferenceInput } from "@/types/diet"
+import type { ApproximateLocation } from "@/types/location"
 import type { Profile, UpdateProfileInput } from "@/types/profile"
 import type { User } from "@/types/user"
 import { toApiError } from "@/utils/to-api-error"
@@ -27,6 +28,22 @@ const updateProfile = async (input: UpdateProfileInput) => {
 const updateDietPreference = async (input: UpdateDietPreferenceInput) => {
   try {
     await protectedApi.patch<void>("/diet-preferences/me", input)
+  } catch (error) {
+    throw toApiError(error)
+  }
+}
+
+const updateLocation = async (location: ApproximateLocation) => {
+  try {
+    await protectedApi.put<void>("/profiles/me/location", location)
+  } catch (error) {
+    throw toApiError(error)
+  }
+}
+
+const deleteLocation = async () => {
+  try {
+    await protectedApi.delete<void>("/profiles/me/location")
   } catch (error) {
     throw toApiError(error)
   }
@@ -60,4 +77,8 @@ export const profileService = {
   updateProfile,
 
   updateDietPreference,
+
+  updateLocation,
+
+  deleteLocation,
 }

@@ -1,6 +1,6 @@
 export interface DietMealFoodInput {
   foodId: string
-  amount: number
+  amount?: number
 }
 
 export interface DietMealRecipeInput {

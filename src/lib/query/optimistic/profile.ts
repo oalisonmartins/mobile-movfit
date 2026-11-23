@@ -10,5 +10,6 @@ export const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: keys.workouts.all() }),
     queryClient.invalidateQueries({ queryKey: keys.weights.all() }),
     queryClient.invalidateQueries({ queryKey: keys.bodyMeasurements.all() }),
+    queryClient.invalidateQueries({ queryKey: keys.macroTarget.all() }),
   ])
 }

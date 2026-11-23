@@ -2,6 +2,7 @@ import type {
   EmphasizedMuscle,
   ExperienceLevel,
   SessionsDuration,
+  TrainingStyle,
   WeekDay,
 } from "@/enums/workout"
 import { protectedApi } from "@/lib/axios/protected-api"
@@ -50,6 +51,8 @@ export interface UpdateWorkoutPreferenceInput {
   sessionsDuration?: SessionsDuration
   availableWeekDays?: WeekDay[]
   emphasizedMuscles?: EmphasizedMuscle[]
+  trainingStyle?: TrainingStyle | null
+  weeklyCardioMinutes?: number | null
 }
 
 interface UpdateWorkoutPlanParams {

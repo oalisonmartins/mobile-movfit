@@ -1,3 +1,4 @@
+import type { DayType } from "@/enums/macro-target"
 import type { NutritionProgressKey } from "@/enums/nutrition"
 
 export interface NutritionProgressItem {
@@ -7,4 +8,9 @@ export interface NutritionProgressItem {
   target: number
   consumed: number
   progress: number
+}
+
+export interface NutritionProgress {
+  items: NutritionProgressItem[]
+  dayType: DayType | null
 }

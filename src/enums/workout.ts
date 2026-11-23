@@ -6,6 +6,8 @@ export const EXPERIENCE_LEVELS = [
 
 export const SESSIONS_DURATIONS = ["SHORT", "MEDIUM", "LONG"] as const
 
+export const TRAINING_STYLES = ["STRENGTH", "CARDIO", "MIXED"] as const
+
 export const EMPHASIZED_MUSCLES = [
   "CHEST",
   "BACK",
@@ -47,3 +49,4 @@ export type EmphasizedMuscle = (typeof EMPHASIZED_MUSCLES)[number]
 export type WeekDay = (typeof WEEK_DAYS)[number]
 export type SetType = (typeof SET_TYPES)[number]
 export type WorkoutPlanMode = (typeof WORKOUT_PLAN_MODES)[number]
+export type TrainingStyle = (typeof TRAINING_STYLES)[number]
