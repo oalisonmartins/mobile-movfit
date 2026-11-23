@@ -19,6 +19,14 @@ const PREFERENCES_COPY = {
       description: "Vale para os próximos planos gerados para você.",
     },
   },
+  target: {
+    title: "Sua meta",
+    description: "Veja como ela é calculada e deixe mais precisa",
+  },
+  describeTargetPrecision: (level: string, missingCount: number) =>
+    missingCount === 0
+      ? `Precisão ${level.toLowerCase()} · veja como é calculada`
+      : `Precisão ${level.toLowerCase()} · ${missingCount === 1 ? "1 dado opcional" : `${missingCount} dados opcionais`} para melhorar`,
   caloriesUnit: "kcal por dia",
   goals: {
     protein: "Proteína",
@@ -26,8 +34,7 @@ const PREFERENCES_COPY = {
     fat: "Gordura",
     water: "Água",
   },
-  goalsHint:
-    "Calculadas a partir do que está abaixo. Mudou algo? As metas se ajustam ao salvar.",
+  goalsHint: "O app recalcula sozinho quando algo abaixo muda.",
   describeTarget: (weight: string, unit: string) => `meta ${weight} ${unit}`,
   describeMeals: (count: number) =>
     count === 1 ? "1 refeição" : `${count} refeições`,

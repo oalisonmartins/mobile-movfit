@@ -1,0 +1,14 @@
+import type { DayType } from "@/enums/macro-target"
+import type { MacroTargetValues } from "@/types/macro-target"
+
+export const getDayCalorieDelta = (
+  dayType: DayType,
+  macroTarget: MacroTargetValues,
+) => {
+  const dayTarget =
+    dayType === "TRAINING" ? macroTarget.trainingDay : macroTarget.restDay
+
+  if (!dayTarget) return null
+
+  return dayTarget.calories - macroTarget.calories
+}

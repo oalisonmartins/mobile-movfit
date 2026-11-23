@@ -1,4 +1,4 @@
-import { Dumbbell, Target, User, Utensils } from "lucide-react-native"
+import { Dumbbell, Gauge, Target, User, Utensils } from "lucide-react-native"
 import { StyleSheet } from "react-native"
 import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { BackHeader, Screen } from "@/components/common/Layout"
@@ -19,6 +19,7 @@ export const PreferencesScreen = ({
   rows,
   onOpenSection,
   onOpenTraining,
+  onOpenTarget,
 }: Props) => {
   const renderContent = () => {
     if (isLoading) return <ScreenSkeleton cards={2} />
@@ -28,6 +29,17 @@ export const PreferencesScreen = ({
     return (
       <>
         <GoalsSummary {...summary} />
+        <Settings.Section>
+          <Settings.Row
+            isFirst
+            icon={Gauge}
+            iconStyle="tile"
+            tone="success"
+            label={PREFERENCES_COPY.target.title}
+            description={rows.target}
+            onPress={onOpenTarget}
+          />
+        </Settings.Section>
         <Settings.Section>
           <Settings.Row
             isFirst

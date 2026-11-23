@@ -1,12 +1,22 @@
 import { minutesToSeconds } from "date-fns"
 import type { BodyMeasurementSite } from "@/enums/body-measurement"
 import type { DietType } from "@/enums/diet"
-import { ActivityLevel, BiologicalSex, Goal, UnitSystem } from "@/enums/profile"
+import type { ReproductiveStatus } from "@/enums/health"
+import type { ConfidenceLevel } from "@/enums/macro-target"
+import {
+  ActivityLevel,
+  BiologicalSex,
+  Goal,
+  SweatLevel,
+  UnitSystem,
+  WeightChangePace,
+} from "@/enums/profile"
 import type {
   EmphasizedMuscle,
   ExperienceLevel,
   SessionsDuration,
   SetType,
+  TrainingStyle,
   WeekDay,
 } from "@/enums/workout"
 import type { SetTypeCategory } from "@/types/set-type"
@@ -148,3 +158,52 @@ export const LANGUAGE_OPTIONS = [
     label: "English (US)",
   },
 ] as const
+
+export const CONFIDENCE_LEVEL_LABELS: Record<ConfidenceLevel, string> = {
+  LOW: "Básica",
+  MEDIUM: "Boa",
+  HIGH: "Alta",
+}
+
+export const TRAINING_STYLE_LABELS: Record<TrainingStyle, string> = {
+  STRENGTH: "Musculação",
+  CARDIO: "Corrida, bike ou cardio",
+  MIXED: "Um pouco de cada",
+}
+
+export const TRAINING_STYLE_DESCRIPTIONS: Record<TrainingStyle, string> = {
+  STRENGTH: "Pesos, máquinas ou peso do corpo",
+  CARDIO: "Atividades longas e contínuas",
+  MIXED: "Funcional, crossfit ou alternando os dois",
+}
+
+export const SWEAT_LEVEL_LABELS: Record<SweatLevel, string> = {
+  LOW: "Pouco",
+  MEDIUM: "Normal",
+  HIGH: "Muito",
+}
+
+export const SWEAT_LEVEL_DESCRIPTIONS: Record<SweatLevel, string> = {
+  LOW: "A roupa quase não molha",
+  MEDIUM: "Molha em algumas partes",
+  HIGH: "A roupa fica encharcada",
+}
+
+export const WEIGHT_CHANGE_PACE_LABELS: Record<WeightChangePace, string> = {
+  SLOW: "Tranquilo",
+  MODERATE: "Equilibrado",
+  FAST: "Acelerado",
+}
+
+export const WEIGHT_CHANGE_PACE_DESCRIPTIONS: Record<WeightChangePace, string> =
+  {
+    SLOW: "Mais fácil de manter no dia a dia",
+    MODERATE: "O ritmo que funciona para a maioria",
+    FAST: "Resultado mais rápido, com mais disciplina",
+  }
+
+export const REPRODUCTIVE_STATUS_LABELS: Record<ReproductiveStatus, string> = {
+  NONE: "Nenhum",
+  PREGNANT: "Gestante",
+  LACTATING: "Amamentando",
+}

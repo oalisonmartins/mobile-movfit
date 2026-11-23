@@ -3,6 +3,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { IS_WORKOUT_PREFERENCE_UPDATE_ENABLED } from "@/constants/features"
 import {
   ACTIVITY_LEVEL_LABELS,
+  CONFIDENCE_LEVEL_LABELS,
   DIET_TYPE_LABELS,
   EXPERIENCE_LEVEL_LABELS,
   GOAL_LABELS,
@@ -13,6 +14,7 @@ import type { PreferenceSection } from "@/constants/preferences"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
+import { useMacroTarget } from "@/hooks/queries/macro-target/use-macro-target"
 import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
@@ -44,6 +46,7 @@ const usePreferencesOverview = () => {
   const workoutPreference = useWorkoutPreference()
   const nutritionProgress = useNutritionProgress(today)
   const hydrationProgress = useHydrationProgress(today)
+  const macroTarget = useMacroTarget()
   const { unitSystem, units } = useUnitSystem()
   const macroColors = colors.progress.macros
 
@@ -103,6 +106,18 @@ const usePreferencesOverview = () => {
     ].join(SEPARATOR)
   }
 
+  const describeTargetPrecision = () => {
+    const confidence = macroTarget.data?.confidence
+
+    if (!confidence) return PREFERENCES_COPY.target.description
+
+    return PREFERENCES_COPY.describeTargetPrecision(
+      CONFIDENCE_LEVEL_LABELS[confidence.level],
+      confidence.missingData.filter(item => item !== "EVOLUTION_CALIBRATION")
+        .length,
+    )
+  }
+
   return {
     onBack: router.back,
     isLoading: profile.isPending || dietPreference.isPending,
@@ -152,7 +167,9 @@ const usePreferencesOverview = () => {
       body: describeBody(),
       diet: describeDiet(),
       training: describeTraining(),
+      target: describeTargetPrecision(),
     },
+    onOpenTarget: () => router.push("/profile/target"),
     onOpenSection,
     onOpenTraining: () => {
       if (IS_WORKOUT_PREFERENCE_UPDATE_ENABLED) {
