@@ -1,5 +1,6 @@
 import { type AxiosError, isAxiosError } from "axios"
 import { ApiError, ApiErrorResponse } from "@/api/errors"
+import { isErrorCode } from "@/utils/api/is-error-code"
 
 const TIMEOUT_CODES = ["ECONNABORTED", "ETIMEDOUT"]
 
@@ -28,10 +29,15 @@ export const toApiError = (err: unknown) => {
 
     const { message, status, code, error } = err.response.data ?? {}
 
+    // biome-ignore format: ternário legível
+    const errorCode = isErrorCode(code)
+      ? code
+      : "UNKNOWN_SERVER_ERROR"
+
     return new ApiError(
       message ?? "Não foi possível concluir a ação. Tente novamente.",
       status ?? err.response.status,
-      code ?? "UNKNOWN_ERROR",
+      errorCode,
       error ?? "INTERNAL_SERVER_ERROR",
     )
   }

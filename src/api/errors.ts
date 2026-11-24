@@ -1,3 +1,4 @@
+import type { ErrorCode } from "@/constants/api/error-codes"
 import { TError } from "@/enums/errors"
 
 export interface ApiErrorResponse {
@@ -11,7 +12,7 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
-    public code: string,
+    public code: ErrorCode,
     public error: TError,
   ) {
     super(message)
