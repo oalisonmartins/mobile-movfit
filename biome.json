@@ -42,10 +42,14 @@
       "jsxQuoteStyle": "double",
       "trailingCommas": "all",
       "semicolons": "asNeeded",
-      "arrowParentheses": "asNeeded"
+      "arrowParentheses": "asNeeded",
+      "lineWidth": 80
     }
   },
   "files": {
-    "includes": ["**/*.ts", "**/*.tsx"]
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx"
+    ]
   }
 }
