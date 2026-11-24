@@ -73,7 +73,10 @@ const useQuickActions = () => {
 
       router.push({
         pathname: "/workout/day/[id]",
-        params: { id: nextWorkoutDay.id },
+        params: {
+          id: nextWorkoutDay.id,
+          planId: activeWorkoutPlan.data?.id ?? "",
+        },
       })
     })
 

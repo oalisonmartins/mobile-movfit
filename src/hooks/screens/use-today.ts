@@ -286,7 +286,7 @@ const useToday = () => {
 
     router.push({
       pathname: "/workout/day/[id]",
-      params: { id: workoutDay.id },
+      params: { id: workoutDay.id, planId: plan.data?.id ?? "" },
     })
   }
 
