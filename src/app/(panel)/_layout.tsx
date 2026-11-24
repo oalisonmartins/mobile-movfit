@@ -3,6 +3,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { TabBar } from "@/components/common/TabBar"
 import { useConnectivitySync } from "@/hooks/use-connectivity-sync"
 import { useNotificationEvents } from "@/hooks/notifications/use-notification-events"
+import { useRemindersSync } from "@/hooks/notifications/use-reminders-sync"
 import { useWeightReminderSync } from "@/hooks/use-weight-reminder-sync"
 
 const TabsLayout = () => {
@@ -11,6 +12,7 @@ const TabsLayout = () => {
   } = useUnistyles()
 
   useWeightReminderSync()
+  useRemindersSync()
   useConnectivitySync()
   useNotificationEvents()
 

@@ -6,6 +6,8 @@ export const NOTIFICATION_TYPES = [
   "water",
   "workout",
   "target",
+  "meal",
+  "summary",
 ] as const
 
 export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
@@ -13,6 +15,8 @@ export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
   water: "/hydration",
   workout: "/workout",
   target: "/profile/target",
+  meal: "/diet",
+  summary: "/weekly-summary",
 }
 
 export const MAX_STORED_NOTIFICATIONS = 30

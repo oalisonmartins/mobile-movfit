@@ -15,6 +15,8 @@ const ICONS: Record<AppNotification["type"], IconName> = {
   water: "droplet",
   workout: "dumbbell",
   target: "sparkle",
+  meal: "utensils",
+  summary: "calendar",
 }
 
 type Props = {

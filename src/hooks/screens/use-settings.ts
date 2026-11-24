@@ -10,11 +10,11 @@ import type { UnitSystem } from "@/enums/profile"
 import { useDeleteAccount } from "@/hooks/mutations/auth/use-delete-account"
 import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
 import { useExportData } from "@/hooks/mutations/settings/use-export-data"
+import { useReminderToggle } from "@/hooks/notifications/use-reminder-toggle"
 import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import useSignout from "@/hooks/use-signout"
 import { toast } from "@/lib/toast"
-import { usePreferences } from "@/stores/preferences"
 import { useTheme } from "@/stores/theme"
 import { ThemeMode } from "@/stores/theme/types"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
@@ -47,10 +47,7 @@ const useSettings = () => {
   const exportData = useExportData()
   const deleteAccount = useDeleteAccount()
   const { signout, isPending: isSigningOut } = useSignout()
-  const {
-    state: { notifications },
-    actions: { setNotifications },
-  } = usePreferences()
+  const { notifications, toggleReminder } = useReminderToggle()
   const [draftRegion, setDraftRegion] = useState<RegionOptions | null>(null)
   const [isSignoutOpen, setIsSignoutOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
@@ -123,10 +120,7 @@ const useSettings = () => {
       label: SETTINGS_COPY.reminderLabels[option.id],
       value: notifications[option.id],
       onValueChange: (isEnabled: boolean) =>
-        setNotifications({
-          ...notifications,
-          [option.id]: isEnabled,
-        }),
+        toggleReminder(option.id, isEnabled),
     })),
     exportData: {
       isLoading: exportData.isPending,

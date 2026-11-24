@@ -431,6 +431,8 @@ const notification = (p: Palette) => ({
     water: { background: p.infoSoft, icon: p.info },
     workout: { background: p.brandSoft, icon: p.brandText },
     target: { background: p.successSoft, icon: p.success },
+    meal: { background: p.warningSoft, icon: p.warning },
+    summary: { background: p.brandTint, icon: p.brandInk },
   },
 })
 

@@ -1,0 +1,35 @@
+import { hoursToSeconds } from "date-fns"
+import type { WeekDay } from "@/enums/workout"
+import type { NotificationOptionId } from "@/stores/preferences/types"
+
+export const REMINDER_CHANNEL = {
+  id: "reminders",
+  name: "Lembretes",
+} as const
+
+export const REMINDER_ID_PREFIXES: Record<NotificationOptionId, string> = {
+  workout: "workout-reminder-",
+  water: "water-reminder-",
+  meals: "meal-reminder-",
+  weekly: "weekly-summary-reminder-",
+}
+
+export const DAILY_REMINDER_SCHEDULED_DAYS = 3
+
+export const WORKOUT_REMINDER_SCHEDULED_DAYS = 7
+
+export const WORKOUT_REMINDER_TIME_IN_SECONDS = hoursToSeconds(8)
+
+export const WATER_REMINDER_TIMES_IN_SECONDS = [10, 13, 16, 19].map(
+  hoursToSeconds,
+)
+
+export const WATER_PACE_START_IN_SECONDS = hoursToSeconds(8)
+
+export const WATER_PACE_END_IN_SECONDS = hoursToSeconds(20)
+
+export const WEEKLY_SUMMARY_REMINDER_WEEK_DAY: WeekDay = "SUNDAY"
+
+export const WEEKLY_SUMMARY_REMINDER_TIME_IN_SECONDS = hoursToSeconds(19)
+
+export const WEEKLY_SUMMARY_REMINDER_SCHEDULED_COUNT = 2

@@ -1,0 +1,28 @@
+import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
+
+export const REMINDERS_COPY = {
+  workout: {
+    describeTitle: (workoutName: string) =>
+      `Hoje é dia de treino: ${workoutName}`,
+    describeBody: (estimatedDurationInSeconds: number) =>
+      estimatedDurationInSeconds > 0
+        ? `Leva cerca de ${formatDurationFromSeconds(estimatedDurationInSeconds)}. Comece quando estiver pronto.`
+        : "Comece quando estiver pronto.",
+  },
+  water: {
+    title: "Você está abaixo do ritmo da sua meta de água",
+    body: "Beba um copo agora e registre no Movfit.",
+  },
+  meal: {
+    describeTitle: (mealName: string) =>
+      `${mealName}: hora de registrar o que você comeu`,
+    body: "Registrar na hora deixa suas calorias e macros mais precisas.",
+  },
+  weeklySummary: {
+    title: "Seu resumo da semana está pronto",
+    body: "Veja como foram seus treinos, sua dieta e seu peso.",
+  },
+  scheduleError: "Não foi possível agendar seus lembretes",
+  permissionDenied:
+    "Permita as notificações do Movfit para receber os lembretes",
+} as const

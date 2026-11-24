@@ -12,6 +12,7 @@ import { useStepSync } from "@/stores/step-sync"
 import { useWeightReminder } from "@/stores/weight-reminder"
 import { useWorkoutHistory } from "@/stores/workout-history"
 import { useWorkoutSession } from "@/stores/workout-session"
+import { reminderService } from "./reminder-service"
 import { weightReminderService } from "./weight-reminder-service"
 
 interface ResettableStore<State> {
@@ -43,6 +44,7 @@ export const localUserDataService = {
       AsyncStorage.removeItem(authTokensKeys.accessToken),
       AsyncStorage.removeItem(authTokensKeys.refreshToken),
       weightReminderService.cancel(),
+      reminderService.cancelAll(),
     ])
   },
 }

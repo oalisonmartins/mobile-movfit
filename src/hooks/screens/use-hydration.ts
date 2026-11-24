@@ -7,12 +7,12 @@ import { HYDRATION_COPY } from "@/copies/screens/hydration"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useDeleteHydrationEntry } from "@/hooks/mutations/hydration/use-delete-hydration-entry"
 import { useUndoHydrationEntryDeletion } from "@/hooks/mutations/hydration/use-undo-hydration-entry-deletion"
+import { useReminderToggle } from "@/hooks/notifications/use-reminder-toggle"
 import { useHydrationLogs } from "@/hooks/queries/hydration/use-hydration-logs"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import { useClimateAdjustment } from "@/hooks/use-climate-adjustment"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { toast } from "@/lib/toast"
-import { usePreferences } from "@/stores/preferences"
 import type { HydrationEntry } from "@/types/hydration-entry"
 import type { HydrationGoalBreakdown } from "@/types/hydration-goal-breakdown"
 import { formatTime } from "@/utils/dates/format-time"
@@ -37,10 +37,7 @@ const useHydration = () => {
   const progress = useHydrationProgress(today)
   const logs = useHydrationLogs(today, today)
   const { unitSystem: profileUnitSystem } = useUnitSystem()
-  const notifications = usePreferences(({ state }) => state.notifications)
-  const setNotifications = usePreferences(
-    ({ actions }) => actions.setNotifications,
-  )
+  const { notifications, toggleReminder } = useReminderToggle()
 
   const { mutate: createEntry } = useCreateHydrationEntry()
   const { mutate: deleteEntry } = useDeleteHydrationEntry()
@@ -246,7 +243,7 @@ const useHydration = () => {
       isReminderEnabled: notifications.water,
       onClose: closeSettings,
       onReminderChange: (isEnabled: boolean) =>
-        setNotifications({ ...notifications, water: isEnabled }),
+        toggleReminder("water", isEnabled),
       onAdjustGoals: () => {
         closeSettings()
         router.push("/profile/preferences")
