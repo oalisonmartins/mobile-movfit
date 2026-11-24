@@ -1,4 +1,4 @@
-import useDietEditor from "@/hooks/useDietEditor"
+import useDietEditor from "@/hooks/screens/use-diet-editor"
 import { DietEditorScreen } from "@/screens/diet-editor"
 
 const EditDietContainer = () => {

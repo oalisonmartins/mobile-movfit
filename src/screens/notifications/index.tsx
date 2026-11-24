@@ -8,7 +8,7 @@ import { Text } from "@/components/common/Text"
 import { NotificationItem } from "@/components/screens/notifications/NotificationItem"
 import { spacing } from "@/constants/theme"
 import { NOTIFICATIONS_COPY } from "@/copies/screens/notifications"
-import type { NotificationsState } from "@/hooks/useNotifications"
+import type { NotificationsState } from "@/hooks/screens/use-notifications"
 
 const EMPTY_ICON_SIZE = 40
 

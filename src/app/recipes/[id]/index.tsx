@@ -1,4 +1,4 @@
-import useRecipeDetail from "@/hooks/useRecipeDetail"
+import useRecipeDetail from "@/hooks/screens/use-recipe-detail"
 import { RecipeDetailScreen } from "@/screens/recipe-detail"
 
 const RecipeDetailContainer = () => {

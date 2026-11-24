@@ -17,7 +17,7 @@ import { Settings } from "@/components/common/Settings"
 import { Text } from "@/components/common/Text"
 import { spacing, type ToneName } from "@/constants/theme"
 import { SETTINGS_COPY } from "@/copies/screens/settings"
-import type { SettingsState } from "@/hooks/useSettings"
+import type { SettingsState } from "@/hooks/screens/use-settings"
 
 const REMINDER_VISUALS: Record<
   SettingsState["reminders"][number]["id"],

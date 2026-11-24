@@ -1,4 +1,4 @@
-import useProfileOverview from "@/hooks/useProfileOverview"
+import useProfileOverview from "@/hooks/screens/use-profile-overview"
 import { ProfileScreen } from "@/screens/profile"
 
 const ProfileContainer = () => {

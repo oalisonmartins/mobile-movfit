@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form"
 import { ApiError } from "@/api/errors"
 import { INVALID_CREDENTIALS_ERROR_CODE } from "@/constants/auth/error-codes"
 import { SIGNIN_COPY } from "@/copies/screens/signin"
+import useSocialSignIn from "@/hooks/use-social-sign-in"
 import { toast } from "@/lib/toast"
 import { SigninSchema, signinSchema } from "@/schemas/auth"
 import { authService } from "@/services/auth-service"
-import useSocialSignIn from "./useSocialSignIn"
 
 const isCredentialError = (error: unknown) =>
   error instanceof ApiError && error.code === INVALID_CREDENTIALS_ERROR_CODE

@@ -10,7 +10,7 @@ import { ScannerFooter } from "@/components/screens/barcode-scanner/ScannerFoote
 import { ScannerTopBar } from "@/components/screens/barcode-scanner/ScannerTopBar"
 import { ProductSheet } from "@/components/screens/diet/ProductSheet"
 import { sizes, spacing } from "@/constants/theme"
-import type { BarcodeScannerState } from "@/hooks/useBarcodeScanner"
+import type { BarcodeScannerState } from "@/hooks/screens/use-barcode-scanner"
 
 const TOP_AREA_FLEX = 1
 const BOTTOM_AREA_FLEX = 1.2

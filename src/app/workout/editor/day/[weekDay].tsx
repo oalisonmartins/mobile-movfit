@@ -1,4 +1,4 @@
-import useWorkoutPlanDay from "@/hooks/useWorkoutPlanDay"
+import useWorkoutPlanDay from "@/hooks/screens/use-workout-plan-day"
 import { WorkoutPlanDayScreen } from "@/screens/workout-plan-day"
 
 const WorkoutPlanDayContainer = () => {

@@ -1,38 +1,15 @@
-import { addDays, isSameMonth, startOfISOWeek, subWeeks } from "date-fns"
+import { addDays, isSameMonth } from "date-fns"
 import { router } from "expo-router"
 import { useState } from "react"
 import { Share } from "react-native"
 import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
-import { useWeeklySummary as useWeeklySummaryQuery } from "@/hooks/queries/dashboard/use-weekly-summary"
-import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
-import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
-import { useWorkoutHistory } from "@/hooks/use-workout-history"
+import { useWeekSummaryData } from "@/hooks/use-week-summary-data"
 import { buildWeeklyHeadline } from "@/utils/dashboard/build-weekly-headline"
-import { summarizeWeek } from "@/utils/dashboard/summarize-week"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
 import { formatVolume } from "@/utils/units/format-volume"
 import { formatWeight } from "@/utils/units/format-weight"
 
 const DAYS_AFTER_WEEK_START = 6
-
-export const useWeekSummaryData = (weekOffset: number) => {
-  const weekStart = startOfISOWeek(subWeeks(nowInTimezone(), weekOffset))
-  const query = useWeeklySummaryQuery(toApiDate(weekStart))
-  const plan = useActiveWorkoutPlan()
-  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
-  const sessions = useWorkoutHistory()
-  const trainingWeekDays = (planDays.data ?? [])
-    .filter(day => !day.isRest)
-    .map(day => day.weekDay)
-
-  const summary = query.data
-    ? summarizeWeek({ summary: query.data, trainingWeekDays, sessions })
-    : null
-
-  return { weekStart, query, summary }
-}
 
 const useWeeklySummary = () => {
   const [weekOffset, setWeekOffset] = useState(0)

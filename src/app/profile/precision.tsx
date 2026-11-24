@@ -1,4 +1,4 @@
-import usePrecision from "@/hooks/usePrecision"
+import usePrecision from "@/hooks/screens/use-precision"
 import { PrecisionScreen } from "@/screens/precision"
 
 const PrecisionContainer = () => {

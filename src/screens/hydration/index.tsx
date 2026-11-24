@@ -11,7 +11,7 @@ import { HydrationTimeline } from "@/components/screens/hydration/HydrationTimel
 import { QuickAmounts } from "@/components/screens/hydration/QuickAmounts"
 import { WaterBottle } from "@/components/screens/hydration/WaterBottle"
 import { spacing } from "@/constants/theme"
-import type { HydrationState } from "@/hooks/useHydration"
+import type { HydrationState } from "@/hooks/screens/use-hydration"
 
 type Props = HydrationState
 

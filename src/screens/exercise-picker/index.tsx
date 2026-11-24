@@ -8,7 +8,7 @@ import { SearchField } from "@/components/common/SearchField"
 import { PickerList } from "@/components/screens/exercise-picker/PickerList"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
-import type { ExercisePickerState } from "@/hooks/useExercisePicker"
+import type { ExercisePickerState } from "@/hooks/screens/use-exercise-picker"
 
 const { picker: COPY } = WORKOUT_PLAN_EDITOR_COPY
 

@@ -4,7 +4,7 @@ import { Button } from "@/components/common/Button"
 import { Auth } from "@/components/screens/Auth"
 import { sizes, spacing } from "@/constants/theme"
 import { SIGNUP_COPY } from "@/copies/screens/signup"
-import type { SocialSignInState } from "@/hooks/useSocialSignIn"
+import type { SocialSignInState } from "@/hooks/use-social-sign-in"
 import { SignupSchema } from "@/schemas/auth"
 
 interface SignupScreenProps {

@@ -12,7 +12,7 @@ import { ProfileHero } from "@/components/screens/profile/ProfileHero"
 import { ProfileStats } from "@/components/screens/profile/ProfileStats"
 import { spacing } from "@/constants/theme"
 import { PROFILE_COPY } from "@/copies/screens/profile"
-import type { ProfileOverviewState } from "@/hooks/useProfileOverview"
+import type { ProfileOverviewState } from "@/hooks/screens/use-profile-overview"
 
 type Props = ProfileOverviewState
 

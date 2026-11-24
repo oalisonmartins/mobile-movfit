@@ -18,8 +18,8 @@ import { SuggestionRow } from "@/components/screens/macro-target/SuggestionRow"
 import { SuggestionSheet } from "@/components/screens/macro-target/SuggestionSheet"
 import { spacing } from "@/constants/theme"
 import { DIET_COPY } from "@/copies/screens/diet"
-import type { DietState } from "@/hooks/useDiet"
-import type { RecipesState } from "@/hooks/useRecipes"
+import type { DietState } from "@/hooks/screens/use-diet"
+import type { RecipesState } from "@/hooks/screens/use-recipes"
 import { RecipesScreen } from "@/screens/recipes"
 
 type Props = DietState & {

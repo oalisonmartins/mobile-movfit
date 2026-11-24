@@ -8,7 +8,7 @@ import { DietSummaryCard } from "@/components/screens/diet-detail/DietSummaryCar
 import { UseDietSheet } from "@/components/screens/diet-detail/UseDietSheet"
 import { spacing } from "@/constants/theme"
 import { DIET_DETAIL_COPY } from "@/copies/screens/diet-detail"
-import type { DietDetailState } from "@/hooks/useDietDetail"
+import type { DietDetailState } from "@/hooks/screens/use-diet-detail"
 
 type Props = DietDetailState
 

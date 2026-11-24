@@ -1,4 +1,4 @@
-import useHealthProfileEditor from "@/hooks/useHealthProfileEditor"
+import useHealthProfileEditor from "@/hooks/screens/use-health-profile-editor"
 import { HealthProfileScreen } from "@/screens/health-profile"
 
 const HealthProfileContainer = () => {

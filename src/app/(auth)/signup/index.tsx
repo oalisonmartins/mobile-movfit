@@ -1,4 +1,4 @@
-import useSignup from "@/hooks/useSignup"
+import useSignup from "@/hooks/screens/use-signup"
 import { SignupScreen } from "@/screens/signup"
 
 const SignupContainer = () => {

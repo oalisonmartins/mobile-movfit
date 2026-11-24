@@ -1,4 +1,4 @@
-import useNotifications from "@/hooks/useNotifications"
+import useNotifications from "@/hooks/screens/use-notifications"
 import { NotificationsScreen } from "@/screens/notifications"
 
 const NotificationsContainer = () => {

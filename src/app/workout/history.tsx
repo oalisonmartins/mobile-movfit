@@ -1,4 +1,4 @@
-import useWorkoutHistory from "@/hooks/useWorkoutHistory"
+import useWorkoutHistory from "@/hooks/screens/use-workout-history"
 import { WorkoutHistoryScreen } from "@/screens/workout-history"
 
 const WorkoutHistoryContainer = () => {

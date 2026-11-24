@@ -12,7 +12,7 @@ import { PlanFolder } from "@/components/common/PlanFolder"
 import { Text } from "@/components/common/Text"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_PLANS_COPY } from "@/copies/screens/workout-plans"
-import type { WorkoutPlansState } from "@/hooks/useWorkoutPlans"
+import type { WorkoutPlansState } from "@/hooks/screens/use-workout-plans"
 
 const GRID_COLUMNS = 2
 

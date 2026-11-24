@@ -6,7 +6,7 @@ import { Button, IconButton } from "@/components/common/Button"
 import { EmptyState } from "@/components/common/Feedback"
 import { BackHeader, StickyFooter } from "@/components/common/Layout"
 import { SessionReport } from "@/components/screens/workout/SessionReport"
-import type { WorkoutSessionSummaryState } from "@/hooks/useWorkoutSessionSummary"
+import type { WorkoutSessionSummaryState } from "@/hooks/screens/use-workout-session-summary"
 
 type Props = WorkoutSessionSummaryState
 

@@ -5,7 +5,7 @@ import { BottomSheet } from "@/components/common/BottomSheet"
 import { DOCK_SLOTS, Dock, useDockMetrics } from "@/components/common/Dock"
 import { QuickActionsSheet } from "@/components/screens/dashboard/QuickActionsSheet"
 import { QUICK_ACTIONS_COPY } from "@/copies/screens/quick-actions"
-import useQuickActions from "@/hooks/useQuickActions"
+import useQuickActions from "@/hooks/use-quick-actions"
 
 export const TabBar = ({
   state,

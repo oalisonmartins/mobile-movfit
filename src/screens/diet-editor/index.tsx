@@ -18,7 +18,7 @@ import { PlannedVersusGoal } from "@/components/screens/diet-editor/PlannedVersu
 import { RenameSheet } from "@/components/screens/diet-editor/RenameSheet"
 import { motion, sizes, spacing } from "@/constants/theme"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
-import type { DietEditorState } from "@/hooks/useDietEditor"
+import type { DietEditorState } from "@/hooks/screens/use-diet-editor"
 
 type Props = DietEditorState
 

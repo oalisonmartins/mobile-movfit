@@ -12,7 +12,7 @@ import { TodayHeader } from "@/components/screens/dashboard/TodayHeader"
 import { WeekSummaryLink } from "@/components/screens/dashboard/WeekSummaryLink"
 import { spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
-import useToday from "@/hooks/useToday"
+import useToday from "@/hooks/screens/use-today"
 
 interface TodayScreenProps extends ReturnType<typeof useToday> {}
 

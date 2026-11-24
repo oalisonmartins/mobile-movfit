@@ -6,7 +6,7 @@ import { Text } from "@/components/common/Text"
 import { PlanCard } from "@/components/screens/subscription/PlanCard"
 import { spacing } from "@/constants/theme"
 import { SUBSCRIPTION_COPY } from "@/copies/screens/subscription"
-import type { SubscriptionPlansState } from "@/hooks/useSubscriptionPlans"
+import type { SubscriptionPlansState } from "@/hooks/screens/use-subscription-plans"
 
 type Props = SubscriptionPlansState
 

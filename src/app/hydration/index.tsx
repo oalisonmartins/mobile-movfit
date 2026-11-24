@@ -1,4 +1,4 @@
-import useHydration from "@/hooks/useHydration"
+import useHydration from "@/hooks/screens/use-hydration"
 import { HydrationScreen } from "@/screens/hydration"
 
 const HydrationContainer = () => {

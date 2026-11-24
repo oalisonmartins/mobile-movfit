@@ -1,4 +1,4 @@
-import useTargetOverview from "@/hooks/useTargetOverview"
+import useTargetOverview from "@/hooks/screens/use-target-overview"
 import { TargetOverviewScreen } from "@/screens/target-overview"
 
 const TargetOverviewContainer = () => {

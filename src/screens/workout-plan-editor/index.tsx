@@ -13,7 +13,7 @@ import { TrainingGuide } from "@/components/screens/workout/TrainingGuide"
 import { TrainingList } from "@/components/screens/workout-plan-editor/TrainingList"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
-import type { WorkoutPlanEditorState } from "@/hooks/useWorkoutPlanEditor"
+import type { WorkoutPlanEditorState } from "@/hooks/screens/use-workout-plan-editor"
 
 type Props = WorkoutPlanEditorState
 

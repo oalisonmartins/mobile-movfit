@@ -9,7 +9,7 @@ import { Text } from "@/components/common/Text"
 import { DayExercises } from "@/components/screens/workout-plan-day/DayExercises"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
-import type { WorkoutPlanDayState } from "@/hooks/useWorkoutPlanDay"
+import type { WorkoutPlanDayState } from "@/hooks/screens/use-workout-plan-day"
 
 const { day: COPY } = WORKOUT_PLAN_EDITOR_COPY
 

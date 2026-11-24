@@ -14,7 +14,7 @@ import { SetList } from "@/components/screens/plan-exercise/SetList"
 import { SetTypeSheet } from "@/components/screens/plan-exercise/SetTypeSheet"
 import { sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
-import type { PlanExerciseState } from "@/hooks/usePlanExercise"
+import type { PlanExerciseState } from "@/hooks/screens/use-plan-exercise"
 
 const { exercise: COPY } = WORKOUT_PLAN_EDITOR_COPY
 

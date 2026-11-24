@@ -2,10 +2,10 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { SIGNUP_COPY } from "@/copies/screens/signup"
+import useSocialSignIn from "@/hooks/use-social-sign-in"
 import { toast } from "@/lib/toast"
 import { SignupSchema, signupSchema } from "@/schemas/auth"
 import { authService } from "@/services/auth-service"
-import useSocialSignIn from "./useSocialSignIn"
 
 const useSignup = () => {
   const socialSignIn = useSocialSignIn()

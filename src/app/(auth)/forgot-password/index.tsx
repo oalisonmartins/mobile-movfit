@@ -1,4 +1,4 @@
-import useForgotPassword from "@/hooks/useForgotPassword"
+import useForgotPassword from "@/hooks/screens/use-forgot-password"
 import { ForgotPasswordScreen } from "@/screens/forgot-password"
 
 const ForgotPasswordContainer = () => {

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native"
 import { spacing } from "@/constants/theme"
 import { SOCIAL_SIGN_IN_COPY } from "@/copies/screens/social-sign-in"
-import type { SocialSignInState } from "@/hooks/useSocialSignIn"
+import type { SocialSignInState } from "@/hooks/use-social-sign-in"
 import { AuthDivider } from "../AuthDivider"
 import { SocialSignInButton } from "../SocialSignInButton"
 

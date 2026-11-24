@@ -15,7 +15,7 @@ import { Settings } from "@/components/common/Settings"
 import { Text } from "@/components/common/Text"
 import { spacing } from "@/constants/theme"
 import { HEALTH_PROFILE_COPY } from "@/copies/screens/health-profile"
-import type { HealthProfileEditorState } from "@/hooks/useHealthProfileEditor"
+import type { HealthProfileEditorState } from "@/hooks/screens/use-health-profile-editor"
 
 type Props = HealthProfileEditorState
 

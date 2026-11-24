@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native"
 import { Button } from "@/components/common/Button"
 import { WorkoutHero } from "@/components/screens/workout/WorkoutHero"
 import { WORKOUT_COPY } from "@/copies/screens/workout"
-import type { WorkoutHeroState } from "@/hooks/useWorkout"
+import type { WorkoutHeroState } from "@/hooks/screens/use-workout"
 
 type Props = {
   hero: WorkoutHeroState

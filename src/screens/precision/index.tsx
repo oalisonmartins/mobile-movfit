@@ -10,7 +10,7 @@ import { spacing } from "@/constants/theme"
 import { CLIMATE_COPY } from "@/copies/screens/climate"
 import { PRECISION_COPY } from "@/copies/screens/precision"
 import { STEPS_COPY } from "@/copies/screens/steps"
-import type { PrecisionState } from "@/hooks/usePrecision"
+import type { PrecisionState } from "@/hooks/screens/use-precision"
 
 type Props = PrecisionState
 

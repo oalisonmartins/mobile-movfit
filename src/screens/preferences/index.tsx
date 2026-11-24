@@ -6,7 +6,7 @@ import { Settings } from "@/components/common/Settings"
 import { GoalsSummary } from "@/components/screens/preferences/GoalsSummary"
 import { spacing } from "@/constants/theme"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
-import type { PreferencesOverviewState } from "@/hooks/usePreferencesOverview"
+import type { PreferencesOverviewState } from "@/hooks/screens/use-preferences-overview"
 
 type Props = PreferencesOverviewState
 

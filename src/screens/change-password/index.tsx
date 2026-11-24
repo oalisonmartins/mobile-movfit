@@ -5,7 +5,7 @@ import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
 import { Auth } from "@/components/screens/Auth"
 import { spacing } from "@/constants/theme"
 import { CHANGE_PASSWORD_COPY } from "@/copies/screens/change-password"
-import type { ChangePasswordState } from "@/hooks/useChangePassword"
+import type { ChangePasswordState } from "@/hooks/screens/use-change-password"
 
 type Props = ChangePasswordState
 

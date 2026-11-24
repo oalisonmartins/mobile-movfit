@@ -11,6 +11,7 @@ import {
 } from "@/constants/onboarding"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
 import { ONBOARDING_ACTIONS_COPY } from "@/copies/screens/onboarding"
+import useSignout from "@/hooks/use-signout"
 import { toast } from "@/lib/toast"
 import { OnboardingSchemaDraft } from "@/schemas/onboarding"
 import { onboardingService } from "@/services/onboarding-service"
@@ -18,7 +19,6 @@ import { getDeviceTimezone } from "@/utils/dates/get-device-timezone"
 import { onboardingStepResolver } from "@/utils/onboarding/step-resolver"
 import { toCompleteOnboardingInput } from "@/utils/onboarding/to-complete-onboarding-input"
 import { wait } from "@/utils/wait"
-import useSignout from "./useSignout"
 
 const MIN_CREATING_DURATION = 1200
 

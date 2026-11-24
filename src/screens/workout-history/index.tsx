@@ -7,7 +7,7 @@ import { MonthCalendar } from "@/components/screens/workout-history/MonthCalenda
 import { SessionList } from "@/components/screens/workout-history/SessionList"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_HISTORY_COPY } from "@/copies/screens/workout-history"
-import type { WorkoutHistoryState } from "@/hooks/useWorkoutHistory"
+import type { WorkoutHistoryState } from "@/hooks/screens/use-workout-history"
 
 type Props = WorkoutHistoryState
 

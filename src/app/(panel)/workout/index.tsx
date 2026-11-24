@@ -1,4 +1,4 @@
-import useWorkout from "@/hooks/useWorkout"
+import useWorkout from "@/hooks/screens/use-workout"
 import { WorkoutScreen } from "@/screens/workout"
 
 const WorkoutContainer = () => {

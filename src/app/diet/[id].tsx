@@ -1,4 +1,4 @@
-import useDietDetail from "@/hooks/useDietDetail"
+import useDietDetail from "@/hooks/screens/use-diet-detail"
 import { DietDetailScreen } from "@/screens/diet-detail"
 
 const DietDetailContainer = () => {

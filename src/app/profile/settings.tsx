@@ -1,4 +1,4 @@
-import useSettings from "@/hooks/useSettings"
+import useSettings from "@/hooks/screens/use-settings"
 import { SettingsScreen } from "@/screens/settings"
 
 const SettingsContainer = () => {

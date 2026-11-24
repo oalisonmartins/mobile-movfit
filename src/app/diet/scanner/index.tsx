@@ -1,4 +1,4 @@
-import useBarcodeScanner from "@/hooks/useBarcodeScanner"
+import useBarcodeScanner from "@/hooks/screens/use-barcode-scanner"
 import { BarcodeScannerScreen } from "@/screens/barcode-scanner"
 
 const BarcodeScannerContainer = () => {

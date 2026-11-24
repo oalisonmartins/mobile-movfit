@@ -13,7 +13,7 @@ import { IngredientEditor } from "@/components/screens/recipe-editor/IngredientE
 import { RecipeTotals } from "@/components/screens/recipe-editor/RecipeTotals"
 import { fonts, radii, spacing } from "@/constants/theme"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
-import type { RecipeEditorState } from "@/hooks/useRecipeEditor"
+import type { RecipeEditorState } from "@/hooks/screens/use-recipe-editor"
 
 const FIELD_HEIGHT = 44
 const NAME_FONT_SIZE = 15

@@ -9,7 +9,7 @@ import { GoalsSummary } from "@/components/screens/preferences/GoalsSummary"
 import { CONFIDENCE_LEVEL_TONES } from "@/constants/precision"
 import { spacing } from "@/constants/theme"
 import { MACRO_TARGET_COPY } from "@/copies/screens/macro-target"
-import type { TargetOverviewState } from "@/hooks/useTargetOverview"
+import type { TargetOverviewState } from "@/hooks/screens/use-target-overview"
 
 type Props = TargetOverviewState
 

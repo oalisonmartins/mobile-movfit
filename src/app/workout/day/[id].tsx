@@ -1,4 +1,4 @@
-import useTrainingDay from "@/hooks/useTrainingDay"
+import useTrainingDay from "@/hooks/screens/use-training-day"
 import { TrainingDayScreen } from "@/screens/training-day"
 
 const TrainingDayContainer = () => {

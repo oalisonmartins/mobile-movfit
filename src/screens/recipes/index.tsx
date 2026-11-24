@@ -10,7 +10,7 @@ import { RecipeCategoryFilter } from "@/components/screens/recipes/RecipeCategor
 import { RecipeCoverGrid } from "@/components/screens/recipes/RecipeCoverGrid"
 import { spacing } from "@/constants/theme"
 import { RECIPES_COPY } from "@/copies/screens/recipes"
-import type { RecipesState } from "@/hooks/useRecipes"
+import type { RecipesState } from "@/hooks/screens/use-recipes"
 
 type Props = RecipesState
 

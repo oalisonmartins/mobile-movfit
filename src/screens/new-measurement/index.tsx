@@ -8,7 +8,7 @@ import { MeasureField } from "@/components/screens/new-measurement/MeasureField"
 import { StepHeader } from "@/components/screens/new-measurement/StepHeader"
 import { fonts, spacing } from "@/constants/theme"
 import { NEW_MEASUREMENT_COPY } from "@/copies/screens/new-measurement"
-import type { NewMeasurementState } from "@/hooks/useNewMeasurement"
+import type { NewMeasurementState } from "@/hooks/screens/use-new-measurement"
 
 const NAME_FONT_SIZE = 34
 const NAME_LINE_HEIGHT = 38

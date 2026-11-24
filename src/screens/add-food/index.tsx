@@ -10,7 +10,7 @@ import { ScanButton } from "@/components/screens/add-food/ScanButton"
 import { ProductSheet } from "@/components/screens/diet/ProductSheet"
 import { spacing } from "@/constants/theme"
 import { ADD_FOOD_COPY } from "@/copies/screens/add-food"
-import type { AddFoodState } from "@/hooks/useAddFood"
+import type { AddFoodState } from "@/hooks/screens/use-add-food"
 
 type Props = AddFoodState
 

@@ -9,7 +9,7 @@ import { WeeklyHeadline } from "@/components/screens/weekly-summary/WeeklyHeadli
 import { WeekNavigator } from "@/components/screens/weekly-summary/WeekNavigator"
 import { spacing } from "@/constants/theme"
 import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
-import type { WeeklySummaryState } from "@/hooks/useWeeklySummary"
+import type { WeeklySummaryState } from "@/hooks/screens/use-weekly-summary"
 
 type Props = WeeklySummaryState
 

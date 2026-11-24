@@ -11,7 +11,7 @@ import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { TrainingStep } from "@/components/screens/onboarding/TrainingStep"
 import { spacing } from "@/constants/theme"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
-import type { PreferenceEditorState } from "@/hooks/usePreferenceEditor"
+import type { PreferenceEditorState } from "@/hooks/screens/use-preference-editor"
 
 type Props = PreferenceEditorState
 

@@ -1,4 +1,4 @@
-import useToday from "@/hooks/useToday"
+import useToday from "@/hooks/screens/use-today"
 import { TodayScreen } from "@/screens/today"
 
 const TodayContainer = () => {

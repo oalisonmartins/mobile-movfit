@@ -1,4 +1,4 @@
-import useOnboarding from "@/hooks/useOnboarding"
+import useOnboarding from "@/hooks/screens/use-onboarding"
 import { OnboardingScreen } from "@/screens/onboarding"
 
 const OnboardingContainer = () => {

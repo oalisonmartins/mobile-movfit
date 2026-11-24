@@ -13,7 +13,7 @@ import { WorkoutHeader } from "@/components/screens/workout/WorkoutHeader"
 import { WorkoutPlanMenuSheet } from "@/components/screens/workout/WorkoutPlanMenuSheet"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_COPY } from "@/copies/screens/workout"
-import type { WorkoutState } from "@/hooks/useWorkout"
+import type { WorkoutState } from "@/hooks/screens/use-workout"
 
 type Props = WorkoutState
 

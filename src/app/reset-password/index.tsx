@@ -1,4 +1,4 @@
-import useResetPassword from "@/hooks/useResetPassword"
+import useResetPassword from "@/hooks/screens/use-reset-password"
 import { ResetPasswordScreen } from "@/screens/reset-password"
 
 const ResetPasswordContainer = () => {

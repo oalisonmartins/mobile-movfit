@@ -1,4 +1,4 @@
-import useSignin from "@/hooks/useSignin"
+import useSignin from "@/hooks/screens/use-signin"
 import { SigninScreen } from "@/screens/signin"
 
 const SigninContainer = () => {

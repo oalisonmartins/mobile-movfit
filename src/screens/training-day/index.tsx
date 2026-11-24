@@ -10,7 +10,7 @@ import { ExerciseList } from "@/components/screens/training-day/ExerciseList"
 import { GoalNotice } from "@/components/screens/workout/GoalNotice"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { TRAINING_DAY_COPY } from "@/copies/screens/training-day"
-import type { TrainingDayState } from "@/hooks/useTrainingDay"
+import type { TrainingDayState } from "@/hooks/screens/use-training-day"
 
 const RADAR_SIZE = 300
 

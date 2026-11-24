@@ -16,7 +16,7 @@ import {
   SHARE_STAGE_HEIGHT,
   ShareStage,
 } from "@/components/screens/workout/ShareStage"
-import type { WorkoutShareState } from "@/hooks/useWorkoutShare"
+import type { WorkoutShareState } from "@/hooks/screens/use-workout-share"
 
 type Props = WorkoutShareState
 

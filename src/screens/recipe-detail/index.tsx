@@ -12,7 +12,7 @@ import { RecipeHero } from "@/components/screens/recipe-detail/RecipeHero"
 import { RecipeMenuSheet } from "@/components/screens/recipe-detail/RecipeMenuSheet"
 import { sizes, spacing } from "@/constants/theme"
 import { RECIPE_DETAIL_COPY } from "@/copies/screens/recipe-detail"
-import type { RecipeDetailState } from "@/hooks/useRecipeDetail"
+import type { RecipeDetailState } from "@/hooks/screens/use-recipe-detail"
 
 const FOOTER_SPACE = 150
 

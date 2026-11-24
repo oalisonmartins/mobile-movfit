@@ -13,7 +13,7 @@ import { IdealRangeBars } from "@/components/screens/workout/IdealRangeBars"
 import { PlanWeek } from "@/components/screens/workout-plan/PlanWeek"
 import { fonts, radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_COPY } from "@/copies/screens/workout-plan"
-import type { WorkoutPlanState } from "@/hooks/useWorkoutPlan"
+import type { WorkoutPlanState } from "@/hooks/screens/use-workout-plan"
 
 const TITLE_FONT_SIZE = 26
 const TITLE_LINE_HEIGHT = 30

@@ -11,7 +11,7 @@ import { Auth } from "@/components/screens/Auth"
 import { CredentialErrorBanner } from "@/components/screens/Auth/CredentialErrorBanner"
 import { spacing } from "@/constants/theme"
 import { SIGNIN_COPY } from "@/copies/screens/signin"
-import type { SocialSignInState } from "@/hooks/useSocialSignIn"
+import type { SocialSignInState } from "@/hooks/use-social-sign-in"
 import type { SigninSchema } from "@/schemas/auth"
 
 interface SigninScreenProps {

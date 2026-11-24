@@ -10,7 +10,7 @@ import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
 import { WeightPanel } from "@/components/screens/weight/WeightPanel"
 import { spacing } from "@/constants/theme"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
-import type { ProgressState } from "@/hooks/useProgress"
+import type { ProgressState } from "@/hooks/screens/use-progress"
 import { BodyMeasurementScreen } from "@/screens/body-measurements"
 
 type Props = ProgressState

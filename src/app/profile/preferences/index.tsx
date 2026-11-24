@@ -1,4 +1,4 @@
-import usePreferencesOverview from "@/hooks/usePreferencesOverview"
+import usePreferencesOverview from "@/hooks/screens/use-preferences-overview"
 import { PreferencesScreen } from "@/screens/preferences"
 
 const PreferencesContainer = () => {

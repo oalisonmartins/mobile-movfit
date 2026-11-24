@@ -12,7 +12,7 @@ import { PlanFolder } from "@/components/common/PlanFolder"
 import { Text } from "@/components/common/Text"
 import { spacing } from "@/constants/theme"
 import { DIET_HISTORY_COPY } from "@/copies/screens/diet-history"
-import type { DietHistoryState } from "@/hooks/useDietHistory"
+import type { DietHistoryState } from "@/hooks/screens/use-diet-history"
 
 const GRID_COLUMNS = 2
 

@@ -10,7 +10,7 @@ import { BackHeader } from "@/components/common/Layout"
 import { WorkoutSession } from "@/components/screens/workout/Session"
 import { sizes } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
-import type { WorkoutExecutionState } from "@/hooks/useWorkoutExecution"
+import type { WorkoutExecutionState } from "@/hooks/screens/use-workout-execution"
 
 type Props = WorkoutExecutionState
 
