@@ -28,7 +28,7 @@ const ONBOARDING_COPY: Record<OnboardingQuestionStep, StepCopy> = {
     title: "Sua alimentação",
     description: "Montamos refeições que respeitam seu estilo.",
   },
-  training: {
+  workout: {
     title: "Seu treino",
     description: "Escolha os dias da semana e quanto tempo cada treino dura.",
   },
@@ -102,7 +102,7 @@ const MEALS_PER_DAY_DESCRIPTIONS: Record<number, string> = {
   6: "café, lanche, almoço, lanche, jantar e ceia",
 }
 
-const ONBOARDING_TRAINING_COPY = {
+const ONBOARDING_WORKOUT_COPY = {
   experience: "Experiência com musculação",
   weekDays: "Em quais dias você treina?",
   weekDaysGroup: "Dias de treino",
@@ -133,7 +133,7 @@ const REST_WEEK_DAY_NAMES: Record<WeekDay, string> = {
 
 const MASCULINE_WEEK_DAYS: WeekDay[] = ["SATURDAY", "SUNDAY"]
 
-const TRAINING_WEEK_COPY = {
+const WORKOUT_WEEK_COPY = {
   chooseAtLeastOne: "Escolha ao menos 1 dia.",
   noRestDay: "Sem dia de descanso: pense em deixar ao menos um.",
   singleWorkout: "1 treino (A).",
@@ -146,7 +146,7 @@ const TRAINING_WEEK_COPY = {
     count === 1 ? "1 treino (A)" : `${count} treinos, de A a ${lastLetter}`,
 } as const
 
-const describeTrainingDaysCount = (count: number) =>
+const describeWorkoutDaysCount = (count: number) =>
   count === 1 ? "1 dia" : `${count} dias`
 
 const ONBOARDING_FOCUS_COPY = {
@@ -164,7 +164,7 @@ const ONBOARDING_CREATING_COPY = {
   title: "Montando seu plano",
   description: "Leva só alguns segundos.",
   calories: "Calorias e macros",
-  training: "Semana de treino",
+  workout: "Semana de treino",
   water: "Meta de água",
   calculating: "calculando…",
   done: "pronto",
@@ -177,7 +177,7 @@ const ONBOARDING_SUMMARY_COPY = {
   caloriesUnit: "kcal",
   water: "Água por dia",
   liters: "litros",
-  training: "Treino",
+  workout: "Treino",
   weight: "Peso",
   footer: "Dá para ajustar tudo depois em Perfil › Metas e preferências.",
   loadError: "Não conseguimos carregar suas metas agora.",
@@ -203,7 +203,7 @@ export {
   describeAge,
   describeFocusCount,
   describeStepPosition,
-  describeTrainingDaysCount,
+  describeWorkoutDaysCount,
   describeWorkoutsPerWeek,
   EXPERIENCE_LEVEL_HINTS,
   MEALS_PER_DAY_DESCRIPTIONS,
@@ -217,9 +217,9 @@ export {
   ONBOARDING_GOAL_GROUP_LABEL,
   ONBOARDING_ROUTINE_COPY,
   ONBOARDING_SUMMARY_COPY,
-  ONBOARDING_TRAINING_COPY,
+  ONBOARDING_WORKOUT_COPY,
   REST_WEEK_DAY_NAMES,
   SESSIONS_DURATION_COPY,
   type StepCopy,
-  TRAINING_WEEK_COPY,
+  WORKOUT_WEEK_COPY,
 }

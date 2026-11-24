@@ -1,20 +1,20 @@
-import type { WeekTrailStatus } from "@/types/training-volume"
+import type { WeekTrailStatus } from "@/types/workout-volume"
 
 interface GetWeekTrailStatusInput {
-  isTraining: boolean
+  isWorkoutDay: boolean
   isCompleted: boolean
   dayIndex: number
   todayIndex: number
 }
 
 export const getWeekTrailStatus = ({
-  isTraining,
+  isWorkoutDay,
   isCompleted,
   dayIndex,
   todayIndex,
 }: GetWeekTrailStatusInput): WeekTrailStatus => {
   if (isCompleted) return "done"
-  if (!isTraining) return "rest"
+  if (!isWorkoutDay) return "rest"
   if (dayIndex === todayIndex) return "today"
   if (dayIndex < todayIndex) return "missed"
   return "pending"

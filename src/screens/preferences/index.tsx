@@ -18,7 +18,7 @@ export const PreferencesScreen = ({
   summary,
   rows,
   onOpenSection,
-  onOpenTraining,
+  onOpenWorkout,
   onOpenTarget,
 }: Props) => {
   const renderContent = () => {
@@ -70,9 +70,9 @@ export const PreferencesScreen = ({
             icon={Dumbbell}
             iconStyle="tile"
             tone="brand"
-            label={PREFERENCES_COPY.sections.training.title}
-            description={rows.training}
-            onPress={onOpenTraining}
+            label={PREFERENCES_COPY.sections.workout.title}
+            description={rows.workout}
+            onPress={onOpenWorkout}
           />
         </Settings.Section>
       </>

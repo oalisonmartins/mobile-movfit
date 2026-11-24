@@ -295,7 +295,7 @@ const usePrecision = () => {
     },
   ]
 
-  const trainingRows = [
+  const workoutRows = [
     {
       key: "trainingStyle" as const,
       label: PRECISION_COPY.fields.trainingStyle.label,
@@ -395,7 +395,7 @@ const usePrecision = () => {
       ),
     },
     bodyRows: bodyRows.map(toPressableRow),
-    trainingRows: trainingRows.map(toPressableRow),
+    workoutRows: workoutRows.map(toPressableRow),
     waterRows: waterRows.map(toPressableRow),
     climate,
     steps,

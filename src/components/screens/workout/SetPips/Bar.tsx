@@ -4,7 +4,7 @@ import { useUnistyles } from "react-native-unistyles"
 import {
   SESSION_SETS_PIPS_COUNT,
   WEEKLY_SETS_RANGE,
-} from "@/constants/training-volume"
+} from "@/constants/workout-volume"
 import { Pip } from "./Pip"
 import type { PipState, SetPipsVariant } from "./types"
 

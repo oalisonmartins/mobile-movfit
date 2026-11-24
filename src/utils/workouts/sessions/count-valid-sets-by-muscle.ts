@@ -1,7 +1,7 @@
 import type { SetTypeOption } from "@/types/set-type"
-import type { SetsByMuscle } from "@/types/training-volume"
 import type { WorkoutDay } from "@/types/workout"
 import type { WorkoutSession } from "@/types/workout-session"
+import type { SetsByMuscle } from "@/types/workout-volume"
 import { findPlanExercise } from "./find-plan-exercise"
 import { isValidSet } from "./is-valid-set"
 

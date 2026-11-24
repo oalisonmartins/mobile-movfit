@@ -8,7 +8,7 @@ import { BodyStep } from "@/components/screens/onboarding/BodyStep"
 import { DietStep } from "@/components/screens/onboarding/DietStep"
 import { GoalStep } from "@/components/screens/onboarding/GoalStep"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
-import { TrainingStep } from "@/components/screens/onboarding/TrainingStep"
+import { WorkoutStep } from "@/components/screens/onboarding/WorkoutStep"
 import { spacing } from "@/constants/theme"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import type { PreferenceEditorState } from "@/hooks/screens/use-preference-editor"
@@ -63,13 +63,13 @@ export const PreferenceEditorScreen = ({
         />
       )
 
-    if (section === "training")
+    if (section === "workout")
       return (
         <Controller
           control={control}
           name="workoutPreference"
           render={({ field }) => (
-            <TrainingStep
+            <WorkoutStep
               value={field.value}
               onChange={field.onChange}
               errors={errors.workoutPreference}

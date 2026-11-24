@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
 import { Pip } from "./Pip"
 
 const MARKER_WIDTH = 1

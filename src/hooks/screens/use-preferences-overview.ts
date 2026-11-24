@@ -88,7 +88,7 @@ const usePreferencesOverview = () => {
     ].join(SEPARATOR)
   }
 
-  const describeTraining = () => {
+  const describeWorkout = () => {
     if (!workoutPreference.data) return ""
 
     const {
@@ -166,14 +166,14 @@ const usePreferencesOverview = () => {
       objective: profile.data ? GOAL_LABELS[profile.data.goal] : "",
       body: describeBody(),
       diet: describeDiet(),
-      training: describeTraining(),
+      workout: describeWorkout(),
       target: describeTargetPrecision(),
     },
     onOpenTarget: () => router.push("/profile/target"),
     onOpenSection,
-    onOpenTraining: () => {
+    onOpenWorkout: () => {
       if (IS_WORKOUT_PREFERENCE_UPDATE_ENABLED) {
-        onOpenSection("training")
+        onOpenSection("workout")
         return
       }
 

@@ -4,7 +4,7 @@ import { Section } from "./Section"
 import { SetTypes } from "./SetTypes"
 import { Sheet } from "./Sheet"
 
-export const TrainingGuide = {
+export const WorkoutGuide = {
   Sheet,
   Section,
   SetTypes,

@@ -14,7 +14,7 @@ const MACRO_TARGET_COPY = {
   hint: "O app recalcula sozinho quando seu peso, treino ou rotina mudam.",
   dayTargets: {
     title: "Treino e descanso",
-    trainingDay: "Dia de treino",
+    workoutDay: "Dia de treino",
     restDay: "Dia de descanso",
     footer: "Só o carboidrato muda entre os dois dias.",
   },
@@ -49,8 +49,8 @@ const MACRO_TARGET_COPY = {
     suggestions: "Ajustar pela minha evolução",
     suggestionsDescription:
       "Com o tempo, seus registros de peso deixam a meta mais certeira. Se ela puder melhorar, a gente sugere. Nada muda sem o seu ok.",
-    trainingDay: "Comer mais em dia de treino",
-    trainingDayDescription:
+    workoutDay: "Comer mais em dia de treino",
+    workoutDayDescription:
       "Mais carboidrato quando você treina e menos no descanso.",
   },
   saveError: "Não foi possível salvar agora. Tente de novo.",

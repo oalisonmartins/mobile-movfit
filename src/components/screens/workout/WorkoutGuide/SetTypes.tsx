@@ -5,9 +5,9 @@ import { Text } from "@/components/common/Text"
 import { SetTypeBadge } from "@/components/screens/workout/SetTypeBadge"
 import { DEFAULT_SET_TYPE_OPTIONS } from "@/constants/set-types"
 import { fonts, sizes, spacing } from "@/constants/theme"
-import { TRAINING_GUIDE_COPY } from "@/copies/screens/training-guide"
+import { WORKOUT_GUIDE_COPY } from "@/copies/screens/workout-guide"
 
-const { setTypes: COPY } = TRAINING_GUIDE_COPY
+const { setTypes: COPY } = WORKOUT_GUIDE_COPY
 
 const ROW_MIN_HEIGHT = 38
 const WORKING_SET_CODE = "1"

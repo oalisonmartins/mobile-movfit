@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { radii, spacing } from "@/constants/theme"
-import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
 import {
   IDEAL_RANGE_LABEL_WIDTH,
   IDEAL_RANGE_SCALE_MAX,

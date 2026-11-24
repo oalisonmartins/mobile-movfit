@@ -10,13 +10,13 @@ const WORKOUT_PLAN_EDITOR_COPY = {
   describeDaysHint: (count: number) =>
     `${count} por semana · toque para ligar ou desligar`,
   daysLabel: "Dias de treino da semana",
-  trainings: "Treinos",
+  workouts: "Treinos",
   describeDefaultDayName: (letter: string) => `Treino ${letter}`,
-  describeTrainingMeta: (day: string, exercises: number, sets: number) =>
+  describeWorkoutMeta: (day: string, exercises: number, sets: number) =>
     `${day} · ${exercises} ${exercises === 1 ? "exercício" : "exercícios"} · ${sets} ${sets === 1 ? "série" : "séries"}`,
-  describeTrainingLabel: (letter: string, name: string, meta: string) =>
+  describeWorkoutLabel: (letter: string, name: string, meta: string) =>
     `Treino ${letter}, ${name}, ${meta}`,
-  noTrainings: "Ligue ao menos um dia para montar os treinos.",
+  noWorkouts: "Ligue ao menos um dia para montar os treinos.",
   mode: "Modo",
   modeLabel: "Modo do plano",
   modes: {
@@ -42,7 +42,7 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     nameLabel: "Nome do treino",
     namePlaceholder: "Ex.: Peito e tríceps",
     typeLabel: "Tipo do dia",
-    training: "Dia de treino",
+    workout: "Dia de treino",
     rest: "Descanso",
     restDescription:
       "Neste dia não há treino. Mude para dia de treino para montar os exercícios.",

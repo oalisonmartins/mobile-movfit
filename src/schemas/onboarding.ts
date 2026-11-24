@@ -124,7 +124,7 @@ export const stepSchema = (
     })
   }
 
-  if (step === "training") {
+  if (step === "workout") {
     return z.object({
       workoutPreference: workoutPreferenceSchema.omit({
         emphasizedMuscles: true,

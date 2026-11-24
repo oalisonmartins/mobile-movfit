@@ -16,8 +16,8 @@ import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { useWorkoutSession } from "@/stores/workout-session"
-import type { WeekSplitDay, WeekTrailStatus } from "@/types/training-volume"
 import type { WorkoutSession } from "@/types/workout-session"
+import type { WeekSplitDay, WeekTrailStatus } from "@/types/workout-volume"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
 import { getInitials } from "@/utils/get-initials"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
@@ -55,7 +55,7 @@ export type WorkoutHeroState =
       nextAction: HeroAction | null
     }
   | {
-      kind: "training"
+      kind: "workout"
       letter: string
       overline: string
       title: string
@@ -97,13 +97,13 @@ const useWorkout = () => {
   const weekSplit = buildWeekSplit(planDays.data ?? [])
   const todayIndex = WEEK_DAYS.indexOf(today)
   const selectedIndex = WEEK_DAYS.indexOf(selectedWeekDay)
-  const trainingDays = weekSplit.days.filter(day => day.workoutDay !== null)
+  const workoutDays = weekSplit.days.filter(day => day.workoutDay !== null)
   const completedCount = streak.week.filter(Boolean).length
   const weekSessions = filterSessionsInWeek(history)
 
   const statuses = weekSplit.days.map((day, dayIndex) =>
     getWeekTrailStatus({
-      isTraining: day.workoutDay !== null,
+      isWorkoutDay: day.workoutDay !== null,
       isCompleted: streak.week[dayIndex] ?? false,
       dayIndex,
       todayIndex,
@@ -126,7 +126,7 @@ const useWorkout = () => {
       params: { id: workoutDayId, planId: activePlan?.id ?? "" },
     })
 
-  const findNextTrainingDay = (fromIndex: number) =>
+  const findNextWorkoutDay = (fromIndex: number) =>
     WEEK_DAYS.map(
       (_, offset) =>
         weekSplit.days[(fromIndex + offset + 1) % WEEK_DAYS.length],
@@ -159,7 +159,7 @@ const useWorkout = () => {
     const { workoutDay, letter } = day
 
     if (!workoutDay || !letter) {
-      const nextDay = findNextTrainingDay(selectedIndex)
+      const nextDay = findNextWorkoutDay(selectedIndex)
 
       return {
         kind: "rest",
@@ -222,7 +222,7 @@ const useWorkout = () => {
     }
 
     return {
-      kind: "training",
+      kind: "workout",
       letter,
       overline: isDone
         ? WORKOUT_COPY.hero.describeDoneOverline(dayLabel, letter)
@@ -266,7 +266,7 @@ const useWorkout = () => {
   }
 
   const buildNextWorkout = () => {
-    const nextDay = findNextTrainingDay(todayIndex)
+    const nextDay = findNextWorkoutDay(todayIndex)
 
     if (!nextDay?.workoutDay || !nextDay.letter) return null
 
@@ -317,7 +317,7 @@ const useWorkout = () => {
         ? WORKOUT_COPY.describeEyebrow(planName)
         : WORKOUT_COPY.eyebrow,
       title: activePlan
-        ? WORKOUT_COPY.describeWeekProgress(completedCount, trainingDays.length)
+        ? WORKOUT_COPY.describeWeekProgress(completedCount, workoutDays.length)
         : undefined,
       streakDays: activePlan ? streak.currentStreakInDays : undefined,
     },
@@ -327,7 +327,7 @@ const useWorkout = () => {
       const dayLabel = `${WEEK_DAY_LABELS[day.weekDay]}${isToday ? WORKOUT_COPY.todaySuffix : ""}`
       const plannedLabel =
         day.workoutDay && day.letter
-          ? WORKOUT_COPY.describeTrainingPlan(day.letter, day.workoutDay.name)
+          ? WORKOUT_COPY.describeWorkoutPlan(day.letter, day.workoutDay.name)
           : WORKOUT_COPY.rest
 
       return {
@@ -359,7 +359,7 @@ const useWorkout = () => {
       title: planName,
       description: activePlan
         ? WORKOUT_COPY.menu.describeDescription(
-            trainingDays.length,
+            workoutDays.length,
             GOAL_LABELS[activePlan.goal],
           )
         : "",

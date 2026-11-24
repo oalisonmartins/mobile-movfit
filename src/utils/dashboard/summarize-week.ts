@@ -24,13 +24,13 @@ const isDietDayOnTarget = (goal: WeeklySummaryGoal | null) => {
 
 interface SummarizeWeekInput {
   summary: WeeklySummary
-  trainingWeekDays: WeekDay[]
+  workoutWeekDays: WeekDay[]
   sessions: WorkoutSession[]
 }
 
 export const summarizeWeek = ({
   summary,
-  trainingWeekDays,
+  workoutWeekDays,
   sessions,
 }: SummarizeWeekInput) => {
   const { days, weightHistory } = summary
@@ -42,18 +42,17 @@ export const summarizeWeek = ({
   )
 
   const workoutBars: WeekBar[] = days.map((day, index) => {
-    const isTrainingDay = trainingWeekDays.includes(WEEK_DAYS[index])
+    const isWorkoutDay = workoutWeekDays.includes(WEEK_DAYS[index])
 
     if (sessionDates.has(day.date)) return 1
-    if (day.isFuture || !isTrainingDay) return null
+    if (day.isFuture || !isWorkoutDay) return null
 
     return PENDING_BAR
   })
   const workoutsDone = days.filter(day => sessionDates.has(day.date)).length
-  const workoutsPlanned = trainingWeekDays.length
+  const workoutsPlanned = workoutWeekDays.length
   const workoutsExpected = days.filter(
-    (day, index) =>
-      !day.isFuture && trainingWeekDays.includes(WEEK_DAYS[index]),
+    (day, index) => !day.isFuture && workoutWeekDays.includes(WEEK_DAYS[index]),
   ).length
 
   const dietBars: WeekBar[] = days.map(day =>

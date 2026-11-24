@@ -14,7 +14,7 @@ const WORKOUT_COPY = {
   },
   describeTrailDay: (dayLabel: string, plan: string, status: string | null) =>
     status ? `${dayLabel}: ${plan}, ${status}` : `${dayLabel}: ${plan}`,
-  describeTrainingPlan: (letter: string, name: string) =>
+  describeWorkoutPlan: (letter: string, name: string) =>
     `treino ${letter}, ${name}`,
   rest: "descanso",
   todaySuffix: ", hoje",
@@ -47,8 +47,8 @@ const WORKOUT_COPY = {
   },
   menu: {
     label: "Opções do plano",
-    describeDescription: (trainingDays: number, goal: string) =>
-      `${trainingDays} ${trainingDays === 1 ? "treino" : "treinos"} por semana · ${goal.toLowerCase()}`,
+    describeDescription: (workoutDays: number, goal: string) =>
+      `${workoutDays} ${workoutDays === 1 ? "treino" : "treinos"} por semana · ${goal.toLowerCase()}`,
     plan: "Ver o plano da semana",
     history: "Histórico de treinos",
     plans: "Meus planos",

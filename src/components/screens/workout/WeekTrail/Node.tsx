@@ -2,7 +2,7 @@ import { Check } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import type { WeekTrailStatus } from "@/types/training-volume"
+import type { WeekTrailStatus } from "@/types/workout-volume"
 import { NODE_SIZE, REST_DOT_SIZE } from "./constants"
 
 type Props = {

@@ -128,13 +128,13 @@ export const PlanSummary = ({ draft }: Props) => {
           <SummaryRow
             icon="dumbbell"
             tone="brand"
-            label={ONBOARDING_SUMMARY_COPY.training}
+            label={ONBOARDING_SUMMARY_COPY.workout}
             value={describeWorkoutsPerWeek(
               workoutPreference.availableWeekDays.length,
             )}
           >
             <WeekLetters
-              trainingWeekDays={workoutPreference.availableWeekDays}
+              workoutWeekDays={workoutPreference.availableWeekDays}
             />
           </SummaryRow>
 

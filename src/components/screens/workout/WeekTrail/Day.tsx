@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
-import type { WeekTrailStatus } from "@/types/training-volume"
+import type { WeekTrailStatus } from "@/types/workout-volume"
 import { SELECTED_MARK_HEIGHT, SELECTED_MARK_WIDTH } from "./constants"
 import { Node } from "./Node"
 

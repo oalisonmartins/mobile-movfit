@@ -39,7 +39,7 @@ export const PrecisionScreen = ({
   onRetry,
   level,
   bodyRows,
-  trainingRows,
+  workoutRows,
   waterRows,
   climate,
   steps,
@@ -80,8 +80,8 @@ export const PrecisionScreen = ({
         <Settings.Section title={PRECISION_COPY.sections.body}>
           {renderRows(bodyRows)}
         </Settings.Section>
-        <Settings.Section title={PRECISION_COPY.sections.training}>
-          {renderRows(trainingRows)}
+        <Settings.Section title={PRECISION_COPY.sections.workout}>
+          {renderRows(workoutRows)}
         </Settings.Section>
         <Settings.Section title={PRECISION_COPY.sections.water}>
           {renderRows(waterRows)}

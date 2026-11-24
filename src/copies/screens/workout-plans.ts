@@ -5,10 +5,10 @@ const WORKOUT_PLANS_COPY = {
   activeLabel: "Em uso",
   describePrevious: (count: number) => `Anteriores · ${count}`,
   defaultPlanName: "Plano sem nome",
-  describeCurrentMeta: (trainingDays: number, goal: string, since: string) =>
-    `${trainingDays} ${trainingDays === 1 ? "treino" : "treinos"} por semana · ${goal.toLowerCase()} · desde ${since}`,
-  describePreviousMeta: (trainingDays: number, date: string) =>
-    `${trainingDays} por semana · ${date}`,
+  describeCurrentMeta: (workoutDays: number, goal: string, since: string) =>
+    `${workoutDays} ${workoutDays === 1 ? "treino" : "treinos"} por semana · ${goal.toLowerCase()} · desde ${since}`,
+  describePreviousMeta: (workoutDays: number, date: string) =>
+    `${workoutDays} por semana · ${date}`,
   empty: {
     title: "Nenhum plano ainda",
     description:

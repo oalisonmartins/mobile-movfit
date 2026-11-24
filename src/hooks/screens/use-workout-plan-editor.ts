@@ -110,10 +110,10 @@ const useWorkoutPlanEditor = () => {
     ? secondsToMinutes(preference.data.availableTimePerDayInSeconds)
     : 0
   const maxDays = preference.data?.availableDaysPerWeek ?? 0
-  const trainingWeekDays = draft.days
+  const workoutWeekDays = draft.days
     .filter(day => !day.isRest)
     .map(day => day.weekDay)
-  const lettersByWeekDay = getWeekDayLetters(trainingWeekDays)
+  const lettersByWeekDay = getWeekDayLetters(workoutWeekDays)
 
   const toggleDay = (weekDay: WeekDay) => {
     const day = draft.days.find(currentDay => currentDay.weekDay === weekDay)
@@ -126,7 +126,7 @@ const useWorkoutPlanEditor = () => {
     }
 
     const nextLetter =
-      getWeekDayLetters([...trainingWeekDays, weekDay]).get(weekDay) ?? ""
+      getWeekDayLetters([...workoutWeekDays, weekDay]).get(weekDay) ?? ""
 
     updateWorkoutDay(weekDay, {
       isRest: false,
@@ -249,12 +249,12 @@ const useWorkoutPlanEditor = () => {
       onChangeText: setName,
     },
     days: {
-      hint: WORKOUT_PLAN_EDITOR_COPY.describeDaysHint(trainingWeekDays.length),
+      hint: WORKOUT_PLAN_EDITOR_COPY.describeDaysHint(workoutWeekDays.length),
       error: errors.days,
-      selectedWeekDays: trainingWeekDays,
+      selectedWeekDays: workoutWeekDays,
       onToggle: toggleDay,
     },
-    trainings: draft.days.flatMap((day, dayIndex) => {
+    workouts: draft.days.flatMap((day, dayIndex) => {
       const letter = lettersByWeekDay.get(day.weekDay)
 
       if (day.isRest || !letter) return []
@@ -263,7 +263,7 @@ const useWorkoutPlanEditor = () => {
         (total, exercise) => total + countWorkingSets(exercise.setTypeIds),
         0,
       )
-      const meta = WORKOUT_PLAN_EDITOR_COPY.describeTrainingMeta(
+      const meta = WORKOUT_PLAN_EDITOR_COPY.describeWorkoutMeta(
         WEEK_DAY_SHORT_LABELS[day.weekDay],
         day.exercises.length,
         setsCount,
@@ -279,7 +279,7 @@ const useWorkoutPlanEditor = () => {
           name,
           meta,
           error: describeDayError(dayIndex),
-          accessibilityLabel: WORKOUT_PLAN_EDITOR_COPY.describeTrainingLabel(
+          accessibilityLabel: WORKOUT_PLAN_EDITOR_COPY.describeWorkoutLabel(
             letter,
             name,
             meta,

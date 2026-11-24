@@ -7,11 +7,11 @@ import { fonts, spacing } from "@/constants/theme"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 
 type Props = {
-  trainingWeekDays: WeekDay[]
+  workoutWeekDays: WeekDay[]
 }
 
-export const WeekLetters = ({ trainingWeekDays }: Props) => {
-  const lettersByWeekDay = getWeekDayLetters(trainingWeekDays)
+export const WeekLetters = ({ workoutWeekDays }: Props) => {
+  const lettersByWeekDay = getWeekDayLetters(workoutWeekDays)
 
   return (
     <View style={styles.container}>

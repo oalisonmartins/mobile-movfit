@@ -1,4 +1,4 @@
-import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
 import type { EmphasizedMuscle } from "@/enums/workout"
 import { capitalize } from "../capitalize"
 import { describeMuscles } from "./describe-muscles"

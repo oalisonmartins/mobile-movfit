@@ -7,7 +7,7 @@ import { HYDRATION_COPY } from "@/copies/screens/hydration"
 
 const REASON_ICONS = {
   heat: Sun,
-  training: Dumbbell,
+  workout: Dumbbell,
   other: Sparkles,
 } as const
 
@@ -19,7 +19,7 @@ type Props = {
   reason?: {
     label: string
     isHighlighted: boolean
-    cause: "heat" | "training" | "other"
+    cause: "heat" | "workout" | "other"
     onPress: () => void
   }
 }

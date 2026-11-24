@@ -190,7 +190,7 @@ const useToday = () => {
       })[0] ?? null)
     : null
 
-  const describeTrainingGoal = () => {
+  const describeWorkoutGoal = () => {
     if (!plan.data) {
       return {
         value: TODAY_COPY.goals.noPlan,
@@ -231,7 +231,7 @@ const useToday = () => {
       ),
       progress: targetWater > 0 ? consumedWater / targetWater : 0,
     },
-    training: describeTrainingGoal(),
+    workout: describeWorkoutGoal(),
   }
 
   const addWater = () => {

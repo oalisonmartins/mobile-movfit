@@ -46,7 +46,7 @@ const useTargetOverview = () => {
   const missingFields = missingData.filter(
     item => item !== EVOLUTION_CALIBRATION,
   )
-  const trainingDay = data?.macroTarget.trainingDay
+  const workoutDay = data?.macroTarget.trainingDay
   const restDay = data?.macroTarget.restDay
   const usesTrainingDayTargets = data?.settings.usesTrainingDayTargets ?? false
 
@@ -142,13 +142,13 @@ const useTargetOverview = () => {
           : null,
     },
     dayTargets:
-      usesTrainingDayTargets && trainingDay && restDay
+      usesTrainingDayTargets && workoutDay && restDay
         ? [
             {
-              key: "training",
-              label: MACRO_TARGET_COPY.dayTargets.trainingDay,
+              key: "workout",
+              label: MACRO_TARGET_COPY.dayTargets.workoutDay,
               value: MACRO_TARGET_COPY.describeKcal(
-                formatNumber(trainingDay.calories),
+                formatNumber(workoutDay.calories),
               ),
             },
             {
@@ -166,7 +166,7 @@ const useTargetOverview = () => {
       usesTrainingDayTargets,
       onChangeEvolutionSuggestions: (allowsEvolutionSuggestions: boolean) =>
         changeSettings({ allowsEvolutionSuggestions }),
-      onChangeTrainingDayTargets: (usesTrainingDayTargets: boolean) =>
+      onChangeWorkoutDayTargets: (usesTrainingDayTargets: boolean) =>
         changeSettings({ usesTrainingDayTargets }),
     },
   }

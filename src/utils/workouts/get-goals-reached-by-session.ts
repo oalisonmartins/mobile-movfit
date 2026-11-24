@@ -1,6 +1,6 @@
-import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
 import { EMPHASIZED_MUSCLES } from "@/enums/workout"
-import type { SetsByMuscle } from "@/types/training-volume"
+import type { SetsByMuscle } from "@/types/workout-volume"
 
 interface GetGoalsReachedBySessionInput {
   doneBefore: SetsByMuscle

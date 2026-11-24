@@ -3,11 +3,11 @@ import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { fonts, radii, spacing } from "@/constants/theme"
 import { DEFAULT_WEIGHT_INCREMENT } from "@/constants/units"
-import { TRAINING_GUIDE_COPY } from "@/copies/screens/training-guide"
+import { WORKOUT_GUIDE_COPY } from "@/copies/screens/workout-guide"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 
-const { progression: COPY } = TRAINING_GUIDE_COPY
+const { progression: COPY } = WORKOUT_GUIDE_COPY
 
 const SAMPLE_BARS = [
   { reps: 8, height: 18 },

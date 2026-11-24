@@ -13,12 +13,12 @@ export const useWeekSummaryData = (weekOffset: number) => {
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const sessions = useWorkoutHistory()
-  const trainingWeekDays = (planDays.data ?? [])
+  const workoutWeekDays = (planDays.data ?? [])
     .filter(day => !day.isRest)
     .map(day => day.weekDay)
 
   const summary = query.data
-    ? summarizeWeek({ summary: query.data, trainingWeekDays, sessions })
+    ? summarizeWeek({ summary: query.data, workoutWeekDays, sessions })
     : null
 
   return { weekStart, query, summary }

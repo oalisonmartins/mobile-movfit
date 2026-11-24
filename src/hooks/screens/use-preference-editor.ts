@@ -39,7 +39,7 @@ const BODY_FIELDS = {
 const usePreferenceEditor = () => {
   const { section: sectionParam } = useLocalSearchParams<{ section: string }>()
   const isAvailable =
-    sectionParam !== "training" || IS_WORKOUT_PREFERENCE_UPDATE_ENABLED
+    sectionParam !== "workout" || IS_WORKOUT_PREFERENCE_UPDATE_ENABLED
   const section =
     isPreferenceSection(sectionParam) && isAvailable ? sectionParam : null
   const { data: me } = useMe()
@@ -135,13 +135,13 @@ const usePreferenceEditor = () => {
       return
     }
 
-    if (section === "training") {
-      const training = workoutPreferenceSchema
+    if (section === "workout") {
+      const parsedWorkoutPreference = workoutPreferenceSchema
         .omit({ emphasizedMuscles: true })
         .safeParse(values.workoutPreference)
 
-      if (training.success)
-        updateWorkoutPreference.mutate(training.data, callbacks)
+      if (parsedWorkoutPreference.success)
+        updateWorkoutPreference.mutate(parsedWorkoutPreference.data, callbacks)
     }
   }
 
@@ -155,7 +155,7 @@ const usePreferenceEditor = () => {
     if (!section) return PREFERENCES_COPY.invalidSection
     if (profile.isError) return profile.error.message
     if (dietPreference.isError) return dietPreference.error.message
-    if (section === "training" && workoutPreference.isError)
+    if (section === "workout" && workoutPreference.isError)
       return workoutPreference.error.message
 
     return null

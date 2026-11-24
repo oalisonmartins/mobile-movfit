@@ -5,7 +5,7 @@ import {
   MUSCLE_LABELS,
   WEEK_DAY_SHORT_LABELS,
 } from "@/constants/labels"
-import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
 import { WORKOUT_PLAN_COPY } from "@/copies/screens/workout-plan"
 import type { EmphasizedMuscle } from "@/enums/workout"
 import { WEEK_DAYS } from "@/enums/workout"
@@ -37,9 +37,9 @@ const useWorkoutPlan = () => {
   const workoutPlan = plan.data
   const isActive = workoutPlan?.isActive ?? false
   const weekSplit = buildWeekSplit(planDays.data ?? [])
-  const trainingDays = weekSplit.days.filter(day => day.workoutDay !== null)
+  const workoutDays = weekSplit.days.filter(day => day.workoutDay !== null)
   const todayIndex = WEEK_DAYS.indexOf(getTodayWeekDay())
-  const doneCount = trainingDays.filter(
+  const doneCount = workoutDays.filter(
     day => streak.week[WEEK_DAYS.indexOf(day.weekDay)],
   ).length
   const weeklyMuscles = getWeeklySetsByMuscle(weekSplit)
@@ -51,8 +51,8 @@ const useWorkoutPlan = () => {
     item => item.sets < WEEKLY_SETS_RANGE.min,
   ).length
 
-  const describeStatus = (dayIndex: number, isTraining: boolean) => {
-    if (!isActive || !isTraining) return null
+  const describeStatus = (dayIndex: number, isWorkoutDay: boolean) => {
+    if (!isActive || !isWorkoutDay) return null
 
     const isDone = streak.week[dayIndex] ?? false
 
@@ -86,21 +86,21 @@ const useWorkoutPlan = () => {
     name: workoutPlan?.name || WORKOUT_PLAN_COPY.defaultName,
     meta: workoutPlan
       ? WORKOUT_PLAN_COPY.describeMeta(
-          trainingDays.length,
+          workoutDays.length,
           GOAL_LABELS[workoutPlan.goal],
           isActive
             ? null
             : formatInTimezone(workoutPlan.createdAt, CREATED_AT_FORMAT),
         )
       : "",
-    hasTrainingDays: trainingDays.length > 0,
+    hasWorkoutDays: workoutDays.length > 0,
     week: {
       title: isActive
         ? WORKOUT_PLAN_COPY.thisWeek
         : WORKOUT_PLAN_COPY.previewWeek,
       countLabel: isActive
-        ? WORKOUT_PLAN_COPY.describeDone(doneCount, trainingDays.length)
-        : WORKOUT_PLAN_COPY.describeTrainings(trainingDays.length),
+        ? WORKOUT_PLAN_COPY.describeDone(doneCount, workoutDays.length)
+        : WORKOUT_PLAN_COPY.describeWorkouts(workoutDays.length),
       isCountHighlighted: isActive,
     },
     days: weekSplit.days.map((day, dayIndex) => {

@@ -27,7 +27,7 @@ import { formatVolume } from "@/utils/units/format-volume"
 
 const pickGoalCause = (breakdown: HydrationGoalBreakdown) => {
   if ((breakdown.climate ?? 0) > 0) return "heat" as const
-  if (breakdown.training > 0) return "training" as const
+  if (breakdown.training > 0) return "workout" as const
 
   return "other" as const
 }
@@ -133,11 +133,11 @@ const useHydration = () => {
         ...(breakdown.training > 0
           ? [
               {
-                key: "training",
+                key: "workout",
                 icon: Dumbbell,
                 tone: "brand" as const,
-                label: HYDRATION_COPY.breakdown.training,
-                description: HYDRATION_COPY.breakdown.trainingDescription,
+                label: HYDRATION_COPY.breakdown.workout,
+                description: HYDRATION_COPY.breakdown.workoutDescription,
                 value: describeExtra(breakdown.training),
               },
             ]

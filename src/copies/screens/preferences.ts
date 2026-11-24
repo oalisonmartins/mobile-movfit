@@ -14,7 +14,7 @@ const PREFERENCES_COPY = {
       title: "Alimentação",
       description: "Ajusta as sugestões de refeições e alimentos.",
     },
-    training: {
+    workout: {
       title: "Treino",
       description: "Vale para os próximos planos gerados para você.",
     },

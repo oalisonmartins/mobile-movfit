@@ -44,7 +44,7 @@ tags:
 - tapOn: "Terça-feira, descanso"
 - tapOn: "Quinta-feira, descanso"
 - assertVisible: "5 treinos, de A a E.*"
-- takeScreenshot: ${SHOTS}/${SUFFIX}-onboarding-training
+- takeScreenshot: ${SHOTS}/${SUFFIX}-onboarding-workout
 - tapOn: "Continuar"
 
 - assertVisible: "Algum músculo em foco?"

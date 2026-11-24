@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
 import { spacing } from "@/constants/theme"
-import { TRAINING_GUIDE_COPY } from "@/copies/screens/training-guide"
+import { WORKOUT_GUIDE_COPY } from "@/copies/screens/workout-guide"
 import { Progression } from "./Progression"
 import { RirScale } from "./RirScale"
 import { Section } from "./Section"
@@ -17,29 +17,29 @@ export const Sheet = ({ visible, onClose }: Props) => (
   <BottomSheet
     visible={visible}
     onClose={onClose}
-    title={TRAINING_GUIDE_COPY.title}
+    title={WORKOUT_GUIDE_COPY.title}
   >
     <View style={styles.content}>
       <Section
-        title={TRAINING_GUIDE_COPY.setTypes.title}
-        description={TRAINING_GUIDE_COPY.setTypes.description}
+        title={WORKOUT_GUIDE_COPY.setTypes.title}
+        description={WORKOUT_GUIDE_COPY.setTypes.description}
       >
         <SetTypes />
       </Section>
       <Section
-        title={TRAINING_GUIDE_COPY.repsInReserve.title}
-        description={TRAINING_GUIDE_COPY.repsInReserve.description}
+        title={WORKOUT_GUIDE_COPY.repsInReserve.title}
+        description={WORKOUT_GUIDE_COPY.repsInReserve.description}
       >
         <RirScale />
       </Section>
       <Section
-        title={TRAINING_GUIDE_COPY.progression.title}
-        description={TRAINING_GUIDE_COPY.progression.description}
+        title={WORKOUT_GUIDE_COPY.progression.title}
+        description={WORKOUT_GUIDE_COPY.progression.description}
       >
         <Progression />
       </Section>
       <Button
-        label={TRAINING_GUIDE_COPY.confirm}
+        label={WORKOUT_GUIDE_COPY.confirm}
         size="lg"
         fullWidth
         onPress={onClose}

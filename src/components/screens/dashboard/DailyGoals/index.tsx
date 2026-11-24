@@ -16,7 +16,7 @@ type Props = {
       description: string
       progress: number
     }
-    training: {
+    workout: {
       value: string
       description: string
       progress: number
@@ -61,9 +61,9 @@ export const DailyGoals = ({
         area="workout"
         icon="dumbbell"
         label={TODAY_COPY.goals.train}
-        value={goals.training.value}
-        description={goals.training.description}
-        progress={goals.training.progress}
+        value={goals.workout.value}
+        description={goals.workout.description}
+        progress={goals.workout.progress}
         onPress={onTrainPress}
       />
     </View>

@@ -10,7 +10,7 @@ const describeRest = (seconds: number) => {
   return `descanso ${minutes} min ${remainingSeconds} s`
 }
 
-const TRAINING_DAY_COPY = {
+const WORKOUT_DAY_COPY = {
   back: "Voltar",
   edit: "Editar treino",
   fallbackTitle: "Treino",
@@ -31,4 +31,4 @@ const TRAINING_DAY_COPY = {
   resume: "Continuar treino em andamento",
 } as const
 
-export { TRAINING_DAY_COPY }
+export { WORKOUT_DAY_COPY }

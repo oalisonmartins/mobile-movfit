@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { MuscleRadar } from "@/components/common/Charts"
 import { Text } from "@/components/common/Text"
-import type { RadarAxis, RadarAxisExercise } from "@/types/training-volume"
+import type { RadarAxis, RadarAxisExercise } from "@/types/workout-volume"
 import { useShareCard } from "./context"
 
 const RADAR_SIZE = 180

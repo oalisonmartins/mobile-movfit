@@ -18,7 +18,7 @@ import { PlanSummary } from "@/components/screens/onboarding/PlanSummary"
 import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
 import { StepHeader } from "@/components/screens/onboarding/StepHeader"
 import { Topbar } from "@/components/screens/onboarding/Topbar"
-import { TrainingStep } from "@/components/screens/onboarding/TrainingStep"
+import { WorkoutStep } from "@/components/screens/onboarding/WorkoutStep"
 import {
   ONBOARDING_QUESTION_STEPS,
   ONBOARDING_STEPS_COUNT,
@@ -69,7 +69,7 @@ export const OnboardingScreen = ({
   if (isCreating) {
     return (
       <CreatingPlan
-        trainingWeekDays={draft.workoutPreference.availableWeekDays}
+        workoutWeekDays={draft.workoutPreference.availableWeekDays}
       />
     )
   }
@@ -162,12 +162,12 @@ export const OnboardingScreen = ({
           />
         ) : null}
 
-        {questionStep === "training" ? (
+        {questionStep === "workout" ? (
           <Controller
             control={control}
             name="workoutPreference"
             render={({ field }) => (
-              <TrainingStep
+              <WorkoutStep
                 value={field.value}
                 onChange={field.onChange}
                 errors={errors.workoutPreference}

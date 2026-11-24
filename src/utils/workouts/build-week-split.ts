@@ -1,6 +1,6 @@
 import { EMPHASIZED_MUSCLES, WEEK_DAYS } from "@/enums/workout"
-import type { WeekSplit, WeekSplitDay } from "@/types/training-volume"
 import type { WorkoutDay } from "@/types/workout"
+import type { WeekSplit, WeekSplitDay } from "@/types/workout-volume"
 import { countPlannedSetsByMuscle } from "./count-planned-sets-by-muscle"
 import { getFocusMuscles } from "./get-focus-muscles"
 import { sumSetsByMuscle } from "./sum-sets-by-muscle"
@@ -8,7 +8,7 @@ import { sumSetsByMuscle } from "./sum-sets-by-muscle"
 const FIRST_LETTER_CODE = "A".charCodeAt(0)
 
 export const buildWeekSplit = (workoutDays: WorkoutDay[]): WeekSplit => {
-  let trainingDaysCount = 0
+  let workoutDaysCount = 0
 
   const days = WEEK_DAYS.map<WeekSplitDay>(weekDay => {
     const workoutDay = workoutDays.find(
@@ -26,10 +26,10 @@ export const buildWeekSplit = (workoutDays: WorkoutDay[]): WeekSplit => {
       }
     }
 
-    const letter = String.fromCharCode(FIRST_LETTER_CODE + trainingDaysCount)
+    const letter = String.fromCharCode(FIRST_LETTER_CODE + workoutDaysCount)
     const setsByMuscle = countPlannedSetsByMuscle(workoutDay.exercises)
 
-    trainingDaysCount++
+    workoutDaysCount++
 
     return {
       weekDay,

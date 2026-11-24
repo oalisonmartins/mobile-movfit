@@ -48,10 +48,10 @@ export const TargetOverviewScreen = ({
             isFirst
             icon={Dumbbell}
             tone="brand"
-            label={MACRO_TARGET_COPY.settings.trainingDay}
-            description={MACRO_TARGET_COPY.settings.trainingDayDescription}
+            label={MACRO_TARGET_COPY.settings.workoutDay}
+            description={MACRO_TARGET_COPY.settings.workoutDayDescription}
             value={settings.usesTrainingDayTargets}
-            onValueChange={settings.onChangeTrainingDayTargets}
+            onValueChange={settings.onChangeWorkoutDayTargets}
           />
           {dayTargets.map(item => (
             <Settings.Row

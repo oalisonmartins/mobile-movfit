@@ -1,4 +1,4 @@
-const TRAINING_GUIDE_COPY = {
+const WORKOUT_GUIDE_COPY = {
   title: "Como funciona o treino",
   setTypes: {
     title: "1 · Tipos de série",
@@ -25,4 +25,4 @@ const TRAINING_GUIDE_COPY = {
   confirm: "Entendi",
 } as const
 
-export { TRAINING_GUIDE_COPY }
+export { WORKOUT_GUIDE_COPY }

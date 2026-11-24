@@ -7,14 +7,14 @@ import { WeekDayPicker } from "@/components/common/WeekDayPicker"
 import { EXPERIENCE_LEVEL_OPTIONS } from "@/constants/options"
 import { spacing } from "@/constants/theme"
 import {
-  describeTrainingDaysCount,
+  describeWorkoutDaysCount,
   EXPERIENCE_LEVEL_HINTS,
-  ONBOARDING_TRAINING_COPY,
+  ONBOARDING_WORKOUT_COPY,
   SESSIONS_DURATION_COPY,
 } from "@/copies/screens/onboarding"
 import { SESSIONS_DURATIONS } from "@/enums/workout"
 import type { WorkoutPreferenceSchemaDraft } from "@/schemas/onboarding"
-import { describeTrainingWeek } from "@/utils/workouts/describe-training-week"
+import { describeWorkoutWeek } from "@/utils/workouts/describe-workout-week"
 import { toggleWeekDay } from "@/utils/workouts/toggle-week-day"
 
 type Props = {
@@ -23,7 +23,7 @@ type Props = {
   errors?: Merge<FieldError, FieldErrorsImpl<WorkoutPreferenceSchemaDraft>>
 }
 
-export const TrainingStep = ({ value, onChange, errors }: Props) => {
+export const WorkoutStep = ({ value, onChange, errors }: Props) => {
   const setField = <Key extends keyof WorkoutPreferenceSchemaDraft>(
     key: Key,
     fieldValue: WorkoutPreferenceSchemaDraft[Key],
@@ -32,12 +32,12 @@ export const TrainingStep = ({ value, onChange, errors }: Props) => {
   return (
     <View style={styles.container}>
       <Field
-        label={ONBOARDING_TRAINING_COPY.experience}
+        label={ONBOARDING_WORKOUT_COPY.experience}
         hint={EXPERIENCE_LEVEL_HINTS[value.experienceLevel]}
         error={errors?.experienceLevel?.message}
       >
         <SegmentedControl
-          accessibilityLabel={ONBOARDING_TRAINING_COPY.experience}
+          accessibilityLabel={ONBOARDING_WORKOUT_COPY.experience}
           options={EXPERIENCE_LEVEL_OPTIONS}
           value={value.experienceLevel}
           onChange={experienceLevel =>
@@ -47,13 +47,13 @@ export const TrainingStep = ({ value, onChange, errors }: Props) => {
       </Field>
 
       <Field
-        label={ONBOARDING_TRAINING_COPY.weekDays}
-        aside={describeTrainingDaysCount(value.availableWeekDays.length)}
-        hint={describeTrainingWeek(value.availableWeekDays)}
+        label={ONBOARDING_WORKOUT_COPY.weekDays}
+        aside={describeWorkoutDaysCount(value.availableWeekDays.length)}
+        hint={describeWorkoutWeek(value.availableWeekDays)}
         error={errors?.availableWeekDays?.message}
       >
         <WeekDayPicker
-          accessibilityLabel={ONBOARDING_TRAINING_COPY.weekDaysGroup}
+          accessibilityLabel={ONBOARDING_WORKOUT_COPY.weekDaysGroup}
           selectedWeekDays={value.availableWeekDays}
           onToggle={weekDay =>
             setField(
@@ -65,12 +65,12 @@ export const TrainingStep = ({ value, onChange, errors }: Props) => {
       </Field>
 
       <Field
-        label={ONBOARDING_TRAINING_COPY.duration}
+        label={ONBOARDING_WORKOUT_COPY.duration}
         error={errors?.sessionsDuration?.message}
       >
         <View
           accessibilityRole="radiogroup"
-          accessibilityLabel={ONBOARDING_TRAINING_COPY.duration}
+          accessibilityLabel={ONBOARDING_WORKOUT_COPY.duration}
           style={styles.durations}
         >
           {SESSIONS_DURATIONS.map(sessionsDuration => {

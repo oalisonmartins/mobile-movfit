@@ -1,11 +1,11 @@
 import type { UnitSystem } from "@/enums/profile"
 import type { SetTypeOption } from "@/types/set-type"
-import type { SessionRecord } from "@/types/training-volume"
 import type {
   WorkoutSession,
   WorkoutSessionExercise,
   WorkoutSessionSet,
 } from "@/types/workout-session"
+import type { SessionRecord } from "@/types/workout-volume"
 import { findBestSet } from "./find-best-set"
 import { findExerciseHistory } from "./find-exercise-history"
 import { formatSetPerformance } from "./format-set-performance"

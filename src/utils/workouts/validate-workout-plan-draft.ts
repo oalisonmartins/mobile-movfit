@@ -34,13 +34,13 @@ export const validateWorkoutPlanDraft = ({
   maxMinutes,
 }: ValidateWorkoutPlanDraftParams) => {
   const errors: Record<string, string> = {}
-  const trainingDays = days.filter(day => !day.isRest)
+  const workoutDays = days.filter(day => !day.isRest)
 
   if (name.trim().length < MIN_PLAN_NAME_LENGTH)
     errors.name = "Dê um nome ao plano"
-  if (!trainingDays.length) errors.days = "Marque ao menos um dia de treino"
-  if (trainingDays.length > maxDays) {
-    errors.days = `Sua preferência permite até ${maxDays} dias de treino por semana (${trainingDays.length} marcados)`
+  if (!workoutDays.length) errors.days = "Marque ao menos um dia de treino"
+  if (workoutDays.length > maxDays) {
+    errors.days = `Sua preferência permite até ${maxDays} dias de treino por semana (${workoutDays.length} marcados)`
   }
 
   days.forEach((day, dayIndex) => {

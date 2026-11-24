@@ -4,7 +4,7 @@ export const PREFERENCE_SECTIONS = [
   "objective",
   "body",
   "diet",
-  "training",
+  "workout",
 ] as const
 
 export type PreferenceSection = (typeof PREFERENCE_SECTIONS)[number]
@@ -16,7 +16,7 @@ export const PREFERENCE_SECTION_STEPS: Record<
   objective: "goal",
   body: "body",
   diet: "diet",
-  training: "training",
+  workout: "workout",
 }
 
 export const isPreferenceSection = (

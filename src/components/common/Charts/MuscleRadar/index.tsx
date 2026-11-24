@@ -10,9 +10,9 @@ import Svg, { Path, Polygon, Text as SvgText, TSpan } from "react-native-svg"
 import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { colors as themeColors } from "@/constants/theme"
-import { WEEKLY_SETS_RANGE } from "@/constants/training-volume"
+import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
 import { useChartReveal } from "@/hooks/charts/use-chart-reveal"
-import type { RadarAxis } from "@/types/training-volume"
+import type { RadarAxis } from "@/types/workout-volume"
 import { getRadarPoint } from "@/utils/charts/get-radar-point"
 import {
   ACTIVE_VERTEX_RADIUS,

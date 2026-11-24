@@ -1,5 +1,5 @@
 import type { EmphasizedMuscle } from "@/enums/workout"
-import type { WeekSplit } from "@/types/training-volume"
+import type { WeekSplit } from "@/types/workout-volume"
 
 const CORE_MUSCLES: EmphasizedMuscle[] = [
   "CHEST",

@@ -8,7 +8,7 @@ import { getWeekDayLetters } from "@/components/common/WeekDayPicker"
 import { spacing } from "@/constants/theme"
 import {
   ONBOARDING_CREATING_COPY,
-  TRAINING_WEEK_COPY,
+  WORKOUT_WEEK_COPY,
 } from "@/copies/screens/onboarding"
 import type { WeekDay } from "@/enums/workout"
 import { ChecklistItem } from "./ChecklistItem"
@@ -18,17 +18,17 @@ const ITEM_DONE_INTERVAL = 400
 const ITEMS_DONE_BEFORE_RESPONSE = 2
 
 type Props = {
-  trainingWeekDays: WeekDay[]
+  workoutWeekDays: WeekDay[]
 }
 
-export const CreatingPlan = ({ trainingWeekDays }: Props) => {
+export const CreatingPlan = ({ workoutWeekDays }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
   const insets = useSafeAreaInsets()
   const [doneCount, setDoneCount] = useState(0)
-  const letters = [...getWeekDayLetters(trainingWeekDays).values()]
-  const trainingDescription = TRAINING_WEEK_COPY.describeWorkoutRange(
+  const letters = [...getWeekDayLetters(workoutWeekDays).values()]
+  const workoutDescription = WORKOUT_WEEK_COPY.describeWorkoutRange(
     letters.length,
     letters[letters.length - 1] ?? "A",
   )
@@ -84,10 +84,10 @@ export const CreatingPlan = ({ trainingWeekDays }: Props) => {
           isDone={doneCount >= 1}
         />
         <ChecklistItem
-          title={ONBOARDING_CREATING_COPY.training}
+          title={ONBOARDING_CREATING_COPY.workout}
           description={
             doneCount >= 2
-              ? trainingDescription
+              ? workoutDescription
               : ONBOARDING_CREATING_COPY.calculating
           }
           isDone={doneCount >= 2}

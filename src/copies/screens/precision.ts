@@ -12,7 +12,7 @@ const PRECISION_COPY = {
   saveError: "Não foi possível salvar agora. Tente de novo.",
   sections: {
     body: "Corpo e objetivo",
-    training: "Treino",
+    workout: "Treino",
     device: "Do seu celular",
     water: "Água",
     health: "Saúde",

@@ -1,10 +1,10 @@
-import useTrainingDay from "@/hooks/screens/use-training-day"
-import { TrainingDayScreen } from "@/screens/training-day"
+import useWorkoutDay from "@/hooks/screens/use-workout-day"
+import { WorkoutDayScreen } from "@/screens/workout-day"
 
-const TrainingDayContainer = () => {
-  const trainingDay = useTrainingDay()
+const WorkoutDayContainer = () => {
+  const workoutDay = useWorkoutDay()
 
-  return <TrainingDayScreen {...trainingDay} />
+  return <WorkoutDayScreen {...workoutDay} />
 }
 
-export default TrainingDayContainer
+export default WorkoutDayContainer

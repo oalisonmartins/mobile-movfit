@@ -3,7 +3,7 @@ const ONBOARDING_QUESTION_STEPS = [
   "body",
   "routine",
   "diet",
-  "training",
+  "workout",
   "focus",
 ] as const
 

@@ -7,7 +7,7 @@ import type {
   RadarAxis,
   RadarAxisExercise,
   SetsByMuscle,
-} from "@/types/training-volume"
+} from "@/types/workout-volume"
 
 interface RadarExerciseInput extends RadarAxisExercise {
   muscle: EmphasizedMuscle | null

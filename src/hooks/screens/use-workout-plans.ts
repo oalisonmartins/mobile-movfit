@@ -54,7 +54,7 @@ const useWorkoutPlans = () => {
       id: plan.id,
       name: plan.name || WORKOUT_PLANS_COPY.defaultPlanName,
       sheets,
-      trainingDaysCount: sheets.length,
+      workoutDaysCount: sheets.length,
       onPress: () => openPlan(plan.id),
     }
   }
@@ -75,7 +75,7 @@ const useWorkoutPlans = () => {
             name: currentFolder.name,
             sheets: currentFolder.sheets,
             meta: WORKOUT_PLANS_COPY.describeCurrentMeta(
-              currentFolder.trainingDaysCount,
+              currentFolder.workoutDaysCount,
               GOAL_LABELS[activePlan.goal],
               formatInTimezone(activePlan.createdAt, SHORT_DATE_FORMAT),
             ),
@@ -92,7 +92,7 @@ const useWorkoutPlans = () => {
           name: folder.name,
           sheets: folder.sheets,
           meta: WORKOUT_PLANS_COPY.describePreviousMeta(
-            folder.trainingDaysCount,
+            folder.workoutDaysCount,
             formatInTimezone(plan.createdAt, SHORT_DATE_FORMAT),
           ),
           onPress: folder.onPress,

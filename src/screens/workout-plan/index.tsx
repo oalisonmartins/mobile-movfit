@@ -31,7 +31,7 @@ export const WorkoutPlanScreen = ({
   onEdit,
   name,
   meta,
-  hasTrainingDays,
+  hasWorkoutDays,
   week,
   days,
   muscles,
@@ -66,7 +66,7 @@ export const WorkoutPlanScreen = ({
             {meta}
           </Text>
         </View>
-        {hasTrainingDays ? (
+        {hasWorkoutDays ? (
           <>
             <PlanWeek.Root {...week}>
               {days.map(({ key, ...day }) => (
@@ -98,7 +98,7 @@ export const WorkoutPlanScreen = ({
           <EmptyState
             variant="inline"
             icon={Moon}
-            title={WORKOUT_PLAN_COPY.noTrainingDays}
+            title={WORKOUT_PLAN_COPY.noWorkoutDays}
           />
         )}
       </>

@@ -7,13 +7,9 @@ const WORKOUT_PLAN_COPY = {
   create: "Criar plano de treino",
   notFound: "Plano de treino não encontrado",
   defaultName: "Plano sem nome",
-  describeMeta: (
-    trainingDays: number,
-    goal: string,
-    createdAt: string | null,
-  ) =>
+  describeMeta: (workoutDays: number, goal: string, createdAt: string | null) =>
     [
-      `${trainingDays} ${trainingDays === 1 ? "treino" : "treinos"} por semana`,
+      `${workoutDays} ${workoutDays === 1 ? "treino" : "treinos"} por semana`,
       goal.toLowerCase(),
       createdAt ? `criado em ${createdAt}` : null,
     ]
@@ -22,7 +18,7 @@ const WORKOUT_PLAN_COPY = {
   thisWeek: "Esta semana",
   previewWeek: "Como fica a semana",
   describeDone: (done: number, total: number) => `${done} de ${total} feitos`,
-  describeTrainings: (total: number) =>
+  describeWorkouts: (total: number) =>
     `${total} ${total === 1 ? "treino" : "treinos"}`,
   rest: "Descanso",
   doneToday: "Feito hoje",
@@ -57,7 +53,7 @@ const WORKOUT_PLAN_COPY = {
   describeSource: (letter: string, sets: number) => `treino ${letter} ${sets}`,
   noSources: "Nenhum treino trabalha este músculo",
   musclesHint: "Toque num músculo para ver de quais treinos vêm as séries.",
-  noTrainingDays: "Este plano não tem dias de treino",
+  noWorkoutDays: "Este plano não tem dias de treino",
   use: "Usar este plano",
   useHint: "O plano atual vai para Anteriores, sem perder o histórico.",
   activated: "Plano em uso",

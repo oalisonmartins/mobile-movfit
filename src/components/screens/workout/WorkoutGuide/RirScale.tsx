@@ -3,9 +3,9 @@ import { useUnistyles } from "react-native-unistyles"
 import { Text } from "@/components/common/Text"
 import { REPS_IN_RESERVE_LEVELS } from "@/constants/reps-in-reserve"
 import { fonts, radii, spacing } from "@/constants/theme"
-import { TRAINING_GUIDE_COPY } from "@/copies/screens/training-guide"
+import { WORKOUT_GUIDE_COPY } from "@/copies/screens/workout-guide"
 
-const { repsInReserve: COPY } = TRAINING_GUIDE_COPY
+const { repsInReserve: COPY } = WORKOUT_GUIDE_COPY
 
 const CELL_HEIGHT = 40
 const MARK_BORDER_WIDTH = 2

@@ -1,5 +1,5 @@
 import { EMPHASIZED_MUSCLES } from "@/enums/workout"
-import type { SetsByMuscle } from "@/types/training-volume"
+import type { SetsByMuscle } from "@/types/workout-volume"
 
 export const sumSetsByMuscle = (setsByMuscleList: SetsByMuscle[]) => {
   const total: SetsByMuscle = {}

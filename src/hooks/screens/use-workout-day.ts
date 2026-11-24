@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
-import { TRAINING_DAY_COPY } from "@/copies/screens/training-day"
+import { WORKOUT_DAY_COPY } from "@/copies/screens/workout-day"
 import { useWorkoutPlan } from "@/hooks/queries/workout/use-workout-plan"
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
@@ -23,7 +23,7 @@ const startWorkout = (workoutDayId: string) =>
     params: { day: workoutDayId },
   })
 
-const useTrainingDay = () => {
+const useWorkoutDay = () => {
   const { id: workoutDayId = "", planId = "" } = useLocalSearchParams<{
     id: string
     planId: string
@@ -41,7 +41,7 @@ const useTrainingDay = () => {
   const isPending = plan.isPending || planDays.isPending
   const errorMessage =
     (plan.error ?? planDays.error)?.message ??
-    (!isPending && !workoutDay ? TRAINING_DAY_COPY.notFound : null)
+    (!isPending && !workoutDay ? WORKOUT_DAY_COPY.notFound : null)
 
   const exercises = (workoutDay?.exercises ?? [])
     .slice()
@@ -82,9 +82,9 @@ const useTrainingDay = () => {
     workoutDay && splitDay
       ? [
           WEEK_DAY_LABELS[workoutDay.weekDay].split("-")[0],
-          TRAINING_DAY_COPY.describeExercises(exercises.length),
+          WORKOUT_DAY_COPY.describeExercises(exercises.length),
           formatDurationFromSeconds(workoutDay.estimatedDurationInSeconds),
-          TRAINING_DAY_COPY.describeSets(splitDay.totalSets),
+          WORKOUT_DAY_COPY.describeSets(splitDay.totalSets),
         ].join(" · ")
       : ""
 
@@ -94,9 +94,9 @@ const useTrainingDay = () => {
     if (!exercise) return ""
 
     return [
-      TRAINING_DAY_COPY.describeSets(exercise.targetSets),
-      TRAINING_DAY_COPY.describeReps(exercise.minReps, exercise.maxReps),
-      TRAINING_DAY_COPY.describeRest(exercise.restTimeInSeconds),
+      WORKOUT_DAY_COPY.describeSets(exercise.targetSets),
+      WORKOUT_DAY_COPY.describeReps(exercise.minReps, exercise.maxReps),
+      WORKOUT_DAY_COPY.describeRest(exercise.restTimeInSeconds),
     ].join(" · ")
   }
 
@@ -109,13 +109,13 @@ const useTrainingDay = () => {
       router.navigate({ pathname: "/workout/editor", params: { planId } }),
     title: {
       letter: splitDay?.letter ?? "",
-      title: workoutDay?.name ?? TRAINING_DAY_COPY.fallbackTitle,
+      title: workoutDay?.name ?? WORKOUT_DAY_COPY.fallbackTitle,
       meta,
     },
     radar: hasTrainedAxes
       ? {
           axes,
-          accessibilityLabel: TRAINING_DAY_COPY.describeRadar(
+          accessibilityLabel: WORKOUT_DAY_COPY.describeRadar(
             axes.map(axis => `${axis.label} ${axis.value}`).join(", "),
           ),
         }
@@ -129,7 +129,7 @@ const useTrainingDay = () => {
         number: exerciseIndex + 1,
         name: exercise.name,
         meta: exerciseMeta,
-        accessibilityLabel: TRAINING_DAY_COPY.describeExerciseLabel(
+        accessibilityLabel: WORKOUT_DAY_COPY.describeExerciseLabel(
           exerciseIndex + 1,
           exercise.name,
           exerciseMeta,
@@ -141,12 +141,12 @@ const useTrainingDay = () => {
       isPlanActive && workoutDay
         ? activeSession
           ? {
-              label: TRAINING_DAY_COPY.resume,
+              label: WORKOUT_DAY_COPY.resume,
               isResume: true,
               onPress: () => startWorkout(activeSession.workoutDayId),
             }
           : {
-              label: TRAINING_DAY_COPY.start,
+              label: WORKOUT_DAY_COPY.start,
               isResume: false,
               onPress: () => startWorkout(workoutDay.id),
             }
@@ -154,6 +154,6 @@ const useTrainingDay = () => {
   }
 }
 
-export type TrainingDayState = ReturnType<typeof useTrainingDay>
+export type WorkoutDayState = ReturnType<typeof useWorkoutDay>
 
-export default useTrainingDay
+export default useWorkoutDay

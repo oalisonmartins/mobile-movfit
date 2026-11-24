@@ -9,8 +9,8 @@ import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
 import { SegmentedControl } from "@/components/common/SegmentedControl"
 import { Text } from "@/components/common/Text"
 import { WeekDayPicker } from "@/components/common/WeekDayPicker"
-import { TrainingGuide } from "@/components/screens/workout/TrainingGuide"
-import { TrainingList } from "@/components/screens/workout-plan-editor/TrainingList"
+import { WorkoutGuide } from "@/components/screens/workout/WorkoutGuide"
+import { WorkoutList } from "@/components/screens/workout-plan-editor/WorkoutList"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { WorkoutPlanEditorState } from "@/hooks/screens/use-workout-plan-editor"
@@ -26,7 +26,7 @@ export const WorkoutPlanEditorScreen = ({
   onOpenGuide,
   name,
   days,
-  trainings,
+  workouts,
   mode,
   submitLabel,
   isSubmitting,
@@ -74,21 +74,21 @@ export const WorkoutPlanEditorScreen = ({
         </View>
         <View style={styles.section}>
           <Text variant="label" tone="secondary" style={styles.sectionTitle}>
-            {WORKOUT_PLAN_EDITOR_COPY.trainings}
+            {WORKOUT_PLAN_EDITOR_COPY.workouts}
           </Text>
-          {trainings.length > 0 ? (
-            <TrainingList.Root>
-              {trainings.map(({ key, ...training }, trainingIndex) => (
-                <TrainingList.Row
+          {workouts.length > 0 ? (
+            <WorkoutList.Root>
+              {workouts.map(({ key, ...workout }, workoutIndex) => (
+                <WorkoutList.Row
                   key={key}
-                  {...training}
-                  isFirst={trainingIndex === 0}
+                  {...workout}
+                  isFirst={workoutIndex === 0}
                 />
               ))}
-            </TrainingList.Root>
+            </WorkoutList.Root>
           ) : (
             <Text variant="sm" tone="muted" style={styles.sectionTitle}>
-              {WORKOUT_PLAN_EDITOR_COPY.noTrainings}
+              {WORKOUT_PLAN_EDITOR_COPY.noWorkouts}
             </Text>
           )}
         </View>
@@ -149,7 +149,7 @@ export const WorkoutPlanEditorScreen = ({
       >
         {renderContent()}
       </Screen>
-      <TrainingGuide.Sheet {...guideSheet} />
+      <WorkoutGuide.Sheet {...guideSheet} />
       <ConfirmSheet
         {...discardSheet}
         title={WORKOUT_PLAN_EDITOR_COPY.discard.title}

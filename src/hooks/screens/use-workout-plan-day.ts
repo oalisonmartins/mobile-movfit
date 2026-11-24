@@ -10,10 +10,10 @@ import { countWorkingSets } from "@/utils/workouts/count-working-sets"
 
 const { day: COPY } = WORKOUT_PLAN_EDITOR_COPY
 
-type DayType = "training" | "rest"
+type DayType = "workout" | "rest"
 
 const DAY_TYPE_OPTIONS: { value: DayType; label: string }[] = [
-  { value: "training", label: COPY.training },
+  { value: "workout", label: COPY.workout },
   { value: "rest", label: COPY.rest },
 ]
 
@@ -27,11 +27,11 @@ const useWorkoutPlanDay = () => {
     ({ actions }) => actions.moveExercise,
   )
   const day = days.find(currentDay => currentDay.weekDay === weekDay)
-  const trainingWeekDays = days
+  const workoutWeekDays = days
     .filter(currentDay => !currentDay.isRest)
     .map(currentDay => currentDay.weekDay)
   const letter = weekDay
-    ? getWeekDayLetters(trainingWeekDays).get(weekDay)
+    ? getWeekDayLetters(workoutWeekDays).get(weekDay)
     : undefined
   const exercises = day?.exercises ?? []
   const setsCount = exercises.reduce(
@@ -39,7 +39,7 @@ const useWorkoutPlanDay = () => {
     0,
   )
 
-  const dayType: DayType = day?.isRest ? "rest" : "training"
+  const dayType: DayType = day?.isRest ? "rest" : "workout"
 
   const changeType = (type: DayType) => {
     if (!day) return
@@ -47,7 +47,7 @@ const useWorkoutPlanDay = () => {
     updateDay(day.weekDay, {
       isRest: type === "rest",
       minutes:
-        type === "training" && parseInteger(day.minutes) === 0
+        type === "workout" && parseInteger(day.minutes) === 0
           ? String(MAX_SUGGESTED_SESSION_MINUTES)
           : day.minutes,
     })
