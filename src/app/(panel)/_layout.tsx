@@ -1,9 +1,10 @@
 import { Tabs } from "expo-router"
 import { useUnistyles } from "react-native-unistyles"
 import { TabBar } from "@/components/common/TabBar"
-import { useConnectivitySync } from "@/hooks/use-connectivity-sync"
+import { useGoalChangeNotifications } from "@/hooks/notifications/use-goal-change-notifications"
 import { useNotificationEvents } from "@/hooks/notifications/use-notification-events"
 import { useRemindersSync } from "@/hooks/notifications/use-reminders-sync"
+import { useConnectivitySync } from "@/hooks/use-connectivity-sync"
 import { useWeightReminderSync } from "@/hooks/use-weight-reminder-sync"
 
 const TabsLayout = () => {
@@ -13,6 +14,7 @@ const TabsLayout = () => {
 
   useWeightReminderSync()
   useRemindersSync()
+  useGoalChangeNotifications()
   useConnectivitySync()
   useNotificationEvents()
 
