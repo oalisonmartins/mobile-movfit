@@ -5,10 +5,8 @@ import { useEffect, useMemo } from "react"
 import { useUnistyles } from "react-native-unistyles"
 import { ErrorIndicator } from "@/components/common/ErrorIndicator"
 import { LoadingIndicator } from "@/components/common/LoadingIndicator"
-import { IS_NOTIFICATION_STREAM_ENABLED } from "@/constants/features"
 import { meOptions } from "@/hooks/queries/user/use-me"
 import { useClimateLocationSync } from "@/hooks/use-climate-location-sync"
-import { useNotificationStream } from "@/hooks/use-notification-stream"
 import { useRestTimerNotifications } from "@/hooks/use-rest-timer-notifications"
 import useRestoreSession from "@/hooks/use-restore-session"
 import { useStepCountSync } from "@/hooks/use-step-count-sync"
@@ -32,9 +30,6 @@ export const RootStack = () => {
   const onboarded = !!me.data?.hasCompletedOnboarding
   const isLoading = isRestoring || (isSignedIn && me.isPending)
 
-  useNotificationStream(
-    IS_NOTIFICATION_STREAM_ENABLED && isAuthenticated && onboarded,
-  )
   useRestTimerNotifications()
   useWorkoutSessionSync(isAuthenticated && onboarded)
   useStepCountSync(isAuthenticated && onboarded)
