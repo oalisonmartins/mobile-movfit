@@ -1,6 +1,6 @@
 import { protectedApi } from "@/lib/axios/protected-api"
 import type { Food } from "@/types/diet"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 const SEARCH_LIMIT = 50
 

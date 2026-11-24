@@ -1,21 +1,21 @@
 import { StyleSheet, View } from "react-native"
-import { AreaGlow } from "@/components/common/AreaGlow"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { ErrorState } from "@/components/common/Feedback"
-import { Screen } from "@/components/common/Layout"
-import { OfflineBanner } from "@/components/common/OfflineBanner"
-import { PageSkeleton } from "@/components/common/PageSkeleton"
-import { CalorieBudget } from "@/components/screens/diet/CalorieBudget"
-import { DayPicker } from "@/components/screens/diet/DayPicker"
-import { DietEmptyState } from "@/components/screens/diet/DietEmptyState"
-import { DietHeader } from "@/components/screens/diet/DietHeader"
-import { DietMenuSheet } from "@/components/screens/diet/DietMenuSheet"
-import { DietTabs } from "@/components/screens/diet/DietTabs"
-import { LogFoodActions } from "@/components/screens/diet/LogFoodActions"
-import { MacroRow } from "@/components/screens/diet/MacroRow"
-import { MealTimeline } from "@/components/screens/diet/MealTimeline"
-import { SuggestionRow } from "@/components/screens/macro-target/SuggestionRow"
-import { SuggestionSheet } from "@/components/screens/macro-target/SuggestionSheet"
+import { CalorieBudget } from "@/components/screens/diet/calorie-budget"
+import { DayPicker } from "@/components/screens/diet/day-picker"
+import { DietEmptyState } from "@/components/screens/diet/diet-empty-state"
+import { DietHeader } from "@/components/screens/diet/diet-header"
+import { DietMenuSheet } from "@/components/screens/diet/diet-menu-sheet"
+import { DietTabs } from "@/components/screens/diet/diet-tabs"
+import { LogFoodActions } from "@/components/screens/diet/log-food-actions"
+import { MacroRow } from "@/components/screens/diet/macro-row"
+import { MealTimeline } from "@/components/screens/diet/meal-timeline"
+import { SuggestionRow } from "@/components/screens/macro-target/suggestion-row"
+import { SuggestionSheet } from "@/components/screens/macro-target/suggestion-sheet"
+import { AreaGlow } from "@/components/shared/area-glow"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { ErrorState } from "@/components/shared/feedback"
+import { Screen } from "@/components/shared/layout"
+import { OfflineBanner } from "@/components/shared/offline-banner"
+import { PageSkeleton } from "@/components/shared/page-skeleton"
 import { spacing } from "@/constants/theme"
 import { DIET_COPY } from "@/copies/screens/diet"
 import type { DietState } from "@/hooks/screens/use-diet"
@@ -96,9 +96,9 @@ export const DietScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock
+        hasDock
         onRefresh={refresh}
-        refreshing={isRefreshing}
+        isRefreshing={isRefreshing}
         contentStyle={styles.content}
       >
         <DietHeader
@@ -123,7 +123,7 @@ export const DietScreen = ({
             title={DIET_COPY.deactivate.title}
             description={DIET_COPY.deactivate.description}
             confirmLabel={DIET_COPY.deactivate.confirm}
-            destructive
+            isDestructive
           />
         </>
       ) : null}

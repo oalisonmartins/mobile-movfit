@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQueries } from "@tanstack/react-query"
 import { router } from "expo-router"
-import type { PlanFolderSheet } from "@/components/common/PlanFolder"
+import type { PlanFolderSheet } from "@/components/shared/plan-folder"
 import { GOAL_LABELS } from "@/constants/labels"
 import { WORKOUT_PLANS_COPY } from "@/copies/screens/workout-plans"
 import { useWorkoutPlans as useWorkoutPlansQuery } from "@/hooks/queries/workout/use-workout-plans"

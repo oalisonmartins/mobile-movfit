@@ -180,7 +180,7 @@ const useRecipeDetail = () => {
     isLogging: createEntries.isPending,
     onLog: logRecipe,
     menuSheet: {
-      visible: isMenuOpen,
+      isVisible: isMenuOpen,
       title: recipe?.name ?? RECIPE_DETAIL_COPY.menu.title,
       onArchive: archive,
       onRemove: () => {
@@ -196,8 +196,8 @@ const useRecipeDetail = () => {
       },
     },
     removeSheet: {
-      visible: isRemoveOpen,
-      loading: deleteRecipe.isPending,
+      isVisible: isRemoveOpen,
+      isLoading: deleteRecipe.isPending,
       onClose: () => setIsRemoveOpen(false),
       onConfirm: remove,
     },

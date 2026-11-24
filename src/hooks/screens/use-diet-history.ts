@@ -1,6 +1,6 @@
 import { type UseQueryResult, useQueries } from "@tanstack/react-query"
 import { router } from "expo-router"
-import type { PlanFolderSheet } from "@/components/common/PlanFolder"
+import type { PlanFolderSheet } from "@/components/shared/plan-folder"
 import { DIET_HISTORY_COPY } from "@/copies/screens/diet-history"
 import { useDiets } from "@/hooks/queries/diet/use-diets"
 import { keys } from "@/lib/query/keys"

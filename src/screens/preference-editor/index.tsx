@@ -1,14 +1,14 @@
 import { Controller } from "react-hook-form"
 import { StyleSheet, View } from "react-native"
-import { Button } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { BodyStep } from "@/components/screens/onboarding/BodyStep"
-import { DietStep } from "@/components/screens/onboarding/DietStep"
-import { GoalStep } from "@/components/screens/onboarding/GoalStep"
-import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
-import { WorkoutStep } from "@/components/screens/onboarding/WorkoutStep"
+import { BodyStep } from "@/components/screens/onboarding/body-step"
+import { DietStep } from "@/components/screens/onboarding/diet-step"
+import { GoalStep } from "@/components/screens/onboarding/goal-step"
+import { RoutineStep } from "@/components/screens/onboarding/routine-step"
+import { WorkoutStep } from "@/components/screens/onboarding/workout-step"
+import { Button } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import type { PreferenceEditorState } from "@/hooks/screens/use-preference-editor"
@@ -56,7 +56,7 @@ export const PreferenceEditorScreen = ({
                 value={field.value}
                 onChange={field.onChange}
                 errors={errors.profile}
-                showRegion={false}
+                hasRegion={false}
               />
             </View>
           )}
@@ -110,7 +110,7 @@ export const PreferenceEditorScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       keyboardShouldPersistTaps="handled"
       header={
@@ -126,7 +126,7 @@ export const PreferenceEditorScreen = ({
             <Button
               label={PREFERENCES_COPY.save}
               size="lg"
-              loading={isSaving}
+              isLoading={isSaving}
               style={styles.save}
               onPress={onSave}
             />

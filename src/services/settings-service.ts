@@ -2,7 +2,7 @@ import { File, Paths } from "expo-file-system"
 import * as Sharing from "expo-sharing"
 import { mockDelay, subscriptionMock } from "@/api/mocks"
 import { protectedApi } from "@/lib/axios/protected-api"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 const EXPORT_FILE_NAME = "movfit-dados.json"
 const EXPORT_MIME_TYPE = "application/json"

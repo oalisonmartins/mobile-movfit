@@ -1,9 +1,9 @@
 import { ScrollView, View } from "react-native"
 import type { EdgeInsets } from "react-native-safe-area-context"
 import { StyleSheet } from "react-native-unistyles"
-import { Button } from "@/components/common/Button"
-import { Text } from "@/components/common/Text"
-import { BrandHero } from "@/components/screens/Auth/BrandHero"
+import { BrandHero } from "@/components/screens/auth/brand-hero"
+import { Button } from "@/components/shared/button"
+import { Text } from "@/components/shared/text"
 import { sizes, spacing } from "@/constants/theme"
 import { WELCOME_COPY } from "@/copies/screens/welcome"
 
@@ -49,14 +49,14 @@ export const WelcomeScreen = ({
           <Button
             label={WELCOME_COPY.createAccount}
             size="lg"
-            fullWidth
+            isFullWidth
             onPress={onCreateAccountPress}
           />
           <Button
             label={WELCOME_COPY.signin}
             variant="outline"
             size="lg"
-            fullWidth
+            isFullWidth
             onPress={onSigninPress}
           />
         </View>

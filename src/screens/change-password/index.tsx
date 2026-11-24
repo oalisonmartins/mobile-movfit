@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native"
-import { Button } from "@/components/common/Button"
-import { ControlledPasswordInput } from "@/components/common/Input"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { Auth } from "@/components/screens/Auth"
+import { Auth } from "@/components/screens/auth"
+import { Button } from "@/components/shared/button"
+import { ControlledPasswordInput } from "@/components/shared/input"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
 import { spacing } from "@/constants/theme"
 import { CHANGE_PASSWORD_COPY } from "@/copies/screens/change-password"
 import type { ChangePasswordState } from "@/hooks/screens/use-change-password"
@@ -19,7 +19,7 @@ export const ChangePasswordScreen = ({
   onForgot,
 }: Props) => (
   <Screen
-    withDock={false}
+    hasDock={false}
     contentStyle={styles.content}
     keyboardShouldPersistTaps="handled"
     header={
@@ -35,16 +35,16 @@ export const ChangePasswordScreen = ({
           <Button
             label={CHANGE_PASSWORD_COPY.save}
             size="lg"
-            loading={isSubmitting}
-            fullWidth
+            isLoading={isSubmitting}
+            isFullWidth
             onPress={onSubmit}
           />
           <Button
             label={CHANGE_PASSWORD_COPY.forgot}
             variant="ghost"
             size="sm"
-            loading={isSendingReset}
-            fullWidth
+            isLoading={isSendingReset}
+            isFullWidth
             onPress={onForgot}
           />
         </View>

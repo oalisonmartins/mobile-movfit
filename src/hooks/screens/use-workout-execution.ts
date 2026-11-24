@@ -144,12 +144,12 @@ const useWorkoutExecution = () => {
     onLeave: () => setIsLeaveOpen(true),
     onFinish: requestFinish,
     finishSheet: {
-      visible: isFinishOpen,
+      isVisible: isFinishOpen,
       onClose: () => setIsFinishOpen(false),
       onConfirm: finish,
     },
     leaveSheet: {
-      visible: isLeaveOpen,
+      isVisible: isLeaveOpen,
       onClose: () => setIsLeaveOpen(false),
       onConfirm: leave,
       onDiscard: discard,

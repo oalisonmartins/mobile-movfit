@@ -1,7 +1,14 @@
 import { SET_TYPES } from "@/enums/workout"
 import type { WorkoutSetType } from "@/types/set-type"
 
-export const hasSystemSetTypes = (workoutSetTypes: WorkoutSetType[]) =>
-  SET_TYPES.every(setType =>
+export const hasSystemSetTypes = (workoutSetTypes: WorkoutSetType[]) => {
+  const hasAllSetTypes = SET_TYPES.every(setType =>
     workoutSetTypes.some(workoutSetType => workoutSetType.key === setType),
   )
+
+  if (hasAllSetTypes) {
+    return true
+  }
+
+  return false
+}

@@ -37,7 +37,7 @@ export const createDayDraftsFromPlan = (
       minutes: String(secondsToMinutes(workoutDay.estimatedDurationInSeconds)),
       exercises: workoutDay.exercises
         .slice()
-        .sort((first, second) => first.order - second.order)
+        .sort((a, b) => a.order - b.order)
         .map(exercise => ({
           key: createLocalId("exercise"),
           id: exercise.id,

@@ -1,6 +1,6 @@
 import { protectedApi } from "@/lib/axios/protected-api"
 import type { WorkoutSetType } from "@/types/set-type"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface WorkoutSetTypesResponse {
   workoutSetTypes: WorkoutSetType[]

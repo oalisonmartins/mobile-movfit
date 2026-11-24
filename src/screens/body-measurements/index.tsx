@@ -3,20 +3,20 @@ import { Ruler } from "lucide-react-native"
 import { type ReactNode, useEffect, useMemo, useState } from "react"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { MeasurementComparison } from "@/components/screens/body-measurement/measurement-comparison"
+import { MeasurementInsight } from "@/components/screens/body-measurement/measurement-insight"
+import { PeriodPills } from "@/components/screens/progress/period-pills"
 import {
   EmptyState,
   ErrorState,
   ScreenSkeleton,
-} from "@/components/common/Feedback"
-import { HistoryHint } from "@/components/common/HistoryHint"
-import { ChipGroup } from "@/components/common/Input"
-import { Screen } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { MeasurementComparison } from "@/components/screens/body-measurement/MeasurementComparison"
-import { MeasurementInsight } from "@/components/screens/body-measurement/MeasurementInsight"
-import { PeriodPills } from "@/components/screens/progress/PeriodPills"
+} from "@/components/shared/feedback"
+import { HistoryHint } from "@/components/shared/history-hint"
+import { ChipGroup } from "@/components/shared/input"
+import { Screen } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { MEASUREMENT_INTERVAL_DAYS } from "@/constants/body-measurement-guide"
-import { CHART_DATE_FORMAT } from "@/constants/dates"
+import { CHART_DATE_FORMAT } from "@/constants/dates/formats"
 import { BODY_MEASUREMENT_SITE_LABELS } from "@/constants/labels"
 import {
   CHART_MIN_RECORDS,
@@ -108,7 +108,7 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
 
   if (latest.isPending || suggested.isPending) {
     return (
-      <Screen withDock contentStyle={styles.content}>
+      <Screen hasDock contentStyle={styles.content}>
         {header}
         <ScreenSkeleton cards={3} />
       </Screen>
@@ -118,10 +118,10 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
   if (latest.isError) {
     return (
       <Screen
-        withDock
+        hasDock
         contentStyle={styles.content}
         onRefresh={refetch}
-        refreshing={latest.isRefetching}
+        isRefreshing={latest.isRefetching}
       >
         {header}
         <ErrorState message={latest.error.message} onRetry={refetch} />
@@ -205,10 +205,10 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
 
   return (
     <Screen
-      withDock
+      hasDock
       contentStyle={styles.content}
       onRefresh={refetch}
-      refreshing={latest.isRefetching || evolution.isRefetching}
+      isRefreshing={latest.isRefetching || evolution.isRefetching}
     >
       {header}
       <View style={[styles.card, { backgroundColor: colors.surface.card }]}>

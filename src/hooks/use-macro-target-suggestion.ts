@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { ApiError } from "@/api/errors"
-import type { SuggestionDetail } from "@/components/screens/macro-target/SuggestionSheet"
+import type { ErrorCode } from "@/constants/api/error-codes"
 import { MACRO_TARGET_SUGGESTION_COPY } from "@/copies/screens/macro-target-suggestion"
 import { useAcceptMacroTargetSuggestion } from "@/hooks/mutations/macro-target/use-accept-macro-target-suggestion"
 import { useRejectMacroTargetSuggestion } from "@/hooks/mutations/macro-target/use-reject-macro-target-suggestion"
@@ -8,10 +8,11 @@ import { useMacroTarget } from "@/hooks/queries/macro-target/use-macro-target"
 import { invalidateTargets } from "@/lib/query/optimistic/macro-target"
 import { toast } from "@/lib/toast"
 import type { MacroTargetSuggestion } from "@/types/macro-target"
+import { SuggestionDetail } from "@/types/macro-target"
 import { formatWeeklyWeightChange } from "@/utils/macro-target/format-weekly-weight-change"
 import { formatNumber } from "@/utils/numbers/format-number"
 
-const UNAVAILABLE_SUGGESTION_CODES = [
+const UNAVAILABLE_SUGGESTION_CODES: readonly ErrorCode[] = [
   "MACRO_TARGET_SUGGESTION_NOT_FOUND",
   "MACRO_TARGET_SUGGESTION_NOT_PENDING",
 ]
@@ -106,7 +107,7 @@ export const useMacroTargetSuggestion = () => {
     hasSuggestion: suggestion !== null,
     open: () => setIsOpen(true),
     sheet: {
-      visible: isOpen && suggestion !== null,
+      isVisible: isOpen && suggestion !== null,
       reason:
         suggestion && suggestion.suggestedCalories > suggestion.currentCalories
           ? MACRO_TARGET_SUGGESTION_COPY.spendingMore

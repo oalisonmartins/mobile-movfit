@@ -1,4 +1,4 @@
-const RANDOM_SEGMENT_LENGTH = 6
+import { RANDOM_SEGMENT_LENGTH } from "@/constants/random-segment-length"
 
 export const createLocalId = (prefix: string) => {
   const randomSegment = Math.random()

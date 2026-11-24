@@ -5,7 +5,12 @@ import { toApiDate } from "./to-api-date"
 export const isWithinNextYears = (apiDate: string, years: number) => {
   const today = nowInTimezone()
 
-  return (
-    apiDate > toApiDate(today) && apiDate <= toApiDate(addYears(today, years))
-  )
+  if (
+    apiDate > toApiDate(today) &&
+    apiDate <= toApiDate(addYears(today, years))
+  ) {
+    return true
+  }
+
+  return false
 }

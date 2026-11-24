@@ -1,12 +1,12 @@
 import { Share2 } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { IconButton } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { WeeklyAreaRow } from "@/components/screens/weekly-summary/WeeklyAreaRow"
-import { WeeklyHeadline } from "@/components/screens/weekly-summary/WeeklyHeadline"
-import { WeekNavigator } from "@/components/screens/weekly-summary/WeekNavigator"
+import { WeekNavigator } from "@/components/screens/weekly-summary/week-navigator"
+import { WeeklyAreaRow } from "@/components/screens/weekly-summary/weekly-area-row"
+import { WeeklyHeadline } from "@/components/screens/weekly-summary/weekly-headline"
+import { IconButton } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
 import type { WeeklySummaryState } from "@/hooks/screens/use-weekly-summary"
@@ -29,7 +29,7 @@ export const WeeklySummaryScreen = ({
 }: Props) => {
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       header={
         <BackHeader

@@ -232,7 +232,7 @@ const usePlanExercise = () => {
         update({ weightIncrement: formatDecimal(value) }),
     },
     setTypeSheet: {
-      visible: editingSetIndex !== null,
+      isVisible: editingSetIndex !== null,
       title: COPY.describeSetTypeTitle(editingLabel),
       description: exercise?.name ?? "",
       selectedId:
@@ -246,7 +246,7 @@ const usePlanExercise = () => {
       onRemoveSet: removeEditingSet,
     },
     removeSheet: {
-      visible: isRemoveOpen,
+      isVisible: isRemoveOpen,
       description: COPY.describeRemoveDescription(exercise?.name ?? ""),
       onClose: () => setIsRemoveOpen(false),
       onConfirm: confirmRemove,

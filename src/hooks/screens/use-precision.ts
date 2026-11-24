@@ -1,6 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useRef, useState } from "react"
-import type { ChoiceSheetOption } from "@/components/screens/precision/ChoiceSheet"
 import {
   CONFIDENCE_LEVEL_LABELS,
   SWEAT_LEVEL_DESCRIPTIONS,
@@ -40,6 +39,7 @@ import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-prefer
 import { useClimateAdjustment } from "@/hooks/use-climate-adjustment"
 import { useStepAdjustment } from "@/hooks/use-step-adjustment"
 import { toast } from "@/lib/toast"
+import { ChoiceSheetOption } from "@/types/precision"
 import type { PrecisionProfileInput } from "@/types/profile"
 import { formatCalendarDay } from "@/utils/dates/format-calendar-day"
 import { isWithinNextYears } from "@/utils/dates/is-within-next-years"
@@ -406,7 +406,7 @@ const usePrecision = () => {
       onPress: () => router.push("/profile/health"),
     },
     choiceSheet: {
-      visible: editingField !== null && isChoiceField(editingField),
+      isVisible: editingField !== null && isChoiceField(editingField),
       title: PRECISION_COPY.fields[choiceField].label,
       description: PRECISION_COPY.fields[choiceField].sheetDescription,
       options: choice.options,
@@ -416,7 +416,7 @@ const usePrecision = () => {
       onClose: close,
     },
     valueSheet: {
-      visible: editingField !== null && !isChoiceField(editingField),
+      isVisible: editingField !== null && !isChoiceField(editingField),
       title: valueCopy.label,
       description: valueCopy.sheetDescription,
       inputLabel: valueCopy.inputLabel,

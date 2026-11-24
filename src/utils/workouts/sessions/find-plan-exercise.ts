@@ -7,16 +7,18 @@ export const findPlanExercise = (
   sessionExercise: Pick<WorkoutSessionExercise, "workoutExerciseId" | "name">,
 ) => {
   const exercises = workoutDays.flatMap(workoutDay => workoutDay.exercises)
+  const exerciseById = exercises.find(
+    exercise => exercise.id === sessionExercise.workoutExerciseId,
+  )
 
-  return (
-    exercises.find(
-      exercise => exercise.id === sessionExercise.workoutExerciseId,
-    ) ??
-    exercises.find(exercise =>
-      matchesSessionExercise(sessionExercise, {
-        workoutExerciseId: exercise.id,
-        name: exercise.name,
-      }),
-    )
+  if (exerciseById) {
+    return exerciseById
+  }
+
+  return exercises.find(exercise =>
+    matchesSessionExercise(sessionExercise, {
+      workoutExerciseId: exercise.id,
+      name: exercise.name,
+    }),
   )
 }

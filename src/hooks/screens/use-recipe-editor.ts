@@ -1,6 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useRef, useState } from "react"
-import type { FoodSelection } from "@/components/common/FoodSheet"
 import { IS_IMAGE_UPLOAD_ENABLED } from "@/constants/features"
 import { RECIPE_CATEGORIES } from "@/constants/recipe-categories"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
@@ -12,6 +11,7 @@ import { useCoverImagePicker } from "@/hooks/use-cover-image-picker"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { toast } from "@/lib/toast"
 import { recipeDraftSchema } from "@/schemas/recipe"
+import { FoodSelection } from "@/types/food-selection"
 import type { RecipeDraft, RecipeIngredientDraft } from "@/types/recipe-draft"
 import { scaleMacros } from "@/utils/foods/scale-macros"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -263,13 +263,13 @@ const useRecipeEditor = (mode: Mode) => {
       coverImagePicker.isUploading,
     onSubmit: submit,
     foodSheet: {
-      visible: isFoodSheetOpen,
+      isVisible: isFoodSheetOpen,
       onClose: () => setIsFoodSheetOpen(false),
       confirmLabel: RECIPE_EDITOR_COPY.addToRecipe,
       onConfirm: addIngredient,
     },
     discardSheet: {
-      visible: isDiscardOpen,
+      isVisible: isDiscardOpen,
       onClose: () => setIsDiscardOpen(false),
       onConfirm: () => {
         setIsDiscardOpen(false)

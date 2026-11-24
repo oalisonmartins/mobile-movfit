@@ -68,3 +68,9 @@ export interface UpdateMacroTargetSettingsInput {
   allowsEvolutionSuggestions?: boolean
   usesTrainingDayTargets?: boolean
 }
+
+export type SuggestionDetail = {
+  key: string
+  label: string
+  value: string
+}

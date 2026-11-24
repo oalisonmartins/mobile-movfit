@@ -5,10 +5,10 @@ import type {
   UseFormSetFocus,
 } from "react-hook-form"
 import { StyleSheet } from "react-native"
-import { Button } from "@/components/common/Button"
-import { Text } from "@/components/common/Text"
-import { Auth } from "@/components/screens/Auth"
-import { CredentialErrorBanner } from "@/components/screens/Auth/CredentialErrorBanner"
+import { Auth } from "@/components/screens/auth"
+import { CredentialErrorBanner } from "@/components/screens/auth/credential-error-banner"
+import { Button } from "@/components/shared/button"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { SIGNIN_COPY } from "@/copies/screens/signin"
 import type { SocialSignInState } from "@/hooks/use-social-sign-in"
@@ -62,8 +62,8 @@ export const SigninScreen = ({
         <Button
           label={SIGNIN_COPY.submit}
           size="lg"
-          fullWidth
-          loading={isSubmitting}
+          isFullWidth
+          isLoading={isSubmitting}
           onPress={handleSubmit(onSubmit)}
         />
 

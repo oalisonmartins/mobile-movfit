@@ -4,13 +4,15 @@ import { router, useLocalSearchParams } from "expo-router"
 import { useRef, useState } from "react"
 import { Linking, Platform } from "react-native"
 import { ApiError } from "@/api/errors"
+import type { ErrorCode } from "@/constants/api/error-codes"
 import { BARCODE_SCANNER_COPY } from "@/copies/screens/barcode-scanner"
 import { fetchFoodByBarcode } from "@/hooks/queries/food/fetch-food-by-barcode"
 import { useLoggingMeal } from "@/hooks/use-logging-meal"
 import { useProductSheet } from "@/hooks/use-product-sheet"
 import { toast } from "@/lib/toast"
 
-const FOOD_NOT_FOUND_BY_BARCODE_ERROR_CODE = "FOOD_NOT_FOUND_BY_BARCODE"
+const FOOD_NOT_FOUND_BY_BARCODE_ERROR_CODE =
+  "FOOD_NOT_FOUND_BY_BARCODE" satisfies ErrorCode
 const BARCODE_PATTERN = /^\d{8,14}$/
 const SCANNED_BARCODE_TYPES = ["ean13", "ean8", "upc_a", "upc_e"] as const
 
@@ -199,7 +201,7 @@ const useBarcodeScanner = () => {
       onSearchByName: searchByName,
     },
     manualCodeSheet: {
-      visible: isManualOpen,
+      isVisible: isManualOpen,
       value: manualCode,
       error: manualError,
       onChangeText: (value: string) => {

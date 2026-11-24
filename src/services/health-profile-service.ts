@@ -1,16 +1,17 @@
 import { ApiError } from "@/api/errors"
+import type { ErrorCode } from "@/constants/api/error-codes"
 import { protectedApi } from "@/lib/axios/protected-api"
 import type {
   HealthProfile,
   UpsertHealthProfileInput,
 } from "@/types/health-profile"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface HealthProfileResponse {
   healthProfile: HealthProfile
 }
 
-const HEALTH_PROFILE_NOT_FOUND = "HEALTH_PROFILE_NOT_FOUND"
+const HEALTH_PROFILE_NOT_FOUND = "HEALTH_PROFILE_NOT_FOUND" satisfies ErrorCode
 
 export const healthProfileService = {
   getMine: async () => {

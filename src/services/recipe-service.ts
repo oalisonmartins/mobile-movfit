@@ -1,7 +1,7 @@
 import type { UnitSystem } from "@/enums/profile"
 import { protectedApi } from "@/lib/axios/protected-api"
 import type { Recipe, RecipeInput, RecipesResult } from "@/types/recipe"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface RecipeResponse {
   unitSystem: UnitSystem

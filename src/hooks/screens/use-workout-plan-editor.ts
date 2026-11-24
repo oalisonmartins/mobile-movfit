@@ -1,7 +1,7 @@
 import { secondsToMinutes } from "date-fns"
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useState } from "react"
-import { getWeekDayLetters } from "@/components/common/WeekDayPicker"
+import { getWeekDayLetters } from "@/components/shared/week-day-picker"
 import { WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
 import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
@@ -307,11 +307,11 @@ const useWorkoutPlanEditor = () => {
     isSubmitting: createPlan.isPending || updatePlan.isPending,
     onSubmit: submit,
     guideSheet: {
-      visible: guide.isGuideOpen,
+      isVisible: guide.isGuideOpen,
       onClose: guide.closeGuide,
     },
     discardSheet: {
-      visible: isDiscardOpen,
+      isVisible: isDiscardOpen,
       onClose: () => setIsDiscardOpen(false),
       onConfirm: () => {
         setIsDiscardOpen(false)

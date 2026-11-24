@@ -1,13 +1,13 @@
 import { BookOpen, SearchX } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
+import { RecipeCategoryFilter } from "@/components/screens/recipes/recipe-category-filter"
+import { RecipeCoverGrid } from "@/components/screens/recipes/recipe-cover-grid"
 import {
   EmptyState,
   ErrorState,
   ScreenSkeleton,
-} from "@/components/common/Feedback"
-import { SearchField } from "@/components/common/SearchField"
-import { RecipeCategoryFilter } from "@/components/screens/recipes/RecipeCategoryFilter"
-import { RecipeCoverGrid } from "@/components/screens/recipes/RecipeCoverGrid"
+} from "@/components/shared/feedback"
+import { SearchField } from "@/components/shared/search-field"
 import { spacing } from "@/constants/theme"
 import { RECIPES_COPY } from "@/copies/screens/recipes"
 import type { RecipesState } from "@/hooks/screens/use-recipes"

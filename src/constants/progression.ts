@@ -18,3 +18,5 @@ export const BODYWEIGHT_EXTRA_LOAD_STEP: Record<UnitSystem, number> = {
 }
 
 export const RECENT_PERFORMANCES_LIMIT = 3
+
+export const EXCLUDED_SET_TYPE_IDS = ["DROP_SET"]

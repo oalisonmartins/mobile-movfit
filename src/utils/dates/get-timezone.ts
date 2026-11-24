@@ -4,7 +4,11 @@ import { User } from "@/types/user"
 import { getDeviceTimezone } from "./get-device-timezone"
 
 export const getTimezone = () => {
-  const me = queryClient.getQueryData<User>(keys.users.me())
+  const user = queryClient.getQueryData<User>(keys.users.me())
 
-  return me?.profile?.timezone ?? getDeviceTimezone()
+  if (user?.profile) {
+    return user.profile.timezone
+  }
+
+  return getDeviceTimezone()
 }

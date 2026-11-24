@@ -1,7 +1,7 @@
 import { subDays } from "date-fns"
 import { router } from "expo-router"
 import { useState } from "react"
-import { CHART_DATE_FORMAT } from "@/constants/dates"
+import { CHART_DATE_FORMAT } from "@/constants/dates/formats"
 import { UNIT_LABELS } from "@/constants/units"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
 import { useRegisterWeight } from "@/hooks/mutations/weight/use-register-weight"
@@ -14,11 +14,11 @@ import { weightText } from "@/schemas/profile"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { getInitials } from "@/utils/get-initials"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 import { getWeightChange } from "@/utils/progress/get-weight-change"
 import { formatWeight } from "@/utils/units/format-weight"
+import { getInitials } from "@/utils/user/get-initials"
 
 const { weight: COPY } = PROGRESS_COPY
 

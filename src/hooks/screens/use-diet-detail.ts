@@ -162,7 +162,7 @@ const useDietDetail = () => {
     isActivating: activateDiet.isPending,
     onEdit: () => router.navigate("/diet/edit"),
     confirmSheet: {
-      visible: isConfirmOpen,
+      isVisible: isConfirmOpen,
       title: DIET_DETAIL_COPY.confirm.describeTitle(gap.direction === "below"),
       description: profile.data
         ? DIET_DETAIL_COPY.confirm.describeDescriptionWithGoal(

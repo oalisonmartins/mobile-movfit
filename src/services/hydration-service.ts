@@ -2,7 +2,7 @@ import { protectedApi } from "@/lib/axios/protected-api"
 import type { HydrationEntry } from "@/types/hydration-entry"
 import type { HydrationLogWithEntries } from "@/types/hydration-log"
 import type { HydrationProgress } from "@/types/hydration-progress"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface HydrationLogsResponse {
   hydrationLogs: HydrationLogWithEntries[]

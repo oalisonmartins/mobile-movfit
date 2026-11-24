@@ -18,7 +18,7 @@ import { toast } from "@/lib/toast"
 import { useTheme } from "@/stores/theme"
 import { ThemeMode } from "@/stores/theme/types"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
-import { languageFromLocale } from "@/utils/language-from-locale"
+import { languageFromLocale } from "@/utils/user/language-from-locale"
 
 const TIMEZONES = getTimezoneOptions()
 
@@ -118,7 +118,7 @@ const useSettings = () => {
     reminders: NOTIFICATION_OPTIONS.map(option => ({
       id: option.id,
       label: SETTINGS_COPY.reminderLabels[option.id],
-      value: notifications[option.id],
+      isEnabled: notifications[option.id],
       onValueChange: (isEnabled: boolean) =>
         toggleReminder(option.id, isEnabled),
     })),

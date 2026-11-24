@@ -1,10 +1,10 @@
 import { WorkoutSession } from "@/types/workout-session"
 
 export const sortWorkoutSessionsByMostRecent = (
-  first: WorkoutSession,
-  second: WorkoutSession,
+  a: WorkoutSession,
+  b: WorkoutSession,
 ) => {
-  return (second.completedAt ?? second.startedAt).localeCompare(
-    first.completedAt ?? first.startedAt,
+  return (b.completedAt ?? b.startedAt).localeCompare(
+    a.completedAt ?? a.startedAt,
   )
 }

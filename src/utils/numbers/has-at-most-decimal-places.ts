@@ -1,4 +1,4 @@
-const FLOATING_POINT_TOLERANCE = 1e-6
+import { FLOATING_POINT_TOLERANCE } from "@/constants/numbers/floating-point-tolerance"
 
 export const hasAtMostDecimalPlaces = (
   value: number,
@@ -6,8 +6,12 @@ export const hasAtMostDecimalPlaces = (
 ) => {
   const factor = 10 ** decimalPlaces
 
-  return (
+  if (
     Math.abs(value * factor - Math.round(value * factor)) <
     FLOATING_POINT_TOLERANCE
-  )
+  ) {
+    return true
+  }
+
+  return false
 }

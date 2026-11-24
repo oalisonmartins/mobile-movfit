@@ -1,0 +1,79 @@
+import { CircleCheck } from "lucide-react-native"
+import { View } from "react-native"
+import { useUnistyles } from "react-native-unistyles"
+import { Panel } from "@/components/shared/panel"
+import { Text } from "@/components/shared/text"
+import { useUnitSystem } from "@/hooks/use-unit-system"
+import { formatAsFullDate } from "@/utils/dates/format-as-full-date"
+import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
+import { formatTime } from "@/utils/dates/format-time"
+import { formatNumber } from "@/utils/numbers/format-number"
+import { fromKilograms } from "@/utils/units/from-kilograms"
+import { summarizeSession } from "@/utils/workouts/sessions/summarize-session"
+import { useSessionReport } from "./context"
+import { Stat } from "./stat"
+import { styles } from "./styles"
+
+interface SummaryProps {
+  isNew?: boolean
+}
+
+export const Summary = ({ isNew = false }: SummaryProps) => {
+  const {
+    theme: { colors, sizes, spacing },
+  } = useUnistyles()
+  const { session, setTypeOptions } = useSessionReport()
+  const { unitSystem, units } = useUnitSystem()
+
+  const summary = summarizeSession(session, setTypeOptions)
+  const finishedAt = new Date(session.completedAt ?? session.startedAt)
+
+  return (
+    <Panel.Root>
+      <View style={{ gap: spacing[1] }}>
+        {isNew && (
+          <View style={[styles.row, { gap: spacing[1.5] }]}>
+            <CircleCheck
+              size={sizes.icon.sm}
+              color={colors.tones.success.ink}
+            />
+
+            <Text variant="captionStrong" color={colors.tones.success.ink}>
+              Treino concluído
+            </Text>
+          </View>
+        )}
+
+        <Text variant="sectionTitle" accessibilityRole="header">
+          {session.name}
+        </Text>
+
+        <Text variant="sm" tone="muted">
+          {formatAsFullDate(finishedAt)} · {formatTime(finishedAt)}
+        </Text>
+      </View>
+
+      <View style={[styles.grid, { rowGap: spacing[3] }]}>
+        <Stat
+          label="Duração"
+          value={formatDurationFromSeconds(summary.durationInSeconds)}
+        />
+
+        <Stat
+          label="Volume"
+          value={`${formatNumber(fromKilograms(summary.volumeInKg, unitSystem))} ${units.weight}`}
+        />
+
+        <Stat
+          label="Séries válidas"
+          value={`${summary.workingSetsCount} de ${summary.setsCount}`}
+        />
+
+        <Stat
+          label="Descanso"
+          value={formatDurationFromSeconds(session.totalRestedTimeInSeconds)}
+        />
+      </View>
+    </Panel.Root>
+  )
+}

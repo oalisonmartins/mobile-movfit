@@ -1,11 +1,11 @@
 import { Dumbbell, Gauge, TrendingUp } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Settings } from "@/components/common/Settings"
-import { SuggestionRow } from "@/components/screens/macro-target/SuggestionRow"
-import { SuggestionSheet } from "@/components/screens/macro-target/SuggestionSheet"
-import { GoalsSummary } from "@/components/screens/preferences/GoalsSummary"
+import { SuggestionRow } from "@/components/screens/macro-target/suggestion-row"
+import { SuggestionSheet } from "@/components/screens/macro-target/suggestion-sheet"
+import { GoalsSummary } from "@/components/screens/preferences/goals-summary"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Settings } from "@/components/shared/settings"
 import { CONFIDENCE_LEVEL_TONES } from "@/constants/precision"
 import { spacing } from "@/constants/theme"
 import { MACRO_TARGET_COPY } from "@/copies/screens/macro-target"
@@ -50,7 +50,7 @@ export const TargetOverviewScreen = ({
             tone="brand"
             label={MACRO_TARGET_COPY.settings.workoutDay}
             description={MACRO_TARGET_COPY.settings.workoutDayDescription}
-            value={settings.usesTrainingDayTargets}
+            isEnabled={settings.usesTrainingDayTargets}
             onValueChange={settings.onChangeWorkoutDayTargets}
           />
           {dayTargets.map(item => (
@@ -82,7 +82,7 @@ export const TargetOverviewScreen = ({
             tone="brand"
             label={MACRO_TARGET_COPY.settings.suggestions}
             description={MACRO_TARGET_COPY.settings.suggestionsDescription}
-            value={settings.allowsEvolutionSuggestions}
+            isEnabled={settings.allowsEvolutionSuggestions}
             onValueChange={settings.onChangeEvolutionSuggestions}
           />
         </Settings.Section>
@@ -104,7 +104,7 @@ export const TargetOverviewScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         onRefresh={onRetry}
         header={

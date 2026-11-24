@@ -19,7 +19,7 @@ import { useWorkoutSession } from "@/stores/workout-session"
 import type { WorkoutSession } from "@/types/workout-session"
 import type { WeekSplitDay, WeekTrailStatus } from "@/types/workout-volume"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
-import { getInitials } from "@/utils/get-initials"
+import { getInitials } from "@/utils/user/get-initials"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
 import { describeMuscles } from "@/utils/workouts/describe-muscles"
 import { describeRelativeWeekDay } from "@/utils/workouts/describe-relative-week-day"
@@ -355,7 +355,7 @@ const useWorkout = () => {
           : undefined,
     },
     menuSheet: {
-      visible: isMenuOpen,
+      isVisible: isMenuOpen,
       title: planName,
       description: activePlan
         ? WORKOUT_COPY.menu.describeDescription(

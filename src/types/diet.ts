@@ -98,3 +98,5 @@ export interface CreateDietPreferenceInput {
 
 export interface UpdateDietPreferenceInput
   extends Partial<CreateDietPreferenceInput> {}
+
+export type DietTab = "today" | "recipes"

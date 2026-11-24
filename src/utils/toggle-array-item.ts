@@ -1,4 +1,6 @@
-export const toggleArrayItem = <Item>(items: Item[], item: Item) =>
-  items.includes(item)
-    ? items.filter(current => current !== item)
-    : [...items, item]
+export const toggleArrayItem = <T>(items: T[], item: T) => {
+  if (items.includes(item)) {
+    return items.filter(current => current !== item)
+  }
+  return [...items, item]
+}

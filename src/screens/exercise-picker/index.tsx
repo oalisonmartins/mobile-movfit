@@ -1,11 +1,11 @@
 import { SearchX, X } from "lucide-react-native"
 import { ScrollView, StyleSheet } from "react-native"
-import { Button } from "@/components/common/Button"
-import { ChoiceChip } from "@/components/common/ChoiceChip"
-import { EmptyState } from "@/components/common/Feedback"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { SearchField } from "@/components/common/SearchField"
-import { PickerList } from "@/components/screens/exercise-picker/PickerList"
+import { PickerList } from "@/components/screens/exercise-picker/picker-list"
+import { Button } from "@/components/shared/button"
+import { ChoiceChip } from "@/components/shared/choice-chip"
+import { EmptyState } from "@/components/shared/feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { SearchField } from "@/components/shared/search-field"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { ExercisePickerState } from "@/hooks/screens/use-exercise-picker"
@@ -26,7 +26,7 @@ export const ExercisePickerScreen = ({
   submit,
 }: Props) => (
   <Screen
-    withDock={false}
+    hasDock={false}
     contentStyle={styles.content}
     header={
       <BackHeader
@@ -41,7 +41,7 @@ export const ExercisePickerScreen = ({
         <Button
           label={submit.label}
           size="lg"
-          disabled={submit.isDisabled}
+          isDisabled={submit.isDisabled}
           style={styles.submit}
           onPress={submit.onPress}
         />

@@ -1,8 +1,8 @@
 import { Dispatch, SetStateAction } from "react"
 import { Control, UseFormHandleSubmit } from "react-hook-form"
-import { Button } from "@/components/common/Button"
-import { ControlledPasswordInput } from "@/components/common/Input"
-import { Auth } from "@/components/screens/Auth"
+import { Auth } from "@/components/screens/auth"
+import { Button } from "@/components/shared/button"
+import { ControlledPasswordInput } from "@/components/shared/input"
 import { sizes, spacing } from "@/constants/theme"
 import { RESET_PASSWORD_COPY } from "@/copies/screens/reset-password"
 import { ResetPasswordSchema } from "@/schemas/auth"
@@ -49,7 +49,7 @@ export const ResetPasswordScreen = ({
           <Button
             label={RESET_PASSWORD_COPY.requestNewLink}
             size="lg"
-            fullWidth
+            isFullWidth
             onPress={requestNewLink}
           />
 
@@ -57,7 +57,7 @@ export const ResetPasswordScreen = ({
             label={RESET_PASSWORD_COPY.backToSignin}
             variant="quiet"
             size="lg"
-            fullWidth
+            isFullWidth
             onPress={backToSignin}
           />
         </Auth.Footer>
@@ -102,8 +102,8 @@ export const ResetPasswordScreen = ({
         <Button
           label={RESET_PASSWORD_COPY.submit}
           size="lg"
-          fullWidth
-          loading={isSubmitting}
+          isFullWidth
+          isLoading={isSubmitting}
           onPress={handleSubmit(onSubmit)}
         />
       </Auth.Panel>

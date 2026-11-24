@@ -3,7 +3,7 @@ import type { UpdateDietPreferenceInput } from "@/types/diet"
 import type { ApproximateLocation } from "@/types/location"
 import type { Profile, UpdateProfileInput } from "@/types/profile"
 import type { User } from "@/types/user"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface UserResponse {
   user: User

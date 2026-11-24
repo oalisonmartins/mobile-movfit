@@ -7,7 +7,7 @@ import { CreateDietPreferenceInput } from "@/types/diet"
 import { CreateProfileInput } from "@/types/profile"
 import { User } from "@/types/user"
 import { CreateWorkoutPreferenceInput } from "@/types/workout"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 export interface CompleteOnboardingInput {
   profile: CreateProfileInput

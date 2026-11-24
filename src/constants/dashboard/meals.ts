@@ -1,0 +1,2 @@
+export const LATE_MEAL_TOLERANCE_IN_SECONDS = 90 * 60
+export const SOON_MEAL_WINDOW_IN_SECONDS = 2 * 60 * 60

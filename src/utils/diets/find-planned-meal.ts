@@ -1,10 +1,10 @@
-import type { MealDraft } from "@/types/diet-draft"
 import type { DietPortionPlan } from "@/types/diet-portion-plan"
+import type { DraftMeal } from "@/types/draft-diet"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 
 export const findPlannedMeal = (
   plan: DietPortionPlan | undefined,
-  meal: MealDraft,
+  meal: DraftMeal,
 ) => {
   const scheduledTimeInSeconds = parseClockToSeconds(meal.time)
 

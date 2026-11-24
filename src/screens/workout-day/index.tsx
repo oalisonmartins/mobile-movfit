@@ -1,13 +1,13 @@
 import { Pencil, Play, RotateCcw, Trophy } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Button, IconButton } from "@/components/common/Button"
-import { MuscleRadar } from "@/components/common/Charts"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { GoalNotice } from "@/components/screens/workout/GoalNotice"
-import { DayTitle } from "@/components/screens/workout-day/DayTitle"
-import { ExerciseList } from "@/components/screens/workout-day/ExerciseList"
+import { GoalNotice } from "@/components/screens/workout/goal-notice"
+import { DayTitle } from "@/components/screens/workout-day/day-title"
+import { ExerciseList } from "@/components/screens/workout-day/exercise-list"
+import { Button, IconButton } from "@/components/shared/button"
+import { MuscleRadar } from "@/components/shared/charts"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_DAY_COPY } from "@/copies/screens/workout-day"
 import type { WorkoutDayState } from "@/hooks/screens/use-workout-day"
@@ -70,7 +70,7 @@ export const WorkoutDayScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader

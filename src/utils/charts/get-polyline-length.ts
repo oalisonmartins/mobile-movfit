@@ -1,4 +1,4 @@
-import { PlotPoint } from "./to-plot-points"
+import { PlotPoint } from "./to-plot-points/types"
 
 export const getPolylineLength = (points: PlotPoint[]) => {
   return points.slice(1).reduce((length, [x, y], index) => {

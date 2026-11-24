@@ -1,13 +1,13 @@
 import { Flag, X } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { WorkoutSession } from "@/components/screens/workout/session"
 import {
   EmptyState,
   ErrorState,
   ScreenSkeleton,
-} from "@/components/common/Feedback"
-import { BackHeader } from "@/components/common/Layout"
-import { WorkoutSession } from "@/components/screens/workout/Session"
+} from "@/components/shared/feedback"
+import { BackHeader } from "@/components/shared/layout"
 import { sizes } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import type { WorkoutExecutionState } from "@/hooks/screens/use-workout-execution"

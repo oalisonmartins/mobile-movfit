@@ -1,21 +1,21 @@
 import { Pencil, Plus, X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { FoodSheet } from "@/components/common/FoodSheet"
-import { Input } from "@/components/common/Input"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { SortableList } from "@/components/common/SortableList"
-import { Text } from "@/components/common/Text"
-import { DietBuilder } from "@/components/screens/diet/DietBuilder"
-import { MealTypePicker } from "@/components/screens/diet/MealTypePicker"
-import { AddMealSheet } from "@/components/screens/diet-editor/AddMealSheet"
-import { MealBlock } from "@/components/screens/diet-editor/MealBlock"
-import { MealSettingsSheet } from "@/components/screens/diet-editor/MealSettingsSheet"
-import { PlannedVersusGoal } from "@/components/screens/diet-editor/PlannedVersusGoal"
-import { RenameSheet } from "@/components/screens/diet-editor/RenameSheet"
+import { DietBuilder } from "@/components/screens/diet/diet-builder"
+import { MealTypePicker } from "@/components/screens/diet/meal-type-picker"
+import { AddMealSheet } from "@/components/screens/diet-editor/add-meal-sheet"
+import { MealBlock } from "@/components/screens/diet-editor/meal-block"
+import { MealSettingsSheet } from "@/components/screens/diet-editor/meal-settings-sheet"
+import { PlannedVersusGoal } from "@/components/screens/diet-editor/planned-versus-goal"
+import { RenameSheet } from "@/components/screens/diet-editor/rename-sheet"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { Button } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { FoodSheet } from "@/components/shared/food-sheet"
+import { Input } from "@/components/shared/input"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { SortableList } from "@/components/shared/sortable-list"
+import { Text } from "@/components/shared/text"
 import { motion, sizes, spacing } from "@/constants/theme"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
 import type { DietEditorState } from "@/hooks/screens/use-diet-editor"
@@ -131,7 +131,7 @@ export const DietEditorScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <View>
@@ -173,7 +173,7 @@ export const DietEditorScreen = ({
               <Button
                 label={submitLabel}
                 size="lg"
-                loading={isSubmitting}
+                isLoading={isSubmitting}
                 onPress={onSubmit}
                 style={styles.submit}
               />
@@ -193,7 +193,7 @@ export const DietEditorScreen = ({
         title={DIET_EDITOR_COPY.discard.title}
         description={DIET_EDITOR_COPY.discard.description}
         confirmLabel={DIET_EDITOR_COPY.discard.confirm}
-        destructive
+        isDestructive
       />
     </View>
   )

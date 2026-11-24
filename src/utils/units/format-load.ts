@@ -5,7 +5,11 @@ import { fromKilograms } from "./from-kilograms"
 
 export const formatLoad = (weightInKg: number, unitSystem: UnitSystem) => {
   const weight = fromKilograms(weightInKg, unitSystem)
-  const fractionDigits = Number.isInteger(weight) ? 0 : 1
+
+  // biome-ignore format: ternário legível
+  const fractionDigits = Number.isInteger(weight)
+    ? 0
+    : 1
 
   return `${formatDecimal(weight, fractionDigits)} ${UNIT_LABELS[unitSystem].weight}`
 }

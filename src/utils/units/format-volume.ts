@@ -3,7 +3,10 @@ import type { UnitSystem } from "@/enums/profile"
 import { formatNumber } from "../numbers/format-number"
 
 export const formatVolume = (value: number, unitSystem: UnitSystem) => {
-  const fractionDigits = unitSystem === "IMPERIAL" ? 1 : 0
+  // biome-ignore format: ternário legível
+  const fractionDigits = unitSystem === "IMPERIAL"
+    ? 1
+    : 0
 
   return `${formatNumber(value, fractionDigits)} ${UNIT_LABELS[unitSystem].volume}`
 }

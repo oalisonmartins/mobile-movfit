@@ -11,8 +11,9 @@ import type {
   DietPortionPlan,
   DietPortionsInput,
 } from "@/types/diet-portion-plan"
-import { parseDiet, parseDietSummary } from "@/utils/diets/parse-diet"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
+import { parseDiet } from "@/utils/diets/parse-diet"
+import { parseDietSummary } from "@/utils/diets/parse-diet-summary"
 
 interface DietResponse {
   diet: SerializedDiet

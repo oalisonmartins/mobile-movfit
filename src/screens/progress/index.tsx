@@ -1,13 +1,13 @@
 import { StyleSheet, View } from "react-native"
-import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState } from "@/components/common/Feedback"
-import { Screen } from "@/components/common/Layout"
-import { OfflineBanner } from "@/components/common/OfflineBanner"
-import { PageSkeleton } from "@/components/common/PageSkeleton"
-import { ProgressHeader } from "@/components/screens/progress/ProgressHeader"
-import { ProgressTabs } from "@/components/screens/progress/ProgressTabs"
-import { WeightReminderSheet } from "@/components/screens/weight/ReminderSheet"
-import { WeightPanel } from "@/components/screens/weight/WeightPanel"
+import { ProgressHeader } from "@/components/screens/progress/progress-header"
+import { ProgressTabs } from "@/components/screens/progress/progress-tabs"
+import { WeightReminderSheet } from "@/components/screens/weight/reminder-sheet"
+import { WeightPanel } from "@/components/screens/weight/weight-panel"
+import { AreaGlow } from "@/components/shared/area-glow"
+import { ErrorState } from "@/components/shared/feedback"
+import { Screen } from "@/components/shared/layout"
+import { OfflineBanner } from "@/components/shared/offline-banner"
+import { PageSkeleton } from "@/components/shared/page-skeleton"
 import { spacing } from "@/constants/theme"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
 import type { ProgressState } from "@/hooks/screens/use-progress"
@@ -66,9 +66,9 @@ export const ProgressScreen = ({
         <BodyMeasurementScreen header={top} />
       ) : (
         <Screen
-          withDock
+          hasDock
           onRefresh={onRetry}
-          refreshing={isRefreshing}
+          isRefreshing={isRefreshing}
           contentStyle={styles.content}
         >
           {top}

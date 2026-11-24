@@ -1,15 +1,15 @@
 import { ScrollView, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { StickyFooter } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { IngredientList } from "@/components/screens/recipe-detail/IngredientList"
-import { PortionSelector } from "@/components/screens/recipe-detail/PortionSelector"
-import { RecipeFacts } from "@/components/screens/recipe-detail/RecipeFacts"
-import { RecipeHero } from "@/components/screens/recipe-detail/RecipeHero"
-import { RecipeMenuSheet } from "@/components/screens/recipe-detail/RecipeMenuSheet"
+import { IngredientList } from "@/components/screens/recipe-detail/ingredient-list"
+import { PortionSelector } from "@/components/screens/recipe-detail/portion-selector"
+import { RecipeFacts } from "@/components/screens/recipe-detail/recipe-facts"
+import { RecipeHero } from "@/components/screens/recipe-detail/recipe-hero"
+import { RecipeMenuSheet } from "@/components/screens/recipe-detail/recipe-menu-sheet"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { Button } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { StickyFooter } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { sizes, spacing } from "@/constants/theme"
 import { RECIPE_DETAIL_COPY } from "@/copies/screens/recipe-detail"
 import type { RecipeDetailState } from "@/hooks/screens/use-recipe-detail"
@@ -86,8 +86,8 @@ export const RecipeDetailScreen = ({
             <Button
               label={logLabel}
               size="lg"
-              fullWidth
-              loading={isLogging}
+              isFullWidth
+              isLoading={isLogging}
               onPress={onLog}
             />
           </View>
@@ -99,7 +99,7 @@ export const RecipeDetailScreen = ({
         title={RECIPE_DETAIL_COPY.removeConfirm.title}
         description={RECIPE_DETAIL_COPY.removeConfirm.description}
         confirmLabel={RECIPE_DETAIL_COPY.removeConfirm.confirm}
-        destructive
+        isDestructive
       />
     </View>
   )

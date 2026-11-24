@@ -1,15 +1,15 @@
 import { StyleSheet, View } from "react-native"
-import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState } from "@/components/common/Feedback"
-import { Screen } from "@/components/common/Layout"
-import { OfflineBanner } from "@/components/common/OfflineBanner"
-import { PageSkeleton } from "@/components/common/PageSkeleton"
-import { DailyGoals } from "@/components/screens/dashboard/DailyGoals"
-import { FirstDayChecklist } from "@/components/screens/dashboard/FirstDayChecklist"
-import { NextActionCard } from "@/components/screens/dashboard/NextActionCard"
-import { TodayAgenda } from "@/components/screens/dashboard/TodayAgenda"
-import { TodayHeader } from "@/components/screens/dashboard/TodayHeader"
-import { WeekSummaryLink } from "@/components/screens/dashboard/WeekSummaryLink"
+import { DailyGoals } from "@/components/screens/dashboard/daily-goals"
+import { FirstDayChecklist } from "@/components/screens/dashboard/first-day-checklist"
+import { NextActionCard } from "@/components/screens/dashboard/next-action-card"
+import { TodayAgenda } from "@/components/screens/dashboard/today-agenda"
+import { TodayHeader } from "@/components/screens/dashboard/today-header"
+import { WeekSummaryLink } from "@/components/screens/dashboard/week-summary-link"
+import { AreaGlow } from "@/components/shared/area-glow"
+import { ErrorState } from "@/components/shared/feedback"
+import { Screen } from "@/components/shared/layout"
+import { OfflineBanner } from "@/components/shared/offline-banner"
+import { PageSkeleton } from "@/components/shared/page-skeleton"
 import { spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/copies/screens/today"
 import useToday from "@/hooks/screens/use-today"
@@ -34,9 +34,9 @@ export const TodayScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock
+        hasDock
         onRefresh={refresh}
-        refreshing={isRefreshing}
+        isRefreshing={isRefreshing}
         contentStyle={styles.content}
       >
         <TodayHeader

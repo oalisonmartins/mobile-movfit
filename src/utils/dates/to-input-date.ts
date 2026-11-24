@@ -1,7 +1,7 @@
-import { INPUT_DATE_FORMAT } from "@/constants/dates"
+import { CALENDAR_DAY_LENGTH } from "@/constants/dates/calendar"
+import { INPUT_DATE_FORMAT } from "@/constants/dates/formats"
 import { formatApiDate } from "./format-api-date"
 
-const CALENDAR_DAY_LENGTH = 10
-
-export const toInputDate = (date: string) =>
-  formatApiDate(date.slice(0, CALENDAR_DAY_LENGTH), INPUT_DATE_FORMAT)
+export const toInputDate = (date: string) => {
+  return formatApiDate(date.slice(0, CALENDAR_DAY_LENGTH), INPUT_DATE_FORMAT)
+}

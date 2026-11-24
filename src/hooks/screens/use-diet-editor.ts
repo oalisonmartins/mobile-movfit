@@ -1,7 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useRef, useState } from "react"
-import type { FoodSelection } from "@/components/common/FoodSheet"
-import type { PlannedStatus } from "@/components/screens/diet-editor/PlannedVersusGoal"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
 import { useCreateDiet } from "@/hooks/mutations/diet/use-create-diet"
 import { useUpdateDiet } from "@/hooks/mutations/diet/use-update-diet"
@@ -17,31 +15,29 @@ import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import { useCustomMealType } from "@/stores/custom-meal-type"
-import type {
-  MealDraft,
-  MealFoodDraft,
-  MealPlannedFoodDraft,
-  MealRecipeDraft,
-} from "@/types/diet-draft"
 import type { DietPortionPlan } from "@/types/diet-portion-plan"
+import type {
+  DraftMeal,
+  DraftMealFood,
+  DraftMealPlannedFood,
+  DraftMealRecipe,
+} from "@/types/draft-diet"
+import { FoodSelection } from "@/types/food-selection"
 import type { MealTypeOption } from "@/types/meal-type"
+import { PlannedStatus } from "@/types/planned-status"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { buildDietInput } from "@/utils/diets/build-diet-input"
 import { buildDietPortionsInput } from "@/utils/diets/build-diet-portions-input"
-import {
-  calculateFoodDraftCalories,
-  calculateMealDraftCalories,
-} from "@/utils/diets/calculate-meal-draft-calories"
+import { buildMealMacros } from "@/utils/diets/build-meal-macros"
+import { calculateDraftMealCalories } from "@/utils/diets/calculate-draft-meal-calories"
+import { calculateDraftFoodCalories } from "@/utils/diets/calculate-draft-meal-calories/calculate-draft-food-calories"
 import { createMealDraftsFromDiet } from "@/utils/diets/create-meal-drafts-from-diet"
 import { describeMealGuidance } from "@/utils/diets/describe-meal-guidance"
-import {
-  buildMealMacros,
-  describeMealStatus,
-  describeRemainingDayMacros,
-} from "@/utils/diets/describe-meal-status"
+import { describeMealStatus } from "@/utils/diets/describe-meal-status"
+import { describeRemainingDayMacros } from "@/utils/diets/describe-remaining-day-macros"
 import { findPlannedMeal } from "@/utils/diets/find-planned-meal"
 import { formatHouseholdMeasure } from "@/utils/diets/format-household-measure"
 import { getCalorieGap } from "@/utils/diets/get-calorie-gap"
@@ -59,7 +55,7 @@ export type DietEditorMode = "new" | "edit"
 
 interface Draft {
   name: string
-  meals: MealDraft[]
+  meals: DraftMeal[]
 }
 
 interface FoodPickerTarget {
@@ -73,12 +69,12 @@ interface MealSettingsState {
   error?: string
 }
 
-const EMPTY_MEALS: MealDraft[] = []
+const EMPTY_MEALS: DraftMeal[] = []
 const PORTIONS_PREVIEW_DELAY_IN_MS = 600
 const GRAMS_REFERENCE = 100
 const VISIBLE_SUGGESTIONS = 2
 
-const applyPlannedAmounts = (meals: MealDraft[], plan: DietPortionPlan) => {
+const applyPlannedAmounts = (meals: DraftMeal[], plan: DietPortionPlan) => {
   let hasChanged = false
 
   const plannedMeals = meals.map(meal => {
@@ -115,10 +111,10 @@ const applyPlannedAmounts = (meals: MealDraft[], plan: DietPortionPlan) => {
   return hasChanged ? plannedMeals : null
 }
 
-const sortByTime = (meals: MealDraft[]) =>
+const sortByTime = (meals: DraftMeal[]) =>
   [...meals].sort((first, second) => first.time.localeCompare(second.time))
 
-const toMealDraft = (key: string, option: MealTypeOption): MealDraft => ({
+const toMealDraft = (key: string, option: MealTypeOption): DraftMeal => ({
   key,
   typeId: option.id,
   name: option.name,
@@ -236,14 +232,14 @@ const useDietEditor = (mode: DietEditorMode) => {
     })
   }, [portionPlan])
 
-  const updateMeals = (update: (currentMeals: MealDraft[]) => MealDraft[]) =>
+  const updateMeals = (update: (currentMeals: DraftMeal[]) => DraftMeal[]) =>
     setDraft(currentDraft =>
       currentDraft
         ? { ...currentDraft, meals: update(currentDraft.meals) }
         : currentDraft,
     )
 
-  const updateMeal = (mealKey: string, patch: Partial<MealDraft>) =>
+  const updateMeal = (mealKey: string, patch: Partial<DraftMeal>) =>
     updateMeals(currentMeals =>
       currentMeals.map(meal =>
         meal.key === mealKey ? { ...meal, ...patch } : meal,
@@ -253,7 +249,7 @@ const useDietEditor = (mode: DietEditorMode) => {
   const updateRecipe = (
     mealKey: string,
     recipeKey: string,
-    patch: Partial<MealRecipeDraft>,
+    patch: Partial<DraftMealRecipe>,
   ) =>
     updateMeals(currentMeals =>
       currentMeals.map(meal =>
@@ -293,7 +289,7 @@ const useDietEditor = (mode: DietEditorMode) => {
     expandMeal(mealKey)
   }
 
-  const removeFood = (meal: MealDraft, food: MealPlannedFoodDraft) => {
+  const removeFood = (meal: DraftMeal, food: DraftMealPlannedFood) => {
     const foodIndex = meal.foods.findIndex(
       currentFood => currentFood.foodId === food.foodId,
     )
@@ -363,7 +359,7 @@ const useDietEditor = (mode: DietEditorMode) => {
       return
     }
 
-    const foodDraft: MealFoodDraft = {
+    const foodDraft: DraftMealFood = {
       foodId: food.id,
       name: food.name,
       grams,
@@ -407,7 +403,7 @@ const useDietEditor = (mode: DietEditorMode) => {
     setFoodPickerTarget(null)
   }
 
-  const addSuggestedFood = (meal: MealDraft, foodId: string, name: string) => {
+  const addSuggestedFood = (meal: DraftMeal, foodId: string, name: string) => {
     if (meal.foods.some(currentFood => currentFood.foodId === foodId)) return
 
     updateMeal(meal.key, {
@@ -424,7 +420,7 @@ const useDietEditor = (mode: DietEditorMode) => {
     })
   }
 
-  const toggleFoodLock = (meal: MealDraft, food: MealPlannedFoodDraft) => {
+  const toggleFoodLock = (meal: DraftMeal, food: DraftMealPlannedFood) => {
     if (food.isAmountAutomatic && food.grams <= 0) return
 
     updateMeal(meal.key, {
@@ -521,7 +517,7 @@ const useDietEditor = (mode: DietEditorMode) => {
   }
 
   const plannedCalories = meals.reduce(
-    (total, meal) => total + calculateMealDraftCalories(meal),
+    (total, meal) => total + calculateDraftMealCalories(meal),
     0,
   )
   const targetCalories = pickProgress(progress.data, "calories")?.target ?? 0
@@ -588,7 +584,7 @@ const useDietEditor = (mode: DietEditorMode) => {
       onPress: () => setRenamingName(draft?.name ?? ""),
     },
     renameSheet: {
-      visible: renamingName !== null,
+      isVisible: renamingName !== null,
       name: renamingName ?? "",
       onChangeName: setRenamingName,
       onSave: saveName,
@@ -645,7 +641,7 @@ const useDietEditor = (mode: DietEditorMode) => {
         time: meal.time,
         icon: pickMealIcon(parseClockToSeconds(meal.time)),
         kcalLabel: DIET_EDITOR_COPY.describeKcal(
-          formatNumber(calculateMealDraftCalories(meal)),
+          formatNumber(calculateDraftMealCalories(meal)),
         ),
         isExpanded: expandedMealKeys.includes(meal.key),
         error: errors[`${meal.key}.time`] ?? errors[`${meal.key}.foods`],
@@ -677,7 +673,7 @@ const useDietEditor = (mode: DietEditorMode) => {
               : undefined,
             kcalLabel: isCalculating
               ? ""
-              : formatNumber(calculateFoodDraftCalories(food)),
+              : formatNumber(calculateDraftFoodCalories(food)),
             onToggleLock: isCalculating
               ? undefined
               : () => toggleFoodLock(meal, food),
@@ -741,16 +737,16 @@ const useDietEditor = (mode: DietEditorMode) => {
     isSubmitting: createDiet.isPending || updateDiet.isPending,
     onSubmit: submit,
     foodSheet: {
-      visible: foodPickerTarget !== null,
+      isVisible: foodPickerTarget !== null,
       onClose: () => setFoodPickerTarget(null),
       confirmLabel: foodPickerTarget?.recipeKey
         ? DIET_EDITOR_COPY.addToRecipe
         : DIET_EDITOR_COPY.addToMeal,
-      allowsAutomaticAmount: !foodPickerTarget?.recipeKey,
+      canUseAutomaticAmount: !foodPickerTarget?.recipeKey,
       onConfirm: addFoodToTarget,
     },
     addMealSheet: {
-      visible: isAddMealOpen,
+      isVisible: isAddMealOpen,
       options: mealTypeOptions
         .filter(option => !usedTypeIds.includes(option.id))
         .sort((first, second) =>
@@ -780,7 +776,7 @@ const useDietEditor = (mode: DietEditorMode) => {
       },
     },
     createMealSheet: {
-      visible: isCreateMealOpen,
+      isVisible: isCreateMealOpen,
       options: mealTypeOptions,
       onClose: () => setIsCreateMealOpen(false),
       onCreate: (input: Parameters<typeof addCustomMealType>[0]) => {
@@ -791,7 +787,7 @@ const useDietEditor = (mode: DietEditorMode) => {
       },
     },
     mealSettingsSheet: {
-      visible: mealSettings !== null,
+      isVisible: mealSettings !== null,
       title: settingsMeal?.name ?? "",
       time: mealSettings?.time ?? "",
       timeError: mealSettings?.error,
@@ -806,7 +802,7 @@ const useDietEditor = (mode: DietEditorMode) => {
       onClose: () => setMealSettings(null),
     },
     discardSheet: {
-      visible: isDiscardOpen,
+      isVisible: isDiscardOpen,
       onClose: () => setIsDiscardOpen(false),
       onConfirm: () => {
         setIsDiscardOpen(false)

@@ -1,16 +1,16 @@
 import { BookOpen, X } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button, IconButton } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { Input } from "@/components/common/Input"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { SegmentedControl } from "@/components/common/SegmentedControl"
-import { Text } from "@/components/common/Text"
-import { WeekDayPicker } from "@/components/common/WeekDayPicker"
-import { WorkoutGuide } from "@/components/screens/workout/WorkoutGuide"
-import { WorkoutList } from "@/components/screens/workout-plan-editor/WorkoutList"
+import { WorkoutGuide } from "@/components/screens/workout/workout-guide"
+import { WorkoutList } from "@/components/screens/workout-plan-editor/workout-list"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { Button, IconButton } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { Input } from "@/components/shared/input"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { SegmentedControl } from "@/components/shared/segmented-control"
+import { Text } from "@/components/shared/text"
+import { WeekDayPicker } from "@/components/shared/week-day-picker"
 import { radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { WorkoutPlanEditorState } from "@/hooks/screens/use-workout-plan-editor"
@@ -113,7 +113,7 @@ export const WorkoutPlanEditorScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader
@@ -139,7 +139,7 @@ export const WorkoutPlanEditorScreen = ({
               <Button
                 label={submitLabel}
                 size="lg"
-                loading={isSubmitting}
+                isLoading={isSubmitting}
                 style={styles.submit}
                 onPress={onSubmit}
               />
@@ -155,7 +155,7 @@ export const WorkoutPlanEditorScreen = ({
         title={WORKOUT_PLAN_EDITOR_COPY.discard.title}
         description={WORKOUT_PLAN_EDITOR_COPY.discard.description}
         confirmLabel={WORKOUT_PLAN_EDITOR_COPY.discard.confirm}
-        destructive
+        isDestructive
       />
     </View>
   )

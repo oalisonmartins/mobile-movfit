@@ -12,5 +12,8 @@ export const getAgeFromInputDate = (value: string) => {
 
   const age = differenceInYears(nowInTimezone(), parseApiDate(birthDate))
 
-  return age >= 0 ? age : null
+  // biome-ignore format: ternário legível
+  return age >= 0 
+   ? age 
+   : null
 }

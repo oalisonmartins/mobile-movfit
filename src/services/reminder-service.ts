@@ -1,9 +1,7 @@
 import { NOTIFICATION_OPTIONS } from "@/constants/notifications/preferences"
 import type { ReminderKind } from "@/types/reminder"
-import {
-  type ReplaceRemindersInput,
-  replaceReminders,
-} from "@/utils/notifications/reminders/replace-reminders"
+import { replaceReminders } from "@/utils/notifications/reminders/replace-reminders"
+import type { ReplaceRemindersInput } from "@/utils/notifications/reminders/replace-reminders/types"
 
 const lastSyncByKind = new Map<ReminderKind, Promise<void>>()
 

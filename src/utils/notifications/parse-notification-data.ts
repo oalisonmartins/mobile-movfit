@@ -4,5 +4,9 @@ import { notificationDataSchema } from "@/schemas/notification"
 export const parseNotificationData = (notification: Notification) => {
   const result = notificationDataSchema.safeParse(notification.data)
 
-  return result.success ? result.data : null
+  if (result.success) {
+    return result.data
+  }
+
+  return null
 }

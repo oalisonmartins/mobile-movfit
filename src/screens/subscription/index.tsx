@@ -1,9 +1,9 @@
 import { StyleSheet, View } from "react-native"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { PillSwitch } from "@/components/common/PillSwitch"
-import { Text } from "@/components/common/Text"
-import { PlanCard } from "@/components/screens/subscription/PlanCard"
+import { PlanCard } from "@/components/screens/subscription/plan-card"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { PillSwitch } from "@/components/shared/pill-switch"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { SUBSCRIPTION_COPY } from "@/copies/screens/subscription"
 import type { SubscriptionPlansState } from "@/hooks/screens/use-subscription-plans"
@@ -47,7 +47,7 @@ export const SubscriptionScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       header={
         <BackHeader

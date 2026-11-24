@@ -34,3 +34,7 @@ export const MEAL_TEMPLATES: Record<number, MealTemplate[]> = {
     { name: "Ceia", time: "22:00" },
   ],
 }
+
+export const SECONDS_PER_HOUR = 60 * 60
+export const BREAKFAST_END_IN_SECONDS = 10 * SECONDS_PER_HOUR
+export const DINNER_START_IN_SECONDS = 18 * SECONDS_PER_HOUR

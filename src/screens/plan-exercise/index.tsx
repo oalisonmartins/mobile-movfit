@@ -1,17 +1,17 @@
 import { Trash2 } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button, IconButton } from "@/components/common/Button"
-import { ErrorState } from "@/components/common/Feedback"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { SegmentedControl } from "@/components/common/SegmentedControl"
-import { Stepper } from "@/components/common/Stepper"
-import { Text } from "@/components/common/Text"
-import { MetricList } from "@/components/screens/plan-exercise/MetricList"
-import { RepsRangeField } from "@/components/screens/plan-exercise/RepsRangeField"
-import { SetList } from "@/components/screens/plan-exercise/SetList"
-import { SetTypeSheet } from "@/components/screens/plan-exercise/SetTypeSheet"
+import { MetricList } from "@/components/screens/plan-exercise/metric-list"
+import { RepsRangeField } from "@/components/screens/plan-exercise/reps-range-field"
+import { SetList } from "@/components/screens/plan-exercise/set-list"
+import { SetTypeSheet } from "@/components/screens/plan-exercise/set-type-sheet"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { Button, IconButton } from "@/components/shared/button"
+import { ErrorState } from "@/components/shared/feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { SegmentedControl } from "@/components/shared/segmented-control"
+import { Stepper } from "@/components/shared/stepper"
+import { Text } from "@/components/shared/text"
 import { sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { PlanExerciseState } from "@/hooks/screens/use-plan-exercise"
@@ -81,7 +81,7 @@ export const PlanExerciseScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader
@@ -171,7 +171,7 @@ export const PlanExerciseScreen = ({
         {...removeSheet}
         title={COPY.removeTitle}
         confirmLabel={COPY.removeConfirm}
-        destructive
+        isDestructive
       />
     </View>
   )

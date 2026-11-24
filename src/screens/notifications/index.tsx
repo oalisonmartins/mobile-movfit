@@ -1,11 +1,11 @@
 import { Settings } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { IconButton } from "@/components/common/Button"
-import { EmptyState } from "@/components/common/EmptyState"
-import { Icon } from "@/components/common/Icon"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { NotificationItem } from "@/components/screens/notifications/NotificationItem"
+import { NotificationItem } from "@/components/screens/notifications/notification-item"
+import { IconButton } from "@/components/shared/button"
+import { EmptyState } from "@/components/shared/empty-state"
+import { Icon } from "@/components/shared/icon"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { NOTIFICATIONS_COPY } from "@/copies/screens/notifications"
 import type { NotificationsState } from "@/hooks/screens/use-notifications"
@@ -23,7 +23,7 @@ export const NotificationsScreen = ({
 }: Props) => {
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       header={
         <BackHeader
           title={NOTIFICATIONS_COPY.title}

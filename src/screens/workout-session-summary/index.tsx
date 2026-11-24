@@ -2,10 +2,10 @@ import { History, Share, X } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { Button, IconButton } from "@/components/common/Button"
-import { EmptyState } from "@/components/common/Feedback"
-import { BackHeader, StickyFooter } from "@/components/common/Layout"
-import { SessionReport } from "@/components/screens/workout/SessionReport"
+import { SessionReport } from "@/components/screens/workout/session-report"
+import { Button, IconButton } from "@/components/shared/button"
+import { EmptyState } from "@/components/shared/feedback"
+import { BackHeader, StickyFooter } from "@/components/shared/layout"
 import type { WorkoutSessionSummaryState } from "@/hooks/screens/use-workout-session-summary"
 
 type Props = WorkoutSessionSummaryState
@@ -93,13 +93,13 @@ export const WorkoutSessionSummaryScreen = ({
               label="Compartilhar treino"
               icon={Share}
               size="lg"
-              fullWidth
+              isFullWidth
               onPress={onShare}
             />
             <Button
               label="Agora não"
               variant="ghost"
-              fullWidth
+              isFullWidth
               onPress={onBack}
             />
           </View>

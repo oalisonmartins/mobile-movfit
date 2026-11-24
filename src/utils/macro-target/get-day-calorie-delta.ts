@@ -5,10 +5,14 @@ export const getDayCalorieDelta = (
   dayType: DayType,
   macroTarget: MacroTargetValues,
 ) => {
-  const dayTarget =
-    dayType === "TRAINING" ? macroTarget.trainingDay : macroTarget.restDay
+  // biome-ignore format: ternário legível
+  const dayTarget = dayType === "TRAINING"
+    ? macroTarget.trainingDay
+    : macroTarget.restDay
 
-  if (!dayTarget) return null
+  if (!dayTarget) {
+    return null
+  }
 
   return dayTarget.calories - macroTarget.calories
 }

@@ -1,5 +1,5 @@
 import { isToday } from "date-fns"
-import { CLOCK_FORMAT } from "@/constants/dates"
+import { CLOCK_FORMAT } from "@/constants/dates/formats"
 import { CONNECTIVITY_COPY } from "@/copies/screens/connectivity"
 import { useConnectivity as useConnectivityStore } from "@/stores/connectivity"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"

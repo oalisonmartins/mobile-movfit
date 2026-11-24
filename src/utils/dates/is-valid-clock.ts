@@ -1,6 +1,10 @@
 import { isMatch } from "date-fns"
-import { CLOCK_FORMAT } from "@/constants/dates"
+import { CLOCK_FORMAT } from "@/constants/dates/formats"
 
 export const isValidClock = (value: string) => {
-  return value.length === CLOCK_FORMAT.length && isMatch(value, CLOCK_FORMAT)
+  if (value.length === CLOCK_FORMAT.length && isMatch(value, CLOCK_FORMAT)) {
+    return true
+  }
+
+  return false
 }

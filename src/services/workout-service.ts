@@ -17,7 +17,7 @@ import type {
   UpdateWorkoutPlanInput,
   WorkoutPlanInput,
 } from "@/types/workout-plan-input"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 import { parseWorkoutPlan } from "@/utils/workouts/parse-workout-plan"
 
 interface WorkoutPlansResponse {

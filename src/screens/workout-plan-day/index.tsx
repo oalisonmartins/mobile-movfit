@@ -1,12 +1,12 @@
 import { Plus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { Button } from "@/components/common/Button"
-import { ErrorState } from "@/components/common/Feedback"
-import { Input } from "@/components/common/Input"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { SegmentedControl } from "@/components/common/SegmentedControl"
-import { Text } from "@/components/common/Text"
-import { DayExercises } from "@/components/screens/workout-plan-day/DayExercises"
+import { DayExercises } from "@/components/screens/workout-plan-day/day-exercises"
+import { Button } from "@/components/shared/button"
+import { ErrorState } from "@/components/shared/feedback"
+import { Input } from "@/components/shared/input"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { SegmentedControl } from "@/components/shared/segmented-control"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { WorkoutPlanDayState } from "@/hooks/screens/use-workout-plan-day"
@@ -76,7 +76,7 @@ export const WorkoutPlanDayScreen = ({
               icon={Plus}
               variant="outline"
               size="lg"
-              fullWidth
+              isFullWidth
               onPress={onAddExercise}
             />
           </View>
@@ -88,7 +88,7 @@ export const WorkoutPlanDayScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader title={title} onBack={onBack} backLabel={COPY.back} />

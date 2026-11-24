@@ -6,7 +6,11 @@ export const toggleWeekDay = (
 ) => {
   const isSelected = selectedWeekDays.includes(weekDay)
 
-  return WEEK_DAYS.filter(candidate =>
-    candidate === weekDay ? !isSelected : selectedWeekDays.includes(candidate),
-  )
+  return WEEK_DAYS.filter(candidate => {
+    if (candidate === weekDay) {
+      return !isSelected
+    }
+
+    return selectedWeekDays.includes(candidate)
+  })
 }

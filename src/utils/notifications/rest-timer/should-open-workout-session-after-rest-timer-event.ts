@@ -6,10 +6,14 @@ export const shouldOpenWorkoutSessionAfterRestTimerEvent = ({
   type,
   detail,
 }: Event) => {
-  return (
-    isRestTimerNotification(detail.notification) &&
-    (type === EventType.PRESS ||
-      (type === EventType.ACTION_PRESS &&
-        detail.pressAction?.id === REST_TIMER_ACTIONS.nextSet))
-  )
+  const isNextSetPress =
+    type === EventType.PRESS ||
+    (type === EventType.ACTION_PRESS &&
+      detail.pressAction?.id === REST_TIMER_ACTIONS.nextSet)
+
+  if (isRestTimerNotification(detail.notification) && isNextSetPress) {
+    return true
+  }
+
+  return false
 }

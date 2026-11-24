@@ -1,7 +1,7 @@
 import { differenceInYears } from "date-fns"
 import { z } from "zod"
 import { MEASUREMENT_RANGES } from "@/constants/body-measurement"
-import { INPUT_DATE_FORMAT } from "@/constants/dates"
+import { INPUT_DATE_FORMAT } from "@/constants/dates/formats"
 import { MAX_AGE, MIN_AGE } from "@/constants/profile"
 import { UNIT_LABELS } from "@/constants/units"
 import type { UnitSystem } from "@/enums/profile"

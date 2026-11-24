@@ -1,6 +1,7 @@
 import { router } from "expo-router"
 import { useEffect, useState } from "react"
 import { ApiError } from "@/api/errors"
+import type { ErrorCode } from "@/constants/api/error-codes"
 import { REPRODUCTIVE_STATUS_LABELS } from "@/constants/labels"
 import { HEALTH_PROFILE_COPY } from "@/copies/screens/health-profile"
 import { REPRODUCTIVE_STATUSES, type ReproductiveStatus } from "@/enums/health"
@@ -41,7 +42,7 @@ const EMPTY_FORM: HealthForm = {
   hasConsented: false,
 }
 
-const FIELD_ERROR_CODES: Record<string, keyof HealthErrors> = {
+const FIELD_ERROR_CODES: Partial<Record<ErrorCode, keyof HealthErrors>> = {
   INVALID_PREGNANCY_DUE_DATE: "dueDate",
   FLUID_RESTRICTION_OUT_OF_RANGE: "fluidRestriction",
 }
@@ -210,8 +211,8 @@ const useHealthProfileEditor = () => {
     canRemove: healthProfile.data !== null && healthProfile.data !== undefined,
     onRemove: () => setIsRemoveOpen(true),
     removeSheet: {
-      visible: isRemoveOpen,
-      loading: deleteHealthProfile.isPending,
+      isVisible: isRemoveOpen,
+      isLoading: deleteHealthProfile.isPending,
       onClose: () => setIsRemoveOpen(false),
       onConfirm: remove,
     },

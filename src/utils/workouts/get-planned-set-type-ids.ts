@@ -1,9 +1,8 @@
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
+import { MIN_SETS } from "@/constants/workout/plan/sets"
 import type { WorkoutSetType } from "@/types/set-type"
 import type { WorkoutExercise } from "@/types/workout"
 import { fromApiSetTypeId } from "./set-types/from-api-set-type-id"
-
-const MIN_SETS = 1
 
 export const getPlannedSetTypeIds = (
   exercise: WorkoutExercise,
@@ -12,7 +11,7 @@ export const getPlannedSetTypeIds = (
   if (exercise.sets.length > 0) {
     return exercise.sets
       .slice()
-      .sort((first, second) => first.order - second.order)
+      .sort((a, b) => a.order - b.order)
       .map(plannedSet => fromApiSetTypeId(plannedSet.typeId, workoutSetTypes))
   }
 

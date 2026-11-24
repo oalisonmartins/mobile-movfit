@@ -13,5 +13,8 @@ export const receiveNotificationOnce = (
     return
   }
 
-  receive({ ...notification, receivedAt: new Date().toISOString() })
+  receive({
+    ...notification,
+    receivedAt: new Date().toISOString(),
+  })
 }

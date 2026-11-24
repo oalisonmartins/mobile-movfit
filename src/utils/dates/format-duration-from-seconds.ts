@@ -8,7 +8,6 @@ export const formatDurationFromSeconds = (seconds: number) => {
   if (totalMinutes === 0) {
     return "< 1 min"
   }
-
   if (!hours) {
     return `${minutes} min`
   }

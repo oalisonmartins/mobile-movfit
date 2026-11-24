@@ -1,15 +1,18 @@
+import { PACE_DECIMALS } from "@/constants/macro-target/formats"
 import { UNIT_LABELS } from "@/constants/units"
 import type { UnitSystem } from "@/enums/profile"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 
-const PACE_DECIMALS = 2
-
 export const describeExpectedPace = (value: number, unitSystem: UnitSystem) => {
-  if (value === 0) return "Manter o peso"
+  if (value === 0) {
+    return "Manter o peso"
+  }
 
   const amount = `${formatDecimal(Math.abs(value), PACE_DECIMALS)} ${UNIT_LABELS[unitSystem].weight}`
 
-  return value < 0
-    ? `Perder cerca de ${amount} por semana`
-    : `Ganhar cerca de ${amount} por semana`
+  if (value < 0) {
+    return `Perder cerca de ${amount} por semana`
+  }
+
+  return `Ganhar cerca de ${amount} por semana`
 }

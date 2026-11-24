@@ -1,10 +1,10 @@
 import { Footprints, Gauge, HeartPulse, Sun } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Settings } from "@/components/common/Settings"
-import { ChoiceSheet } from "@/components/screens/precision/ChoiceSheet"
-import { ValueSheet } from "@/components/screens/precision/ValueSheet"
+import { ChoiceSheet } from "@/components/screens/precision/choice-sheet"
+import { ValueSheet } from "@/components/screens/precision/value-sheet"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Settings } from "@/components/shared/settings"
 import { CONFIDENCE_LEVEL_TONES } from "@/constants/precision"
 import { spacing } from "@/constants/theme"
 import { CLIMATE_COPY } from "@/copies/screens/climate"
@@ -72,7 +72,7 @@ export const PrecisionScreen = ({
               tone="success"
               label={STEPS_COPY.label}
               description={steps.description}
-              value={steps.isEnabled}
+              isEnabled={steps.isEnabled}
               onValueChange={steps.onChange}
             />
           </Settings.Section>
@@ -90,7 +90,7 @@ export const PrecisionScreen = ({
             tone="warning"
             label={CLIMATE_COPY.label}
             description={CLIMATE_COPY.description}
-            value={climate.isEnabled}
+            isEnabled={climate.isEnabled}
             onValueChange={climate.onChange}
           />
         </Settings.Section>
@@ -115,7 +115,7 @@ export const PrecisionScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         onRefresh={onRetry}
         header={

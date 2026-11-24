@@ -1,9 +1,9 @@
 import { Dumbbell, Gauge, Target, User, Utensils } from "lucide-react-native"
 import { StyleSheet } from "react-native"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Settings } from "@/components/common/Settings"
-import { GoalsSummary } from "@/components/screens/preferences/GoalsSummary"
+import { GoalsSummary } from "@/components/screens/preferences/goals-summary"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Settings } from "@/components/shared/settings"
 import { spacing } from "@/constants/theme"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
 import type { PreferencesOverviewState } from "@/hooks/screens/use-preferences-overview"
@@ -81,7 +81,7 @@ export const PreferencesScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       onRefresh={onRetry}
       header={

@@ -1,10 +1,10 @@
 import { History } from "lucide-react-native"
 import { StyleSheet } from "react-native"
-import { EmptyState } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { MonthCalendar } from "@/components/screens/workout-history/MonthCalendar"
-import { SessionList } from "@/components/screens/workout-history/SessionList"
+import { MonthCalendar } from "@/components/screens/workout-history/month-calendar"
+import { SessionList } from "@/components/screens/workout-history/session-list"
+import { EmptyState } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_HISTORY_COPY } from "@/copies/screens/workout-history"
 import type { WorkoutHistoryState } from "@/hooks/screens/use-workout-history"
@@ -19,7 +19,7 @@ export const WorkoutHistoryScreen = ({
   sessions,
 }: Props) => (
   <Screen
-    withDock={false}
+    hasDock={false}
     contentStyle={styles.content}
     header={<BackHeader title={WORKOUT_HISTORY_COPY.title} onBack={onBack} />}
   >

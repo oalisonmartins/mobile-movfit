@@ -4,6 +4,14 @@ import type { WorkoutSessionSet } from "@/types/workout-session"
 export const isValidSet = (
   workoutSet: WorkoutSessionSet,
   options: SetTypeOption[],
-) =>
-  options.find(option => option.id === workoutSet.typeId)?.category ===
-  "working"
+) => {
+  const option = options.find(currentOption => {
+    return currentOption.id === workoutSet.typeId
+  })
+
+  if (option?.category === "working") {
+    return true
+  }
+
+  return false
+}

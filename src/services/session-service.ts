@@ -7,8 +7,8 @@ import { keys } from "@/lib/query/keys"
 import { useSession } from "@/stores/session"
 import { Tokens } from "@/stores/session/types"
 import { User } from "@/types/user"
-import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
-import { toApiError } from "@/utils/to-api-error"
+import { isIncompleteOnboardingError } from "@/utils/api/is-incomplete-onboarding-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 export const sessionService = {
   startSession: async (tokens: Tokens) => {

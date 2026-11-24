@@ -21,3 +21,5 @@ export const REST_TIMER_ACTIONS = {
 } as const
 
 export const REST_TIMER_EXTRA_SECONDS = 30
+
+export const REST_TIMER_DATA = { kind: "rest-timer" } as const

@@ -1,11 +1,11 @@
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Button } from "@/components/common/Button"
-import { ScreenSkeleton } from "@/components/common/Feedback"
-import { Screen, StickyFooter } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { MeasureField } from "@/components/screens/new-measurement/MeasureField"
-import { StepHeader } from "@/components/screens/new-measurement/StepHeader"
+import { MeasureField } from "@/components/screens/new-measurement/measure-field"
+import { StepHeader } from "@/components/screens/new-measurement/step-header"
+import { Button } from "@/components/shared/button"
+import { ScreenSkeleton } from "@/components/shared/feedback"
+import { Screen, StickyFooter } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { fonts, spacing } from "@/constants/theme"
 import { NEW_MEASUREMENT_COPY } from "@/copies/screens/new-measurement"
 import type { NewMeasurementState } from "@/hooks/screens/use-new-measurement"
@@ -36,7 +36,7 @@ export const NewMeasurementScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       keyboardShouldPersistTaps="handled"
       header={<StepHeader steps={steps} onClose={onClose} />}
@@ -47,14 +47,14 @@ export const NewMeasurementScreen = ({
               label={NEW_MEASUREMENT_COPY.skip}
               variant="outline"
               size="lg"
-              disabled={isSaving}
+              isDisabled={isSaving}
               style={styles.skip}
               onPress={onSkip}
             />
             <Button
               label={nextLabel}
               size="lg"
-              loading={isSaving}
+              isLoading={isSaving}
               style={styles.next}
               onPress={onNext}
             />

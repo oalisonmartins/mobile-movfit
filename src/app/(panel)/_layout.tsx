@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router"
 import { useUnistyles } from "react-native-unistyles"
-import { TabBar } from "@/components/common/TabBar"
+import { TabBar } from "@/components/shared/tab-bar"
 import { useGoalChangeNotifications } from "@/hooks/notifications/use-goal-change-notifications"
 import { useNotificationEvents } from "@/hooks/notifications/use-notification-events"
 import { useRemindersSync } from "@/hooks/notifications/use-reminders-sync"

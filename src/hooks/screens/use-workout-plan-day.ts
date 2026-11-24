@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
-import { getWeekDayLetters } from "@/components/common/WeekDayPicker"
+import { getWeekDayLetters } from "@/components/shared/week-day-picker"
 import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"

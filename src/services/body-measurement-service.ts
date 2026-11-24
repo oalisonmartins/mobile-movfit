@@ -7,7 +7,7 @@ import type {
   CreateBodyMeasurementLogInput,
   SuggestedMuscles,
 } from "@/types/body-measurement"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface BodyMeasurementLogResponse {
   bodyMeasurementLog: BodyMeasurementLog

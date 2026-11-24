@@ -7,9 +7,11 @@ export const getMovedIndex = (
   if (currentIndex === from) {
     return to
   }
+
   if (from < currentIndex && currentIndex <= to) {
     return currentIndex - 1
   }
+
   if (to <= currentIndex && currentIndex < from) {
     return currentIndex + 1
   }

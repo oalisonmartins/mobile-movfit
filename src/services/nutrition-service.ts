@@ -6,9 +6,9 @@ import type {
   NutritionProgress,
   NutritionProgressItem,
 } from "@/types/nutrition-progress"
+import { toApiError } from "@/utils/api/to-api-error"
 import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { toApiError } from "@/utils/to-api-error"
 
 interface NutritionProgressResponse {
   nutritionProgress: NutritionProgressItem[]

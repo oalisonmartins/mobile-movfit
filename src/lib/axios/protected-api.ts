@@ -1,6 +1,6 @@
 import axios from "axios"
 import { ApiError } from "@/api/errors"
-import { API_TIMEOUT_IN_MS } from "@/constants/api"
+import { API_TIMEOUT_IN_MS } from "@/constants/api/api-timeout-in-ms"
 import { useSession } from "@/stores/session"
 import { Tokens } from "@/stores/session/types"
 import { publicApi } from "./public-api"

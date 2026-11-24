@@ -11,9 +11,9 @@ import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { getInitials } from "@/utils/get-initials"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
+import { getInitials } from "@/utils/user/get-initials"
 
 const DIET_DAYS_LOOKBACK = 365
 

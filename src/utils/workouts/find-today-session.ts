@@ -5,10 +5,13 @@ export const findTodaySession = (
   sessions: WorkoutSession[],
   workoutDayId: string,
   today: string,
-) =>
-  sessions.find(
+) => {
+  const todaySession = sessions.find(
     session =>
       session.workoutDayId === workoutDayId &&
       session.completedAt !== null &&
       toApiDate(new Date(session.completedAt)) === today,
-  ) ?? null
+  )
+
+  return todaySession ?? null
+}

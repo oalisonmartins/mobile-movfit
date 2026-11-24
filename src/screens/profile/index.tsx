@@ -5,11 +5,11 @@ import {
   Target,
 } from "lucide-react-native"
 import { StyleSheet } from "react-native"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { Settings } from "@/components/common/Settings"
-import { ProCard } from "@/components/screens/profile/ProCard"
-import { ProfileHero } from "@/components/screens/profile/ProfileHero"
-import { ProfileStats } from "@/components/screens/profile/ProfileStats"
+import { ProCard } from "@/components/screens/profile/pro-card"
+import { ProfileHero } from "@/components/screens/profile/profile-hero"
+import { ProfileStats } from "@/components/screens/profile/profile-stats"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { Settings } from "@/components/shared/settings"
 import { spacing } from "@/constants/theme"
 import { PROFILE_COPY } from "@/copies/screens/profile"
 import type { ProfileOverviewState } from "@/hooks/screens/use-profile-overview"
@@ -25,7 +25,7 @@ export const ProfileScreen = ({
   rows,
 }: Props) => (
   <Screen
-    withDock={false}
+    hasDock={false}
     contentStyle={styles.content}
     header={
       <BackHeader title="" onBack={onBack} backLabel={PROFILE_COPY.back} />

@@ -1,4 +1,4 @@
-import type { IconName } from "@/components/common/Icon"
+import type { IconName } from "@/components/shared/icon"
 import type { ToneName } from "@/constants/theme"
 import type { Goal } from "@/enums/profile"
 

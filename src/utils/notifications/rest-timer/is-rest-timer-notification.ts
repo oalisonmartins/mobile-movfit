@@ -6,6 +6,13 @@ import {
 
 export const isRestTimerNotification = (
   notification: Notification | undefined,
-) =>
-  notification?.id === REST_TIMER_DONE_ID ||
-  notification?.id === REST_TIMER_PROGRESS_ID
+) => {
+  if (
+    notification?.id === REST_TIMER_DONE_ID ||
+    notification?.id === REST_TIMER_PROGRESS_ID
+  ) {
+    return true
+  }
+
+  return false
+}

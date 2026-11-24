@@ -1,16 +1,16 @@
 import { StyleSheet, View } from "react-native"
-import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState } from "@/components/common/Feedback"
-import { Screen } from "@/components/common/Layout"
-import { OfflineBanner } from "@/components/common/OfflineBanner"
-import { PageSkeleton } from "@/components/common/PageSkeleton"
-import { NextWorkoutRow } from "@/components/screens/workout/NextWorkoutRow"
-import { WeekSummary } from "@/components/screens/workout/WeekSummary"
-import { WeekTrail } from "@/components/screens/workout/WeekTrail"
-import { WorkoutDayHero } from "@/components/screens/workout/WorkoutDayHero"
-import { WorkoutEmptyState } from "@/components/screens/workout/WorkoutEmptyState"
-import { WorkoutHeader } from "@/components/screens/workout/WorkoutHeader"
-import { WorkoutPlanMenuSheet } from "@/components/screens/workout/WorkoutPlanMenuSheet"
+import { NextWorkoutRow } from "@/components/screens/workout/next-workout-row"
+import { WeekSummary } from "@/components/screens/workout/week-summary"
+import { WeekTrail } from "@/components/screens/workout/week-trail"
+import { WorkoutDayHero } from "@/components/screens/workout/workout-day-hero"
+import { WorkoutEmptyState } from "@/components/screens/workout/workout-empty-state"
+import { WorkoutHeader } from "@/components/screens/workout/workout-header"
+import { WorkoutPlanMenuSheet } from "@/components/screens/workout/workout-plan-menu-sheet"
+import { AreaGlow } from "@/components/shared/area-glow"
+import { ErrorState } from "@/components/shared/feedback"
+import { Screen } from "@/components/shared/layout"
+import { OfflineBanner } from "@/components/shared/offline-banner"
+import { PageSkeleton } from "@/components/shared/page-skeleton"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_COPY } from "@/copies/screens/workout"
 import type { WorkoutState } from "@/hooks/screens/use-workout"
@@ -59,9 +59,9 @@ export const WorkoutScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock
+        hasDock
         onRefresh={refresh}
-        refreshing={isRefreshing}
+        isRefreshing={isRefreshing}
         contentStyle={styles.content}
       >
         <WorkoutHeader {...header} />

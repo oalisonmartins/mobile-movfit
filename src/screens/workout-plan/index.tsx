@@ -1,16 +1,16 @@
 import { Dumbbell, Moon, Pencil } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Button, IconButton } from "@/components/common/Button"
+import { IdealRangeBars } from "@/components/screens/workout/ideal-range-bars"
+import { PlanWeek } from "@/components/screens/workout-plan/plan-week"
+import { Button, IconButton } from "@/components/shared/button"
 import {
   EmptyState,
   ErrorState,
   ScreenSkeleton,
-} from "@/components/common/Feedback"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { IdealRangeBars } from "@/components/screens/workout/IdealRangeBars"
-import { PlanWeek } from "@/components/screens/workout-plan/PlanWeek"
+} from "@/components/shared/feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { fonts, radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_PLAN_COPY } from "@/copies/screens/workout-plan"
 import type { WorkoutPlanState } from "@/hooks/screens/use-workout-plan"
@@ -108,7 +108,7 @@ export const WorkoutPlanScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader
@@ -136,8 +136,8 @@ export const WorkoutPlanScreen = ({
                 <Button
                   label={WORKOUT_PLAN_COPY.use}
                   size="lg"
-                  fullWidth
-                  loading={footer.isLoading}
+                  isFullWidth
+                  isLoading={footer.isLoading}
                   onPress={footer.onUse}
                 />
                 <Text variant="caption" tone="muted" style={styles.hint}>

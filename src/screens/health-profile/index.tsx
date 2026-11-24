@@ -5,14 +5,14 @@ import {
   Syringe,
 } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { Field, Input } from "@/components/common/Input"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { SegmentedControl } from "@/components/common/SegmentedControl"
-import { Settings } from "@/components/common/Settings"
-import { Text } from "@/components/common/Text"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { Button } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { Field, Input } from "@/components/shared/input"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { SegmentedControl } from "@/components/shared/segmented-control"
+import { Settings } from "@/components/shared/settings"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { HEALTH_PROFILE_COPY } from "@/copies/screens/health-profile"
 import type { HealthProfileEditorState } from "@/hooks/screens/use-health-profile-editor"
@@ -76,7 +76,7 @@ export const HealthProfileScreen = ({
             tone="info"
             label={HEALTH_PROFILE_COPY.diabetes}
             description={HEALTH_PROFILE_COPY.diabetesDescription}
-            value={conditions.hasDiabetes}
+            isEnabled={conditions.hasDiabetes}
             onValueChange={conditions.onChangeDiabetes}
           />
           <Settings.SwitchRow
@@ -84,7 +84,7 @@ export const HealthProfileScreen = ({
             tone="pink"
             label={HEALTH_PROFILE_COPY.kidneyDisease}
             description={HEALTH_PROFILE_COPY.kidneyDiseaseDescription}
-            value={conditions.hasKidneyDisease}
+            isEnabled={conditions.hasKidneyDisease}
             onValueChange={conditions.onChangeKidneyDisease}
           />
           <Settings.SwitchRow
@@ -92,7 +92,7 @@ export const HealthProfileScreen = ({
             tone="info"
             label={HEALTH_PROFILE_COPY.fluidRestriction}
             description={HEALTH_PROFILE_COPY.fluidRestrictionDescription}
-            value={conditions.hasFluidRestriction}
+            isEnabled={conditions.hasFluidRestriction}
             onValueChange={conditions.onChangeFluidRestriction}
           />
         </Settings.Section>
@@ -114,7 +114,7 @@ export const HealthProfileScreen = ({
             tone="success"
             label={HEALTH_PROFILE_COPY.consent}
             description={HEALTH_PROFILE_COPY.consentDescription}
-            value={consent.value}
+            isEnabled={consent.value}
             onValueChange={consent.onChange}
           />
         </Settings.Section>
@@ -123,7 +123,7 @@ export const HealthProfileScreen = ({
             label={HEALTH_PROFILE_COPY.remove}
             variant="destructiveQuiet"
             onPress={onRemove}
-            fullWidth
+            isFullWidth
           />
         ) : null}
       </>
@@ -133,7 +133,7 @@ export const HealthProfileScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader
@@ -148,8 +148,8 @@ export const HealthProfileScreen = ({
               <Button
                 label={HEALTH_PROFILE_COPY.save}
                 size="lg"
-                loading={isSaving}
-                disabled={!canSave}
+                isLoading={isSaving}
+                isDisabled={!canSave}
                 onPress={onSave}
                 style={styles.submit}
               />
@@ -164,7 +164,7 @@ export const HealthProfileScreen = ({
         title={HEALTH_PROFILE_COPY.confirmRemove.title}
         description={HEALTH_PROFILE_COPY.confirmRemove.description}
         confirmLabel={HEALTH_PROFILE_COPY.confirmRemove.confirm}
-        destructive
+        isDestructive
       />
     </View>
   )

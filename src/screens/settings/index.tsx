@@ -9,12 +9,12 @@ import {
   Utensils,
 } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { PillSwitch } from "@/components/common/PillSwitch"
-import { Settings } from "@/components/common/Settings"
-import { Text } from "@/components/common/Text"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { PillSwitch } from "@/components/shared/pill-switch"
+import { Settings } from "@/components/shared/settings"
+import { Text } from "@/components/shared/text"
 import { spacing, type ToneName } from "@/constants/theme"
 import { SETTINGS_COPY } from "@/copies/screens/settings"
 import type { SettingsState } from "@/hooks/screens/use-settings"
@@ -123,7 +123,7 @@ export const SettingsScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       header={
         <BackHeader
@@ -135,22 +135,22 @@ export const SettingsScreen = ({
     >
       {renderContent()}
       <ConfirmSheet
-        visible={signoutSheet.visible}
+        isVisible={signoutSheet.visible}
         onClose={signoutSheet.onClose}
         title={SETTINGS_COPY.signoutSheet.title}
         description={SETTINGS_COPY.signoutSheet.description}
         confirmLabel={SETTINGS_COPY.signoutSheet.confirm}
-        loading={signoutSheet.loading}
+        isLoading={signoutSheet.loading}
         onConfirm={signoutSheet.onConfirm}
       />
       <ConfirmSheet
-        visible={deleteSheet.visible}
+        isVisible={deleteSheet.visible}
         onClose={deleteSheet.onClose}
         title={SETTINGS_COPY.deleteSheet.title}
         description={SETTINGS_COPY.deleteSheet.description}
         confirmLabel={SETTINGS_COPY.deleteSheet.confirm}
-        destructive
-        loading={deleteSheet.loading}
+        isDestructive
+        isLoading={deleteSheet.loading}
         onConfirm={deleteSheet.onConfirm}
       />
     </Screen>

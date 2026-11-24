@@ -1,7 +1,7 @@
 import { MAX_IMAGE_SIZE_IN_BYTES } from "@/constants/image-upload"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
 import { protectedApi } from "@/lib/axios/protected-api"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface ImageUpload {
   method: "PUT"

@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
-import type { IconName } from "@/components/common/Icon"
+import type { IconName } from "@/components/shared/icon"
 import { FOOD_AMOUNT_INPUT } from "@/constants/food-amount"
 import { FOOD_SOURCE_LABELS } from "@/constants/food-sources"
 import { ADD_FOOD_COPY, PRODUCT_SHEET_COPY } from "@/copies/screens/add-food"
@@ -113,7 +113,7 @@ export const useProductSheet = ({
     getDefaultAmount,
     isAdding: createEntry.isPending,
     sheet: {
-      visible: food !== null,
+      isVisible: food !== null,
       icon,
       title: food?.name ?? "",
       subtitle: food

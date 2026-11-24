@@ -2,21 +2,17 @@ import { Copy, Download, History, Share } from "lucide-react-native"
 import { ScrollView, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { EmptyState } from "@/components/common/Feedback"
-import { SegmentedTabs, SwitchRow } from "@/components/common/Input"
-import { BackHeader } from "@/components/common/Layout"
-import { Panel } from "@/components/common/Panel"
-import {
-  SHARE_CARD_WIDTH,
-  type ShareCardVariant,
-  WorkoutShareCard,
-} from "@/components/screens/workout/ShareCard"
-import { ShareDestination } from "@/components/screens/workout/ShareDestination"
-import {
-  SHARE_STAGE_HEIGHT,
-  ShareStage,
-} from "@/components/screens/workout/ShareStage"
+import { WorkoutShareCard } from "@/components/screens/workout/share-card"
+import { ShareDestination } from "@/components/screens/workout/share-destination"
+import { ShareStage } from "@/components/screens/workout/share-stage"
+import { EmptyState } from "@/components/shared/feedback"
+import { SegmentedTabs, SwitchRow } from "@/components/shared/input"
+import { BackHeader } from "@/components/shared/layout"
+import { Panel } from "@/components/shared/panel"
+import { SHARE_CARD_WIDTH } from "@/constants/workout/share-card"
+import { SHARE_STAGE_HEIGHT } from "@/constants/workout/share-stage"
 import type { WorkoutShareState } from "@/hooks/screens/use-workout-share"
+import type { ShareCardVariant } from "@/types/workout-share"
 
 type Props = WorkoutShareState
 
@@ -139,20 +135,20 @@ export const WorkoutShareScreen = ({
           options={VARIANT_OPTIONS}
           value={variant}
           onChange={setVariant}
-          fullWidth
+          isFullWidth
         />
 
         <Panel.Root padding={spacing[3.5]}>
           <View>
             <SwitchRow
-              first
+              isFirst
               label="Mostrar exercícios"
-              value={showExercises}
+              isEnabled={showExercises}
               onValueChange={setShowExercises}
             />
             <SwitchRow
               label="Mostrar estatísticas"
-              value={showStats}
+              isEnabled={showStats}
               onValueChange={setShowStats}
             />
           </View>

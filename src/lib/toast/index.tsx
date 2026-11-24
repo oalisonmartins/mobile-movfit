@@ -1,5 +1,5 @@
 import { toast as sonnerToast } from "sonner-native"
-import { ToastIcon } from "@/components/common/AppProviders/ToastIcon"
+import { ToastIcon } from "@/components/shared/toast-icon"
 
 type ToastOptions = Parameters<typeof sonnerToast.error>[1]
 

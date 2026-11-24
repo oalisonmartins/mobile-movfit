@@ -7,18 +7,18 @@ import {
 } from "react-native-keyboard-controller"
 import { EdgeInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { Button } from "@/components/common/Button"
-import { StickyFooter } from "@/components/common/Layout"
-import { BodyStep } from "@/components/screens/onboarding/BodyStep"
-import { CreatingPlan } from "@/components/screens/onboarding/CreatingPlan"
-import { DietStep } from "@/components/screens/onboarding/DietStep"
-import { FocusStep } from "@/components/screens/onboarding/FocusStep"
-import { GoalStep } from "@/components/screens/onboarding/GoalStep"
-import { PlanSummary } from "@/components/screens/onboarding/PlanSummary"
-import { RoutineStep } from "@/components/screens/onboarding/RoutineStep"
-import { StepHeader } from "@/components/screens/onboarding/StepHeader"
-import { Topbar } from "@/components/screens/onboarding/Topbar"
-import { WorkoutStep } from "@/components/screens/onboarding/WorkoutStep"
+import { BodyStep } from "@/components/screens/onboarding/body-step"
+import { CreatingPlan } from "@/components/screens/onboarding/creating-plan"
+import { DietStep } from "@/components/screens/onboarding/diet-step"
+import { FocusStep } from "@/components/screens/onboarding/focus-step"
+import { GoalStep } from "@/components/screens/onboarding/goal-step"
+import { PlanSummary } from "@/components/screens/onboarding/plan-summary"
+import { RoutineStep } from "@/components/screens/onboarding/routine-step"
+import { StepHeader } from "@/components/screens/onboarding/step-header"
+import { Topbar } from "@/components/screens/onboarding/topbar"
+import { WorkoutStep } from "@/components/screens/onboarding/workout-step"
+import { Button } from "@/components/shared/button"
+import { StickyFooter } from "@/components/shared/layout"
 import {
   ONBOARDING_QUESTION_STEPS,
   ONBOARDING_STEPS_COUNT,
@@ -208,7 +208,7 @@ export const OnboardingScreen = ({
           label={buttonLabel}
           size="lg"
           onPress={advance}
-          loading={isSubmitting}
+          isLoading={isSubmitting}
           style={{ flex: 1 }}
         />
       </StickyFooter>

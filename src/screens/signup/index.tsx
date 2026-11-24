@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from "react"
 import { Control, UseFormHandleSubmit, UseFormSetFocus } from "react-hook-form"
-import { Button } from "@/components/common/Button"
-import { Auth } from "@/components/screens/Auth"
+import { Auth } from "@/components/screens/auth"
+import { Button } from "@/components/shared/button"
 import { sizes, spacing } from "@/constants/theme"
 import { SIGNUP_COPY } from "@/copies/screens/signup"
 import type { SocialSignInState } from "@/hooks/use-social-sign-in"
@@ -55,8 +55,8 @@ export const SignupScreen = ({
         <Button
           label={SIGNUP_COPY.submit}
           size="lg"
-          fullWidth
-          loading={isSubmitting}
+          isFullWidth
+          isLoading={isSubmitting}
           onPress={handleSubmit(onSubmit)}
         />
 

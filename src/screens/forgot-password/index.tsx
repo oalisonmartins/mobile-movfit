@@ -1,8 +1,8 @@
 import { Control, UseFormHandleSubmit } from "react-hook-form"
 import { StyleSheet } from "react-native"
-import { Button } from "@/components/common/Button"
-import { Text } from "@/components/common/Text"
-import { Auth } from "@/components/screens/Auth"
+import { Auth } from "@/components/screens/auth"
+import { Button } from "@/components/shared/button"
+import { Text } from "@/components/shared/text"
 import { FORGOT_PASSWORD_COPY } from "@/copies/screens/forgot-password"
 import { ForgotPasswordSchema } from "@/schemas/auth"
 
@@ -52,7 +52,7 @@ export const ForgotPasswordScreen = ({
           <Button
             label={FORGOT_PASSWORD_COPY.backToSignin}
             size="lg"
-            fullWidth
+            isFullWidth
             onPress={backToSignin}
           />
 
@@ -60,9 +60,9 @@ export const ForgotPasswordScreen = ({
             label={FORGOT_PASSWORD_COPY.resend}
             variant="quiet"
             size="lg"
-            fullWidth
+            isFullWidth
             onPress={resendLink}
-            loading={isSubmitting}
+            isLoading={isSubmitting}
           />
 
           <Text variant="caption" tone="muted" style={styles.spamHint}>
@@ -88,8 +88,8 @@ export const ForgotPasswordScreen = ({
           <Button
             label={FORGOT_PASSWORD_COPY.submit}
             size="lg"
-            fullWidth
-            loading={isSubmitting}
+            isFullWidth
+            isLoading={isSubmitting}
             onPress={handleSubmit(sendLink)}
           />
         </Auth.Form>

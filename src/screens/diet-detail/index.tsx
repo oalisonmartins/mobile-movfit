@@ -1,11 +1,11 @@
 import { StyleSheet, View } from "react-native"
-import { Button } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { DietMealList } from "@/components/screens/diet-detail/DietMealList"
-import { DietSummaryCard } from "@/components/screens/diet-detail/DietSummaryCard"
-import { UseDietSheet } from "@/components/screens/diet-detail/UseDietSheet"
+import { DietMealList } from "@/components/screens/diet-detail/diet-meal-list"
+import { DietSummaryCard } from "@/components/screens/diet-detail/diet-summary-card"
+import { UseDietSheet } from "@/components/screens/diet-detail/use-diet-sheet"
+import { Button } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { DIET_DETAIL_COPY } from "@/copies/screens/diet-detail"
 import type { DietDetailState } from "@/hooks/screens/use-diet-detail"
@@ -56,7 +56,7 @@ export const DietDetailScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader
@@ -73,7 +73,7 @@ export const DietDetailScreen = ({
                   <Button
                     label={DIET_DETAIL_COPY.edit}
                     size="lg"
-                    fullWidth
+                    isFullWidth
                     onPress={onEdit}
                   />
                 ) : (
@@ -81,8 +81,8 @@ export const DietDetailScreen = ({
                     <Button
                       label={DIET_DETAIL_COPY.use}
                       size="lg"
-                      fullWidth
-                      loading={isActivating}
+                      isFullWidth
+                      isLoading={isActivating}
                       onPress={onUse}
                     />
                     <Text variant="caption" tone="muted" style={styles.hint}>

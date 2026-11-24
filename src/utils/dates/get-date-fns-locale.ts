@@ -1,12 +1,6 @@
-import { Locale } from "date-fns"
-import { enUS, ptBR } from "date-fns/locale"
+import { dateFnsLocales } from "@/constants/dates/date-fns-locales"
 import { DEFAULT_LOCALE } from "@/constants/locale"
-import { getLocale } from "../get-locale"
-
-const dateFnsLocales: Record<string, Locale> = {
-  "pt-BR": ptBR,
-  "en-US": enUS,
-}
+import { getLocale } from "../user/get-locale"
 
 export const getDateFnsLocale = (locale = getLocale()) => {
   return dateFnsLocales[locale] ?? dateFnsLocales[DEFAULT_LOCALE]

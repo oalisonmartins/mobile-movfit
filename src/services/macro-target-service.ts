@@ -4,7 +4,7 @@ import type {
   MacroTargetSettings,
   UpdateMacroTargetSettingsInput,
 } from "@/types/macro-target"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 interface MacroTargetSettingsResponse {
   settings: MacroTargetSettings

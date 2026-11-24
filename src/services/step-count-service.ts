@@ -1,6 +1,6 @@
 import { protectedApi } from "@/lib/axios/protected-api"
 import type { DailyStepCount } from "@/types/step-count"
-import { toApiError } from "@/utils/to-api-error"
+import { toApiError } from "@/utils/api/to-api-error"
 
 export const stepCountService = {
   sync: async (days: DailyStepCount[]) => {

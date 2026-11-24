@@ -1,8 +1,7 @@
+import { MILLISECONDS_IN_SECOND } from "@/constants/workout/session/time"
 import type { SetTypeOption } from "@/types/set-type"
 import type { WorkoutSession } from "@/types/workout-session"
 import { isValidSet } from "./is-valid-set"
-
-const MILLISECONDS_IN_SECOND = 1000
 
 export const summarizeSession = (
   session: WorkoutSession,
@@ -10,14 +9,15 @@ export const summarizeSession = (
 ) => {
   const sets = session.exercises.flatMap(exercise => exercise.sets)
   const workingSets = sets.filter(workoutSet => isValidSet(workoutSet, options))
-  const volumeInKg = workingSets.reduce(
-    (total, workoutSet) =>
-      total + (workoutSet.weightInKg ?? 0) * (workoutSet.reps ?? 0),
-    0,
-  )
+  const volumeInKg = workingSets.reduce((total, workoutSet) => {
+    return total + (workoutSet.weightInKg ?? 0) * (workoutSet.reps ?? 0)
+  }, 0)
+
+  // biome-ignore format: ternário legível
   const endedAt = session.completedAt
     ? new Date(session.completedAt).getTime()
     : Date.now()
+
   const durationInSeconds = Math.max(
     0,
     Math.round(

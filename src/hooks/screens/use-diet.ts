@@ -2,8 +2,6 @@ import * as Haptics from "expo-haptics"
 import { type Href, router } from "expo-router"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
-import type { DietTab } from "@/components/screens/diet/DietTabs"
-import type { MealTimelineTone } from "@/components/screens/diet/MealTimeline/Meal"
 import { IS_BARCODE_LOOKUP_ENABLED } from "@/constants/features"
 import type { MealStatus } from "@/constants/meal-status"
 import { MEAL_TEMPLATES } from "@/constants/meals"
@@ -26,6 +24,8 @@ import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
 import { useMealEntryOrder } from "@/stores/meal-entry-order"
 import type { DietMeal } from "@/types/diet"
+import { DietTab } from "@/types/diet"
+import { MealTimelineTone } from "@/types/meal-timeline"
 import type { NutritionEntry } from "@/types/nutrition-entry"
 import { capitalize } from "@/utils/capitalize"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
@@ -35,7 +35,6 @@ import { getSecondsSinceMidnight } from "@/utils/dates/get-seconds-since-midnigh
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { getInitials } from "@/utils/get-initials"
 import { getDayCalorieDelta } from "@/utils/macro-target/get-day-calorie-delta"
 import { getEntryOrderKey } from "@/utils/meal-entry-order/get-meal-entry-order-key"
 import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
@@ -45,6 +44,7 @@ import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { sortEntriesByOrder } from "@/utils/nutrition/sort-entries-by-order"
 import { formatFoodAmount } from "@/utils/units/format-food-amount"
+import { getInitials } from "@/utils/user/get-initials"
 
 const RECENT_DAYS_COUNT = 7
 const WEEK_DAY_LABEL_LENGTH = 3
@@ -405,7 +405,7 @@ const useDiet = () => {
         : undefined,
     },
     menuSheet: {
-      visible: isMenuOpen,
+      isVisible: isMenuOpen,
       title: dietName,
       description: activeDiet
         ? DIET_COPY.menu.describe(
@@ -430,9 +430,9 @@ const useDiet = () => {
       },
     },
     deactivateSheet: {
-      visible: isDeactivateOpen,
+      isVisible: isDeactivateOpen,
       onClose: () => setIsDeactivateOpen(false),
-      loading: deactivate.isPending,
+      isLoading: deactivate.isPending,
       onConfirm: confirmDeactivate,
     },
   }

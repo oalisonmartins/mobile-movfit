@@ -1,10 +1,10 @@
-interface MoveItemInput<Item> {
-  items: Item[]
+type MoveItemInput<T> = {
+  items: T[]
   from: number
   to: number
 }
 
-export const moveItem = <Item>({ items, from, to }: MoveItemInput<Item>) => {
+export const moveItem = <T>({ items, from, to }: MoveItemInput<T>) => {
   const nextItems = [...items]
   const [movedItem] = nextItems.splice(from, 1)
 

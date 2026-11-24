@@ -28,6 +28,16 @@ export const toCompleteOnboardingInput = (
     value: parseDecimal(draft.bodyMeasurements[muscle] ?? ""),
   }))
 
+  // biome-ignore format: ternário legível
+  const targetWeight = profile.targetWeight
+    ? parseDecimal(profile.targetWeight)
+    : undefined
+
+  // biome-ignore format: ternário legível
+  const language = profile.locale.startsWith("pt")
+    ? "pt"
+    : "en"
+
   return {
     profile: {
       goal: profile.goal,
@@ -35,13 +45,11 @@ export const toCompleteOnboardingInput = (
       birthDate: parseInputDate(draft.profile.birthDate ?? "") ?? "",
       height: profile.height,
       currentWeight: profile.currentWeight,
-      ...(profile.targetWeight
-        ? { targetWeight: parseDecimal(profile.targetWeight) }
-        : {}),
+      targetWeight,
       activityLevel: profile.activityLevel,
       timezone: profile.timezone,
       locale: profile.locale,
-      language: profile.locale.startsWith("pt") ? "pt" : "en",
+      language,
       unitSystem: profile.unitSystem,
     },
     dietPreference: {

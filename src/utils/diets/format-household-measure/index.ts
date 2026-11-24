@@ -1,0 +1,34 @@
+import {
+  HOUSEHOLD_MEASURE_QUANTITY_DECIMALS,
+  HOUSEHOLD_MEASURE_SEPARATOR,
+} from "@/constants/diets/household-measure"
+import { HOUSEHOLD_UNIT_LABELS } from "@/constants/household-units"
+import { formatNumber } from "@/utils/numbers/format-number"
+import { formatFoodAmount } from "@/utils/units/format-food-amount"
+import { FormatHouseholdMeasureInput } from "./types"
+
+export const formatHouseholdMeasure = ({
+  measure,
+  amount,
+  unitSystem,
+}: FormatHouseholdMeasureInput) => {
+  const amountLabel = formatFoodAmount(amount, unitSystem)
+
+  if (!measure) {
+    return amountLabel
+  }
+
+  const labels = HOUSEHOLD_UNIT_LABELS[measure.unit]
+
+  // biome-ignore format: ternário legível
+  const unitLabel = measure.quantity > 1
+    ? labels.plural
+    : labels.singular
+
+  const quantity = formatNumber(
+    measure.quantity,
+    HOUSEHOLD_MEASURE_QUANTITY_DECIMALS,
+  )
+
+  return `${quantity} ${unitLabel}${HOUSEHOLD_MEASURE_SEPARATOR}${amountLabel}`
+}

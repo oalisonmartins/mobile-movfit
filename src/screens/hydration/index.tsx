@@ -1,15 +1,15 @@
 import { StyleSheet, View } from "react-native"
-import { AreaGlow } from "@/components/common/AreaGlow"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { Screen } from "@/components/common/Layout"
-import { CustomAmountSheet } from "@/components/screens/hydration/CustomAmountSheet"
-import { GoalBreakdownSheet } from "@/components/screens/hydration/GoalBreakdownSheet"
-import { HydrationBottle } from "@/components/screens/hydration/HydrationBottle"
-import { HydrationHeader } from "@/components/screens/hydration/HydrationHeader"
-import { HydrationSettingsSheet } from "@/components/screens/hydration/HydrationSettingsSheet"
-import { HydrationStatus } from "@/components/screens/hydration/HydrationStatus"
-import { HydrationTimeline } from "@/components/screens/hydration/HydrationTimeline"
-import { QuickAmounts } from "@/components/screens/hydration/QuickAmounts"
+import { CustomAmountSheet } from "@/components/screens/hydration/custom-amount-sheet"
+import { GoalBreakdownSheet } from "@/components/screens/hydration/goal-breakdown-sheet"
+import { HydrationBottle } from "@/components/screens/hydration/hydration-bottle"
+import { HydrationHeader } from "@/components/screens/hydration/hydration-header"
+import { HydrationSettingsSheet } from "@/components/screens/hydration/hydration-settings-sheet"
+import { HydrationStatus } from "@/components/screens/hydration/hydration-status"
+import { HydrationTimeline } from "@/components/screens/hydration/hydration-timeline"
+import { QuickAmounts } from "@/components/screens/hydration/quick-amounts"
+import { AreaGlow } from "@/components/shared/area-glow"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { Screen } from "@/components/shared/layout"
 import { spacing } from "@/constants/theme"
 import type { HydrationState } from "@/hooks/screens/use-hydration"
 
@@ -33,9 +33,9 @@ export const HydrationScreen = ({
 }: Props) => (
   <View style={styles.container}>
     <Screen
-      withDock={false}
+      hasDock={false}
       onRefresh={refresh}
-      refreshing={isRefreshing}
+      isRefreshing={isRefreshing}
       contentStyle={styles.content}
     >
       <HydrationHeader onBack={onBack} onOpenSettings={onOpenSettings} />

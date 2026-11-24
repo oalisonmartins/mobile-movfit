@@ -1,13 +1,13 @@
 import { SearchX, X } from "lucide-react-native"
 import { ActivityIndicator, StyleSheet } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { EmptyState } from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { SearchField } from "@/components/common/SearchField"
-import { FoodList } from "@/components/screens/add-food/FoodList"
-import { MealSelector } from "@/components/screens/add-food/MealSelector"
-import { ScanButton } from "@/components/screens/add-food/ScanButton"
-import { ProductSheet } from "@/components/screens/diet/ProductSheet"
+import { FoodList } from "@/components/screens/add-food/food-list"
+import { MealSelector } from "@/components/screens/add-food/meal-selector"
+import { ScanButton } from "@/components/screens/add-food/scan-button"
+import { ProductSheet } from "@/components/screens/diet/product-sheet"
+import { EmptyState } from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { SearchField } from "@/components/shared/search-field"
 import { spacing } from "@/constants/theme"
 import { ADD_FOOD_COPY } from "@/copies/screens/add-food"
 import type { AddFoodState } from "@/hooks/screens/use-add-food"
@@ -61,7 +61,7 @@ export const AddFoodScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       header={
         <BackHeader

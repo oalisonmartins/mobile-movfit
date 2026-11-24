@@ -1,16 +1,16 @@
 import { X } from "lucide-react-native"
 import { StyleSheet, TextInput, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { ConfirmSheet } from "@/components/common/BottomSheet"
-import { Button } from "@/components/common/Button"
-import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
-import { FoodSheet } from "@/components/common/FoodSheet"
-import { BackHeader, Screen, StickyFooter } from "@/components/common/Layout"
-import { Text } from "@/components/common/Text"
-import { CategoryPicker } from "@/components/screens/recipe-editor/CategoryPicker"
-import { CoverPicker } from "@/components/screens/recipe-editor/CoverPicker"
-import { IngredientEditor } from "@/components/screens/recipe-editor/IngredientEditor"
-import { RecipeTotals } from "@/components/screens/recipe-editor/RecipeTotals"
+import { CategoryPicker } from "@/components/screens/recipe-editor/category-picker"
+import { CoverPicker } from "@/components/screens/recipe-editor/cover-picker"
+import { IngredientEditor } from "@/components/screens/recipe-editor/ingredient-editor"
+import { RecipeTotals } from "@/components/screens/recipe-editor/recipe-totals"
+import { ConfirmSheet } from "@/components/shared/bottom-sheet/confirm-sheet"
+import { Button } from "@/components/shared/button"
+import { ErrorState, ScreenSkeleton } from "@/components/shared/feedback"
+import { FoodSheet } from "@/components/shared/food-sheet"
+import { BackHeader, Screen, StickyFooter } from "@/components/shared/layout"
+import { Text } from "@/components/shared/text"
 import { fonts, radii, spacing } from "@/constants/theme"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
 import type { RecipeEditorState } from "@/hooks/screens/use-recipe-editor"
@@ -117,7 +117,7 @@ export const RecipeEditorScreen = ({
   return (
     <View style={styles.container}>
       <Screen
-        withDock={false}
+        hasDock={false}
         contentStyle={styles.content}
         header={
           <BackHeader
@@ -135,8 +135,8 @@ export const RecipeEditorScreen = ({
                 <Button
                   label={RECIPE_EDITOR_COPY.submit}
                   size="lg"
-                  fullWidth
-                  loading={isSubmitting}
+                  isFullWidth
+                  isLoading={isSubmitting}
                   onPress={onSubmit}
                 />
               </View>
@@ -152,7 +152,7 @@ export const RecipeEditorScreen = ({
         title={RECIPE_EDITOR_COPY.discard.title}
         description={RECIPE_EDITOR_COPY.discard.description}
         confirmLabel={RECIPE_EDITOR_COPY.discard.confirm}
-        destructive
+        isDestructive
       />
     </View>
   )

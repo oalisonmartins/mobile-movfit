@@ -1,15 +1,15 @@
 import { Dumbbell, Plus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
-import { IconButton } from "@/components/common/Button"
+import { IconButton } from "@/components/shared/button"
 import {
   EmptyState,
   ErrorState,
   ScreenSkeleton,
-} from "@/components/common/Feedback"
-import { BackHeader, Screen } from "@/components/common/Layout"
-import { NewFolderCell } from "@/components/common/NewFolderCell"
-import { PlanFolder } from "@/components/common/PlanFolder"
-import { Text } from "@/components/common/Text"
+} from "@/components/shared/feedback"
+import { BackHeader, Screen } from "@/components/shared/layout"
+import { NewFolderCell } from "@/components/shared/new-folder-cell"
+import { PlanFolder } from "@/components/shared/plan-folder"
+import { Text } from "@/components/shared/text"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_PLANS_COPY } from "@/copies/screens/workout-plans"
 import type { WorkoutPlansState } from "@/hooks/screens/use-workout-plans"
@@ -121,7 +121,7 @@ export const WorkoutPlansScreen = ({
 
   return (
     <Screen
-      withDock={false}
+      hasDock={false}
       contentStyle={styles.content}
       onRefresh={refresh}
       header={
