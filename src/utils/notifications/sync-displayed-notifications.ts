@@ -1,6 +1,6 @@
 import notifee from "@notifee/react-native"
 import { isValid } from "date-fns"
-import { ensureNotificationsHydrated } from "./ensure-notifications-hydrated"
+import { useNotifications } from "@/stores/notifications"
 import { receiveNotification } from "./receive-notification"
 
 const parseDisplayedDate = (date: unknown) => {
@@ -16,7 +16,9 @@ const parseDisplayedDate = (date: unknown) => {
 }
 
 export const syncDisplayedNotifications = async () => {
-  await ensureNotificationsHydrated()
+  if (!useNotifications.persist.hasHydrated()) {
+    await useNotifications.persist.rehydrate()
+  }
 
   const displayedNotifications = await notifee.getDisplayedNotifications()
 

@@ -31,12 +31,16 @@ const schedule = async ({
 }: ScheduleWeightRemindersInput) => {
   await cancel()
 
-  if (!settings.isEnabled || !(await hasNotificationPermission())) return
+  if (!settings.isEnabled || !(await hasNotificationPermission())) {
+    return
+  }
 
   const channelId = await notifee.createChannel({
     ...WEIGHT_REMINDER_CHANNEL,
+    sound: "default",
     importance: AndroidImportance.HIGH,
   })
+
   const occurrences = getWeightReminderOccurrences({
     weekDay: settings.weekDay,
     startsOn: settings.startsOn,
@@ -51,10 +55,18 @@ const schedule = async ({
           id: `${WEIGHT_REMINDER_ID_PREFIX}${position}`,
           title: "Está na hora de atualizar seu peso!",
           body: "Nos informe seu peso agora para acompanhar sua evolução.",
-          data: { type: "weight" } satisfies NotificationData,
-          android: { channelId, pressAction: { id: "default" } },
+          data: {
+            type: "weight",
+          } satisfies NotificationData,
+          android: {
+            channelId,
+            pressAction: { id: "default" },
+          },
         },
-        { type: TriggerType.TIMESTAMP, timestamp: occurrence.getTime() },
+        {
+          type: TriggerType.TIMESTAMP,
+          timestamp: occurrence.getTime(),
+        },
       ),
     ),
   )
@@ -76,4 +88,7 @@ const sync = (input: ScheduleWeightRemindersInput) => {
   return lastSync
 }
 
-export const weightReminderService = { sync, cancel }
+export const weightReminderService = {
+  sync,
+  cancel,
+}

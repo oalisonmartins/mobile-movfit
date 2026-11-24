@@ -2,7 +2,7 @@ import { Tabs } from "expo-router"
 import { useUnistyles } from "react-native-unistyles"
 import { TabBar } from "@/components/common/TabBar"
 import { useConnectivitySync } from "@/hooks/use-connectivity-sync"
-import { useNotificationEvents } from "@/hooks/use-notification-events"
+import { useNotificationEvents } from "@/hooks/notifications/use-notification-events"
 import { useWeightReminderSync } from "@/hooks/use-weight-reminder-sync"
 
 const TabsLayout = () => {

@@ -6,16 +6,22 @@ import type { AppNotification } from "@/types/notification"
 
 export const notificationService = {
   removeExpired: () => {
-    useNotifications
-      .getState()
-      .actions.removeOlderThan(
-        subDays(new Date(), MAX_NOTIFICATION_AGE_IN_DAYS),
-      )
+    const {
+      actions: { removeOlderThan },
+    } = useNotifications.getState()
+
+    removeOlderThan(subDays(new Date(), MAX_NOTIFICATION_AGE_IN_DAYS))
   },
   markAsRead: async (notification: AppNotification) => {
-    useNotifications.getState().actions.markAsRead(notification.id)
+    const {
+      actions: { markAsRead },
+    } = useNotifications.getState()
 
-    if (!notification.sourceId) return
+    markAsRead(notification.id)
+
+    if (!notification.sourceId) {
+      return
+    }
 
     await notifee.cancelDisplayedNotification(notification.sourceId)
   },

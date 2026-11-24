@@ -9,19 +9,27 @@ import { useWeightReminder } from "@/stores/weight-reminder"
 import { useHydratedWeightReminder } from "./weight-reminder/use-hydrated-weight-reminder"
 
 export const useWeightReminderSync = () => {
-  const settings = useWeightReminder(({ state }) => state.settings)
+  const {
+    state: { settings },
+  } = useWeightReminder()
   const isHydrated = useHydratedWeightReminder()
+
   const { data: timezone } = useQuery({
     ...meOptions(),
     select: user => user.profile?.timezone,
   })
 
   useEffect(() => {
-    if (!isHydrated) return
+    if (!isHydrated) {
+      return
+    }
 
-    const sync = async () => {
+    const syncReminder = async () => {
       try {
-        await weightReminderService.sync({ settings, timezone })
+        await weightReminderService.sync({
+          settings,
+          timezone,
+        })
       } catch {
         toast.error(PROGRESS_COPY.reminderSheet.scheduleError, {
           duration: motion.toast,
@@ -29,6 +37,6 @@ export const useWeightReminderSync = () => {
       }
     }
 
-    sync()
+    syncReminder()
   }, [isHydrated, settings, timezone])
 }

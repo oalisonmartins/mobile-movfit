@@ -5,7 +5,9 @@ import { cancelRestTimerNotifications } from "@/utils/notifications/rest-timer/c
 import { scheduleRestTimerNotifications } from "@/utils/notifications/rest-timer/schedule-rest-timer-notifications"
 
 const syncRestTimerNotifications = async (isAppActive: boolean) => {
-  const { restTimer } = useWorkoutSession.getState().state
+  const {
+    state: { restTimer },
+  } = useWorkoutSession.getState()
 
   try {
     if (isAppActive || !restTimer) {
