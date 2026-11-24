@@ -9,7 +9,7 @@ import { Row } from "./Row"
 
 interface TodayAgendaProps {
   agenda: {
-    water: {
+    hydration: {
       description: string
       isDone: boolean
       actionLabel: string
@@ -34,7 +34,7 @@ export const TodayAgenda = ({ agenda }: TodayAgendaProps) => {
   const {
     theme: { colors },
   } = useUnistyles()
-  const { water, workout, weight } = agenda
+  const { hydration, workout, weight } = agenda
 
   return (
     <View style={styles.section}>
@@ -45,19 +45,19 @@ export const TodayAgenda = ({ agenda }: TodayAgendaProps) => {
         <Row
           isFirst
           icon="droplet"
-          area="water"
-          title={TODAY_COPY.agenda.water}
-          description={water.description}
+          area="hydration"
+          title={TODAY_COPY.agenda.hydration}
+          description={hydration.description}
           trailing={
-            water.isDone ? (
+            hydration.isDone ? (
               <DoneBadge />
             ) : (
               <Button
-                label={water.actionLabel}
+                label={hydration.actionLabel}
                 size="sm"
                 variant="outline"
-                loading={water.isAdding}
-                onPress={water.onAdd}
+                loading={hydration.isAdding}
+                onPress={hydration.onAdd}
               />
             )
           }

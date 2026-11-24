@@ -3,7 +3,7 @@ import { CustomSuggestions } from "./CustomSuggestions"
 import { QuickButtons } from "./QuickButtons"
 import { Root } from "./Root"
 
-export const DrinkWater = {
+export const AddHydration = {
   Root,
   QuickButtons,
   CustomButton,

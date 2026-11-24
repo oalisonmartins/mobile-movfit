@@ -1,6 +1,6 @@
 import { router } from "expo-router"
 import { useState } from "react"
-import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
+import { DASHBOARD_QUICK_HYDRATION_AMOUNTS } from "@/constants/hydration"
 import { QUICK_ACTIONS_COPY } from "@/copies/screens/quick-actions"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
@@ -37,16 +37,16 @@ const useQuickActions = () => {
         )?.letter ?? null)
       : null
 
-  const waterSummary = hydrationProgress.data
-    ? QUICK_ACTIONS_COPY.water.summary(
+  const hydrationSummary = hydrationProgress.data
+    ? QUICK_ACTIONS_COPY.hydration.summary(
         formatVolume(hydrationProgress.data.totalConsumed.amount, unitSystem),
         formatVolume(hydrationProgress.data.targetConsumption, unitSystem),
       )
     : ""
 
-  const waterAmountOptions = DASHBOARD_QUICK_WATER_AMOUNTS[unitSystem].map(
-    amount => ({ amount, label: `+${formatVolume(amount, unitSystem)}` }),
-  )
+  const hydrationAmountOptions = DASHBOARD_QUICK_HYDRATION_AMOUNTS[
+    unitSystem
+  ].map(amount => ({ amount, label: `+${formatVolume(amount, unitSystem)}` }))
 
   const close = () => setIsOpen(false)
 
@@ -61,7 +61,7 @@ const useQuickActions = () => {
   const openWeight = () =>
     navigateAfterClosing(() => router.navigate("/progress"))
 
-  const openCustomWater = () =>
+  const openCustomHydration = () =>
     navigateAfterClosing(() => router.push("/hydration"))
 
   const openNextWorkout = () =>
@@ -80,13 +80,15 @@ const useQuickActions = () => {
       })
     })
 
-  const addWater = (amount: number) => {
+  const addHydration = (amount: number) => {
     createHydrationEntry(
       { amount },
       {
         onSuccess: () =>
           toast.success(
-            QUICK_ACTIONS_COPY.water.added(formatVolume(amount, unitSystem)),
+            QUICK_ACTIONS_COPY.hydration.added(
+              formatVolume(amount, unitSystem),
+            ),
           ),
         onError: error => toast.error(error.message),
       },
@@ -98,13 +100,13 @@ const useQuickActions = () => {
     open: () => setIsOpen(true),
     close,
     nextWorkoutLetter,
-    waterSummary,
-    waterAmountOptions,
+    hydrationSummary,
+    hydrationAmountOptions,
     onFoodPress: openFood,
     onWorkoutPress: openNextWorkout,
     onWeightPress: openWeight,
-    onAddWater: addWater,
-    onCustomWaterPress: openCustomWater,
+    onAddHydration: addHydration,
+    onCustomHydrationPress: openCustomHydration,
   }
 }
 

@@ -15,7 +15,7 @@ import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-pr
 import type { OnboardingSchemaDraft } from "@/schemas/onboarding"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { splitWaterTarget } from "@/utils/hydration/split-water-target"
+import { splitHydrationTarget } from "@/utils/hydration/split-hydration-target"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { pickProgress } from "@/utils/nutrition/pick-progress"
 import { MacroLegend } from "./MacroLegend"
@@ -36,7 +36,7 @@ export const PlanSummary = ({ draft }: Props) => {
   } = useUnistyles()
   const today = toApiDate(nowInTimezone())
   const nutrition = useNutritionProgress(today)
-  const water = useHydrationProgress(today)
+  const hydration = useHydrationProgress(today)
 
   const { profile, workoutPreference } = draft
   const unitSystem = profile.unitSystem ?? DEFAULT_UNIT_SYSTEM
@@ -49,15 +49,15 @@ export const PlanSummary = ({ draft }: Props) => {
     carbohydrates: readTarget("carbohydrates"),
     fats: readTarget("fats"),
   }
-  const waterTarget = water.data
-    ? splitWaterTarget(
-        water.data.targetConsumption,
-        water.data.unitSystem,
+  const hydrationTarget = hydration.data
+    ? splitHydrationTarget(
+        hydration.data.targetConsumption,
+        hydration.data.unitSystem,
         ONBOARDING_SUMMARY_COPY.liters,
       )
     : null
-  const isLoading = nutrition.isPending || water.isPending
-  const hasError = nutrition.isError || water.isError
+  const isLoading = nutrition.isPending || hydration.isPending
+  const hasError = nutrition.isError || hydration.isError
 
   return (
     <View style={styles.container}>
@@ -84,7 +84,7 @@ export const PlanSummary = ({ draft }: Props) => {
           message={ONBOARDING_SUMMARY_COPY.loadError}
           onRetry={() => {
             nutrition.refetch()
-            water.refetch()
+            hydration.refetch()
           }}
         />
       ) : null}
@@ -111,15 +111,15 @@ export const PlanSummary = ({ draft }: Props) => {
             <MacroLegend macroGrams={macroGrams} />
           </SummaryRow>
 
-          {waterTarget ? (
+          {hydrationTarget ? (
             <SummaryRow
               icon="droplet"
               tone="info"
-              label={ONBOARDING_SUMMARY_COPY.water}
+              label={ONBOARDING_SUMMARY_COPY.hydration}
               value={
                 <ValueWithUnit
-                  value={waterTarget.value}
-                  unit={waterTarget.unit}
+                  value={hydrationTarget.value}
+                  unit={hydrationTarget.unit}
                 />
               }
             />

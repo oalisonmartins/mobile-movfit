@@ -7,13 +7,14 @@ const WEEKLY_SUMMARY_COPY = {
   areas: {
     workout: "Treino",
     diet: "Dieta",
-    water: "Água",
+    hydration: "Água",
     weight: "Peso",
   },
   describeCount: (done: number, total: number) => `${done} de ${total}`,
   workoutsDone: "treinos feitos",
   dietDays: "dias na meta de calorias",
-  describeWaterAverage: (target: string) => `média por dia · meta ${target}`,
+  describeHydrationAverage: (target: string) =>
+    `média por dia · meta ${target}`,
   describeWeightDelta: (delta: string) => `${delta} desde a semana passada`,
   noWeightDelta: "sem registro na semana passada",
   noWeight: "Sem pesagem",

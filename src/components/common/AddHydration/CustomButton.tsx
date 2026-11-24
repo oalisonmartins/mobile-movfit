@@ -1,12 +1,12 @@
 import { Plus } from "lucide-react-native"
 import { PressableProps } from "react-native"
-import { WaterButton } from "@/components/common/WaterButton"
+import { HydrationButton } from "@/components/common/HydrationButton"
 
 type Props = PressableProps
 
 export const CustomButton = ({ ...props }: Props) => {
   return (
-    <WaterButton
+    <HydrationButton
       {...props}
       label="Outro"
       icon={Plus}

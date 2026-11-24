@@ -11,7 +11,7 @@ interface Input {
   litersUnit: string
 }
 
-export const formatWaterAmount = ({
+export const formatHydrationAmount = ({
   amount,
   unitSystem,
   litersUnit,

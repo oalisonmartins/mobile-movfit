@@ -13,7 +13,7 @@ export const Amount = ({ label, accessibilityLabel, onPress }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
-  const { quickAmount } = colors.water
+  const { quickAmount } = colors.hydration
 
   return (
     <Pressable

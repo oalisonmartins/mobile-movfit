@@ -285,7 +285,7 @@ const usePrecision = () => {
       : []),
   ]
 
-  const waterRows = [
+  const hydrationRows = [
     {
       key: "sweatLevel" as const,
       label: PRECISION_COPY.fields.sweatLevel.label,
@@ -396,7 +396,7 @@ const usePrecision = () => {
     },
     bodyRows: bodyRows.map(toPressableRow),
     workoutRows: workoutRows.map(toPressableRow),
-    waterRows: waterRows.map(toPressableRow),
+    hydrationRows: hydrationRows.map(toPressableRow),
     climate,
     steps,
     health: {

@@ -15,7 +15,7 @@ const SETTINGS_COPY = {
   reminders: "Lembretes",
   reminderLabels: {
     workout: "Treino",
-    water: "Água",
+    hydration: "Água",
     meals: "Refeições",
     weekly: "Resumo da semana",
   },

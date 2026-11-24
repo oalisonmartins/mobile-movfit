@@ -9,7 +9,7 @@ export const REMINDERS_COPY = {
         ? `Leva cerca de ${formatDurationFromSeconds(estimatedDurationInSeconds)}. Comece quando estiver pronto.`
         : "Comece quando estiver pronto.",
   },
-  water: {
+  hydration: {
     title: "Você está abaixo do ritmo da sua meta de água",
     body: "Beba um copo agora e registre no Movfit.",
   },

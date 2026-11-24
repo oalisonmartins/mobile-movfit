@@ -8,7 +8,7 @@ const QUICK_ACTIONS_COPY = {
       letter ? `Próximo: treino ${letter}` : "Ver o plano da semana",
   },
   weight: { label: "Peso", description: "Pesagem de hoje" },
-  water: {
+  hydration: {
     label: "Água",
     summary: (consumed: string, target: string) => `${consumed} de ${target}`,
     custom: "Outro",

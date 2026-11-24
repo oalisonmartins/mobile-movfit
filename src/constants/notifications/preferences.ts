@@ -5,7 +5,7 @@ export const NOTIFICATION_OPTIONS = [
     description: "Avisa no horário do seu treino programado",
   },
   {
-    id: "water",
+    id: "hydration",
     label: "Lembrete de hidratação",
     description: "Alerta se você estiver atrasado na meta de água",
   },

@@ -9,7 +9,7 @@ export const REMINDER_CHANNEL = {
 
 export const REMINDER_ID_PREFIXES: Record<NotificationOptionId, string> = {
   workout: "workout-reminder-",
-  water: "water-reminder-",
+  hydration: "hydration-reminder-",
   meals: "meal-reminder-",
   weekly: "weekly-summary-reminder-",
 }
@@ -20,13 +20,13 @@ export const WORKOUT_REMINDER_SCHEDULED_DAYS = 7
 
 export const WORKOUT_REMINDER_TIME_IN_SECONDS = hoursToSeconds(8)
 
-export const WATER_REMINDER_TIMES_IN_SECONDS = [10, 13, 16, 19].map(
+export const HYDRATION_REMINDER_TIMES_IN_SECONDS = [10, 13, 16, 19].map(
   hoursToSeconds,
 )
 
-export const WATER_PACE_START_IN_SECONDS = hoursToSeconds(8)
+export const HYDRATION_PACE_START_IN_SECONDS = hoursToSeconds(8)
 
-export const WATER_PACE_END_IN_SECONDS = hoursToSeconds(20)
+export const HYDRATION_PACE_END_IN_SECONDS = hoursToSeconds(20)
 
 export const WEEKLY_SUMMARY_REMINDER_WEEK_DAY: WeekDay = "SUNDAY"
 

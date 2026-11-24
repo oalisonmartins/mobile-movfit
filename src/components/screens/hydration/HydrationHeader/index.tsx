@@ -31,7 +31,7 @@ export const HydrationHeader = ({ onBack, onOpenSettings }: Props) => {
         <Icon
           name="droplet"
           size={sizes.icon.md}
-          color={colors.area.water.accent}
+          color={colors.area.hydration.accent}
         />
         <Text variant="panelTitle" accessibilityRole="header">
           {HYDRATION_COPY.title}

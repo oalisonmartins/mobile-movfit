@@ -93,7 +93,7 @@ export const CreatingPlan = ({ workoutWeekDays }: Props) => {
           isDone={doneCount >= 2}
         />
         <ChecklistItem
-          title={ONBOARDING_CREATING_COPY.water}
+          title={ONBOARDING_CREATING_COPY.hydration}
           description={ONBOARDING_CREATING_COPY.calculating}
           isDone={false}
         />

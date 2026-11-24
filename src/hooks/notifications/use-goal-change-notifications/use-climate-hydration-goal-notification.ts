@@ -6,7 +6,7 @@ import { toApiDate } from "@/utils/dates/to-api-date"
 import { receiveNotificationOnce } from "@/utils/notifications/receive-notification-once"
 import { formatVolume } from "@/utils/units/format-volume"
 
-export const useClimateWaterGoalNotification = (isEnabled: boolean) => {
+export const useClimateHydrationGoalNotification = (isEnabled: boolean) => {
   const today = toApiDate(nowInTimezone())
   const progress = useHydrationProgress(today)
 
@@ -25,9 +25,9 @@ export const useClimateWaterGoalNotification = (isEnabled: boolean) => {
     }
 
     receiveNotificationOnce({
-      sourceId: `climate-water-goal-${today}`,
-      type: "water",
-      message: GOAL_CHANGES_COPY.describeClimateWaterGoal(
+      sourceId: `climate-hydration-goal-${today}`,
+      type: "hydration",
+      message: GOAL_CHANGES_COPY.describeClimateHydrationGoal(
         formatVolume(targetConsumption, unitSystem),
       ),
     })

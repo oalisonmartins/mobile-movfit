@@ -40,7 +40,7 @@ export const PrecisionScreen = ({
   level,
   bodyRows,
   workoutRows,
-  waterRows,
+  hydrationRows,
   climate,
   steps,
   health,
@@ -83,8 +83,8 @@ export const PrecisionScreen = ({
         <Settings.Section title={PRECISION_COPY.sections.workout}>
           {renderRows(workoutRows)}
         </Settings.Section>
-        <Settings.Section title={PRECISION_COPY.sections.water}>
-          {renderRows(waterRows)}
+        <Settings.Section title={PRECISION_COPY.sections.hydration}>
+          {renderRows(hydrationRows)}
           <Settings.SwitchRow
             icon={Sun}
             tone="warning"

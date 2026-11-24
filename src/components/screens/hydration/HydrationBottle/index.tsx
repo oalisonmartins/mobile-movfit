@@ -26,11 +26,11 @@ type Props = {
   accessibilityLabel: string
 }
 
-export const WaterBottle = ({ fillRatio, accessibilityLabel }: Props) => {
+export const HydrationBottle = ({ fillRatio, accessibilityLabel }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
-  const { bottle } = colors.water
+  const { bottle } = colors.hydration
   const fillHeight = useSharedValue(0)
 
   useEffect(() => {

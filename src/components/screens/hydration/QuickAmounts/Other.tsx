@@ -12,7 +12,7 @@ export const Other = ({ onPress }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
-  const { quickAmount } = colors.water
+  const { quickAmount } = colors.hydration
 
   return (
     <Pressable

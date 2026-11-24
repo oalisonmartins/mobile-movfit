@@ -2,12 +2,12 @@ import { useMemo } from "react"
 import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
 import type { Reminder } from "@/types/reminder"
 import { toApiDate } from "@/utils/dates/to-api-date"
-import { buildWaterReminders } from "@/utils/notifications/reminders/build-water-reminders"
+import { buildHydrationReminders } from "@/utils/notifications/reminders/build-hydration-reminders"
 import type { RemindersInput } from "./types"
 
 const NO_REMINDERS: Reminder[] = []
 
-export const useWaterReminders = ({ isEnabled, from }: RemindersInput) => {
+export const useHydrationReminders = ({ isEnabled, from }: RemindersInput) => {
   const progress = useHydrationProgress(toApiDate(from))
 
   const isReady = !isEnabled || progress.isSuccess
@@ -23,7 +23,7 @@ export const useWaterReminders = ({ isEnabled, from }: RemindersInput) => {
       return NO_REMINDERS
     }
 
-    return buildWaterReminders({ targetConsumption, consumedToday, from })
+    return buildHydrationReminders({ targetConsumption, consumedToday, from })
   }, [isEnabled, targetConsumption, consumedToday, from])
 
   return { reminders, isReady }

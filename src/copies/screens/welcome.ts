@@ -3,7 +3,7 @@ const WELCOME_COPY = {
   areas: [
     { area: "workout", icon: "dumbbell", label: "Treino" },
     { area: "diet", icon: "utensils", label: "Dieta" },
-    { area: "water", icon: "droplet", label: "Água" },
+    { area: "hydration", icon: "droplet", label: "Água" },
     { area: "progress", icon: "trend", label: "Progresso" },
   ],
   title: "Treino, dieta, água e peso. Tudo no mesmo lugar.",

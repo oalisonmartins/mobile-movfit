@@ -12,7 +12,7 @@ const ICON_SIZE = 18
 
 const ICONS: Record<AppNotification["type"], IconName> = {
   weight: "scale",
-  water: "droplet",
+  hydration: "droplet",
   workout: "dumbbell",
   target: "sparkle",
   meal: "utensils",

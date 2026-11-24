@@ -4,14 +4,14 @@ import type { WorkoutDay } from "@/types/workout"
 export type NextAction =
   | { kind: "meal"; meal: DietMeal }
   | { kind: "workout"; workoutDay: WorkoutDay }
-  | { kind: "water" }
+  | { kind: "hydration" }
   | { kind: "done" }
 
 interface PickNextActionInput {
   nextMeal: DietMeal | null
   nowInSeconds: number
   pendingWorkoutDay: WorkoutDay | null
-  isWaterGoalReached: boolean
+  isHydrationGoalReached: boolean
 }
 
 const SOON_MEAL_WINDOW_IN_SECONDS = 2 * 60 * 60
@@ -20,7 +20,7 @@ export const pickNextAction = ({
   nextMeal,
   nowInSeconds,
   pendingWorkoutDay,
-  isWaterGoalReached,
+  isHydrationGoalReached,
 }: PickNextActionInput): NextAction => {
   const isMealSoon =
     nextMeal !== null &&
@@ -39,8 +39,8 @@ export const pickNextAction = ({
     return { kind: "meal", meal: nextMeal }
   }
 
-  if (!isWaterGoalReached) {
-    return { kind: "water" }
+  if (!isHydrationGoalReached) {
+    return { kind: "hydration" }
   }
 
   return { kind: "done" }

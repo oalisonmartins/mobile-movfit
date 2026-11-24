@@ -108,13 +108,13 @@ export const TabBar = ({
             onPress={quickActions.onWeightPress}
           />
         </QuickActionsSheet.Grid>
-        <QuickActionsSheet.WaterRow
-          title={QUICK_ACTIONS_COPY.water.label}
-          summary={quickActions.waterSummary}
-          amountOptions={quickActions.waterAmountOptions}
-          customLabel={QUICK_ACTIONS_COPY.water.custom}
-          onAddAmount={quickActions.onAddWater}
-          onCustom={quickActions.onCustomWaterPress}
+        <QuickActionsSheet.HydrationRow
+          title={QUICK_ACTIONS_COPY.hydration.label}
+          summary={quickActions.hydrationSummary}
+          amountOptions={quickActions.hydrationAmountOptions}
+          customLabel={QUICK_ACTIONS_COPY.hydration.custom}
+          onAddAmount={quickActions.onAddHydration}
+          onCustom={quickActions.onCustomHydrationPress}
         />
       </BottomSheet>
     </>

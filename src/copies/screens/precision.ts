@@ -14,7 +14,7 @@ const PRECISION_COPY = {
     body: "Corpo e objetivo",
     workout: "Treino",
     device: "Do seu celular",
-    water: "Água",
+    hydration: "Água",
     health: "Saúde",
   },
   healthFooter: "Dados sensíveis, guardados só com o seu consentimento.",

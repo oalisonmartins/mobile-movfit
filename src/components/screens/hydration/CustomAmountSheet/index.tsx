@@ -1,9 +1,9 @@
 import { useState } from "react"
+import { AddHydration } from "@/components/common/AddHydration"
 import { BottomSheet } from "@/components/common/BottomSheet"
 import { Button } from "@/components/common/Button"
-import { DrinkWater } from "@/components/common/DrinkWater"
 import { UnitInput } from "@/components/common/Input"
-import { CUSTOM_WATER_AMOUNT_RANGE } from "@/constants/hydration"
+import { CUSTOM_HYDRATION_AMOUNT_RANGE } from "@/constants/hydration"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
@@ -23,7 +23,7 @@ export const CustomAmountSheet = ({ isVisible, onClose, onSubmit }: Props) => {
 
   const submit = () => {
     const amount = parseDecimal(value)
-    const { min, max } = CUSTOM_WATER_AMOUNT_RANGE[unitSystem]
+    const { min, max } = CUSTOM_HYDRATION_AMOUNT_RANGE[unitSystem]
 
     if (!Number.isFinite(amount) || amount < min || amount > max) {
       setError(
@@ -61,11 +61,11 @@ export const CustomAmountSheet = ({ isVisible, onClose, onSubmit }: Props) => {
         onSubmitEditing={submit}
       />
 
-      <DrinkWater.Root>
-        <DrinkWater.CustomSuggestions
+      <AddHydration.Root>
+        <AddHydration.CustomSuggestions
           onSuggestionPress={drinkSuggestedAmount}
         />
-      </DrinkWater.Root>
+      </AddHydration.Root>
 
       <Button label="Registrar" onPress={submit} fullWidth />
     </BottomSheet>

@@ -14,7 +14,7 @@ const NOTIFICATIONS_COPY = {
   unread: "não lida",
   titles: {
     weight: "Hora de se pesar",
-    water: "Hora de beber água",
+    hydration: "Hora de beber água",
     workout: "Treino",
     target: "Ajuste sugerido na sua meta",
     meal: "Hora de registrar a refeição",

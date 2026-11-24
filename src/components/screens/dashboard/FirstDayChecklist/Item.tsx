@@ -136,8 +136,8 @@ const styles = StyleSheet.create(theme => ({
         diet: {
           backgroundColor: theme.colors.area.diet.soft,
         },
-        water: {
-          backgroundColor: theme.colors.area.water.soft,
+        hydration: {
+          backgroundColor: theme.colors.area.hydration.soft,
         },
         workout: {
           backgroundColor: theme.colors.area.workout.soft,

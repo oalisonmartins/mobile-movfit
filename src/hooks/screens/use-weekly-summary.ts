@@ -35,8 +35,8 @@ const useWeeklySummary = () => {
           isOnTrack: summary.diet.isOnTrack,
         },
         {
-          label: WEEKLY_SUMMARY_COPY.areas.water,
-          isOnTrack: summary.water.isOnTrack,
+          label: WEEKLY_SUMMARY_COPY.areas.hydration,
+          isOnTrack: summary.hydration.isOnTrack,
         },
       ])
     : ""
@@ -73,14 +73,14 @@ const useWeeklySummary = () => {
           onPress: () => router.navigate("/diet"),
         },
         {
-          key: "water",
-          area: "water" as const,
-          label: WEEKLY_SUMMARY_COPY.areas.water,
-          value: formatVolume(summary.water.average, unitSystem),
-          description: WEEKLY_SUMMARY_COPY.describeWaterAverage(
-            formatVolume(summary.water.target, unitSystem),
+          key: "hydration",
+          area: "hydration" as const,
+          label: WEEKLY_SUMMARY_COPY.areas.hydration,
+          value: formatVolume(summary.hydration.average, unitSystem),
+          description: WEEKLY_SUMMARY_COPY.describeHydrationAverage(
+            formatVolume(summary.hydration.target, unitSystem),
           ),
-          bars: summary.water.bars,
+          bars: summary.hydration.bars,
           isGoalBars: true,
           onPress: () => router.push("/hydration"),
         },

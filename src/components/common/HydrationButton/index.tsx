@@ -10,7 +10,7 @@ type Props = PressableProps & {
   accessibilityLabel?: string
 }
 
-export const WaterButton = ({
+export const HydrationButton = ({
   label,
   disabled,
   icon: Icon = Droplet,
@@ -21,7 +21,7 @@ export const WaterButton = ({
     theme: { colors, radii, sizes, spacing, motion },
   } = useUnistyles()
 
-  const quickButtonColors = colors.water.quickButton
+  const quickButtonColors = colors.hydration.quickButton
   const tone = disabled ? colors.disabled : quickButtonColors
 
   return (

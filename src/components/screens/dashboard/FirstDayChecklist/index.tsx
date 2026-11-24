@@ -17,7 +17,7 @@ interface FirstDayChecklistProps {
       title: string
       description: string
       icon: "utensils" | "droplet" | "dumbbell"
-      area: "diet" | "workout" | "water"
+      area: "diet" | "workout" | "hydration"
       isDone: boolean
       onPress: () => void
     }[]

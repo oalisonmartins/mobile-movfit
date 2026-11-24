@@ -34,7 +34,7 @@ export const HydrationStatus = ({
   const {
     theme: { colors },
   } = useUnistyles()
-  const { status } = colors.water
+  const { status } = colors.hydration
 
   const ReasonIcon = reason ? REASON_ICONS[reason.cause] : Sparkles
 
@@ -62,7 +62,7 @@ export const HydrationStatus = ({
           style={({ pressed }) => [styles.reason, pressed && styles.pressed]}
         >
           {reason.isHighlighted ? (
-            <ReasonIcon size={sizes.icon.xs} color={colors.water.ring} />
+            <ReasonIcon size={sizes.icon.xs} color={colors.hydration.ring} />
           ) : null}
           <Text
             variant="captionStrong"
@@ -71,7 +71,7 @@ export const HydrationStatus = ({
           >
             {reason.label}
           </Text>
-          <ChevronRight size={sizes.icon.xs} color={colors.water.ring} />
+          <ChevronRight size={sizes.icon.xs} color={colors.hydration.ring} />
         </Pressable>
       ) : null}
       <Text variant="caption" tone="muted" style={styles.hint}>

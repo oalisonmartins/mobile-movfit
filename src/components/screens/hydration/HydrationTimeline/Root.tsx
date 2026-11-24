@@ -27,7 +27,7 @@ export const Root = ({ children }: Props) => {
       <View
         style={[
           styles.card,
-          { backgroundColor: colors.water.timeline.background },
+          { backgroundColor: colors.hydration.timeline.background },
         ]}
       >
         {children}

@@ -1,7 +1,7 @@
 import { isToday as isDateToday, isTomorrow } from "date-fns"
 import { router } from "expo-router"
 import { useEffect, useState } from "react"
-import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
+import { DASHBOARD_QUICK_HYDRATION_AMOUNTS } from "@/constants/hydration"
 import { TODAY_COPY } from "@/copies/screens/today"
 import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
 import { FirstDayItem } from "@/enums/first-day-checklist"
@@ -73,7 +73,7 @@ const useToday = () => {
     ({ state }) => state.items.filter(item => !item.read).length,
   )
   const nutrition = useNutritionProgress(date)
-  const water = useHydrationProgress(date)
+  const hydration = useHydrationProgress(date)
   const diet = useActiveDiet()
   const dietMeals = useDietMeals(diet.data?.id ?? "")
   const entries = useNutritionEntries(date)
@@ -99,13 +99,21 @@ const useToday = () => {
     ({ actions }) => actions.setEligibility,
   )
 
-  const queries = [nutrition, water, diet, dietMeals, entries, plan, planDays]
+  const queries = [
+    nutrition,
+    hydration,
+    diet,
+    dietMeals,
+    entries,
+    plan,
+    planDays,
+  ]
   const isFirstDayEligibilityPending =
     !hasFirstDayHydrated ||
     (!firstDayEligibility && (diet.isPending || plan.isPending))
   const isPending =
-    nutrition.isPending || water.isPending || isFirstDayEligibilityPending
-  const error = [nutrition, water].find(query => query.isError)?.error
+    nutrition.isPending || hydration.isPending || isFirstDayEligibilityPending
+  const error = [nutrition, hydration].find(query => query.isError)?.error
   const isRefreshing = queries.some(query => query.isRefetching)
 
   const workoutDay = findWorkoutDay(planDays.data)
@@ -121,11 +129,11 @@ const useToday = () => {
       : null
 
   const caloriesProgress = pickProgress(nutrition.data, "calories")
-  const consumedWater = water.data?.totalConsumed.amount ?? 0
-  const targetWater = water.data?.targetConsumption ?? 0
-  const remainingWater = Math.max(targetWater - consumedWater, 0)
-  const isWaterGoalReached = targetWater > 0 && remainingWater === 0
-  const quickWaterAmount = DASHBOARD_QUICK_WATER_AMOUNTS[unitSystem][0]
+  const consumedHydration = hydration.data?.totalConsumed.amount ?? 0
+  const targetHydration = hydration.data?.targetConsumption ?? 0
+  const remainingHydration = Math.max(targetHydration - consumedHydration, 0)
+  const isHydrationGoalReached = targetHydration > 0 && remainingHydration === 0
+  const quickHydrationAmount = DASHBOARD_QUICK_HYDRATION_AMOUNTS[unitSystem][0]
 
   const nextMeal = findNextPlanMeal({
     meals: dietMeals.data ?? [],
@@ -137,11 +145,11 @@ const useToday = () => {
     nowInSeconds,
     pendingWorkoutDay:
       workoutDay && isWorkoutDay && !todaySession ? workoutDay : null,
-    isWaterGoalReached,
+    isHydrationGoalReached,
   })
 
   const hasActiveDiet = Boolean(diet.data)
-  const hasDrunkWater = consumedWater > 0
+  const hasLoggedHydration = consumedHydration > 0
   const hasActivePlan = Boolean(plan.data)
 
   const canResolveFirstDayEligibility =
@@ -149,37 +157,44 @@ const useToday = () => {
     !firstDayEligibility &&
     diet.isSuccess &&
     plan.isSuccess &&
-    water.isSuccess
+    hydration.isSuccess
 
   useEffect(() => {
     if (!canResolveFirstDayEligibility) {
       return
     }
 
-    const isFirstAccess = !hasActiveDiet && !hasActivePlan && !hasDrunkWater
+    const isFirstAccess =
+      !hasActiveDiet && !hasActivePlan && !hasLoggedHydration
 
     setFirstDayEligibility(me.id, isFirstAccess ? "eligible" : "ineligible")
   }, [
     canResolveFirstDayEligibility,
     hasActiveDiet,
     hasActivePlan,
-    hasDrunkWater,
+    hasLoggedHydration,
     me.id,
     setFirstDayEligibility,
   ])
 
   useEffect(() => {
     if (hasActiveDiet) completeFirstDayItem(me.id, "diet")
-    if (hasDrunkWater) completeFirstDayItem(me.id, "water")
+    if (hasLoggedHydration) completeFirstDayItem(me.id, "hydration")
     if (hasActivePlan) completeFirstDayItem(me.id, "workout")
-  }, [completeFirstDayItem, hasActiveDiet, hasDrunkWater, hasActivePlan, me.id])
+  }, [
+    completeFirstDayItem,
+    hasActiveDiet,
+    hasLoggedHydration,
+    hasActivePlan,
+    me.id,
+  ])
 
   const isFirstDayItemDone = (item: FirstDayItem) =>
     completedFirstDayItems.includes(item)
   const isFirstDayFinished =
     firstDayEligibility !== "eligible" ||
     (isFirstDayItemDone("diet") &&
-      isFirstDayItemDone("water") &&
+      isFirstDayItemDone("hydration") &&
       isFirstDayItemDone("workout"))
 
   const nextReminder = reminderSettings.isEnabled
@@ -224,23 +239,25 @@ const useToday = () => {
       ),
       progress: caloriesProgress?.progress ?? 0,
     },
-    water: {
-      value: formatVolume(consumedWater, unitSystem),
+    hydration: {
+      value: formatVolume(consumedHydration, unitSystem),
       description: TODAY_COPY.goals.describeTarget(
-        formatVolume(targetWater, unitSystem),
+        formatVolume(targetHydration, unitSystem),
       ),
-      progress: targetWater > 0 ? consumedWater / targetWater : 0,
+      progress: targetHydration > 0 ? consumedHydration / targetHydration : 0,
     },
     workout: describeWorkoutGoal(),
   }
 
-  const addWater = () => {
+  const addHydration = () => {
     createHydrationEntry.mutate(
-      { amount: quickWaterAmount },
+      { amount: quickHydrationAmount },
       {
         onSuccess: () =>
           toast.success(
-            TODAY_COPY.waterAdded(formatVolume(quickWaterAmount, unitSystem)),
+            TODAY_COPY.hydrationAdded(
+              formatVolume(quickHydrationAmount, unitSystem),
+            ),
           ),
         onError: mutationError => toast.error(mutationError.message),
       },
@@ -324,18 +341,18 @@ const useToday = () => {
       }
     }
 
-    if (nextAction.kind === "water") {
+    if (nextAction.kind === "hydration") {
       return {
         kind: nextAction.kind,
-        title: TODAY_COPY.nextAction.waterTitle,
-        description: TODAY_COPY.nextAction.describeWaterDetails(
-          formatVolume(remainingWater, unitSystem),
+        title: TODAY_COPY.nextAction.hydrationTitle,
+        description: TODAY_COPY.nextAction.describeHydrationDetails(
+          formatVolume(remainingHydration, unitSystem),
         ),
-        actionLabel: TODAY_COPY.nextAction.addWater(
-          formatVolume(quickWaterAmount, unitSystem),
+        actionLabel: TODAY_COPY.nextAction.addHydration(
+          formatVolume(quickHydrationAmount, unitSystem),
         ),
         isLoading: createHydrationEntry.isPending,
-        onPress: addWater,
+        onPress: addHydration,
       }
     }
 
@@ -350,16 +367,16 @@ const useToday = () => {
   }
 
   const agenda = {
-    water: {
-      description: isWaterGoalReached
-        ? TODAY_COPY.agenda.waterDone
-        : TODAY_COPY.agenda.describeWaterRemaining(
-            formatVolume(remainingWater, unitSystem),
+    hydration: {
+      description: isHydrationGoalReached
+        ? TODAY_COPY.agenda.hydrationDone
+        : TODAY_COPY.agenda.describeHydrationRemaining(
+            formatVolume(remainingHydration, unitSystem),
           ),
-      isDone: isWaterGoalReached,
-      actionLabel: `+${formatVolume(quickWaterAmount, unitSystem)}`,
+      isDone: isHydrationGoalReached,
+      actionLabel: `+${formatVolume(quickHydrationAmount, unitSystem)}`,
       isAdding: createHydrationEntry.isPending,
-      onAdd: addWater,
+      onAdd: addHydration,
     },
     workout:
       workoutDay && isWorkoutDay
@@ -397,12 +414,12 @@ const useToday = () => {
             onPress: () => router.push("/diet/new"),
           },
           {
-            key: "water",
-            title: TODAY_COPY.firstDay.water,
-            description: TODAY_COPY.firstDay.waterDescription,
+            key: "hydration",
+            title: TODAY_COPY.firstDay.hydration,
+            description: TODAY_COPY.firstDay.hydrationDescription,
             icon: "droplet" as const,
-            area: "water" as const,
-            isDone: isFirstDayItemDone("water"),
+            area: "hydration" as const,
+            isDone: isFirstDayItemDone("hydration"),
             onPress: () => router.push("/hydration"),
           },
           {

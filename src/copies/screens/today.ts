@@ -23,18 +23,18 @@ const TODAY_COPY = {
       `Treino ${letter} · ${name}`,
     workoutDetails: "É dia de treino. Bora?",
     startWorkout: "Ver treino de hoje",
-    waterTitle: "Hora de beber água",
-    describeWaterDetails: (remaining: string) =>
+    hydrationTitle: "Hora de beber água",
+    describeHydrationDetails: (remaining: string) =>
       `Faltam ${remaining} para a meta`,
-    addWater: (amount: string) => `Beber ${amount}`,
+    addHydration: (amount: string) => `Beber ${amount}`,
     doneTitle: "Tudo em dia",
     doneDetails: "Metas de hoje cumpridas. Aproveite o descanso.",
   },
   agenda: {
-    water: "Água",
-    describeWaterRemaining: (remaining: string) =>
+    hydration: "Água",
+    describeHydrationRemaining: (remaining: string) =>
       `Faltam ${remaining} para a meta`,
-    waterDone: "Meta de hoje batida",
+    hydrationDone: "Meta de hoje batida",
     describeWorkout: (letter: string) => `Treino ${letter}`,
     describeWorkoutDone: (time: string) => `Concluído às ${time}`,
     workoutPending: "Ainda não feito",
@@ -51,8 +51,8 @@ const TODAY_COPY = {
     description: "Esta lista some quando você terminar.",
     diet: "Crie sua primeira dieta",
     dietDescription: "Monte as refeições do seu dia",
-    water: "Beber o primeiro copo",
-    waterDescription: "Registre na tela de hidratação",
+    hydration: "Beber o primeiro copo",
+    hydrationDescription: "Registre na tela de hidratação",
     workout: "Crie seu primeiro plano de treino",
     workoutDescription: "Escolha os dias e os exercícios da semana",
     weekSummaryHint: "O resumo da semana aparece aqui a partir de segunda.",
@@ -60,7 +60,7 @@ const TODAY_COPY = {
     pending: "pendente",
   },
   mealLogged: (name: string) => `${name} registrado como planejado`,
-  waterAdded: (amount: string) => `${amount} registrados`,
+  hydrationAdded: (amount: string) => `${amount} registrados`,
   notificationsLabel: (count: number) =>
     count === 0
       ? "Notificações"

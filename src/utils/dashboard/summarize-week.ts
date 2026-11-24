@@ -7,7 +7,7 @@ import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
 
 const DIET_TOLERANCE = 0.1
-const WATER_ON_TRACK_RATIO = 0.9
+const HYDRATION_ON_TRACK_RATIO = 0.9
 const DIET_ON_TRACK_RATIO = 0.6
 const PENDING_BAR = 0.15
 
@@ -66,18 +66,19 @@ export const summarizeWeek = ({
     isDietDayOnTarget(day.calories),
   ).length
 
-  const waterBars: WeekBar[] = days.map(day =>
-    day.isFuture ? null : Math.min(toRatio(day.water), 1),
+  const hydrationBars: WeekBar[] = days.map(day =>
+    day.isFuture ? null : Math.min(toRatio(day.hydration), 1),
   )
-  const waterDays = elapsedDays.filter(day => day.water !== null)
-  const waterAverage =
-    waterDays.length > 0
-      ? waterDays.reduce(
-          (total, day) => total + (day.water?.consumed ?? 0),
+  const hydrationDays = elapsedDays.filter(day => day.hydration !== null)
+  const hydrationAverage =
+    hydrationDays.length > 0
+      ? hydrationDays.reduce(
+          (total, day) => total + (day.hydration?.consumed ?? 0),
           0,
-        ) / waterDays.length
+        ) / hydrationDays.length
       : 0
-  const waterTarget = waterDays[waterDays.length - 1]?.water?.target ?? 0
+  const hydrationTarget =
+    hydrationDays[hydrationDays.length - 1]?.hydration?.target ?? 0
 
   const weekStart = parseApiDate(days[0].date)
   const sortedWeights = [...weightHistory].sort(
@@ -116,12 +117,13 @@ export const summarizeWeek = ({
       isOnTrack:
         dietDaysOnTarget >= Math.ceil(elapsedDays.length * DIET_ON_TRACK_RATIO),
     },
-    water: {
-      average: waterAverage,
-      target: waterTarget,
-      bars: waterBars,
+    hydration: {
+      average: hydrationAverage,
+      target: hydrationTarget,
+      bars: hydrationBars,
       isOnTrack:
-        waterTarget > 0 && waterAverage >= waterTarget * WATER_ON_TRACK_RATIO,
+        hydrationTarget > 0 &&
+        hydrationAverage >= hydrationTarget * HYDRATION_ON_TRACK_RATIO,
     },
     weight: {
       current: currentWeight,

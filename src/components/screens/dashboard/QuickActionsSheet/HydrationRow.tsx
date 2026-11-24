@@ -4,7 +4,7 @@ import { Icon } from "@/components/common/Icon"
 import { Text } from "@/components/common/Text"
 import { fonts, radii, sizes, spacing } from "@/constants/theme"
 
-interface WaterAmountOption {
+interface HydrationAmountOption {
   amount: number
   label: string
 }
@@ -12,13 +12,13 @@ interface WaterAmountOption {
 type Props = {
   title: string
   summary: string
-  amountOptions: WaterAmountOption[]
+  amountOptions: HydrationAmountOption[]
   customLabel: string
   onAddAmount: (amount: number) => void
   onCustom: () => void
 }
 
-export const WaterRow = ({
+export const HydrationRow = ({
   title,
   summary,
   amountOptions,
@@ -29,7 +29,7 @@ export const WaterRow = ({
   const {
     theme: { colors, motion },
   } = useUnistyles()
-  const waterColors = colors.area.water
+  const hydrationColors = colors.area.hydration
 
   const renderButton = (label: string, color: string, onPress: () => void) => (
     <Pressable
@@ -56,7 +56,11 @@ export const WaterRow = ({
       style={[styles.container, { backgroundColor: colors.surface.background }]}
     >
       <View style={styles.header}>
-        <Icon name="droplet" size={sizes.icon.md} color={waterColors.accent} />
+        <Icon
+          name="droplet"
+          size={sizes.icon.md}
+          color={hydrationColors.accent}
+        />
         <Text variant="bodyLg" style={styles.title}>
           {title}
         </Text>
@@ -66,7 +70,7 @@ export const WaterRow = ({
       </View>
       <View style={styles.buttons}>
         {amountOptions.map(option =>
-          renderButton(option.label, waterColors.ink, () =>
+          renderButton(option.label, hydrationColors.ink, () =>
             onAddAmount(option.amount),
           ),
         )}

@@ -6,9 +6,9 @@ import { meOptions } from "@/hooks/queries/user/use-me"
 import { useForegroundNow } from "@/hooks/use-foreground-now"
 import { usePreferences } from "@/stores/preferences"
 import { getTimezone } from "@/utils/dates/get-timezone"
+import { useHydrationReminders } from "./use-hydration-reminders"
 import { useMealReminders } from "./use-meal-reminders"
 import { useReminderSync } from "./use-reminder-sync"
-import { useWaterReminders } from "./use-water-reminders"
 import { useWeeklySummaryReminders } from "./use-weekly-summary-reminders"
 import { useWorkoutReminders } from "./use-workout-reminders"
 
@@ -33,8 +33,8 @@ export const useRemindersSync = () => {
     isEnabled: notifications.workout,
     from,
   })
-  const waterReminders = useWaterReminders({
-    isEnabled: notifications.water,
+  const hydrationReminders = useHydrationReminders({
+    isEnabled: notifications.hydration,
     from,
   })
   const mealReminders = useMealReminders({
@@ -52,9 +52,9 @@ export const useRemindersSync = () => {
     isReady: isPreferencesHydrated && workoutReminders.isReady,
   })
   useReminderSync({
-    kind: "water",
-    reminders: waterReminders.reminders,
-    isReady: isPreferencesHydrated && waterReminders.isReady,
+    kind: "hydration",
+    reminders: hydrationReminders.reminders,
+    isReady: isPreferencesHydrated && hydrationReminders.isReady,
   })
   useReminderSync({
     kind: "meals",

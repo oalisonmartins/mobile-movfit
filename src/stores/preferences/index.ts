@@ -11,7 +11,7 @@ export const usePreferences = create<PreferencesStore>()(
       state: {
         notifications: {
           workout: true,
-          water: true,
+          hydration: true,
           meals: true,
           weekly: true,
         },

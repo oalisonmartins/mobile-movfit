@@ -44,7 +44,7 @@ export const dashboardService = {
         calories: calories
           ? { consumed: calories.consumed, target: calories.target }
           : null,
-        water: hydrationLog
+        hydration: hydrationLog
           ? {
               consumed: hydrationLog.totalConsumed,
               target: hydrationLog.targetConsumption,

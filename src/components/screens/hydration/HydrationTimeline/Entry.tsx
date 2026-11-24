@@ -26,7 +26,7 @@ export const Entry = ({
   const {
     theme: { colors },
   } = useUnistyles()
-  const { timeline } = colors.water
+  const { timeline } = colors.hydration
 
   return (
     <View

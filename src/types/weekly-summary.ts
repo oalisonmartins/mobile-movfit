@@ -10,7 +10,7 @@ export interface WeeklySummaryDay {
   date: string
   isFuture: boolean
   calories: WeeklySummaryGoal | null
-  water: WeeklySummaryGoal | null
+  hydration: WeeklySummaryGoal | null
 }
 
 export interface WeeklySummary {

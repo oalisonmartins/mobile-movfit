@@ -305,7 +305,7 @@ const progress = (p: Palette) => ({
   },
   ring: {
     track: p.track,
-    water: p.info,
+    hydration: p.info,
     default: p.brandBar,
     text: p.ink,
     sub: p.muted2,
@@ -428,7 +428,7 @@ const notification = (p: Palette) => ({
   unreadCardBackground: withAlpha(p.brandSoft, 0.45),
   types: {
     weight: { background: p.pinkSoft, icon: p.pink },
-    water: { background: p.infoSoft, icon: p.info },
+    hydration: { background: p.infoSoft, icon: p.info },
     workout: { background: p.brandSoft, icon: p.brandText },
     target: { background: p.successSoft, icon: p.success },
     meal: { background: p.warningSoft, icon: p.warning },
@@ -930,7 +930,7 @@ const searchResult = (p: Palette) => ({
   addIcon: "#ffffff",
 })
 
-const water = (p: Palette) => ({
+const hydration = (p: Palette) => ({
   ring: p.info,
   quickButton: {
     background: p.infoSoft,
@@ -1032,7 +1032,7 @@ const area = (p: Palette) => ({
     ink: p.successInk,
     glow: { color: p.success, opacity: 0.16, centerX: "15%", height: 300 },
   },
-  water: {
+  hydration: {
     accent: p.info,
     soft: p.infoSoft,
     ink: p.infoInk,
@@ -1092,7 +1092,7 @@ const buildColors = (p: Palette) => ({
   meal: meal(p),
   diet: diet(p),
   searchResult: searchResult(p),
-  water: water(p),
+  hydration: hydration(p),
   addFood: addFood(p),
   productSheet: productSheet(p),
   recipes: recipes(p),

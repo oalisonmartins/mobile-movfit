@@ -32,7 +32,7 @@ const PREFERENCES_COPY = {
     protein: "Proteína",
     carbs: "Carbo",
     fat: "Gordura",
-    water: "Água",
+    hydration: "Água",
   },
   goalsHint: "O app recalcula sozinho quando algo abaixo muda.",
   describeTarget: (weight: string, unit: string) => `meta ${weight} ${unit}`,

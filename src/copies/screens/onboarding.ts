@@ -165,7 +165,7 @@ const ONBOARDING_CREATING_COPY = {
   description: "Leva só alguns segundos.",
   calories: "Calorias e macros",
   workout: "Semana de treino",
-  water: "Meta de água",
+  hydration: "Meta de água",
   calculating: "calculando…",
   done: "pronto",
 } as const
@@ -175,7 +175,7 @@ const ONBOARDING_SUMMARY_COPY = {
   description: "Calculado com seu peso, altura, idade, objetivo e rotina.",
   calories: "Calorias por dia",
   caloriesUnit: "kcal",
-  water: "Água por dia",
+  hydration: "Água por dia",
   liters: "litros",
   workout: "Treino",
   weight: "Peso",

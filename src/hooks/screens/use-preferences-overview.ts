@@ -152,13 +152,13 @@ const usePreferencesOverview = () => {
           color: macroColors.fat,
         },
         {
-          key: "water",
+          key: "hydration",
           value: formatVolume(
             hydrationProgress.data?.targetConsumption ?? 0,
             unitSystem,
           ),
-          label: PREFERENCES_COPY.goals.water,
-          color: colors.water.ring,
+          label: PREFERENCES_COPY.goals.hydration,
+          color: colors.hydration.ring,
         },
       ],
     },

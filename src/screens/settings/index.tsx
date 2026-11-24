@@ -24,7 +24,7 @@ const REMINDER_VISUALS: Record<
   { icon: LucideIcon; tone: ToneName }
 > = {
   workout: { icon: Dumbbell, tone: "brand" },
-  water: { icon: Droplet, tone: "info" },
+  hydration: { icon: Droplet, tone: "info" },
   meals: { icon: Utensils, tone: "success" },
   weekly: { icon: CalendarDays, tone: "neutral" },
 }

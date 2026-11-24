@@ -3,7 +3,7 @@ import { AppNotification } from "@/types/notification"
 
 export const NOTIFICATION_TYPES = [
   "weight",
-  "water",
+  "hydration",
   "workout",
   "target",
   "meal",
@@ -12,7 +12,7 @@ export const NOTIFICATION_TYPES = [
 
 export const NOTIFICATION_ROUTES: Record<AppNotification["type"], Href> = {
   weight: "/progress",
-  water: "/hydration",
+  hydration: "/hydration",
   workout: "/workout",
   target: "/profile/target",
   meal: "/diet",

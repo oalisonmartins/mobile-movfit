@@ -4,12 +4,12 @@ import { ErrorState, ScreenSkeleton } from "@/components/common/Feedback"
 import { Screen } from "@/components/common/Layout"
 import { CustomAmountSheet } from "@/components/screens/hydration/CustomAmountSheet"
 import { GoalBreakdownSheet } from "@/components/screens/hydration/GoalBreakdownSheet"
+import { HydrationBottle } from "@/components/screens/hydration/HydrationBottle"
 import { HydrationHeader } from "@/components/screens/hydration/HydrationHeader"
 import { HydrationSettingsSheet } from "@/components/screens/hydration/HydrationSettingsSheet"
 import { HydrationStatus } from "@/components/screens/hydration/HydrationStatus"
 import { HydrationTimeline } from "@/components/screens/hydration/HydrationTimeline"
 import { QuickAmounts } from "@/components/screens/hydration/QuickAmounts"
-import { WaterBottle } from "@/components/screens/hydration/WaterBottle"
 import { spacing } from "@/constants/theme"
 import type { HydrationState } from "@/hooks/screens/use-hydration"
 
@@ -49,7 +49,7 @@ export const HydrationScreen = ({
       {!isPending && !error ? (
         <>
           <View style={styles.overview}>
-            <WaterBottle {...bottle} />
+            <HydrationBottle {...bottle} />
             <HydrationStatus {...status} />
           </View>
 
@@ -73,7 +73,7 @@ export const HydrationScreen = ({
         </>
       ) : null}
     </Screen>
-    <AreaGlow area="water" />
+    <AreaGlow area="hydration" />
     <CustomAmountSheet {...customAmountSheet} />
     <HydrationSettingsSheet {...settingsSheet} />
     <GoalBreakdownSheet {...breakdownSheet} />

@@ -1,5 +1,5 @@
-import { WaterButton } from "@/components/common/WaterButton"
-import { CUSTOM_WATER_SUGGESTIONS } from "@/constants/hydration"
+import { HydrationButton } from "@/components/common/HydrationButton"
+import { CUSTOM_HYDRATION_SUGGESTIONS } from "@/constants/hydration"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { formatVolume } from "@/utils/units/format-volume"
 
@@ -10,8 +10,8 @@ type Props = {
 export const CustomSuggestions = ({ onSuggestionPress }: Props) => {
   const { unitSystem } = useUnitSystem()
 
-  return CUSTOM_WATER_SUGGESTIONS[unitSystem].map(amount => (
-    <WaterButton
+  return CUSTOM_HYDRATION_SUGGESTIONS[unitSystem].map(amount => (
+    <HydrationButton
       key={amount}
       label={formatVolume(amount, unitSystem)}
       accessibilityLabel={`Preencher ${formatVolume(amount, unitSystem)}`}

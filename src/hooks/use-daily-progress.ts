@@ -49,11 +49,11 @@ export const useDailyProgress = (): DailyProgress => {
   }
 
   if (hydration.data && hydration.data.targetConsumption > 0) {
-    const waterProgress = hydration.data.totalConsumed.inPercentage
+    const hydrationProgress = hydration.data.totalConsumed.inPercentage
 
     goals.push({
-      progress: clampProgress(waterProgress),
-      isReached: waterProgress >= 1,
+      progress: clampProgress(hydrationProgress),
+      isReached: hydrationProgress >= 1,
     })
   }
 

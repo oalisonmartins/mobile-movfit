@@ -4,7 +4,7 @@ import { formatVolume } from "@/utils/units/format-volume"
 
 const MILLILITERS_PER_LITER = 1000
 
-export const splitWaterTarget = (
+export const splitHydrationTarget = (
   target: number,
   unitSystem: UnitSystem,
   litersLabel: string,

@@ -12,7 +12,7 @@ const ICON_TILE_RADIUS = 14
 const TITLE_FONT_SIZE = 17
 
 export type NextAction = {
-  kind: "water" | "done" | "workout" | "meal"
+  kind: "hydration" | "done" | "workout" | "meal"
   title: string
   description: string
   actionLabel: string | null
@@ -24,7 +24,7 @@ const VISUALS: Record<NextAction["kind"], { icon: IconName; area: AreaName }> =
   {
     meal: { icon: "bowl", area: "diet" },
     workout: { icon: "dumbbell", area: "workout" },
-    water: { icon: "droplet", area: "water" },
+    hydration: { icon: "droplet", area: "hydration" },
     done: { icon: "sparkle", area: "today" },
   }
 

@@ -2,7 +2,7 @@ import { router } from "expo-router"
 import { Baby, Droplet, Dumbbell, Sun } from "lucide-react-native"
 import { useState } from "react"
 import type { GoalBreakdownItem } from "@/components/screens/hydration/GoalBreakdownSheet"
-import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
+import { DASHBOARD_QUICK_HYDRATION_AMOUNTS } from "@/constants/hydration"
 import { HYDRATION_COPY } from "@/copies/screens/hydration"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useDeleteHydrationEntry } from "@/hooks/mutations/hydration/use-delete-hydration-entry"
@@ -19,7 +19,7 @@ import { formatTime } from "@/utils/dates/format-time"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { describeGoalReasons } from "@/utils/hydration/describe-goal-reasons"
-import { formatWaterAmount } from "@/utils/hydration/format-water-amount"
+import { formatHydrationAmount } from "@/utils/hydration/format-hydration-amount"
 import { getBottleFillRatio } from "@/utils/hydration/get-bottle-fill-ratio"
 import { getGoalExtra } from "@/utils/hydration/get-goal-extra"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -58,7 +58,7 @@ const useHydration = () => {
   const goalReasons = breakdown ? describeGoalReasons(breakdown) : []
 
   const formatAmount = (amount: number) =>
-    formatWaterAmount({
+    formatHydrationAmount({
       amount,
       unitSystem,
       litersUnit: HYDRATION_COPY.litersUnit,
@@ -207,7 +207,7 @@ const useHydration = () => {
         formatVolume(target, unitSystem),
       ),
     },
-    quickAmounts: DASHBOARD_QUICK_WATER_AMOUNTS[unitSystem].map(amount => {
+    quickAmounts: DASHBOARD_QUICK_HYDRATION_AMOUNTS[unitSystem].map(amount => {
       const amountLabel = formatVolume(amount, unitSystem)
 
       return {
@@ -240,10 +240,10 @@ const useHydration = () => {
     settingsSheet: {
       isVisible: isSettingsVisible,
       targetLabel: formatAmount(target),
-      isReminderEnabled: notifications.water,
+      isReminderEnabled: notifications.hydration,
       onClose: closeSettings,
       onReminderChange: (isEnabled: boolean) =>
-        toggleReminder("water", isEnabled),
+        toggleReminder("hydration", isEnabled),
       onAdjustGoals: () => {
         closeSettings()
         router.push("/profile/preferences")

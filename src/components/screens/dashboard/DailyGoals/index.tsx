@@ -11,7 +11,7 @@ type Props = {
       description: string
       progress: number
     }
-    water: {
+    hydration: {
       value: string
       description: string
       progress: number
@@ -49,12 +49,12 @@ export const DailyGoals = ({
         onPress={onEatPress}
       />
       <Goal
-        area="water"
+        area="hydration"
         icon="droplet"
         label={TODAY_COPY.goals.drink}
-        value={goals.water.value}
-        description={goals.water.description}
-        progress={goals.water.progress}
+        value={goals.hydration.value}
+        description={goals.hydration.description}
+        progress={goals.hydration.progress}
         onPress={onDrinkPress}
       />
       <Goal
