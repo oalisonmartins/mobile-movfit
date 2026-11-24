@@ -15,7 +15,7 @@ import { useDailyProgress } from "@/hooks/use-daily-progress"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 import type { WeekSplitDay, WeekTrailStatus } from "@/types/training-volume"
 import type { WorkoutSession } from "@/types/workout-session"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
@@ -88,7 +88,7 @@ const useWorkout = () => {
   const streak = useWorkoutStreak()
   const { data: me } = useMe()
   const dailyProgress = useDailyProgress()
-  const activeSession = useWorkoutSessionStore(state => state.session)
+  const activeSession = useWorkoutSession(({ state }) => state.session)
   const today = getTodayWeekDay()
   const [selectedWeekDay, setSelectedWeekDay] = useState<WeekDay>(today)
   const [isMenuOpen, setIsMenuOpen] = useState(false)

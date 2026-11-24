@@ -1,6 +1,7 @@
 import { type NativeStackNavigationProp, useNavigation } from "expo-router"
 import { useEffect, useState } from "react"
-import { useTrainingGuideStore } from "@/stores/training-guide"
+import { useHydratedWorkoutGuide } from "@/hooks/workout-guide/use-hydrated-workout-guide"
+import { useWorkoutGuide } from "@/stores/workout-guide"
 
 const GUIDE_AUTO_OPEN_DELAY_IN_MS = 400
 
@@ -9,9 +10,11 @@ export const useGuideAutoOpen = () => {
     useNavigation<NativeStackNavigationProp<Record<string, undefined>>>()
   const [isGuideOpen, setIsGuideOpen] = useState(false)
   const [hasEnteredScreen, setHasEnteredScreen] = useState(false)
-  const hasSeenGuide = useTrainingGuideStore(state => state.hasSeenGuide)
-  const hasHydratedGuide = useTrainingGuideStore(state => state.hasHydrated)
-  const markGuideAsSeen = useTrainingGuideStore(state => state.markGuideAsSeen)
+  const hasSeenGuide = useWorkoutGuide(({ state }) => state.hasSeenGuide)
+  const hasHydratedGuide = useHydratedWorkoutGuide()
+  const markGuideAsSeen = useWorkoutGuide(
+    ({ actions }) => actions.markGuideAsSeen,
+  )
 
   useEffect(() => {
     return navigation.addListener("transitionEnd", () =>

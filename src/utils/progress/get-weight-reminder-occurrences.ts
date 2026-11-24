@@ -8,7 +8,7 @@ import {
 import {
   WEIGHT_REMINDER_INTERVAL_DAYS,
   WEIGHT_REMINDER_TIME_IN_SECONDS,
-} from "@/constants/notifications"
+} from "@/constants/notifications/weight-reminder"
 import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
 import { getNextWeekDayOccurrence } from "@/utils/dates/get-next-week-day-occurrence"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"

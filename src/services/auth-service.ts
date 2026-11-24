@@ -1,6 +1,7 @@
 import { protectedApi } from "@/lib/axios/protected-api"
 import { publicApi } from "@/lib/axios/public-api"
-import { Tokens, useSession } from "@/stores/session"
+import { useSession } from "@/stores/session"
+import { Tokens } from "@/stores/session/types"
 import type { SocialCredential } from "@/types/social-sign-in"
 import { toApiError } from "@/utils/to-api-error"
 import { localUserDataService } from "./local-user-data-service"
@@ -42,7 +43,7 @@ export const authService = {
 
       await sessionService.startSession(tokens)
     } catch (err) {
-      useSession.getState().clearSession()
+      useSession.getState().actions.clearSession()
       throw toApiError(err)
     }
   },
@@ -56,7 +57,7 @@ export const authService = {
 
       await sessionService.startSession(tokens)
     } catch (err) {
-      useSession.getState().clearSession()
+      useSession.getState().actions.clearSession()
       throw toApiError(err)
     }
   },
@@ -70,12 +71,12 @@ export const authService = {
 
       await sessionService.startSession(tokens)
     } catch (error) {
-      useSession.getState().clearSession()
+      useSession.getState().actions.clearSession()
       throw toApiError(error)
     }
   },
   signout: async () => {
-    const tokens = useSession.getState().tokens
+    const { tokens } = useSession.getState().state
 
     try {
       if (tokens) {

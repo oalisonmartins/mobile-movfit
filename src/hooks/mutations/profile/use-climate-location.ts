@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query"
 import { invalidateAfterLocationChange } from "@/lib/query/optimistic/location"
 import { deviceLocationService } from "@/services/device-location-service"
 import { profileService } from "@/services/profile-service"
-import { useClimateLocationStore } from "@/stores/climate-location"
+import { useClimateLocation } from "@/stores/climate-location"
 
 export class LocationPermissionDeniedError extends Error {}
 
@@ -17,8 +17,8 @@ const enableClimate = async () => {
 }
 
 export const useEnableClimateLocation = () => {
-  const setLastSyncedAt = useClimateLocationStore(
-    state => state.setLastSyncedAt,
+  const setLastSyncedAt = useClimateLocation(
+    ({ actions }) => actions.setLastSyncedAt,
   )
 
   return useMutation({
@@ -31,8 +31,8 @@ export const useEnableClimateLocation = () => {
 }
 
 export const useDisableClimateLocation = () => {
-  const setLastSyncedAt = useClimateLocationStore(
-    state => state.setLastSyncedAt,
+  const setLastSyncedAt = useClimateLocation(
+    ({ actions }) => actions.setLastSyncedAt,
   )
 
   return useMutation({

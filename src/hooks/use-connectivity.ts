@@ -1,14 +1,14 @@
 import { isToday } from "date-fns"
 import { CLOCK_FORMAT } from "@/constants/dates"
 import { CONNECTIVITY_COPY } from "@/copies/screens/connectivity"
-import { useConnectivityStore } from "@/stores/connectivity"
+import { useConnectivity as useConnectivityStore } from "@/stores/connectivity"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 
 const SHORT_DATE_FORMAT = "d MMM"
 
 export const useConnectivity = () => {
-  const isOffline = useConnectivityStore(state => state.isOffline)
-  const lastOnlineAt = useConnectivityStore(state => state.lastOnlineAt)
+  const isOffline = useConnectivityStore(({ state }) => state.isOffline)
+  const lastOnlineAt = useConnectivityStore(({ state }) => state.lastOnlineAt)
 
   return {
     isOffline,

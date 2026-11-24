@@ -16,7 +16,7 @@ import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { WeekDay } from "@/enums/workout"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { useWorkoutPlanDraftStore } from "@/stores/workout-plan-draft"
+import { useDraftWorkoutPlan } from "@/stores/draft-workout-plan"
 import type { SetTypeOption } from "@/types/set-type"
 import type { ExerciseDraft } from "@/types/workout-draft"
 import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
@@ -52,11 +52,17 @@ const usePlanExercise = () => {
     weekDay: WeekDay
     exerciseKey: string
   }>()
-  const mode = useWorkoutPlanDraftStore(state => state.mode)
-  const days = useWorkoutPlanDraftStore(state => state.days)
-  const updateDay = useWorkoutPlanDraftStore(state => state.updateDay)
-  const updateExercise = useWorkoutPlanDraftStore(state => state.updateExercise)
-  const removeExercise = useWorkoutPlanDraftStore(state => state.removeExercise)
+  const mode = useDraftWorkoutPlan(({ state }) => state.mode)
+  const days = useDraftWorkoutPlan(({ state }) => state.days)
+  const updateDay = useDraftWorkoutPlan(
+    ({ actions }) => actions.updateWorkoutDay,
+  )
+  const updateExercise = useDraftWorkoutPlan(
+    ({ actions }) => actions.updateExercise,
+  )
+  const removeExercise = useDraftWorkoutPlan(
+    ({ actions }) => actions.removeExercise,
+  )
   const setTypeOptions = useSetTypeOptions()
   const { unitSystem, units } = useUnitSystem()
   const [editingSetIndex, setEditingSetIndex] = useState<number | null>(null)

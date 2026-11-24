@@ -8,10 +8,10 @@ import {
 } from "@/hooks/mutations/profile/use-step-sync"
 import { toast } from "@/lib/toast"
 import { healthStepsService } from "@/services/health-steps-service"
-import { useStepSyncStore } from "@/stores/step-sync"
+import { useStepSync } from "@/stores/step-sync"
 
 export const useStepAdjustment = () => {
-  const isEnabled = useStepSyncStore(state => state.isEnabled)
+  const isEnabled = useStepSync(({ state }) => state.isEnabled)
   const enableSteps = useEnableStepSync()
   const disableSteps = useDisableStepSync()
   const isPending = enableSteps.isPending || disableSteps.isPending

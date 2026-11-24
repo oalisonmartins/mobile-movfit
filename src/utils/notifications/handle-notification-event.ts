@@ -1,5 +1,5 @@
 import { Event, EventType } from "@notifee/react-native"
-import { useNotificationsStore } from "@/stores/notifications"
+import { useNotifications } from "@/stores/notifications"
 import { ensureNotificationsHydrated } from "./ensure-notifications-hydrated"
 import { receiveNotification } from "./receive-notification"
 
@@ -23,9 +23,9 @@ export const handleNotificationEvent = async ({ type, detail }: Event) => {
   if (!receivedNotification) return null
 
   if (READ_EVENT_TYPES.includes(type)) {
-    useNotificationsStore
+    useNotifications
       .getState()
-      .markSourceAsRead(receivedNotification.sourceId)
+      .actions.markSourceAsRead(receivedNotification.sourceId)
   }
 
   return receivedNotification

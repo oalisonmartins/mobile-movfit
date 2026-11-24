@@ -1,7 +1,8 @@
 import axios from "axios"
 import { ApiError } from "@/api/errors"
 import { API_TIMEOUT_IN_MS } from "@/constants/api"
-import { Tokens, useSession } from "@/stores/session"
+import { useSession } from "@/stores/session"
+import { Tokens } from "@/stores/session/types"
 import { publicApi } from "./public-api"
 
 export const protectedApi = axios.create({
@@ -14,7 +15,7 @@ export const protectedApi = axios.create({
 })
 
 protectedApi.interceptors.request.use(reqConfig => {
-  const accessToken = useSession.getState().tokens?.accessToken
+  const accessToken = useSession.getState().state.tokens?.accessToken
 
   if (!accessToken) {
     throw new ApiError(
@@ -39,10 +40,10 @@ protectedApi.interceptors.response.use(
     if (error.response?.status === 401 && !original._retry) {
       original._retry = true
 
-      const refreshToken = useSession.getState().tokens?.refreshToken
+      const refreshToken = useSession.getState().state.tokens?.refreshToken
 
       if (!refreshToken) {
-        useSession.getState().clearSession()
+        useSession.getState().actions.clearSession()
         return Promise.reject(error)
       }
 
@@ -53,12 +54,12 @@ protectedApi.interceptors.response.use(
           .finally(() => (refreshPromise = null))
 
         const tokens = await refreshPromise
-        useSession.getState().setTokens(tokens)
+        useSession.getState().actions.setTokens(tokens)
 
         original.headers.Authorization = `Bearer ${tokens.accessToken}`
         return protectedApi(original)
       } catch (refreshError) {
-        useSession.getState().clearSession()
+        useSession.getState().actions.clearSession()
         return Promise.reject(refreshError)
       }
     }

@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { useUnistyles } from "react-native-unistyles"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 
 const REST_BAR_SPACE = 104
 const KEYBOARD_BOTTOM_OFFSET = 24
@@ -16,8 +16,8 @@ export const Content = ({ children }: Props) => {
     theme: { sizes },
   } = useUnistyles()
   const insets = useSafeAreaInsets()
-  const hasRestPanel = useWorkoutSessionStore(
-    state => state.restTimer !== null || state.isRestPromptVisible,
+  const hasRestPanel = useWorkoutSession(
+    ({ state }) => state.restTimer !== null || state.isRestPromptVisible,
   )
 
   return (

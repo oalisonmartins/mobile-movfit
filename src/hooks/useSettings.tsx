@@ -3,6 +3,7 @@ import { router } from "expo-router"
 import { Moon, Settings as SettingsIcon, Sun } from "lucide-react-native"
 import { useState } from "react"
 import { LANGUAGE_OPTIONS } from "@/constants/labels"
+import { NOTIFICATION_OPTIONS } from "@/constants/notifications/preferences"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { SETTINGS_COPY } from "@/copies/screens/settings"
 import type { UnitSystem } from "@/enums/profile"
@@ -13,8 +14,9 @@ import { useProfile } from "@/hooks/queries/profile/use-profile"
 import { useMe } from "@/hooks/queries/user/use-me"
 import useSignout from "@/hooks/useSignout"
 import { toast } from "@/lib/toast"
-import { NOTIFICATION_OPTIONS, usePreferences } from "@/stores/preferences"
-import { type ThemeMode, useThemeStore } from "@/stores/theme"
+import { usePreferences } from "@/stores/preferences"
+import { useTheme } from "@/stores/theme"
+import { ThemeMode } from "@/stores/theme/types"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
 import { languageFromLocale } from "@/utils/language-from-locale"
 
@@ -37,16 +39,18 @@ interface RegionOptions {
 }
 
 const useSettings = () => {
-  const mode = useThemeStore(state => state.mode)
-  const setMode = useThemeStore(state => state.setMode)
+  const mode = useTheme(({ state }) => state.mode)
+  const setMode = useTheme(({ actions }) => actions.setMode)
   const { data: me } = useMe()
   const profile = useProfile(me.id)
   const updateProfile = useUpdateProfile()
   const exportData = useExportData()
   const deleteAccount = useDeleteAccount()
   const { signout, isPending: isSigningOut } = useSignout()
-  const notifications = usePreferences(state => state.notifications)
-  const setNotifications = usePreferences(state => state.setNotifications)
+  const {
+    state: { notifications },
+    actions: { setNotifications },
+  } = usePreferences()
   const [draftRegion, setDraftRegion] = useState<RegionOptions | null>(null)
   const [isSignoutOpen, setIsSignoutOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
@@ -119,7 +123,10 @@ const useSettings = () => {
       label: SETTINGS_COPY.reminderLabels[option.id],
       value: notifications[option.id],
       onValueChange: (isEnabled: boolean) =>
-        setNotifications({ ...notifications, [option.id]: isEnabled }),
+        setNotifications({
+          ...notifications,
+          [option.id]: isEnabled,
+        }),
     })),
     exportData: {
       isLoading: exportData.isPending,

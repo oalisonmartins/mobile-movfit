@@ -5,7 +5,7 @@ import { Text } from "@/components/common/Text"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import type { SetTypeOption } from "@/types/set-type"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
@@ -15,7 +15,7 @@ const { setType: COPY } = WORKOUT_EXECUTION_COPY
 export const SetTypeSheet = () => {
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
     useWorkoutSession()
-  const updateSet = useWorkoutSessionStore(state => state.updateSet)
+  const updateSet = useWorkoutSessionStore(({ actions }) => actions.updateSet)
 
   const isVisible = setEditor?.mode === "type"
   const setIndex = exercise.sets.findIndex(

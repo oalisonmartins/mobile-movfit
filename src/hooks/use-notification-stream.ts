@@ -3,7 +3,7 @@ import { useEffect } from "react"
 import EventSource from "react-native-sse"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
-import { useNotificationsStore } from "@/stores/notifications"
+import { useNotifications } from "@/stores/notifications"
 import { useSession } from "@/stores/session"
 import type { AppNotification } from "@/types/notification"
 
@@ -19,10 +19,10 @@ interface StreamPayload {
 const RECONNECT_INTERVAL_IN_MS = secondsToMilliseconds(30)
 
 export const useNotificationStream = (enabled: boolean) => {
-  const push = useNotificationsStore(state => state.push)
+  const push = useNotifications(({ actions }) => actions.push)
 
   useEffect(() => {
-    const { tokens } = useSession.getState()
+    const { tokens } = useSession.getState().state
 
     if (!enabled || !tokens) {
       return

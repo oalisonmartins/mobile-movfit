@@ -24,10 +24,7 @@ import { useMacroTargetSuggestion } from "@/hooks/use-macro-target-suggestion"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
-import {
-  getEntryOrderKey,
-  useMealEntryOrderStore,
-} from "@/stores/meal-entry-order"
+import { useMealEntryOrder } from "@/stores/meal-entry-order"
 import type { DietMeal } from "@/types/diet"
 import type { NutritionEntry } from "@/types/nutrition-entry"
 import { capitalize } from "@/utils/capitalize"
@@ -40,6 +37,7 @@ import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { getInitials } from "@/utils/get-initials"
 import { getDayCalorieDelta } from "@/utils/macro-target/get-day-calorie-delta"
+import { getEntryOrderKey } from "@/utils/meal-entry-order/get-meal-entry-order-key"
 import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
 import { pickMealIcon } from "@/utils/meals/pick-meal-icon"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -132,8 +130,10 @@ const useDiet = () => {
   const suggestion = useMacroTargetSuggestion()
   const entries = useNutritionEntries(selectedDate)
   const { unitSystem } = useUnitSystem()
-  const entryOrders = useMealEntryOrderStore(state => state.entryOrders)
-  const setEntryOrder = useMealEntryOrderStore(state => state.setEntryOrder)
+  const entryOrders = useMealEntryOrder(({ state }) => state.entryOrders)
+  const setEntryOrder = useMealEntryOrder(
+    ({ actions }) => actions.setEntryOrder,
+  )
   const [expandedMealIds, setExpandedMealIds] = useState<string[]>([])
   const loggedDays = useNutritionLoggedDays(firstRecentDay, today)
   const createEntries = useCreateNutritionEntries()

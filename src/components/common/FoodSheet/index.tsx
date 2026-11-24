@@ -21,7 +21,7 @@ import { FOOD_SHEET_COPY } from "@/copies/screens/food-sheet"
 import { useFoodSearch } from "@/hooks/queries/food/use-food-search"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { useRecentFoodsStore } from "@/stores/recent-foods"
+import { useRecentFoods } from "@/stores/recent-foods"
 import type { DietMeal, Food } from "@/types/diet"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { clamp } from "@/utils/numbers/clamp"
@@ -72,7 +72,7 @@ export const FoodSheet = ({
   const {
     theme: { colors, spacing, sizes },
   } = useUnistyles()
-  const recentFoods = useRecentFoodsStore(state => state.items)
+  const recentFoods = useRecentFoods(({ state }) => state.items)
   const [term, setTerm] = useState("")
   const debouncedTerm = useDebouncedValue(term.trim())
   const search = useFoodSearch(debouncedTerm)

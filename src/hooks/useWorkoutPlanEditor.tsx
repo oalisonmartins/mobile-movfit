@@ -22,16 +22,14 @@ import { useGuideAutoOpen } from "@/hooks/use-guide-auto-open"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
-import {
-  toDraftSnapshot,
-  useWorkoutPlanDraftStore,
-} from "@/stores/workout-plan-draft"
+import { useDraftWorkoutPlan } from "@/stores/draft-workout-plan"
 import { parseInteger } from "@/utils/numbers/parse-integer"
 import { buildUpdateWorkoutPlanInput } from "@/utils/workouts/build-update-workout-plan-input"
 import { buildWorkoutPlanInput } from "@/utils/workouts/build-workout-plan-input"
 import { countWorkingSets } from "@/utils/workouts/count-working-sets"
 import { createDayDraftsFromPlan } from "@/utils/workouts/create-day-drafts-from-plan"
 import { hasSystemSetTypes } from "@/utils/workouts/set-types/has-system-set-types"
+import { toDraftWorkoutPlanSnapshot } from "@/utils/workouts/to-draft-workout-plan-snapshot"
 import { validateWorkoutPlanDraft } from "@/utils/workouts/validate-workout-plan-draft"
 
 const useWorkoutPlanEditor = () => {
@@ -44,8 +42,16 @@ const useWorkoutPlanEditor = () => {
   const createPlan = useCreateWorkoutPlan()
   const updatePlan = useUpdateWorkoutPlan()
   const { unitSystem } = useUnitSystem()
-  const draft = useWorkoutPlanDraftStore()
-  const startDraft = useWorkoutPlanDraftStore(state => state.start)
+  const {
+    state: draft,
+    actions: {
+      startDraftWorkoutPlan: startDraft,
+      updateWorkoutDay,
+      setMode,
+      setName,
+      resetDraftWorkoutPlan,
+    },
+  } = useDraftWorkoutPlan()
   const [errors, setErrors] = useState<Record<string, string>>({})
   const guide = useGuideAutoOpen()
   const [isDiscardOpen, setIsDiscardOpen] = useState(false)
@@ -115,14 +121,14 @@ const useWorkoutPlanEditor = () => {
     if (!day) return
 
     if (!day.isRest) {
-      draft.updateDay(weekDay, { isRest: true })
+      updateWorkoutDay(weekDay, { isRest: true })
       return
     }
 
     const nextLetter =
       getWeekDayLetters([...trainingWeekDays, weekDay]).get(weekDay) ?? ""
 
-    draft.updateDay(weekDay, {
+    updateWorkoutDay(weekDay, {
       isRest: false,
       name:
         day.name.trim() ||
@@ -135,12 +141,12 @@ const useWorkoutPlanEditor = () => {
   }
 
   const changeMode = (mode: WorkoutPlanMode) => {
-    draft.setMode(mode)
+    setMode(mode)
 
     if (mode !== "BASIC") return
 
     for (const day of draft.days) {
-      draft.updateDay(day.weekDay, {
+      updateWorkoutDay(day.weekDay, {
         exercises: day.exercises.map(exercise => ({
           ...exercise,
           setTypeIds: exercise.setTypeIds.map(() => DEFAULT_SET_TYPE_ID),
@@ -160,7 +166,7 @@ const useWorkoutPlanEditor = () => {
 
   const finish = (message: string) => {
     toast.success(message)
-    draft.reset()
+    resetDraftWorkoutPlan()
     router.dismissTo("/workout")
   }
 
@@ -216,12 +222,13 @@ const useWorkoutPlanEditor = () => {
   }
 
   const leave = () => {
-    draft.reset()
+    resetDraftWorkoutPlan()
     router.back()
   }
 
   const isDirty =
-    draft.isStarted && toDraftSnapshot(draft) !== draft.initialSnapshot
+    draft.isStarted &&
+    toDraftWorkoutPlanSnapshot(draft) !== draft.initialSnapshot
 
   const describeDayError = (dayIndex: number) =>
     Object.entries(errors).find(([key]) => key.startsWith(`${dayIndex}.`))?.[1]
@@ -239,7 +246,7 @@ const useWorkoutPlanEditor = () => {
     name: {
       value: draft.name,
       error: errors.name,
-      onChangeText: draft.setName,
+      onChangeText: setName,
     },
     days: {
       hint: WORKOUT_PLAN_EDITOR_COPY.describeDaysHint(trainingWeekDays.length),

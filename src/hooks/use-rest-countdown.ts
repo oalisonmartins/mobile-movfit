@@ -1,13 +1,13 @@
 import * as Haptics from "expo-haptics"
 import { useEffect, useState } from "react"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 
 const TICK_IN_MS = 250
 const MILLISECONDS_IN_SECOND = 1000
 
 export const useRestCountdown = () => {
-  const restTimer = useWorkoutSessionStore(state => state.restTimer)
-  const completeRest = useWorkoutSessionStore(state => state.completeRest)
+  const restTimer = useWorkoutSession(({ state }) => state.restTimer)
+  const completeRest = useWorkoutSession(({ actions }) => actions.completeRest)
   const [now, setNow] = useState(Date.now())
 
   useEffect(() => {

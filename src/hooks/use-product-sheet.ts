@@ -9,7 +9,7 @@ import { useCreateNutritionEntry } from "@/hooks/mutations/nutrition/use-create-
 import type { LoggingMeal } from "@/hooks/use-logging-meal"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { toast } from "@/lib/toast"
-import { useRecentFoodsStore } from "@/stores/recent-foods"
+import { useRecentFoods } from "@/stores/recent-foods"
 import type { Food } from "@/types/diet"
 import { scaleMacros } from "@/utils/foods/scale-macros"
 import { clamp } from "@/utils/numbers/clamp"
@@ -48,8 +48,8 @@ export const useProductSheet = ({
   } = useUnistyles()
   const { unitSystem } = useUnitSystem()
   const amountInput = FOOD_AMOUNT_INPUT[unitSystem]
-  const recentFoods = useRecentFoodsStore(state => state.items)
-  const addRecentFood = useRecentFoodsStore(state => state.add)
+  const recentFoods = useRecentFoods(({ state }) => state.items)
+  const addRecentFood = useRecentFoods(({ actions }) => actions.add)
   const createEntry = useCreateNutritionEntry()
   const [food, setFood] = useState<Food | null>(null)
   const [amount, setAmount] = useState<number>(amountInput.initial)

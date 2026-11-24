@@ -1,10 +1,10 @@
 import { useMemo } from "react"
 import { DEFAULT_MEAL_TYPES } from "@/constants/meal-types"
-import { useCustomMealTypes } from "@/stores/custom-meal-types"
+import { useCustomMealType } from "@/stores/custom-meal-type"
 import type { MealTypeOption } from "@/types/meal-type"
 
 export const useMealTypeOptions = () => {
-  const customMealTypes = useCustomMealTypes(state => state.items)
+  const customMealTypes = useCustomMealType(({ state }) => state.items)
 
   return useMemo<MealTypeOption[]>(
     () => [

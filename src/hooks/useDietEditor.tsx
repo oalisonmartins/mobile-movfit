@@ -16,7 +16,7 @@ import { useMealTypeOptions } from "@/hooks/use-meal-type-options"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
-import { useCustomMealTypes } from "@/stores/custom-meal-types"
+import { useCustomMealType } from "@/stores/custom-meal-type"
 import type {
   MealDraft,
   MealFoodDraft,
@@ -141,7 +141,7 @@ const useDietEditor = (mode: DietEditorMode) => {
   const dietMeals = useDietMeals(editedDietId)
   const progress = useNutritionProgress(toApiDate(nowInTimezone()))
   const mealTypeOptions = useMealTypeOptions()
-  const addCustomMealType = useCustomMealTypes(state => state.add)
+  const addCustomMealType = useCustomMealType(({ actions }) => actions.create)
   const createDiet = useCreateDiet()
   const updateDiet = useUpdateDiet()
   const keySequence = useRef(0)

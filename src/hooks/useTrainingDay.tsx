@@ -6,7 +6,7 @@ import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-day
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"
 import { describeGoalsReached } from "@/utils/workouts/describe-goals-reached"
@@ -32,7 +32,7 @@ const useTrainingDay = () => {
   const planDays = useWorkoutPlanDays(planId)
   const history = useWorkoutHistory()
   const setTypeOptions = useSetTypeOptions()
-  const activeSession = useWorkoutSessionStore(state => state.session)
+  const activeSession = useWorkoutSession(({ state }) => state.session)
 
   const workoutDays = planDays.data ?? []
   const weekSplit = buildWeekSplit(workoutDays)

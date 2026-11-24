@@ -12,7 +12,7 @@ import { useExerciseSearch } from "@/hooks/queries/exercise/use-exercise-search"
 import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { useWorkoutPlanDraftStore } from "@/stores/workout-plan-draft"
+import { useDraftWorkoutPlan } from "@/stores/draft-workout-plan"
 import type { Exercise } from "@/types/exercise"
 import { createExerciseDraftFromCatalog } from "@/utils/workouts/create-exercise-draft-from-catalog"
 
@@ -20,10 +20,12 @@ const { picker: COPY } = WORKOUT_PLAN_EDITOR_COPY
 
 const useExercisePicker = () => {
   const { weekDay } = useLocalSearchParams<{ weekDay: WeekDay }>()
-  const day = useWorkoutPlanDraftStore(state =>
+  const day = useDraftWorkoutPlan(({ state }) =>
     state.days.find(currentDay => currentDay.weekDay === weekDay),
   )
-  const addExercises = useWorkoutPlanDraftStore(state => state.addExercises)
+  const addExercises = useDraftWorkoutPlan(
+    ({ actions }) => actions.addExercises,
+  )
   const preference = useWorkoutPreference()
   const { unitSystem } = useUnitSystem()
   const [term, setTerm] = useState("")

@@ -1,8 +1,8 @@
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
 
 export const describeNextSet = () => {
-  const { session, currentExerciseIndex } = useWorkoutSessionStore.getState()
+  const { session, currentExerciseIndex } = useWorkoutSession.getState().state
 
   if (!session) return "Hora de voltar ao treino."
 

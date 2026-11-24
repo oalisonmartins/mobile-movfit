@@ -1,17 +1,17 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { authTokensKeys } from "@/constants/auth/tokens-keys"
 import { queryClient } from "@/lib/query/client"
-import { useClimateLocationStore } from "@/stores/climate-location"
-import { useCustomMealTypes } from "@/stores/custom-meal-types"
-import { useFirstDayChecklistStore } from "@/stores/first-day-checklist"
-import { useMealEntryOrderStore } from "@/stores/meal-entry-order"
-import { useNotificationsStore } from "@/stores/notifications"
-import { useRecentFoodsStore } from "@/stores/recent-foods"
+import { useClimateLocation } from "@/stores/climate-location"
+import { useCustomMealType } from "@/stores/custom-meal-type"
+import { useFirstDayChecklist } from "@/stores/first-day-checklist"
+import { useMealEntryOrder } from "@/stores/meal-entry-order"
+import { useNotifications } from "@/stores/notifications"
+import { useRecentFoods } from "@/stores/recent-foods"
 import { useSession } from "@/stores/session"
-import { useStepSyncStore } from "@/stores/step-sync"
+import { useStepSync } from "@/stores/step-sync"
 import { useWeightReminder } from "@/stores/weight-reminder"
-import { useWorkoutSessionStore } from "@/stores/workout"
-import { useWorkoutHistoryStore } from "@/stores/workout-history"
+import { useWorkoutHistory } from "@/stores/workout-history"
+import { useWorkoutSession } from "@/stores/workout-session"
 import { weightReminderService } from "./weight-reminder-service"
 
 interface ResettableStore<State> {
@@ -25,19 +25,19 @@ const resetStore = <State>(store: ResettableStore<State>) => {
 
 export const localUserDataService = {
   clear: async () => {
-    useSession.getState().clearSession()
+    useSession.getState().actions.clearSession()
     queryClient.clear()
 
-    resetStore(useClimateLocationStore)
-    resetStore(useCustomMealTypes)
-    resetStore(useFirstDayChecklistStore)
-    resetStore(useMealEntryOrderStore)
-    resetStore(useNotificationsStore)
-    resetStore(useRecentFoodsStore)
-    resetStore(useStepSyncStore)
+    resetStore(useClimateLocation)
+    resetStore(useCustomMealType)
+    resetStore(useFirstDayChecklist)
+    resetStore(useMealEntryOrder)
+    resetStore(useNotifications)
+    resetStore(useRecentFoods)
+    resetStore(useStepSync)
     resetStore(useWeightReminder)
-    resetStore(useWorkoutSessionStore)
-    resetStore(useWorkoutHistoryStore)
+    resetStore(useWorkoutSession)
+    resetStore(useWorkoutHistory)
 
     await Promise.all([
       AsyncStorage.removeItem(authTokensKeys.accessToken),

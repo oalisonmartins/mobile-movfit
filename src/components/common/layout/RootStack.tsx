@@ -21,7 +21,7 @@ export const RootStack = () => {
     theme: { colors, scheme },
   } = useUnistyles()
 
-  const { tokens } = useSession()
+  const tokens = useSession(({ state }) => state.tokens)
   const { isRestoring } = useRestoreSession()
   const me = useQuery({ ...meOptions(), enabled: tokens !== null })
 

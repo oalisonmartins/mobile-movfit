@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { AppState } from "react-native"
 import { stepSyncService } from "@/services/step-sync-service"
-import { useStepSyncStore } from "@/stores/step-sync"
+import { useStepSync } from "@/stores/step-sync"
 
 const syncSteps = async () => {
   try {
@@ -12,7 +12,7 @@ const syncSteps = async () => {
 }
 
 export const useStepCountSync = (enabled: boolean) => {
-  const isStepSyncEnabled = useStepSyncStore(state => state.isEnabled)
+  const isStepSyncEnabled = useStepSync(({ state }) => state.isEnabled)
   const isActive = enabled && isStepSyncEnabled
 
   useEffect(() => {

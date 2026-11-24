@@ -3,7 +3,7 @@ import { invalidateAfterStepsChange } from "@/lib/query/optimistic/steps"
 import { healthStepsService } from "@/services/health-steps-service"
 import { stepCountService } from "@/services/step-count-service"
 import { stepSyncService } from "@/services/step-sync-service"
-import { useStepSyncStore } from "@/stores/step-sync"
+import { useStepSync } from "@/stores/step-sync"
 
 export class StepsUnavailableError extends Error {}
 
@@ -18,7 +18,9 @@ const enableSteps = async () => {
 
   if (!isGranted) throw new StepsPermissionDeniedError()
 
-  const { setEnabled, setLastSyncedAt } = useStepSyncStore.getState()
+  const {
+    actions: { setEnabled, setLastSyncedAt },
+  } = useStepSync.getState()
 
   setEnabled(true)
   setLastSyncedAt(null)
@@ -26,7 +28,9 @@ const enableSteps = async () => {
 }
 
 const disableSteps = async () => {
-  const { setEnabled, setLastSyncedAt } = useStepSyncStore.getState()
+  const {
+    actions: { setEnabled, setLastSyncedAt },
+  } = useStepSync.getState()
 
   await stepCountService.removeAll()
   setEnabled(false)

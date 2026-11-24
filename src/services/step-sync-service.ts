@@ -1,6 +1,6 @@
 import { healthStepsService } from "@/services/health-steps-service"
 import { stepCountService } from "@/services/step-count-service"
-import { useStepSyncStore } from "@/stores/step-sync"
+import { useStepSync } from "@/stores/step-sync"
 import { getRecentDayStarts } from "@/utils/dates/get-recent-day-starts"
 
 const FIRST_SYNC_DAYS = 30
@@ -14,7 +14,10 @@ const isDue = (lastSyncedAt: string | null) =>
 export const stepSyncService = {
   syncNow: async () => {
     const { source } = healthStepsService
-    const { lastSyncedAt, setLastSyncedAt } = useStepSyncStore.getState()
+    const {
+      state: { lastSyncedAt },
+      actions: { setLastSyncedAt },
+    } = useStepSync.getState()
 
     if (!source) return
 
@@ -33,7 +36,7 @@ export const stepSyncService = {
     setLastSyncedAt(new Date().toISOString())
   },
   syncIfDue: async () => {
-    const { isEnabled, lastSyncedAt } = useStepSyncStore.getState()
+    const { isEnabled, lastSyncedAt } = useStepSync.getState().state
 
     if (!isEnabled || !isDue(lastSyncedAt)) return
 

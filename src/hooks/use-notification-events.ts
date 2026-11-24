@@ -2,21 +2,19 @@ import notifee, { Event, EventType } from "@notifee/react-native"
 import { router } from "expo-router"
 import { useEffect } from "react"
 import { AppState } from "react-native"
-import { NOTIFICATION_ROUTES } from "@/constants/notifications"
+import { NOTIFICATION_ROUTES } from "@/constants/notifications/inbox"
 import { NOTIFICATIONS_COPY } from "@/copies/screens/notifications"
 import { toast } from "@/lib/toast"
 import { handleNotificationEvent } from "@/utils/notifications/handle-notification-event"
-import {
-  handleRestTimerEvent,
-  shouldOpenSessionAfterRestTimerEvent,
-} from "@/utils/notifications/rest-timer/handle-rest-timer-event"
+import { handleRestTimerEvent } from "@/utils/notifications/rest-timer/handle-rest-timer-event"
+import { shouldOpenWorkoutSessionAfterRestTimerEvent } from "@/utils/notifications/rest-timer/should-open-workout-session-after-rest-timer-event"
 import { syncDisplayedNotifications } from "@/utils/notifications/sync-displayed-notifications"
 
 const PRESS_EVENT_TYPES = [EventType.PRESS, EventType.ACTION_PRESS]
 
 const openNotificationRoute = async (event: Event) => {
   if (await handleRestTimerEvent(event)) {
-    if (shouldOpenSessionAfterRestTimerEvent(event))
+    if (shouldOpenWorkoutSessionAfterRestTimerEvent(event))
       router.navigate("/workout/execute")
 
     return

@@ -3,9 +3,9 @@ import {
   WEIGHT_REMINDER_CHANNEL,
   WEIGHT_REMINDER_ID_PREFIX,
   WEIGHT_REMINDER_SCHEDULED_COUNT,
-} from "@/constants/notifications"
+} from "@/constants/notifications/weight-reminder"
 import type { NotificationData } from "@/schemas/notification"
-import type { WeightReminderSettings } from "@/stores/weight-reminder"
+import type { WeightReminderSettings } from "@/stores/weight-reminder/types"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { hasNotificationPermission } from "@/utils/notifications/has-notification-permission"
 import { getWeightReminderOccurrences } from "@/utils/progress/get-weight-reminder-occurrences"

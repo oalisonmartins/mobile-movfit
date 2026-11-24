@@ -1,7 +1,7 @@
-import { useWorkoutHistoryStore } from "@/stores/workout-history"
+import { useWorkoutHistory } from "@/stores/workout-history"
 
 export const useWorkoutSessionDetail = (sessionId: string | undefined) => {
-  return useWorkoutHistoryStore(state =>
+  return useWorkoutHistory(({ state }) =>
     state.sessions.find(session => session.id === sessionId),
   )
 }

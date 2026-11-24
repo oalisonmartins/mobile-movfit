@@ -1,10 +1,10 @@
 import { router } from "expo-router"
 import { useEffect } from "react"
-import { NOTIFICATION_ROUTES } from "@/constants/notifications"
+import { NOTIFICATION_ROUTES } from "@/constants/notifications/inbox"
 import { NOTIFICATIONS_COPY } from "@/copies/screens/notifications"
 import { toast } from "@/lib/toast"
 import { notificationService } from "@/services/notification-service"
-import { useNotificationsStore } from "@/stores/notifications"
+import { useNotifications } from "@/stores/notifications"
 import type { AppNotification } from "@/types/notification"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { formatTime } from "@/utils/dates/format-time"
@@ -12,8 +12,8 @@ import { groupNotificationsByDay } from "@/utils/notifications/group-notificatio
 
 const hasTime = (receivedAt: string) => receivedAt.includes("T")
 
-const useNotifications = () => {
-  const items = useNotificationsStore(state => state.items)
+const useNotificationsScreen = () => {
+  const items = useNotifications(({ state }) => state.items)
 
   useEffect(() => {
     notificationService.removeExpired()
@@ -55,6 +55,6 @@ const useNotifications = () => {
   }
 }
 
-export type NotificationsState = ReturnType<typeof useNotifications>
+export type NotificationsState = ReturnType<typeof useNotificationsScreen>
 
-export default useNotifications
+export default useNotificationsScreen

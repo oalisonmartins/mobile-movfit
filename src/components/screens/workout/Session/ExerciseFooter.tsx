@@ -5,7 +5,7 @@ import { useUnistyles } from "react-native-unistyles"
 import { Button } from "@/components/common/Button"
 import { motion, radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import { useWorkoutSession } from "./context"
 import { RestBar } from "./RestBar"
 import { RestFinishedPrompt } from "./RestFinishedPrompt"
@@ -24,7 +24,9 @@ export const ExerciseFooter = ({ onFinish }: Props) => {
   } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { session, exerciseIndex } = useWorkoutSession()
-  const goToExercise = useWorkoutSessionStore(state => state.goToExercise)
+  const goToExercise = useWorkoutSessionStore(
+    ({ actions }) => actions.goToExercise,
+  )
   const isFirstExercise = exerciseIndex === 0
   const isLastExercise = exerciseIndex === session.exercises.length - 1
 

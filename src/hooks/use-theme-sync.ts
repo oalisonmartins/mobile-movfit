@@ -1,9 +1,9 @@
 import { useEffect } from "react"
 import { UnistylesRuntime } from "react-native-unistyles"
-import { useThemeStore } from "@/stores/theme"
+import { useTheme } from "@/stores/theme"
 
 export const useThemeSync = () => {
-  const mode = useThemeStore(state => state.mode)
+  const mode = useTheme(({ state }) => state.mode)
 
   useEffect(() => {
     if (mode === "system") {

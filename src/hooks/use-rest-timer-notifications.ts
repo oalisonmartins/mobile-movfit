@@ -1,11 +1,11 @@
 import { useEffect } from "react"
 import { AppState } from "react-native"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 import { cancelRestTimerNotifications } from "@/utils/notifications/rest-timer/cancel-rest-timer-notifications"
 import { scheduleRestTimerNotifications } from "@/utils/notifications/rest-timer/schedule-rest-timer-notifications"
 
 const syncRestTimerNotifications = async (isAppActive: boolean) => {
-  const { restTimer } = useWorkoutSessionStore.getState()
+  const { restTimer } = useWorkoutSession.getState().state
 
   try {
     if (isAppActive || !restTimer) {

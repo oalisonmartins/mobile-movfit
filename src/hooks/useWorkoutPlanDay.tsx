@@ -4,7 +4,7 @@ import { WEEK_DAY_LABELS } from "@/constants/labels"
 import { MAX_SUGGESTED_SESSION_MINUTES } from "@/constants/workout-templates"
 import { WORKOUT_PLAN_EDITOR_COPY } from "@/copies/screens/workout-plan-editor"
 import type { WeekDay } from "@/enums/workout"
-import { useWorkoutPlanDraftStore } from "@/stores/workout-plan-draft"
+import { useDraftWorkoutPlan } from "@/stores/draft-workout-plan"
 import { parseInteger } from "@/utils/numbers/parse-integer"
 import { countWorkingSets } from "@/utils/workouts/count-working-sets"
 
@@ -19,9 +19,13 @@ const DAY_TYPE_OPTIONS: { value: DayType; label: string }[] = [
 
 const useWorkoutPlanDay = () => {
   const { weekDay } = useLocalSearchParams<{ weekDay: WeekDay }>()
-  const days = useWorkoutPlanDraftStore(state => state.days)
-  const updateDay = useWorkoutPlanDraftStore(state => state.updateDay)
-  const moveExercise = useWorkoutPlanDraftStore(state => state.moveExercise)
+  const days = useDraftWorkoutPlan(({ state }) => state.days)
+  const updateDay = useDraftWorkoutPlan(
+    ({ actions }) => actions.updateWorkoutDay,
+  )
+  const moveExercise = useDraftWorkoutPlan(
+    ({ actions }) => actions.moveExercise,
+  )
   const day = days.find(currentDay => currentDay.weekDay === weekDay)
   const trainingWeekDays = days
     .filter(currentDay => !currentDay.isRest)

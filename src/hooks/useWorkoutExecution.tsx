@@ -7,8 +7,9 @@ import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout
 import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
 import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
 import { useUnitSystem } from "@/hooks/use-unit-system"
+import { useHydratedWorkoutSession } from "@/hooks/workout-session/use-hydrated-workout-session"
 import { toast } from "@/lib/toast"
-import { useSessionHydrated, useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 import { requestNotificationPermission } from "@/utils/notifications/request-notification-permission"
 import { createSessionFromDay } from "@/utils/workouts/sessions/create-session-from-day"
 
@@ -21,14 +22,18 @@ const useWorkoutExecution = () => {
   const { day: dayId } = useLocalSearchParams<{ day: string }>()
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
-  const session = useWorkoutSessionStore(state => state.session)
-  const currentExerciseIndex = useWorkoutSessionStore(
-    state => state.currentExerciseIndex,
+  const session = useWorkoutSession(({ state }) => state.session)
+  const currentExerciseIndex = useWorkoutSession(
+    ({ state }) => state.currentExerciseIndex,
   )
-  const startSession = useWorkoutSessionStore(state => state.start)
-  const finishSession = useWorkoutSessionStore(state => state.finish)
-  const discardSession = useWorkoutSessionStore(state => state.discard)
-  const isSessionHydrated = useSessionHydrated()
+  const startSession = useWorkoutSession(({ actions }) => actions.startSession)
+  const finishSession = useWorkoutSession(
+    ({ actions }) => actions.finishSession,
+  )
+  const discardSession = useWorkoutSession(
+    ({ actions }) => actions.discardSession,
+  )
+  const isSessionHydrated = useHydratedWorkoutSession()
   const workoutSetTypes = useWorkoutSetTypes()
   const { unitSystem } = useUnitSystem()
   const isHydrated = isSessionHydrated && !workoutSetTypes.isPending

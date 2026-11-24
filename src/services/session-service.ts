@@ -4,7 +4,8 @@ import { protectedApi } from "@/lib/axios/protected-api"
 import { publicApi } from "@/lib/axios/public-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
-import { Tokens, useSession } from "@/stores/session"
+import { useSession } from "@/stores/session"
+import { Tokens } from "@/stores/session/types"
 import { User } from "@/types/user"
 import { isIncompleteOnboardingError } from "@/utils/is-incomplete-onboarding-error"
 import { toApiError } from "@/utils/to-api-error"
@@ -24,13 +25,16 @@ export const sessionService = {
       })
 
       queryClient.setQueryData(keys.users.me(), me)
-      useSession.getState().setSession({ tokens })
+      useSession.getState().actions.setSession({ tokens })
     } catch {
-      useSession.getState().setTokens(tokens)
+      useSession.getState().actions.setTokens(tokens)
     }
   },
   restoreSession: async () => {
-    const { tokens, clearSession } = useSession.getState()
+    const {
+      state: { tokens },
+      actions: { clearSession },
+    } = useSession.getState()
 
     if (!tokens) return
 

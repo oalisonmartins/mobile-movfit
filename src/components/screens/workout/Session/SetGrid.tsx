@@ -6,7 +6,7 @@ import { Text } from "@/components/common/Text"
 import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { useWorkoutSession } from "./context"
 import {
@@ -28,8 +28,8 @@ export const SetGrid = () => {
   } = useUnistyles()
   const { exercise, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const { units } = useUnitSystem()
-  const addSet = useWorkoutSessionStore(state => state.addSet)
-  const moveSet = useWorkoutSessionStore(state => state.moveSet)
+  const addSet = useWorkoutSessionStore(({ actions }) => actions.addSet)
+  const moveSet = useWorkoutSessionStore(({ actions }) => actions.moveSet)
   const set = colors.workout.run.set
 
   const labels = getSetLabels(exercise.sets, setTypeOptions)

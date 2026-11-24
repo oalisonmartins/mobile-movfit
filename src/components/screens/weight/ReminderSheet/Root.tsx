@@ -3,13 +3,11 @@ import { BottomSheet } from "@/components/common/BottomSheet"
 import { WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
 import { PROGRESS_COPY } from "@/copies/screens/progress"
 import { toast } from "@/lib/toast"
-import {
-  getWeightReminderStart,
-  useWeightReminder,
-} from "@/stores/weight-reminder"
+import { useWeightReminder } from "@/stores/weight-reminder"
 import { formatInTimezone } from "@/utils/dates/format-in-timezone"
 import { requestNotificationPermission } from "@/utils/notifications/request-notification-permission"
 import { getWeightReminderOccurrences } from "@/utils/progress/get-weight-reminder-occurrences"
+import { getWeightReminderStart } from "@/utils/weight-reminder/get-weight-reminder-start"
 import { WeightReminderSheetContext } from "./context"
 
 const { reminderSheet: COPY } = PROGRESS_COPY
@@ -23,7 +21,8 @@ type Props = {
 }
 
 export const Root = ({ isVisible, closeSheet, children }: Props) => {
-  const { settings, setSettings } = useWeightReminder()
+  const settings = useWeightReminder(({ state }) => state.settings)
+  const setSettings = useWeightReminder(({ actions }) => actions.setSettings)
   const [isEnabled, setIsEnabled] = useState(settings.isEnabled)
   const [weekDay, setWeekDay] = useState(settings.weekDay)
 

@@ -1,5 +1,5 @@
 import { Notification } from "@notifee/react-native"
-import { useNotificationsStore } from "@/stores/notifications"
+import { useNotifications } from "@/stores/notifications"
 import { parseNotificationData } from "./parse-notification-data"
 
 interface ReceiveNotificationInput {
@@ -15,7 +15,7 @@ export const receiveNotification = ({
 
   if (!notification.id || !notification.title || !notificationData) return null
 
-  useNotificationsStore.getState().receive({
+  useNotifications.getState().actions.receive({
     sourceId: notification.id,
     type: notificationData.type,
     message: notification.title,

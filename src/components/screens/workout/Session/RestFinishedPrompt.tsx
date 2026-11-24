@@ -6,7 +6,7 @@ import { fonts, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
 import { findPreviousExercise } from "@/utils/workouts/sessions/find-previous-exercise"
 import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
@@ -31,11 +31,15 @@ export const RestFinishedPrompt = ({ onFinish }: Props) => {
   const { session, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
-  const isVisible = useWorkoutSessionStore(state => state.isRestPromptVisible)
-  const goToNextSet = useWorkoutSessionStore(state => state.goToNextSet)
-  const startRest = useWorkoutSessionStore(state => state.startRest)
+  const isVisible = useWorkoutSessionStore(
+    ({ state }) => state.isRestPromptVisible,
+  )
+  const goToNextSet = useWorkoutSessionStore(
+    ({ actions }) => actions.goToNextSet,
+  )
+  const startRest = useWorkoutSessionStore(({ actions }) => actions.startRest)
   const dismissRestPrompt = useWorkoutSessionStore(
-    state => state.dismissRestPrompt,
+    ({ actions }) => actions.dismissRestPrompt,
   )
 
   if (!isVisible) return null

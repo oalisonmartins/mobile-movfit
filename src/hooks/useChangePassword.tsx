@@ -11,7 +11,7 @@ import { authService } from "@/services/auth-service"
 import { useSession } from "@/stores/session"
 
 const useChangePassword = () => {
-  const { setTokens } = useSession()
+  const setTokens = useSession(({ actions }) => actions.setTokens)
   const { data: me } = useMe()
   const [isSendingReset, setIsSendingReset] = useState(false)
 

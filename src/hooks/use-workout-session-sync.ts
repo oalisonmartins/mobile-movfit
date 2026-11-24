@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { workoutSessionService } from "@/services/workout-session-service"
-import { useConnectivityStore } from "@/stores/connectivity"
+import { useConnectivity } from "@/stores/connectivity"
 
 const syncSessions = async () => {
   try {
@@ -12,7 +12,7 @@ const syncSessions = async () => {
 }
 
 export const useWorkoutSessionSync = (enabled: boolean) => {
-  const isOffline = useConnectivityStore(state => state.isOffline)
+  const isOffline = useConnectivity(({ state }) => state.isOffline)
 
   useEffect(() => {
     if (!enabled || isOffline) {

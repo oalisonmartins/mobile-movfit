@@ -6,7 +6,7 @@ import { Text } from "@/components/common/Text"
 import { fonts, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useRestCountdown } from "@/hooks/use-rest-countdown"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
@@ -26,8 +26,8 @@ export const RestBar = () => {
   } = useUnistyles()
   const { session, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const countdown = useRestCountdown()
-  const extendRest = useWorkoutSessionStore(state => state.extendRest)
-  const finishRest = useWorkoutSessionStore(state => state.finishRest)
+  const extendRest = useWorkoutSessionStore(({ actions }) => actions.extendRest)
+  const finishRest = useWorkoutSessionStore(({ actions }) => actions.finishRest)
 
   if (!countdown) return null
 

@@ -9,7 +9,7 @@ import { fonts, sizes, spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import type { WorkoutSessionExercise } from "@/types/workout-session"
 import {
   compareExercisePerformance,
@@ -49,8 +49,12 @@ export const SessionExercisesSheet = ({ onFinish }: Props) => {
   } = useWorkoutSession()
   const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
-  const goToExercise = useWorkoutSessionStore(state => state.goToExercise)
-  const moveExercise = useWorkoutSessionStore(state => state.moveExercise)
+  const goToExercise = useWorkoutSessionStore(
+    ({ actions }) => actions.goToExercise,
+  )
+  const moveExercise = useWorkoutSessionStore(
+    ({ actions }) => actions.moveExercise,
+  )
 
   const exerciseColors = colors.workout.exercise
   const workingTypeIds = setTypeOptions

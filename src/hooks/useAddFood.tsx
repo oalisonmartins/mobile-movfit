@@ -11,7 +11,7 @@ import { useLoggingMeal } from "@/hooks/use-logging-meal"
 import { toLogErrorMessage, useProductSheet } from "@/hooks/use-product-sheet"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { toast } from "@/lib/toast"
-import { useRecentFoodsStore } from "@/stores/recent-foods"
+import { useRecentFoods } from "@/stores/recent-foods"
 import type { DietMealFood, Food } from "@/types/diet"
 import { scaleMacros } from "@/utils/foods/scale-macros"
 import { formatNumber } from "@/utils/numbers/format-number"
@@ -39,7 +39,7 @@ const useAddFood = () => {
     mealId: params.mealId,
   })
   const { meals, selectedMeal, dietId } = loggingMeal
-  const recentFoods = useRecentFoodsStore(state => state.items)
+  const recentFoods = useRecentFoods(({ state }) => state.items)
   const createEntry = useCreateNutritionEntry()
   const createEntries = useCreateNutritionEntries()
   const productSheet = useProductSheet({

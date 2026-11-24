@@ -4,7 +4,7 @@ import { meOptions } from "@/hooks/queries/user/use-me"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
-import { useWorkoutHistoryStore } from "@/stores/workout-history"
+import { useWorkoutHistory } from "@/stores/workout-history"
 import type { WorkoutSession } from "@/types/workout-session"
 import { toApiError } from "@/utils/to-api-error"
 import { fromKilograms } from "@/utils/units/from-kilograms"
@@ -136,7 +136,10 @@ const toLocalSession = (
 })
 
 const syncPendingSessions = async () => {
-  const { sessions, syncedIds, markSynced } = useWorkoutHistoryStore.getState()
+  const {
+    state: { sessions, syncedIds },
+    actions: { markSynced },
+  } = useWorkoutHistory.getState()
   const pendingSessions = sessions.filter(
     session =>
       session.completedAt !== null &&
@@ -178,7 +181,7 @@ const syncPending = async () => {
 
 export const workoutSessionService = {
   saveCompletedSession: async (session: WorkoutSession) => {
-    useWorkoutHistoryStore.getState().add(session)
+    useWorkoutHistory.getState().actions.add(session)
 
     try {
       await syncPending()
@@ -195,9 +198,9 @@ export const workoutSessionService = {
         "/workouts/sessions/me",
       )
 
-      useWorkoutHistoryStore
+      useWorkoutHistory
         .getState()
-        .merge(
+        .actions.merge(
           workoutSessions.map(session => toLocalSession(session, unitSystem)),
         )
     } catch (error) {

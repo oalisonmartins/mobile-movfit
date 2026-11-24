@@ -37,8 +37,10 @@ const useHydration = () => {
   const progress = useHydrationProgress(today)
   const logs = useHydrationLogs(today, today)
   const { unitSystem: profileUnitSystem } = useUnitSystem()
-  const notifications = usePreferences(state => state.notifications)
-  const setNotifications = usePreferences(state => state.setNotifications)
+  const notifications = usePreferences(({ state }) => state.notifications)
+  const setNotifications = usePreferences(
+    ({ actions }) => actions.setNotifications,
+  )
 
   const { mutate: createEntry } = useCreateHydrationEntry()
   const { mutate: deleteEntry } = useDeleteHydrationEntry()

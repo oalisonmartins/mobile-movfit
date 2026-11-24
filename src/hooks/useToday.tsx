@@ -4,6 +4,8 @@ import { useEffect, useState } from "react"
 import { DASHBOARD_QUICK_WATER_AMOUNTS } from "@/constants/hydration"
 import { TODAY_COPY } from "@/copies/screens/today"
 import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
+import { FirstDayItem } from "@/enums/first-day-checklist"
+import { useHydratedFirstDayChecklist } from "@/hooks/first-day-checklist/use-hydrated-first-day-checklist"
 import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
 import { useCreateNutritionEntries } from "@/hooks/mutations/nutrition/use-create-nutrition-entries"
 import { useActiveDiet } from "@/hooks/queries/diet/use-active-diet"
@@ -20,11 +22,8 @@ import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWeekSummaryData } from "@/hooks/useWeeklySummary"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"
 import { toast } from "@/lib/toast"
-import {
-  type FirstDayItem,
-  useFirstDayChecklistStore,
-} from "@/stores/first-day-checklist"
-import { useNotificationsStore } from "@/stores/notifications"
+import { useFirstDayChecklist } from "@/stores/first-day-checklist"
+import { useNotifications } from "@/stores/notifications"
 import { useWeightReminder } from "@/stores/weight-reminder"
 import type { DietMeal } from "@/types/diet"
 import { findNextPlanMeal } from "@/utils/dashboard/find-next-plan-meal"
@@ -70,8 +69,8 @@ const useToday = () => {
   const { unitSystem } = useUnitSystem()
   const { data: me } = useMe()
   const dailyProgress = useDailyProgress()
-  const unreadNotificationsCount = useNotificationsStore(
-    state => state.items.filter(item => !item.read).length,
+  const unreadNotificationsCount = useNotifications(
+    ({ state }) => state.items.filter(item => !item.read).length,
   )
   const nutrition = useNutritionProgress(date)
   const water = useHydrationProgress(date)
@@ -81,25 +80,23 @@ const useToday = () => {
   const plan = useActiveWorkoutPlan()
   const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
   const sessions = useWorkoutHistory()
-  const reminderSettings = useWeightReminder(state => state.settings)
+  const reminderSettings = useWeightReminder(({ state }) => state.settings)
   const createHydrationEntry = useCreateHydrationEntry()
   const createNutritionEntries = useCreateNutritionEntries()
   const [isLoggingMeal, setIsLoggingMeal] = useState(false)
   const { summary: weekSummary } = useWeekSummaryData(0)
-  const completedFirstDayItems = useFirstDayChecklistStore(
-    state => state.completedItemsByUser[me.id] ?? NO_COMPLETED_ITEMS,
+  const completedFirstDayItems = useFirstDayChecklist(
+    ({ state }) => state.completedItemsByUser[me.id] ?? NO_COMPLETED_ITEMS,
   )
-  const hasFirstDayHydrated = useFirstDayChecklistStore(
-    state => state.hasHydrated,
+  const hasFirstDayHydrated = useHydratedFirstDayChecklist()
+  const completeFirstDayItem = useFirstDayChecklist(
+    ({ actions }) => actions.complete,
   )
-  const completeFirstDayItem = useFirstDayChecklistStore(
-    state => state.complete,
+  const firstDayEligibility = useFirstDayChecklist(
+    ({ state }) => state.eligibilityByUser[me.id],
   )
-  const firstDayEligibility = useFirstDayChecklistStore(
-    state => state.eligibilityByUser[me.id],
-  )
-  const setFirstDayEligibility = useFirstDayChecklistStore(
-    state => state.setEligibility,
+  const setFirstDayEligibility = useFirstDayChecklist(
+    ({ actions }) => actions.setEligibility,
   )
 
   const queries = [nutrition, water, diet, dietMeals, entries, plan, planDays]

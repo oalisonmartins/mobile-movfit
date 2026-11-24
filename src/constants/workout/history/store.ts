@@ -1,0 +1,1 @@
+export const WORKOUT_HISTORY_LIMIT = 200

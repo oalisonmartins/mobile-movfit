@@ -1,7 +1,7 @@
-import { useNotificationsStore } from "@/stores/notifications"
+import { useNotifications } from "@/stores/notifications"
 
 export const ensureNotificationsHydrated = async () => {
-  if (useNotificationsStore.persist.hasHydrated()) return
+  if (useNotifications.persist.hasHydrated()) return
 
-  await useNotificationsStore.persist.rehydrate()
+  await useNotifications.persist.rehydrate()
 }

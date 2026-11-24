@@ -5,7 +5,7 @@ import { keys } from "@/lib/query/keys"
 import { invalidateAfterLocationChange } from "@/lib/query/optimistic/location"
 import { deviceLocationService } from "@/services/device-location-service"
 import { profileService } from "@/services/profile-service"
-import { useClimateLocationStore } from "@/stores/climate-location"
+import { useClimateLocation } from "@/stores/climate-location"
 
 const SYNC_INTERVAL_IN_MS = 24 * 60 * 60 * 1000
 
@@ -14,7 +14,10 @@ const isDue = (lastSyncedAt: string | null) =>
   Date.now() - new Date(lastSyncedAt).getTime() >= SYNC_INTERVAL_IN_MS
 
 const syncLocation = async () => {
-  const { lastSyncedAt, setLastSyncedAt } = useClimateLocationStore.getState()
+  const {
+    state: { lastSyncedAt },
+    actions: { setLastSyncedAt },
+  } = useClimateLocation.getState()
 
   try {
     const isGranted = await deviceLocationService.hasPermission()

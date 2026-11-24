@@ -7,7 +7,7 @@ import { Button } from "@/components/common/Button"
 import { spacing } from "@/constants/theme"
 import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import { useUnitSystem } from "@/hooks/use-unit-system"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
 import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
 import { getSetTypeBackground } from "@/utils/workouts/sessions/get-set-type-background"
@@ -26,8 +26,8 @@ export const SetDetailsSheet = () => {
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
     useWorkoutSession()
   const { unitSystem } = useUnitSystem()
-  const updateSet = useWorkoutSessionStore(state => state.updateSet)
-  const removeSet = useWorkoutSessionStore(state => state.removeSet)
+  const updateSet = useWorkoutSessionStore(({ actions }) => actions.updateSet)
+  const removeSet = useWorkoutSessionStore(({ actions }) => actions.removeSet)
   const [repsInReserve, setRepsInReserve] = useState<number | null>(null)
   const [notes, setNotes] = useState("")
 

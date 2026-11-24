@@ -8,7 +8,7 @@ import {
 import { useExerciseProgression } from "@/hooks/queries/workout/use-exercise-progression"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession } from "@/stores/workout-session"
 import type { WorkoutSession } from "@/types/workout-session"
 import { findExerciseHistory } from "@/utils/workouts/sessions/find-exercise-history"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
@@ -24,8 +24,8 @@ export const Root = ({ session, children }: Props) => {
   const {
     theme: { colors },
   } = useUnistyles()
-  const currentExerciseIndex = useWorkoutSessionStore(
-    state => state.currentExerciseIndex,
+  const currentExerciseIndex = useWorkoutSession(
+    ({ state }) => state.currentExerciseIndex,
   )
   const sessions = useWorkoutHistory()
   const setTypeOptions = useSetTypeOptions()

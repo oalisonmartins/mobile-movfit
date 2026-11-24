@@ -12,7 +12,7 @@ import {
   REST_TIMER_EXTRA_SECONDS,
   REST_TIMER_PROGRESS_CHANNEL,
   REST_TIMER_PROGRESS_ID,
-} from "@/constants/notifications"
+} from "@/constants/notifications/rest-timer"
 import { hasNotificationPermission } from "../has-notification-permission"
 import { cancelRestTimerNotifications } from "./cancel-rest-timer-notifications"
 import { describeNextSet } from "./describe-next-set"

@@ -1,17 +1,19 @@
 import notifee from "@notifee/react-native"
 import { subDays } from "date-fns"
-import { MAX_NOTIFICATION_AGE_IN_DAYS } from "@/constants/notifications"
-import { useNotificationsStore } from "@/stores/notifications"
+import { MAX_NOTIFICATION_AGE_IN_DAYS } from "@/constants/notifications/inbox"
+import { useNotifications } from "@/stores/notifications"
 import type { AppNotification } from "@/types/notification"
 
 export const notificationService = {
   removeExpired: () => {
-    useNotificationsStore
+    useNotifications
       .getState()
-      .removeOlderThan(subDays(new Date(), MAX_NOTIFICATION_AGE_IN_DAYS))
+      .actions.removeOlderThan(
+        subDays(new Date(), MAX_NOTIFICATION_AGE_IN_DAYS),
+      )
   },
   markAsRead: async (notification: AppNotification) => {
-    useNotificationsStore.getState().markAsRead(notification.id)
+    useNotifications.getState().actions.markAsRead(notification.id)
 
     if (!notification.sourceId) return
 

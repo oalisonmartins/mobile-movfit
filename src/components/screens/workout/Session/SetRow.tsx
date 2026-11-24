@@ -21,7 +21,7 @@ import { WORKOUT_EXECUTION_COPY } from "@/copies/screens/workout-execution"
 import type { UnitSystem } from "@/enums/profile"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { toast } from "@/lib/toast"
-import { useWorkoutSessionStore } from "@/stores/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/stores/workout-session"
 import type { WorkoutSessionSet } from "@/types/workout-session"
 import { fromKilograms } from "@/utils/units/from-kilograms"
 import { toKilograms } from "@/utils/units/to-kilograms"
@@ -68,11 +68,11 @@ export const SetRow = ({ workoutSet, setIndex, label }: Props) => {
     nextPendingSetId,
     openSetEditor,
   } = useWorkoutSession()
-  const updateSet = useWorkoutSessionStore(state => state.updateSet)
+  const updateSet = useWorkoutSessionStore(({ actions }) => actions.updateSet)
   const { unitSystem, units } = useUnitSystem()
-  const startRest = useWorkoutSessionStore(state => state.startRest)
+  const startRest = useWorkoutSessionStore(({ actions }) => actions.startRest)
   const dismissRestPrompt = useWorkoutSessionStore(
-    state => state.dismissRestPrompt,
+    ({ actions }) => actions.dismissRestPrompt,
   )
 
   const run = colors.workout.run

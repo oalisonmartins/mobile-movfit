@@ -46,7 +46,7 @@ const useResetPassword = () => {
         newPassword: data.newPassword,
       })
 
-      if (useSession.getState().tokens) {
+      if (useSession.getState().state.tokens) {
         await authService.signout()
       }
 
