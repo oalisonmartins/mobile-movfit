@@ -520,7 +520,14 @@ const useDietEditor = (mode: DietEditorMode) => {
     (total, meal) => total + calculateDraftMealCalories(meal),
     0,
   )
-  const targetCalories = pickProgress(progress.data, "calories")?.target ?? 0
+  // Com a prévia do planejador, a meta é a dele: as quantidades ✦ e os
+  // macros que faltam vêm dela. A meta de hoje (progresso) pode ser outra,
+  // como a de dia de treino ou sem o ajuste de low carb/keto, e o
+  // "Faltam X kcal" não bateria com os gramas listados ao lado.
+  const targetCalories =
+    portionPlan?.dailyTarget.calories ??
+    pickProgress(progress.data, "calories")?.target ??
+    0
   const gap = getCalorieGap(plannedCalories, targetCalories)
 
   const describePlannedStatus = (): {
