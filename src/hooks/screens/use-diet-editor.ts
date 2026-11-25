@@ -40,7 +40,6 @@ import { describeMealStatus } from "@/utils/diets/describe-meal-status"
 import { describeRemainingDayMacros } from "@/utils/diets/describe-remaining-day-macros"
 import { findPlannedMeal } from "@/utils/diets/find-planned-meal"
 import { formatHouseholdMeasure } from "@/utils/diets/format-household-measure"
-import { getCalorieGap } from "@/utils/diets/get-calorie-gap"
 import { validateDietDraft } from "@/utils/diets/validate-diet-draft"
 import { maskClock } from "@/utils/masks/mask-clock"
 import { getSuggestedMealTypeIds } from "@/utils/meals/get-suggested-meal-type-ids"
@@ -516,19 +515,15 @@ const useDietEditor = (mode: DietEditorMode) => {
     router.back()
   }
 
-  const plannedCalories = meals.reduce(
-    (total, meal) => total + calculateDraftMealCalories(meal),
-    0,
-  )
-  // Com a prévia do planejador, a meta é a dele: as quantidades ✦ e os
-  // macros que faltam vêm dela. A meta de hoje (progresso) pode ser outra,
-  // como a de dia de treino ou sem o ajuste de low carb/keto, e o
-  // "Faltam X kcal" não bateria com os gramas listados ao lado.
+  // Com a prévia do planejador, o dia (meta, total e o que falta) vem da API:
+  // é a mesma meta das quantidades ✦. Sem prévia (dieta sem alimentos), só a
+  // meta de hoje é mostrada.
+  const dayCalories = portionPlan?.status.calories
+  const plannedCalories =
+    dayCalories?.total ??
+    meals.reduce((total, meal) => total + calculateDraftMealCalories(meal), 0)
   const targetCalories =
-    portionPlan?.dailyTarget.calories ??
-    pickProgress(progress.data, "calories")?.target ??
-    0
-  const gap = getCalorieGap(plannedCalories, targetCalories)
+    dayCalories?.target ?? pickProgress(progress.data, "calories")?.target ?? 0
 
   const describePlannedStatus = (): {
     status: PlannedStatus
@@ -536,29 +531,29 @@ const useDietEditor = (mode: DietEditorMode) => {
   } => {
     if (targetCalories <= 0)
       return { status: "noTarget", label: DIET_EDITOR_COPY.noTarget }
-    if (gap.direction === "within")
+    if (!portionPlan || !dayCalories || dayCalories.status === "ON_TARGET")
       return { status: "onTarget", label: DIET_EDITOR_COPY.onTarget }
-    if (gap.direction === "above")
+
+    const difference = formatNumber(Math.abs(dayCalories.remaining))
+
+    if (dayCalories.status === "EXCEEDED")
       return {
         status: "over",
-        label: DIET_EDITOR_COPY.describeExceeded(formatNumber(gap.difference)),
+        label: DIET_EDITOR_COPY.describeExceeded(difference),
       }
 
-    const remainingMacros = portionPlan
-      ? describeRemainingDayMacros({
-          dailyTarget: portionPlan.dailyTarget,
-          totals: portionPlan.totals,
-        })
-      : null
+    const remainingMacros = describeRemainingDayMacros({
+      dayStatus: portionPlan.status,
+    })
 
     return {
       status: "under",
       label: remainingMacros
         ? DIET_EDITOR_COPY.describeRemainingWithMacros(
-            formatNumber(gap.difference),
+            difference,
             remainingMacros,
           )
-        : DIET_EDITOR_COPY.describeRemaining(formatNumber(gap.difference)),
+        : DIET_EDITOR_COPY.describeRemaining(difference),
     }
   }
 

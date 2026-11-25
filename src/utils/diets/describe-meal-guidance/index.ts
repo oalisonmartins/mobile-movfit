@@ -1,41 +1,35 @@
-import { CALORIE_TOLERANCE } from "@/constants/diets/meal-status"
 import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
-import { findMissingSourceHint } from "../find-missing-source-hint"
 import { MealGuidanceInput } from "./types"
 
 const { guidance: COPY } = DIET_EDITOR_COPY
 
+/** Orientação da refeição a partir do código que a API devolve. */
 export const describeMealGuidance = ({
   plannedMeal,
   hasSuggestions,
 }: MealGuidanceInput) => {
-  if (plannedMeal.fit.status === "ON_TARGET") {
+  const { guidance } = plannedMeal.status
+
+  if (!guidance) {
     return null
   }
 
-  if (plannedMeal.hints.includes("FIXED_AMOUNTS_EXCEED_TARGET")) {
+  if (guidance === "FIXED_AMOUNTS_EXCEED_TARGET") {
     return {
-      title: COPY.fixedAmountsTitle,
+      title: COPY.titles[guidance],
       description: COPY.fixedAmountsDescription,
     }
   }
 
-  if (plannedMeal.fit.deviation.calories > CALORIE_TOLERANCE) {
+  if (guidance === "EXCEEDED_TARGET") {
     return {
-      title: COPY.exceededTitle,
+      title: COPY.titles[guidance],
       description: COPY.exceededDescription,
     }
   }
 
-  const missingSource = findMissingSourceHint(plannedMeal)
-
-  // biome-ignore format: ternário legível
   return {
-    title: missingSource
-      ? COPY.missingSource[missingSource]
-      : COPY.missing,
-    description: hasSuggestions
-      ? COPY.pickSuggestion
-      : COPY.addAnyFood,
+    title: COPY.titles[guidance],
+    description: hasSuggestions ? COPY.pickSuggestion : COPY.addAnyFood,
   }
 }

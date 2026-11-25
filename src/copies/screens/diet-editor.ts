@@ -50,22 +50,18 @@ const DIET_EDITOR_COPY = {
     onTarget: "Na meta",
     describeMissingCalories: (calories: string) => `faltam ${calories} kcal`,
     describeExceededCalories: (calories: string) => `passou ${calories} kcal`,
-    missingMacro: {
-      proteinsInGrams: "falta proteína",
-      carbohydratesInGrams: "falta carboidrato",
-      fatsInGrams: "falta gordura",
-    },
-    exceededMacro: {
-      proteinsInGrams: "proteína acima da meta",
-      carbohydratesInGrams: "carboidrato acima da meta",
-      fatsInGrams: "gordura acima da meta",
-    },
-    missingSource: {
+    issues: {
       MISSING_PROTEIN_SOURCE: "falta uma fonte de proteína",
       MISSING_CARBOHYDRATE_SOURCE: "falta uma fonte de carboidrato",
       MISSING_FAT_SOURCE: "falta uma fonte de gordura",
+      FIXED_AMOUNTS_EXCEED_TARGET: "as quantidades fixadas passam da meta",
+      MISSING_PROTEINS: "falta proteína",
+      MISSING_CARBOHYDRATES: "falta carboidrato",
+      MISSING_FATS: "falta gordura",
+      EXCEEDED_PROTEINS: "proteína acima da meta",
+      EXCEEDED_CARBOHYDRATES: "carboidrato acima da meta",
+      EXCEEDED_FATS: "gordura acima da meta",
     },
-    fixedAmountsExceedTarget: "as quantidades fixadas passam da meta",
   },
   macros: {
     labels: {
@@ -78,20 +74,20 @@ const DIET_EDITOR_COPY = {
     describeExceeded: (grams: string) => `passou ${grams} g`,
   },
   guidance: {
-    missingSource: {
+    titles: {
+      FIXED_AMOUNTS_EXCEED_TARGET: "As quantidades fixadas passam da meta",
+      EXCEEDED_TARGET: "Esta refeição passou da meta",
       MISSING_PROTEIN_SOURCE: "Falta uma fonte de proteína",
       MISSING_CARBOHYDRATE_SOURCE: "Falta uma fonte de carboidrato",
       MISSING_FAT_SOURCE: "Falta uma fonte de gordura",
+      MISSING_FOODS: "Para fechar a refeição",
     },
-    missing: "Para fechar a refeição",
     pickSuggestion:
       "Adicione uma destas opções. O app ajusta as quantidades para fechar a refeição.",
     addAnyFood:
       "Adicione mais um alimento. O app ajusta as quantidades para fechar a refeição.",
-    fixedAmountsTitle: "As quantidades fixadas passam da meta",
     fixedAmountsDescription:
       "Toque no cadeado de um alimento para o app voltar a calcular a quantidade dele.",
-    exceededTitle: "Esta refeição passou da meta",
     exceededDescription:
       "Remova um alimento ou solte um cadeado para o app reduzir as quantidades.",
   },

@@ -3,7 +3,10 @@ import type {
   FoodTag,
   HouseholdUnit,
   MealFitStatus,
+  MealGuidance,
+  MealIssue,
   MealPlanHint,
+  NutrientStatus,
 } from "@/enums/meal-planner"
 import type { UnitSystem } from "@/enums/profile"
 import type { DietMealRecipeInput } from "@/types/diet-input"
@@ -26,6 +29,35 @@ export interface PlannerFitDeviation {
 export interface PlannerFit {
   status: MealFitStatus
   deviation: PlannerFitDeviation
+}
+
+export interface NutrientEvaluation {
+  target: number
+  total: number
+  /** Quanto falta (positivo) ou passou (negativo). */
+  remaining: number
+  status: NutrientStatus
+  /** Quanto da meta foi atingido, de 0 a 1. */
+  progress: number
+}
+
+export interface MacroEvaluations {
+  proteinsInGrams: NutrientEvaluation
+  carbohydratesInGrams: NutrientEvaluation
+  fatsInGrams: NutrientEvaluation
+}
+
+export interface PlannedMealStatus {
+  isOnTarget: boolean
+  calories: NutrientEvaluation
+  macros: MacroEvaluations
+  issue: MealIssue | null
+  guidance: MealGuidance | null
+}
+
+export interface PlannedDayStatus {
+  calories: NutrientEvaluation
+  macros: MacroEvaluations
 }
 
 export interface HouseholdMeasure {
@@ -64,6 +96,7 @@ export interface PlannedMeal {
   totals: PlannerNutrients
   fit: PlannerFit
   hints: MealPlanHint[]
+  status: PlannedMealStatus
   foods: PlannedFood[]
   recipesNutrients: PlannerNutrients
   suggestions: PlannedFoodSuggestion[]
@@ -74,12 +107,15 @@ export interface DietPortionPlan {
   dailyTarget: PlannerNutrients
   totals: PlannerNutrients
   fit: PlannerFit
+  status: PlannedDayStatus
   meals: PlannedMeal[]
 }
 
 export interface DietPortionsMealFoodInput {
   foodId: string
   amount?: number
+  /** Quantidade ✦ que a tela está mostrando: a API evita mudá-la muito. */
+  currentAmount?: number
 }
 
 export interface DietPortionsMealInput {

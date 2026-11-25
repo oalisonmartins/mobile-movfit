@@ -2,17 +2,16 @@ import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
 import { DescribeMacroValueInput } from "./types"
 
 export const describeMacroValue = ({
-  isOnTarget,
-  deviation,
+  status,
   difference,
 }: DescribeMacroValueInput) => {
-  if (isOnTarget) {
-    return DIET_EDITOR_COPY.macros.onTarget
-  }
-
-  if (deviation < 0) {
+  if (status === "MISSING") {
     return DIET_EDITOR_COPY.macros.describeMissing(difference)
   }
 
-  return DIET_EDITOR_COPY.macros.describeExceeded(difference)
+  if (status === "EXCEEDED") {
+    return DIET_EDITOR_COPY.macros.describeExceeded(difference)
+  }
+
+  return DIET_EDITOR_COPY.macros.onTarget
 }

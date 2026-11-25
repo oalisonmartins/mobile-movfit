@@ -1,5 +1,6 @@
+import type { NutrientStatus } from "@/enums/meal-planner"
+
 export type DescribeMacroValueInput = {
-  isOnTarget: boolean
-  deviation: number
+  status: NutrientStatus
   difference: string
 }

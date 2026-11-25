@@ -1,6 +1,5 @@
-import { PlannerNutrients } from "@/types/diet-portion-plan"
+import { PlannedDayStatus } from "@/types/diet-portion-plan"
 
 export type DescribeRemainingDayMacrosInput = {
-  dailyTarget: PlannerNutrients
-  totals: PlannerNutrients
+  dayStatus: PlannedDayStatus
 }
