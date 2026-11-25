@@ -55,29 +55,32 @@ export const BottomSheet = ({
   const panResponder = useMemo(
     () =>
       PanResponder.create({
+        onStartShouldSetPanResponder: () => false,
+        onStartShouldSetPanResponderCapture: () => true,
         onMoveShouldSetPanResponder: (_, gesture) => {
-          return gesture.dy > 5 && Math.abs(gesture.dy) > Math.abs(gesture.dx)
+          return gesture.dy > 3 && Math.abs(gesture.dy) > Math.abs(gesture.dx)
         },
-
+        onMoveShouldSetPanResponderCapture: (_, gesture) => {
+          return gesture.dy > 3 && Math.abs(gesture.dy) > Math.abs(gesture.dx)
+        },
         onPanResponderMove: (_, gesture) => {
           translateY.setValue(Math.max(0, gesture.dy))
         },
-
         onPanResponderRelease: (_, gesture) => {
           const shouldClose = gesture.dy > 120 || gesture.vy > 0.9
 
+          if (shouldClose) {
+            onClose()
+            return
+          }
+
           Animated.spring(translateY, {
-            toValue: shouldClose ? height : 0,
+            toValue: 0,
             useNativeDriver: true,
             damping: 25,
             stiffness: 250,
-          }).start(({ finished }) => {
-            if (finished && shouldClose) {
-              onClose()
-            }
-          })
+          }).start()
         },
-
         onPanResponderTerminate: () => {
           Animated.spring(translateY, {
             toValue: 0,
@@ -87,7 +90,7 @@ export const BottomSheet = ({
           }).start()
         },
       }),
-    [height, onClose, translateY],
+    [onClose, translateY],
   )
 
   useEffect(() => {
@@ -179,7 +182,7 @@ export const BottomSheet = ({
                 paddingTop: spacing[2.5],
                 paddingHorizontal: sizes.sheet.paddingX,
                 paddingBottom: Math.max(insets.bottom, spacing[4]) + spacing[3],
-                transform: translateY,
+                transform: [{ translateY }],
               },
               shadows.cardHover,
             ]}
