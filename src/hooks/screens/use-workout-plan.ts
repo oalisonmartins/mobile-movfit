@@ -65,14 +65,14 @@ const useWorkoutPlan = () => {
     return null
   }
 
-  const activate = () =>
-    activatePlan.mutate(id, {
-      onSuccess: () => {
-        toast.success(WORKOUT_PLAN_COPY.activated)
-        router.dismissTo("/workout")
-      },
-      onError: error => toast.error(error.message),
-    })
+  // Optimistic: the workout screen already shows it as active, so leave now and only report failures.
+  const activate = () => {
+    activatePlan
+      .mutateAsync(id)
+      .then(() => toast.success(WORKOUT_PLAN_COPY.activated))
+      .catch((error: Error) => toast.error(error.message))
+    router.dismissTo("/workout")
+  }
 
   return {
     hasPlan,

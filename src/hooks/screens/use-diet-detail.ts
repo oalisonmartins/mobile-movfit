@@ -44,14 +44,13 @@ const useDietDetail = () => {
   const activate = () => {
     if (!selectedDiet) return
 
-    activateDiet.mutate(selectedDiet.id, {
-      onSuccess: () => {
-        setIsConfirmOpen(false)
-        toast.success(DIET_DETAIL_COPY.activated)
-        router.dismissTo("/diet")
-      },
-      onError: error => toast.error(error.message),
-    })
+    // Optimistic: the diet screen already shows it as active, so leave now and only report failures.
+    activateDiet
+      .mutateAsync(selectedDiet.id)
+      .then(() => toast.success(DIET_DETAIL_COPY.activated))
+      .catch((error: Error) => toast.error(error.message))
+    setIsConfirmOpen(false)
+    router.dismissTo("/diet")
   }
 
   const requestActivation = () => {
