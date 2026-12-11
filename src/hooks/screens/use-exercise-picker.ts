@@ -8,8 +8,8 @@ import {
   type EmphasizedMuscle,
   type WeekDay,
 } from "@/enums/workout"
-import { useExerciseSearch } from "@/hooks/queries/exercise/use-exercise-search"
-import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import { useExerciseSearch } from "@/hooks/data/exercise/use-exercise-search"
+import { useWorkoutPreference } from "@/hooks/data/workout/use-workout-preference"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { useDraftWorkoutPlan } from "@/stores/draft-workout-plan"

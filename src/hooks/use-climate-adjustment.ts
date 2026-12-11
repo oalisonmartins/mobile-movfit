@@ -3,9 +3,9 @@ import {
   LocationPermissionDeniedError,
   useDisableClimateLocation,
   useEnableClimateLocation,
-} from "@/hooks/mutations/profile/use-climate-location"
-import { useProfile } from "@/hooks/queries/profile/use-profile"
-import { useMe } from "@/hooks/queries/user/use-me"
+} from "@/hooks/data/profile/use-climate-location"
+import { useProfile } from "@/hooks/data/profile/use-profile"
+import { useMe } from "@/hooks/data/user/use-me"
 import { toast } from "@/lib/toast"
 import { deviceLocationService } from "@/services/device-location-service"
 

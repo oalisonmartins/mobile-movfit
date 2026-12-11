@@ -8,13 +8,13 @@ import {
   PREFERENCE_SECTION_STEPS,
 } from "@/constants/preferences"
 import { PREFERENCES_COPY } from "@/copies/screens/preferences"
-import { useUpdateDietPreference } from "@/hooks/mutations/profile/use-update-diet-preference"
-import { useUpdateProfile } from "@/hooks/mutations/profile/use-update-profile"
-import { useUpdateWorkoutPreference } from "@/hooks/mutations/workout/use-update-workout-preference"
-import { useDietPreference } from "@/hooks/queries/diet/use-diet-preference"
-import { useProfile } from "@/hooks/queries/profile/use-profile"
-import { useMe } from "@/hooks/queries/user/use-me"
-import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
+import { useDietPreference } from "@/hooks/data/diet/use-diet-preference"
+import { useProfile } from "@/hooks/data/profile/use-profile"
+import { useUpdateDietPreference } from "@/hooks/data/profile/use-update-diet-preference"
+import { useUpdateProfile } from "@/hooks/data/profile/use-update-profile"
+import { useMe } from "@/hooks/data/user/use-me"
+import { useUpdateWorkoutPreference } from "@/hooks/data/workout/use-update-workout-preference"
+import { useWorkoutPreference } from "@/hooks/data/workout/use-workout-preference"
 import { toast } from "@/lib/toast"
 import {
   dietPreferenceSchema,

@@ -1,6 +1,6 @@
 import { useMemo } from "react"
-import { useActiveWorkoutPlan } from "@/hooks/queries/workout/use-active-workout-plan"
-import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
+import { useActiveWorkoutPlan } from "@/hooks/data/workout/use-active-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/data/workout/use-workout-plan-days"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import type { Reminder } from "@/types/reminder"
 import { toApiDate } from "@/utils/dates/to-api-date"

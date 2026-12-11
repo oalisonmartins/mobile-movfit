@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { GOAL_CHANGES_COPY } from "@/copies/notifications/goal-changes"
-import { useMacroTarget } from "@/hooks/queries/macro-target/use-macro-target"
+import { useMacroTarget } from "@/hooks/data/macro-target/use-macro-target"
 import { receiveNotificationOnce } from "@/utils/notifications/receive-notification-once"
 
 export const useTargetSuggestionNotification = (isEnabled: boolean) => {

@@ -12,12 +12,12 @@ import {
   WORKOUT_PLAN_MODES,
   type WorkoutPlanMode,
 } from "@/enums/workout"
-import { useCreateWorkoutPlan } from "@/hooks/mutations/workout/use-create-workout-plan"
-import { useUpdateWorkoutPlan } from "@/hooks/mutations/workout/use-update-workout-plan"
-import { useWorkoutPlan } from "@/hooks/queries/workout/use-workout-plan"
-import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
-import { useWorkoutPreference } from "@/hooks/queries/workout/use-workout-preference"
-import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
+import { useCreateWorkoutPlan } from "@/hooks/data/workout/use-create-workout-plan"
+import { useUpdateWorkoutPlan } from "@/hooks/data/workout/use-update-workout-plan"
+import { useWorkoutPlan } from "@/hooks/data/workout/use-workout-plan"
+import { useWorkoutPlanDays } from "@/hooks/data/workout/use-workout-plan-days"
+import { useWorkoutPreference } from "@/hooks/data/workout/use-workout-preference"
+import { useWorkoutSetTypes } from "@/hooks/data/workout/use-workout-set-types"
 import { useGuideAutoOpen } from "@/hooks/use-guide-auto-open"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { refetchEnabledQueries } from "@/lib/query/refetch-enabled-queries"

@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router"
 import { type ComponentRef, useRef, useState } from "react"
 import type { LayoutChangeEvent, View } from "react-native"
-import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
+import { useWorkoutPlanDays } from "@/hooks/data/workout/use-workout-plan-days"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useShareImageActions } from "@/hooks/use-share-image-actions"
 import { useUnitSystem } from "@/hooks/use-unit-system"

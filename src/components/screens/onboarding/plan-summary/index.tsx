@@ -14,8 +14,8 @@ import {
   describeWorkoutsPerWeek,
   ONBOARDING_SUMMARY_COPY,
 } from "@/copies/screens/onboarding"
-import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
-import { useNutritionProgress } from "@/hooks/queries/nutrition/use-nutrition-progress"
+import { useHydrationProgress } from "@/hooks/data/hydration/use-hydration-progress"
+import { useNutritionProgress } from "@/hooks/data/nutrition/use-nutrition-progress"
 import type { OnboardingSchemaDraft } from "@/schemas/onboarding"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"

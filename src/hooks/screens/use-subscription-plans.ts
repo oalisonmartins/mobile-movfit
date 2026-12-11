@@ -1,7 +1,7 @@
 import { router } from "expo-router"
 import { useState } from "react"
 import { SUBSCRIPTION_COPY } from "@/copies/screens/subscription"
-import { useSubscription } from "@/hooks/queries/subscription/use-subscription"
+import { useSubscription } from "@/hooks/data/subscription/use-subscription"
 import { toast } from "@/lib/toast"
 import type { Billing } from "@/types/subscription"
 import { formatCurrency } from "@/utils/numbers/format-currency"

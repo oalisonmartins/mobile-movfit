@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { GOAL_CHANGES_COPY } from "@/copies/notifications/goal-changes"
-import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
+import { useHydrationProgress } from "@/hooks/data/hydration/use-hydration-progress"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { receiveNotificationOnce } from "@/utils/notifications/receive-notification-once"

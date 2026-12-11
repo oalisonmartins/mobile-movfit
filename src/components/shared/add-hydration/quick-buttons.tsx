@@ -1,6 +1,6 @@
 import { HydrationButton } from "@/components/shared/hydration-button"
 import { DASHBOARD_QUICK_HYDRATION_AMOUNTS } from "@/constants/hydration"
-import { useCreateHydrationEntry } from "@/hooks/mutations/hydration/use-create-hydration-entry"
+import { useCreateHydrationEntry } from "@/hooks/data/hydration/use-create-hydration-entry"
 import { useUnitSystem } from "@/hooks/use-unit-system"
 import { toast } from "@/lib/toast"
 import { formatVolume } from "@/utils/units/format-volume"

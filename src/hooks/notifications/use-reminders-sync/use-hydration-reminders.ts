@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { useHydrationProgress } from "@/hooks/queries/hydration/use-hydration-progress"
+import { useHydrationProgress } from "@/hooks/data/hydration/use-hydration-progress"
 import type { Reminder } from "@/types/reminder"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { buildHydrationReminders } from "@/utils/notifications/reminders/build-hydration-reminders"

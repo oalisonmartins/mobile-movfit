@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router"
-import { useWorkoutPlanDays } from "@/hooks/queries/workout/use-workout-plan-days"
+import { useWorkoutPlanDays } from "@/hooks/data/workout/use-workout-plan-days"
 import { useWorkoutSessionDetail } from "@/hooks/use-workout-session-detail"
 import { useWorkoutStreak } from "@/hooks/use-workout-streak"
 import { buildWeekSplit } from "@/utils/workouts/build-week-split"

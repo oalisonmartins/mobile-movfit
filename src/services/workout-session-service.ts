@@ -1,6 +1,6 @@
 import { ApiError } from "@/api/errors"
 import type { UnitSystem } from "@/enums/profile"
-import { meOptions } from "@/hooks/queries/user/use-me"
+import { meOptions } from "@/hooks/data/user/use-me"
 import { protectedApi } from "@/lib/axios/protected-api"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"

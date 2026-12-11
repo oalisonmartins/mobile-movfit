@@ -7,7 +7,7 @@ import {
   COVER_IMAGE_WIDTH,
 } from "@/constants/image-upload"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
-import { useUploadImage } from "@/hooks/mutations/upload/use-upload-image"
+import { useUploadImage } from "@/hooks/data/upload/use-upload-image"
 import { toast } from "@/lib/toast"
 
 const prepareCover = async (uri: string) => {

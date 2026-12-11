@@ -5,7 +5,7 @@ import {
   StepsUnavailableError,
   useDisableStepSync,
   useEnableStepSync,
-} from "@/hooks/mutations/profile/use-step-sync"
+} from "@/hooks/data/profile/use-step-sync"
 import { toast } from "@/lib/toast"
 import { healthStepsService } from "@/services/health-steps-service"
 import { useStepSync } from "@/stores/step-sync"

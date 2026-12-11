@@ -5,7 +5,7 @@ import {
   PROGRESSION_HISTORY_LIMIT,
   RECENT_PERFORMANCES_LIMIT,
 } from "@/constants/progression"
-import { useExerciseProgression } from "@/hooks/queries/workout/use-exercise-progression"
+import { useExerciseProgression } from "@/hooks/data/workout/use-exercise-progression"
 import { useSetTypeOptions } from "@/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/hooks/use-workout-history"
 import { useWorkoutSession } from "@/stores/workout-session"

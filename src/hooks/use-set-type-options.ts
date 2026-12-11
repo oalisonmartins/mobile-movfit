@@ -4,7 +4,7 @@ import {
   CUSTOM_SET_TYPE_DESCRIPTION,
   DEFAULT_SET_TYPE_OPTIONS,
 } from "@/constants/set-types"
-import { useWorkoutSetTypes } from "@/hooks/queries/workout/use-workout-set-types"
+import { useWorkoutSetTypes } from "@/hooks/data/workout/use-workout-set-types"
 import type { SetTypeOption } from "@/types/set-type"
 
 export const useSetTypeOptions = () => {
