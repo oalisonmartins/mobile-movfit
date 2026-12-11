@@ -1,22 +1,43 @@
 import { useMutation } from "@tanstack/react-query"
 import { queryClient } from "@/lib/query/client"
 import { keys } from "@/lib/query/keys"
-import { invalidate, patchProgress } from "@/lib/query/optimistic/hydration"
-import { rollback } from "@/lib/query/optimistic/rollback"
+import {
+  insertEntry,
+  invalidate,
+  removeEntry,
+  replaceEntry,
+} from "@/lib/query/optimistic/hydration"
 import { hydrationService } from "@/services/hydration-service"
 
 interface Input {
   amount: number
+  consumedAt?: string
 }
 
 export const useCreateHydrationEntry = () => {
   return useMutation({
-    mutationFn: ({ amount }: Input) => hydrationService.createEntry({ amount }),
-    onMutate: async ({ amount }) => {
+    mutationKey: keys.hydrations.all(),
+    mutationFn: hydrationService.createEntry,
+    onMutate: async ({ amount, consumedAt }: Input) => {
       await queryClient.cancelQueries({ queryKey: keys.hydrations.all() })
-      return patchProgress(amount)
+      const optimisticId = `optimistic-${Date.now()}`
+
+      insertEntry({
+        id: optimisticId,
+        userId: "",
+        hydrationLogId: "",
+        amountConsumed: amount,
+        consumedAt: consumedAt ?? new Date().toISOString(),
+      })
+
+      return { optimisticId }
     },
-    onError: (_error, _input, snapshot) => rollback(snapshot),
+    onSuccess: (hydrationEntry, _input, context) =>
+      replaceEntry(context.optimisticId, hydrationEntry),
+    onError: (_error, { amount }, context) => {
+      if (context)
+        removeEntry({ id: context.optimisticId, amountConsumed: amount })
+    },
     onSettled: invalidate,
   })
 }
