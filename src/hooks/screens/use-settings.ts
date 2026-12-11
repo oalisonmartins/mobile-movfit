@@ -47,7 +47,12 @@ const useSettings = () => {
   const [isExporting, setIsExporting] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
   const { signout, isPending: isSigningOut } = useSignout()
-  const { notifications, toggleReminder } = useReminderToggle()
+  const {
+    notifications,
+    isPermissionBlocked,
+    openNotificationSettings,
+    toggleReminder,
+  } = useReminderToggle()
   const [draftRegion, setDraftRegion] = useState<RegionOptions | null>(null)
   const [isSignoutOpen, setIsSignoutOpen] = useState(false)
   const [isDeleteOpen, setIsDeleteOpen] = useState(false)
@@ -143,6 +148,9 @@ const useSettings = () => {
             onChange: (timezone: string) => saveRegion({ ...region, timezone }),
           },
         }
+      : null,
+    notificationsBlocked: isPermissionBlocked
+      ? { onPress: openNotificationSettings }
       : null,
     reminders: NOTIFICATION_OPTIONS.map(option => ({
       id: option.id,

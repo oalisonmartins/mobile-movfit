@@ -2,6 +2,7 @@ import { TZDate } from "@date-fns/tz"
 import { useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { meOptions } from "@/hooks/data/user/use-me"
+import { useNotificationPermissionRequest } from "@/hooks/notifications/use-notification-permission-request"
 import { useHydratedPreferences } from "@/hooks/preferences/use-hydrated-preferences"
 import { useForegroundNow } from "@/hooks/use-foreground-now"
 import { usePreferences } from "@/stores/preferences"
@@ -18,6 +19,12 @@ export const useRemindersSync = () => {
   } = usePreferences()
   const isPreferencesHydrated = useHydratedPreferences()
   const foregroundNow = useForegroundNow()
+  const hasEnabledReminder = Object.values(notifications).some(Boolean)
+  const isPermissionRequested = useNotificationPermissionRequest(
+    isPreferencesHydrated && hasEnabledReminder,
+  )
+  const isSyncReady =
+    isPreferencesHydrated && (isPermissionRequested || !hasEnabledReminder)
 
   const { data: timezone } = useQuery({
     ...meOptions(),
@@ -49,21 +56,21 @@ export const useRemindersSync = () => {
   useReminderSync({
     kind: "workout",
     reminders: workoutReminders.reminders,
-    isReady: isPreferencesHydrated && workoutReminders.isReady,
+    isReady: isSyncReady && workoutReminders.isReady,
   })
   useReminderSync({
     kind: "hydration",
     reminders: hydrationReminders.reminders,
-    isReady: isPreferencesHydrated && hydrationReminders.isReady,
+    isReady: isSyncReady && hydrationReminders.isReady,
   })
   useReminderSync({
     kind: "meals",
     reminders: mealReminders.reminders,
-    isReady: isPreferencesHydrated && mealReminders.isReady,
+    isReady: isSyncReady && mealReminders.isReady,
   })
   useReminderSync({
     kind: "weekly",
     reminders: weeklySummaryReminders.reminders,
-    isReady: isPreferencesHydrated && weeklySummaryReminders.isReady,
+    isReady: isSyncReady && weeklySummaryReminders.isReady,
   })
 }

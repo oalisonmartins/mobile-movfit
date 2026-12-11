@@ -1,7 +1,8 @@
 import { DietMeal } from "@/types/diet"
 
 export type BuildMealRemindersInput = {
-  meals: DietMeal[]
+  meals: Pick<DietMeal, "id" | "name" | "scheduledTimeInSeconds">[]
   loggedMealIdsToday: string[]
+  isCalorieTargetMetToday: boolean
   from: Date
 }

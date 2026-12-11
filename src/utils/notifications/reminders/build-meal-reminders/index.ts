@@ -1,42 +1,25 @@
-import { addSeconds, isAfter } from "date-fns"
-import {
-  DAILY_REMINDER_SCHEDULED_DAYS,
-  REMINDER_ID_PREFIXES,
-} from "@/constants/notifications/reminders"
+import { REMINDER_ID_PREFIXES } from "@/constants/notifications/reminders"
 import { REMINDERS_COPY } from "@/copies/notifications/reminders"
 import type { Reminder } from "@/types/reminder"
-import { getUpcomingDayStarts } from "@/utils/dates/get-upcoming-day-starts"
+import { getNextDailyOccurrence } from "../get-next-daily-occurrence"
 import { BuildMealRemindersInput } from "./types"
 
 export const buildMealReminders = ({
   meals,
   loggedMealIdsToday,
+  isCalorieTargetMetToday,
   from,
-}: BuildMealRemindersInput): Reminder[] => {
-  const upcomingDayStarts = getUpcomingDayStarts(
-    DAILY_REMINDER_SCHEDULED_DAYS,
-    from,
-  )
-
-  return upcomingDayStarts.flatMap((dayStart, dayIndex) => {
-    return meals.flatMap(meal => {
-      const scheduledAt = addSeconds(dayStart, meal.scheduledTimeInSeconds)
-      const isLoggedToday =
-        dayIndex === 0 && loggedMealIdsToday.includes(meal.id)
-
-      if (isLoggedToday || !isAfter(scheduledAt, from)) {
-        return []
-      }
-
-      return [
-        {
-          id: `${REMINDER_ID_PREFIXES.meals}${dayIndex}-${meal.id}`,
-          type: "meal",
-          title: REMINDERS_COPY.meal.describeTitle(meal.name),
-          body: REMINDERS_COPY.meal.body,
-          scheduledAt,
-        },
-      ]
-    })
-  })
-}
+}: BuildMealRemindersInput): Reminder[] =>
+  meals.map(meal => ({
+    id: `${REMINDER_ID_PREFIXES.meals}${meal.id}`,
+    type: "meal",
+    title: REMINDERS_COPY.meal.describeTitle(meal.name),
+    body: REMINDERS_COPY.meal.body,
+    scheduledAt: getNextDailyOccurrence({
+      timeInSeconds: meal.scheduledTimeInSeconds,
+      isSkippedToday:
+        isCalorieTargetMetToday || loggedMealIdsToday.includes(meal.id),
+      from,
+    }),
+    repeatsDaily: true,
+  }))

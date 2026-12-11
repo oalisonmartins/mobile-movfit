@@ -1,4 +1,8 @@
-import notifee, { AndroidImportance, TriggerType } from "@notifee/react-native"
+import notifee, {
+  AlarmType,
+  AndroidImportance,
+  TriggerType,
+} from "@notifee/react-native"
 import {
   WEIGHT_REMINDER_CHANNEL,
   WEIGHT_REMINDER_ID_PREFIX,
@@ -7,7 +11,7 @@ import {
 import type { NotificationData } from "@/schemas/notification"
 import type { WeightReminderSettings } from "@/stores/weight-reminder/types"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { hasNotificationPermission } from "@/utils/notifications/has-notification-permission"
+import { canScheduleReminders } from "@/utils/notifications/can-schedule-reminders"
 import { getWeightReminderOccurrences } from "@/utils/progress/get-weight-reminder-occurrences"
 
 interface ScheduleWeightRemindersInput {
@@ -15,7 +19,7 @@ interface ScheduleWeightRemindersInput {
   timezone?: string
 }
 
-const cancel = async () => {
+const cancelNow = async () => {
   const notificationIds = await notifee.getTriggerNotificationIds()
 
   await notifee.cancelTriggerNotifications(
@@ -29,9 +33,9 @@ const schedule = async ({
   settings,
   timezone,
 }: ScheduleWeightRemindersInput) => {
-  await cancel()
+  await cancelNow()
 
-  if (!settings.isEnabled || !(await hasNotificationPermission())) {
+  if (!settings.isEnabled || !(await canScheduleReminders())) {
     return
   }
 
@@ -66,27 +70,27 @@ const schedule = async ({
         {
           type: TriggerType.TIMESTAMP,
           timestamp: occurrence.getTime(),
+          // Inexact but allowed in Doze, without SCHEDULE_EXACT_ALARM.
+          alarmManager: { type: AlarmType.SET_AND_ALLOW_WHILE_IDLE },
         },
       ),
     ),
   )
 }
 
-const scheduleAfterPreviousSync = async (
-  previousSync: Promise<void>,
-  input: ScheduleWeightRemindersInput,
-) => {
-  await Promise.allSettled([previousSync])
-  await schedule(input)
-}
-
 let lastSync: Promise<void> = Promise.resolve()
 
-const sync = (input: ScheduleWeightRemindersInput) => {
-  lastSync = scheduleAfterPreviousSync(lastSync, input)
+// Every change waits for the previous one, so a cancel never runs before a schedule still in flight.
+const enqueue = (run: () => Promise<void>) => {
+  lastSync = Promise.allSettled([lastSync]).then(run)
 
   return lastSync
 }
+
+const sync = (input: ScheduleWeightRemindersInput) =>
+  enqueue(() => schedule(input))
+
+const cancel = () => enqueue(cancelNow)
 
 export const weightReminderService = {
   sync,

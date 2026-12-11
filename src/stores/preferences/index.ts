@@ -15,14 +15,15 @@ export const usePreferences = create<PreferencesStore>()(
           meals: true,
           weekly: true,
         },
+        hasRequestedNotificationPermission: false,
       },
       actions: {
         setNotifications: notifications =>
-          set({
-            state: {
-              notifications,
-            },
-          }),
+          set(({ state }) => ({ state: { ...state, notifications } })),
+        markNotificationPermissionRequested: () =>
+          set(({ state }) => ({
+            state: { ...state, hasRequestedNotificationPermission: true },
+          })),
       },
     }),
     {

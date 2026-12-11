@@ -1,4 +1,5 @@
 import {
+  BellOff,
   CalendarDays,
   Download,
   Droplet,
@@ -39,6 +40,7 @@ export const SettingsScreen = ({
   theme,
   region,
   reminders,
+  notificationsBlocked,
   exportData,
   signoutSheet,
   deleteSheet,
@@ -80,10 +82,20 @@ export const SettingsScreen = ({
             {SETTINGS_COPY.reminders}
           </Text>
           <Settings.Section>
+            {notificationsBlocked ? (
+              <Settings.Row
+                isFirst
+                icon={BellOff}
+                tone="warning"
+                label={SETTINGS_COPY.notificationsBlocked.label}
+                description={SETTINGS_COPY.notificationsBlocked.description}
+                onPress={notificationsBlocked.onPress}
+              />
+            ) : null}
             {reminders.map(({ id, ...reminder }, position) => (
               <Settings.SwitchRow
                 key={id}
-                isFirst={position === 0}
+                isFirst={position === 0 && !notificationsBlocked}
                 icon={REMINDER_VISUALS[id].icon}
                 tone={REMINDER_VISUALS[id].tone}
                 {...reminder}

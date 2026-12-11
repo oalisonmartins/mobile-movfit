@@ -17,6 +17,12 @@ export const REMINDERS_COPY = {
     describeTitle: (mealName: string) =>
       `${mealName}: hora de registrar o que você comeu`,
     body: "Registrar na hora deixa suas calorias e macros mais precisas.",
+    defaultNames: {
+      breakfast: "Café da manhã",
+      lunch: "Almoço",
+      snack: "Lanche da tarde",
+      dinner: "Jantar",
+    },
   },
   weeklySummary: {
     title: "Seu resumo da semana está pronto",
@@ -25,4 +31,5 @@ export const REMINDERS_COPY = {
   scheduleError: "Não foi possível agendar seus lembretes",
   permissionDenied:
     "Permita as notificações do Movfit para receber os lembretes",
+  openSettings: "Abrir ajustes",
 } as const
