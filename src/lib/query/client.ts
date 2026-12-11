@@ -6,6 +6,8 @@ export const queryClient = new QueryClient({
     queries: {
       refetchOnWindowFocus: false,
       staleTime: 1000 * 60,
+      // Must cover the persisted cache max age, or restored data is collected early.
+      gcTime: 1000 * 60 * 60 * 24,
       retry: (count, error) =>
         !(
           error instanceof ApiError &&

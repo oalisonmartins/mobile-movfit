@@ -234,12 +234,10 @@ const useDiet = () => {
     if (!activeDiet) return
 
     deactivate.mutate(activeDiet.id, {
-      onSuccess: () => {
-        setIsDeactivateOpen(false)
-        toast.success(DIET_COPY.deactivate.success)
-      },
+      onSuccess: () => toast.success(DIET_COPY.deactivate.success),
       onError: error => toast.error(error.message),
     })
+    setIsDeactivateOpen(false)
   }
 
   const mealsPerDay = preference.data?.mealsPerDay ?? 0

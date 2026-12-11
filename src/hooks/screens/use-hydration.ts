@@ -7,7 +7,6 @@ import { useCreateHydrationEntry } from "@/hooks/data/hydration/use-create-hydra
 import { useDeleteHydrationEntry } from "@/hooks/data/hydration/use-delete-hydration-entry"
 import { useHydrationLogs } from "@/hooks/data/hydration/use-hydration-logs"
 import { useHydrationProgress } from "@/hooks/data/hydration/use-hydration-progress"
-import { useUndoHydrationEntryDeletion } from "@/hooks/data/hydration/use-undo-hydration-entry-deletion"
 import { useReminderToggle } from "@/hooks/notifications/use-reminder-toggle"
 import { useClimateAdjustment } from "@/hooks/use-climate-adjustment"
 import { useUnitSystem } from "@/hooks/use-unit-system"
@@ -41,7 +40,6 @@ const useHydration = () => {
 
   const { mutate: createEntry } = useCreateHydrationEntry()
   const { mutate: deleteEntry } = useDeleteHydrationEntry()
-  const { mutate: undoEntryDeletion } = useUndoHydrationEntryDeletion()
 
   const [isCustomAmountVisible, setIsCustomAmountVisible] = useState(false)
   const [isSettingsVisible, setIsSettingsVisible] = useState(false)
@@ -76,6 +74,9 @@ const useHydration = () => {
   }
 
   const removeEntry = (hydrationEntry: HydrationEntry) => {
+    // Not saved yet: the server has no id to delete.
+    if (hydrationEntry.id.startsWith("optimistic-")) return
+
     deleteEntry(
       { hydrationEntry },
       {
@@ -86,7 +87,11 @@ const useHydration = () => {
             ),
             {
               label: HYDRATION_COPY.undo,
-              onClick: () => undoEntryDeletion({ hydrationEntry }),
+              onClick: () =>
+                createEntry({
+                  amount: hydrationEntry.amountConsumed,
+                  consumedAt: hydrationEntry.consumedAt,
+                }),
             },
           ),
         onError: error => toast.error(error.message),

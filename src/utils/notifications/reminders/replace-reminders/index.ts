@@ -1,10 +1,45 @@
-import notifee, { AndroidImportance, TriggerType } from "@notifee/react-native"
-import { isFuture } from "date-fns"
-import { REMINDER_CHANNEL } from "@/constants/notifications/reminders"
+import notifee, {
+  AlarmType,
+  AndroidImportance,
+  RepeatFrequency,
+  TriggerType,
+} from "@notifee/react-native"
+import { addDays, isAfter, isFuture, subDays } from "date-fns"
+import { Platform } from "react-native"
+import {
+  DAILY_REMINDER_SCHEDULED_DAYS,
+  REMINDER_CHANNEL,
+} from "@/constants/notifications/reminders"
 import type { NotificationData } from "@/schemas/notification"
-import { hasNotificationPermission } from "../../has-notification-permission"
+import type { Reminder } from "@/types/reminder"
+import { canScheduleReminders } from "../../can-schedule-reminders"
 import { cancelReminders } from "./cancel-reminders"
 import { ReplaceRemindersInput } from "./types"
+
+interface ReminderTrigger {
+  id: string
+  scheduledAt: Date
+  repeatFrequency?: RepeatFrequency
+}
+
+// iOS repeating triggers match only the time of day, so a first occurrence pushed to tomorrow would still fire today.
+// There the skipped slot falls back to one-shot triggers, and the next sync restores the repeating one.
+const toTriggers = (reminder: Reminder): ReminderTrigger[] => {
+  if (!reminder.repeatsDaily) {
+    return [reminder]
+  }
+
+  const isDelayedStart = isAfter(subDays(reminder.scheduledAt, 1), new Date())
+
+  if (Platform.OS === "android" || !isDelayedStart) {
+    return [{ ...reminder, repeatFrequency: RepeatFrequency.DAILY }]
+  }
+
+  return Array.from({ length: DAILY_REMINDER_SCHEDULED_DAYS }, (_, day) => ({
+    id: `${reminder.id}-${day}`,
+    scheduledAt: addDays(reminder.scheduledAt, day),
+  }))
+}
 
 export const replaceReminders = async ({
   kind,
@@ -16,7 +51,7 @@ export const replaceReminders = async ({
     isFuture(reminder.scheduledAt),
   )
 
-  if (upcomingReminders.length === 0 || !(await hasNotificationPermission())) {
+  if (upcomingReminders.length === 0 || !(await canScheduleReminders())) {
     return
   }
 
@@ -27,24 +62,30 @@ export const replaceReminders = async ({
   })
 
   await Promise.all(
-    upcomingReminders.map(reminder =>
-      notifee.createTriggerNotification(
-        {
-          id: reminder.id,
-          title: reminder.title,
-          body: reminder.body,
-          data: {
-            type: reminder.type,
-          } satisfies NotificationData,
-          android: {
-            channelId,
-            pressAction: { id: "default" },
+    upcomingReminders.flatMap(reminder =>
+      toTriggers(reminder).map(trigger =>
+        notifee.createTriggerNotification(
+          {
+            id: trigger.id,
+            title: reminder.title,
+            body: reminder.body,
+            data: {
+              type: reminder.type,
+            } satisfies NotificationData,
+            android: {
+              channelId,
+              pressAction: { id: "default" },
+            },
           },
-        },
-        {
-          type: TriggerType.TIMESTAMP,
-          timestamp: reminder.scheduledAt.getTime(),
-        },
+          {
+            type: TriggerType.TIMESTAMP,
+            timestamp: trigger.scheduledAt.getTime(),
+            // Android repeats every 24 h, so a DST change shifts it by 1 h until the next foreground sync; iOS keeps the wall-clock time.
+            repeatFrequency: trigger.repeatFrequency,
+            // Inexact but allowed in Doze, and needs no SCHEDULE_EXACT_ALARM (Android reserves exact alarms for alarm and calendar apps).
+            alarmManager: { type: AlarmType.SET_AND_ALLOW_WHILE_IDLE },
+          },
+        ),
       ),
     ),
   )

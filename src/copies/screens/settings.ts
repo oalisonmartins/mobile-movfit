@@ -13,6 +13,11 @@ const SETTINGS_COPY = {
   timezone: "Fuso horário",
   timezoneSheet: "Escolha seu fuso horário",
   reminders: "Lembretes",
+  notificationsBlocked: {
+    label: "Notificações bloqueadas",
+    description:
+      "Toque para permitir nos ajustes do sistema e receber os lembretes.",
+  },
   reminderLabels: {
     workout: "Treino",
     hydration: "Água",

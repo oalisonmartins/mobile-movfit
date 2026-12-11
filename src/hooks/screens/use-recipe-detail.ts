@@ -91,24 +91,22 @@ const useRecipeDetail = () => {
 
   const archive = () => {
     setIsMenuOpen(false)
-    archiveRecipe.mutate(id, {
-      onSuccess: () => {
-        toast.success(RECIPE_DETAIL_COPY.menu.archived)
-        router.back()
-      },
-      onError: error => toast.error(error.message),
-    })
+    // Optimistic: the list is already updated, so leave now and only report failures.
+    archiveRecipe
+      .mutateAsync(id)
+      .then(() => toast.success(RECIPE_DETAIL_COPY.menu.archived))
+      .catch((error: Error) => toast.error(error.message))
+    router.back()
   }
 
-  const remove = () =>
-    deleteRecipe.mutate(id, {
-      onSuccess: () => {
-        setIsRemoveOpen(false)
-        toast.success(RECIPE_DETAIL_COPY.removeConfirm.removed)
-        router.back()
-      },
-      onError: error => toast.error(error.message),
-    })
+  const remove = () => {
+    deleteRecipe
+      .mutateAsync(id)
+      .then(() => toast.success(RECIPE_DETAIL_COPY.removeConfirm.removed))
+      .catch((error: Error) => toast.error(error.message))
+    setIsRemoveOpen(false)
+    router.back()
+  }
 
   const macroColors = colors.progress.macros
 

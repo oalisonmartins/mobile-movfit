@@ -26,7 +26,8 @@ export const RootStack = () => {
   const isSignedIn = tokens !== null
   const isOnboardingIncomplete =
     me.isError && isIncompleteOnboardingError(me.error)
-  const isAuthenticated = isSignedIn && (me.isSuccess || isOnboardingIncomplete)
+  const hasMe = me.data !== undefined
+  const isAuthenticated = isSignedIn && (hasMe || isOnboardingIncomplete)
   const onboarded = !!me.data?.hasCompletedOnboarding
   const isLoading = isRestoring || (isSignedIn && me.isPending)
 
@@ -52,7 +53,8 @@ export const RootStack = () => {
     return <LoadingIndicator />
   }
 
-  if (isSignedIn && me.isError && !isOnboardingIncomplete) {
+  // A failed refetch keeps the cached user on screen; only a first load failure blocks.
+  if (isSignedIn && me.isError && !hasMe && !isOnboardingIncomplete) {
     return (
       <ErrorIndicator errorMessage={me.error.message} refetchFn={me.refetch} />
     )

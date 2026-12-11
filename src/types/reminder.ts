@@ -9,4 +9,6 @@ export interface Reminder {
   title: string
   body: string
   scheduledAt: Date
+  // Repeats every day from scheduledAt, so reminders keep firing when the app is not opened.
+  repeatsDaily?: boolean
 }

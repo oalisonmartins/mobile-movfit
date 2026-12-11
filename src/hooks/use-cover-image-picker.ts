@@ -1,5 +1,6 @@
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator"
 import * as ImagePicker from "expo-image-picker"
+import { useState } from "react"
 import {
   COVER_IMAGE_ASPECT,
   COVER_IMAGE_COMPRESSION,
@@ -7,8 +8,8 @@ import {
   COVER_IMAGE_WIDTH,
 } from "@/constants/image-upload"
 import { RECIPE_EDITOR_COPY } from "@/copies/screens/recipe-editor"
-import { useUploadImage } from "@/hooks/data/upload/use-upload-image"
 import { toast } from "@/lib/toast"
+import { imageUploadService } from "@/services/image-upload-service"
 
 const prepareCover = async (uri: string) => {
   const context = ImageManipulator.manipulate(uri)
@@ -28,7 +29,7 @@ const prepareCover = async (uri: string) => {
 }
 
 export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
-  const uploadImage = useUploadImage()
+  const [isUploading, setIsUploading] = useState(false)
 
   const pickCover = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -44,9 +45,11 @@ export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
       return
     }
 
+    setIsUploading(true)
+
     try {
       const uri = await prepareCover(asset.uri)
-      const publicUrl = await uploadImage.mutateAsync({
+      const publicUrl = await imageUploadService.upload({
         uri,
         contentType: COVER_IMAGE_CONTENT_TYPE,
       })
@@ -58,11 +61,13 @@ export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
           ? error.message
           : RECIPE_EDITOR_COPY.coverUpload.failed,
       )
+    } finally {
+      setIsUploading(false)
     }
   }
 
   return {
     pickCover,
-    isUploading: uploadImage.isPending,
+    isUploading,
   }
 }
