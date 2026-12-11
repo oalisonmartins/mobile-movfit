@@ -13,6 +13,7 @@ export const ChangePasswordScreen = ({
   onBack,
   control,
   newPassword,
+  hasPassword,
   isSubmitting,
   onSubmit,
   isSendingReset,
@@ -39,25 +40,29 @@ export const ChangePasswordScreen = ({
             isFullWidth
             onPress={onSubmit}
           />
-          <Button
-            label={CHANGE_PASSWORD_COPY.forgot}
-            variant="ghost"
-            size="sm"
-            isLoading={isSendingReset}
-            isFullWidth
-            onPress={onForgot}
-          />
+          {hasPassword && (
+            <Button
+              label={CHANGE_PASSWORD_COPY.forgot}
+              variant="ghost"
+              size="sm"
+              isLoading={isSendingReset}
+              isFullWidth
+              onPress={onForgot}
+            />
+          )}
         </View>
       </StickyFooter>
     }
   >
-    <ControlledPasswordInput
-      control={control}
-      name="currentPassword"
-      label={CHANGE_PASSWORD_COPY.currentPassword}
-      autoComplete="current-password"
-      textContentType="password"
-    />
+    {hasPassword && (
+      <ControlledPasswordInput
+        control={control}
+        name="currentPassword"
+        label={CHANGE_PASSWORD_COPY.currentPassword}
+        autoComplete="current-password"
+        textContentType="password"
+      />
+    )}
     <ControlledPasswordInput
       control={control}
       name="newPassword"

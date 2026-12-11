@@ -24,19 +24,24 @@ export const resetPasswordSchema = z.object({
   newPassword: strongPassword,
 })
 
-export const changePasswordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Informe a senha atual"),
-    newPassword: strongPassword,
-    confirmPassword: z.string().min(1, "Repita a nova senha"),
-  })
-  .refine(data => data.newPassword === data.confirmPassword, {
-    message: "As senhas não são iguais",
-    path: ["confirmPassword"],
-  })
+export const changePasswordSchema = (hasPassword: boolean) =>
+  z
+    .object({
+      currentPassword: hasPassword
+        ? z.string().min(1, "Informe a senha atual")
+        : z.string(),
+      newPassword: strongPassword,
+      confirmPassword: z.string().min(1, "Repita a nova senha"),
+    })
+    .refine(data => data.newPassword === data.confirmPassword, {
+      message: "As senhas não são iguais",
+      path: ["confirmPassword"],
+    })
 
 export type SigninSchema = z.infer<typeof signinSchema>
 export type SignupSchema = z.infer<typeof signupSchema>
 export type ForgotPasswordSchema = z.infer<typeof forgotPasswordSchema>
 export type ResetPasswordSchema = z.infer<typeof resetPasswordSchema>
-export type ChangePasswordSchema = z.infer<typeof changePasswordSchema>
+export type ChangePasswordSchema = z.infer<
+  ReturnType<typeof changePasswordSchema>
+>
