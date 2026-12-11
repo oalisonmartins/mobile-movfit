@@ -7,14 +7,14 @@ import { NOTIFICATION_OPTIONS } from "@/constants/notifications/preferences"
 import { UNIT_SYSTEM_OPTIONS } from "@/constants/options"
 import { SETTINGS_COPY } from "@/copies/screens/settings"
 import type { UnitSystem } from "@/enums/profile"
-import { useDeleteAccount } from "@/hooks/data/auth/use-delete-account"
 import { useProfile } from "@/hooks/data/profile/use-profile"
 import { useUpdateProfile } from "@/hooks/data/profile/use-update-profile"
-import { useExportData } from "@/hooks/data/settings/use-export-data"
 import { useMe } from "@/hooks/data/user/use-me"
 import { useReminderToggle } from "@/hooks/notifications/use-reminder-toggle"
 import useSignout from "@/hooks/use-signout"
 import { toast } from "@/lib/toast"
+import { localUserDataService } from "@/services/local-user-data-service"
+import { settingsService } from "@/services/settings-service"
 import { useTheme } from "@/stores/theme"
 import { ThemeMode } from "@/stores/theme/types"
 import { getTimezoneOptions } from "@/utils/dates/get-timezone-options"
@@ -44,8 +44,8 @@ const useSettings = () => {
   const { data: me } = useMe()
   const profile = useProfile(me.id)
   const updateProfile = useUpdateProfile()
-  const exportData = useExportData()
-  const deleteAccount = useDeleteAccount()
+  const [isExporting, setIsExporting] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
   const { signout, isPending: isSigningOut } = useSignout()
   const { notifications, toggleReminder } = useReminderToggle()
   const [draftRegion, setDraftRegion] = useState<RegionOptions | null>(null)
@@ -80,6 +80,35 @@ const useSettings = () => {
         },
       },
     )
+  }
+
+  const exportData = async () => {
+    setIsExporting(true)
+
+    try {
+      await settingsService.exportData({
+        dialogTitle: SETTINGS_COPY.exportDialogTitle,
+      })
+      toast.success(SETTINGS_COPY.exportReady)
+    } catch (error) {
+      if (error instanceof Error) toast.error(error.message)
+    } finally {
+      setIsExporting(false)
+    }
+  }
+
+  const deleteAccount = async () => {
+    setIsDeleting(true)
+
+    try {
+      await settingsService.deleteAccount()
+      await localUserDataService.clear()
+      toast.success(SETTINGS_COPY.deleteSheet.done)
+    } catch (error) {
+      if (error instanceof Error) toast.error(error.message)
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   const appVersion = Constants.expoConfig?.version
@@ -123,15 +152,8 @@ const useSettings = () => {
         toggleReminder(option.id, isEnabled),
     })),
     exportData: {
-      isLoading: exportData.isPending,
-      onPress: () =>
-        exportData.mutate(
-          { dialogTitle: SETTINGS_COPY.exportDialogTitle },
-          {
-            onSuccess: () => toast.success(SETTINGS_COPY.exportReady),
-            onError: error => toast.error(error.message),
-          },
-        ),
+      isLoading: isExporting,
+      onPress: exportData,
     },
     signoutSheet: {
       visible: isSignoutOpen,
@@ -144,12 +166,8 @@ const useSettings = () => {
       visible: isDeleteOpen,
       onOpen: () => setIsDeleteOpen(true),
       onClose: () => setIsDeleteOpen(false),
-      loading: deleteAccount.isPending,
-      onConfirm: () =>
-        deleteAccount.mutate(undefined, {
-          onSuccess: () => toast.success(SETTINGS_COPY.deleteSheet.done),
-          onError: error => toast.error(error.message),
-        }),
+      loading: isDeleting,
+      onConfirm: deleteAccount,
     },
     version: appVersion ? SETTINGS_COPY.describeVersion(appVersion) : null,
   }

@@ -1,9 +1,8 @@
-import { useMutation } from "@tanstack/react-query"
 import { invalidateAfterStepsChange } from "@/lib/query/optimistic/steps"
-import { healthStepsService } from "@/services/health-steps-service"
-import { stepCountService } from "@/services/step-count-service"
-import { stepSyncService } from "@/services/step-sync-service"
 import { useStepSync } from "@/stores/step-sync"
+import { healthStepsService } from "./health-steps-service"
+import { stepCountService } from "./step-count-service"
+import { stepSyncService } from "./step-sync-service"
 
 export class StepsUnavailableError extends Error {}
 
@@ -25,6 +24,7 @@ const enableSteps = async () => {
   setEnabled(true)
   setLastSyncedAt(null)
   await stepSyncService.syncNow()
+  await invalidateAfterStepsChange()
 }
 
 const disableSteps = async () => {
@@ -35,16 +35,10 @@ const disableSteps = async () => {
   await stepCountService.removeAll()
   setEnabled(false)
   setLastSyncedAt(null)
+  await invalidateAfterStepsChange()
 }
 
-export const useEnableStepSync = () =>
-  useMutation({
-    mutationFn: enableSteps,
-    onSuccess: invalidateAfterStepsChange,
-  })
-
-export const useDisableStepSync = () =>
-  useMutation({
-    mutationFn: disableSteps,
-    onSuccess: invalidateAfterStepsChange,
-  })
+export const stepAdjustmentService = {
+  enable: enableSteps,
+  disable: disableSteps,
+}

@@ -1,44 +1,54 @@
+import { useState } from "react"
 import { Platform } from "react-native"
 import { STEPS_COPY } from "@/copies/screens/steps"
+import { toast } from "@/lib/toast"
+import { healthStepsService } from "@/services/health-steps-service"
 import {
   StepsPermissionDeniedError,
   StepsUnavailableError,
-  useDisableStepSync,
-  useEnableStepSync,
-} from "@/hooks/data/profile/use-step-sync"
-import { toast } from "@/lib/toast"
-import { healthStepsService } from "@/services/health-steps-service"
+  stepAdjustmentService,
+} from "@/services/step-adjustment-service"
 import { useStepSync } from "@/stores/step-sync"
 
 export const useStepAdjustment = () => {
   const isEnabled = useStepSync(({ state }) => state.isEnabled)
-  const enableSteps = useEnableStepSync()
-  const disableSteps = useDisableStepSync()
-  const isPending = enableSteps.isPending || disableSteps.isPending
+  const [isPending, setIsPending] = useState(false)
 
-  const enable = () =>
-    enableSteps.mutate(undefined, {
-      onSuccess: () => toast.success(STEPS_COPY.enabled),
-      onError: error => {
-        if (error instanceof StepsUnavailableError) {
-          toast.info(STEPS_COPY.unavailable)
-          return
-        }
+  const enable = async () => {
+    setIsPending(true)
 
-        if (error instanceof StepsPermissionDeniedError) {
-          toast.info(STEPS_COPY.permissionDenied)
-          return
-        }
+    try {
+      await stepAdjustmentService.enable()
+      toast.success(STEPS_COPY.enabled)
+    } catch (error) {
+      if (error instanceof StepsUnavailableError) {
+        toast.info(STEPS_COPY.unavailable)
+        return
+      }
 
-        toast.error(STEPS_COPY.error)
-      },
-    })
+      if (error instanceof StepsPermissionDeniedError) {
+        toast.info(STEPS_COPY.permissionDenied)
+        return
+      }
 
-  const disable = () =>
-    disableSteps.mutate(undefined, {
-      onSuccess: () => toast.success(STEPS_COPY.disabled),
-      onError: () => toast.error(STEPS_COPY.error),
-    })
+      toast.error(STEPS_COPY.error)
+    } finally {
+      setIsPending(false)
+    }
+  }
+
+  const disable = async () => {
+    setIsPending(true)
+
+    try {
+      await stepAdjustmentService.disable()
+      toast.success(STEPS_COPY.disabled)
+    } catch {
+      toast.error(STEPS_COPY.error)
+    } finally {
+      setIsPending(false)
+    }
+  }
 
   return {
     isSupported: healthStepsService.source !== null,
