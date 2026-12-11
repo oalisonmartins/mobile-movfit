@@ -10,6 +10,7 @@ import {
 import { CompleteOnboardingInput } from "@/services/onboarding-service"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
+import { languageFromLocale } from "@/utils/user/language-from-locale"
 
 export const toCompleteOnboardingInput = (
   draft: OnboardingSchemaDraft,
@@ -33,11 +34,6 @@ export const toCompleteOnboardingInput = (
     ? parseDecimal(profile.targetWeight)
     : undefined
 
-  // biome-ignore format: ternário legível
-  const language = profile.locale.startsWith("pt")
-    ? "pt"
-    : "en"
-
   return {
     profile: {
       goal: profile.goal,
@@ -49,7 +45,7 @@ export const toCompleteOnboardingInput = (
       activityLevel: profile.activityLevel,
       timezone: profile.timezone,
       locale: profile.locale,
-      language,
+      language: languageFromLocale(profile.locale),
       unitSystem: profile.unitSystem,
     },
     dietPreference: {
@@ -64,8 +60,6 @@ export const toCompleteOnboardingInput = (
       availableTimePerDayInSeconds:
         SESSIONS_DURATION_SECONDS[workoutPreference.sessionsDuration],
     },
-    bodyMeasurement: {
-      measurements,
-    },
+    measurements,
   }
 }

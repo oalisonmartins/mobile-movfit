@@ -13,13 +13,13 @@ export interface CompleteOnboardingInput {
   profile: CreateProfileInput
   dietPreference: CreateDietPreferenceInput
   workoutPreference: CreateWorkoutPreferenceInput
-  bodyMeasurement?: Pick<CreateBodyMeasurementLogInput, "measurements">
+  measurements?: CreateBodyMeasurementLogInput["measurements"]
 }
 
 export const onboardingService = {
   completeOnboarding: async (input: CompleteOnboardingInput) => {
     try {
-      await protectedApi.post<void>("/onboarding", input)
+      await protectedApi.post<void>("/onboarding/me", input)
     } catch (err) {
       const error = toApiError(err)
 
