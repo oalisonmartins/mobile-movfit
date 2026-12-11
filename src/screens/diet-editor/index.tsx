@@ -1,4 +1,4 @@
-import { Pencil, Plus, X } from "lucide-react-native"
+import { Pencil, Plus, TriangleAlert, X } from "lucide-react-native"
 import { Pressable, StyleSheet, View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
 import { DietBuilder } from "@/components/screens/diet/diet-builder"
@@ -37,6 +37,7 @@ export const DietEditorScreen = ({
   planned,
   automaticHint,
   mealsError,
+  unrecognizedLabelsWarning,
   meals,
   onAddMeal,
   isSubmitting,
@@ -58,6 +59,23 @@ export const DietEditorScreen = ({
 
     return (
       <>
+        {!!unrecognizedLabelsWarning && (
+          <View style={styles.warning} accessibilityRole="alert">
+            <TriangleAlert
+              size={sizes.icon.md}
+              color={colors.dietEditor.over}
+            />
+
+            <Text
+              variant="caption"
+              color={colors.dietEditor.over}
+              style={styles.warningText}
+            >
+              {unrecognizedLabelsWarning}
+            </Text>
+          </View>
+        )}
+
         {isNew ? (
           <Input
             label={DIET_EDITOR_COPY.nameLabel}
@@ -205,6 +223,15 @@ const styles = StyleSheet.create({
   },
   content: {
     gap: spacing[4],
+  },
+  warning: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: spacing[2],
+    paddingHorizontal: spacing[1],
+  },
+  warningText: {
+    flexShrink: 1,
   },
   meals: {
     gap: spacing[2.5],

@@ -75,6 +75,7 @@ export interface DietPortionPlan {
   totals: PlannerNutrients
   fit: PlannerFit
   meals: PlannedMeal[]
+  unrecognizedLabels: string[]
 }
 
 export interface DietPortionsMealFoodInput {

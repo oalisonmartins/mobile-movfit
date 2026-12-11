@@ -115,6 +115,8 @@ const DIET_EDITOR_COPY = {
     describeButton: (name: string) => `Renomear dieta ${name}`,
   },
   describeConflict: "Pode não combinar com suas restrições",
+  describeUnrecognizedLabels: (labels: string) =>
+    `O app não reconhece: ${labels}. Confira os alimentos por conta própria.`,
   saveNew: "Salvar dieta",
   saveEdit: "Salvar alterações",
   created: "Dieta criada",

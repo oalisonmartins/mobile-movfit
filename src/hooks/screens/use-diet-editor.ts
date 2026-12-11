@@ -608,6 +608,11 @@ const useDietEditor = (mode: DietEditorMode) => {
       statusLabel: plannedStatus.label,
     },
     mealsError: errors.meals,
+    unrecognizedLabelsWarning: portionPlan?.unrecognizedLabels.length
+      ? DIET_EDITOR_COPY.describeUnrecognizedLabels(
+          portionPlan.unrecognizedLabels.join(", "),
+        )
+      : undefined,
     automaticHint: meals.some(meal =>
       meal.foods.some(food => food.isAmountAutomatic),
     )
