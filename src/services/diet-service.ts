@@ -11,6 +11,8 @@ import type {
   DietPortionPlan,
   DietPortionsInput,
 } from "@/types/diet-portion-plan"
+import type { PaginatedResponse } from "@/types/pagination"
+import { fetchAllPages } from "@/utils/api/fetch-all-pages"
 import { toApiError } from "@/utils/api/to-api-error"
 import { parseDiet } from "@/utils/diets/parse-diet"
 import { parseDietSummary } from "@/utils/diets/parse-diet-summary"
@@ -23,7 +25,7 @@ interface DietsResponse {
   diets: SerializedDiet[]
 }
 
-interface DietSummariesResponse {
+interface DietSummariesResponse extends PaginatedResponse {
   diets: SerializedDietSummary[]
 }
 
@@ -55,11 +57,16 @@ export const dietService = {
   },
   getAll: async () => {
     try {
-      const {
-        data: { diets },
-      } = await protectedApi.get<DietSummariesResponse>("/diets/me")
+      const pages = await fetchAllPages(async params => {
+        const { data } = await protectedApi.get<DietSummariesResponse>(
+          "/diets/me",
+          { params },
+        )
 
-      return diets.map(parseDietSummary)
+        return data
+      })
+
+      return pages.flatMap(page => page.diets).map(parseDietSummary)
     } catch (error) {
       throw toApiError(error)
     }

@@ -1,7 +1,11 @@
 import type { UnitSystem } from "@/enums/profile"
 import { protectedApi } from "@/lib/axios/protected-api"
+import type { PaginatedResponse } from "@/types/pagination"
 import type { Recipe, RecipeInput, RecipesResult } from "@/types/recipe"
+import { fetchAllPages } from "@/utils/api/fetch-all-pages"
 import { toApiError } from "@/utils/api/to-api-error"
+
+interface RecipePageResponse extends RecipesResult, PaginatedResponse {}
 
 interface RecipeResponse {
   unitSystem: UnitSystem
@@ -19,13 +23,23 @@ interface MealRecipeInput {
 }
 
 export const recipeService = {
-  getAll: async (isArchived = false) => {
+  getAll: async (isArchived = false): Promise<RecipesResult> => {
     try {
-      const { data } = await protectedApi.get<RecipesResult>("/recipes/me", {
-        params: isArchived ? { isArchived } : undefined,
+      const pages = await fetchAllPages(async params => {
+        const { data } = await protectedApi.get<RecipePageResponse>(
+          "/recipes/me",
+          {
+            params: isArchived ? { ...params, isArchived } : params,
+          },
+        )
+
+        return data
       })
 
-      return data
+      return {
+        unitSystem: pages[0].unitSystem,
+        recipes: pages.flatMap(page => page.recipes),
+      }
     } catch (error) {
       throw toApiError(error)
     }
