@@ -4,7 +4,8 @@ import { ApiError } from "@/api/errors"
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 30_000,
+      refetchOnWindowFocus: false,
+      staleTime: 1000 * 60,
       retry: (count, error) =>
         !(
           error instanceof ApiError &&
