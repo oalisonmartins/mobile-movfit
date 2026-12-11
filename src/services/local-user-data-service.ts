@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { authTokensKeys } from "@/constants/auth/tokens-keys"
 import { queryClient } from "@/lib/query/client"
+import { clearPersistedQueryCache } from "@/lib/query/persist"
 import { useClimateLocation } from "@/stores/climate-location"
 import { useCustomMealType } from "@/stores/custom-meal-type"
 import { useFirstDayChecklist } from "@/stores/first-day-checklist"
@@ -18,33 +19,68 @@ import { weightReminderService } from "./weight-reminder-service"
 interface ResettableStore<State> {
   getInitialState: () => State
   setState: (state: State, replace: true) => void
+  persist: {
+    hasHydrated: () => boolean
+    rehydrate: () => Promise<void> | void
+  }
 }
 
-const resetStore = <State>(store: ResettableStore<State>) => {
+// Resetting before the store finishes loading from disk would let the old data load back over it.
+// rehydrate settles even when loading fails (onFinishHydration would never fire) and supersedes the load in flight.
+const resetStore = async <State>(store: ResettableStore<State>) => {
+  if (!store.persist.hasHydrated()) await store.persist.rehydrate()
   store.setState(store.getInitialState(), true)
 }
 
+const clearUserData = async () => {
+  useSession.getState().actions.clearSession()
+  queryClient.clear()
+
+  await Promise.all([
+    resetStore(useClimateLocation),
+    resetStore(useCustomMealType),
+    resetStore(useFirstDayChecklist),
+    resetStore(useMealEntryOrder),
+    resetStore(useNotifications),
+    resetStore(useRecentFoods),
+    resetStore(useStepSync),
+    resetStore(useWeightReminder),
+    resetStore(useWorkoutSession),
+    resetStore(useWorkoutHistory),
+  ])
+
+  await Promise.all([
+    AsyncStorage.removeItem(authTokensKeys.accessToken),
+    AsyncStorage.removeItem(authTokensKeys.refreshToken),
+    weightReminderService.cancel(),
+    reminderService.cancelAll(),
+    clearPersistedQueryCache(),
+  ])
+}
+
+// isClearing is set before clearSession runs synchronously, so the session subscription skips the drop clear itself causes.
+let isClearing = false
+let pendingClear: Promise<void> | null = null
+
 export const localUserDataService = {
-  clear: async () => {
-    useSession.getState().actions.clearSession()
-    queryClient.clear()
+  clear: () => {
+    if (pendingClear) return pendingClear
 
-    resetStore(useClimateLocation)
-    resetStore(useCustomMealType)
-    resetStore(useFirstDayChecklist)
-    resetStore(useMealEntryOrder)
-    resetStore(useNotifications)
-    resetStore(useRecentFoods)
-    resetStore(useStepSync)
-    resetStore(useWeightReminder)
-    resetStore(useWorkoutSession)
-    resetStore(useWorkoutHistory)
+    isClearing = true
+    pendingClear = clearUserData().finally(() => {
+      isClearing = false
+      pendingClear = null
+    })
 
-    await Promise.all([
-      AsyncStorage.removeItem(authTokensKeys.accessToken),
-      AsyncStorage.removeItem(authTokensKeys.refreshToken),
-      weightReminderService.cancel(),
-      reminderService.cancelAll(),
-    ])
+    return pendingClear
   },
+  // A sign-in during a logout cleanup would have its new tokens and reminders wiped by the rest of it.
+  waitForClear: () => pendingClear?.catch(() => undefined),
+  // A rejected refresh only clears the tokens; everything tied to that user must go too.
+  clearOnSessionEnd: () =>
+    useSession.subscribe(({ state }, previous) => {
+      if (!isClearing && previous.state.tokens && !state.tokens) {
+        localUserDataService.clear().catch(() => undefined)
+      }
+    }),
 }

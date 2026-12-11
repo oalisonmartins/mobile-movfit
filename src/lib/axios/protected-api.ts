@@ -1,4 +1,4 @@
-import axios from "axios"
+import axios, { isAxiosError } from "axios"
 import { ApiError } from "@/api/errors"
 import { API_TIMEOUT_IN_MS } from "@/constants/api/api-timeout-in-ms"
 import { useSession } from "@/stores/session"
@@ -54,12 +54,23 @@ protectedApi.interceptors.response.use(
           .finally(() => (refreshPromise = null))
 
         const tokens = await refreshPromise
-        useSession.getState().actions.setTokens(tokens)
+
+        // A logout (or another sign-in) during the refresh must not get these tokens back.
+        if (useSession.getState().state.tokens?.refreshToken === refreshToken) {
+          useSession.getState().actions.setTokens(tokens)
+        }
 
         original.headers.Authorization = `Bearer ${tokens.accessToken}`
         return protectedApi(original)
       } catch (refreshError) {
-        useSession.getState().actions.clearSession()
+        // Only a rejected refresh token ends the session; offline or server errors keep it.
+        if (
+          isAxiosError(refreshError) &&
+          refreshError.response?.status === 401
+        ) {
+          useSession.getState().actions.clearSession()
+        }
+
         return Promise.reject(refreshError)
       }
     }
