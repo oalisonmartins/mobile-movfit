@@ -11,7 +11,11 @@ export const signinSchema = z.object({
 })
 
 export const signupSchema = z.object({
-  name: z.string().trim().min(2, "Informe seu nome"),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Informe seu nome")
+    .max(100, "Use no máximo 100 caracteres"),
   email: z.email("Informe um e-mail válido"),
   password: strongPassword,
 })
