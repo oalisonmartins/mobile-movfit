@@ -30,14 +30,14 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`, já com o prefixo de versão `/
 | GET | `/diet-preferences/me` | ✓ | — | `{ dietPreference }` | Dieta, Editor de dieta, Metas e preferências (`useDietPreference`) |
 | PATCH | `/diet-preferences/me` | ✓ | parcial | sem corpo | Metas e preferências → Alimentação (`useUpdateDietPreference`) |
 | GET | `/workouts/preferences/me` | ✓ | — | `{ workoutPreference }` (na `dev` traz também `availableWeekDays`) | Treino, Editor de plano, Metas e preferências (`useWorkoutPreference`) |
-| GET | `/diets/me/active` | ✓ | — | `{ diets[] }` só com os totais (lista vazia = sem dieta ativa) | Dieta, Editar dieta (`useActiveDiet`) |
+| GET | `/diets/me/active` | ✓ | — | `{ diet }` só com os totais (`null` = sem dieta ativa; o usuário tem no máximo uma) | Dieta, Editar dieta (`useActiveDiet`) |
 | GET | `/diets/me` | ✓ | `limit`, `offset` (o app busca todas as páginas) | `{ diets[], pagination }` (`DietSummary`, com `createdAt`) | Histórico de dietas (`useDiets`) |
 | GET | `/diets/me/:id` | ✓ | — | `{ diet }` só com os totais | Detalhe da dieta (`useDiet`) |
 | GET | `/diets/me/:id/meals` | ✓ | — | `{ meals[{ id, name, scheduledTimeInSeconds, foods[], recipes[] }] }` | Dieta, Detalhe da dieta, Editar dieta (`useDietMeals`) |
 | POST | `/diets` | ✓ | `{ name?, meals[{ name, scheduledTimeInSeconds, foods[{ foodId, amount }], recipes?[{ recipeId } \| { name, description?, coverImageUrl?, category?, ingredientFoods[] }] }] }` | `{ diet }` | Nova dieta (`useCreateDiet`) |
-| PUT | `/diets/me/:id` | ✓ | mesmo corpo do `POST /diets` (substitui as refeições) | `{ diet }` | Editar dieta (`useUpdateDiet`) |
-| PUT | `/diets/me/:id/activation` | ✓ | — | sem corpo (204) | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
-| DELETE | `/diets/me/active` | ✓ | — | sem corpo (204) | Dieta → Desativar (`useDeactivateDiet`) |
+| PATCH | `/diets/me/:id` | ✓ | `name` e/ou `meals` (mesmo formato do `POST /diets`); `meals`, quando enviado, substitui as refeições | `{ diet }` | Editar dieta (`useUpdateDiet`) |
+| PATCH | `/diets/me/:id/activate` | ✓ | — | sem corpo (204); desativa a dieta em uso na mesma transação | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
+| PATCH | `/diets/me/:id/deactivate` | ✓ | — | sem corpo (204); sem efeito se a dieta já estiver inativa | Dieta → Desativar (`useDeactivateDiet`) |
 | GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` (macros por 100 g, com `fatsPer100g`) | Adicionar alimento, busca com debounce (`useFoodSearch`) |
 | GET | `/foods/barcode/:barcode` | ✓ | código de 8 a 14 dígitos | `{ food }`; 404 `FOOD_NOT_FOUND_BY_BARCODE` | Leitor de código de barras (`fetchFoodByBarcode`), ligado por `IS_BARCODE_LOOKUP_ENABLED` |
 | POST | `/uploads/images` | ✓ | `{ contentType, sizeInBytes }` | URL assinada (5 min) para o `PUT` da imagem e a URL pública | Capa da receita (`imageUploadService`), ligado por `IS_IMAGE_UPLOAD_ENABLED` |
@@ -100,7 +100,7 @@ As sessões concluídas entram primeiro no histórico local (`movfit:workout-ses
 | POST | `/diets/portions` | corpo de `POST /diets` sem `name`, `amount` opcional | `{ dailyTarget, totals, fit, meals[{ fit, hints, foods[{ amount, householdMeasure, isLocked, conflictingTags }], suggestions[] }] }` | Editor de dieta: prévia com debounce de 600 ms (`useDietPortionsPreview`) |
 | GET | `/nutrition-logs/me/progress` | — | `{ nutritionProgress, dayType }` | `nutritionService.getProgress` (`dayType` mostra "Dia de treino/descanso" no orçamento) |
 
-`POST /diets` e `PUT /diets/me/:id` recebem alimentos sem `amount` (marcados como "Calcular para mim"); o backend calcula as quantidades ao salvar. O stream de notificações já trata `hydration-goal-notification` e `macro-target-suggestion-notification` (invalida água e meta), mas segue desligado pela flag abaixo.
+`POST /diets` e `PATCH /diets/me/:id` recebem alimentos sem `amount` (marcados como "Calcular para mim"); o backend calcula as quantidades ao salvar. O stream de notificações já trata `hydration-goal-notification` e `macro-target-suggestion-notification` (invalida água e meta), mas segue desligado pela flag abaixo.
 
 ### Disponível no backend, sem uso no app
 
