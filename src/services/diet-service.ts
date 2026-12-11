@@ -21,8 +21,8 @@ interface DietResponse {
   diet: SerializedDiet
 }
 
-interface DietsResponse {
-  diets: SerializedDiet[]
+interface ActiveDietResponse {
+  diet: SerializedDiet | null
 }
 
 interface DietSummariesResponse extends PaginatedResponse {
@@ -46,11 +46,10 @@ export const dietService = {
   getActive: async (): Promise<Diet | null> => {
     try {
       const {
-        data: { diets },
-      } = await protectedApi.get<DietsResponse>("/diets/me/active")
-      const [activeDiet] = diets
+        data: { diet },
+      } = await protectedApi.get<ActiveDietResponse>("/diets/me/active")
 
-      return activeDiet ? parseDiet(activeDiet) : null
+      return diet ? parseDiet(diet) : null
     } catch (error) {
       throw toApiError(error)
     }
@@ -117,7 +116,7 @@ export const dietService = {
   },
   update: async ({ dietId, diet }: UpdateDietInput) => {
     try {
-      const { data } = await protectedApi.put<DietResponse>(
+      const { data } = await protectedApi.patch<DietResponse>(
         `/diets/me/${dietId}`,
         diet,
       )
@@ -129,14 +128,14 @@ export const dietService = {
   },
   activate: async (dietId: string) => {
     try {
-      await protectedApi.put<void>(`/diets/me/${dietId}/activation`)
+      await protectedApi.patch<void>(`/diets/me/${dietId}/activate`)
     } catch (error) {
       throw toApiError(error)
     }
   },
-  deactivate: async () => {
+  deactivate: async (dietId: string) => {
     try {
-      await protectedApi.delete<void>("/diets/me/active")
+      await protectedApi.patch<void>(`/diets/me/${dietId}/deactivate`)
     } catch (error) {
       throw toApiError(error)
     }
