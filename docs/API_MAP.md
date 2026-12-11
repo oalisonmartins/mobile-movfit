@@ -1,6 +1,6 @@
 # API_MAP — Movfit Mobile ↔ Backend
 
-Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são relativas a essa base.
+Base: `EXPO_PUBLIC_API_URL` (definido no `.env`, já com o prefixo de versão `/v1`). Todas as rotas abaixo são relativas a essa base.
 
 - **Clients:** `src/lib/axios/public-api.ts` (sem token) e `src/lib/axios/protected-api.ts` (injeta `Authorization: Bearer <accessToken>`). Ambos usam `timeout: API_TIMEOUT_IN_MS` (30 s, em `src/constants/api.ts`).
 - **Tokens:** ficam no store `useSession` (Zustand + AsyncStorage, chave `@movfit:session`). É essa a única fonte lida pelo `protectedApi`. O `AuthProvider` também grava/remove uma cópia em `@movfit:accessToken` / `@movfit:refreshToken`, mas ninguém lê essas chaves hoje.
@@ -18,56 +18,56 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | POST | `/auth/signup` | — | `{ name, email, password }` | `{ accessToken, refreshToken }` | Criar conta (`AuthProvider.signup`) |
 | POST | `/auth/signin` | — | `{ email, password }` | `{ accessToken, refreshToken }` | Entrar (`AuthProvider.signin`) |
 | POST | `/auth/refresh` | — | `{ refreshToken }` | `{ accessToken, refreshToken }` | Interceptor do `protectedApi` |
-| POST | `/auth/signout` | ✓ | `{ refreshToken }` | 204 | Configurações → Sair da conta, Onboarding → Sair (`useSignout`) |
+| POST | `/auth/signout` | ✓ | `{ accessToken, refreshToken }` | 204 | Configurações → Sair da conta, Onboarding → Sair (`useSignout`) |
 | POST | `/auth/forgot-password` | — | `{ email }` | 204 | Esqueci a senha, Alterar senha → "Esqueci a senha atual" (`authService.forgotPassword`) |
 | POST | `/auth/reset-password` | — | `{ token, newPassword }` | 204 | Redefinir senha pelo link do e-mail (`useResetPassword`) |
-| PATCH | `/auth/change-password` | ✓ | `{ currentPassword, newPassword }` | `{ accessToken, refreshToken }`; 400 `INCORRECT_CURRENT_PASSWORD` | Perfil → Alterar senha (`useChangePassword`) |
-| GET | `/onboarding/status` | ✓ | — | `{ totalSteps, totalCompletedSteps, totalRemainingSteps, isOnboardingCompleted, statusByStep{ profile, dietPreference, workoutPreference, bodyMeasurement } }` | Guard do `RootStack` (`useOnboardingStatus`) |
-| POST | `/onboarding` | ✓ | `{ profile, dietPreference, workoutPreference, bodyMeasurement? }` | sem corpo | Onboarding → "Criar meu plano", no último passo de perguntas (`useCompleteOnboarding`) |
-| GET | `/users/me` | ✓ | — | `{ user: { id, name, email, hasCompletedOnboarding, profile{ language, locale, timezone } } }` | Cabeçalhos das abas, Perfil, Progresso, Metas e preferências, Configurações (`useMe`); no `AuthProvider` (restauração e prefetch do login) e no Onboarding → "Começar a usar o Movfit" (`useFinishOnboarding`) |
+| PATCH | `/auth/change-password` | ✓ | `{ currentPassword?, newPassword }` (sem `currentPassword` quando `hasPassword` é `false`) | `{ accessToken, refreshToken }`; 400 `INCORRECT_CURRENT_PASSWORD` | Perfil → Alterar senha (`useChangePassword`) |
+| GET | `/onboarding/status` | ✓ | — | `{ onboardingStatus{ totalSteps, totalCompletedSteps, totalRemainingSteps, isOnboardingCompleted, statusByStep{ profile, dietPreference, workoutPreference, bodyMeasurement } } }` | Não usado pelo app |
+| POST | `/onboarding/me` | ✓ | `{ profile, dietPreference, workoutPreference, measurements?[{ site, value }] }` | sem corpo | Onboarding → "Criar meu plano", no último passo de perguntas (`useCompleteOnboarding`) |
+| GET | `/users/me` | ✓ | — | `{ user: { id, name, email, hasCompletedOnboarding, hasPassword, profile{ language, locale, timezone } } }` | Cabeçalhos das abas, Perfil, Progresso, Metas e preferências, Configurações (`useMe`); no `AuthProvider` (restauração e prefetch do login) e no Onboarding → "Começar a usar o Movfit" (`useFinishOnboarding`) |
 | GET | `/profiles/me` | ✓ | — | `{ profile }` | Perfil, Progresso, Metas e preferências, Configurações (`useProfile`) |
 | PATCH | `/profiles/me` | ✓ | `UpdateProfile` parcial | `{ profile }` | Metas e preferências → Objetivo e Corpo e rotina, Configurações → unidades, idioma e fuso (`useUpdateProfile`) |
 | GET | `/diet-preferences/me` | ✓ | — | `{ dietPreference }` | Dieta, Editor de dieta, Metas e preferências (`useDietPreference`) |
 | PATCH | `/diet-preferences/me` | ✓ | parcial | sem corpo | Metas e preferências → Alimentação (`useUpdateDietPreference`) |
 | GET | `/workouts/preferences/me` | ✓ | — | `{ workoutPreference }` (na `dev` traz também `availableWeekDays`) | Treino, Editor de plano, Metas e preferências (`useWorkoutPreference`) |
 | GET | `/diets/me/active` | ✓ | — | `{ diets[] }` só com os totais (lista vazia = sem dieta ativa) | Dieta, Editar dieta (`useActiveDiet`) |
-| GET | `/diets/me` | ✓ | — | `{ diets[] }` (`DietSummary`, com `createdAt`) | Histórico de dietas (`useDiets`) |
+| GET | `/diets/me` | ✓ | `limit`, `offset` (o app busca todas as páginas) | `{ diets[], pagination }` (`DietSummary`, com `createdAt`) | Histórico de dietas (`useDiets`) |
 | GET | `/diets/me/:id` | ✓ | — | `{ diet }` só com os totais | Detalhe da dieta (`useDiet`) |
 | GET | `/diets/me/:id/meals` | ✓ | — | `{ meals[{ id, name, scheduledTimeInSeconds, foods[], recipes[] }] }` | Dieta, Detalhe da dieta, Editar dieta (`useDietMeals`) |
 | POST | `/diets` | ✓ | `{ name?, meals[{ name, scheduledTimeInSeconds, foods[{ foodId, amount }], recipes?[{ recipeId } \| { name, description?, coverImageUrl?, category?, ingredientFoods[] }] }] }` | `{ diet }` | Nova dieta (`useCreateDiet`) |
 | PUT | `/diets/me/:id` | ✓ | mesmo corpo do `POST /diets` (substitui as refeições) | `{ diet }` | Editar dieta (`useUpdateDiet`) |
-| PATCH | `/diets/me/:id/activate` | ✓ | — | sem corpo (204) | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
-| PATCH | `/diets/me/active` | ✓ | — | sem corpo (204) | Dieta → Desativar (`useDeactivateDiet`) |
+| PUT | `/diets/me/:id/activation` | ✓ | — | sem corpo (204) | Detalhe da dieta → "Usar esta dieta" (`useActivateDiet`) |
+| DELETE | `/diets/me/active` | ✓ | — | sem corpo (204) | Dieta → Desativar (`useDeactivateDiet`) |
 | GET | `/foods` | ✓ | `name?`, `limit=20`, `offset=0` | `{ foods[] }` (macros por 100 g, com `fatsPer100g`) | Adicionar alimento, busca com debounce (`useFoodSearch`) |
 | GET | `/foods/barcode/:barcode` | ✓ | código de 8 a 14 dígitos | `{ food }`; 404 `FOOD_NOT_FOUND_BY_BARCODE` | Leitor de código de barras (`fetchFoodByBarcode`), ligado por `IS_BARCODE_LOOKUP_ENABLED` |
 | POST | `/uploads/images` | ✓ | `{ contentType, sizeInBytes }` | URL assinada (5 min) para o `PUT` da imagem e a URL pública | Capa da receita (`imageUploadService`), ligado por `IS_IMAGE_UPLOAD_ENABLED` |
-| GET | `/recipes/me` | ✓ | `isArchived?` | `{ recipes[] }` | Receitas (`useRecipeList`) |
+| GET | `/recipes/me` | ✓ | `isArchived?`, `limit`, `offset` (o app busca todas as páginas) | `{ unitSystem, recipes[], pagination }` | Receitas (`useRecipeList`) |
 | GET | `/recipes/me/:recipeId` | ✓ | — | `{ recipe }` com ingredientes e `name` do alimento | Detalhe da receita, Editor de receita (`useRecipe`) |
 | POST | `/recipes` | ✓ | `{ name, description?, coverImageUrl?, category?, ingredientFoods[{ foodId, amount }] }` | `{ recipe }` | Nova receita (`useCreateRecipe`) |
-| PUT | `/recipes/me/:recipeId` | ✓ | mesmo corpo do `POST /recipes` | `{ recipe }` | Editar receita (`useUpdateRecipe`) |
-| PATCH | `/recipes/me/:recipeId/archive` e `/unarchive` | ✓ | — | 204 | Detalhe da receita → Arquivar (`useArchiveRecipe`) |
+| PATCH | `/recipes/me/:recipeId` | ✓ | campos do `POST /recipes`, todos opcionais | `{ recipe }` | Editar receita (`useUpdateRecipe`) |
+| PUT / DELETE | `/recipes/me/:recipeId/archival` | ✓ | — | 204 | Detalhe da receita → Arquivar (`useArchiveRecipe`) |
 | DELETE | `/recipes/me/:recipeId` | ✓ | — | 204 | Detalhe da receita → Apagar (`useDeleteRecipe`) |
 | POST / DELETE | `/meals/me/:mealId/recipes` e `/meals/me/:mealId/recipes/:recipeId` | ✓ | `{ recipeId }` no POST | 204 | Hooks prontos (`useAddRecipeToMeal`, `useRemoveRecipeFromMeal`), ainda sem tela |
-| GET | `/me/nutrition-logs/progress` | ✓ | `date` | `{ nutritionProgress[{ key, label, unit, target, consumed, progress }] }` | Dashboard, Dieta, Preferências, Onboarding → Pronto (`useNutritionProgress`) |
+| GET | `/nutrition-logs/me/progress` | ✓ | `date` | `{ nutritionProgress[{ key, label, unit, target, consumed, progress }] }` | Dashboard, Dieta, Preferências, Onboarding → Pronto (`useNutritionProgress`) |
 | GET | `/nutrition-entries/me` | ✓ | `from`, `to` (= dia + 1) | `{ nutritionEntries[] }` | Dieta — itens das refeições do dia escolhido (`useNutritionEntries`) |
 | POST | `/nutrition-entries/me` | ✓ | `{ foodId, amountConsumed, consumedAt, mealId?, dietId? }` | `{ nutritionEntry }` | Sheet de alimento (`useCreateNutritionEntry`). "Registrar tudo" do plano dispara um POST por alimento em paralelo (`useCreateNutritionEntries`) |
 | GET | `/hydration-logs/me/progress` | ✓ | `date` | `{ unitSystem, targetConsumption, totalConsumed{ amount, inPercentage }, totalRemaining{ amount, inPercentage } }` | Dashboard, Hidratação, Preferências, Onboarding → Pronto (`useHydrationProgress`) |
 | GET | `/hydration-logs/me` | ✓ | `from`, `to` | `{ hydrationLogs[{ …, hydrationEntries[] }] }` | Hidratação — histórico do dia + gráfico de 7 dias (`useHydrationLogs`) |
-| POST | `/hydration-entries/me` | ✓ | `{ amount }` | `{ hydrationEntry }` | Hidratação, Dashboard (otimista) (`useCreateHydrationEntry`, `useUndoHydrationEntryDeletion`) |
-| DELETE | `/hydration-entries/me` | ✓ | `hydrationEntryId`, `hydrationLogId` (query) | 204 | Hidratação → remover entrada (`useDeleteHydrationEntry`) |
-| POST | `/weight-log` | ✓ | `{ weight, date }` | `{ weightLog }` | Peso → Registrar (`useRegisterWeight`) |
+| POST | `/hydration-entries` | ✓ | `{ amount, consumedAt? }` | `{ hydrationEntry }` | Hidratação, Dashboard (otimista) (`useCreateHydrationEntry`, `useUndoHydrationEntryDeletion`) |
+| DELETE | `/hydration-logs/me/:hydrationLogId/entries/:hydrationEntryId` | ✓ | — | 204 | Hidratação → remover entrada (`useDeleteHydrationEntry`) |
+| POST | `/weight-logs` | ✓ | `{ weight, date }` | `{ weightLog }` | Peso → Registrar (`useRegisterWeight`) |
 | GET | `/weight-logs/me/evolution` | ✓ | `from?`, `to?` | `{ weightEvolution: { summary, history[] } }` | Peso, Dashboard (`useWeightEvolution`) |
 | GET | `/body-measurements/me/suggested-muscles` | ✓ | — | `{ suggestedMuscles, availableSites }` | Medidas, Onboarding → Treino (`useSuggestedMuscles`) |
 | GET | `/body-measurements/logs/me/latest` | ✓ | — | `{ bodyMeasurementLog }` (404 = nenhum) | Medidas (`useLatestBodyMeasurementLog`) |
 | GET | `/body-measurements/me/evolution` | ✓ | `sites` (repetido), `from?` | `{ bodyMeasurementEvolution: { totalSites, sites[{ site, totalMeasurements, summary, history[] }] } }` | Medidas — gráfico de barras agrupadas + legenda (`useBodyMeasurementsEvolution`) |
-| POST | `/body-measurements/logs` | ✓ | `{ date?, measurements[{ site, value }] }` | `{ bodyMeasurementLog }` | Medidas → Nova medição (`useCreateMeasurement`). No onboarding as medidas iniciais vão junto no `POST /onboarding` |
+| POST | `/body-measurements/logs` | ✓ | `{ date?, measurements[{ site, value }] }` | `{ bodyMeasurementLog }` | Medidas → Nova medição (`useCreateMeasurement`). No onboarding as medidas iniciais vão junto no `POST /onboarding/me` |
 | GET | `/workouts/plans/me/active` | ✓ | — | `{ workoutPlans[] }` (só os dados do plano; o app usa o primeiro) | Dashboard, Treino, Executar treino, Editar treino (`useActiveWorkoutPlan`) |
-| GET | `/workouts/plans/me` | ✓ | — | `{ workoutPlans[] }` (`WorkoutPlan`) | Meus planos de treino (`useWorkoutPlans`) |
+| GET | `/workouts/plans/me` | ✓ | `limit`, `offset` (o app busca todas as páginas) | `{ workoutPlans[], pagination }` (`WorkoutPlan`) | Meus planos de treino (`useWorkoutPlans`) |
 | GET | `/workouts/plans/me/:workoutPlanId` | ✓ | — | `{ workoutPlan }` (`WorkoutPlan`) | Detalhe do plano (`useWorkoutPlan`) |
 | GET | `/workouts/plans/me/:workoutPlanId/days` | ✓ | — | `{ workoutDays[] }` com `exercises[].sets[{ order, typeId }]` | Dashboard, Treino, Executar treino, Editar treino, Detalhe do plano (`useWorkoutPlanDays`) |
 | POST | `/workouts/plans` | ✓ | `{ name, mode, workoutDays[7] }`; no `ADVANCED` cada exercício leva `sets[{ typeId }]` (o backend deriva `targetSets` das séries válidas), no `BASIC` só `targetSets`, faixa de repetições, RIR alvo, aumento de carga, `isBodyweight` e `primaryMuscle` do catálogo | `{ workoutPlan }` (só os dados do plano; os dias vêm de `GET /workouts/plans/me/:workoutPlanId/days`) | Novo treino (`useCreateWorkoutPlan`) |
 | PUT | `/workouts/plans/me/:workoutPlanId` | ✓ | `{ name, mode, workoutDays[{ id, …, exercises[{ id?, …, sets[{ typeId }] \| targetSets, minReps, maxReps, targetRepsInReserve, weightIncrement }] }] }`; exercício sem `id` é criado, o que não vier é removido (arquivado se já tiver séries registradas). Trocar o `mode` exige todos os dias e substitui as séries planejadas | `{ workoutPlan }` (só os dados do plano) | Editar plano de treino (`useUpdateWorkoutPlan`) |
-| PATCH | `/workouts/plans/me/:workoutPlanId/activate` | ✓ | — | sem corpo (204); desativa o plano em uso na mesma transação | Detalhe do plano → "Usar este plano" (`useActivateWorkoutPlan`) |
+| PUT | `/workouts/plans/me/:workoutPlanId/activation` | ✓ | — | sem corpo (204); desativa o plano em uso na mesma transação | Detalhe do plano → "Usar este plano" (`useActivateWorkoutPlan`) |
 | GET | `/workouts/plans/me/:workoutPlanId/streak` | ✓ | query `from?`, `to?` (`yyyy-MM-dd`; padrão: últimos 7 dias até hoje; máx. 366 dias). Exige fuso no perfil | `{ streak }` com `currentStreakInDays`, `bestStreakInDays`, `completedDaysCount`, `missedDaysCount`, `consistencyPercentage` (`null` sem dias esperados) e `days[{ date, weekDay, status }]` (`COMPLETED`, `MISSED`, `PENDING`, `REST`); só conta sessões concluídas do plano | Sequência de treinos (`useWorkoutPlanStreak`), ligada em `useWorkoutStreak` pela flag `IS_WORKOUT_STREAK_API_ENABLED` |
 | GET | `/workouts/set-types` | ✓ | — | `{ workoutSetTypes[{ id, key, name, isWorkingSet, isCustom }] }` | Seletor de tipo de série — sistema por `key`, personalizados por `id` (`useWorkoutSetTypes`) |
 | POST | `/workouts/set-types` | ✓ | `{ name, isWorkingSet? }` | `{ workoutSetType }` (409 se o nome já existir) | Seletor → Criar tipo personalizado (`useCreateWorkoutSetType`) |
@@ -81,7 +81,7 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`). Todas as rotas abaixo são rel
 | GET | `/workouts/sessions/me` | `from?`, `to?` (padrão: últimos 90 dias) | `{ unitSystem, workoutSessions[] }` | `workoutSessionService.pullHistory`, mesclado ao histórico local em `useWorkoutSessionSync` |
 | POST | `/auth/social` | `{ provider, identityToken, name? }` | `{ accessToken, refreshToken }` | `useSocialSignIn` (`IS_SOCIAL_AUTH_ENABLED = true`; precisa dos client IDs no `.env`) |
 | PATCH | `/workouts/preferences/me` | `{ experienceLevel?, sessionsDuration?, availableWeekDays?, emphasizedMuscles? }` | `{ workoutPreference }` | `useUpdateWorkoutPreference` (`IS_WORKOUT_PREFERENCE_UPDATE_ENABLED = true`) |
-| GET | `/users/me/export` | — | JSON com todos os dados | Configurações → Exportar meus dados (salvo em arquivo e aberto no compartilhamento do sistema) |
+| GET | `/users/me/export` | — | JSON `{ formatVersion: 2, exportedAt, data }` | Configurações → Exportar meus dados (salvo em arquivo e aberto no compartilhamento do sistema) |
 | DELETE | `/users/me` | — | 204 | Configurações → Excluir conta; em seguida limpa sessão, cache e dados locais do usuário |
 
 As sessões concluídas entram primeiro no histórico local (`movfit:workout-sessions`) e são enviadas em seguida. As que falham por rede ficam pendentes e são reenviadas ao abrir o app, ao voltar a conexão e antes do logout; as recusadas pelo servidor (4xx, exceto 401 e 429) não são reenviadas. A sequência (`IS_WORKOUT_STREAK_API_ENABLED = true`) vem do `/streak`, com o cálculo local como fallback.
@@ -90,23 +90,34 @@ As sessões concluídas entram primeiro no histórico local (`movfit:workout-ses
 
 | Método | Path | Corpo / Query | Resposta | Onde |
 |---|---|---|---|---|
-| GET | `/me/macro-target` | — | `{ unitSystem, macroTarget (+ trainingDay/restDay), calculation, confidence, settings, pendingSuggestion }` | Sua meta (`useMacroTarget`), orçamento e sugestão na Dieta |
-| PATCH | `/me/macro-target/settings` | `{ allowsEvolutionSuggestions?, usesTrainingDayTargets? }` | mesmo corpo do GET | Sua meta → "Deixe o app cuidar" (`useUpdateMacroTargetSettings`, otimista) |
-| POST | `/me/macro-target/suggestions/:id/accept` | — | mesmo corpo do GET; recalcula as porções das dietas | Folha de sugestão (`useAcceptMacroTargetSuggestion`) |
-| POST | `/me/macro-target/suggestions/:id/reject` | — | 204 | Folha de sugestão → "Manter como está" |
-| GET/PUT/DELETE | `/me/health-profile` | `{ hasConsented: true, reproductiveStatus, pregnancyDueDate?, hasDiabetes, hasKidneyDisease, fluidRestriction? }` | `{ unitSystem, healthProfile }`; 404 vira `null` | Saúde e gestação (`useHealthProfile`, `useUpsertHealthProfile`, `useDeleteHealthProfile`) |
-| PUT/DELETE | `/me/step-counts` | `{ days[{ date, steps, source }] }` | 204 | Passos do celular: envio ao abrir o app (no máx. a cada 6 h; 30 dias na primeira vez, 14 depois); desligar apaga tudo |
+| GET | `/macro-targets/me` | — | `{ unitSystem, macroTarget (+ trainingDay/restDay), calculation, confidence, settings, pendingSuggestion }` | Sua meta (`useMacroTarget`), orçamento e sugestão na Dieta |
+| PATCH | `/macro-targets/me/settings` | `{ allowsEvolutionSuggestions?, usesTrainingDayTargets? }` | mesmo corpo do GET | Sua meta → "Deixe o app cuidar" (`useUpdateMacroTargetSettings`, otimista) |
+| POST | `/macro-targets/me/suggestions/:id/accept` | — | mesmo corpo do GET; recalcula as porções das dietas | Folha de sugestão (`useAcceptMacroTargetSuggestion`) |
+| POST | `/macro-targets/me/suggestions/:id/reject` | — | 204 | Folha de sugestão → "Manter como está" |
+| GET/PUT/DELETE | `/health-profiles/me` | `{ hasConsented: true, reproductiveStatus, pregnancyDueDate?, hasDiabetes, hasKidneyDisease, fluidRestriction? }` | `{ unitSystem, healthProfile }`; 404 vira `null` | Saúde e gestação (`useHealthProfile`, `useUpsertHealthProfile`, `useDeleteHealthProfile`) |
+| PUT/DELETE | `/step-counts/me` | `{ days[{ date, steps, source }] }` | 204 | Passos do celular: envio ao abrir o app (no máx. a cada 6 h; 30 dias na primeira vez, 14 depois); desligar apaga tudo |
 | PUT/DELETE | `/profiles/me/location` | `{ latitude, longitude }` | 204 | Ajustar pelo clima: localização aproximada ao abrir o app (no máx. 1x/dia); sem permissão, apaga |
 | POST | `/diets/portions` | corpo de `POST /diets` sem `name`, `amount` opcional | `{ dailyTarget, totals, fit, meals[{ fit, hints, foods[{ amount, householdMeasure, isLocked, conflictingTags }], suggestions[] }] }` | Editor de dieta: prévia com debounce de 600 ms (`useDietPortionsPreview`) |
-| GET | `/me/nutrition-logs/progress` | — | `{ nutritionProgress, dayType }` | `nutritionService.getProgress` (`dayType` mostra "Dia de treino/descanso" no orçamento) |
+| GET | `/nutrition-logs/me/progress` | — | `{ nutritionProgress, dayType }` | `nutritionService.getProgress` (`dayType` mostra "Dia de treino/descanso" no orçamento) |
 
 `POST /diets` e `PUT /diets/me/:id` recebem alimentos sem `amount` (marcados como "Calcular para mim"); o backend calcula as quantidades ao salvar. O stream de notificações já trata `hydration-goal-notification` e `macro-target-suggestion-notification` (invalida água e meta), mas segue desligado pela flag abaixo.
 
-### Endpoint disponível, mas desligado
+### Disponível no backend, sem uso no app
 
-| Método | Path | Motivo | Flag |
-|---|---|---|---|
-| GET (SSE) | `/notification/stream` | O lembrete de pesagem já é agendado localmente com Notifee; ligar o stream duplicaria o aviso | `IS_NOTIFICATION_STREAM_ENABLED = false` |
+`GET /hydration-entries/me`, `GET /hydration-logs/me/:date`, `PATCH /hydration-logs/me/:hydrationLogId/entries/:hydrationEntryId`, `DELETE /diets/me/:dietId`, `POST /diet-preferences`, `POST /workouts/preferences`, `POST /profiles` e `GET /workouts/sessions/me/:workoutSessionId`.
+
+O backend não tem mais `GET /notification/stream`; a flag `IS_NOTIFICATION_STREAM_ENABLED` deve continuar `false`.
+
+## Limites e regras do contrato
+
+- **Intervalos:** `nutrition-entries`, hidratação e evoluções aceitam no máximo 366 dias (400 `INVALID_DATE_RANGE` ou `INVALID_HYDRATION_RANGE`). Sem `from`, as evoluções de peso e medidas devolvem só os últimos 365 dias.
+- **Datas futuras:** peso e medidas devolvem 400 `LOG_DATE_IN_FUTURE`; água aceita `consumedAt` até 5 min à frente e de 1 a 5.000 ml (`INVALID_HYDRATION_ENTRY`).
+- **Perfil:** peso 20–500 kg, altura 50–280 cm, idade 10–120, `language` em `pt`/`en`/`es`, `locale` como `pt-BR`.
+- **Dieta:** até 12 refeições, 30 alimentos e 10 receitas por refeição; nomes repetidos devolvem 409 `DUPLICATED_MEAL_NAME`.
+- **Rate limit:** 429 `RATE_LIMIT_EXCEEDED`, inclusive por IP antes da autenticação.
+- **Tokens:** refresh token usado como access (ou o contrário) devolve 401 `INVALID_JWT`.
+- **Login social:** com um e-mail já cadastrado por senha, vincula o provedor e apaga a senha; as outras sessões são revogadas.
+- **Prévia de porções:** a resposta traz `unrecognizedLabels` (restrições não reconhecidas), exibido como aviso no editor de dieta.
 
 ## TODO(api) — sem endpoint no backend
 
