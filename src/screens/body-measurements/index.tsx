@@ -90,7 +90,7 @@ export const BodyMeasurementScreen = ({ header }: Props) => {
   ])
 
   const from =
-    period === "all" ? undefined : toApiDate(subDays(today, Number(period)))
+    period === "year" ? undefined : toApiDate(subDays(today, Number(period)))
   const evolution = useBodyMeasurementsEvolution(selected, from)
 
   const available = useMemo(() => {

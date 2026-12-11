@@ -68,7 +68,7 @@ const PROGRESS_COPY = {
     periods: [
       { value: "30", label: "30d" },
       { value: "90", label: "90d" },
-      { value: "all", label: "Tudo" },
+      { value: "year", label: "1 ano" },
     ],
   },
 } as const
