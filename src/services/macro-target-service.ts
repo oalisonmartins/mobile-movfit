@@ -13,7 +13,7 @@ interface MacroTargetSettingsResponse {
 export const macroTargetService = {
   getMine: async () => {
     try {
-      const { data } = await protectedApi.get<MacroTarget>("/me/macro-target")
+      const { data } = await protectedApi.get<MacroTarget>("/macro-targets/me")
 
       return data
     } catch (error) {
@@ -25,7 +25,7 @@ export const macroTargetService = {
       const {
         data: { settings },
       } = await protectedApi.patch<MacroTargetSettingsResponse>(
-        "/me/macro-target/settings",
+        "/macro-targets/me/settings",
         input,
       )
 
@@ -37,7 +37,7 @@ export const macroTargetService = {
   acceptSuggestion: async (suggestionId: string) => {
     try {
       const { data } = await protectedApi.post<MacroTarget>(
-        `/me/macro-target/suggestions/${suggestionId}/accept`,
+        `/macro-targets/me/suggestions/${suggestionId}/accept`,
       )
 
       return data
@@ -48,7 +48,7 @@ export const macroTargetService = {
   rejectSuggestion: async (suggestionId: string) => {
     try {
       await protectedApi.post<void>(
-        `/me/macro-target/suggestions/${suggestionId}/reject`,
+        `/macro-targets/me/suggestions/${suggestionId}/reject`,
       )
     } catch (error) {
       throw toApiError(error)

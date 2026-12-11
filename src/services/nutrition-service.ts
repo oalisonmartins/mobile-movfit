@@ -48,7 +48,7 @@ export const nutritionService = {
       const {
         data: { nutritionProgress, dayType },
       } = await protectedApi.get<NutritionProgressResponse>(
-        "/me/nutrition-logs/progress",
+        "/nutrition-logs/me/progress",
         { params: { date } },
       )
 

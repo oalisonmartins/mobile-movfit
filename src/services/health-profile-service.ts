@@ -18,7 +18,7 @@ export const healthProfileService = {
     try {
       const {
         data: { healthProfile },
-      } = await protectedApi.get<HealthProfileResponse>("/me/health-profile")
+      } = await protectedApi.get<HealthProfileResponse>("/health-profiles/me")
 
       return healthProfile
     } catch (error) {
@@ -39,7 +39,7 @@ export const healthProfileService = {
       const {
         data: { healthProfile },
       } = await protectedApi.put<HealthProfileResponse>(
-        "/me/health-profile",
+        "/health-profiles/me",
         input,
       )
 
@@ -50,7 +50,7 @@ export const healthProfileService = {
   },
   remove: async () => {
     try {
-      await protectedApi.delete<void>("/me/health-profile")
+      await protectedApi.delete<void>("/health-profiles/me")
     } catch (error) {
       throw toApiError(error)
     }

@@ -194,8 +194,8 @@ export const workoutService = {
   },
   activatePlan: async (workoutPlanId: string) => {
     try {
-      await protectedApi.patch<void>(
-        `/workouts/plans/me/${workoutPlanId}/activate`,
+      await protectedApi.put<void>(
+        `/workouts/plans/me/${workoutPlanId}/activation`,
       )
     } catch (error) {
       throw toApiError(error)

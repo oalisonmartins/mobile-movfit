@@ -5,14 +5,14 @@ import { toApiError } from "@/utils/api/to-api-error"
 export const stepCountService = {
   sync: async (days: DailyStepCount[]) => {
     try {
-      await protectedApi.put<void>("/me/step-counts", { days })
+      await protectedApi.put<void>("/step-counts/me", { days })
     } catch (error) {
       throw toApiError(error)
     }
   },
   removeAll: async () => {
     try {
-      await protectedApi.delete<void>("/me/step-counts")
+      await protectedApi.delete<void>("/step-counts/me")
     } catch (error) {
       throw toApiError(error)
     }

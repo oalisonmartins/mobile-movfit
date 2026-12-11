@@ -129,14 +129,14 @@ export const dietService = {
   },
   activate: async (dietId: string) => {
     try {
-      await protectedApi.patch<void>(`/diets/me/${dietId}/activate`)
+      await protectedApi.put<void>(`/diets/me/${dietId}/activation`)
     } catch (error) {
       throw toApiError(error)
     }
   },
   deactivate: async () => {
     try {
-      await protectedApi.patch<void>("/diets/me/active")
+      await protectedApi.delete<void>("/diets/me/active")
     } catch (error) {
       throw toApiError(error)
     }

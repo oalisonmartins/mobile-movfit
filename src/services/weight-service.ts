@@ -20,7 +20,7 @@ export const weightService = {
     try {
       const {
         data: { weightLog },
-      } = await protectedApi.post<WeightLogResponse>("/weight-log", input)
+      } = await protectedApi.post<WeightLogResponse>("/weight-logs", input)
 
       return weightLog
     } catch (error) {

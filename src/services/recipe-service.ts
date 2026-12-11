@@ -81,14 +81,14 @@ export const recipeService = {
   },
   archive: async (recipeId: string) => {
     try {
-      await protectedApi.patch<void>(`/recipes/me/${recipeId}/archive`)
+      await protectedApi.put<void>(`/recipes/me/${recipeId}/archival`)
     } catch (error) {
       throw toApiError(error)
     }
   },
   unarchive: async (recipeId: string) => {
     try {
-      await protectedApi.patch<void>(`/recipes/me/${recipeId}/unarchive`)
+      await protectedApi.delete<void>(`/recipes/me/${recipeId}/archival`)
     } catch (error) {
       throw toApiError(error)
     }

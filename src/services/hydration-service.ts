@@ -48,7 +48,7 @@ export const hydrationService = {
       const {
         data: { hydrationEntry },
       } = await protectedApi.post<HydrationEntryResponse>(
-        "/hydration-entries/me",
+        "/hydration-entries",
         { amount, consumedAt },
       )
 
@@ -59,12 +59,9 @@ export const hydrationService = {
   },
   deleteEntry: async (hydrationEntry: HydrationEntry) => {
     try {
-      await protectedApi.delete<void>("/hydration-entries/me", {
-        params: {
-          hydrationEntryId: hydrationEntry.id,
-          hydrationLogId: hydrationEntry.hydrationLogId,
-        },
-      })
+      await protectedApi.delete<void>(
+        `/hydration-logs/me/${hydrationEntry.hydrationLogId}/entries/${hydrationEntry.id}`,
+      )
     } catch (error) {
       throw toApiError(error)
     }
