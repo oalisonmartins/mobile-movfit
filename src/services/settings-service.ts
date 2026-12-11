@@ -25,7 +25,6 @@ const fetchExport = async () => {
 export const settingsService = {
   // TODO: não há assinatura/checkout no backend (dados mockados)
   getSubscription: () => mockDelay(subscriptionMock),
-
   exportData: async ({ dialogTitle }: ExportDataInput) => {
     const data = await fetchExport()
     const file = new File(Paths.cache, EXPORT_FILE_NAME)
@@ -39,7 +38,6 @@ export const settingsService = {
       dialogTitle,
     })
   },
-
   deleteAccount: async () => {
     try {
       await protectedApi.delete("/users/me")

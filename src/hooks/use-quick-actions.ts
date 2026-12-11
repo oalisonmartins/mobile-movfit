@@ -18,6 +18,7 @@ import { getYesterdayWeekDay } from "@/utils/workouts/get-yesterday-week-day"
 
 const useQuickActions = () => {
   const [isOpen, setIsOpen] = useState(false)
+
   const { unitSystem } = useUnitSystem()
   const today = toApiDate(nowInTimezone())
   const hydrationProgress = useHydrationProgress(today)
