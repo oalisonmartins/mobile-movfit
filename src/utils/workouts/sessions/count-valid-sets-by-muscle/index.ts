@@ -1,4 +1,4 @@
-import type { SetsByMuscle } from "@/types/workout-volume"
+import type { SetsByMuscle } from "@/domain/types/workout-volume"
 import { findPlanExercise } from "../find-plan-exercise"
 import { isValidSet } from "../is-valid-set"
 import { CountValidSetsByMuscleInput } from "./types"

@@ -1,5 +1,5 @@
 import { MACROS_REFERENCE_IN_GRAMS } from "@/constants/foods/macros"
-import { Food } from "@/types/diet"
+import { Food } from "@/domain/types/diet"
 
 export const scaleMacros = (food: Food, grams: number) => {
   const factor = grams / MACROS_REFERENCE_IN_GRAMS

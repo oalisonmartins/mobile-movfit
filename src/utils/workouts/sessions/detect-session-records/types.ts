@@ -1,6 +1,6 @@
-import { UnitSystem } from "@/enums/profile"
-import { SetTypeOption } from "@/types/set-type"
-import { WorkoutSession } from "@/types/workout-session"
+import { UnitSystem } from "@/domain/enums/profile"
+import { SetTypeOption } from "@/domain/types/set-type"
+import { WorkoutSession } from "@/domain/types/workout-session"
 
 export type DetectSessionRecordsInput = {
   session: WorkoutSession

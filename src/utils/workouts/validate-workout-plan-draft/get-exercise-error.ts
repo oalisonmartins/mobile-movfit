@@ -1,5 +1,5 @@
 import { MIN_EXERCISE_NAME_LENGTH } from "@/constants/workout/plan/validation"
-import { ExerciseDraft } from "@/types/workout-draft"
+import { ExerciseDraft } from "@/domain/types/workout-draft"
 import { parseInteger } from "@/utils/numbers/parse-integer"
 import { countWorkingSets } from "../count-working-sets"
 

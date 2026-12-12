@@ -1,5 +1,5 @@
 import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import { EMPHASIZED_MUSCLES } from "@/enums/workout"
+import { EMPHASIZED_MUSCLES } from "@/domain/enums/workout"
 import { GetGoalsReachedBySessionInput } from "./types"
 
 export const getGoalsReachedBySession = ({

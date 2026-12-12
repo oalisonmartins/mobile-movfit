@@ -1,6 +1,6 @@
-import { UnitSystem } from "@/enums/profile"
-import { WorkoutSetType } from "@/types/set-type"
-import { WorkoutDay } from "@/types/workout"
+import { UnitSystem } from "@/domain/enums/profile"
+import { WorkoutSetType } from "@/domain/types/set-type"
+import { WorkoutDay } from "@/domain/types/workout"
 
 export type CreateSessionFromDayInput = {
   workoutPlanId: string

@@ -1,8 +1,8 @@
 import type {
   WorkoutSessionExercise,
   WorkoutSessionSet,
-} from "@/types/workout-session"
-import type { SessionRecord } from "@/types/workout-volume"
+} from "@/domain/types/workout-session"
+import type { SessionRecord } from "@/domain/types/workout-volume"
 import { findBestSet } from "../find-best-set"
 import { findExerciseHistory } from "../find-exercise-history"
 import { formatSetPerformance } from "../format-set-performance"

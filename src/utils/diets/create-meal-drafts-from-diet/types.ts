@@ -1,6 +1,6 @@
-import { UnitSystem } from "@/enums/profile"
-import { DietMeal } from "@/types/diet"
-import { MealTypeOption } from "@/types/meal-type"
+import { UnitSystem } from "@/domain/enums/profile"
+import { DietMeal } from "@/domain/types/diet"
+import { MealTypeOption } from "@/domain/types/meal-type"
 
 export type CreateMealDraftsFromDietInput = {
   meals: DietMeal[]

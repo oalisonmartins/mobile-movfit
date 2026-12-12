@@ -1,4 +1,4 @@
-import { WeightLog } from "@/types/weight"
+import { WeightLog } from "@/domain/types/weight"
 
 export type GetWeightChangeInput = {
   history: WeightLog[]

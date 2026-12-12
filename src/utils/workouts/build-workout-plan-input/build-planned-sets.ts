@@ -1,6 +1,6 @@
-import { WorkoutPlanMode } from "@/enums/workout"
-import { WorkoutSetType } from "@/types/set-type"
-import { ExerciseDraft } from "@/types/workout-draft"
+import { WorkoutPlanMode } from "@/domain/enums/workout"
+import { WorkoutSetType } from "@/domain/types/set-type"
+import { ExerciseDraft } from "@/domain/types/workout-draft"
 import { toApiSetTypeId } from "../set-types/to-api-set-type-id"
 
 export const buildPlannedSets = (

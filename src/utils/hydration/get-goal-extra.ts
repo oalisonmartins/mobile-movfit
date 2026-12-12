@@ -1,4 +1,4 @@
-import type { HydrationGoalBreakdown } from "@/types/hydration-goal-breakdown"
+import type { HydrationGoalBreakdown } from "@/domain/types/hydration-goal-breakdown"
 
 export const getGoalExtra = (breakdown: HydrationGoalBreakdown) => {
   return (

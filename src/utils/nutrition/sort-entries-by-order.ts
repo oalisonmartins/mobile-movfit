@@ -1,4 +1,4 @@
-import type { NutritionEntry } from "@/types/nutrition-entry"
+import type { NutritionEntry } from "@/domain/types/nutrition-entry"
 
 export const sortEntriesByOrder = (
   entries: NutritionEntry[],

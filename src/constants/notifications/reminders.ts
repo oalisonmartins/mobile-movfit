@@ -1,6 +1,6 @@
 import { hoursToSeconds } from "date-fns"
-import type { WeekDay } from "@/enums/workout"
-import type { NotificationOptionId } from "@/stores/preferences/types"
+import type { WeekDay } from "@/domain/enums/workout"
+import type { NotificationOptionId } from "@/presentation/stores/preferences/types"
 
 export const REMINDER_CHANNEL = {
   id: "reminders",

@@ -1,4 +1,4 @@
-import type { PageParams, PaginatedResponse } from "@/types/pagination"
+import type { PageParams, PaginatedResponse } from "@/domain/types/pagination"
 
 const PAGE_LIMIT = 50
 

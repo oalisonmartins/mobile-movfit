@@ -1,4 +1,4 @@
-import { RestTimer } from "@/types/workout-session"
+import { RestTimer } from "@/domain/types/workout-session"
 
 export const getRestedSeconds = (restTimer: RestTimer, now: number) => {
   const restedUntil = Math.min(now, restTimer.endsAt)

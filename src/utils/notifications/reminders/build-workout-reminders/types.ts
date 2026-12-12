@@ -1,4 +1,4 @@
-import { WorkoutDay } from "@/types/workout"
+import { WorkoutDay } from "@/domain/types/workout"
 
 export type BuildWorkoutRemindersInput = {
   workoutDays: WorkoutDay[]

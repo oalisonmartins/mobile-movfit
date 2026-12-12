@@ -1,5 +1,5 @@
 import { DELOAD_RATIO } from "@/constants/progression"
-import { ExerciseProgression } from "@/types/progression"
+import { ExerciseProgression } from "@/domain/types/progression"
 import { roundToStep } from "@/utils/numbers/round-to-step"
 import { buildAddReps } from "./build-add-reps"
 import { buildHold } from "./build-hold"

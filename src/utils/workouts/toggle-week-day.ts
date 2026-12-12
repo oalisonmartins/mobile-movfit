@@ -1,4 +1,4 @@
-import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
+import { WEEK_DAYS, type WeekDay } from "@/domain/enums/workout"
 
 export const toggleWeekDay = (
   selectedWeekDays: WeekDay[],

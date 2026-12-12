@@ -1,5 +1,5 @@
-import useWorkoutSessionSummary from "@/hooks/screens/use-workout-session-summary"
-import { WorkoutSessionSummaryScreen } from "@/screens/workout-session-summary"
+import useWorkoutSessionSummary from "@/presentation/hooks/screens/use-workout-session-summary"
+import { WorkoutSessionSummaryScreen } from "@/presentation/screens/workout-session-summary"
 
 const WorkoutSessionSummaryContainer = () => {
   const workoutSessionSummary = useWorkoutSessionSummary()

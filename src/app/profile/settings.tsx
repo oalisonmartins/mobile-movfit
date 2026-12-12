@@ -1,5 +1,5 @@
-import useSettings from "@/hooks/screens/use-settings"
-import { SettingsScreen } from "@/screens/settings"
+import useSettings from "@/presentation/hooks/screens/use-settings"
+import { SettingsScreen } from "@/presentation/screens/settings"
 
 const SettingsContainer = () => {
   const settings = useSettings()

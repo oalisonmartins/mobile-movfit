@@ -1,10 +1,10 @@
-import { DIET_TYPES } from "@/enums/diet"
+import { DIET_TYPES } from "@/domain/enums/diet"
 import {
   ACTIVITY_LEVELS,
   BIOLOGICAL_SEXES,
   UNIT_SYSTEMS,
-} from "@/enums/profile"
-import { EMPHASIZED_MUSCLES, EXPERIENCE_LEVELS } from "@/enums/workout"
+} from "@/domain/enums/profile"
+import { EMPHASIZED_MUSCLES, EXPERIENCE_LEVELS } from "@/domain/enums/workout"
 import { toOptions } from "@/utils/to-options"
 import {
   ACTIVITY_LEVEL_DESCRIPTIONS,

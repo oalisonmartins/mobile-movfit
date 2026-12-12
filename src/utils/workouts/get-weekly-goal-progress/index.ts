@@ -1,6 +1,6 @@
 import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import { EMPHASIZED_MUSCLES } from "@/enums/workout"
-import type { WeeklyGoalProgress } from "@/types/workout-volume"
+import { EMPHASIZED_MUSCLES } from "@/domain/enums/workout"
+import type { WeeklyGoalProgress } from "@/domain/types/workout-volume"
 import { countPlannedSetsByMuscle } from "../count-planned-sets-by-muscle"
 import { countValidSetsByMuscle } from "../sessions/count-valid-sets-by-muscle"
 import { filterSessionsInWeek } from "../sessions/filter-sessions-in-week"

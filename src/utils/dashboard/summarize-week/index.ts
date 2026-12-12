@@ -4,7 +4,7 @@ import {
   HYDRATION_ON_TRACK_RATIO,
   PENDING_BAR,
 } from "@/constants/dashboard/week"
-import { WEEK_DAYS } from "@/enums/workout"
+import { WEEK_DAYS } from "@/domain/enums/workout"
 import { parseApiDate } from "@/utils/dates/parse-api-date"
 import { toApiDate } from "@/utils/dates/to-api-date"
 import { isDietDayOnTarget } from "./is-diet-day-on-target"

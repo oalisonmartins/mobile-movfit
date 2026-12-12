@@ -1,5 +1,5 @@
-import useResetPassword from "@/hooks/screens/use-reset-password"
-import { ResetPasswordScreen } from "@/screens/reset-password"
+import useResetPassword from "@/presentation/hooks/screens/use-reset-password"
+import { ResetPasswordScreen } from "@/presentation/screens/reset-password"
 
 const ResetPasswordContainer = () => {
   const resetPassword = useResetPassword()

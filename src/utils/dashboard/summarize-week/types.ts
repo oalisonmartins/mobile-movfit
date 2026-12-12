@@ -1,6 +1,6 @@
-import { WeekDay } from "@/enums/workout"
-import { WeeklySummary } from "@/types/weekly-summary"
-import { WorkoutSession } from "@/types/workout-session"
+import { WeekDay } from "@/domain/enums/workout"
+import { WeeklySummary } from "@/domain/types/weekly-summary"
+import { WorkoutSession } from "@/domain/types/workout-session"
 
 export type WeekBar = number | null
 

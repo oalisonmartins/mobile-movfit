@@ -1,6 +1,6 @@
 import { addDays, startOfWeek } from "date-fns"
 import { DAYS_IN_WEEK } from "@/constants/dates/days-in-week"
-import type { WorkoutSession } from "@/types/workout-session"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 import { nowInTimezone } from "@/utils/dates/now-in-timezone"
 
 export const filterSessionsInWeek = (

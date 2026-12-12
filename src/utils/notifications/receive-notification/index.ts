@@ -1,4 +1,4 @@
-import { useNotifications } from "@/stores/notifications"
+import { useNotifications } from "@/presentation/stores/notifications"
 import { parseNotificationData } from "../parse-notification-data"
 import { ReceiveNotificationInput } from "./types"
 

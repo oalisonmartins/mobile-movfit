@@ -1,4 +1,4 @@
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 
 export interface UnitLabels {
   weight: string

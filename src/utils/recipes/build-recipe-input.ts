@@ -1,5 +1,5 @@
-import type { RecipeInput } from "@/types/recipe"
-import type { RecipeDraft } from "@/types/recipe-draft"
+import type { RecipeInput } from "@/domain/types/recipe"
+import type { RecipeDraft } from "@/domain/types/recipe-draft"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 export const buildRecipeInput = (draft: RecipeDraft): RecipeInput => {

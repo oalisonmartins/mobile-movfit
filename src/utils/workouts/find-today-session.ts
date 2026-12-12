@@ -1,4 +1,4 @@
-import type { WorkoutSession } from "@/types/workout-session"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 import { toApiDate } from "@/utils/dates/to-api-date"
 
 export const findTodaySession = (

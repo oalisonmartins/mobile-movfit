@@ -1,6 +1,6 @@
-import useDiet from "@/hooks/screens/use-diet"
-import useRecipes from "@/hooks/screens/use-recipes"
-import { DietScreen } from "@/screens/diet"
+import useDiet from "@/presentation/hooks/screens/use-diet"
+import useRecipes from "@/presentation/hooks/screens/use-recipes"
+import { DietScreen } from "@/presentation/screens/diet"
 
 const DietContainer = () => {
   const {

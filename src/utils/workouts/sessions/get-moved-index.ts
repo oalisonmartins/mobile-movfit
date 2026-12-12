@@ -1,4 +1,4 @@
-import { MoveExerciseInput } from "@/stores/workout-session/types"
+import { MoveExerciseInput } from "@/presentation/stores/workout-session/types"
 
 export const getMovedIndex = (
   currentIndex: number,

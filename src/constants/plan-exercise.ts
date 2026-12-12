@@ -1,4 +1,4 @@
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 
 export const REST_STEP_IN_SECONDS = 15
 export const MIN_REST_IN_SECONDS = 0

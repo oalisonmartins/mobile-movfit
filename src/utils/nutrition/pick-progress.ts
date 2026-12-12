@@ -1,5 +1,5 @@
-import type { NutritionProgressKey } from "@/enums/nutrition"
-import type { NutritionProgress } from "@/types/nutrition-progress"
+import type { NutritionProgressKey } from "@/domain/enums/nutrition"
+import type { NutritionProgress } from "@/domain/types/nutrition-progress"
 
 export const pickProgress = (
   nutritionProgress: NutritionProgress | undefined,

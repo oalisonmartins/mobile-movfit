@@ -1,4 +1,4 @@
-import { UnitSystem } from "@/enums/profile"
+import { UnitSystem } from "@/domain/enums/profile"
 import { formatLoad } from "@/utils/units/format-load"
 import { LoadGroup } from "./types"
 

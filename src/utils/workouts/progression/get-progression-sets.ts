@@ -1,5 +1,5 @@
 import { EXCLUDED_SET_TYPE_IDS } from "@/constants/progression"
-import type { WorkoutSessionExercise } from "@/types/workout-session"
+import type { WorkoutSessionExercise } from "@/domain/types/workout-session"
 
 export const getProgressionSets = (
   exercise: WorkoutSessionExercise,

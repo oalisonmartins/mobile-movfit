@@ -1,4 +1,4 @@
-import type { WeekTrailStatus } from "@/types/workout-volume"
+import type { WeekTrailStatus } from "@/domain/types/workout-volume"
 import { GetWeekTrailStatusInput } from "./types"
 
 export const getWeekTrailStatus = ({

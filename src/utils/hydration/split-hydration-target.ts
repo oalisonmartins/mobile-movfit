@@ -1,5 +1,5 @@
 import { MILLILITERS_PER_LITER } from "@/constants/hydration"
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { formatVolume } from "@/utils/units/format-volume"
 

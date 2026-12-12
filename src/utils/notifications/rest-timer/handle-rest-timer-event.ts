@@ -1,6 +1,6 @@
 import { type Event, EventType } from "@notifee/react-native"
 import { REST_TIMER_ACTIONS } from "@/constants/notifications/rest-timer"
-import { useWorkoutSession } from "@/stores/workout-session"
+import { useWorkoutSession } from "@/presentation/stores/workout-session"
 import { extendRest } from "./extend-rest"
 import { goToNextSet } from "./go-to-next-set"
 import { isRestTimerNotification } from "./is-rest-timer-notification"

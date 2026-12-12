@@ -1,4 +1,4 @@
-import type { UpdateWorkoutPlanInput } from "@/types/workout-plan-input"
+import type { UpdateWorkoutPlanInput } from "@/domain/types/workout-plan-input"
 import { BuildUpdateWorkoutPlanInput } from "./types"
 
 export const buildUpdateWorkoutPlanInput = ({

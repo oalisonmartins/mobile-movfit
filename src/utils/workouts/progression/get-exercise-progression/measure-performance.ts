@@ -1,5 +1,5 @@
-import { ProgressionRule } from "@/types/progression"
-import { WorkoutSessionSet } from "@/types/workout-session"
+import { ProgressionRule } from "@/domain/types/progression"
+import { WorkoutSessionSet } from "@/domain/types/workout-session"
 import { getTopWeight } from "./get-top-weight"
 import { Performance } from "./types"
 

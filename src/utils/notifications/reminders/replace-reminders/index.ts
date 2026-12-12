@@ -10,8 +10,8 @@ import {
   DAILY_REMINDER_SCHEDULED_DAYS,
   REMINDER_CHANNEL,
 } from "@/constants/notifications/reminders"
-import type { NotificationData } from "@/schemas/notification"
-import type { Reminder } from "@/types/reminder"
+import type { Reminder } from "@/domain/types/reminder"
+import type { NotificationData } from "@/infrastructure/notifications/schemas/notification"
 import { canScheduleReminders } from "../../can-schedule-reminders"
 import { cancelReminders } from "./cancel-reminders"
 import { ReplaceRemindersInput } from "./types"

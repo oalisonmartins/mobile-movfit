@@ -1,5 +1,5 @@
-import useSubscriptionPlans from "@/hooks/screens/use-subscription-plans"
-import { SubscriptionScreen } from "@/screens/subscription"
+import useSubscriptionPlans from "@/presentation/hooks/screens/use-subscription-plans"
+import { SubscriptionScreen } from "@/presentation/screens/subscription"
 
 const SubscriptionContainer = () => {
   const subscriptionPlans = useSubscriptionPlans()

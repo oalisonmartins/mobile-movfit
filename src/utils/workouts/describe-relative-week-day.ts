@@ -1,5 +1,5 @@
 import { WEEK_DAY_LABELS } from "@/constants/labels"
-import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
+import { WEEK_DAYS, type WeekDay } from "@/domain/enums/workout"
 
 export const describeRelativeWeekDay = (weekDay: WeekDay, today: WeekDay) => {
   const offset =

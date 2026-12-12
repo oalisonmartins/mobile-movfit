@@ -1,4 +1,4 @@
-import type { Option } from "@/types/option"
+import type { Option } from "@/domain/types/option"
 import { getDeviceTimezone } from "../get-device-timezone"
 import { getSupportedTimezones } from "./get-supported-timezones"
 

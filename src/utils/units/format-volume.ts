@@ -1,5 +1,5 @@
 import { UNIT_LABELS } from "@/constants/units"
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 import { formatNumber } from "../numbers/format-number"
 
 export const formatVolume = (value: number, unitSystem: UnitSystem) => {

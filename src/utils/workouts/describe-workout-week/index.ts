@@ -1,6 +1,6 @@
-import { getWeekDayLetters } from "@/components/shared/week-day-picker/get-week-day-letters"
-import { WORKOUT_WEEK_COPY } from "@/copies/screens/onboarding"
-import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
+import { WEEK_DAYS, type WeekDay } from "@/domain/enums/workout"
+import { getWeekDayLetters } from "@/presentation/components/shared/week-day-picker/get-week-day-letters"
+import { WORKOUT_WEEK_COPY } from "@/presentation/copies/screens/onboarding"
 import { describeRestDays } from "./describe-rest-days"
 
 export const describeWorkoutWeek = (selectedWeekDays: WeekDay[]) => {

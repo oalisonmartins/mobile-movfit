@@ -1,4 +1,4 @@
-import type { HouseholdUnit } from "@/enums/meal-planner"
+import type { HouseholdUnit } from "@/domain/enums/meal-planner"
 
 export const HOUSEHOLD_UNIT_LABELS: Record<
   HouseholdUnit,

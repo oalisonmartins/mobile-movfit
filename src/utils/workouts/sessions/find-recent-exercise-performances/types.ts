@@ -2,7 +2,7 @@ import {
   WorkoutSession,
   WorkoutSessionExercise,
   WorkoutSessionSet,
-} from "@/types/workout-session"
+} from "@/domain/types/workout-session"
 
 export type FindRecentExercisePerformancesInput = {
   sessions: WorkoutSession[]

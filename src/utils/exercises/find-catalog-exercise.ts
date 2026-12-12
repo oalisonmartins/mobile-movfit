@@ -1,4 +1,4 @@
-import { exercisesMock } from "@/api/mocks/exercises"
+import { exercisesMock } from "@/infrastructure/http/api/mocks/exercises"
 import { normalizeText } from "../normalize-text"
 
 export const findCatalogExercise = (name: string) => {

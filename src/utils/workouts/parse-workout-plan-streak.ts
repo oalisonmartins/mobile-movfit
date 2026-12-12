@@ -1,7 +1,7 @@
 import { addDays, startOfWeek } from "date-fns"
 import { API_DATE_FORMAT } from "@/constants/dates/formats"
-import { WEEK_DAYS } from "@/enums/workout"
-import type { WorkoutPlanStreak, WorkoutStreak } from "@/types/workout"
+import { WEEK_DAYS } from "@/domain/enums/workout"
+import type { WorkoutPlanStreak, WorkoutStreak } from "@/domain/types/workout"
 import { nowInTimezone } from "../dates/now-in-timezone"
 import { toApiDate } from "../dates/to-api-date"
 

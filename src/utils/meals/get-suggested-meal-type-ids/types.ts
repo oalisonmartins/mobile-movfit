@@ -1,4 +1,4 @@
-import { MealTypeOption } from "@/types/meal-type"
+import { MealTypeOption } from "@/domain/types/meal-type"
 
 export type GetSuggestedMealTypeIdsInput = {
   mealsPerDay: number

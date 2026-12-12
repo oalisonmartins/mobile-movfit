@@ -1,6 +1,6 @@
 import { FOCUS_MUSCLES_LIMIT } from "@/constants/workout/volume/focus-muscles"
-import { EMPHASIZED_MUSCLES } from "@/enums/workout"
-import type { SetsByMuscle } from "@/types/workout-volume"
+import { EMPHASIZED_MUSCLES } from "@/domain/enums/workout"
+import type { SetsByMuscle } from "@/domain/types/workout-volume"
 
 export const getFocusMuscles = (
   setsByMuscle: SetsByMuscle,

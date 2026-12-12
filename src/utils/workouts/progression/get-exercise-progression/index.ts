@@ -2,7 +2,7 @@ import {
   BODYWEIGHT_EXTRA_LOAD_STEP,
   DEFAULT_PROGRESSION_RULE,
 } from "@/constants/progression"
-import type { ExerciseProgression } from "@/types/progression"
+import type { ExerciseProgression } from "@/domain/types/progression"
 import { formatLoad } from "@/utils/units/format-load"
 import { toKilograms } from "@/utils/units/to-kilograms"
 import { getProgressionSets } from "../get-progression-sets"

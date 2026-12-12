@@ -1,4 +1,4 @@
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 
 export const DASHBOARD_QUICK_HYDRATION_AMOUNTS: Record<
   UnitSystem,

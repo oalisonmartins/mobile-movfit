@@ -1,4 +1,4 @@
-import { WorkoutSessionSet } from "@/types/workout-session"
+import { WorkoutSessionSet } from "@/domain/types/workout-session"
 
 export const isBetterSet = (
   currentSet: WorkoutSessionSet,

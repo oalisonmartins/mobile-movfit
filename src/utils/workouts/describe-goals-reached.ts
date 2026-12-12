@@ -1,6 +1,6 @@
 import { GROUP_WORDS } from "@/constants/workout/volume/goals-reached"
 import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import type { EmphasizedMuscle } from "@/enums/workout"
+import type { EmphasizedMuscle } from "@/domain/enums/workout"
 import { capitalize } from "../capitalize"
 import { describeMuscles } from "./describe-muscles"
 

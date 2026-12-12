@@ -1,4 +1,4 @@
-import type { WorkoutSetType } from "@/types/set-type"
+import type { WorkoutSetType } from "@/domain/types/set-type"
 
 export const toApiSetTypeId = (
   setTypeId: string,

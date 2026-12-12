@@ -1,5 +1,5 @@
-import { DietMeal } from "@/types/diet"
-import { NutritionEntry } from "@/types/nutrition-entry"
+import { DietMeal } from "@/domain/types/diet"
+import { NutritionEntry } from "@/domain/types/nutrition-entry"
 
 export type FindNextPlanMealInput = {
   meals: DietMeal[]

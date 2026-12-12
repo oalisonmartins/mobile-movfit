@@ -1,5 +1,5 @@
-import { useNotifications } from "@/stores/notifications"
-import type { ReceiveNotificationInput } from "@/stores/notifications/types"
+import { useNotifications } from "@/presentation/stores/notifications"
+import type { ReceiveNotificationInput } from "@/presentation/stores/notifications/types"
 
 export const receiveNotificationOnce = (
   notification: Omit<ReceiveNotificationInput, "receivedAt">,

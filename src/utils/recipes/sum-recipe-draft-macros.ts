@@ -1,4 +1,7 @@
-import type { RecipeIngredientDraft, RecipeMacros } from "@/types/recipe-draft"
+import type {
+  RecipeIngredientDraft,
+  RecipeMacros,
+} from "@/domain/types/recipe-draft"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 
 export const sumRecipeDraftMacros = (

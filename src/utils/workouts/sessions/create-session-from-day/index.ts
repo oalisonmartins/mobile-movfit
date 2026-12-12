@@ -1,4 +1,4 @@
-import type { WorkoutSession } from "@/types/workout-session"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 import { createLocalId } from "@/utils/create-local-id"
 import { findCatalogExercise } from "@/utils/exercises/find-catalog-exercise"
 import { toKilograms } from "@/utils/units/to-kilograms"

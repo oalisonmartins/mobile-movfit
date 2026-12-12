@@ -4,9 +4,9 @@ import {
   WORKOUT_REMINDER_SCHEDULED_DAYS,
   WORKOUT_REMINDER_TIME_IN_SECONDS,
 } from "@/constants/notifications/reminders"
-import { REMINDERS_COPY } from "@/copies/notifications/reminders"
-import { WEEK_DAYS } from "@/enums/workout"
-import type { Reminder } from "@/types/reminder"
+import { WEEK_DAYS } from "@/domain/enums/workout"
+import type { Reminder } from "@/domain/types/reminder"
+import { REMINDERS_COPY } from "@/presentation/copies/notifications/reminders"
 import { getUpcomingDayStarts } from "@/utils/dates/get-upcoming-day-starts"
 import { getWeekDayIndex } from "@/utils/dates/get-week-day-index"
 import { BuildWorkoutRemindersInput } from "./types"

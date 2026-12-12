@@ -1,4 +1,4 @@
-import type { AppNotification } from "@/types/notification"
+import type { AppNotification } from "@/domain/types/notification"
 import { getGroupTitle } from "./get-group-title"
 import { GroupLabels } from "./types"
 

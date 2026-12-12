@@ -1,5 +1,5 @@
-import type { WorkoutDay } from "@/types/workout"
-import type { WorkoutSessionExercise } from "@/types/workout-session"
+import type { WorkoutDay } from "@/domain/types/workout"
+import type { WorkoutSessionExercise } from "@/domain/types/workout-session"
 import { matchesSessionExercise } from "./matches-session-exercise"
 
 export const findPlanExercise = (

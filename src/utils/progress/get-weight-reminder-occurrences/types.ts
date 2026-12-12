@@ -1,4 +1,4 @@
-import { WeekDay } from "@/enums/workout"
+import { WeekDay } from "@/domain/enums/workout"
 
 export type GetWeightReminderOccurrencesInput = {
   weekDay: WeekDay

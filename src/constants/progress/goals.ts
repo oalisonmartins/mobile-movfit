@@ -1,4 +1,4 @@
-import { Goal } from "@/enums/profile"
+import { Goal } from "@/domain/enums/profile"
 
 export const GOAL_PHRASES: Record<Exclude<Goal, "MAINTENANCE">, string> = {
   LOSE_FAT: "perder gordura",

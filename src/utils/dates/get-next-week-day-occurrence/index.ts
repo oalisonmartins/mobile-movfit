@@ -1,5 +1,5 @@
 import { addSeconds, addWeeks, isAfter, setISODay, startOfDay } from "date-fns"
-import { WEEK_DAYS } from "@/enums/workout"
+import { WEEK_DAYS } from "@/domain/enums/workout"
 import { nowInTimezone } from "../now-in-timezone"
 import { GetNextWeekDayOccurrenceInput } from "./types"
 

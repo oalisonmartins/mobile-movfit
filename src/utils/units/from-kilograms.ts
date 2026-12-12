@@ -1,5 +1,5 @@
 import { KILOGRAMS_PER_POUND } from "@/constants/units"
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 
 export const fromKilograms = (value: number, unitSystem: UnitSystem) => {
   // biome-ignore format: ternário legível

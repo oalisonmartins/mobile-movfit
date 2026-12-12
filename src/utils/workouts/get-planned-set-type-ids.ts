@@ -1,7 +1,7 @@
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
 import { MIN_SETS } from "@/constants/workout/plan/sets"
-import type { WorkoutSetType } from "@/types/set-type"
-import type { WorkoutExercise } from "@/types/workout"
+import type { WorkoutSetType } from "@/domain/types/set-type"
+import type { WorkoutExercise } from "@/domain/types/workout"
 import { fromApiSetTypeId } from "./set-types/from-api-set-type-id"
 
 export const getPlannedSetTypeIds = (

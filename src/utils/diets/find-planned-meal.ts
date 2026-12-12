@@ -1,5 +1,5 @@
-import type { DietPortionPlan } from "@/types/diet-portion-plan"
-import type { DraftMeal } from "@/types/draft-diet"
+import type { DietPortionPlan } from "@/domain/types/diet-portion-plan"
+import type { DraftMeal } from "@/domain/types/draft-diet"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 
 export const findPlannedMeal = (

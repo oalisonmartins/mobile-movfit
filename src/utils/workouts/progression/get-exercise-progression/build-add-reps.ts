@@ -1,4 +1,4 @@
-import { ExerciseProgression } from "@/types/progression"
+import { ExerciseProgression } from "@/domain/types/progression"
 import { describeLoad } from "./describe-load"
 import { getTargetWeight } from "./get-target-weight"
 import { ProgressionContext } from "./types"

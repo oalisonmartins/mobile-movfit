@@ -1,4 +1,4 @@
-import { Goal } from "@/enums/profile"
+import { Goal } from "@/domain/enums/profile"
 import { DeltaTone } from "./types"
 
 export const getWeightTone = (

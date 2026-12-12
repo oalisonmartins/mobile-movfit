@@ -1,4 +1,4 @@
-import { DraftMeal } from "@/types/draft-diet"
+import { DraftMeal } from "@/domain/types/draft-diet"
 import { calculateDraftFoodCalories } from "./calculate-draft-food-calories"
 import { calculateDraftRecipeCalories } from "./calculate-draft-recipe-calories"
 

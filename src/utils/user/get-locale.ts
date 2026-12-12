@@ -1,7 +1,7 @@
 import { DEFAULT_LOCALE } from "@/constants/locale"
-import { queryClient } from "@/lib/query/client"
-import { keys } from "@/lib/query/keys"
-import { User } from "@/types/user"
+import { User } from "@/domain/types/user"
+import { queryClient } from "@/infrastructure/lib/query/client"
+import { keys } from "@/infrastructure/lib/query/keys"
 
 export const getLocale = () => {
   const user = queryClient.getQueryData<User>(keys.users.me())

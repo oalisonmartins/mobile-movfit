@@ -1,4 +1,4 @@
-import type { SetTypeOption } from "@/types/set-type"
+import type { SetTypeOption } from "@/domain/types/set-type"
 import { SetTypeReference } from "./types"
 
 export const getSetLabels = (

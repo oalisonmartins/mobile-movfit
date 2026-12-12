@@ -1,4 +1,4 @@
-import { DraftMealRecipe } from "@/types/draft-diet"
+import { DraftMealRecipe } from "@/domain/types/draft-diet"
 import { calculateDraftFoodCalories } from "./calculate-draft-food-calories"
 
 export const calculateDraftRecipeCalories = (recipe: DraftMealRecipe) => {

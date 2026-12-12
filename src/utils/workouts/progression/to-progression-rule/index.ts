@@ -1,5 +1,5 @@
 import { DEFAULT_PROGRESSION_RULE } from "@/constants/progression"
-import type { ProgressionRule } from "@/types/progression"
+import type { ProgressionRule } from "@/domain/types/progression"
 import { pickPositive } from "./pick-positive"
 import { ProgressionRuleSource } from "./types"
 

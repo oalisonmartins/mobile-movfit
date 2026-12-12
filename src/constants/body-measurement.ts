@@ -1,4 +1,4 @@
-import { UnitSystem } from "@/enums/profile"
+import { UnitSystem } from "@/domain/enums/profile"
 
 type Range = {
   min: number

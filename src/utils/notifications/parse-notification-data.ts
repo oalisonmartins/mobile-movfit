@@ -1,5 +1,5 @@
 import { Notification } from "@notifee/react-native"
-import { notificationDataSchema } from "@/schemas/notification"
+import { notificationDataSchema } from "@/infrastructure/notifications/schemas/notification"
 
 export const parseNotificationData = (notification: Notification) => {
   const result = notificationDataSchema.safeParse(notification.data)

@@ -1,4 +1,4 @@
-import type { EmphasizedMuscle } from "@/enums/workout"
+import type { EmphasizedMuscle } from "@/domain/enums/workout"
 
 export const MUSCLE_RADAR_GROUP_IDS = [
   "CHEST",

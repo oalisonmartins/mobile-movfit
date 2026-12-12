@@ -1,4 +1,4 @@
-import type { Diet, SerializedDiet } from "@/types/diet"
+import type { Diet, SerializedDiet } from "@/domain/types/diet"
 
 export const parseDiet = (diet: SerializedDiet): Diet => {
   return {

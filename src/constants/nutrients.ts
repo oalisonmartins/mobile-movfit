@@ -1,4 +1,4 @@
-import { NutritionProgressKey } from "@/enums/nutrition"
+import { NutritionProgressKey } from "@/domain/enums/nutrition"
 
 export const MACRO_KEYS = ["proteins", "carbohydrates", "fats"] as const
 

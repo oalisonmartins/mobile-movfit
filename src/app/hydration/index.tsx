@@ -1,5 +1,5 @@
-import useHydration from "@/hooks/screens/use-hydration"
-import { HydrationScreen } from "@/screens/hydration"
+import useHydration from "@/presentation/hooks/screens/use-hydration"
+import { HydrationScreen } from "@/presentation/screens/hydration"
 
 const HydrationContainer = () => {
   const hydration = useHydration()

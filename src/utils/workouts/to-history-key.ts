@@ -1,4 +1,4 @@
-import { WorkoutSessionExercise } from "@/types/workout-session"
+import { WorkoutSessionExercise } from "@/domain/types/workout-session"
 
 export const toHistoryKey = (exercises: WorkoutSessionExercise[]) => {
   return exercises
