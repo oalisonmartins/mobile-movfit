@@ -1,5 +1,9 @@
 {
   "enabledPlugins": {
-    "expo@claude-plugins-official": true
+    "andrej-karpathy-skills@karpathy-skills": true,
+    "ponytail@ponytail": true,
+    "emil@emilkowalski": true,
+    "impeccable@impeccable": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
   }
 }
