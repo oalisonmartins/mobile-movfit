@@ -1,4 +1,4 @@
-import type { WorkoutSession } from "@/types/workout-session"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 
 export const findNextPendingSet = (
   session: WorkoutSession,

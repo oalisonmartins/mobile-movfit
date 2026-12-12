@@ -1,4 +1,7 @@
-import type { SetsByMuscle, WeeklyGoalProgress } from "@/types/workout-volume"
+import type {
+  SetsByMuscle,
+  WeeklyGoalProgress,
+} from "@/domain/types/workout-volume"
 
 export const getDoneSetsByMuscle = ({ muscles }: WeeklyGoalProgress) => {
   const setsByMuscle: SetsByMuscle = {}

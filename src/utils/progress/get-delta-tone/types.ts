@@ -1,5 +1,5 @@
-import { BodyMeasurementSite } from "@/enums/body-measurement"
-import { Goal } from "@/enums/profile"
+import { BodyMeasurementSite } from "@/domain/enums/body-measurement"
+import { Goal } from "@/domain/enums/profile"
 
 export type DeltaTone = "success" | "neutral"
 

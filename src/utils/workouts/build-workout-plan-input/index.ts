@@ -1,5 +1,5 @@
 import { minutesToSeconds } from "date-fns"
-import type { WorkoutPlanInput } from "@/types/workout-plan-input"
+import type { WorkoutPlanInput } from "@/domain/types/workout-plan-input"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 import { parseInteger } from "@/utils/numbers/parse-integer"
 import { buildPlannedSets } from "./build-planned-sets"

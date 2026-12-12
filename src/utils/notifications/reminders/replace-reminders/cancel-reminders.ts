@@ -1,6 +1,6 @@
 import notifee from "@notifee/react-native"
 import { REMINDER_ID_PREFIXES } from "@/constants/notifications/reminders"
-import { ReminderKind } from "@/types/reminder"
+import { ReminderKind } from "@/domain/types/reminder"
 
 export const cancelReminders = async (kind: ReminderKind) => {
   const notificationIds = await notifee.getTriggerNotificationIds()

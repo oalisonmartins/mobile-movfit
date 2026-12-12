@@ -1,5 +1,5 @@
-import useDietHistory from "@/hooks/screens/use-diet-history"
-import { DietHistoryScreen } from "@/screens/diet-history"
+import useDietHistory from "@/presentation/hooks/screens/use-diet-history"
+import { DietHistoryScreen } from "@/presentation/screens/diet-history"
 
 const DietHistoryContainer = () => {
   const dietHistory = useDietHistory()

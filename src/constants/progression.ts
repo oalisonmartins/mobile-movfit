@@ -1,5 +1,5 @@
-import type { UnitSystem } from "@/enums/profile"
-import type { ProgressionRule } from "@/types/progression"
+import type { UnitSystem } from "@/domain/enums/profile"
+import type { ProgressionRule } from "@/domain/types/progression"
 
 export const DEFAULT_PROGRESSION_RULE: ProgressionRule = {
   minReps: 8,

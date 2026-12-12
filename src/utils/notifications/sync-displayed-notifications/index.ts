@@ -1,5 +1,5 @@
 import notifee from "@notifee/react-native"
-import { useNotifications } from "@/stores/notifications"
+import { useNotifications } from "@/presentation/stores/notifications"
 import { receiveNotification } from "../receive-notification"
 import { parseDisplayedDate } from "./parse-displayed-date"
 

@@ -1,6 +1,6 @@
 import { INPUT_DATE_FORMAT } from "@/constants/dates/formats"
-import { WEEK_DAYS } from "@/enums/workout"
-import type { OnboardingSchemaDraft } from "@/schemas/onboarding"
+import { WEEK_DAYS } from "@/domain/enums/workout"
+import type { OnboardingSchemaDraft } from "@/presentation/schemas/onboarding"
 import { formatApiDate } from "@/utils/dates/format-api-date"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { ToPreferenceDraftInput } from "./types"

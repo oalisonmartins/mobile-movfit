@@ -1,6 +1,6 @@
-import type { IconName } from "@/components/shared/icon"
 import type { ToneName } from "@/constants/theme"
-import type { Goal } from "@/enums/profile"
+import type { Goal } from "@/domain/enums/profile"
+import type { IconName } from "@/presentation/components/shared/icon"
 
 interface GoalChoice {
   goal: Goal

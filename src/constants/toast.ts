@@ -1,5 +1,5 @@
-import { IconName } from "@/components/shared/icon"
-import { ToastKind } from "@/types/toast"
+import { ToastKind } from "@/domain/types/toast"
+import { IconName } from "@/presentation/components/shared/icon"
 
 export const TOAST_MIN_HEIGHT = 56 as const
 export const BLOCK_SIZE = 32 as const

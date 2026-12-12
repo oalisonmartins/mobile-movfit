@@ -1,6 +1,6 @@
 import { MACRO_TOLERANCE, MEAL_MACRO_KEYS } from "@/constants/diets/meal-status"
-import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
-import type { PlannedMeal } from "@/types/diet-portion-plan"
+import type { PlannedMeal } from "@/domain/types/diet-portion-plan"
+import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { describeMacroValue } from "./describe-macro-value"
 

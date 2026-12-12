@@ -2,8 +2,8 @@ import {
   MUSCLE_RADAR_GROUP_IDS,
   MUSCLE_RADAR_GROUPS,
 } from "@/constants/muscle-radar-groups"
-import type { EmphasizedMuscle } from "@/enums/workout"
-import type { RadarAxis, SetsByMuscle } from "@/types/workout-volume"
+import type { EmphasizedMuscle } from "@/domain/enums/workout"
+import type { RadarAxis, SetsByMuscle } from "@/domain/types/workout-volume"
 import { RadarExerciseInput } from "./types"
 
 export const groupSetsByRadar = (

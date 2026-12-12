@@ -1,4 +1,4 @@
-import { DietMeal } from "@/types/diet"
+import { DietMeal } from "@/domain/types/diet"
 
 export type BuildMealRemindersInput = {
   meals: Pick<DietMeal, "id" | "name" | "scheduledTimeInSeconds">[]

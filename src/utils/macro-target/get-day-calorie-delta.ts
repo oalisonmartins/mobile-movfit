@@ -1,5 +1,5 @@
-import type { DayType } from "@/enums/macro-target"
-import type { MacroTargetValues } from "@/types/macro-target"
+import type { DayType } from "@/domain/enums/macro-target"
+import type { MacroTargetValues } from "@/domain/types/macro-target"
 
 export const getDayCalorieDelta = (
   dayType: DayType,

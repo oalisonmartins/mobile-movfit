@@ -1,6 +1,6 @@
 import { MILLISECONDS_IN_SECOND } from "@/constants/workout/session/time"
-import type { SetTypeOption } from "@/types/set-type"
-import type { WorkoutSession } from "@/types/workout-session"
+import type { SetTypeOption } from "@/domain/types/set-type"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 import { isValidSet } from "./is-valid-set"
 
 export const summarizeSession = (

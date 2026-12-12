@@ -1,5 +1,5 @@
-import { WEEK_DAYS, type WeekDay } from "@/enums/workout"
-import type { WorkoutDay } from "@/types/workout"
+import { WEEK_DAYS, type WeekDay } from "@/domain/enums/workout"
+import type { WorkoutDay } from "@/domain/types/workout"
 import { getTodayWeekDay } from "./get-today-week-day"
 
 export const findNextWorkoutDay = (

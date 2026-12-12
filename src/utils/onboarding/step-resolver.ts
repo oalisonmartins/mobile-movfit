@@ -5,7 +5,10 @@ import {
   ONBOARDING_QUESTION_STEPS,
 } from "@/constants/onboarding"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
-import { OnboardingSchemaDraft, stepSchema } from "@/schemas/onboarding"
+import {
+  OnboardingSchemaDraft,
+  stepSchema,
+} from "@/presentation/schemas/onboarding"
 
 export const onboardingStepResolver: Resolver<
   OnboardingSchemaDraft,

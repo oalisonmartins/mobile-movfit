@@ -1,4 +1,4 @@
-import { MealTemplate } from "@/types/meal-template"
+import { MealTemplate } from "@/domain/types/meal-template"
 
 export const MIN_MEALS_PER_DAY = 3
 

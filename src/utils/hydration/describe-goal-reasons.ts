@@ -1,5 +1,5 @@
-import { HYDRATION_COPY } from "@/copies/screens/hydration"
-import type { HydrationGoalBreakdown } from "@/types/hydration-goal-breakdown"
+import type { HydrationGoalBreakdown } from "@/domain/types/hydration-goal-breakdown"
+import { HYDRATION_COPY } from "@/presentation/copies/screens/hydration"
 
 export const describeGoalReasons = (breakdown: HydrationGoalBreakdown) => {
   const reasons: string[] = []

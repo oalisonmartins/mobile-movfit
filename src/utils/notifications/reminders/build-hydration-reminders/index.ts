@@ -2,8 +2,8 @@ import {
   HYDRATION_REMINDER_TIMES_IN_SECONDS,
   REMINDER_ID_PREFIXES,
 } from "@/constants/notifications/reminders"
-import { REMINDERS_COPY } from "@/copies/notifications/reminders"
-import type { Reminder } from "@/types/reminder"
+import type { Reminder } from "@/domain/types/reminder"
+import { REMINDERS_COPY } from "@/presentation/copies/notifications/reminders"
 import { getNextDailyOccurrence } from "../get-next-daily-occurrence"
 import { getExpectedShare } from "./get-expected-share"
 import { BuildHydrationRemindersInput } from "./types"

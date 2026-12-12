@@ -5,8 +5,8 @@ import {
   WEEKLY_SUMMARY_REMINDER_TIME_IN_SECONDS,
   WEEKLY_SUMMARY_REMINDER_WEEK_DAY,
 } from "@/constants/notifications/reminders"
-import { REMINDERS_COPY } from "@/copies/notifications/reminders"
-import type { Reminder } from "@/types/reminder"
+import type { Reminder } from "@/domain/types/reminder"
+import { REMINDERS_COPY } from "@/presentation/copies/notifications/reminders"
 import { getNextWeekDayOccurrence } from "@/utils/dates/get-next-week-day-occurrence"
 
 export const buildWeeklySummaryReminders = (from: Date): Reminder[] => {

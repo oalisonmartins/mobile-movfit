@@ -1,4 +1,4 @@
-import type { Goal, WeightChangePace } from "@/enums/profile"
+import type { Goal, WeightChangePace } from "@/domain/enums/profile"
 
 export const WEEKLY_WEIGHT_CHANGE_RATE: Partial<
   Record<Goal, Record<WeightChangePace, number>>

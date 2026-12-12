@@ -1,4 +1,4 @@
-import { PlannedMeal } from "@/types/diet-portion-plan"
+import { PlannedMeal } from "@/domain/types/diet-portion-plan"
 
 export type MealGuidanceInput = {
   plannedMeal: PlannedMeal

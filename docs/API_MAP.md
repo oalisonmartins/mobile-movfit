@@ -45,7 +45,7 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`, já com o prefixo de versão `/
 | GET | `/recipes/me/:recipeId` | ✓ | — | `{ recipe }` com ingredientes e `name` do alimento | Detalhe da receita, Editor de receita (`useRecipe`) |
 | POST | `/recipes` | ✓ | `{ name, description?, coverImageUrl?, category?, ingredientFoods[{ foodId, amount }] }` | `{ recipe }` | Nova receita (`useCreateRecipe`) |
 | PATCH | `/recipes/me/:recipeId` | ✓ | campos do `POST /recipes`, todos opcionais | `{ recipe }` | Editar receita (`useUpdateRecipe`) |
-| PUT / DELETE | `/recipes/me/:recipeId/archival` | ✓ | — | 204 | Detalhe da receita → Arquivar (`useArchiveRecipe`) |
+| PATCH | `/recipes/me/:recipeId/archive` · `/unarchive` | ✓ | — | 204 | Detalhe da receita → Arquivar (`useArchiveRecipe`) |
 | DELETE | `/recipes/me/:recipeId` | ✓ | — | 204 | Detalhe da receita → Apagar (`useDeleteRecipe`) |
 | POST / DELETE | `/meals/me/:mealId/recipes` e `/meals/me/:mealId/recipes/:recipeId` | ✓ | `{ recipeId }` no POST | 204 | Hooks prontos (`useAddRecipeToMeal`, `useRemoveRecipeFromMeal`), ainda sem tela |
 | GET | `/nutrition-logs/me/progress` | ✓ | `date` | `{ nutritionProgress[{ key, label, unit, target, consumed, progress }] }` | Dashboard, Dieta, Preferências, Onboarding → Pronto (`useNutritionProgress`) |
@@ -97,7 +97,7 @@ As sessões concluídas entram primeiro no histórico local (`movfit:workout-ses
 | GET/PUT/DELETE | `/health-profiles/me` | `{ hasConsented: true, reproductiveStatus, pregnancyDueDate?, hasDiabetes, hasKidneyDisease, fluidRestriction? }` | `{ unitSystem, healthProfile }`; 404 vira `null` | Saúde e gestação (`useHealthProfile`, `useUpsertHealthProfile`, `useDeleteHealthProfile`) |
 | PUT/DELETE | `/step-counts/me` | `{ days[{ date, steps, source }] }` | 204 | Passos do celular: envio ao abrir o app (no máx. a cada 6 h; 30 dias na primeira vez, 14 depois); desligar apaga tudo |
 | PUT/DELETE | `/profiles/me/location` | `{ latitude, longitude }` | 204 | Ajustar pelo clima: localização aproximada ao abrir o app (no máx. 1x/dia); sem permissão, apaga |
-| POST | `/diets/portions` | corpo de `POST /diets` sem `name`, `amount` opcional | `{ dailyTarget, totals, fit, meals[{ fit, hints, foods[{ amount, householdMeasure, isLocked, conflictingTags }], suggestions[] }] }` | Editor de dieta: prévia com debounce de 600 ms (`useDietPortionsPreview`) |
+| POST | `/diets/me/portions` | corpo de `POST /diets` sem `name`, `amount` opcional | `{ dietPortions: { dailyTarget, totals, fit, meals[{ fit, hints, foods[{ amount, householdMeasure, isLocked, conflictingTags }], suggestions[] }] } }` | Editor de dieta: prévia com debounce de 600 ms (`useDietPortionsPreview`) |
 | GET | `/nutrition-logs/me/progress` | — | `{ nutritionProgress, dayType }` | `nutritionService.getProgress` (`dayType` mostra "Dia de treino/descanso" no orçamento) |
 
 `POST /diets` e `PATCH /diets/me/:id` recebem alimentos sem `amount` (marcados como "Calcular para mim"); o backend calcula as quantidades ao salvar. O stream de notificações já trata `hydration-goal-notification` e `macro-target-suggestion-notification` (invalida água e meta), mas segue desligado pela flag abaixo.

@@ -1,6 +1,6 @@
 import { MEAL_ON_TARGET_RATIO, MealStatus } from "@/constants/meal-status"
-import { DietMeal } from "@/types/diet"
-import { NutritionEntry } from "@/types/nutrition-entry"
+import { DietMeal } from "@/domain/types/diet"
+import { NutritionEntry } from "@/domain/types/nutrition-entry"
 
 export const getLoggedStatus = (
   meal: DietMeal,

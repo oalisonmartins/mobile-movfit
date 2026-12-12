@@ -1,5 +1,5 @@
 import { REST_TIMER_EXTRA_SECONDS } from "@/constants/notifications/rest-timer"
-import { useWorkoutSession } from "@/stores/workout-session"
+import { useWorkoutSession } from "@/presentation/stores/workout-session"
 import { scheduleRestTimerNotifications } from "./schedule-rest-timer-notifications"
 
 export const extendRest = async () => {

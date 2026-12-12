@@ -1,5 +1,5 @@
 import { CALORIE_TOLERANCE } from "@/constants/diets/meal-status"
-import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
+import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
 import { findMissingSourceHint } from "../find-missing-source-hint"
 import { MealGuidanceInput } from "./types"
 

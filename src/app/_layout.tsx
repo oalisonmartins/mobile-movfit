@@ -10,10 +10,10 @@ import * as SplashScreen from "expo-splash-screen"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { KeyboardProvider } from "react-native-keyboard-controller"
 import { SafeAreaProvider } from "react-native-safe-area-context"
-import { AppProvider } from "@/components/shared/app-provider"
-import { RootStack } from "@/components/shared/layout/root-stack"
+import { AppProvider } from "@/presentation/components/shared/app-provider"
+import { RootStack } from "@/presentation/components/shared/layout/root-stack"
 
-export { ErrorBoundary } from "@/components/shared/error-boundary"
+export { ErrorBoundary } from "@/presentation/components/shared/error-boundary"
 
 SplashScreen.preventAutoHideAsync()
 

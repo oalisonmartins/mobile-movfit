@@ -1,13 +1,13 @@
 import { SESSIONS_DURATION_SECONDS } from "@/constants/labels"
 import { DEFAULT_UNIT_SYSTEM } from "@/constants/units"
-import { EMPHASIZED_MUSCLES } from "@/enums/workout"
+import { EMPHASIZED_MUSCLES } from "@/domain/enums/workout"
+import { CompleteOnboardingInput } from "@/infrastructure/http/types/onboarding"
 import {
   dietPreferenceSchema,
   OnboardingSchemaDraft,
   profileSchema,
   workoutPreferenceSchema,
-} from "@/schemas/onboarding"
-import { CompleteOnboardingInput } from "@/services/onboarding-service"
+} from "@/presentation/schemas/onboarding"
 import { parseInputDate } from "@/utils/dates/parse-input-date"
 import { parseDecimal } from "@/utils/numbers/parse-decimal"
 import { languageFromLocale } from "@/utils/user/language-from-locale"

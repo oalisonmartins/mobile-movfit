@@ -1,7 +1,7 @@
 import { addDays, startOfWeek, subDays } from "date-fns"
 import { DAYS_IN_WEEK } from "@/constants/dates/days-in-week"
-import { WorkoutStreak } from "@/types/workout"
-import type { WorkoutSession } from "@/types/workout-session"
+import { WorkoutStreak } from "@/domain/types/workout"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 import { nowInTimezone } from "../dates/now-in-timezone"
 import { toApiDate } from "../dates/to-api-date"
 

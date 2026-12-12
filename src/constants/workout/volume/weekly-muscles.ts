@@ -1,4 +1,4 @@
-import { EmphasizedMuscle } from "@/enums/workout"
+import { EmphasizedMuscle } from "@/domain/enums/workout"
 
 export const CORE_MUSCLES: EmphasizedMuscle[] = [
   "CHEST",

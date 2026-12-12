@@ -47,9 +47,6 @@
     }
   },
   "files": {
-    "includes": [
-      "**/*.ts",
-      "**/*.tsx"
-    ]
+    "includes": ["**/*.ts", "**/*.tsx"]
   }
 }

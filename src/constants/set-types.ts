@@ -1,5 +1,5 @@
-import { SET_TYPES, type SetType } from "@/enums/workout"
-import type { SetTypeCategory, SetTypeOption } from "@/types/set-type"
+import { SET_TYPES, type SetType } from "@/domain/enums/workout"
+import type { SetTypeCategory, SetTypeOption } from "@/domain/types/set-type"
 import { SET_TYPE_DESCRIPTIONS, SET_TYPE_LABELS } from "./labels"
 
 export const DEFAULT_SET_TYPE_ID: SetType = "NORMAL"

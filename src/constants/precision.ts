@@ -2,7 +2,7 @@ import type { ToneName } from "@/constants/theme"
 import type {
   ConfidenceLevel,
   MacroTargetMissingData,
-} from "@/enums/macro-target"
+} from "@/domain/enums/macro-target"
 
 export const CONFIDENCE_LEVEL_TONES: Record<ConfidenceLevel, ToneName> = {
   LOW: "neutral",

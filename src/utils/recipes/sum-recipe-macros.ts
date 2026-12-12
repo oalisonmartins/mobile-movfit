@@ -1,4 +1,4 @@
-import type { RecipeIngredientFood } from "@/types/recipe"
+import type { RecipeIngredientFood } from "@/domain/types/recipe"
 
 export const sumRecipeMacros = (ingredientFoods: RecipeIngredientFood[]) => {
   return ingredientFoods.reduce(

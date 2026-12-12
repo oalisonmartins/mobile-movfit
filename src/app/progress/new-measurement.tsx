@@ -1,5 +1,5 @@
-import useNewMeasurement from "@/hooks/screens/use-new-measurement"
-import { NewMeasurementScreen } from "@/screens/new-measurement"
+import useNewMeasurement from "@/presentation/hooks/screens/use-new-measurement"
+import { NewMeasurementScreen } from "@/presentation/screens/new-measurement"
 
 const NewMeasurementContainer = () => {
   const newMeasurement = useNewMeasurement()

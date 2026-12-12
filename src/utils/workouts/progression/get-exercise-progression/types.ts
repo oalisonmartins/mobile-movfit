@@ -1,6 +1,9 @@
-import { UnitSystem } from "@/enums/profile"
-import { BodyweightVariation, ProgressionRule } from "@/types/progression"
-import { WorkoutSessionExercise } from "@/types/workout-session"
+import { UnitSystem } from "@/domain/enums/profile"
+import {
+  BodyweightVariation,
+  ProgressionRule,
+} from "@/domain/types/progression"
+import { WorkoutSessionExercise } from "@/domain/types/workout-session"
 
 export type GetExerciseProgressionInput = {
   exercise: WorkoutSessionExercise

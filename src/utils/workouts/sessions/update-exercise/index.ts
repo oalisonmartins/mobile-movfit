@@ -1,4 +1,4 @@
-import { WorkoutSession } from "@/types/workout-session"
+import { WorkoutSession } from "@/domain/types/workout-session"
 import { UpdateExerciseInput } from "./types"
 
 export const updateExercise = ({

@@ -1,7 +1,7 @@
 import { DEFAULT_WEIGHT_INCREMENT } from "@/constants/units"
-import type { UnitSystem } from "@/enums/profile"
-import type { Exercise } from "@/types/exercise"
-import type { ExerciseDraft, RepsRange } from "@/types/workout-draft"
+import type { UnitSystem } from "@/domain/enums/profile"
+import type { Exercise } from "@/domain/types/exercise"
+import type { ExerciseDraft, RepsRange } from "@/domain/types/workout-draft"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { createExerciseDraft } from "./create-exercise-draft"
 

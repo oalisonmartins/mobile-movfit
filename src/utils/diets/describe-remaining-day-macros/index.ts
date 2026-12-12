@@ -1,5 +1,5 @@
 import { MEAL_MACRO_KEYS } from "@/constants/diets/meal-status"
-import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
+import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
 import { joinWithAnd } from "@/utils/join-with-and"
 import { formatNumber } from "@/utils/numbers/format-number"
 import { DescribeRemainingDayMacrosInput } from "./types"

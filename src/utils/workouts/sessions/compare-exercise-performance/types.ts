@@ -1,5 +1,5 @@
-import { UnitSystem } from "@/enums/profile"
-import { WorkoutSessionSet } from "@/types/workout-session"
+import { UnitSystem } from "@/domain/enums/profile"
+import { WorkoutSessionSet } from "@/domain/types/workout-session"
 
 export type PerformanceTrend = "up" | "same" | "down"
 

@@ -1,6 +1,6 @@
-import { SetTypeOption } from "@/types/set-type"
-import { WorkoutDay } from "@/types/workout"
-import { WorkoutSession } from "@/types/workout-session"
+import { SetTypeOption } from "@/domain/types/set-type"
+import { WorkoutDay } from "@/domain/types/workout"
+import { WorkoutSession } from "@/domain/types/workout-session"
 
 export type GetWeeklyGoalProgressInput = {
   sessions: WorkoutSession[]

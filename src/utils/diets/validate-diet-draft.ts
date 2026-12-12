@@ -2,7 +2,7 @@ import {
   MIN_MEAL_NAME_LENGTH,
   MIN_RECIPE_NAME_LENGTH,
 } from "@/constants/diets/draft-diet"
-import type { DraftMeal } from "@/types/draft-diet"
+import type { DraftMeal } from "@/domain/types/draft-diet"
 import { isValidClock } from "@/utils/dates/is-valid-clock"
 
 export const validateDietDraft = (meals: DraftMeal[]) => {

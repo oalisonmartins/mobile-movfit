@@ -1,4 +1,4 @@
-import { DayDraft } from "@/types/workout-draft"
+import { DayDraft } from "@/domain/types/workout-draft"
 
 export type ValidateWorkoutPlanDraftInput = {
   name: string

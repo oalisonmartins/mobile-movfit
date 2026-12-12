@@ -1,5 +1,5 @@
-import type { WorkoutExercise } from "@/types/workout"
-import type { SetsByMuscle } from "@/types/workout-volume"
+import type { WorkoutExercise } from "@/domain/types/workout"
+import type { SetsByMuscle } from "@/domain/types/workout-volume"
 
 export const countPlannedSetsByMuscle = (exercises: WorkoutExercise[]) => {
   const setsByMuscle: SetsByMuscle = {}

@@ -1,8 +1,8 @@
+import { WeekDay } from "@/domain/enums/workout"
 import {
   REST_WEEK_DAY_NAMES,
   WORKOUT_WEEK_COPY,
-} from "@/copies/screens/onboarding"
-import { WeekDay } from "@/enums/workout"
+} from "@/presentation/copies/screens/onboarding"
 import { joinWithAnd } from "@/utils/join-with-and"
 
 export const describeRestDays = (restWeekDays: WeekDay[]) => {

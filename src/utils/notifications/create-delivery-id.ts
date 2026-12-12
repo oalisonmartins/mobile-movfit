@@ -1,4 +1,4 @@
-import { ReceiveNotificationInput } from "@/stores/notifications/types"
+import { ReceiveNotificationInput } from "@/presentation/stores/notifications/types"
 import { toApiDate } from "../dates/to-api-date"
 
 export const createDeliveryId = ({

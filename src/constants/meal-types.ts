@@ -1,4 +1,4 @@
-import type { MealTypeOption } from "@/types/meal-type"
+import type { MealTypeOption } from "@/domain/types/meal-type"
 
 export const CUSTOM_MEAL_TYPE_NAME_MAX_LENGTH = 30
 

@@ -1,5 +1,5 @@
 import { MUSCLE_LABELS } from "@/constants/labels"
-import type { EmphasizedMuscle } from "@/enums/workout"
+import type { EmphasizedMuscle } from "@/domain/enums/workout"
 import { joinWithAnd } from "../join-with-and"
 
 export const describeMuscles = (muscles: EmphasizedMuscle[]) => {

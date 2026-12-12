@@ -1,4 +1,7 @@
-import { WorkoutSession, WorkoutSessionExercise } from "@/types/workout-session"
+import {
+  WorkoutSession,
+  WorkoutSessionExercise,
+} from "@/domain/types/workout-session"
 
 export type FindPreviousExerciseInput = {
   sessions: WorkoutSession[]

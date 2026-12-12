@@ -1,4 +1,4 @@
-import type { WeekSplit } from "@/types/workout-volume"
+import type { WeekSplit } from "@/domain/types/workout-volume"
 
 export const findWeekSplitDay = (
   weekSplit: WeekSplit,

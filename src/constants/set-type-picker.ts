@@ -1,4 +1,4 @@
-import { type SetTypeCategory } from "@/types/set-type"
+import { type SetTypeCategory } from "@/domain/types/set-type"
 
 export const ROW_MIN_HEIGHT = 56 as const
 

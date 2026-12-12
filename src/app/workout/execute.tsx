@@ -1,5 +1,5 @@
-import useWorkoutExecution from "@/hooks/screens/use-workout-execution"
-import { WorkoutExecutionScreen } from "@/screens/workout-execution"
+import useWorkoutExecution from "@/presentation/hooks/screens/use-workout-execution"
+import { WorkoutExecutionScreen } from "@/presentation/screens/workout-execution"
 
 const WorkoutExecutionContainer = () => {
   const workoutExecution = useWorkoutExecution()

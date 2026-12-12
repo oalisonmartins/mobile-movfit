@@ -1,4 +1,4 @@
-import { SetsByMuscle } from "@/types/workout-volume"
+import { SetsByMuscle } from "@/domain/types/workout-volume"
 
 export type GetGoalsReachedBySessionInput = {
   doneBefore: SetsByMuscle

@@ -1,6 +1,6 @@
 import { SITES_WHERE_DECREASE_IS_PROGRESS } from "@/constants/progress/delta-tone"
-import { BodyMeasurementSite } from "@/enums/body-measurement"
-import { Goal } from "@/enums/profile"
+import { BodyMeasurementSite } from "@/domain/enums/body-measurement"
+import { Goal } from "@/domain/enums/profile"
 import { DeltaTone } from "./types"
 
 export const getMeasurementTone = (

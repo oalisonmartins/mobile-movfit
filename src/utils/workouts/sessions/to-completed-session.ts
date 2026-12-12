@@ -1,4 +1,4 @@
-import type { WorkoutSession } from "@/types/workout-session"
+import type { WorkoutSession } from "@/domain/types/workout-session"
 
 export const toCompletedSession = (session: WorkoutSession): WorkoutSession => {
   return {

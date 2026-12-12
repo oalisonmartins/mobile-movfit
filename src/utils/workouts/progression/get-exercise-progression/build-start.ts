@@ -1,4 +1,7 @@
-import { ExerciseProgression, ProgressionRule } from "@/types/progression"
+import {
+  ExerciseProgression,
+  ProgressionRule,
+} from "@/domain/types/progression"
 
 export const buildStart = (
   rule: ProgressionRule,

@@ -1,4 +1,4 @@
-import type { DietInput } from "@/types/diet-input"
+import type { DietInput } from "@/domain/types/diet-input"
 import { parseClockToSeconds } from "@/utils/dates/parse-clock-to-seconds"
 import { fromGrams } from "@/utils/units/from-grams"
 import { buildRecipeInput } from "./build-recipe-input"

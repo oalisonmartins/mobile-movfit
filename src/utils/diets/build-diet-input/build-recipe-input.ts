@@ -1,6 +1,6 @@
-import { UnitSystem } from "@/enums/profile"
-import { DietMealRecipeInput } from "@/types/diet-input"
-import { DraftMealRecipe } from "@/types/draft-diet"
+import { UnitSystem } from "@/domain/enums/profile"
+import { DietMealRecipeInput } from "@/domain/types/diet-input"
+import { DraftMealRecipe } from "@/domain/types/draft-diet"
 import { fromGrams } from "@/utils/units/from-grams"
 
 export const buildRecipeInput = (

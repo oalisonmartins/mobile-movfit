@@ -1,4 +1,4 @@
-import type { ExperienceLevel } from "@/enums/workout"
+import type { ExperienceLevel } from "@/domain/enums/workout"
 
 export const MAX_SUGGESTED_SESSION_MINUTES = 60
 

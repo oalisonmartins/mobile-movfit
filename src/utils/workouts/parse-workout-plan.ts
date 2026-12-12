@@ -1,4 +1,4 @@
-import type { SerializedWorkoutPlan, WorkoutPlan } from "@/types/workout"
+import type { SerializedWorkoutPlan, WorkoutPlan } from "@/domain/types/workout"
 
 export const parseWorkoutPlan = (
   workoutPlan: SerializedWorkoutPlan,

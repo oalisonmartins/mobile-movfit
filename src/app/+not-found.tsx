@@ -1,5 +1,5 @@
 import { router, Stack } from "expo-router"
-import { NotFoundScreen } from "@/screens/not-found"
+import { NotFoundScreen } from "@/presentation/screens/not-found"
 
 const NotFoundContainer = () => (
   <>

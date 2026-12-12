@@ -1,5 +1,5 @@
-import useProgress from "@/hooks/screens/use-progress"
-import { ProgressScreen } from "@/screens/progress"
+import useProgress from "@/presentation/hooks/screens/use-progress"
+import { ProgressScreen } from "@/presentation/screens/progress"
 
 const ProgressContainer = () => {
   const {

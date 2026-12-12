@@ -1,6 +1,6 @@
-import { WorkoutPlanMode } from "@/enums/workout"
-import { WorkoutSetType } from "@/types/set-type"
-import { DayDraft } from "@/types/workout-draft"
+import { WorkoutPlanMode } from "@/domain/enums/workout"
+import { WorkoutSetType } from "@/domain/types/set-type"
+import { DayDraft } from "@/domain/types/workout-draft"
 
 export type BuildWorkoutPlanInput = {
   name: string

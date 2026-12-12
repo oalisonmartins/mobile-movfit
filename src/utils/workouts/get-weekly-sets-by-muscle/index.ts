@@ -2,7 +2,7 @@ import {
   CORE_MUSCLES,
   OPTIONAL_MUSCLES,
 } from "@/constants/workout/volume/weekly-muscles"
-import type { WeekSplit } from "@/types/workout-volume"
+import type { WeekSplit } from "@/domain/types/workout-volume"
 import { WeeklyMuscleSets } from "./types"
 
 export const getWeeklySetsByMuscle = (

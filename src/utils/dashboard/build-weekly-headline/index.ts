@@ -1,4 +1,4 @@
-import { WEEKLY_SUMMARY_COPY } from "@/copies/screens/weekly-summary"
+import { WEEKLY_SUMMARY_COPY } from "@/presentation/copies/screens/weekly-summary"
 import { WeeklyAreaStatus } from "./types"
 
 export const buildWeeklyHeadline = (areas: WeeklyAreaStatus[]) => {

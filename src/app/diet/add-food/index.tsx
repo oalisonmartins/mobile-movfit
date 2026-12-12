@@ -1,5 +1,5 @@
-import useAddFood from "@/hooks/screens/use-add-food"
-import { AddFoodScreen } from "@/screens/add-food"
+import useAddFood from "@/presentation/hooks/screens/use-add-food"
+import { AddFoodScreen } from "@/presentation/screens/add-food"
 
 const AddFoodContainer = () => {
   const addFood = useAddFood()

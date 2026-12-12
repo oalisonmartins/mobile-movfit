@@ -1,5 +1,5 @@
 import { UNIT_LABELS } from "@/constants/units"
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 import { formatDecimal } from "../numbers/format-decimal"
 import { fromKilograms } from "./from-kilograms"
 

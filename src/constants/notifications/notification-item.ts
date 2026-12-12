@@ -1,5 +1,5 @@
-import { type IconName } from "@/components/shared/icon"
-import { type AppNotification } from "@/types/notification"
+import { type AppNotification } from "@/domain/types/notification"
+import { type IconName } from "@/presentation/components/shared/icon"
 
 export const ICON_TILE_SIZE = 36 as const
 

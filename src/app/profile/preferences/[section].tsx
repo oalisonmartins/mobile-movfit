@@ -1,5 +1,5 @@
-import usePreferenceEditor from "@/hooks/screens/use-preference-editor"
-import { PreferenceEditorScreen } from "@/screens/preference-editor"
+import usePreferenceEditor from "@/presentation/hooks/screens/use-preference-editor"
+import { PreferenceEditorScreen } from "@/presentation/screens/preference-editor"
 
 const PreferenceEditorContainer = () => {
   const preferenceEditor = usePreferenceEditor()

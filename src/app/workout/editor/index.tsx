@@ -1,5 +1,5 @@
-import useWorkoutPlanEditor from "@/hooks/screens/use-workout-plan-editor"
-import { WorkoutPlanEditorScreen } from "@/screens/workout-plan-editor"
+import useWorkoutPlanEditor from "@/presentation/hooks/screens/use-workout-plan-editor"
+import { WorkoutPlanEditorScreen } from "@/presentation/screens/workout-plan-editor"
 
 const WorkoutPlanEditorContainer = () => {
   const workoutPlanEditor = useWorkoutPlanEditor()

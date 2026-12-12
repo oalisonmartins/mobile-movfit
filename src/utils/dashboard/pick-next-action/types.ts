@@ -1,5 +1,5 @@
-import { DietMeal } from "@/types/diet"
-import { WorkoutDay } from "@/types/workout"
+import { DietMeal } from "@/domain/types/diet"
+import { WorkoutDay } from "@/domain/types/workout"
 
 export type NextAction =
   | { kind: "meal"; meal: DietMeal }

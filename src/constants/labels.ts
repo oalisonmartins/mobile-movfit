@@ -1,8 +1,8 @@
 import { minutesToSeconds } from "date-fns"
-import type { BodyMeasurementSite } from "@/enums/body-measurement"
-import type { DietType } from "@/enums/diet"
-import type { ReproductiveStatus } from "@/enums/health"
-import type { ConfidenceLevel } from "@/enums/macro-target"
+import type { BodyMeasurementSite } from "@/domain/enums/body-measurement"
+import type { DietType } from "@/domain/enums/diet"
+import type { ReproductiveStatus } from "@/domain/enums/health"
+import type { ConfidenceLevel } from "@/domain/enums/macro-target"
 import {
   ActivityLevel,
   BiologicalSex,
@@ -10,7 +10,7 @@ import {
   SweatLevel,
   UnitSystem,
   WeightChangePace,
-} from "@/enums/profile"
+} from "@/domain/enums/profile"
 import type {
   EmphasizedMuscle,
   ExperienceLevel,
@@ -18,8 +18,8 @@ import type {
   SetType,
   TrainingStyle,
   WeekDay,
-} from "@/enums/workout"
-import type { SetTypeCategory } from "@/types/set-type"
+} from "@/domain/enums/workout"
+import type { SetTypeCategory } from "@/domain/types/set-type"
 
 export const BIOLOGICAL_SEX_LABELS: Record<BiologicalSex, string> = {
   MALE: "Masculino",

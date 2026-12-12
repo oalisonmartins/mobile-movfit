@@ -1,5 +1,5 @@
-import { UnitSystem } from "@/enums/profile"
-import { ProgressionTarget } from "@/types/progression"
+import { UnitSystem } from "@/domain/enums/profile"
+import { ProgressionTarget } from "@/domain/types/progression"
 
 export type FormatProgressionTargetInput = {
   target: ProgressionTarget

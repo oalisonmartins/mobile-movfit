@@ -1,4 +1,4 @@
-import type { WorkoutDay } from "@/types/workout"
+import type { WorkoutDay } from "@/domain/types/workout"
 import { getTodayWeekDay } from "./get-today-week-day"
 
 export const findWorkoutDay = (

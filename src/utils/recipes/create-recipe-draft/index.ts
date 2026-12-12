@@ -1,6 +1,6 @@
 import { isRecipeCategory } from "@/constants/recipe-categories"
-import type { Recipe } from "@/types/recipe"
-import type { RecipeDraft } from "@/types/recipe-draft"
+import type { Recipe } from "@/domain/types/recipe"
+import type { RecipeDraft } from "@/domain/types/recipe-draft"
 import { divideByAmount } from "./divide-by-amount"
 
 export const createRecipeDraft = (recipe?: Recipe): RecipeDraft => {

@@ -1,6 +1,6 @@
 import { DEFAULT_PROGRESSION_RULE } from "@/constants/progression"
 import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
-import type { ExerciseDraft } from "@/types/workout-draft"
+import type { ExerciseDraft } from "@/domain/types/workout-draft"
 import { createLocalId } from "@/utils/create-local-id"
 import { findCatalogExercise } from "@/utils/exercises/find-catalog-exercise"
 import { formatDecimal } from "@/utils/numbers/format-decimal"

@@ -1,5 +1,5 @@
-import useWelcome from "@/hooks/screens/use-welcome"
-import { WelcomeScreen } from "@/screens/welcome"
+import useWelcome from "@/presentation/hooks/screens/use-welcome"
+import { WelcomeScreen } from "@/presentation/screens/welcome"
 
 const WelcomeContainer = () => {
   const welcome = useWelcome()

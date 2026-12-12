@@ -1,4 +1,4 @@
-import type { DietMeal } from "@/types/diet"
+import type { DietMeal } from "@/domain/types/diet"
 
 type MealSlot = Pick<DietMeal, "id" | "scheduledTimeInSeconds">
 

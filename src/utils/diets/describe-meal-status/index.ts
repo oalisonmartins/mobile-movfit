@@ -1,5 +1,5 @@
-import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
-import type { PlannedMeal } from "@/types/diet-portion-plan"
+import type { PlannedMeal } from "@/domain/types/diet-portion-plan"
+import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
 import { capitalize } from "@/utils/capitalize"
 import { describeCalories } from "./describe-calories"
 import { describeMacros } from "./describe-macros"

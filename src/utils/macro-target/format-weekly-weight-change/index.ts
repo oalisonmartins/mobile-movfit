@@ -3,7 +3,7 @@ import {
   WEEKLY_CHANGE_DECIMALS,
 } from "@/constants/macro-target/formats"
 import { UNIT_LABELS } from "@/constants/units"
-import type { UnitSystem } from "@/enums/profile"
+import type { UnitSystem } from "@/domain/enums/profile"
 import { formatDecimal } from "@/utils/numbers/format-decimal"
 import { getWeightChangeSign } from "./get-weight-change-sign"
 

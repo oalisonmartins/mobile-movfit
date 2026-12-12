@@ -1,4 +1,4 @@
-import type { WorkoutSessionSet } from "@/types/workout-session"
+import type { WorkoutSessionSet } from "@/domain/types/workout-session"
 
 export const findBestSet = (sets: WorkoutSessionSet[]) => {
   return sets.reduce<WorkoutSessionSet | undefined>((bestSet, workoutSet) => {

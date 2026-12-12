@@ -1,5 +1,5 @@
 import { GRAMS_REFERENCE } from "@/constants/diets/draft-diet"
-import type { DraftMeal } from "@/types/draft-diet"
+import type { DraftMeal } from "@/domain/types/draft-diet"
 import { formatClockFromSeconds } from "@/utils/dates/format-clock-from-seconds"
 import { toGrams } from "@/utils/units/to-grams"
 import { normalizeName } from "./normalize-name"

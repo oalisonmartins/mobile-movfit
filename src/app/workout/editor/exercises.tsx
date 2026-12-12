@@ -1,5 +1,5 @@
-import useExercisePicker from "@/hooks/screens/use-exercise-picker"
-import { ExercisePickerScreen } from "@/screens/exercise-picker"
+import useExercisePicker from "@/presentation/hooks/screens/use-exercise-picker"
+import { ExercisePickerScreen } from "@/presentation/screens/exercise-picker"
 
 const ExercisePickerContainer = () => {
   const exercisePicker = useExercisePicker()

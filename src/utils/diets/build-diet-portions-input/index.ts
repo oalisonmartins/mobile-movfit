@@ -1,4 +1,4 @@
-import type { DietPortionsInput } from "@/types/diet-portion-plan"
+import type { DietPortionsInput } from "@/domain/types/diet-portion-plan"
 import { buildDietInput } from "../build-diet-input"
 import { BuildDietPortionsInput } from "./types"
 

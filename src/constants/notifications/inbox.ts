@@ -1,5 +1,5 @@
 import { Href } from "expo-router"
-import { AppNotification } from "@/types/notification"
+import { AppNotification } from "@/domain/types/notification"
 
 export const NOTIFICATION_TYPES = [
   "weight",

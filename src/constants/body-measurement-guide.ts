@@ -1,4 +1,4 @@
-import type { BodyMeasurementSite } from "@/enums/body-measurement"
+import type { BodyMeasurementSite } from "@/domain/enums/body-measurement"
 
 export const MEASUREMENT_INTERVAL_DAYS = 14
 

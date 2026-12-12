@@ -1,4 +1,4 @@
-import { useWorkoutSession } from "@/stores/workout-session"
+import { useWorkoutSession } from "@/presentation/stores/workout-session"
 import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
 
 export const describeNextSet = () => {

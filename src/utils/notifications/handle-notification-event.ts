@@ -3,7 +3,7 @@ import {
   READ_EVENT_TYPES,
   RECEIVED_EVENT_TYPES,
 } from "@/constants/notifications/events"
-import { useNotifications } from "@/stores/notifications"
+import { useNotifications } from "@/presentation/stores/notifications"
 import { receiveNotification } from "./receive-notification"
 
 export const handleNotificationEvent = async ({ type, detail }: Event) => {

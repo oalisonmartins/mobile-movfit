@@ -1,4 +1,4 @@
-import { DIET_EDITOR_COPY } from "@/copies/screens/diet-editor"
+import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
 import { DescribeMacroValueInput } from "./types"
 
 export const describeMacroValue = ({

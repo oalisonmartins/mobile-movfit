@@ -1,5 +1,5 @@
-import type { SetTypeOption } from "@/types/set-type"
-import type { WorkoutSessionSet } from "@/types/workout-session"
+import type { SetTypeOption } from "@/domain/types/set-type"
+import type { WorkoutSessionSet } from "@/domain/types/workout-session"
 
 export const isValidSet = (
   workoutSet: WorkoutSessionSet,

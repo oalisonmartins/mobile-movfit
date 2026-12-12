@@ -1,4 +1,4 @@
-import { WorkoutSession } from "@/types/workout-session"
+import { WorkoutSession } from "@/domain/types/workout-session"
 
 export const sortWorkoutSessionsByMostRecent = (
   a: WorkoutSession,

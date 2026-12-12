@@ -1,5 +1,5 @@
-import type { IconName } from "@/components/shared/icon"
 import type { ToneName } from "@/constants/theme"
+import type { IconName } from "@/presentation/components/shared/icon"
 
 export const RECIPE_CATEGORIES = [
   "BREAKFAST",

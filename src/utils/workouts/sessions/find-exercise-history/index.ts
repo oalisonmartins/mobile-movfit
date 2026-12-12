@@ -1,4 +1,4 @@
-import type { WorkoutSessionExercise } from "@/types/workout-session"
+import type { WorkoutSessionExercise } from "@/domain/types/workout-session"
 import { matchesSessionExercise } from "../matches-session-exercise"
 import { FindExerciseHistoryInput } from "./types"
 

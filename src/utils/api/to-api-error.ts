@@ -1,5 +1,8 @@
 import { isAxiosError } from "axios"
-import { ApiError, ApiErrorResponse } from "@/api/errors"
+import {
+  ApiError,
+  ApiErrorResponse,
+} from "@/infrastructure/http/errors/api-error"
 import { isErrorCode } from "./is-error-code"
 import { isTimeoutError } from "./is-timeout-error"
 

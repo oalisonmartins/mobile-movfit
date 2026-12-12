@@ -1,5 +1,5 @@
-import useWeeklySummary from "@/hooks/screens/use-weekly-summary"
-import { WeeklySummaryScreen } from "@/screens/weekly-summary"
+import useWeeklySummary from "@/presentation/hooks/screens/use-weekly-summary"
+import { WeeklySummaryScreen } from "@/presentation/screens/weekly-summary"
 
 const WeeklySummaryContainer = () => {
   const weeklySummary = useWeeklySummary()

@@ -1,4 +1,4 @@
-import { useWorkoutSession } from "@/stores/workout-session"
+import { useWorkoutSession } from "@/presentation/stores/workout-session"
 import { cancelRestTimerNotifications } from "./cancel-rest-timer-notifications"
 
 export const skipRest = async () => {
