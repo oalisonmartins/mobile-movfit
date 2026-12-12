@@ -9,13 +9,11 @@ export class PreviewDietPortionsService {
     signal,
   }: PreviewDietPortionsInput): Promise<DietPortionPlan> {
     try {
-      const { data } = await protectedApi.post<DietPortionPlan>(
-        "/diets/portions",
-        portions,
-        { signal },
-      )
+      const { data } = await protectedApi.post<{
+        dietPortions: DietPortionPlan
+      }>("/diets/me/portions", portions, { signal })
 
-      return data
+      return data.dietPortions
     } catch (error) {
       throw toApiError(error)
     }
