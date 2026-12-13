@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+import { PASSWORD_RULES } from "@/constants/password-rules"
 import { SignUpService } from "@/infrastructure/http/services/auth/sign-up-service"
 import { toast } from "@/infrastructure/lib/toast"
 import { SIGNUP_COPY } from "@/presentation/copies/screens/signup"
@@ -29,6 +30,9 @@ const useSignup = () => {
   })
 
   const password = watch("password")
+  const hasPendingPasswordRule = PASSWORD_RULES.some(
+    rule => !rule.test(password),
+  )
 
   const onSubmit = async (data: SignupSchema) => {
     const signUpService = new SignUpService()
@@ -47,6 +51,7 @@ const useSignup = () => {
     control,
     password,
     passwordRulesHeight,
+    hasPendingPasswordRule,
     isSubmitting,
     onSubmit,
     handleSubmit,

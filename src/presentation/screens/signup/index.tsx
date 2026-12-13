@@ -12,6 +12,7 @@ interface SignupScreenProps {
   control: Control<SignupSchema>
   password: string
   passwordRulesHeight: number
+  hasPendingPasswordRule: boolean
   isSubmitting: boolean
   setFocus: UseFormSetFocus<SignupSchema>
   onSubmit: (data: SignupSchema) => Promise<void>
@@ -23,6 +24,7 @@ export const SignupScreen = ({
   control,
   password,
   passwordRulesHeight,
+  hasPendingPasswordRule,
   isSubmitting,
   handleSubmit,
   onSubmit,
@@ -56,6 +58,7 @@ export const SignupScreen = ({
           label={SIGNUP_COPY.submit}
           size="lg"
           isFullWidth
+          isDisabled={hasPendingPasswordRule}
           isLoading={isSubmitting}
           onPress={handleSubmit(onSubmit)}
         />
