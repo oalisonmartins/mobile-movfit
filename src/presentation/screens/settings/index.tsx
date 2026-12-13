@@ -119,7 +119,11 @@ export const SettingsScreen = ({
             label={SETTINGS_COPY.signout}
             onPress={signoutSheet.onOpen}
           />
+        </Settings.Section>
+
+        <Settings.Section>
           <Settings.Row
+            isFirst
             icon={Trash2}
             label={SETTINGS_COPY.deleteAccount}
             isDestructive
