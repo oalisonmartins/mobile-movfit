@@ -7,6 +7,7 @@ import {
   type ViewStyle,
 } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { useReduceMotion } from "@/presentation/hooks/use-reduce-motion"
 import { ButtonContext } from "./context"
 import { styles } from "./styles"
 import type { ButtonSize, ButtonVariant } from "./types"
@@ -37,6 +38,7 @@ export const Root = ({
   const {
     theme: { spacing },
   } = useUnistyles()
+  const reduceMotion = useReduceMotion()
 
   const isBlocked = isDisabled || isLoading
   const contentColor = useContentColor({ variant, isBlocked })
@@ -61,6 +63,7 @@ export const Root = ({
         style={({ pressed }) => [
           styles.button,
           pressed && styles.pressed,
+          pressed && !reduceMotion && styles.pressedScale,
           style,
         ]}
       >

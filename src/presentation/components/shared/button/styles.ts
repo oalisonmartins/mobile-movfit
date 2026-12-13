@@ -86,8 +86,10 @@ export const styles = StyleSheet.create(theme => ({
       },
     },
   },
-  pressed: {
+  pressedScale: {
     transform: [{ scale: theme.motion.pressedScale }],
+  },
+  pressed: {
     variants: {
       color: {
         primary: {
