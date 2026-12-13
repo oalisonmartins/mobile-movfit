@@ -61,6 +61,7 @@ export const TargetOverviewScreen = ({
               key={item.key}
               label={item.label}
               value={item.value}
+              isValueStrong
             />
           ))}
         </Settings.Section>
