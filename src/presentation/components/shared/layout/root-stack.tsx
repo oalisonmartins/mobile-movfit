@@ -136,6 +136,8 @@ export const RootStack = () => {
 
           <Stack.Screen name="recipes/new/index" />
 
+          <Stack.Screen name="workout/generate" />
+
           <Stack.Screen name="workout/editor/index" />
 
           <Stack.Screen name="workout/editor/day/[weekDay]" />

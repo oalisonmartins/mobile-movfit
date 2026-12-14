@@ -57,8 +57,8 @@ const WORKOUT_COPY = {
   empty: {
     title: "Você ainda não tem um plano",
     description:
-      "Escolha os dias e os exercícios da sua semana. Depois é só ajustar quando quiser.",
-    scratch: "Montar meu plano",
+      "A gente monta um plano para o seu nível, rotina e objetivo. Depois é só ajustar quando quiser.",
+    scratch: "Gerar meu plano",
     plans: "Ver meus planos",
   },
 } as const

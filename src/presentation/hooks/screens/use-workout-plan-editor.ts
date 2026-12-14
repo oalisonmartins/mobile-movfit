@@ -229,6 +229,8 @@ const useWorkoutPlanEditor = () => {
   const isDirty =
     draft.isStarted &&
     toDraftWorkoutPlanSnapshot(draft) !== draft.initialSnapshot
+  const hasUnsavedGeneratedPlan =
+    !isEditing && draft.days.some(day => day.exercises.length > 0)
 
   const describeDayError = (dayIndex: number) =>
     Object.entries(errors).find(([key]) => key.startsWith(`${dayIndex}.`))?.[1]
@@ -241,7 +243,8 @@ const useWorkoutPlanEditor = () => {
     errorMessage:
       (preference.error ?? plan.error ?? planDays.error)?.message ?? null,
     refresh: () => refetchEnabledQueries([preference, plan, planDays]),
-    onCancel: () => (isDirty ? setIsDiscardOpen(true) : leave()),
+    onCancel: () =>
+      isDirty || hasUnsavedGeneratedPlan ? setIsDiscardOpen(true) : leave(),
     onOpenGuide: guide.openGuide,
     name: {
       value: draft.name,

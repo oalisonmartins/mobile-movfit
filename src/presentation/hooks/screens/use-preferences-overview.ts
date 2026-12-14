@@ -177,7 +177,7 @@ const usePreferencesOverview = () => {
         return
       }
 
-      router.push("/workout/editor")
+      router.push("/workout/generate")
     },
   }
 }
