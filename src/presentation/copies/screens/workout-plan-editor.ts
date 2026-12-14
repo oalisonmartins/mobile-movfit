@@ -69,6 +69,16 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     addExercise: "Adicionar exercício",
     done: "Pronto",
     missingDraft: "Abra o plano de novo para editar este treino.",
+    suggestionsTitle: "Sugestões para este treino",
+    suggestionsDescription:
+      "Exercícios para chegar ao volume semanal recomendado para cada músculo.",
+    describeSuggestionReason: (muscle: string, sets: number, target: number) =>
+      `${muscle}: ${sets} de ${target} séries na semana`,
+    describeAddSuggestion: (name: string) => `Adicionar ${name}`,
+    describeRejectSuggestion: (name: string) =>
+      `Rejeitar sugestão ${name} e não sugerir mais`,
+    describeRejected: (name: string) =>
+      `${name} não será mais sugerido. Dá para desfazer nas preferências de treino.`,
   },
   picker: {
     title: "Adicionar exercício",
