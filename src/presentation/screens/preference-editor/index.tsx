@@ -6,6 +6,7 @@ import { DietStep } from "@/presentation/components/screens/onboarding/diet-step
 import { GoalStep } from "@/presentation/components/screens/onboarding/goal-step"
 import { RoutineStep } from "@/presentation/components/screens/onboarding/routine-step"
 import { WorkoutStep } from "@/presentation/components/screens/onboarding/workout-step"
+import { RejectedExercises } from "@/presentation/components/screens/preferences/rejected-exercises"
 import { Button } from "@/presentation/components/shared/button"
 import {
   ErrorState,
@@ -34,6 +35,7 @@ export const PreferenceEditorScreen = ({
   errors,
   isSaving,
   onSave,
+  rejectedExercises,
 }: Props) => {
   const renderSection = () => {
     if (section === "objective")
@@ -111,6 +113,16 @@ export const PreferenceEditorScreen = ({
           {description}
         </Text>
         {renderSection()}
+        {rejectedExercises.items.length > 0 ? (
+          <RejectedExercises.Root
+            title={rejectedExercises.title}
+            description={rejectedExercises.description}
+          >
+            {rejectedExercises.items.map(({ key, ...exercise }) => (
+              <RejectedExercises.Row key={key} {...exercise} />
+            ))}
+          </RejectedExercises.Root>
+        ) : null}
       </>
     )
   }

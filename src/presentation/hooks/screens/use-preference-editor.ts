@@ -14,6 +14,8 @@ import { useProfile } from "@/presentation/hooks/data/profile/use-profile"
 import { useUpdateDietPreference } from "@/presentation/hooks/data/profile/use-update-diet-preference"
 import { useUpdateProfile } from "@/presentation/hooks/data/profile/use-update-profile"
 import { useMe } from "@/presentation/hooks/data/user/use-me"
+import { useRejectedExercises } from "@/presentation/hooks/data/workout/use-rejected-exercises"
+import { useRestoreExercise } from "@/presentation/hooks/data/workout/use-restore-exercise"
 import { useUpdateWorkoutPreference } from "@/presentation/hooks/data/workout/use-update-workout-preference"
 import { useWorkoutPreference } from "@/presentation/hooks/data/workout/use-workout-preference"
 import {
@@ -49,6 +51,8 @@ const usePreferenceEditor = () => {
   const updateProfile = useUpdateProfile()
   const updateDietPreference = useUpdateDietPreference()
   const updateWorkoutPreference = useUpdateWorkoutPreference()
+  const rejectedExercises = useRejectedExercises()
+  const restoreExercise = useRestoreExercise()
 
   const draft = useMemo(
     () =>
@@ -177,6 +181,24 @@ const usePreferenceEditor = () => {
     errors,
     isSaving,
     onSave: handleSubmit(save),
+    rejectedExercises: {
+      title: PREFERENCES_COPY.rejectedExercises.title,
+      description: PREFERENCES_COPY.rejectedExercises.description,
+      items:
+        section === "workout"
+          ? (rejectedExercises.data ?? []).map(({ exerciseId, name }) => ({
+              key: exerciseId,
+              name,
+              restoreLabel: PREFERENCES_COPY.rejectedExercises.restore,
+              restoreAccessibilityLabel:
+                PREFERENCES_COPY.rejectedExercises.describeRestore(name),
+              onRestore: () =>
+                restoreExercise.mutate(exerciseId, {
+                  onError: error => toast.error(error.message),
+                }),
+            }))
+          : [],
+    },
   }
 }
 
