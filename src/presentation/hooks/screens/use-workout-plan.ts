@@ -80,7 +80,7 @@ const useWorkoutPlan = () => {
     errorMessage: (plan.error ?? planDays.error)?.message ?? null,
     refresh: () => refetchEnabledQueries([plan, planDays]),
     onBack: router.back,
-    onCreate: () => router.navigate("/workout/editor"),
+    onCreate: () => router.navigate("/workout/generate"),
     onEdit: () =>
       router.navigate({ pathname: "/workout/editor", params: { planId: id } }),
     name: workoutPlan?.name || WORKOUT_PLAN_COPY.defaultName,

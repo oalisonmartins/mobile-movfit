@@ -38,6 +38,8 @@ export const keys = {
       [...keys.workouts.planDetail(workoutPlanId), "streak", from, to] as const,
     preference: () => [...keys.workouts.all(), "preference"] as const,
     setTypes: () => [...keys.workouts.all(), "set-types"] as const,
+    rejectedExercises: () =>
+      [...keys.workouts.all(), "rejected-exercises"] as const,
     progression: (
       workoutExerciseId: string,
       historyKey: string,

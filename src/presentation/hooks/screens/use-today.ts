@@ -425,7 +425,7 @@ const useToday = () => {
             icon: "dumbbell" as const,
             area: "workout" as const,
             isDone: isFirstDayItemDone("workout"),
-            onPress: () => router.push("/workout/editor"),
+            onPress: () => router.push("/workout/generate"),
           },
         ],
       }

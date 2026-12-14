@@ -67,7 +67,7 @@ const useWorkoutPlans = () => {
     error: plans.error,
     isEmpty: !plans.isPending && allPlans.length === 0,
     onBack: router.back,
-    onNewPlan: () => router.navigate("/workout/editor"),
+    onNewPlan: () => router.navigate("/workout/generate"),
     current:
       activePlan && currentFolder
         ? {

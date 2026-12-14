@@ -44,6 +44,12 @@ const PREFERENCES_COPY = {
   save: "Salvar",
   saved: "Preferências salvas e metas recalculadas",
   invalidSection: "Esta seção não existe.",
+  rejectedExercises: {
+    title: "Exercícios que você não faz",
+    description: "Eles ficam fora dos planos gerados e das sugestões.",
+    restore: "Voltar a sugerir",
+    describeRestore: (name: string) => `Voltar a sugerir ${name}`,
+  },
 } as const
 
 export { PREFERENCES_COPY }

@@ -2,6 +2,7 @@ import { Plus } from "lucide-react-native"
 import { StyleSheet, View } from "react-native"
 import { spacing } from "@/constants/theme"
 import { DayExercises } from "@/presentation/components/screens/workout-plan-day/day-exercises"
+import { ExerciseSuggestions } from "@/presentation/components/screens/workout-plan-day/exercise-suggestions"
 import { Button } from "@/presentation/components/shared/button"
 import { ErrorState } from "@/presentation/components/shared/feedback"
 import { Input } from "@/presentation/components/shared/input"
@@ -28,6 +29,7 @@ export const WorkoutPlanDayScreen = ({
   type,
   summary,
   exercises,
+  suggestions,
   onReorder,
   onAddExercise,
 }: Props) => {
@@ -83,6 +85,16 @@ export const WorkoutPlanDayScreen = ({
               isFullWidth
               onPress={onAddExercise}
             />
+            {suggestions.items.length > 0 ? (
+              <ExerciseSuggestions.Root
+                title={suggestions.title}
+                description={suggestions.description}
+              >
+                {suggestions.items.map(({ key, ...suggestion }) => (
+                  <ExerciseSuggestions.Row key={key} {...suggestion} />
+                ))}
+              </ExerciseSuggestions.Root>
+            ) : null}
           </View>
         )}
       </>

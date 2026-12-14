@@ -351,7 +351,7 @@ const useWorkout = () => {
     hero: buildHero(),
     nextWorkout: buildNextWorkout(),
     emptyState: {
-      onScratch: () => router.navigate("/workout/editor"),
+      onScratch: () => router.navigate("/workout/generate"),
       onPlans:
         (plans.data?.length ?? 0) > 0
           ? () => router.navigate("/workout/plans")

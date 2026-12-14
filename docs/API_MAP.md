@@ -72,6 +72,9 @@ Base: `EXPO_PUBLIC_API_URL` (definido no `.env`, já com o prefixo de versão `/
 | GET | `/workouts/set-types` | ✓ | — | `{ workoutSetTypes[{ id, key, name, isWorkingSet, isCustom }] }` | Seletor de tipo de série — sistema por `key`, personalizados por `id` (`useWorkoutSetTypes`) |
 | POST | `/workouts/set-types` | ✓ | `{ name, isWorkingSet? }` | `{ workoutSetType }` (409 se o nome já existir) | Seletor → Criar tipo personalizado (`useCreateWorkoutSetType`) |
 | DELETE | `/workouts/set-types/:id` | ✓ | — | 204; séries planejadas voltam para "Válida" | Seletor → Remover tipo personalizado (`useDeleteWorkoutSetType`) |
+| GET | `/workouts/me/rejected-exercises` | ✓ | — | `{ rejectedExercises[{ exerciseId, name, createdAt }] }` | Plano gerado, sugestões do dia e Preferências → Treino (`useRejectedExercises`) |
+| PUT | `/workouts/me/rejected-exercises/:exerciseId` | ✓ | `{ name }` | `{ rejectedExercise }` (idempotente) | Sugestões do dia → Rejeitar sugestão (`useRejectExercise`) |
+| DELETE | `/workouts/me/rejected-exercises/:exerciseId` | ✓ | — | 204 (idempotente) | Preferências → Treino → Voltar a sugerir (`useRestoreExercise`) |
 
 ### Endpoints integrados nesta etapa
 
