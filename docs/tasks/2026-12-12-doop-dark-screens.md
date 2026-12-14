@@ -258,3 +258,131 @@ Concluir as pendências do canvas e, em paralelo, levar ao código do app as mel
 - O Button continua com o encolhimento instantâneo, sem animação Reanimated de 150 ms, para não trocar o `Pressable` usado em mais de 100 lugares.
 - Decisões de produto: botão principal da confirmação de dieta abaixo ou acima da meta, e "Criar conta" desabilitado enquanto houver regra de senha pendente.
 - Os frames continuam dependendo de `api.iconify.design`.
+
+## Rodada 4 — 2026-12-13: telas novas e pesquisa
+
+### Pedido
+
+1. Tela de Composição corporal (IMC, % de gordura, massa magra, massa gorda e dados importantes).
+2. Tela de Atividade (passos e afins).
+3. Fluxos novos a partir da pesquisa `docs/research/2026-12-13-user-needs-research.md`.
+4. Aprimorar ou remover funcionalidades conforme a pesquisa (itens B e C).
+5. Restrições: tema escuro sempre e "não mude drasticamente o design do projeto, apenas aprimorado".
+
+### Decisões do usuário aplicadas
+
+- **"Usar mesmo assim"** como ação da confirmação de dieta abaixo ou acima da meta. Já estava no código (`9597013`, `use-diet-sheet.tsx`) e orienta o tom neutro do item B4.
+- **"Criar conta" desabilitado** enquanto houver regra de senha pendente. O código foi commitado na branch `feat/ui-ux-improvements` (`9b7d625`). No canvas, o Button ganhou `disabled="true"` (fundo `track`, texto `muted`). Os frames "Criar conta" (`X_xm9goOj3`) e "Criar conta — erros de validação" (`tJFMy5iV-M`) agora usam esse estado.
+
+### Commits da branch (`git log --oneline main..HEAD`)
+
+```
+596bd5e docs: add the doop dark screens task report
+9b7d625 feat(auth): disable signup until every password rule passes
+49611f6 feat(onboarding): show loading on the summary cta while goals load
+498964e fix(recipes): darken the hero top for status bar legibility
+bc033d4 feat(notifications): mark unread items with a dot and bold time
+33354fd feat(settings): highlight target values in settings rows
+c227df2 fix(settings): isolate account deletion and drop misused danger tone
+f88deea feat(button): skip the press scale when reduce motion is on
+e786263 fix(ui): enlarge small touch targets to the minimum touch size
+```
+
+Nenhum commit nesta rodada. As mudanças ficaram só no canvas.
+
+### Frames criados ou alterados
+
+**1. Composição corporal** (página Progresso & Medidas)
+
+| Frame | Motivo |
+|---|---|
+| Composição corporal (`w4DPOC8Peu`) | Tela principal: massa gorda e massa magra, tendência em 90 dias, % de gordura e IMC em faixas, relação cintura-altura e índice de massa magra |
+| Composição corporal — carregando (`pQ6W-VD7v_`) | Estado de carregamento |
+| Composição corporal — sem % de gordura (`r6XPV1QNlP`) | Mostra só o IMC e pede o % de gordura (estimar pelas medidas ou informar) |
+| Composição corporal — erro (`8oE3XtC7qi`) | Estado de erro |
+| Composição corporal — Como calculamos (`0BKlzSuSle`) | Fórmulas e orientação de como medir |
+| Progresso — Peso — com entrada Composição (`cDVW7RU3is`) | Ponto de entrada a partir do Peso |
+
+**2. Atividade** (página Hoje, Hidratação & Avisos)
+
+| Frame | Motivo |
+|---|---|
+| Atividade (`qZqYwZNg2I`) | Anel de passos, distância, média de 7 dias, dias na meta e barras da semana |
+| Atividade — Meta de passos (`P-SFsJ0i52`) | Escolha da meta, com 7.000 passos recomendados |
+| Atividade — carregando (`nm2fu8ayjP`) | Estado de carregamento |
+| Atividade — permissão negada (`YptG_zBcy4`) | Passo a passo para liberar o acesso no app Saúde |
+| Atividade — sem suporte ou sem dados (`EhNahlVkLx`) | Aparelho sem Health Connect ou sem passos |
+| Atividade — erro (`65x0ZTvnMm`) | Estado de erro |
+| Hoje — com entrada Atividade (`DUvSVbydF_`) | Card de passos em Hoje |
+
+**3. Novos fluxos** (página "Novos fluxos", `vzhN1AZocF`)
+
+| Item | Frames | Motivo (pesquisa) |
+|---|---|---|
+| A1 Repetir refeição ou dia | `Lw37mx5FZv`, `HI8VVMRiXl`, `wcIA2PmNMO`, `RezYEYBn9g` | Quem come parecido todo dia hoje precisa registrar tudo de novo |
+| A2 Histórico do exercício | `berASDHCMw`, `DJpeTUreDV`, `KCLGXzOhWm` | Ver "como fui da última vez", os recordes e a curva de 1RM por exercício |
+| A3 Check-in semanal | `8K15sETTWp`, `EBGQ1oETqk`, `WtmlB-LKWl`, `POzk9wWeB6`, `ktwmc1OREC` | Juntar pesagem, resumo da semana e ajuste da meta num fluxo guiado |
+| A4 Fotos de progresso | `L3azhh8gpu`, `Y3KwwjbpxZ`, `m6juJUpmSP`, `EI4jgMI5U2`, `bCf_VCL6Py` | Mostrar a mudança que a balança não mostra, com privacidade explícita |
+| A5 Lista de compras | `rshZ8bDcvt`, `0393Scrb0k`, `TaFePwXwsJ`, `0CEvJKnZIe` | Transformar a dieta planejada em compras |
+
+**4. Aprimoramentos e remoções**
+
+| Item | Frames | Motivo |
+|---|---|---|
+| B1 Editar e excluir alimento registrado | `wiSM3TI4u5`, `gQik0b3459` (Dieta) | Um registro errado hoje fica para sempre |
+| B4 Tom neutro acima da meta | `MikO1upYiG` (Dieta), `VscxLAkdAP` (Hoje) | Passar da meta não usa vermelho nem linguagem de erro, só o próximo passo |
+| B2 Excluir peso registrado | `C-aAQLiz0H`, `phhLWKLqXN` (Progresso) | Um peso digitado errado distorce o gráfico e a meta adaptativa |
+| B5 Sequência com tolerância | `KAVfWtr-1Y` (Treino) | Mostrar consistência e recorde em vez de zerar a sequência |
+| C1 Assinatura fora do Perfil | `k6KXOqdEA6` (Perfil) | Remove um item sem função hoje |
+
+**Descartado:** C2 (linhas de nome e e-mail sem chevron), porque no código nome e e-mail não aparecem como linhas.
+
+### Componentes e tokens novos
+
+- **Composição:** `BodyCompositionRangeBar`.
+- **Atividade:** `ActivityStepsRing`, `ActivityDayBar`, `ActivityStat`, `ActivityTodayCard`, e os tokens `--color-activity`, `--color-activity-soft` e `--color-activity-ink`.
+- **Novos fluxos:** `RepeatMealItem`, `ExerciseHistoryRecord`, `ExerciseHistorySession`, `CheckInProgress`, `ProgressPhotoThumb`, `ProgressPhotoDay`, `ShoppingListItem`.
+- **Button:** estado `disabled="true"` e, nesta revisão, o ícone `copy`.
+
+### Dependências de backend por item
+
+| Item | Backend |
+|---|---|
+| Composição corporal | Nenhuma nova: usa peso, altura, medidas e o % de gordura do perfil. Uma série histórica de % de gordura pode pedir um campo próprio |
+| Atividade | Nenhuma: os passos vêm do HealthKit ou do Health Connect no aparelho |
+| A1 Repetir | Funciona com `POST /nutrition-entries/me`, uma chamada por item. O ideal é um endpoint em lote. O "Desfazer" depende do DELETE de B1 |
+| A2 Histórico do exercício | Nenhuma: usa `GET /workouts/sessions/me` com `from` para intervalos maiores que 90 dias |
+| A3 Check-in | Nenhum endpoint novo. Talvez um campo de "último check-in", que pode ficar no aparelho |
+| A4 Fotos | v1 só no aparelho. Sincronizar exige uma entidade de foto (usa `POST /uploads/images`) e a exclusão junto com a conta |
+| A5 Lista de compras | Nenhuma: calculada e salva no aparelho |
+| B1 | **Precisa** de `PATCH` e `DELETE /nutrition-entries/me/:id` |
+| B2 | **Precisa** de `DELETE /weight-logs/me/:id` |
+| B4, C1 | Nenhuma |
+| B5 | Usa a `consistencyPercentage` que a API já devolve. Falta confirmar no servidor que dias de descanso não quebram a sequência |
+
+### Correções da revisão final
+
+- **Button:** ganhou o ícone `copy` (`lucide/copy`, só na enum e no CSS, rev 8). "Copiar 3 refeições" (`wcIA2PmNMO`) agora usa esse ícone no lugar do check.
+- **Criar conta** (`X_xm9goOj3`) e **Criar conta — erros de validação** (`tJFMy5iV-M`): o botão "Criar conta" agora usa `disabled="true"`, porque há regra de senha pendente.
+- **Hoje — acima da meta de calorias** (`VscxLAkdAP`): a linha de Água dizia "Faltam 1,2 L" com 1,9 de 2,5 L. Agora diz "Faltam 0,6 L".
+- **Página "Novos fluxos":** as linhas A3, A4 e A5 desceram 256 px. O histórico A2 tem 1096 px e ficava a 4 px da linha seguinte. Agora o espaço entre as linhas é o mesmo das outras.
+
+### Verificado sem mudança
+
+- Os 43 frames da rodada foram conferidos por screenshot, incluindo `cDVW7RU3is`. Todos estão em tema escuro, sem cortes, e os textos em PT-BR estão com os acentos certos.
+- Os frames montam a tela com os componentes do canvas.
+- Nenhum outro frame sobreposto em nenhuma página.
+- Em "Peso excluído" (`phhLWKLqXN`), a última linha fica atrás do Dock com o degradê, o que parece rolagem. Ficou como está.
+- Os chips de pose do A4 usam o tom da marca (roxo), porque o Chip não tem tom rosa. Ficou como está.
+
+### Pendências
+
+- Os itens A6 (calculadora de anilhas), B3 (favoritos e refeições salvas) e B6 (sessão sem sinal) da pesquisa não foram desenhados nesta rodada.
+- As telas novas ainda não estão no código do app.
+- O time de backend precisa receber as dependências da tabela acima, principalmente B1 e B2.
+- Detalhes pequenos que ficaram como estão:
+  - O Perfil mostra a meta de 1.850 kcal, e o resto do canvas usa 2.100 kcal.
+  - Em "Comparar fotos", a perda de peso usa o ícone `trend` (seta para cima), porque o `Icon` não tem a seta para baixo.
+  - O sheet "Copiar outro dia" não tem a tela de fundo atrás do scrim.
+- O uso de cores só por tokens foi conferido por amostragem nos frames lidos, e não em todos.
+- Os frames continuam dependendo de `api.iconify.design`.
