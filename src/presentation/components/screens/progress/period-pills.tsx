@@ -1,6 +1,9 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { PILL_HEIGHT } from "@/constants/progress/period-pills"
+import {
+  PILL_HEIGHT,
+  PILL_VERTICAL_HIT_SLOP,
+} from "@/constants/progress/period-pills"
 import { fonts, radii, spacing } from "@/constants/theme"
 import { Text } from "@/presentation/components/shared/text"
 
@@ -37,6 +40,10 @@ export const PeriodPills = <T extends string>({
             onPress={() => onChange(option.value)}
             accessibilityRole="radio"
             accessibilityState={{ checked: isSelected }}
+            hitSlop={{
+              top: PILL_VERTICAL_HIT_SLOP,
+              bottom: PILL_VERTICAL_HIT_SLOP,
+            }}
             style={[styles.pill, isSelected && { backgroundColor: area.soft }]}
           >
             <Text

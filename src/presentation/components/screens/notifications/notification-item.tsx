@@ -71,9 +71,22 @@ export const NotificationItem = ({
           </Text>
 
           {!!time && (
-            <Text variant="caption" tone="muted">
+            <Text
+              variant={isUnread ? "captionStrong" : "caption"}
+              tone={isUnread ? "brand" : "muted"}
+            >
               {time}
             </Text>
+          )}
+
+          {isUnread && (
+            <View
+              accessibilityElementsHidden
+              style={[
+                styles.unreadDot,
+                { backgroundColor: colors.palette.brandBar },
+              ]}
+            />
           )}
         </View>
 
@@ -105,8 +118,14 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: "row",
+    alignItems: "center",
     justifyContent: "space-between",
     gap: spacing[2],
+  },
+  unreadDot: {
+    width: spacing[2],
+    height: spacing[2],
+    borderRadius: radii.full,
   },
   title: {
     flex: 1,

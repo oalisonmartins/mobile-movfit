@@ -1,6 +1,7 @@
 import { Check, Plus } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import { CHIP_HIT_SLOP } from "@/constants/choice-chip"
 import { ACCENT_BACKGROUND_OPACITY } from "@/constants/input"
 import { motion, radii, sizes, spacing } from "@/constants/theme"
 import { Text } from "@/presentation/components/shared/text"
@@ -72,6 +73,7 @@ export const ChipToggle = ({
     <Pressable
       onPress={onPress}
       disabled={isDisabled}
+      hitSlop={CHIP_HIT_SLOP}
       accessibilityRole={isRadio ? "radio" : "checkbox"}
       accessibilityState={
         isRadio

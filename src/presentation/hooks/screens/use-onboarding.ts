@@ -1,3 +1,4 @@
+import { useIsFetching } from "@tanstack/react-query"
 import { useRef, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { KeyboardAwareScrollViewRef } from "react-native-keyboard-controller"
@@ -81,6 +82,14 @@ const useOnboarding = () => {
   const { signout } = useSignout()
 
   const isReady = step === SUMMARY_STEP
+  const fetchingNutritionCount = useIsFetching({
+    queryKey: [...keys.nutritions.all(), "progress"],
+  })
+  const fetchingHydrationCount = useIsFetching({
+    queryKey: [...keys.hydrations.all(), "progress"],
+  })
+  const isSummaryLoading =
+    isReady && fetchingNutritionCount + fetchingHydrationCount > 0
   const isCreating = step === CREATING_STEP
 
   const goTo = (nextStep: number) => {
@@ -159,7 +168,7 @@ const useOnboarding = () => {
     isReady,
     isCreating,
     buttonLabel,
-    isSubmitting: isSubmitting || isFinishing,
+    isSubmitting: isSubmitting || isFinishing || isSummaryLoading,
     unitSystem,
     draft: getValues(),
     advance,

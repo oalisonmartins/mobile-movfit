@@ -80,7 +80,7 @@ export const SigninScreen = ({
 const styles = StyleSheet.create({
   forgotPassword: {
     alignSelf: "flex-end",
-    paddingVertical: spacing[1.5],
+    paddingVertical: spacing[3],
     paddingHorizontal: spacing[1],
   },
 })

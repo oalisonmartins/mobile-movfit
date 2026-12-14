@@ -16,6 +16,7 @@ interface RowProps {
   isFirst?: boolean
   isDestructive?: boolean
   isLoading?: boolean
+  isValueStrong?: boolean
   trailing?: ReactNode
   accessibilityRole?: "button" | "switch" | "link"
   accessibilityState?: { checked?: boolean }
@@ -32,6 +33,7 @@ export const Row = ({
   isFirst = false,
   isDestructive = false,
   isLoading = false,
+  isValueStrong = false,
   trailing,
   accessibilityRole = "button",
   accessibilityState,
@@ -98,7 +100,12 @@ export const Row = ({
       </View>
 
       {!!value && (
-        <Text variant="sm" tone="muted" numberOfLines={1} style={styles.value}>
+        <Text
+          variant={isValueStrong ? "bodyStrong" : "sm"}
+          tone={isValueStrong ? "primary" : "muted"}
+          numberOfLines={1}
+          style={styles.value}
+        >
           {value}
         </Text>
       )}

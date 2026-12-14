@@ -1,3 +1,4 @@
+import { LinearGradient } from "expo-linear-gradient"
 import {
   ChevronLeft,
   Ellipsis,
@@ -14,6 +15,7 @@ import {
 import { motion, radii, sizes, spacing } from "@/constants/theme"
 import { RecipeCover } from "@/presentation/components/screens/recipes/recipe-cover"
 import { RECIPE_DETAIL_COPY } from "@/presentation/copies/screens/recipe-detail"
+import { withAlpha } from "@/utils/colors/with-alpha"
 
 interface RecipeHeroProps {
   imageUrl: string | null
@@ -62,6 +64,20 @@ export const RecipeHero = ({
       height={HERO_HEIGHT + insets.top}
       iconSize={COVER_ICON_SIZE}
     >
+      {!!imageUrl && (
+        <LinearGradient
+          pointerEvents="none"
+          colors={[
+            withAlpha(colors.palette.shadow, 0.55),
+            withAlpha(colors.palette.shadow, 0),
+          ]}
+          style={[
+            styles.topShade,
+            { height: insets.top + sizes.minTouch + spacing[8] },
+          ]}
+        />
+      )}
+
       <View style={[styles.bar, { top: insets.top + spacing[3] }]}>
         {renderButton(ChevronLeft, RECIPE_DETAIL_COPY.back, onBack)}
 
@@ -76,6 +92,12 @@ export const RecipeHero = ({
 }
 
 const styles = StyleSheet.create({
+  topShade: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+  },
   bar: {
     position: "absolute",
     left: spacing[2],

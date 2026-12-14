@@ -105,7 +105,7 @@ export const PrecisionScreen = ({
             isFirst
             icon={HeartPulse}
             iconStyle="tile"
-            tone="danger"
+            tone="pink"
             label={PRECISION_COPY.health.label}
             description={health.value}
             onPress={health.onPress}
