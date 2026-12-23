@@ -18,7 +18,7 @@ export { ErrorBoundary } from "@/shared/components/error-boundary"
 SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
-  const [isFontsLoaded] = useFonts({
+  const [isFontsLoaded, fontError] = useFonts({
     Inter_500Medium,
     Inter_600SemiBold,
     Inter_700Bold,
@@ -26,7 +26,7 @@ export default function RootLayout() {
     JetBrainsMono_500Medium,
   })
 
-  if (!isFontsLoaded) {
+  if (!isFontsLoaded && !fontError) {
     return null
   }
 
