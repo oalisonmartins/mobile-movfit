@@ -21,8 +21,10 @@ export function RootStack() {
   const tokens = useSession(({ state }) => {
     return state.tokens
   })
-  const { isRestoring } = useRestoreSession()
-  const me = useGetSessionUser(tokens !== null)
+  const { isRestoring, restoreFailed, retryRestore } = useRestoreSession()
+  const me = useGetSessionUser(
+    !isRestoring && !restoreFailed && tokens !== null,
+  )
 
   const isSignedIn = tokens !== null
   const isOnboardingIncomplete =
@@ -30,9 +32,10 @@ export function RootStack() {
   const hasMe = me.data !== undefined
   const isAuthenticated = isSignedIn && (hasMe || isOnboardingIncomplete)
   const onboarded = !!me.data?.hasCompletedOnboarding
-  const isLoading = isRestoring || (isSignedIn && me.isPending)
+  const isLoading =
+    isRestoring || (!restoreFailed && isSignedIn && me.isPending)
 
-  const canSync = !isRestoring && isAuthenticated && onboarded
+  const canSync = !isRestoring && !restoreFailed && isAuthenticated && onboarded
 
   useRestTimerNotifications()
   useWorkoutSessionSync(canSync)
@@ -52,6 +55,15 @@ export function RootStack() {
 
   if (isLoading) {
     return <LoadingIndicator />
+  }
+
+  if (restoreFailed) {
+    return (
+      <ErrorIndicator
+        errorMessage="Não foi possível restaurar sua sessão. Tente novamente."
+        refetchFn={retryRestore}
+      />
+    )
   }
 
   if (isSignedIn && me.isError && !hasMe && !isOnboardingIncomplete) {

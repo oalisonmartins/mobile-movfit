@@ -29,8 +29,12 @@ export class SessionController {
   }
 
   async restore() {
+    // Zustand can resolve rehydrate() after a storage or parsing error.
+    if (!useSession.persist.hasHydrated()) {
+      throw new Error("Não foi possível ler a sessão salva.")
+    }
+
     if (
-      useSession.persist.hasHydrated() &&
       !useSession.getState().state.tokens &&
       this.hasMigrated(SESSION_STORE_KEY)
     ) {

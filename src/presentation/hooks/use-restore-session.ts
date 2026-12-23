@@ -3,24 +3,35 @@ import { sessionController } from "@/application/controllers/session-controller"
 import { persistedStoreRegistry } from "@/application/storage/persisted-store-registry"
 
 export function useRestoreSession() {
-  const [isRestoring, setIsRestoring] = useState(true)
+  const [status, setStatus] = useState<"restoring" | "ready" | "error">(
+    "restoring",
+  )
+  useEffect(() => {
+    return sessionController.clearOnSessionEnd()
+  }, [])
 
   useEffect(() => {
+    if (status !== "restoring") {
+      return
+    }
+
     let isActive = true
 
-    const stopClearingOnSessionEnd = sessionController.clearOnSessionEnd()
-
     async function hydrateAndRestoreSession() {
-      await persistedStoreRegistry.hydrateAll()
-
-      if (!isActive) {
-        return
-      }
-
       try {
+        await persistedStoreRegistry.hydrateAll()
+        if (!isActive) {
+          return
+        }
+
         await sessionController.restore()
-      } finally {
-        setIsRestoring(false)
+        if (isActive) {
+          setStatus("ready")
+        }
+      } catch {
+        if (isActive) {
+          setStatus("error")
+        }
       }
     }
 
@@ -28,11 +39,14 @@ export function useRestoreSession() {
 
     return () => {
       isActive = false
-      stopClearingOnSessionEnd()
     }
-  }, [])
+  }, [status])
 
   return {
-    isRestoring,
+    isRestoring: status === "restoring",
+    restoreFailed: status === "error",
+    retryRestore: () => {
+      setStatus("restoring")
+    },
   }
 }

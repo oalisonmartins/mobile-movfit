@@ -1,5 +1,6 @@
 import { SESSION_STORE_KEY } from "@/application/constants/stores/session"
 import { createPersistedStore } from "@/application/storage/create-persisted-store"
+import { sessionPersistence } from "@/application/storage/session-persistence"
 import {
   SessionStore,
   SessionStorePersistedState,
@@ -29,18 +30,11 @@ export const useSession = createPersistedStore<SessionStore>()(
     name: SESSION_STORE_KEY,
     isUserData: true,
     isSecure: true,
-    version: 1,
+    ...sessionPersistence,
     partialize: ({ state }): SessionStorePersistedState => {
       return {
         state: {
           tokens: state.tokens,
-        },
-      }
-    },
-    migrate: (): SessionStorePersistedState => {
-      return {
-        state: {
-          tokens: null,
         },
       }
     },
