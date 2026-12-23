@@ -1,6 +1,6 @@
 import { createPersistedStore } from "@/application/storage/create-persisted-store"
 import { FIRST_DAY_CHECKLIST_STORE_KEY } from "@/presentation/constants/stores/first-day-checklist"
-import { FirstDayChecklistStore } from "@/presentation/types/stores/first-day-checklist"
+import type { FirstDayChecklistStore } from "@/presentation/types/stores/first-day-checklist"
 
 export const useFirstDayChecklist =
   createPersistedStore<FirstDayChecklistStore>()(
@@ -13,7 +13,7 @@ export const useFirstDayChecklist =
         actions: {
           complete: (userId, item) => {
             return set(({ state }) => {
-              const completedItems = state.completedItemsByUser[userId]
+              const completedItems = state.completedItemsByUser[userId] ?? []
 
               if (completedItems.includes(item)) {
                 return { state }

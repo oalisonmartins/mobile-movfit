@@ -2,8 +2,8 @@ import { FirstDayItem } from "@/application/adapters/first-day-checklist"
 import { FirstDayEligibility } from "@/presentation/types/first-day-checklist"
 
 type FirstDayChecklistStoreState = {
-  completedItemsByUser: Record<string, FirstDayItem[]>
-  eligibilityByUser: Record<string, FirstDayEligibility>
+  completedItemsByUser: Partial<Record<string, FirstDayItem[]>>
+  eligibilityByUser: Partial<Record<string, FirstDayEligibility>>
 }
 
 type FirstDayChecklistStoreActions = {
