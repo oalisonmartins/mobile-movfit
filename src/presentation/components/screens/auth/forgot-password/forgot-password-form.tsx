@@ -8,7 +8,7 @@ import { AuthForm } from "../auth-form"
 import { AuthHeader } from "../auth-header"
 import { AuthPanel } from "../auth-panel"
 import { SwitchLink } from "../switch-link"
-import { ForgotPasswordFields } from "."
+import { ForgotPasswordFields } from "./forgot-password-fields"
 
 interface ForgotPasswordFormProps {
   control: Control<ForgotPasswordSchema>
