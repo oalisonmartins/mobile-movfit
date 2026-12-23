@@ -1,10 +1,7 @@
-import useHydration from "@/presentation/hooks/screens/use-hydration"
-import { HydrationScreen } from "@/presentation/screens/hydration"
+import { useHydration } from "@/presentation/hooks/screens/hydration"
+import { HydrationScreen } from "@/presentation/screens/hydration/hydration"
 
-const HydrationContainer = () => {
+export default function HydrationContainer() {
   const hydration = useHydration()
-
   return <HydrationScreen {...hydration} />
 }
-
-export default HydrationContainer

@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, sizes } from "@/constants/theme"
-import { Panel } from "@/presentation/components/shared/panel"
-import { Text } from "@/presentation/components/shared/text"
+import { Panel } from "@/shared/components/panel"
+import { Text } from "@/shared/components/text"
+import { radii, sizes } from "@/shared/theme"
 
 interface GoalNoticeProps {
   icon: LucideIcon
@@ -12,12 +12,12 @@ interface GoalNoticeProps {
   description: string
 }
 
-export const GoalNotice = ({
+export function GoalNotice({
   icon: Icon,
   tone,
   title,
   description,
-}: GoalNoticeProps) => {
+}: GoalNoticeProps) {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()
@@ -49,29 +49,31 @@ export const GoalNotice = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  iconBox: {
-    alignItems: "center",
-    justifyContent: "center",
-    width: sizes.iconBox.md,
-    height: sizes.iconBox.md,
-    borderRadius: radii.lg,
-    variants: {
-      tone: {
-        reached: {
-          backgroundColor: theme.colors.workout.goalNotice.reached.background,
-        },
-        pending: {
-          backgroundColor: theme.colors.workout.goalNotice.pending.background,
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    iconBox: {
+      alignItems: "center",
+      justifyContent: "center",
+      width: sizes.iconBox.md,
+      height: sizes.iconBox.md,
+      borderRadius: radii.lg,
+      variants: {
+        tone: {
+          reached: {
+            backgroundColor: theme.colors.workout.goalNotice.reached.background,
+          },
+          pending: {
+            backgroundColor: theme.colors.workout.goalNotice.pending.background,
+          },
         },
       },
     },
-  },
-  texts: {
-    flex: 1,
-  },
-}))
+    texts: {
+      flex: 1,
+    },
+  }
+})

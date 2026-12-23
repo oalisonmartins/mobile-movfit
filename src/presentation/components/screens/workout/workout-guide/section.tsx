@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
+import { fonts, spacing } from "@/shared/theme"
 
 interface SectionProps {
   children: ReactNode
@@ -10,7 +10,7 @@ interface SectionProps {
   description: string
 }
 
-export const Section = ({ children, title, description }: SectionProps) => {
+export function Section({ children, title, description }: SectionProps) {
   const {
     theme: { colors },
   } = useUnistyles()

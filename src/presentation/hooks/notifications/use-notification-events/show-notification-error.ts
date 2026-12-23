@@ -1,6 +1,6 @@
-import { toast } from "@/infrastructure/lib/toast"
 import { NOTIFICATIONS_COPY } from "@/presentation/copies/screens/notifications"
+import { toast } from "@/shared/lib/toast"
 
-export const showNotificationError = () => {
+export function showNotificationError() {
   toast.error(NOTIFICATIONS_COPY.updateError)
 }

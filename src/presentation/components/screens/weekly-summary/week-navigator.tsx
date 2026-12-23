@@ -1,9 +1,9 @@
 import { ChevronLeft, ChevronRight } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { IconButton } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
 import { WEEKLY_SUMMARY_COPY } from "@/presentation/copies/screens/weekly-summary"
+import { IconButton } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
 
 interface WeekNavigatorProps {
   rangeLabel: string
@@ -12,12 +12,12 @@ interface WeekNavigatorProps {
   onNextWeek: () => void
 }
 
-export const WeekNavigator = ({
+export function WeekNavigator({
   rangeLabel,
   canGoToNextWeek,
   onPreviousWeek,
   onNextWeek,
-}: WeekNavigatorProps) => {
+}: WeekNavigatorProps) {
   return (
     <View style={styles.container}>
       <IconButton

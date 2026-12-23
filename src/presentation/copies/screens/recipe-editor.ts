@@ -18,8 +18,12 @@ const RECIPE_EDITOR_COPY = {
   addIngredient: "Adicionar ingrediente",
   addToRecipe: "Adicionar à receita",
   noIngredients: "Adicione pelo menos um ingrediente.",
-  describeAmountLabel: (name: string) => `Quantidade de ${name}`,
-  describeRemove: (name: string) => `Remover ${name}`,
+  describeAmountLabel: (name: string) => {
+    return `Quantidade de ${name}`
+  },
+  describeRemove: (name: string) => {
+    return `Remover ${name}`
+  },
   duplicatedIngredient: "Esse alimento já está na receita",
   portionHint: "1 porção = receita inteira",
   describeTotals: (
@@ -27,7 +31,9 @@ const RECIPE_EDITOR_COPY = {
     proteins: string,
     carbs: string,
     fats: string,
-  ) => `${calories} kcal · P ${proteins} · C ${carbs} · G ${fats}`,
+  ) => {
+    return `${calories} kcal · P ${proteins} · C ${carbs} · G ${fats}`
+  },
   submit: "Salvar receita",
   created: "Receita criada",
   updated: "Receita atualizada",

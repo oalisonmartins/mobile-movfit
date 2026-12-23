@@ -1,11 +1,15 @@
-import type { NotificationData } from "@/infrastructure/notifications/schemas/notification"
-import type { NotificationOptionId } from "@/presentation/stores/preferences/types"
+import type { AppNotification } from "./notification"
 
-export type ReminderKind = NotificationOptionId
-
+export const REMINDER_KINDS = [
+  "workout",
+  "hydration",
+  "meals",
+  "weekly",
+] as const
+export type ReminderKind = (typeof REMINDER_KINDS)[number]
 export interface Reminder {
   id: string
-  type: NotificationData["type"]
+  type: AppNotification["type"]
   title: string
   body: string
   scheduledAt: Date

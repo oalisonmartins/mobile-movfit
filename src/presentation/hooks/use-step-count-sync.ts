@@ -1,29 +1,30 @@
 import { useEffect } from "react"
 import { AppState } from "react-native"
-import { SyncDeviceStepsIfDueService } from "@/infrastructure/http/services/step-count/sync-device-steps-if-due-service"
-import { useStepSync } from "@/presentation/stores/step-sync"
+import { stepCountController } from "@/application/controllers/step-count-controller"
 
-const syncSteps = async () => {
-  try {
-    await new SyncDeviceStepsIfDueService().execute()
-  } catch {
-    return
-  }
-}
+import { useStepSync } from "@/application/stores/step-sync"
 
-export const useStepCountSync = (enabled: boolean) => {
-  const isStepSyncEnabled = useStepSync(({ state }) => state.isEnabled)
+export function useStepCountSync(enabled: boolean) {
+  const isStepSyncEnabled = useStepSync(({ state }) => {
+    return state.isEnabled
+  })
   const isActive = enabled && isStepSyncEnabled
 
   useEffect(() => {
-    if (!isActive) return
+    if (!isActive) {
+      return
+    }
 
-    void syncSteps()
+    void stepCountController.syncSteps()
 
     const subscription = AppState.addEventListener("change", state => {
-      if (state === "active") void syncSteps()
+      if (state === "active") {
+        void stepCountController.syncSteps()
+      }
     })
 
-    return () => subscription.remove()
+    return () => {
+      subscription.remove()
+    }
   }, [isActive])
 }

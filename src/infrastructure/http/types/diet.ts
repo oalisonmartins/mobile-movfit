@@ -1,12 +1,16 @@
+import type { PaginatedResponse } from "@/infrastructure/http/types/pagination"
 import type {
+  Diet,
   DietMeal,
   DietPreference,
-  SerializedDiet,
-  SerializedDietSummary,
-} from "@/domain/types/diet"
-import type { DietInput } from "@/domain/types/diet-input"
-import type { DietPortionsInput } from "@/domain/types/diet-portion-plan"
-import type { PaginatedResponse } from "@/domain/types/pagination"
+  DietSummary,
+} from "@/shared/contracts/diet"
+
+export type SerializedDiet = Omit<Diet, "createdAt"> & { createdAt: string }
+
+export type SerializedDietSummary = Omit<DietSummary, "createdAt"> & {
+  createdAt: string
+}
 
 export interface DietResponse {
   diet: SerializedDiet
@@ -26,14 +30,4 @@ export interface DietMealsResponse {
 
 export interface DietPreferenceResponse {
   dietPreference: DietPreference
-}
-
-export interface UpdateDietInput {
-  dietId: string
-  diet: DietInput
-}
-
-export interface PreviewDietPortionsInput {
-  portions: DietPortionsInput
-  signal?: AbortSignal
 }

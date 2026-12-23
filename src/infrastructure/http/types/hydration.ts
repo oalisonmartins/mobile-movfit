@@ -1,5 +1,7 @@
-import type { HydrationEntry } from "@/domain/types/hydration-entry"
-import type { HydrationLogWithEntries } from "@/domain/types/hydration-log"
+import type {
+  HydrationEntry,
+  HydrationLogWithEntries,
+} from "@/shared/contracts/hydration"
 
 export interface HydrationLogsResponse {
   hydrationLogs: HydrationLogWithEntries[]
@@ -7,20 +9,4 @@ export interface HydrationLogsResponse {
 
 export interface HydrationEntryResponse {
   hydrationEntry: HydrationEntry
-}
-
-export interface CreateHydrationEntryInput {
-  amount: number
-  consumedAt?: string
-}
-
-export interface GetHydrationLogsInput {
-  from: string
-  to: string
-}
-
-export interface UpdateHydrationEntryInput {
-  hydrationEntryId: string
-  hydrationLogId: string
-  amount: number
 }

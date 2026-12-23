@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native-unistyles"
-import { DOT_SIZE } from "@/constants/body-measurement/measurement-comparison"
+import { DOT_SIZE } from "@/presentation/constants/body-measurement/measurement-comparison"
 
 export const styles = StyleSheet.create({
   row: {

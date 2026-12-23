@@ -1,13 +1,15 @@
 import { Trash2 } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii } from "@/constants/theme"
-import type { DraftMealRecipe } from "@/domain/types/draft-diet"
-import { Input } from "@/presentation/components/shared/input"
-import { Text } from "@/presentation/components/shared/text"
-import { calculateDraftFoodCalories } from "@/utils/diets/calculate-draft-meal-calories/calculate-draft-food-calories"
-import { calculateDraftRecipeCalories } from "@/utils/diets/calculate-draft-meal-calories/calculate-draft-recipe-calories"
-import { formatNumber } from "@/utils/numbers/format-number"
+import {
+  calculateDraftFoodCalories,
+  calculateDraftRecipeCalories,
+} from "@/application/adapters/diet"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { Input } from "@/shared/components/input"
+import { Text } from "@/shared/components/text"
+import type { DraftMealRecipe } from "@/shared/contracts/diet"
+import { radii } from "@/shared/theme"
 import { AddFoodLink } from "./add-food-link"
 import { FoodRow } from "./food-row"
 
@@ -21,7 +23,7 @@ interface RecipeCardProps {
   onRemoveIngredient: (foodId: string) => void
 }
 
-export const RecipeCard = ({
+export function RecipeCard({
   recipe,
   nameError,
   ingredientsError,
@@ -29,7 +31,7 @@ export const RecipeCard = ({
   onRemove,
   onAddIngredient,
   onRemoveIngredient,
-}: RecipeCardProps) => {
+}: RecipeCardProps) {
   const {
     theme: { colors, spacing, sizes },
   } = useUnistyles()
@@ -58,10 +60,9 @@ export const RecipeCard = ({
           accessibilityRole="button"
           accessibilityLabel={`Remover receita ${recipeName}`}
           hitSlop={spacing[1.5]}
-          style={({ pressed }) => [
-            styles.remove,
-            { opacity: pressed ? 0.6 : 1 },
-          ]}
+          style={({ pressed }) => {
+            return [styles.remove, { opacity: pressed ? 0.6 : 1 }]
+          }}
         >
           <Trash2 size={sizes.icon.sm} color={colors.text.muted} />
         </Pressable>
@@ -80,20 +81,24 @@ export const RecipeCard = ({
 
       {recipe.ingredients.length > 0 && (
         <View>
-          {recipe.ingredients.map((ingredient, ingredientIndex) => (
-            <FoodRow
-              key={ingredient.foodId}
-              name={ingredient.name}
-              grams={ingredient.grams}
-              calories={calculateDraftFoodCalories(ingredient)}
-              isFirst={ingredientIndex === 0}
-              onRemove={
-                !isExistingRecipe
-                  ? () => onRemoveIngredient(ingredient.foodId)
-                  : undefined
-              }
-            />
-          ))}
+          {recipe.ingredients.map((ingredient, ingredientIndex) => {
+            return (
+              <FoodRow
+                key={ingredient.foodId}
+                name={ingredient.name}
+                grams={ingredient.grams}
+                calories={calculateDraftFoodCalories(ingredient)}
+                isFirst={ingredientIndex === 0}
+                onRemove={
+                  !isExistingRecipe
+                    ? () => {
+                        onRemoveIngredient(ingredient.foodId)
+                      }
+                    : undefined
+                }
+              />
+            )
+          })}
         </View>
       )}
 
@@ -114,25 +119,27 @@ export const RecipeCard = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    borderWidth: 1,
-    borderColor: theme.colors.meal.divider,
-    backgroundColor: theme.colors.surface.subtle,
-    borderRadius: radii.card,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  headerTexts: {
-    flex: 1,
-    gap: 2,
-  },
-  remove: {
-    width: 32,
-    height: 32,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      borderWidth: 1,
+      borderColor: theme.colors.meal.divider,
+      backgroundColor: theme.colors.surface.subtle,
+      borderRadius: radii.card,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    headerTexts: {
+      flex: 1,
+      gap: 2,
+    },
+    remove: {
+      width: 32,
+      height: 32,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+  }
+})

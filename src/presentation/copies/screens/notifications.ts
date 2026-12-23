@@ -1,4 +1,4 @@
-import type { AppNotification } from "@/domain/types/notification"
+import type { AppNotification } from "@/application/contracts/notification"
 
 const NOTIFICATIONS_COPY = {
   title: "Notificações",

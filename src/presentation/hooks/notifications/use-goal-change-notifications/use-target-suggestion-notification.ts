@@ -1,10 +1,10 @@
 import { useEffect } from "react"
+import { receiveNotificationOnce } from "@/application/helpers/notifications/receive-notification-once"
+import { useGetMacroTarget } from "@/application/hooks/data/macro-target/use-get-macro-target"
 import { GOAL_CHANGES_COPY } from "@/presentation/copies/notifications/goal-changes"
-import { useMacroTarget } from "@/presentation/hooks/data/macro-target/use-macro-target"
-import { receiveNotificationOnce } from "@/utils/notifications/receive-notification-once"
 
-export const useTargetSuggestionNotification = () => {
-  const macroTarget = useMacroTarget()
+export function useTargetSuggestionNotification() {
+  const macroTarget = useGetMacroTarget()
 
   const pendingSuggestionId = macroTarget.data?.pendingSuggestion?.id
 

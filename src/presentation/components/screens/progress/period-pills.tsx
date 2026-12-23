@@ -3,9 +3,9 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles"
 import {
   PILL_HEIGHT,
   PILL_VERTICAL_HIT_SLOP,
-} from "@/constants/progress/period-pills"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/progress/period-pills"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface PeriodPillsProps<T extends string> {
   options: readonly { value: T; label: string }[]
@@ -14,12 +14,12 @@ interface PeriodPillsProps<T extends string> {
   onChange: (value: T) => void
 }
 
-export const PeriodPills = <T extends string>({
+export function PeriodPills<T extends string>({
   options,
   value,
   accessibilityLabel,
   onChange,
-}: PeriodPillsProps<T>) => {
+}: PeriodPillsProps<T>) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -37,7 +37,9 @@ export const PeriodPills = <T extends string>({
         return (
           <Pressable
             key={option.value}
-            onPress={() => onChange(option.value)}
+            onPress={() => {
+              onChange(option.value)
+            }}
             accessibilityRole="radio"
             accessibilityState={{ checked: isSelected }}
             hitSlop={{

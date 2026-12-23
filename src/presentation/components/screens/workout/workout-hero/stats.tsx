@@ -5,6 +5,6 @@ interface StatsProps {
   children: ReactNode
 }
 
-export const Stats = ({ children }: StatsProps) => (
-  <View style={{ flexDirection: "row" }}>{children}</View>
-)
+export function Stats({ children }: StatsProps) {
+  return <View style={{ flexDirection: "row" }}>{children}</View>
+}

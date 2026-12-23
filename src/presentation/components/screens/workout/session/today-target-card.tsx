@@ -7,30 +7,43 @@ import Animated, {
   LinearTransition,
 } from "react-native-reanimated"
 import { useUnistyles } from "react-native-unistyles"
-import { ROTATE_TRANSITION } from "@/constants/workout/session/today-target-card"
-import { Delta } from "@/presentation/components/shared/delta"
-import { Text } from "@/presentation/components/shared/text"
+import { fromKilograms } from "@/application/adapters/units"
+import { type ExercisePerformance } from "@/application/adapters/workout"
+import { formatDaysAgo } from "@/application/helpers/dates/format-days-ago"
+import { formatDecimal } from "@/application/helpers/numbers/format-decimal"
+import { formatProgressionTarget } from "@/application/helpers/workouts/progression/format-progression-target"
+import { formatWorkingSetsSummary } from "@/application/helpers/workouts/sessions/format-working-sets-summary"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { ROTATE_TRANSITION } from "@/presentation/constants/workout/session/today-target-card"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
-import { useReduceMotion } from "@/presentation/hooks/use-reduce-motion"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { formatDaysAgo } from "@/utils/dates/format-days-ago"
-import { fromKilograms } from "@/utils/units/from-kilograms"
-import { formatProgressionTarget } from "@/utils/workouts/progression/format-progression-target"
-import { type ExercisePerformance } from "@/utils/workouts/sessions/find-recent-exercise-performances/types"
-import { formatWorkingSetsSummary } from "@/utils/workouts/sessions/format-working-sets-summary"
-import { useWorkoutSession } from "./context"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
+import { Delta } from "@/shared/components/delta"
+import { Text } from "@/shared/components/text"
+import { useReduceMotion } from "@/shared/hooks/use-reduce-motion"
 import { Steps } from "./steps"
 import { styles } from "./styles"
 
 const { target: COPY } = WORKOUT_EXECUTION_COPY
 
-const getTopWeight = (sets: ExercisePerformance["sets"]) =>
-  Math.max(0, ...sets.map(workoutSet => workoutSet.weightInKg ?? 0))
+function getTopWeight(sets: ExercisePerformance["sets"]) {
+  return Math.max(
+    0,
+    ...sets.map(workoutSet => {
+      return workoutSet.weightInKg ?? 0
+    }),
+  )
+}
 
-const getTopReps = (sets: ExercisePerformance["sets"]) =>
-  Math.max(0, ...sets.map(workoutSet => workoutSet.reps ?? 0))
+function getTopReps(sets: ExercisePerformance["sets"]) {
+  return Math.max(
+    0,
+    ...sets.map(workoutSet => {
+      return workoutSet.reps ?? 0
+    }),
+  )
+}
 
-export const TodayTargetCard = () => {
+export function TodayTargetCard() {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()
@@ -45,12 +58,16 @@ export const TodayTargetCard = () => {
   }
 
   const workingTypeIds = setTypeOptions
-    .filter(option => option.category === "working")
-    .map(option => option.id)
+    .filter(option => {
+      return option.category === "working"
+    })
+    .map(option => {
+      return option.id
+    })
   const performances = recentPerformances.map(performance => {
-    const workingSets = performance.sets.filter(workoutSet =>
-      workingTypeIds.includes(workoutSet.typeId),
-    )
+    const workingSets = performance.sets.filter(workoutSet => {
+      return workingTypeIds.includes(workoutSet.typeId)
+    })
 
     return {
       ...performance,
@@ -73,14 +90,20 @@ export const TodayTargetCard = () => {
   const pastPerformances = performances.slice().reverse()
   const usesWeight =
     (targetWeightInKg ?? 0) > 0 ||
-    pastPerformances.some(performance => getTopWeight(performance.sets) > 0)
+    pastPerformances.some(performance => {
+      return getTopWeight(performance.sets) > 0
+    })
   const stepValues = usesWeight
     ? [
-        ...pastPerformances.map(performance => getTopWeight(performance.sets)),
+        ...pastPerformances.map(performance => {
+          return getTopWeight(performance.sets)
+        }),
         targetWeightInKg ?? 0,
       ]
     : [
-        ...pastPerformances.map(performance => getTopReps(performance.sets)),
+        ...pastPerformances.map(performance => {
+          return getTopReps(performance.sets)
+        }),
         progression.target.reps,
       ]
 
@@ -94,7 +117,11 @@ export const TodayTargetCard = () => {
       }}
     >
       <Pressable
-        onPress={() => setIsExpanded(currentValue => !currentValue)}
+        onPress={() => {
+          setIsExpanded(currentValue => {
+            return !currentValue
+          })
+        }}
         accessibilityRole="button"
         accessibilityState={{ expanded: isExpanded }}
         accessibilityLabel={COPY.describeLabel(
@@ -104,19 +131,21 @@ export const TodayTargetCard = () => {
             : null,
         )}
         accessibilityHint={isExpanded ? COPY.collapseHint : COPY.expandHint}
-        style={({ pressed }) => [
-          styles.summary,
-          {
-            gap: spacing[3],
-            minHeight: sizes.minTouch + spacing[2],
-            paddingLeft: spacing[3.5],
-            paddingRight: spacing[2.5],
-            paddingVertical: spacing[2.5],
-            backgroundColor: pressed
-              ? colors.panel.link.pressed
-              : "transparent",
-          },
-        ]}
+        style={({ pressed }) => {
+          return [
+            styles.summary,
+            {
+              gap: spacing[3],
+              minHeight: sizes.minTouch + spacing[2],
+              paddingLeft: spacing[3.5],
+              paddingRight: spacing[2.5],
+              paddingVertical: spacing[2.5],
+              backgroundColor: pressed
+                ? colors.panel.link.pressed
+                : "transparent",
+            },
+          ]
+        }}
       >
         <Steps
           key={exercise.workoutExerciseId}
@@ -140,6 +169,7 @@ export const TodayTargetCard = () => {
 
             {weightDifference !== 0 && (
               <Delta
+                formatDecimal={formatDecimal}
                 value={weightDifference}
                 unit={units.weight}
                 tone={weightDifference > 0 ? "success" : "neutral"}
@@ -176,28 +206,30 @@ export const TodayTargetCard = () => {
 
           {performances.length > 0 ? (
             <View style={{ gap: spacing[1.5] }}>
-              {performances.map(performance => (
-                <View
-                  key={performance.performedAt}
-                  style={[styles.historyRow, { gap: spacing[3] }]}
-                >
-                  <Text variant="caption" tone="muted">
-                    {formatDaysAgo(performance.performedAt)}
-                  </Text>
-
-                  <Text
-                    variant="captionStrong"
-                    tone="secondary"
-                    style={[styles.historyValue, styles.tabular]}
+              {performances.map(performance => {
+                return (
+                  <View
+                    key={performance.performedAt}
+                    style={[styles.historyRow, { gap: spacing[3] }]}
                   >
-                    {formatWorkingSetsSummary({
-                      sets: performance.sets,
-                      isBodyweight: exercise.isBodyweight,
-                      unitSystem,
-                    })}
-                  </Text>
-                </View>
-              ))}
+                    <Text variant="caption" tone="muted">
+                      {formatDaysAgo(performance.performedAt)}
+                    </Text>
+
+                    <Text
+                      variant="captionStrong"
+                      tone="secondary"
+                      style={[styles.historyValue, styles.tabular]}
+                    >
+                      {formatWorkingSetsSummary({
+                        sets: performance.sets,
+                        isBodyweight: exercise.isBodyweight,
+                        unitSystem,
+                      })}
+                    </Text>
+                  </View>
+                )
+              })}
             </View>
           ) : (
             <Text variant="caption" tone="muted">

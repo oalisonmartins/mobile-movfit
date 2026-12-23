@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { ActivityIndicator, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface RootProps {
   children: ReactNode
@@ -10,7 +10,7 @@ interface RootProps {
   isFetching: boolean
 }
 
-export const Root = ({ children, title, isFetching }: RootProps) => {
+export function Root({ children, title, isFetching }: RootProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -40,22 +40,24 @@ export const Root = ({ children, title, isFetching }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2],
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    paddingHorizontal: spacing[1],
-  },
-  title: {
-    flex: 1,
-  },
-  card: {
-    borderRadius: radii["2xl"],
-    paddingHorizontal: spacing[4],
-    backgroundColor: theme.colors.surface.card,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2],
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2],
+      paddingHorizontal: spacing[1],
+    },
+    title: {
+      flex: 1,
+    },
+    card: {
+      borderRadius: radii["2xl"],
+      paddingHorizontal: spacing[4],
+      backgroundColor: theme.colors.surface.card,
+    },
+  }
+})

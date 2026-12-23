@@ -8,9 +8,9 @@ import {
   LOGGED_DOT_SIZE,
   SELECTED_BORDER_WIDTH,
   WEEK_DAY_FONT_SIZE,
-} from "@/constants/diet/day-picker"
-import { fonts, motion, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet/day-picker"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, spacing } from "@/shared/theme"
 
 interface DayProps {
   weekDay: string
@@ -21,14 +21,14 @@ interface DayProps {
   onPress: () => void
 }
 
-export const Day = ({
+export function Day({
   weekDay,
   dayOfMonth,
   accessibilityLabel,
   isSelected,
   isLogged,
   onPress,
-}: DayProps) => {
+}: DayProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -41,15 +41,17 @@ export const Day = ({
       accessibilityRole="tab"
       accessibilityState={{ selected: isSelected }}
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.container,
-        isSelected && {
-          backgroundColor: dayColors.selectedBackground,
-          borderWidth: SELECTED_BORDER_WIDTH,
-          borderColor: dayColors.selectedBorder,
-        },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.container,
+          isSelected && {
+            backgroundColor: dayColors.selectedBackground,
+            borderWidth: SELECTED_BORDER_WIDTH,
+            borderColor: dayColors.selectedBorder,
+          },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <Text style={styles.weekDay} color={textColor}>
         {weekDay}

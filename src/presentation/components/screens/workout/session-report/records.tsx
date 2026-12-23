@@ -1,15 +1,15 @@
 import { Trophy } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii } from "@/constants/theme"
-import { ICON_BOX_SIZE } from "@/constants/workout/session-report"
-import { Panel } from "@/presentation/components/shared/panel"
-import { Text } from "@/presentation/components/shared/text"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { detectSessionRecords } from "@/utils/workouts/sessions/detect-session-records"
-import { useSessionReport } from "./context"
+import { detectSessionRecords } from "@/application/helpers/workouts/sessions/detect-session-records"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { ICON_BOX_SIZE } from "@/presentation/constants/workout/session-report"
+import { useSessionReport } from "@/presentation/hooks/components/use-session-report"
+import { Panel } from "@/shared/components/panel"
+import { Text } from "@/shared/components/text"
+import { radii } from "@/shared/theme"
 
-export const Records = () => {
+export function Records() {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()
@@ -31,49 +31,56 @@ export const Records = () => {
       <Panel.Header title="Recordes" />
 
       <View style={{ gap: spacing[2.5] }}>
-        {records.map(record => (
-          <View
-            key={record.exerciseName}
-            accessible
-            accessibilityLabel={`Recorde em ${record.exerciseName}: ${record.current}, ${record.previous}`}
-            style={[styles.row, { gap: spacing[3] }]}
-          >
-            <View style={styles.iconBox}>
-              <Trophy size={sizes.icon.md} color={colors.workout.record.icon} />
-            </View>
+        {records.map(record => {
+          return (
+            <View
+              key={record.exerciseName}
+              accessible
+              accessibilityLabel={`Recorde em ${record.exerciseName}: ${record.current}, ${record.previous}`}
+              style={[styles.row, { gap: spacing[3] }]}
+            >
+              <View style={styles.iconBox}>
+                <Trophy
+                  size={sizes.icon.md}
+                  color={colors.workout.record.icon}
+                />
+              </View>
 
-            <View style={styles.texts}>
-              <Text variant="bodyStrong">{record.exerciseName}</Text>
+              <View style={styles.texts}>
+                <Text variant="bodyStrong">{record.exerciseName}</Text>
 
-              <Text
-                variant="caption"
-                tone="muted"
-                style={{ fontVariant: ["tabular-nums"] }}
-              >
-                {record.current} · {record.previous}
-              </Text>
+                <Text
+                  variant="caption"
+                  tone="muted"
+                  style={{ fontVariant: ["tabular-nums"] }}
+                >
+                  {record.current} · {record.previous}
+                </Text>
+              </View>
             </View>
-          </View>
-        ))}
+          )
+        })}
       </View>
     </Panel.Root>
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  iconBox: {
-    width: ICON_BOX_SIZE,
-    height: ICON_BOX_SIZE,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: theme.colors.workout.record.background,
-    borderRadius: radii.lg,
-  },
-  texts: {
-    flex: 1,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    iconBox: {
+      width: ICON_BOX_SIZE,
+      height: ICON_BOX_SIZE,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: theme.colors.workout.record.background,
+      borderRadius: radii.lg,
+    },
+    texts: {
+      flex: 1,
+    },
+  }
+})

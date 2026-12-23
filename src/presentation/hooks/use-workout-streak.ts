@@ -1,22 +1,22 @@
 import { subDays } from "date-fns"
-import { IS_WORKOUT_STREAK_API_ENABLED } from "@/constants/features"
-import type { WorkoutStreak } from "@/domain/types/workout"
-import { useActiveWorkoutPlan } from "@/presentation/hooks/data/workout/use-active-workout-plan"
-import { useWorkoutPlanStreak } from "@/presentation/hooks/data/workout/use-workout-plan-streak"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { getWorkoutStreak } from "@/utils/workouts/get-workout-streak"
-import { parseWorkoutPlanStreak } from "@/utils/workouts/parse-workout-plan-streak"
+import { IS_WORKOUT_STREAK_API_ENABLED } from "@/application/constants/features"
+import { nowInTimezone } from "@/application/helpers/dates/now-in-timezone"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { getWorkoutStreak } from "@/application/helpers/workouts/get-workout-streak"
+import { parseWorkoutPlanStreak } from "@/application/helpers/workouts/parse-workout-plan-streak"
+import { useGetActiveWorkoutPlan } from "@/application/hooks/data/workout/use-get-active-workout-plan"
+import { useGetWorkoutPlanStreak } from "@/application/hooks/data/workout/use-get-workout-plan-streak"
+import type { WorkoutStreak } from "@/shared/contracts/workout"
 import { useWorkoutHistory } from "./use-workout-history"
 
 const STREAK_LOOKBACK_IN_DAYS = 90
 
-export const useWorkoutStreak = (): WorkoutStreak => {
+export function useWorkoutStreak(): WorkoutStreak {
   const history = useWorkoutHistory()
-  const plan = useActiveWorkoutPlan()
+  const plan = useGetActiveWorkoutPlan()
   const today = nowInTimezone()
 
-  const planStreak = useWorkoutPlanStreak({
+  const planStreak = useGetWorkoutPlanStreak({
     workoutPlanId: plan.data?.id ?? "",
     from: toApiDate(subDays(today, STREAK_LOOKBACK_IN_DAYS - 1)),
     to: toApiDate(today),

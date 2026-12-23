@@ -1,11 +1,11 @@
 import { Pressable } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, motion, radii, spacing } from "@/constants/theme"
 import {
   PILL_FONT_SIZE,
   PILL_HEIGHT,
-} from "@/constants/workout/session/rest-pill"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/rest-pill"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, spacing } from "@/shared/theme"
 
 interface RestPillProps {
   label: string
@@ -14,12 +14,12 @@ interface RestPillProps {
   onPress: () => void
 }
 
-export const RestPill = ({
+export function RestPill({
   label,
   accessibilityLabel,
   isFilled = false,
   onPress,
-}: RestPillProps) => {
+}: RestPillProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -30,18 +30,20 @@ export const RestPill = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
-      style={({ pressed }) => [
-        styles.pill,
-        isFilled
-          ? { backgroundColor: restPanel.primaryBackground }
-          : {
-              borderWidth: 1,
-              borderColor: restPanel.ghostBorder,
-              backgroundColor: restPanel.ghostBackground,
-            },
-        isFilled && styles.filled,
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.pill,
+          isFilled
+            ? { backgroundColor: restPanel.primaryBackground }
+            : {
+                borderWidth: 1,
+                borderColor: restPanel.ghostBorder,
+                backgroundColor: restPanel.ghostBackground,
+              },
+          isFilled && styles.filled,
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <Text
         color={isFilled ? restPanel.primaryText : restPanel.title}

@@ -5,17 +5,17 @@ import {
   BAR_HEIGHTS,
   BAR_RADIUS,
   BAR_WIDTH,
-} from "@/constants/onboarding/routine-step"
+} from "@/presentation/constants/onboarding/routine-step"
 
 interface ActivityLevelMeterProps {
   level: number
   isSelected: boolean
 }
 
-export const ActivityLevelMeter = ({
+export function ActivityLevelMeter({
   level,
   isSelected,
-}: ActivityLevelMeterProps) => {
+}: ActivityLevelMeterProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -30,18 +30,21 @@ export const ActivityLevelMeter = ({
       importantForAccessibility="no-hide-descendants"
       style={styles.container}
     >
-      {BAR_HEIGHTS.map((height, index) => (
-        <View
-          key={height}
-          style={[
-            styles.bar,
-            {
-              height,
-              backgroundColor: index <= level ? filledColor : meterColors.empty,
-            },
-          ]}
-        />
-      ))}
+      {BAR_HEIGHTS.map((height, index) => {
+        return (
+          <View
+            key={height}
+            style={[
+              styles.bar,
+              {
+                height,
+                backgroundColor:
+                  index <= level ? filledColor : meterColors.empty,
+              },
+            ]}
+          />
+        )
+      })}
     </View>
   )
 }

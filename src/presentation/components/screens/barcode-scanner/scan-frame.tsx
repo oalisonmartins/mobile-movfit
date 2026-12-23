@@ -18,7 +18,7 @@ import {
   LINE_INSET,
   LINE_TRAVEL,
   SWEEP_DURATION,
-} from "@/constants/barcode-scanner/scan-frame"
+} from "@/presentation/constants/barcode-scanner/scan-frame"
 import { BARCODE_SCANNER_COPY } from "@/presentation/copies/screens/barcode-scanner"
 
 interface ScanFrameProps {
@@ -26,7 +26,7 @@ interface ScanFrameProps {
   isScanning: boolean
 }
 
-export const ScanFrame = ({ children, isScanning }: ScanFrameProps) => {
+export function ScanFrame({ children, isScanning }: ScanFrameProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -46,9 +46,11 @@ export const ScanFrame = ({ children, isScanning }: ScanFrameProps) => {
       : withTiming(0.5)
   }, [isScanning, progress])
 
-  const lineStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: progress.value * LINE_TRAVEL }],
-  }))
+  const lineStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateY: progress.value * LINE_TRAVEL }],
+    }
+  })
 
   return (
     <View style={styles.container} pointerEvents="box-none">
@@ -59,22 +61,24 @@ export const ScanFrame = ({ children, isScanning }: ScanFrameProps) => {
         accessibilityLabel={BARCODE_SCANNER_COPY.frameLabel}
         style={styles.frame}
       >
-        {CORNERS.map(({ key, ...corner }) => (
-          <View
-            key={key}
-            style={[
-              styles.corner,
-              corner,
-              { borderColor: scanner.frame },
-              "top" in corner
-                ? { borderTopWidth: CORNER_WIDTH }
-                : { borderBottomWidth: CORNER_WIDTH },
-              "left" in corner
-                ? { borderLeftWidth: CORNER_WIDTH }
-                : { borderRightWidth: CORNER_WIDTH },
-            ]}
-          />
-        ))}
+        {CORNERS.map(({ key, ...corner }) => {
+          return (
+            <View
+              key={key}
+              style={[
+                styles.corner,
+                corner,
+                { borderColor: scanner.frame },
+                "top" in corner
+                  ? { borderTopWidth: CORNER_WIDTH }
+                  : { borderBottomWidth: CORNER_WIDTH },
+                "left" in corner
+                  ? { borderLeftWidth: CORNER_WIDTH }
+                  : { borderRightWidth: CORNER_WIDTH },
+              ]}
+            />
+          )
+        })}
 
         <Animated.View
           style={[

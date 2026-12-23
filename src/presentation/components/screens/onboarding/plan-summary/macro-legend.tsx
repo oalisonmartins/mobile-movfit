@@ -1,18 +1,18 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { MACRO_KEYS, type MacroKey } from "@/constants/nutrients"
-import { DOT_SIZE } from "@/constants/onboarding/plan-summary"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import type { MacroGrams } from "@/application/adapters/nutrition"
+import { MACRO_KEYS, type MacroKey } from "@/application/adapters/nutrition"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { DOT_SIZE } from "@/presentation/constants/onboarding/plan-summary"
 import { ONBOARDING_SUMMARY_COPY } from "@/presentation/copies/screens/onboarding"
-import { formatNumber } from "@/utils/numbers/format-number"
-import type { MacroGrams } from "@/utils/nutrition/get-macro-calorie-shares/types"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface MacroLegendProps {
   macroGrams: MacroGrams
 }
 
-export const MacroLegend = ({ macroGrams }: MacroLegendProps) => {
+export function MacroLegend({ macroGrams }: MacroLegendProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -25,20 +25,22 @@ export const MacroLegend = ({ macroGrams }: MacroLegendProps) => {
 
   return (
     <View style={styles.container}>
-      {MACRO_KEYS.map(macroKey => (
-        <View key={macroKey} style={styles.item}>
-          <View
-            style={[styles.dot, { backgroundColor: dotColors[macroKey] }]}
-          />
+      {MACRO_KEYS.map(macroKey => {
+        return (
+          <View key={macroKey} style={styles.item}>
+            <View
+              style={[styles.dot, { backgroundColor: dotColors[macroKey] }]}
+            />
 
-          <Text variant="caption" tone="secondary">
-            {ONBOARDING_SUMMARY_COPY.macroShort[macroKey]}{" "}
-            <Text variant="captionStrong">
-              {`${formatNumber(macroGrams[macroKey])} g`}
+            <Text variant="caption" tone="secondary">
+              {ONBOARDING_SUMMARY_COPY.macroShort[macroKey]}{" "}
+              <Text variant="captionStrong">
+                {`${formatNumber(macroGrams[macroKey])} g`}
+              </Text>
             </Text>
-          </Text>
-        </View>
-      ))}
+          </View>
+        )
+      })}
     </View>
   )
 }

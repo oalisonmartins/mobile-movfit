@@ -3,20 +3,21 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles"
 import {
   RULE_ICON_SIZE,
   RULE_ICON_STROKE_WIDTH,
-} from "@/constants/auth/password-rules"
-import { PASSWORD_RULES } from "@/constants/password-rules"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/auth/password-rules"
+import { PASSWORD_RULES } from "@/presentation/constants/password-rules"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
 
 interface PasswordRulesProps {
   password: string
   onLayout?: ViewProps["onLayout"]
 }
 
-export const PasswordRules = ({ password, onLayout }: PasswordRulesProps) => {
+export function PasswordRules({ password, onLayout }: PasswordRulesProps) {
   const {
-    theme: { colors, spacing },
+    theme: { colors },
   } = useUnistyles()
+
   const ruleColors = colors.auth.passwordRule
 
   return (
@@ -24,14 +25,7 @@ export const PasswordRules = ({ password, onLayout }: PasswordRulesProps) => {
       onLayout={onLayout}
       accessibilityLabel="Requisitos da senha"
       accessibilityLiveRegion="polite"
-      style={[
-        styles.container,
-        {
-          rowGap: spacing[1.5],
-          columnGap: spacing[3],
-          paddingHorizontal: spacing[1],
-        },
-      ]}
+      style={styles.container}
     >
       {PASSWORD_RULES.map(rule => {
         const isMet = rule.test(password)
@@ -41,7 +35,7 @@ export const PasswordRules = ({ password, onLayout }: PasswordRulesProps) => {
             key={rule.id}
             accessible
             accessibilityLabel={`${rule.label}: ${isMet ? "atendido" : "pendente"}`}
-            style={[styles.rule, { gap: spacing[1.5] }]}
+            style={styles.rule}
           >
             <Icon
               name={isMet ? "check" : "close"}
@@ -64,17 +58,23 @@ export const PasswordRules = ({ password, onLayout }: PasswordRulesProps) => {
   )
 }
 
-const styles = StyleSheet.create({
-  label: {
-    flexShrink: 1,
-  },
-  container: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-  },
-  rule: {
-    flexDirection: "row",
-    alignItems: "center",
-    width: "47%",
-  },
+const styles = StyleSheet.create(theme => {
+  return {
+    label: {
+      flexShrink: 1,
+    },
+    container: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      rowGap: theme.spacing[1.5],
+      columnGap: theme.spacing[3],
+      paddingHorizontal: theme.spacing[1],
+    },
+    rule: {
+      flexDirection: "row",
+      alignItems: "center",
+      width: "47%",
+      gap: theme.spacing[1.5],
+    },
+  }
 })

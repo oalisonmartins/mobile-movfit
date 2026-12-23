@@ -1,17 +1,17 @@
 import { ChevronLeft, ChevronRight } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
 import {
   CELL_BORDER_WIDTH,
   CELL_HEIGHT,
   CELL_WIDTH,
   DISABLED_OPACITY,
   NAV_SIZE,
-} from "@/constants/workout-history/month-calendar"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout-history/month-calendar"
 import { WORKOUT_HISTORY_COPY } from "@/presentation/copies/screens/workout-history"
-import type { MonthCalendarCell } from "@/utils/dates/build-month-calendar/types"
+import type { MonthCalendarCell } from "@/presentation/helpers/dates/build-month-calendar/types"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 interface MonthCalendarProps {
   title: string
@@ -21,23 +21,23 @@ interface MonthCalendarProps {
   onNext: () => void
 }
 
-export const MonthCalendar = ({
+export function MonthCalendar({
   title,
   cells,
   canGoNext,
   onPrevious,
   onNext,
-}: MonthCalendarProps) => {
+}: MonthCalendarProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { calendar } = colors.workout
 
-  const renderNav = (
+  function renderNav(
     direction: "previous" | "next",
     isDisabled: boolean,
     onPress: () => void,
-  ) => {
+  ) {
     const NavIcon = direction === "previous" ? ChevronLeft : ChevronRight
 
     return (
@@ -63,7 +63,7 @@ export const MonthCalendar = ({
     )
   }
 
-  const describeCellColors = (cell: MonthCalendarCell) => {
+  function describeCellColors(cell: MonthCalendarCell) {
     if (cell.state === "trained") {
       return {
         box: { backgroundColor: calendar.trainedBackground },
@@ -99,13 +99,15 @@ export const MonthCalendar = ({
       </View>
 
       <View style={styles.grid}>
-        {WORKOUT_HISTORY_COPY.weekDayInitials.map(initial => (
-          <View key={initial.key} style={styles.cell}>
-            <Text variant="micro" tone="muted" style={styles.centered}>
-              {initial.label}
-            </Text>
-          </View>
-        ))}
+        {WORKOUT_HISTORY_COPY.weekDayInitials.map(initial => {
+          return (
+            <View key={initial.key} style={styles.cell}>
+              <Text variant="micro" tone="muted" style={styles.centered}>
+                {initial.label}
+              </Text>
+            </View>
+          )
+        })}
 
         {cells.map(cell => {
           const cellColors = describeCellColors(cell)
@@ -141,47 +143,49 @@ export const MonthCalendar = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  card: {
-    borderRadius: radii["3xl"],
-    padding: spacing[4],
-    gap: spacing[3],
-    backgroundColor: theme.colors.surface.card,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  nav: {
-    width: NAV_SIZE,
-    height: NAV_SIZE,
-    borderRadius: radii.full,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  disabled: {
-    opacity: DISABLED_OPACITY,
-  },
-  grid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    rowGap: spacing[1.5],
-  },
-  cell: {
-    width: CELL_WIDTH,
-    paddingHorizontal: spacing[0.5],
-  },
-  centered: {
-    textAlign: "center",
-  },
-  day: {
-    height: CELL_HEIGHT,
-    borderRadius: radii.lg,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  trained: {
-    fontFamily: fonts.extrabold,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    card: {
+      borderRadius: radii["3xl"],
+      padding: spacing[4],
+      gap: spacing[3],
+      backgroundColor: theme.colors.surface.card,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    nav: {
+      width: NAV_SIZE,
+      height: NAV_SIZE,
+      borderRadius: radii.full,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    disabled: {
+      opacity: DISABLED_OPACITY,
+    },
+    grid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      rowGap: spacing[1.5],
+    },
+    cell: {
+      width: CELL_WIDTH,
+      paddingHorizontal: spacing[0.5],
+    },
+    centered: {
+      textAlign: "center",
+    },
+    day: {
+      height: CELL_HEIGHT,
+      borderRadius: radii.lg,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    trained: {
+      fontFamily: fonts.extrabold,
+    },
+  }
+})

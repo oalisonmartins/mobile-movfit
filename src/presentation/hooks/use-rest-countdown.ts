@@ -1,17 +1,23 @@
 import * as Haptics from "expo-haptics"
 import { useEffect, useState } from "react"
-import { useWorkoutSession } from "@/presentation/stores/workout-session"
+import { useWorkoutSession } from "@/application/stores/workout-session"
 
 const TICK_IN_MS = 250
 const MILLISECONDS_IN_SECOND = 1000
 
-export const useRestCountdown = () => {
-  const restTimer = useWorkoutSession(({ state }) => state.restTimer)
-  const completeRest = useWorkoutSession(({ actions }) => actions.completeRest)
+export function useRestCountdown() {
+  const restTimer = useWorkoutSession(({ state }) => {
+    return state.restTimer
+  })
+  const completeRest = useWorkoutSession(({ actions }) => {
+    return actions.completeRest
+  })
   const [now, setNow] = useState(Date.now())
 
   useEffect(() => {
-    if (!restTimer) return
+    if (!restTimer) {
+      return
+    }
 
     setNow(Date.now())
 
@@ -26,7 +32,9 @@ export const useRestCountdown = () => {
       }
     }, TICK_IN_MS)
 
-    return () => clearInterval(intervalId)
+    return () => {
+      clearInterval(intervalId)
+    }
   }, [restTimer, completeRest])
 
   if (!restTimer || now >= restTimer.endsAt) {

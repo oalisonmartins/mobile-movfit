@@ -1,16 +1,14 @@
 import { Fragment } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
+import { WEEKLY_SETS_RANGE } from "@/application/adapters/workout"
 import {
   GOAL_MARKER_HEIGHT,
   GOAL_MARKER_WIDTH,
   PIP_GAP,
   PIP_POSITIONS,
-} from "@/constants/workout/set-pips"
-import {
-  SESSION_SETS_PIPS_COUNT,
-  WEEKLY_SETS_RANGE,
-} from "@/constants/workout-volume"
+} from "@/presentation/constants/workout/set-pips"
+import { SESSION_SETS_PIPS_COUNT } from "@/presentation/constants/workout-volume"
 import { Pip } from "./pip"
 import type { PipState, SetPipsVariant } from "./types"
 
@@ -21,10 +19,10 @@ interface BarProps {
   gained?: number
 }
 
-const getPipState = (
+function getPipState(
   pipIndex: number,
   { done, planned = 0, gained = 0 }: Omit<BarProps, "variant">,
-): PipState => {
+): PipState {
   if (pipIndex < done - gained) {
     return "done"
   }
@@ -37,7 +35,7 @@ const getPipState = (
   return "empty"
 }
 
-export const Bar = ({ variant, done, planned, gained }: BarProps) => {
+export function Bar({ variant, done, planned, gained }: BarProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -56,28 +54,30 @@ export const Bar = ({ variant, done, planned, gained }: BarProps) => {
         gap: PIP_GAP,
       }}
     >
-      {PIP_POSITIONS.slice(0, pipsCount).map(pipIndex => (
-        <Fragment key={pipIndex}>
-          <Pip
-            state={getPipState(pipIndex, {
-              done,
-              planned: isGoal ? planned : 0,
-              gained,
-            })}
-            isGoalMet={isGoalMet}
-          />
-
-          {isGoal && pipIndex === WEEKLY_SETS_RANGE.min - 1 && (
-            <View
-              style={{
-                width: GOAL_MARKER_WIDTH,
-                height: GOAL_MARKER_HEIGHT,
-                backgroundColor: colors.workout.pips.goalMarker,
-              }}
+      {PIP_POSITIONS.slice(0, pipsCount).map(pipIndex => {
+        return (
+          <Fragment key={pipIndex}>
+            <Pip
+              state={getPipState(pipIndex, {
+                done,
+                planned: isGoal ? planned : 0,
+                gained,
+              })}
+              isGoalMet={isGoalMet}
             />
-          )}
-        </Fragment>
-      ))}
+
+            {isGoal && pipIndex === WEEKLY_SETS_RANGE.min - 1 && (
+              <View
+                style={{
+                  width: GOAL_MARKER_WIDTH,
+                  height: GOAL_MARKER_HEIGHT,
+                  backgroundColor: colors.workout.pips.goalMarker,
+                }}
+              />
+            )}
+          </Fragment>
+        )
+      })}
     </View>
   )
 }

@@ -1,7 +1,6 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { REPS_IN_RESERVE_OPTIONS } from "@/constants/set-details"
-import { fonts, spacing } from "@/constants/theme"
+import { REPS_IN_RESERVE_OPTIONS } from "@/presentation/constants/set-details"
 import {
   CAPTION_FONT_SIZE,
   IDEAL_COUNT,
@@ -11,9 +10,10 @@ import {
   OPTION_RADIUS,
   SELECTED_BORDER_WIDTH,
   VALUE_FONT_SIZE,
-} from "@/constants/workout/session/set-details-sheet"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/set-details-sheet"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
+import { Text } from "@/shared/components/text"
+import { fonts, spacing } from "@/shared/theme"
 
 const { details: COPY } = WORKOUT_EXECUTION_COPY
 
@@ -22,10 +22,10 @@ interface RepsInReservePickerProps {
   onChange: (value: number | null) => void
 }
 
-export const RepsInReservePicker = ({
+export function RepsInReservePicker({
   value,
   onChange,
-}: RepsInReservePickerProps) => {
+}: RepsInReservePickerProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -54,7 +54,9 @@ export const RepsInReservePicker = ({
           return (
             <Pressable
               key={option.value}
-              onPress={() => onChange(isSelected ? null : option.value)}
+              onPress={() => {
+                onChange(isSelected ? null : option.value)
+              }}
               accessibilityRole="radio"
               accessibilityState={{ checked: isSelected }}
               accessibilityLabel={COPY.describeOption(
@@ -111,44 +113,46 @@ export const RepsInReservePicker = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2.5],
-  },
-  title: {
-    fontFamily: fonts.extrabold,
-  },
-  row: {
-    flexDirection: "row",
-    gap: OPTION_GAP,
-  },
-  option: {
-    flex: 1,
-    height: OPTION_HEIGHT,
-    borderRadius: OPTION_RADIUS,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  value: {
-    fontFamily: fonts.extrabold,
-    fontSize: VALUE_FONT_SIZE,
-    lineHeight: VALUE_FONT_SIZE + spacing[1],
-  },
-  caption: {
-    fontFamily: fonts.bold,
-    fontSize: CAPTION_FONT_SIZE,
-    lineHeight: CAPTION_FONT_SIZE + spacing[0.5],
-  },
-  spacer: {
-    flex: 1,
-  },
-  mark: {
-    borderTopWidth: MARK_BORDER_WIDTH,
-    paddingTop: spacing[1],
-    alignItems: "center",
-    borderTopColor: theme.colors.workout.run.details.idealMark,
-  },
-  markText: {
-    fontFamily: fonts.bold,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2.5],
+    },
+    title: {
+      fontFamily: fonts.extrabold,
+    },
+    row: {
+      flexDirection: "row",
+      gap: OPTION_GAP,
+    },
+    option: {
+      flex: 1,
+      height: OPTION_HEIGHT,
+      borderRadius: OPTION_RADIUS,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    value: {
+      fontFamily: fonts.extrabold,
+      fontSize: VALUE_FONT_SIZE,
+      lineHeight: VALUE_FONT_SIZE + spacing[1],
+    },
+    caption: {
+      fontFamily: fonts.bold,
+      fontSize: CAPTION_FONT_SIZE,
+      lineHeight: CAPTION_FONT_SIZE + spacing[0.5],
+    },
+    spacer: {
+      flex: 1,
+    },
+    mark: {
+      borderTopWidth: MARK_BORDER_WIDTH,
+      paddingTop: spacing[1],
+      alignItems: "center",
+      borderTopColor: theme.colors.workout.run.details.idealMark,
+    },
+    markText: {
+      fontFamily: fonts.bold,
+    },
+  }
+})

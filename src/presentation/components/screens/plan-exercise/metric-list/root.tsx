@@ -1,15 +1,15 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface RootProps {
   children: ReactNode
   title: string
 }
 
-export const Root = ({ children, title }: RootProps) => {
+export function Root({ children, title }: RootProps) {
   return (
     <View style={styles.container}>
       <Text
@@ -26,16 +26,18 @@ export const Root = ({ children, title }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2],
-  },
-  title: {
-    paddingHorizontal: spacing[1],
-  },
-  card: {
-    borderRadius: radii["2xl"],
-    paddingHorizontal: spacing[4],
-    backgroundColor: theme.colors.surface.card,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2],
+    },
+    title: {
+      paddingHorizontal: spacing[1],
+    },
+    card: {
+      borderRadius: radii["2xl"],
+      paddingHorizontal: spacing[4],
+      backgroundColor: theme.colors.surface.card,
+    },
+  }
+})

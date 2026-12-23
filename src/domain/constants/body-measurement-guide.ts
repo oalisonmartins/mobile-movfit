@@ -1,0 +1,1 @@
+export const MEASUREMENT_INTERVAL_DAYS = 14

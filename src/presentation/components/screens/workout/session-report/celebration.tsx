@@ -1,23 +1,23 @@
 import { Check } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii } from "@/constants/theme"
+import { formatInTimezone } from "@/application/helpers/dates/format-in-timezone"
 import {
   BADGE_SIZE,
   CHECK_SIZE,
   HALO_WIDTH,
-} from "@/constants/workout/session-report"
-import { Text } from "@/presentation/components/shared/text"
-import { capitalize } from "@/utils/capitalize"
-import { formatInTimezone } from "@/utils/dates/format-in-timezone"
-import { useSessionReport } from "./context"
+} from "@/presentation/constants/workout/session-report"
+import { useSessionReport } from "@/presentation/hooks/components/use-session-report"
+import { Text } from "@/shared/components/text"
+import { capitalize } from "@/shared/helpers/capitalize"
+import { radii } from "@/shared/theme"
 
 interface CelebrationProps {
   letter: string | null
   streakDays: number
 }
 
-export const Celebration = ({ letter, streakDays }: CelebrationProps) => {
+export function Celebration({ letter, streakDays }: CelebrationProps) {
   const {
     theme: { colors, radii, spacing },
   } = useUnistyles()
@@ -30,7 +30,9 @@ export const Celebration = ({ letter, streakDays }: CelebrationProps) => {
       ? `${streakDays} ${streakDays === 1 ? "dia" : "dias"} de sequência`
       : null,
   ]
-    .filter(detail => detail !== null)
+    .filter(detail => {
+      return detail !== null
+    })
     .join(" · ")
 
   return (
@@ -64,20 +66,22 @@ export const Celebration = ({ letter, streakDays }: CelebrationProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  badge: {
-    width: BADGE_SIZE,
-    height: BADGE_SIZE,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: theme.colors.workout.celebration.background,
-    borderRadius: radii.full,
-  },
-  texts: {
-    flex: 1,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+    },
+    badge: {
+      width: BADGE_SIZE,
+      height: BADGE_SIZE,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: theme.colors.workout.celebration.background,
+      borderRadius: radii.full,
+    },
+    texts: {
+      flex: 1,
+    },
+  }
+})

@@ -4,15 +4,20 @@ const QUICK_ACTIONS_COPY = {
   food: { label: "Alimento", description: "Buscar na base" },
   workout: {
     label: "Treino",
-    description: (letter: string | null) =>
-      letter ? `Próximo: treino ${letter}` : "Ver o plano da semana",
+    description: (letter: string | null) => {
+      return letter ? `Próximo: treino ${letter}` : "Ver o plano da semana"
+    },
   },
   weight: { label: "Peso", description: "Pesagem de hoje" },
   hydration: {
     label: "Água",
-    summary: (consumed: string, target: string) => `${consumed} de ${target}`,
+    summary: (consumed: string, target: string) => {
+      return `${consumed} de ${target}`
+    },
     custom: "Outro",
-    added: (amount: string) => `${amount} registrados`,
+    added: (amount: string) => {
+      return `${amount} registrados`
+    },
   },
 } as const
 

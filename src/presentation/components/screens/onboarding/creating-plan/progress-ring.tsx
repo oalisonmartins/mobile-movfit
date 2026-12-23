@@ -19,10 +19,10 @@ import {
   RING_STROKE,
   ROTATION_DURATION,
   SYMBOL_HEIGHT,
-} from "@/constants/onboarding/creating-plan"
-import { BrandMark } from "@/presentation/components/shared/brand-mark"
+} from "@/presentation/constants/onboarding/creating-plan"
+import { BrandMark } from "@/shared/components/brand-mark"
 
-export const ProgressRing = () => {
+export function ProgressRing() {
   const {
     theme: { colors, gradients },
   } = useUnistyles()
@@ -43,12 +43,16 @@ export const ProgressRing = () => {
       -1,
     )
 
-    return () => cancelAnimation(rotation)
+    return () => {
+      cancelAnimation(rotation)
+    }
   }, [isReducedMotion, rotation])
 
-  const arcStyle = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${rotation.value}deg` }],
-  }))
+  const arcStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ rotate: `${rotation.value}deg` }],
+    }
+  })
 
   return (
     <View

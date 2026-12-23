@@ -1,5 +1,5 @@
-import type { UnitSystem } from "@/domain/enums/profile"
-import type { WeightLog } from "./weight"
+import type { UnitSystem } from "@/shared/enums/profile"
+import type { WeightLog } from "@/shared/types/weight"
 
 export interface WeeklySummaryGoal {
   consumed: number

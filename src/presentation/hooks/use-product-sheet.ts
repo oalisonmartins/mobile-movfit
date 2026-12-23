@@ -1,25 +1,24 @@
 import * as Haptics from "expo-haptics"
 import { useState } from "react"
 import { useUnistyles } from "react-native-unistyles"
-import { FOOD_AMOUNT_INPUT } from "@/constants/food-amount"
-import { FOOD_SOURCE_LABELS } from "@/constants/food-sources"
-import type { Food } from "@/domain/types/diet"
-import { toast } from "@/infrastructure/lib/toast"
-import type { IconName } from "@/presentation/components/shared/icon"
+import { scaleMacros } from "@/application/adapters/diet"
+import { fromGrams, toGrams } from "@/application/adapters/units"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { formatFoodAmount } from "@/application/helpers/units/format-food-amount"
+import { useCreateNutritionEntry } from "@/application/hooks/data/nutrition/use-create-nutrition-entry"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { FOOD_AMOUNT_INPUT } from "@/presentation/constants/food-amount"
+import { FOOD_SOURCE_LABELS } from "@/presentation/constants/food-sources"
 import {
   ADD_FOOD_COPY,
   PRODUCT_SHEET_COPY,
 } from "@/presentation/copies/screens/add-food"
-import { useCreateNutritionEntry } from "@/presentation/hooks/data/nutrition/use-create-nutrition-entry"
-import type { LoggingMeal } from "@/presentation/hooks/use-logging-meal"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
+import type { UseLoggingMealReturn } from "@/presentation/hooks/use-logging-meal"
 import { useRecentFoods } from "@/presentation/stores/recent-foods"
-import { scaleMacros } from "@/utils/foods/scale-macros"
-import { clamp } from "@/utils/numbers/clamp"
-import { formatNumber } from "@/utils/numbers/format-number"
-import { formatFoodAmount } from "@/utils/units/format-food-amount"
-import { fromGrams } from "@/utils/units/from-grams"
-import { toGrams } from "@/utils/units/to-grams"
+import type { Food } from "@/shared/contracts/diet"
+import { clamp } from "@/shared/helpers/numbers/clamp"
+import { toast } from "@/shared/lib/toast"
+import type { IconName } from "@/shared/types/icon"
 
 const MACRO_FRACTION_DIGITS = 1
 
@@ -29,41 +28,48 @@ interface SecondaryAction {
 }
 
 interface Input {
-  loggingMeal: LoggingMeal
+  loggingMeal: UseLoggingMealReturn
   icon: IconName
   secondaryAction?: SecondaryAction
   onAdded: () => void
   onClosed?: () => void
 }
 
-export const toLogErrorMessage = (error: unknown) =>
-  error instanceof Error ? error.message : ADD_FOOD_COPY.logError
+export function toLogErrorMessage(error: unknown) {
+  return error instanceof Error ? error.message : ADD_FOOD_COPY.logError
+}
 
-export const useProductSheet = ({
+export function useProductSheet({
   loggingMeal,
   icon,
   secondaryAction,
   onAdded,
   onClosed,
-}: Input) => {
+}: Input) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { unitSystem } = useUnitSystem()
   const amountInput = FOOD_AMOUNT_INPUT[unitSystem]
-  const recentFoods = useRecentFoods(({ state }) => state.items)
-  const addRecentFood = useRecentFoods(({ actions }) => actions.add)
+  const recentFoods = useRecentFoods(({ state }) => {
+    return state.items
+  })
+  const addRecentFood = useRecentFoods(({ actions }) => {
+    return actions.add
+  })
   const createEntry = useCreateNutritionEntry()
   const [food, setFood] = useState<Food | null>(null)
   const [amount, setAmount] = useState<number>(amountInput.initial)
   const { selectedMeal } = loggingMeal
 
-  const getDefaultAmount = (item: Food) => {
-    const recentGrams = recentFoods.find(
-      recent => recent.food.id === item.id,
-    )?.grams
+  function getDefaultAmount(item: Food) {
+    const recentGrams = recentFoods.find(recent => {
+      return recent.food.id === item.id
+    })?.grams
 
-    if (recentGrams === undefined) return amountInput.initial
+    if (recentGrams === undefined) {
+      return amountInput.initial
+    }
 
     return clamp(
       Math.round(fromGrams(recentGrams, unitSystem)),
@@ -72,7 +78,7 @@ export const useProductSheet = ({
     )
   }
 
-  const addFood = async (item: Food, grams: number) => {
+  async function addFood(item: Food, grams: number) {
     await createEntry.mutateAsync({
       foodId: item.id,
       amountConsumed: fromGrams(grams, unitSystem),
@@ -85,18 +91,20 @@ export const useProductSheet = ({
     toast.success(ADD_FOOD_COPY.describeAdded(item.name))
   }
 
-  const open = (item: Food) => {
+  function open(item: Food) {
     setFood(item)
     setAmount(getDefaultAmount(item))
   }
 
-  const close = () => {
+  function close() {
     setFood(null)
     onClosed?.()
   }
 
-  const confirm = async () => {
-    if (!food) return
+  async function confirm() {
+    if (!food) {
+      return
+    }
 
     try {
       await addFood(food, toGrams(amount, unitSystem))
@@ -160,14 +168,16 @@ export const useProductSheet = ({
         : PRODUCT_SHEET_COPY.add,
       isLoading: createEntry.isPending,
       secondaryAction,
-      onDecrease: () =>
-        setAmount(current =>
-          Math.max(amountInput.min, current - amountInput.step),
-        ),
-      onIncrease: () =>
-        setAmount(current =>
-          Math.min(amountInput.max, current + amountInput.step),
-        ),
+      onDecrease: () => {
+        setAmount(current => {
+          return Math.max(amountInput.min, current - amountInput.step)
+        })
+      },
+      onIncrease: () => {
+        setAmount(current => {
+          return Math.min(amountInput.max, current + amountInput.step)
+        })
+      },
       onConfirm: confirm,
       onClose: close,
     },

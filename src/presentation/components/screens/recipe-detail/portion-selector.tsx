@@ -6,10 +6,10 @@ import {
   OPTION_RADIUS,
   OPTION_WIDTH,
   SELECTED_BORDER_WIDTH,
-} from "@/constants/recipe-detail/portion-selector"
-import { fonts, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/recipe-detail/portion-selector"
 import { RECIPE_DETAIL_COPY } from "@/presentation/copies/screens/recipe-detail"
+import { Text } from "@/shared/components/text"
+import { fonts, spacing } from "@/shared/theme"
 
 type Option = {
   value: number
@@ -22,11 +22,11 @@ interface PortionSelectorProps {
   onChange: (value: number) => void
 }
 
-export const PortionSelector = ({
+export function PortionSelector({
   options,
   selectedValue,
   onChange,
-}: PortionSelectorProps) => {
+}: PortionSelectorProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -49,7 +49,9 @@ export const PortionSelector = ({
           return (
             <Pressable
               key={option.value}
-              onPress={() => onChange(option.value)}
+              onPress={() => {
+                onChange(option.value)
+              }}
               accessibilityRole="radio"
               accessibilityState={{ checked: isSelected }}
               accessibilityLabel={RECIPE_DETAIL_COPY.describePortionLabel(

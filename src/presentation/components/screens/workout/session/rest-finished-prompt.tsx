@@ -1,22 +1,24 @@
 import { CircleCheck, X } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, sizes, spacing } from "@/constants/theme"
+import {
+  findNextPendingSet,
+  findPreviousExercise,
+} from "@/application/adapters/workout"
+import { formatSetPerformance } from "@/application/helpers/workouts/sessions/format-set-performance"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/application/stores/workout-session"
 import {
   CLOSE_SIZE,
   EXTRA_REST_IN_SECONDS,
   PANEL_RADIUS,
-} from "@/constants/workout/session/rest-finished-prompt"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/rest-finished-prompt"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
+import { getSetLabels } from "@/presentation/helpers/workouts/sessions/get-set-labels"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
 import { useWorkoutHistory } from "@/presentation/hooks/use-workout-history"
-import { useWorkoutSession as useWorkoutSessionStore } from "@/presentation/stores/workout-session"
-import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
-import { findPreviousExercise } from "@/utils/workouts/sessions/find-previous-exercise"
-import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
-import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
-import { useWorkoutSession } from "./context"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 import { RestPill } from "./rest-pill"
 
 const { rest: COPY, footer: FOOTER_COPY } = WORKOUT_EXECUTION_COPY
@@ -25,23 +27,25 @@ interface RestFinishedPromptProps {
   onFinish: () => void
 }
 
-export const RestFinishedPrompt = ({ onFinish }: RestFinishedPromptProps) => {
+export function RestFinishedPrompt({ onFinish }: RestFinishedPromptProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { session, exerciseIndex, setTypeOptions } = useWorkoutSession()
   const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
-  const isVisible = useWorkoutSessionStore(
-    ({ state }) => state.isRestPromptVisible,
-  )
-  const goToNextSet = useWorkoutSessionStore(
-    ({ actions }) => actions.goToNextSet,
-  )
-  const startRest = useWorkoutSessionStore(({ actions }) => actions.startRest)
-  const dismissRestPrompt = useWorkoutSessionStore(
-    ({ actions }) => actions.dismissRestPrompt,
-  )
+  const isVisible = useWorkoutSessionStore(({ state }) => {
+    return state.isRestPromptVisible
+  })
+  const goToNextSet = useWorkoutSessionStore(({ actions }) => {
+    return actions.goToNextSet
+  })
+  const startRest = useWorkoutSessionStore(({ actions }) => {
+    return actions.startRest
+  })
+  const dismissRestPrompt = useWorkoutSessionStore(({ actions }) => {
+    return actions.dismissRestPrompt
+  })
 
   if (!isVisible) {
     return null
@@ -105,7 +109,9 @@ export const RestFinishedPrompt = ({ onFinish }: RestFinishedPromptProps) => {
               accessibilityLabel={COPY.describeExtendLabel(
                 EXTRA_REST_IN_SECONDS,
               )}
-              onPress={() => startRest(EXTRA_REST_IN_SECONDS)}
+              onPress={() => {
+                startRest(EXTRA_REST_IN_SECONDS)
+              }}
             />
 
             <RestPill label={COPY.goToNext} isFilled onPress={goToNextSet} />
@@ -118,29 +124,31 @@ export const RestFinishedPrompt = ({ onFinish }: RestFinishedPromptProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  panel: {
-    gap: spacing[2.5],
-    padding: spacing[3],
-    borderRadius: PANEL_RADIUS,
-    overflow: "hidden",
-    backgroundColor: theme.colors.workout.run.restPanel.background,
-  },
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-  },
-  texts: {
-    flex: 1,
-  },
-  title: {
-    fontFamily: fonts.extrabold,
-  },
-  close: {
-    width: CLOSE_SIZE,
-    height: CLOSE_SIZE,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    panel: {
+      gap: spacing[2.5],
+      padding: spacing[3],
+      borderRadius: PANEL_RADIUS,
+      overflow: "hidden",
+      backgroundColor: theme.colors.workout.run.restPanel.background,
+    },
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2],
+    },
+    texts: {
+      flex: 1,
+    },
+    title: {
+      fontFamily: fonts.extrabold,
+    },
+    close: {
+      width: CLOSE_SIZE,
+      height: CLOSE_SIZE,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+  }
+})

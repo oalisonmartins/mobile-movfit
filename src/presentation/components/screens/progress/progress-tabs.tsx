@@ -1,9 +1,12 @@
 import { type LucideIcon } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ICONS, TAB_HEIGHT } from "@/constants/progress/progress-tabs"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import {
+  ICONS,
+  TAB_HEIGHT,
+} from "@/presentation/constants/progress/progress-tabs"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 type ProgressView = keyof typeof ICONS
 
@@ -14,12 +17,12 @@ interface ProgressTabsProps<T extends ProgressView> {
   onChange: (value: T) => void
 }
 
-export const ProgressTabs = <T extends ProgressView>({
+export function ProgressTabs<T extends ProgressView>({
   options,
   value,
   accessibilityLabel,
   onChange,
-}: ProgressTabsProps<T>) => {
+}: ProgressTabsProps<T>) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -39,7 +42,9 @@ export const ProgressTabs = <T extends ProgressView>({
         return (
           <Pressable
             key={option.value}
-            onPress={() => onChange(option.value)}
+            onPress={() => {
+              onChange(option.value)
+            }}
             accessibilityRole="tab"
             accessibilityState={{ selected: isSelected }}
             style={[styles.tab, isSelected && { backgroundColor: area.soft }]}
@@ -60,26 +65,28 @@ export const ProgressTabs = <T extends ProgressView>({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    padding: spacing[1],
-    borderRadius: radii.full,
-    backgroundColor: theme.colors.surface.card,
-  },
-  tab: {
-    flex: 1,
-    height: TAB_HEIGHT,
-    borderRadius: radii.full,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing[1.5],
-  },
-  label: {
-    fontFamily: fonts.bold,
-  },
-  selectedLabel: {
-    fontFamily: fonts.extrabold,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      padding: spacing[1],
+      borderRadius: radii.full,
+      backgroundColor: theme.colors.surface.card,
+    },
+    tab: {
+      flex: 1,
+      height: TAB_HEIGHT,
+      borderRadius: radii.full,
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: spacing[1.5],
+    },
+    label: {
+      fontFamily: fonts.bold,
+    },
+    selectedLabel: {
+      fontFamily: fonts.extrabold,
+    },
+  }
+})

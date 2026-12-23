@@ -1,4 +1,4 @@
-import type { RecipeCategory } from "@/constants/recipe-categories"
+import type { RecipeCategory } from "@/application/adapters/recipe"
 
 const RECIPE_CATEGORY_LABELS: Record<RecipeCategory, string> = {
   BREAKFAST: "Café da manhã",
@@ -14,10 +14,12 @@ const RECIPES_COPY = {
   categoryLabel: "Categoria",
   all: "Todas",
   inDiet: "Na dieta",
-  describeSummary: (calories: string, proteins: string) =>
-    `${calories} kcal · P ${proteins} g`,
-  describeCardLabel: (name: string, summary: string, isInDiet: boolean) =>
-    isInDiet ? `${name}, ${summary}, na dieta` : `${name}, ${summary}`,
+  describeSummary: (calories: string, proteins: string) => {
+    return `${calories} kcal · P ${proteins} g`
+  },
+  describeCardLabel: (name: string, summary: string, isInDiet: boolean) => {
+    return isInDiet ? `${name}, ${summary}, na dieta` : `${name}, ${summary}`
+  },
   empty: {
     title: "Nenhuma receita ainda",
     description: "Guarde suas receitas e registre uma porção com um toque.",

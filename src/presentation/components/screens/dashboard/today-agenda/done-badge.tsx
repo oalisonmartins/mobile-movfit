@@ -4,11 +4,11 @@ import {
   BADGE_SIZE,
   CHECK_SIZE,
   CHECK_STROKE_WIDTH,
-} from "@/constants/dashboard/today-agenda"
-import { radii } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
+} from "@/presentation/constants/dashboard/today-agenda"
+import { Icon } from "@/shared/components/icon"
+import { radii } from "@/shared/theme"
 
-export const DoneBadge = () => {
+export function DoneBadge() {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -29,13 +29,15 @@ export const DoneBadge = () => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  badge: {
-    width: BADGE_SIZE,
-    height: BADGE_SIZE,
-    borderRadius: radii.full,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: theme.colors.today.doneBackground,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    badge: {
+      width: BADGE_SIZE,
+      height: BADGE_SIZE,
+      borderRadius: radii.full,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: theme.colors.today.doneBackground,
+    },
+  }
+})

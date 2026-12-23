@@ -1,16 +1,16 @@
 import { CircleCheck } from "lucide-react-native"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Panel } from "@/presentation/components/shared/panel"
-import { Text } from "@/presentation/components/shared/text"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { formatAsFullDate } from "@/utils/dates/format-as-full-date"
-import { formatDurationFromSeconds } from "@/utils/dates/format-duration-from-seconds"
-import { formatTime } from "@/utils/dates/format-time"
-import { formatNumber } from "@/utils/numbers/format-number"
-import { fromKilograms } from "@/utils/units/from-kilograms"
-import { summarizeSession } from "@/utils/workouts/sessions/summarize-session"
-import { useSessionReport } from "./context"
+import { fromKilograms } from "@/application/adapters/units"
+import { formatAsFullDate } from "@/application/helpers/dates/format-as-full-date"
+import { formatTime } from "@/application/helpers/dates/format-time"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { summarizeSession } from "@/application/helpers/workouts/sessions/summarize-session"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { useSessionReport } from "@/presentation/hooks/components/use-session-report"
+import { Panel } from "@/shared/components/panel"
+import { Text } from "@/shared/components/text"
+import { formatDurationFromSeconds } from "@/shared/helpers/dates/format-duration-from-seconds"
 import { Stat } from "./stat"
 import { styles } from "./styles"
 
@@ -18,7 +18,7 @@ interface SummaryProps {
   isNew?: boolean
 }
 
-export const Summary = ({ isNew = false }: SummaryProps) => {
+export function Summary({ isNew = false }: SummaryProps) {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()

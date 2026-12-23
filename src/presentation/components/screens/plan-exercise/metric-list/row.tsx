@@ -1,9 +1,9 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ROW_MIN_HEIGHT } from "@/constants/plan-exercise/metric-list"
-import { spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { ROW_MIN_HEIGHT } from "@/presentation/constants/plan-exercise/metric-list"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
 
 interface RowProps {
   children: ReactNode
@@ -13,13 +13,13 @@ interface RowProps {
   isFirst?: boolean
 }
 
-export const Row = ({
+export function Row({
   children,
   label,
   hint,
   error,
   isFirst = false,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()

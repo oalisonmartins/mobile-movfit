@@ -5,14 +5,14 @@ import {
   LINE_HEIGHT,
   LINE_INSET,
   NODE_SIZE,
-} from "@/constants/workout/week-trail"
+} from "@/presentation/constants/workout/week-trail"
 
 interface RootProps {
   children: ReactNode
   accessibilityLabel?: string
 }
 
-export const Root = ({ children, accessibilityLabel }: RootProps) => {
+export function Root({ children, accessibilityLabel }: RootProps) {
   const {
     theme: { radii, spacing, typography },
   } = useUnistyles()
@@ -51,16 +51,18 @@ export const Root = ({ children, accessibilityLabel }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    backgroundColor: theme.colors.surface.card,
-  },
-  line: {
-    position: "absolute",
-    left: LINE_INSET,
-    right: LINE_INSET,
-    height: LINE_HEIGHT,
-    backgroundColor: theme.colors.workout.trail.line,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      backgroundColor: theme.colors.surface.card,
+    },
+    line: {
+      position: "absolute",
+      left: LINE_INSET,
+      right: LINE_INSET,
+      height: LINE_HEIGHT,
+      backgroundColor: theme.colors.workout.trail.line,
+    },
+  }
+})

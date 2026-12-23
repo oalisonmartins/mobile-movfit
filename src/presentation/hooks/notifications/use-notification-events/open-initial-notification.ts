@@ -1,10 +1,12 @@
 import notifee, { EventType } from "@notifee/react-native"
 import { openNotificationRoute } from "./open-notification-route"
 
-export const openInitialNotification = async () => {
+export async function openInitialNotification() {
   const initialNotification = await notifee.getInitialNotification()
 
-  if (!initialNotification) return
+  if (!initialNotification) {
+    return
+  }
 
   await openNotificationRoute({
     type: EventType.PRESS,

@@ -6,12 +6,13 @@ import {
   NODE_BORDER_WIDTH,
   NODE_RING_WIDTH,
   NODE_SIZE,
-} from "@/constants/diet/meal-timeline"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { MealTimelineTone } from "@/domain/types/meal-timeline"
-import { Button } from "@/presentation/components/shared/button"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet/meal-timeline"
+import { MealTimelineTone } from "@/presentation/types/meal-timeline"
+import { Button } from "@/shared/components/button"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
+import type { IconName } from "@/shared/types/icon"
 
 type PlanAction = {
   label: string
@@ -33,7 +34,7 @@ interface MealProps {
   onPress: () => void
 }
 
-export const Meal = ({
+export function Meal({
   children,
   name,
   time,
@@ -45,7 +46,7 @@ export const Meal = ({
   planAction,
   isExpanded,
   onPress,
-}: MealProps) => {
+}: MealProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -87,7 +88,9 @@ export const Meal = ({
           accessibilityState={
             isExpanded === undefined ? undefined : { expanded: isExpanded }
           }
-          style={({ pressed }) => [styles.content, pressed && styles.pressed]}
+          style={({ pressed }) => {
+            return [styles.content, pressed && styles.pressed]
+          }}
         >
           <View style={styles.texts}>
             <Text variant="bodyLg" style={styles.name} numberOfLines={1}>

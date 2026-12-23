@@ -6,41 +6,71 @@ const DIET_EDITOR_COPY = {
   nameLabel: "Nome da dieta",
   namePlaceholder: "Ex.: Cutting de verão",
   plannedVersusGoal: "Planejado × meta diária",
-  describeTarget: (target: string) => ` / ${target} kcal`,
-  describeRemaining: (remaining: string) =>
-    `Faltam ${remaining} kcal para fechar o dia.`,
-  describeExceeded: (exceeded: string) =>
-    `${exceeded} kcal acima da meta do dia.`,
+  describeTarget: (target: string) => {
+    return ` / ${target} kcal`
+  },
+  describeRemaining: (remaining: string) => {
+    return `Faltam ${remaining} kcal para fechar o dia.`
+  },
+  describeExceeded: (exceeded: string) => {
+    return `${exceeded} kcal acima da meta do dia.`
+  },
   onTarget: "Na meta",
   noTarget: "Sem meta calculada ainda.",
   meals: "Refeições",
   addMeal: "Adicionar refeição",
   addFood: "Alimento",
   addRecipe: "Receita",
-  describeAddFood: (mealName: string) => `Adicionar alimento ao ${mealName}`,
-  describeAddRecipe: (mealName: string) => `Adicionar receita ao ${mealName}`,
-  describeMealSettings: (mealName: string) => `Ajustar ${mealName}`,
-  describeToggleMeal: (mealName: string, isExpanded: boolean) =>
-    isExpanded ? `Recolher ${mealName}` : `Mostrar alimentos de ${mealName}`,
-  describeMealMeta: (time: string, itemsCount: number) =>
-    `${time} · ${itemsCount} ${itemsCount === 1 ? "item" : "itens"}`,
-  describeKcal: (calories: string) => `${calories} kcal`,
-  describeFoodAmount: (amount: string) => amount,
-  describeReorderFood: (name: string) => `Reordenar ${name}`,
-  describeRemoveFood: (foodName: string) => `Remover ${foodName}`,
-  describeRemovedFood: (foodName: string) => `${foodName} removido`,
+  describeAddFood: (mealName: string) => {
+    return `Adicionar alimento ao ${mealName}`
+  },
+  describeAddRecipe: (mealName: string) => {
+    return `Adicionar receita ao ${mealName}`
+  },
+  describeMealSettings: (mealName: string) => {
+    return `Ajustar ${mealName}`
+  },
+  describeToggleMeal: (mealName: string, isExpanded: boolean) => {
+    return isExpanded
+      ? `Recolher ${mealName}`
+      : `Mostrar alimentos de ${mealName}`
+  },
+  describeMealMeta: (time: string, itemsCount: number) => {
+    return `${time} · ${itemsCount} ${itemsCount === 1 ? "item" : "itens"}`
+  },
+  describeKcal: (calories: string) => {
+    return `${calories} kcal`
+  },
+  describeFoodAmount: (amount: string) => {
+    return amount
+  },
+  describeReorderFood: (name: string) => {
+    return `Reordenar ${name}`
+  },
+  describeRemoveFood: (foodName: string) => {
+    return `Remover ${foodName}`
+  },
+  describeRemovedFood: (foodName: string) => {
+    return `${foodName} removido`
+  },
   undo: "Desfazer",
   calculating: "Calculando a quantidade…",
   automaticAmount: "Quantidade calculada pelo app",
-  lockAmount: (foodName: string) => `Fixar a quantidade de ${foodName}`,
-  unlockAmount: (foodName: string) =>
-    `Deixar o app calcular a quantidade de ${foodName}`,
+  lockAmount: (foodName: string) => {
+    return `Fixar a quantidade de ${foodName}`
+  },
+  unlockAmount: (foodName: string) => {
+    return `Deixar o app calcular a quantidade de ${foodName}`
+  },
   fixedAmount: "fixada por você",
   automaticHint:
     "O app calcula as quantidades com ✦ para fechar a meta. Quer manter uma quantidade sua? Toque no cadeado para fixar.",
-  describeRemainingWithMacros: (remaining: string, macros: string) =>
-    `Faltam ${remaining} kcal para fechar o dia: ${macros}.`,
-  describeGramsOf: (grams: string, macro: string) => `${grams} g de ${macro}`,
+  describeRemainingWithMacros: (remaining: string, macros: string) => {
+    return `Faltam ${remaining} kcal para fechar o dia: ${macros}.`
+  },
+  describeGramsOf: (grams: string, macro: string) => {
+    return `${grams} g de ${macro}`
+  },
   dayMacroNames: {
     proteinsInGrams: "proteína",
     carbohydratesInGrams: "carbo",
@@ -48,8 +78,12 @@ const DIET_EDITOR_COPY = {
   },
   mealStatus: {
     onTarget: "Na meta",
-    describeMissingCalories: (calories: string) => `faltam ${calories} kcal`,
-    describeExceededCalories: (calories: string) => `passou ${calories} kcal`,
+    describeMissingCalories: (calories: string) => {
+      return `faltam ${calories} kcal`
+    },
+    describeExceededCalories: (calories: string) => {
+      return `passou ${calories} kcal`
+    },
     missingMacro: {
       proteinsInGrams: "falta proteína",
       carbohydratesInGrams: "falta carboidrato",
@@ -74,8 +108,12 @@ const DIET_EDITOR_COPY = {
       fatsInGrams: "Gordura",
     },
     onTarget: "na meta",
-    describeMissing: (grams: string) => `faltam ${grams} g`,
-    describeExceeded: (grams: string) => `passou ${grams} g`,
+    describeMissing: (grams: string) => {
+      return `faltam ${grams} g`
+    },
+    describeExceeded: (grams: string) => {
+      return `passou ${grams} g`
+    },
   },
   guidance: {
     missingSource: {
@@ -107,16 +145,21 @@ const DIET_EDITOR_COPY = {
     ON_TARGET: "Com ele, a refeição bate a meta",
     CLOSE: "Com ele, falta pouco para a meta",
   },
-  addSuggestion: (foodName: string) => `Adicionar ${foodName}`,
+  addSuggestion: (foodName: string) => {
+    return `Adicionar ${foodName}`
+  },
   rename: {
     title: "Nome da dieta",
     save: "Salvar",
     untitled: "Dar um nome à dieta",
-    describeButton: (name: string) => `Renomear dieta ${name}`,
+    describeButton: (name: string) => {
+      return `Renomear dieta ${name}`
+    },
   },
   describeConflict: "Pode não combinar com suas restrições",
-  describeUnrecognizedLabels: (labels: string) =>
-    `O app não reconhece: ${labels}. Confira os alimentos por conta própria.`,
+  describeUnrecognizedLabels: (labels: string) => {
+    return `O app não reconhece: ${labels}. Confira os alimentos por conta própria.`
+  },
   saveNew: "Salvar dieta",
   saveEdit: "Salvar alterações",
   created: "Dieta criada",

@@ -1,26 +1,22 @@
-import { useQuery } from "@tanstack/react-query"
 import { useEffect } from "react"
-import { motion } from "@/constants/theme"
-import { toast } from "@/infrastructure/lib/toast"
-import { weightReminderService } from "@/infrastructure/notifications/weight-reminder-service"
+import { notificationController } from "@/application/controllers/notification-controller"
+import { useGetUserTimezone } from "@/application/hooks/data/user/use-get-user-timezone"
+import { useWeightReminder } from "@/application/stores/weight-reminder"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
-import { meOptions } from "@/presentation/hooks/data/user/use-me"
-import { useWeightReminder } from "@/presentation/stores/weight-reminder"
+import { toast } from "@/shared/lib/toast"
+import { motion } from "@/shared/theme"
 
-export const useWeightReminderSync = () => {
+export function useWeightReminderSync() {
   const {
     state: { settings },
   } = useWeightReminder()
 
-  const { data: timezone } = useQuery({
-    ...meOptions(),
-    select: user => user.profile?.timezone,
-  })
+  const { data: timezone } = useGetUserTimezone()
 
   useEffect(() => {
-    const syncReminder = async () => {
+    async function syncReminder() {
       try {
-        await weightReminderService.sync({
+        await notificationController.syncWeightReminders({
           settings,
           timezone,
         })

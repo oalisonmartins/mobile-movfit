@@ -7,15 +7,17 @@ interface RootProps {
   accessibilityLabel: string
 }
 
-export const Root = ({ children, accessibilityLabel }: RootProps) => (
-  <View
-    accessibilityRole="tablist"
-    accessibilityLabel={accessibilityLabel}
-    style={styles.container}
-  >
-    {children}
-  </View>
-)
+export function Root({ children, accessibilityLabel }: RootProps) {
+  return (
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={accessibilityLabel}
+      style={styles.container}
+    >
+      {children}
+    </View>
+  )
+}
 
 const styles = StyleSheet.create({
   container: {

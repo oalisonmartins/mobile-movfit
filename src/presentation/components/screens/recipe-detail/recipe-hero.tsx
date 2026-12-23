@@ -8,14 +8,14 @@ import {
 import { Pressable, View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import { RecipeCover } from "@/presentation/components/screens/recipes/recipe-cover"
 import {
   COVER_ICON_SIZE,
   HERO_HEIGHT,
-} from "@/constants/recipe-detail/recipe-hero"
-import { motion, radii, sizes, spacing } from "@/constants/theme"
-import { RecipeCover } from "@/presentation/components/screens/recipes/recipe-cover"
+} from "@/presentation/constants/recipe-detail/recipe-hero"
 import { RECIPE_DETAIL_COPY } from "@/presentation/copies/screens/recipe-detail"
-import { withAlpha } from "@/utils/colors/with-alpha"
+import { withAlpha } from "@/shared/helpers/colors/with-alpha"
+import { motion, radii, sizes, spacing } from "@/shared/theme"
 
 interface RecipeHeroProps {
   imageUrl: string | null
@@ -25,37 +25,41 @@ interface RecipeHeroProps {
   onMore: () => void
 }
 
-export const RecipeHero = ({
+export function RecipeHero({
   imageUrl,
   category,
   onBack,
   onEdit,
   onMore,
-}: RecipeHeroProps) => {
+}: RecipeHeroProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const insets = useSafeAreaInsets()
   const { recipes } = colors
 
-  const renderButton = (
+  function renderButton(
     ButtonIcon: LucideIcon,
     accessibilityLabel: string,
     onPress: () => void,
-  ) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.button,
-        { backgroundColor: recipes.coverButton },
-        pressed && styles.pressed,
-      ]}
-    >
-      <ButtonIcon size={sizes.icon.lg} color={recipes.coverButtonIcon} />
-    </Pressable>
-  )
+  ) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        style={({ pressed }) => {
+          return [
+            styles.button,
+            { backgroundColor: recipes.coverButton },
+            pressed && styles.pressed,
+          ]
+        }}
+      >
+        <ButtonIcon size={sizes.icon.lg} color={recipes.coverButtonIcon} />
+      </Pressable>
+    )
+  }
 
   return (
     <RecipeCover

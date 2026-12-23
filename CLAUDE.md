@@ -45,21 +45,36 @@ Entre outras bibliotecas auxiliares.
 
 ## Estrutura do projeto
 
-Visão geral das pastas principais dentro de `src/`:
+O código em `src/` está organizado por camada. Dentro de cada camada, agrupe os arquivos por funcionalidade quando houver várias telas, hooks ou operações relacionadas.
 
-| Pasta | Conteúdo |
+| Camada | Responsabilidade |
 | --- | --- |
-| `app/` | Telas e rotas (Expo Router), organizadas em grupos como `(auth)`, `(onboarding)` e `(panel)` |
-| `components/` | Componentes de UI reutilizáveis |
-| `api/` | Tratamento de erros e mocks da API |
-| `hooks/` | Hooks personalizados, incluindo `queries` e `mutations` |
-| `stores/` | Stores globais (Zustand), como sessão, tema e preferências |
-| `schemas/` | Schemas de validação (Zod) |
-| `contexts/` | Contextos React |
-| `lib/` | Configuração de bibliotecas (Axios, TanStack Query) |
-| `constants/`, `enums/`, `types/`, `utils/` | Constantes, enums, tipos e funções utilitárias |
+| `app/` | Rotas e layouts do Expo Router. Inclui os grupos `(auth)` e `(panel)` e caminhos como `onboarding/` e `workout/`. |
+| `presentation/` | Telas, navegação, formulários, textos da interface e componentes integrados aos dados do aplicativo. |
+| `application/` | Controllers, casos de uso, adaptadores de domínio, hooks de dados, cache, stores e coordenação de sincronizações. |
+| `domain/` | Regras de negócio, cálculos, constantes, enums e tipos específicos do domínio. |
+| `infrastructure/` | Repositórios HTTP, configuração do Axios, armazenamento, notificações e integração com o dispositivo. |
+| `shared/` | Contratos de repositórios, tipos comuns, tema, componentes e hooks reutilizáveis independentes das demais camadas. |
 
-Documentação complementar em `docs/` (ex.: `API_MAP.md`, com o mapa dos endpoints da API).
+Cada camada mantém suas próprias pastas de `constants/`, `helpers/`, `hooks/` e `types/` conforme necessário. Use `helpers/` para funções auxiliares. Reserve `shared/` para código comum a várias funcionalidades ou camadas.
+
+### Telas e componentes
+
+- Organize as telas em `presentation/screens/` e seus hooks em `presentation/hooks/screens/`, mantendo o mesmo agrupamento por funcionalidade. Os hooks de componentes ficam em `presentation/hooks/components/`.
+- Coloque componentes reutilizáveis em `shared/components/`. Mantenha a integração com navegação, consultas e stores em `presentation/components/`.
+- Use `presentation/stores/` para o estado da interface e `application/stores/` para o estado da aplicação, como sessão e histórico de treinos.
+
+### Consultas e operações
+
+Os hooks de `application/hooks/data/` gerenciam o ciclo de vida das consultas e mutações do TanStack Query. Use o prefixo `useGet` apenas nos hooks que executam consultas diretamente. As chaves de consulta e as atualizações otimistas ficam em `application/lib/query/`.
+
+Mesmo nas consultas simples, o hook chama um controller de `application/controllers/`. O controller coordena os casos de uso de `application/usecases/`. Cada caso de uso que acessa um repositório recebe pelo construtor os métodos necessários da interface definida em `shared/contracts/repositories/`.
+
+Por exemplo, `useGetDiet` chama `dietController.getDiet`, que executa `GetDietUseCase`. O módulo do controller injeta `HttpDietRepository` como implementação de `DietRepository`. Os repositórios, DTOs e conversores ficam em `infrastructure/http/repositories/`, `infrastructure/http/types/` e `infrastructure/http/mappers/`, respectivamente.
+
+A apresentação e a infraestrutura não importam uma à outra nem acessam o domínio diretamente. A aplicação expõe as regras de negócio por meio de casos de uso e adaptadores em `application/adapters/`.
+
+Consulte o [mapa de endpoints da API](docs/API_MAP.md).
 
 ## Comandos principais
 

@@ -1,12 +1,12 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
 import {
   LETTER_FONT_SIZE,
   LETTER_WIDTH,
-} from "@/constants/workout/next-workout-row"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/next-workout-row"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
 
 interface NextWorkoutRowProps {
   letter: string
@@ -16,13 +16,13 @@ interface NextWorkoutRowProps {
   onPress: () => void
 }
 
-export const NextWorkoutRow = ({
+export function NextWorkoutRow({
   letter,
   label,
   name,
   accessibilityLabel,
   onPress,
-}: NextWorkoutRowProps) => {
+}: NextWorkoutRowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -32,7 +32,9 @@ export const NextWorkoutRow = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
+      style={({ pressed }) => {
+        return [styles.container, pressed && styles.pressed]
+      }}
     >
       <Text style={styles.letter} color={colors.area.workout.accent}>
         {letter}
@@ -57,27 +59,29 @@ export const NextWorkoutRow = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3.5],
-    paddingVertical: spacing[3.5],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii["2xl"],
-    backgroundColor: theme.colors.surface.card,
-  },
-  pressed: {
-    opacity: motion.pressedOpacity,
-  },
-  letter: {
-    width: LETTER_WIDTH,
-    textAlign: "center",
-    fontFamily: fonts.extrabold,
-    fontSize: LETTER_FONT_SIZE,
-    lineHeight: LETTER_FONT_SIZE + spacing[1],
-  },
-  texts: {
-    flex: 1,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3.5],
+      paddingVertical: spacing[3.5],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii["2xl"],
+      backgroundColor: theme.colors.surface.card,
+    },
+    pressed: {
+      opacity: motion.pressedOpacity,
+    },
+    letter: {
+      width: LETTER_WIDTH,
+      textAlign: "center",
+      fontFamily: fonts.extrabold,
+      fontSize: LETTER_FONT_SIZE,
+      lineHeight: LETTER_FONT_SIZE + spacing[1],
+    },
+    texts: {
+      flex: 1,
+    },
+  }
+})

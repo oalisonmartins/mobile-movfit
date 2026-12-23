@@ -1,2 +1,3 @@
-export const isSecureUrl = (url: string) =>
-  url.startsWith("https://") || (__DEV__ && url.startsWith("http://"))
+export function isSecureUrl(url: string) {
+  return url.startsWith("https://") || (__DEV__ && url.startsWith("http://"))
+}

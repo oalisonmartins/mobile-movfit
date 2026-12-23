@@ -1,14 +1,14 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
-import { clampProgress } from "@/utils/numbers/clamp-progress"
+import { Text } from "@/shared/components/text"
+import { clampProgress } from "@/shared/helpers/numbers/clamp-progress"
 
 interface ProgressProps {
   completed: number
   total: number
 }
 
-export const Progress = ({ completed, total }: ProgressProps) => {
+export function Progress({ completed, total }: ProgressProps) {
   const {
     theme: { colors, radii, sizes, spacing },
   } = useUnistyles()

@@ -10,7 +10,7 @@ interface RootProps {
   series: MeasurementComparisonSeries[]
 }
 
-export const Root = ({ children, dates, series }: RootProps) => {
+export function Root({ children, dates, series }: RootProps) {
   const {
     theme: { spacing },
   } = useUnistyles()

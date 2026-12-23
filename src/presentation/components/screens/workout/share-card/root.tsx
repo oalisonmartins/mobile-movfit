@@ -1,13 +1,13 @@
 import type { ReactNode } from "react"
 import { View, type ViewStyle } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { colors, shadows } from "@/constants/theme"
 import {
   PADDING_BOTTOM,
   SHARE_CARD_WIDTH,
   TEXT_SHADOW_RADIUS,
-} from "@/constants/workout/share-card"
-import { ShareCardVariant } from "@/domain/types/workout-share"
+} from "@/presentation/constants/workout/share-card"
+import { ShareCardVariant } from "@/presentation/types/workout-share"
+import { colors, shadows } from "@/shared/theme"
 import { ShareCardContext } from "./context"
 
 interface RootProps {
@@ -15,7 +15,7 @@ interface RootProps {
   variant: ShareCardVariant
 }
 
-export const Root = ({ children, variant }: RootProps) => {
+export function Root({ children, variant }: RootProps) {
   const {
     theme: { radii, spacing },
   } = useUnistyles()

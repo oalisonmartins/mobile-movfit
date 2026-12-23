@@ -1,16 +1,16 @@
 import { Pressable } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ICON_SIZE } from "@/constants/recipe-editor/ingredient-editor"
-import { sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+import { ICON_SIZE } from "@/presentation/constants/recipe-editor/ingredient-editor"
 import { RECIPE_EDITOR_COPY } from "@/presentation/copies/screens/recipe-editor"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { sizes, spacing } from "@/shared/theme"
 
 interface AddProps {
   onPress: () => void
 }
 
-export const Add = ({ onPress }: AddProps) => {
+export function Add({ onPress }: AddProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -19,7 +19,9 @@ export const Add = ({ onPress }: AddProps) => {
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
+      style={({ pressed }) => {
+        return [styles.container, pressed && styles.pressed]
+      }}
     >
       <Icon name="plus" size={ICON_SIZE} color={colors.meal.addText} />
 

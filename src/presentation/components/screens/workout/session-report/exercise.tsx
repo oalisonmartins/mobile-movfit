@@ -1,23 +1,26 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import type { WorkoutSessionExercise } from "@/domain/types/workout-session"
-import { Delta } from "@/presentation/components/shared/delta"
-import { Panel } from "@/presentation/components/shared/panel"
-import { Text } from "@/presentation/components/shared/text"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { formatNumber } from "@/utils/numbers/format-number"
-import { fromKilograms } from "@/utils/units/from-kilograms"
-import { findPreviousExercise } from "@/utils/workouts/sessions/find-previous-exercise"
-import { getExerciseVolume } from "@/utils/workouts/sessions/get-exercise-volume"
-import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
-import { useSessionReport } from "./context"
+import { fromKilograms } from "@/application/adapters/units"
+import {
+  findPreviousExercise,
+  getExerciseVolume,
+} from "@/application/adapters/workout"
+import { formatDecimal } from "@/application/helpers/numbers/format-decimal"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { getSetLabels } from "@/presentation/helpers/workouts/sessions/get-set-labels"
+import { useSessionReport } from "@/presentation/hooks/components/use-session-report"
+import { Delta } from "@/shared/components/delta"
+import { Panel } from "@/shared/components/panel"
+import { Text } from "@/shared/components/text"
+import type { WorkoutSessionExercise } from "@/shared/contracts/workout"
 import { SetRow } from "./set-row"
 
 interface ExerciseProps {
   exercise: WorkoutSessionExercise
 }
 
-export const Exercise = ({ exercise }: ExerciseProps) => {
+export function Exercise({ exercise }: ExerciseProps) {
   const {
     theme: { spacing },
   } = useUnistyles()
@@ -58,6 +61,7 @@ export const Exercise = ({ exercise }: ExerciseProps) => {
 
         {!!(previousExercise && volumeDifference !== 0) && (
           <Delta
+            formatDecimal={formatDecimal}
             value={volumeDifference}
             unit={units.weight}
             tone={volumeDifference > 0 ? "success" : "neutral"}
@@ -66,15 +70,17 @@ export const Exercise = ({ exercise }: ExerciseProps) => {
       </View>
 
       <View>
-        {exercise.sets.map((workoutSet, setIndex) => (
-          <SetRow
-            key={workoutSet.id}
-            workoutSet={workoutSet}
-            label={labels[setIndex] ?? ""}
-            isBodyweight={exercise.isBodyweight}
-            isFirst={setIndex === 0}
-          />
-        ))}
+        {exercise.sets.map((workoutSet, setIndex) => {
+          return (
+            <SetRow
+              key={workoutSet.id}
+              workoutSet={workoutSet}
+              label={labels[setIndex] ?? ""}
+              isBodyweight={exercise.isBodyweight}
+              isFirst={setIndex === 0}
+            />
+          )
+        })}
       </View>
     </Panel.Root>
   )

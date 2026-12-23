@@ -5,16 +5,16 @@ import { StyleSheet } from "react-native-unistyles"
 import {
   ITEM_DONE_INTERVAL,
   ITEMS_DONE_BEFORE_RESPONSE,
-} from "@/constants/onboarding/creating-plan"
-import { spacing } from "@/constants/theme"
-import type { WeekDay } from "@/domain/enums/workout"
-import { BrandHalo } from "@/presentation/components/shared/brand-halo"
-import { Text } from "@/presentation/components/shared/text"
-import { getWeekDayLetters } from "@/presentation/components/shared/week-day-picker"
+} from "@/presentation/constants/onboarding/creating-plan"
 import {
   ONBOARDING_CREATING_COPY,
   WORKOUT_WEEK_COPY,
 } from "@/presentation/copies/screens/onboarding"
+import { BrandHalo } from "@/shared/components/brand-halo"
+import { Text } from "@/shared/components/text"
+import { getWeekDayLetters } from "@/shared/components/week-day-picker"
+import type { WeekDay } from "@/shared/enums/week-day"
+import { spacing } from "@/shared/theme"
 import { ChecklistItem } from "./checklist-item"
 import { ProgressRing } from "./progress-ring"
 
@@ -22,7 +22,7 @@ interface CreatingPlanProps {
   workoutWeekDays: WeekDay[]
 }
 
-export const CreatingPlan = ({ workoutWeekDays }: CreatingPlanProps) => {
+export function CreatingPlan({ workoutWeekDays }: CreatingPlanProps) {
   const insets = useSafeAreaInsets()
   const [doneCount, setDoneCount] = useState(0)
   const letters = [...getWeekDayLetters(workoutWeekDays).values()]
@@ -36,18 +36,22 @@ export const CreatingPlan = ({ workoutWeekDays }: CreatingPlanProps) => {
       return
     }
 
-    const timeout = setTimeout(
-      () => setDoneCount(current => current + 1),
-      ITEM_DONE_INTERVAL,
-    )
+    const timeout = setTimeout(() => {
+      setDoneCount(current => {
+        return current + 1
+      })
+    }, ITEM_DONE_INTERVAL)
 
-    return () => clearTimeout(timeout)
+    return () => {
+      clearTimeout(timeout)
+    }
   }, [doneCount])
 
-  const describeStatus = (isDone: boolean) =>
-    isDone
+  function describeStatus(isDone: boolean) {
+    return isDone
       ? ONBOARDING_CREATING_COPY.done
       : ONBOARDING_CREATING_COPY.calculating
+  }
 
   return (
     <View
@@ -103,26 +107,28 @@ export const CreatingPlan = ({ workoutWeekDays }: CreatingPlanProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flex: 1,
-    justifyContent: "space-between",
-    backgroundColor: theme.colors.surface.background,
-  },
-  hero: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing[6],
-  },
-  texts: {
-    gap: spacing[1.5],
-    paddingHorizontal: spacing[8],
-  },
-  center: {
-    textAlign: "center",
-  },
-  checklist: {
-    paddingHorizontal: spacing[8],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flex: 1,
+      justifyContent: "space-between",
+      backgroundColor: theme.colors.surface.background,
+    },
+    hero: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: spacing[6],
+    },
+    texts: {
+      gap: spacing[1.5],
+      paddingHorizontal: spacing[8],
+    },
+    center: {
+      textAlign: "center",
+    },
+    checklist: {
+      paddingHorizontal: spacing[8],
+    },
+  }
+})

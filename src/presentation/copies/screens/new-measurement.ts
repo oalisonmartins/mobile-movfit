@@ -1,12 +1,16 @@
 const NEW_MEASUREMENT_COPY = {
   close: "Cancelar medição",
   stepsLabel: "Progresso da medição",
-  describePosition: (position: number, total: number) =>
-    `Medida ${position} de ${total}`,
+  describePosition: (position: number, total: number) => {
+    return `Medida ${position} de ${total}`
+  },
   fieldLabel: "Circunferência",
-  describeInputLabel: (site: string, unit: string) => `${site} em ${unit}`,
-  describeLast: (value: string, date: string) =>
-    `Última vez: ${value} em ${date}`,
+  describeInputLabel: (site: string, unit: string) => {
+    return `${site} em ${unit}`
+  },
+  describeLast: (value: string, date: string) => {
+    return `Última vez: ${value} em ${date}`
+  },
   firstTime: "Primeira vez medindo este ponto",
   skip: "Pular",
   next: "Próxima",

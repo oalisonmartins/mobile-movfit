@@ -1,13 +1,13 @@
 import { ArrowDown, ArrowUp } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, sizes, spacing } from "@/constants/theme"
 import {
   UNIT_FONT_SIZE,
   VALUE_FONT_SIZE,
   VALUE_LINE_HEIGHT,
-} from "@/constants/weight/weight-panel"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/weight/weight-panel"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 interface SummaryProps {
   value: string | null
@@ -17,13 +17,13 @@ interface SummaryProps {
   description: string
 }
 
-export const Summary = ({
+export function Summary({
   value,
   unit,
   change,
   changeLabel,
   description,
-}: SummaryProps) => {
+}: SummaryProps) {
   const {
     theme: { colors },
   } = useUnistyles()

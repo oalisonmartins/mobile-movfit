@@ -3,8 +3,9 @@ const SOCIAL_SIGN_IN_COPY = {
   google: "Continuar com Google",
   divider: "ou com e-mail",
   genericError: "Não foi possível entrar agora. Tente novamente.",
-  errorWithCode: (code: string) =>
-    `Não foi possível entrar agora. Tente novamente. (código ${code})`,
+  errorWithCode: (code: string) => {
+    return `Não foi possível entrar agora. Tente novamente. (código ${code})`
+  },
   playServicesUnavailable:
     "O Google Play Services não está disponível ou precisa ser atualizado.",
   googleMisconfigured:

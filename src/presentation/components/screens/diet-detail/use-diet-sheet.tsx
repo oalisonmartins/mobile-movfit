@@ -5,13 +5,13 @@ import {
   TILE_RADIUS,
   TILE_SIZE,
   TITLE_FONT_SIZE,
-} from "@/constants/diet-detail/use-diet-sheet"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-detail/use-diet-sheet"
 import { DIET_DETAIL_COPY } from "@/presentation/copies/screens/diet-detail"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 const { confirm: COPY } = DIET_DETAIL_COPY
 
@@ -27,7 +27,7 @@ interface UseDietSheetProps {
   onClose: () => void
 }
 
-export const UseDietSheet = ({
+export function UseDietSheet({
   isVisible,
   title,
   description,
@@ -37,25 +37,27 @@ export const UseDietSheet = ({
   onUseAnyway,
   onAdjust,
   onClose,
-}: UseDietSheetProps) => {
+}: UseDietSheetProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { dietDetail } = colors
 
-  const renderStat = (label: string, value: string) => (
-    <View
-      accessible
-      accessibilityLabel={`${label}: ${value} kcal`}
-      style={[styles.stat, { backgroundColor: dietDetail.statBackground }]}
-    >
-      <Text variant="caption" tone="muted">
-        {label}
-      </Text>
+  function renderStat(label: string, value: string) {
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${label}: ${value} kcal`}
+        style={[styles.stat, { backgroundColor: dietDetail.statBackground }]}
+      >
+        <Text variant="caption" tone="muted">
+          {label}
+        </Text>
 
-      <Text style={styles.statValue}>{value}</Text>
-    </View>
-  )
+        <Text style={styles.statValue}>{value}</Text>
+      </View>
+    )
+  }
 
   return (
     <BottomSheet isVisible={isVisible} onClose={onClose} hasCloseButton={false}>

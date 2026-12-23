@@ -2,9 +2,9 @@ import { Sparkles } from "lucide-react-native"
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { TITLE_ICON_SIZE } from "@/constants/diet-editor/meal-block"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { TITLE_ICON_SIZE } from "@/presentation/constants/diet-editor/meal-block"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface RootProps {
   title: string
@@ -12,7 +12,7 @@ interface RootProps {
   children: ReactNode
 }
 
-export const Root = ({ title, description, children }: RootProps) => {
+export function Root({ title, description, children }: RootProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -35,19 +35,21 @@ export const Root = ({ title, description, children }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  card: {
-    gap: spacing[1.5],
-    padding: spacing[3],
-    borderRadius: radii["2xl"],
-    backgroundColor: theme.colors.surface.card,
-  },
-  guidance: {
-    gap: spacing[0.5],
-  },
-  title: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[1.5],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    card: {
+      gap: spacing[1.5],
+      padding: spacing[3],
+      borderRadius: radii["2xl"],
+      backgroundColor: theme.colors.surface.card,
+    },
+    guidance: {
+      gap: spacing[0.5],
+    },
+    title: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[1.5],
+    },
+  }
+})

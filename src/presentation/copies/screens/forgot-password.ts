@@ -10,7 +10,7 @@ const FORGOT_PASSWORD_COPY = {
     "Se houver uma conta com este e-mail, você vai receber um link para criar uma nova senha.",
   correctEmail: "Corrigir",
   correctEmailAccessibilityLabel: "Corrigir e-mail",
-  backToSignin: "Voltar para o login",
+  backToSignIn: "Voltar para o login",
   resend: "Reenviar link",
   resendSuccess: "Enviamos o link novamente",
   spamHint: "Não chegou? Olhe também a caixa de spam.",

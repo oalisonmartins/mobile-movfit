@@ -1,4 +1,4 @@
-import type { Food } from "@/domain/types/diet"
+import type { Food } from "@/shared/contracts/diet"
 
 export interface FoodsResponse {
   foods: Food[]

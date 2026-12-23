@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react"
+import { createContext } from "react"
 import type { MeasurementComparisonSeries } from "./types"
 
 interface MeasurementComparisonContextValue {
@@ -11,15 +11,3 @@ interface MeasurementComparisonContextValue {
 
 export const MeasurementComparisonContext =
   createContext<MeasurementComparisonContextValue | null>(null)
-
-export const useMeasurementComparison = () => {
-  const context = useContext(MeasurementComparisonContext)
-
-  if (!context) {
-    throw new Error(
-      "useMeasurementComparison must be used within MeasurementComparison.Root",
-    )
-  }
-
-  return context
-}

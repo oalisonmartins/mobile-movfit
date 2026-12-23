@@ -1,17 +1,17 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { WEEK_DAY_SHORT_LABELS } from "@/constants/labels"
-import { fonts, spacing } from "@/constants/theme"
-import { WEEK_DAYS, type WeekDay } from "@/domain/enums/workout"
-import { LetterTile } from "@/presentation/components/shared/letter-tile"
-import { Text } from "@/presentation/components/shared/text"
-import { getWeekDayLetters } from "@/presentation/components/shared/week-day-picker"
+import { LetterTile } from "@/shared/components/letter-tile"
+import { Text } from "@/shared/components/text"
+import { getWeekDayLetters } from "@/shared/components/week-day-picker"
+import { WEEK_DAY_SHORT_LABELS } from "@/shared/constants/week-day-labels"
+import { WEEK_DAYS, type WeekDay } from "@/shared/enums/week-day"
+import { fonts, spacing } from "@/shared/theme"
 
 interface WeekLettersProps {
   workoutWeekDays: WeekDay[]
 }
 
-export const WeekLetters = ({ workoutWeekDays }: WeekLettersProps) => {
+export function WeekLetters({ workoutWeekDays }: WeekLettersProps) {
   const lettersByWeekDay = getWeekDayLetters(workoutWeekDays)
 
   return (

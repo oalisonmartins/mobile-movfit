@@ -1,10 +1,7 @@
-import useWorkoutPlans from "@/presentation/hooks/screens/use-workout-plans"
-import { WorkoutPlansScreen } from "@/presentation/screens/workout-plans"
+import { useWorkoutPlans } from "@/presentation/hooks/screens/workout"
+import { WorkoutPlansScreen } from "@/presentation/screens/workout/workout-plans"
 
-const WorkoutPlansContainer = () => {
+export default function WorkoutPlansContainer() {
   const workoutPlans = useWorkoutPlans()
-
   return <WorkoutPlansScreen {...workoutPlans} />
 }
-
-export default WorkoutPlansContainer

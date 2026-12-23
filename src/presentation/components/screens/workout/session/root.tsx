@@ -2,17 +2,17 @@ import { type ReactNode, useState } from "react"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
 import {
+  findExerciseHistory,
+  findNextPendingSet,
+  findRecentExercisePerformances,
   PROGRESSION_HISTORY_LIMIT,
   RECENT_PERFORMANCES_LIMIT,
-} from "@/constants/progression"
-import type { WorkoutSession } from "@/domain/types/workout-session"
-import { useExerciseProgression } from "@/presentation/hooks/data/workout/use-exercise-progression"
+} from "@/application/adapters/workout"
+import { useGetExerciseProgression } from "@/application/hooks/data/workout/use-get-exercise-progression"
+import { useWorkoutSession } from "@/application/stores/workout-session"
 import { useSetTypeOptions } from "@/presentation/hooks/use-set-type-options"
 import { useWorkoutHistory } from "@/presentation/hooks/use-workout-history"
-import { useWorkoutSession } from "@/presentation/stores/workout-session"
-import { findExerciseHistory } from "@/utils/workouts/sessions/find-exercise-history"
-import { findNextPendingSet } from "@/utils/workouts/sessions/find-next-pending-set"
-import { findRecentExercisePerformances } from "@/utils/workouts/sessions/find-recent-exercise-performances"
+import type { WorkoutSession } from "@/shared/contracts/workout"
 import { type SetEditor, WorkoutSessionContext } from "./context"
 
 interface RootProps {
@@ -20,10 +20,10 @@ interface RootProps {
   session: WorkoutSession
 }
 
-export const Root = ({ children, session }: RootProps) => {
-  const currentExerciseIndex = useWorkoutSession(
-    ({ state }) => state.currentExerciseIndex,
-  )
+export function Root({ children, session }: RootProps) {
+  const currentExerciseIndex = useWorkoutSession(({ state }) => {
+    return state.currentExerciseIndex
+  })
   const sessions = useWorkoutHistory()
   const setTypeOptions = useSetTypeOptions()
   const [setEditor, setSetEditor] = useState<SetEditor | null>(null)
@@ -41,9 +41,13 @@ export const Root = ({ children, session }: RootProps) => {
     limit: PROGRESSION_HISTORY_LIMIT,
   })
   const workingTypeIds = setTypeOptions
-    .filter(option => option.category === "working")
-    .map(option => option.id)
-  const progression = useExerciseProgression({
+    .filter(option => {
+      return option.category === "working"
+    })
+    .map(option => {
+      return option.id
+    })
+  const progression = useGetExerciseProgression({
     exercise,
     history,
     workingTypeIds,
@@ -66,14 +70,26 @@ export const Root = ({ children, session }: RootProps) => {
         setTypeOptions,
         nextPendingSetId: nextPendingSet?.workoutSet.id ?? null,
         setEditor,
-        openSetEditor: editor => setSetEditor(editor),
-        closeSetEditor: () => setSetEditor(null),
+        openSetEditor: editor => {
+          setSetEditor(editor)
+        },
+        closeSetEditor: () => {
+          setSetEditor(null)
+        },
         isGuideOpen,
-        openGuide: () => setIsGuideOpen(true),
-        closeGuide: () => setIsGuideOpen(false),
+        openGuide: () => {
+          setIsGuideOpen(true)
+        },
+        closeGuide: () => {
+          setIsGuideOpen(false)
+        },
         isExerciseListOpen,
-        openExerciseList: () => setIsExerciseListOpen(true),
-        closeExerciseList: () => setIsExerciseListOpen(false),
+        openExerciseList: () => {
+          setIsExerciseListOpen(true)
+        },
+        closeExerciseList: () => {
+          setIsExerciseListOpen(false)
+        },
       }}
     >
       <View style={styles.container}>{children}</View>
@@ -81,9 +97,11 @@ export const Root = ({ children, session }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.surface.background,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.surface.background,
+    },
+  }
+})

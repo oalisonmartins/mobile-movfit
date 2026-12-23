@@ -6,7 +6,7 @@ interface ActionsProps {
   children: ReactNode
 }
 
-export const Actions = ({ children }: ActionsProps) => {
+export function Actions({ children }: ActionsProps) {
   const {
     theme: { spacing },
   } = useUnistyles()

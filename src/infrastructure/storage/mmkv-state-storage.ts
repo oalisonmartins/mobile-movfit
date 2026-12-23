@@ -12,18 +12,20 @@ interface ReadLegacyFirstInput {
   setItem: (name: string, value: string) => void
 }
 
-const readLegacyFirst = async ({
+async function readLegacyFirst({
   storage,
   name,
   setItem,
-}: ReadLegacyFirstInput): Promise<string | null> => {
+}: ReadLegacyFirstInput): Promise<string | null> {
   const legacyValue = await migrateLegacyItem({ name, target: { setItem } })
 
   return legacyValue ?? storage.getString(name) ?? null
 }
 
-const createMMKVStateStorage = (storage: MMKV): StateStorage<void> => {
-  const setItem = (name: string, value: string) => storage.set(name, value)
+function createMMKVStateStorage(storage: MMKV): StateStorage<void> {
+  function setItem(name: string, value: string) {
+    storage.set(name, value)
+  }
 
   return {
     getItem: name => {

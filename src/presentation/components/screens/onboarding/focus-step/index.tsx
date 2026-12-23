@@ -1,35 +1,35 @@
 import type { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { MAX_FOCUS_MUSCLES } from "@/constants/onboarding/focus-step"
-import { MUSCLE_OPTIONS } from "@/constants/options"
-import { spacing } from "@/constants/theme"
-import type { UnitSystem } from "@/domain/enums/profile"
-import type { EmphasizedMuscle } from "@/domain/enums/workout"
-import { ChoiceChip } from "@/presentation/components/shared/choice-chip"
-import { Field } from "@/presentation/components/shared/input"
+import type { UnitSystem } from "@/application/adapters/profile"
+import type { EmphasizedMuscle } from "@/application/adapters/workout"
+import { MAX_FOCUS_MUSCLES } from "@/presentation/constants/onboarding/focus-step"
+import { MUSCLE_OPTIONS } from "@/presentation/constants/options"
 import {
   describeFocusCount,
   ONBOARDING_FOCUS_COPY,
 } from "@/presentation/copies/screens/onboarding"
-import type { BodyMeasurementsSchemaDraft } from "@/presentation/schemas/onboarding"
-import { toggleArrayItem } from "@/utils/toggle-array-item"
+import type { DraftBodyMeasurementsSchema } from "@/presentation/schemas/onboarding"
+import { ChoiceChip } from "@/shared/components/choice-chip"
+import { Field } from "@/shared/components/input"
+import { toggleArrayItem } from "@/shared/helpers/toggle-array-item"
+import { spacing } from "@/shared/theme"
 import { MeasurementsCard } from "./measurements-card"
 
 interface FocusStepProps {
   muscles: EmphasizedMuscle[]
-  measurements: BodyMeasurementsSchemaDraft
+  measurements: DraftBodyMeasurementsSchema
   unitSystem: UnitSystem
   musclesError?: string
   measurementsErrors?: Merge<
     FieldError,
-    FieldErrorsImpl<BodyMeasurementsSchemaDraft>
+    FieldErrorsImpl<DraftBodyMeasurementsSchema>
   >
   onMusclesChange: (muscles: EmphasizedMuscle[]) => void
-  onMeasurementsChange: (measurements: BodyMeasurementsSchemaDraft) => void
+  onMeasurementsChange: (measurements: DraftBodyMeasurementsSchema) => void
 }
 
-export const FocusStep = ({
+export function FocusStep({
   muscles,
   measurements,
   unitSystem,
@@ -37,16 +37,18 @@ export const FocusStep = ({
   measurementsErrors,
   onMusclesChange,
   onMeasurementsChange,
-}: FocusStepProps) => {
+}: FocusStepProps) {
   const isFull = muscles.length >= MAX_FOCUS_MUSCLES
 
-  const toggleMuscle = (muscle: EmphasizedMuscle) => {
+  function toggleMuscle(muscle: EmphasizedMuscle) {
     const nextMuscles = toggleArrayItem(muscles, muscle)
 
     onMusclesChange(nextMuscles)
     onMeasurementsChange(
       Object.fromEntries(
-        nextMuscles.map(selected => [selected, measurements[selected] ?? ""]),
+        nextMuscles.map(selected => {
+          return [selected, measurements[selected] ?? ""]
+        }),
       ),
     )
   }
@@ -70,7 +72,9 @@ export const FocusStep = ({
                 label={option.label}
                 isSelected={isSelected}
                 isDisabled={isFull && !isSelected}
-                onPress={() => toggleMuscle(option.value)}
+                onPress={() => {
+                  toggleMuscle(option.value)
+                }}
               />
             )
           })}

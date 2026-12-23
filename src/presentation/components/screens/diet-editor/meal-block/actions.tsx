@@ -4,11 +4,12 @@ import {
   BORDER_WIDTH,
   BUTTON_HEIGHT,
   ICON_SIZE,
-} from "@/constants/diet-editor/meal-block"
-import { motion, radii, spacing } from "@/constants/theme"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-editor/meal-block"
 import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { motion, radii, spacing } from "@/shared/theme"
+import type { IconName } from "@/shared/types/icon"
 
 interface ActionsProps {
   mealName: string
@@ -17,40 +18,44 @@ interface ActionsProps {
   onAddRecipe: () => void
 }
 
-export const Actions = ({
+export function Actions({
   mealName,
   hasItems,
   onAddFood,
   onAddRecipe,
-}: ActionsProps) => {
+}: ActionsProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { dietEditor } = colors
 
-  const renderButton = (
+  function renderButton(
     icon: IconName,
     label: string,
     accessibilityLabel: string,
     onPress: () => void,
-  ) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.button,
-        { borderColor: dietEditor.dashedBorder },
-        pressed && styles.pressed,
-      ]}
-    >
-      <Icon name={icon} size={ICON_SIZE} color={dietEditor.dashedIcon} />
+  ) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        style={({ pressed }) => {
+          return [
+            styles.button,
+            { borderColor: dietEditor.dashedBorder },
+            pressed && styles.pressed,
+          ]
+        }}
+      >
+        <Icon name={icon} size={ICON_SIZE} color={dietEditor.dashedIcon} />
 
-      <Text variant="label" color={dietEditor.dashedText}>
-        {label}
-      </Text>
-    </Pressable>
-  )
+        <Text variant="label" color={dietEditor.dashedText}>
+          {label}
+        </Text>
+      </Pressable>
+    )
+  }
 
   return (
     <View

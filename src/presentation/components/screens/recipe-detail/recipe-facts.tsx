@@ -1,8 +1,8 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { VALUE_FONT_SIZE } from "@/constants/recipe-detail/recipe-facts"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { VALUE_FONT_SIZE } from "@/presentation/constants/recipe-detail/recipe-facts"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 type Fact = {
   key: string
@@ -15,7 +15,7 @@ interface RecipeFactsProps {
   facts: Fact[]
 }
 
-export const RecipeFacts = ({ facts }: RecipeFactsProps) => {
+export function RecipeFacts({ facts }: RecipeFactsProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -23,28 +23,30 @@ export const RecipeFacts = ({ facts }: RecipeFactsProps) => {
 
   return (
     <View style={[styles.card, { backgroundColor: recipes.card }]}>
-      {facts.map((fact, factIndex) => (
-        <View
-          key={fact.key}
-          accessible
-          accessibilityLabel={`${fact.value} ${fact.label}`}
-          style={[
-            styles.fact,
-            factIndex > 0 && {
-              borderLeftWidth: 1,
-              borderLeftColor: recipes.divider,
-            },
-          ]}
-        >
-          <Text style={styles.value} color={fact.color}>
-            {fact.value}
-          </Text>
+      {facts.map((fact, factIndex) => {
+        return (
+          <View
+            key={fact.key}
+            accessible
+            accessibilityLabel={`${fact.value} ${fact.label}`}
+            style={[
+              styles.fact,
+              factIndex > 0 && {
+                borderLeftWidth: 1,
+                borderLeftColor: recipes.divider,
+              },
+            ]}
+          >
+            <Text style={styles.value} color={fact.color}>
+              {fact.value}
+            </Text>
 
-          <Text variant="micro" tone="muted">
-            {fact.label}
-          </Text>
-        </View>
-      ))}
+            <Text variant="micro" tone="muted">
+              {fact.label}
+            </Text>
+          </View>
+        )
+      })}
     </View>
   )
 }

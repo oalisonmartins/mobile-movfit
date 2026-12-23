@@ -6,20 +6,17 @@ import {
   SUGGESTED_FONT_SIZE,
   SUGGESTED_LETTER_SPACING,
   SUGGESTED_LINE_HEIGHT,
-} from "@/constants/macro-target/suggestion-sheet"
-import { fonts, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/macro-target/suggestion-sheet"
 import { MACRO_TARGET_SUGGESTION_COPY } from "@/presentation/copies/screens/macro-target-suggestion"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 interface ComparisonProps {
   currentLabel: string
   suggestedLabel: string
 }
 
-export const Comparison = ({
-  currentLabel,
-  suggestedLabel,
-}: ComparisonProps) => {
+export function Comparison({ currentLabel, suggestedLabel }: ComparisonProps) {
   const {
     theme: { colors },
   } = useUnistyles()

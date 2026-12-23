@@ -23,10 +23,11 @@ const PREFERENCES_COPY = {
     title: "Sua meta",
     description: "Veja como ela é calculada e deixe mais precisa",
   },
-  describeTargetPrecision: (level: string, missingCount: number) =>
-    missingCount === 0
+  describeTargetPrecision: (level: string, missingCount: number) => {
+    return missingCount === 0
       ? `Precisão ${level.toLowerCase()} · veja como é calculada`
-      : `Precisão ${level.toLowerCase()} · ${missingCount === 1 ? "1 dado opcional" : `${missingCount} dados opcionais`} para melhorar`,
+      : `Precisão ${level.toLowerCase()} · ${missingCount === 1 ? "1 dado opcional" : `${missingCount} dados opcionais`} para melhorar`
+  },
   caloriesUnit: "kcal por dia",
   goals: {
     protein: "Proteína",
@@ -35,12 +36,16 @@ const PREFERENCES_COPY = {
     hydration: "Água",
   },
   goalsHint: "O app recalcula sozinho quando algo abaixo muda.",
-  describeTarget: (weight: string, unit: string) => `meta ${weight} ${unit}`,
-  describeMeals: (count: number) =>
-    count === 1 ? "1 refeição" : `${count} refeições`,
+  describeTarget: (weight: string, unit: string) => {
+    return `meta ${weight} ${unit}`
+  },
+  describeMeals: (count: number) => {
+    return count === 1 ? "1 refeição" : `${count} refeições`
+  },
   noRestrictions: "sem restrições",
-  describeDays: (count: number) =>
-    count === 1 ? "1 dia por semana" : `${count} dias por semana`,
+  describeDays: (count: number) => {
+    return count === 1 ? "1 dia por semana" : `${count} dias por semana`
+  },
   save: "Salvar",
   saved: "Preferências salvas e metas recalculadas",
   invalidSection: "Esta seção não existe.",
@@ -48,7 +53,9 @@ const PREFERENCES_COPY = {
     title: "Exercícios que você não faz",
     description: "Eles ficam fora dos planos gerados e das sugestões.",
     restore: "Voltar a sugerir",
-    describeRestore: (name: string) => `Voltar a sugerir ${name}`,
+    describeRestore: (name: string) => {
+      return `Voltar a sugerir ${name}`
+    },
   },
 } as const
 

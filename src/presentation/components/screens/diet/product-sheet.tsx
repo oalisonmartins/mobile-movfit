@@ -10,13 +10,14 @@ import {
   TILE_RADIUS,
   TILE_SIZE,
   TITLE_FONT_SIZE,
-} from "@/constants/diet/product-sheet"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet/product-sheet"
 import { PRODUCT_SHEET_COPY } from "@/presentation/copies/screens/add-food"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
+import type { IconName } from "@/shared/types/icon"
 
 type Fact = {
   key: string
@@ -48,7 +49,7 @@ interface ProductSheetProps {
   onClose: () => void
 }
 
-export const ProductSheet = ({
+export function ProductSheet({
   isVisible,
   icon,
   title,
@@ -64,33 +65,37 @@ export const ProductSheet = ({
   onIncrease,
   onConfirm,
   onClose,
-}: ProductSheetProps) => {
+}: ProductSheetProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { productSheet } = colors
 
-  const renderStepperButton = (
+  function renderStepperButton(
     StepIcon: typeof Minus,
     accessibilityLabel: string,
     isEnabled: boolean,
     onPress: () => void,
-  ) => (
-    <Pressable
-      onPress={onPress}
-      disabled={!isEnabled}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: !isEnabled }}
-      style={({ pressed }) => [
-        styles.stepperButton,
-        { borderColor: productSheet.stepperBorder },
-        (pressed || !isEnabled) && styles.dimmed,
-      ]}
-    >
-      <StepIcon size={sizes.icon.md} color={productSheet.stepperIcon} />
-    </Pressable>
-  )
+  ) {
+    return (
+      <Pressable
+        onPress={onPress}
+        disabled={!isEnabled}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={{ disabled: !isEnabled }}
+        style={({ pressed }) => {
+          return [
+            styles.stepperButton,
+            { borderColor: productSheet.stepperBorder },
+            (pressed || !isEnabled) && styles.dimmed,
+          ]
+        }}
+      >
+        <StepIcon size={sizes.icon.md} color={productSheet.stepperIcon} />
+      </Pressable>
+    )
+  }
 
   return (
     <BottomSheet isVisible={isVisible} onClose={onClose} hasCloseButton={false}>
@@ -155,24 +160,28 @@ export const ProductSheet = ({
       </View>
 
       <View style={styles.facts}>
-        {facts.map(fact => (
-          <View
-            key={fact.key}
-            accessible
-            accessibilityLabel={`${fact.value} ${fact.label}`}
-            style={styles.fact}
-          >
-            <Text style={styles.factValue}>{fact.value}</Text>
+        {facts.map(fact => {
+          return (
+            <View
+              key={fact.key}
+              accessible
+              accessibilityLabel={`${fact.value} ${fact.label}`}
+              style={styles.fact}
+            >
+              <Text style={styles.factValue}>{fact.value}</Text>
 
-            <View style={styles.factLabel}>
-              <View style={[styles.factDot, { backgroundColor: fact.color }]} />
+              <View style={styles.factLabel}>
+                <View
+                  style={[styles.factDot, { backgroundColor: fact.color }]}
+                />
 
-              <Text variant="caption" tone="muted" numberOfLines={1}>
-                {fact.label}
-              </Text>
+                <Text variant="caption" tone="muted" numberOfLines={1}>
+                  {fact.label}
+                </Text>
+              </View>
             </View>
-          </View>
-        ))}
+          )
+        })}
       </View>
 
       <View style={styles.actions}>

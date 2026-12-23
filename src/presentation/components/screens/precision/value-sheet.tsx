@@ -1,10 +1,10 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { Input } from "@/presentation/components/shared/input"
 import { PRECISION_COPY } from "@/presentation/copies/screens/precision"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { Input } from "@/shared/components/input"
+import { spacing } from "@/shared/theme"
 
 interface ValueSheetProps {
   isVisible: boolean
@@ -23,7 +23,7 @@ interface ValueSheetProps {
   onClose: () => void
 }
 
-export const ValueSheet = ({
+export function ValueSheet({
   isVisible,
   title,
   description,
@@ -38,45 +38,47 @@ export const ValueSheet = ({
   onSave,
   onClear,
   onClose,
-}: ValueSheetProps) => (
-  <BottomSheet
-    isVisible={isVisible}
-    onClose={onClose}
-    title={title}
-    description={description}
-  >
-    <Input
-      label={inputLabel}
-      placeholder={placeholder}
-      unit={unit}
-      keyboardType="number-pad"
-      value={value}
-      onChangeText={onChangeText}
-      error={error}
-      returnKeyType="done"
-      onSubmitEditing={onSave}
-    />
-
-    <View style={styles.actions}>
-      <Button
-        label={PRECISION_COPY.save}
-        size="lg"
-        isLoading={isSaving}
-        isDisabled={isSaving || value.trim() === ""}
-        onPress={onSave}
-        isFullWidth
+}: ValueSheetProps) {
+  return (
+    <BottomSheet
+      isVisible={isVisible}
+      onClose={onClose}
+      title={title}
+      description={description}
+    >
+      <Input
+        label={inputLabel}
+        placeholder={placeholder}
+        unit={unit}
+        keyboardType="number-pad"
+        value={value}
+        onChangeText={onChangeText}
+        error={error}
+        returnKeyType="done"
+        onSubmitEditing={onSave}
       />
 
-      <Button
-        label={clearLabel}
-        variant="ghost"
-        isDisabled={isSaving}
-        onPress={onClear}
-        isFullWidth
-      />
-    </View>
-  </BottomSheet>
-)
+      <View style={styles.actions}>
+        <Button
+          label={PRECISION_COPY.save}
+          size="lg"
+          isLoading={isSaving}
+          isDisabled={isSaving || value.trim() === ""}
+          onPress={onSave}
+          isFullWidth
+        />
+
+        <Button
+          label={clearLabel}
+          variant="ghost"
+          isDisabled={isSaving}
+          onPress={onClear}
+          isFullWidth
+        />
+      </View>
+    </BottomSheet>
+  )
+}
 
 const styles = StyleSheet.create({
   actions: {

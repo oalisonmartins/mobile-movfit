@@ -1,9 +1,14 @@
 // Mocks tipados para funcionalidades sem endpoint no backend — TODO.
 // Ver docs/API_MAP.md. Substituir pelas chamadas reais quando existirem.
-import type { Subscription } from "@/domain/types/subscription"
+import type { Subscription } from "@/shared/contracts/subscription"
 
-export const mockDelay = <T>(value: T, ms = 400) =>
-  new Promise<T>(resolve => setTimeout(() => resolve(value), ms))
+export function mockDelay<T>(value: T, ms = 400) {
+  return new Promise<T>(resolve => {
+    return setTimeout(() => {
+      resolve(value)
+    }, ms)
+  })
+}
 
 export const subscriptionMock: Subscription = {
   currentPlanId: "free",

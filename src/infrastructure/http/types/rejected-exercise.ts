@@ -1,4 +1,4 @@
-import type { RejectedExercise } from "@/domain/types/rejected-exercise"
+import type { RejectedExercise } from "@/shared/contracts/workout"
 
 export interface RejectedExercisesResponse {
   rejectedExercises: RejectedExercise[]

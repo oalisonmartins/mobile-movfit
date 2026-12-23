@@ -2,8 +2,8 @@ import { StyleSheet } from "react-native-unistyles"
 import {
   BUTTON_HEIGHT,
   LABEL_FONT_SIZE,
-} from "@/constants/hydration/quick-amounts"
-import { fonts, motion, radii } from "@/constants/theme"
+} from "@/presentation/constants/hydration/quick-amounts"
+import { fonts, motion, radii } from "@/shared/theme"
 
 export const styles = StyleSheet.create({
   button: {

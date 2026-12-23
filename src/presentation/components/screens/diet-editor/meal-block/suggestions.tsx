@@ -4,10 +4,10 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles"
 import {
   SUGGESTIONS_ROW_MIN_HEIGHT,
   TITLE_ICON_SIZE,
-} from "@/constants/diet-editor/meal-block"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-editor/meal-block"
 import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
 
 type Suggestion = {
   key: string
@@ -25,7 +25,7 @@ interface SuggestionsProps {
   suggestions: Suggestion[]
 }
 
-export const Suggestions = ({ guidance, suggestions }: SuggestionsProps) => {
+export function Suggestions({ guidance, suggestions }: SuggestionsProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -51,76 +51,84 @@ export const Suggestions = ({ guidance, suggestions }: SuggestionsProps) => {
         </Text>
       </View>
 
-      {suggestions.map(suggestion => (
-        <View key={suggestion.key} style={styles.row}>
-          <View style={styles.texts}>
-            <Text variant="body" style={styles.name} numberOfLines={1}>
-              {suggestion.name}
-            </Text>
-
-            <Text variant="caption" tone="muted">
-              {suggestion.description}
-            </Text>
-
-            {!!suggestion.outcome && (
-              <Text variant="captionStrong" color={dietEditor.onTarget}>
-                {suggestion.outcome}
+      {suggestions.map(suggestion => {
+        return (
+          <View key={suggestion.key} style={styles.row}>
+            <View style={styles.texts}>
+              <Text variant="body" style={styles.name} numberOfLines={1}>
+                {suggestion.name}
               </Text>
-            )}
-          </View>
 
-          <Pressable
-            onPress={suggestion.onAdd}
-            accessibilityRole="button"
-            accessibilityLabel={DIET_EDITOR_COPY.addSuggestion(suggestion.name)}
-            style={({ pressed }) => [styles.add, pressed && styles.pressed]}
-          >
-            <Plus size={sizes.icon.md} color={colors.text.primary} />
-          </Pressable>
-        </View>
-      ))}
+              <Text variant="caption" tone="muted">
+                {suggestion.description}
+              </Text>
+
+              {!!suggestion.outcome && (
+                <Text variant="captionStrong" color={dietEditor.onTarget}>
+                  {suggestion.outcome}
+                </Text>
+              )}
+            </View>
+
+            <Pressable
+              onPress={suggestion.onAdd}
+              accessibilityRole="button"
+              accessibilityLabel={DIET_EDITOR_COPY.addSuggestion(
+                suggestion.name,
+              )}
+              style={({ pressed }) => {
+                return [styles.add, pressed && styles.pressed]
+              }}
+            >
+              <Plus size={sizes.icon.md} color={colors.text.primary} />
+            </Pressable>
+          </View>
+        )
+      })}
     </View>
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[1.5],
-    paddingTop: spacing[2.5],
-    paddingBottom: spacing[1],
-    borderTopWidth: 1,
-  },
-  guidance: {
-    gap: spacing[0.5],
-  },
-  title: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[1.5],
-  },
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2.5],
-    minHeight: SUGGESTIONS_ROW_MIN_HEIGHT,
-  },
-  texts: {
-    flex: 1,
-    gap: spacing[0.5],
-  },
-  name: {
-    fontFamily: fonts.semibold,
-  },
-  add: {
-    width: sizes.minTouch,
-    height: sizes.minTouch,
-    borderRadius: radii.full,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    borderColor: theme.colors.palette.line2,
-  },
-  pressed: {
-    opacity: motion.pressedOpacity,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[1.5],
+      paddingTop: spacing[2.5],
+      paddingBottom: spacing[1],
+      borderTopWidth: 1,
+    },
+    guidance: {
+      gap: spacing[0.5],
+    },
+    title: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[1.5],
+    },
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2.5],
+      minHeight: SUGGESTIONS_ROW_MIN_HEIGHT,
+    },
+    texts: {
+      flex: 1,
+      gap: spacing[0.5],
+    },
+    name: {
+      fontFamily: fonts.semibold,
+    },
+    add: {
+      width: sizes.minTouch,
+      height: sizes.minTouch,
+      borderRadius: radii.full,
+      borderWidth: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      borderColor: theme.colors.palette.line2,
+    },
+    pressed: {
+      opacity: motion.pressedOpacity,
+    },
+  }
+})

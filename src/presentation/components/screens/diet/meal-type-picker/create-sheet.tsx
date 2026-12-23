@@ -4,13 +4,13 @@ import { useUnistyles } from "react-native-unistyles"
 import {
   CUSTOM_MEAL_TYPE_NAME_MAX_LENGTH,
   CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH,
-} from "@/constants/meal-types"
-import type { MealTypeOption } from "@/domain/types/meal-type"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { Input } from "@/presentation/components/shared/input"
-import { isValidClock } from "@/utils/dates/is-valid-clock"
-import { maskClock } from "@/utils/masks/mask-clock"
+} from "@/application/adapters/diet"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { Input } from "@/shared/components/input"
+import type { MealTypeOption } from "@/shared/contracts/diet"
+import { isValidClock } from "@/shared/helpers/dates/is-valid-clock"
+import { maskClock } from "@/shared/helpers/masks/mask-clock"
 
 interface CreateSheetInput {
   name: string
@@ -29,12 +29,12 @@ interface CreateSheetErrors {
   time?: string
 }
 
-export const CreateSheet = ({
+export function CreateSheet({
   isVisible,
   options,
   onClose,
   onCreate,
-}: CreateSheetProps) => {
+}: CreateSheetProps) {
   const {
     theme: { spacing },
   } = useUnistyles()
@@ -52,16 +52,15 @@ export const CreateSheet = ({
     setErrors({})
   }, [isVisible])
 
-  const submit = () => {
+  function submit() {
     const trimmedName = name.trim()
     const nextErrors: CreateSheetErrors = {
       name:
         trimmedName.length < CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH
           ? `Use ao menos ${CUSTOM_MEAL_TYPE_NAME_MIN_LENGTH} caracteres`
-          : options.some(
-                option =>
-                  option.name.toLowerCase() === trimmedName.toLowerCase(),
-              )
+          : options.some(option => {
+                return option.name.toLowerCase() === trimmedName.toLowerCase()
+              })
             ? "Já existe uma refeição com esse nome"
             : undefined,
       time: isValidClock(time) ? undefined : "Horário inválido",
@@ -102,7 +101,9 @@ export const CreateSheet = ({
             placeholder="21:00"
             keyboardType="number-pad"
             value={time}
-            onChangeText={text => setTime(maskClock(text))}
+            onChangeText={text => {
+              setTime(maskClock(text))
+            }}
             error={errors.time}
             maxLength={5}
           />

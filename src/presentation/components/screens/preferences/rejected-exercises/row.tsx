@@ -1,9 +1,9 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { SUGGESTIONS_ROW_MIN_HEIGHT } from "@/constants/diet-editor/meal-block"
-import { spacing } from "@/constants/theme"
-import { Button } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
+import { SUGGESTIONS_ROW_MIN_HEIGHT } from "@/presentation/constants/diet-editor/meal-block"
+import { Button } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
 
 interface RowProps {
   name: string
@@ -12,12 +12,12 @@ interface RowProps {
   onRestore: () => void
 }
 
-export const Row = ({
+export function Row({
   name,
   restoreLabel,
   restoreAccessibilityLabel,
   onRestore,
-}: RowProps) => {
+}: RowProps) {
   return (
     <View style={styles.row}>
       <Text variant="body" style={styles.name} numberOfLines={1}>

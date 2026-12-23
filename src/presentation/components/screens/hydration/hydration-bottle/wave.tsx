@@ -4,24 +4,26 @@ import {
   WAVE_HEIGHT,
   WAVE_OFFSET,
   WAVE_PATH,
-} from "@/constants/hydration/hydration-bottle"
+} from "@/presentation/constants/hydration/hydration-bottle"
 
 interface WaveProps {
   width: number
   color: string
 }
 
-export const Wave = ({ width, color }: WaveProps) => (
-  <Svg
-    width={width}
-    height={WAVE_HEIGHT}
-    viewBox={`0 0 132 ${WAVE_HEIGHT}`}
-    preserveAspectRatio="none"
-    style={styles.wave}
-  >
-    <Path d={WAVE_PATH} fill={color} />
-  </Svg>
-)
+export function Wave({ width, color }: WaveProps) {
+  return (
+    <Svg
+      width={width}
+      height={WAVE_HEIGHT}
+      viewBox={`0 0 132 ${WAVE_HEIGHT}`}
+      preserveAspectRatio="none"
+      style={styles.wave}
+    >
+      <Path d={WAVE_PATH} fill={color} />
+    </Svg>
+  )
+}
 
 const styles = StyleSheet.create({
   wave: {

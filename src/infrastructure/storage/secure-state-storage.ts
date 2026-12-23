@@ -10,24 +10,27 @@ import { userStateStorage } from "./mmkv-state-storage"
 
 const INVALID_KEY_CHARACTERS = /[^\w.-]/g
 
-const toSecureStoreKey = (name: string) =>
-  name.replace(INVALID_KEY_CHARACTERS, "_")
+function toSecureStoreKey(name: string) {
+  return name.replace(INVALID_KEY_CHARACTERS, "_")
+}
 
-const setSecureItem = async (name: string, value: string) => {
+async function setSecureItem(name: string, value: string) {
   await SecureStore.setItemAsync(toSecureStoreKey(name), value)
 }
 
-const removeSecureItem = async (name: string) => {
+async function removeSecureItem(name: string) {
   await SecureStore.deleteItemAsync(toSecureStoreKey(name))
 }
 
 const INSTALL_MARKER_PREFIX = "@movfit:secure-installed:"
 
-const toInstallMarkerKey = (name: string) => `${INSTALL_MARKER_PREFIX}${name}`
+function toInstallMarkerKey(name: string) {
+  return `${INSTALL_MARKER_PREFIX}${name}`
+}
 
 const pendingInstallResets = new Map<string, Promise<void>>()
 
-const runInstallReset = async (name: string) => {
+async function runInstallReset(name: string) {
   try {
     await removeSecureItem(name)
     deviceStorage.set(toInstallMarkerKey(name), true)
@@ -36,7 +39,7 @@ const runInstallReset = async (name: string) => {
   }
 }
 
-const removeItemFromPreviousInstall = (name: string): Promise<void> => {
+function removeItemFromPreviousInstall(name: string): Promise<void> {
   if (deviceStorage.getBoolean(toInstallMarkerKey(name)) === true) {
     return Promise.resolve()
   }

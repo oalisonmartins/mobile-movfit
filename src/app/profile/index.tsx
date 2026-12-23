@@ -1,10 +1,7 @@
-import useProfileOverview from "@/presentation/hooks/screens/use-profile-overview"
-import { ProfileScreen } from "@/presentation/screens/profile"
+import { useProfileOverview } from "@/presentation/hooks/screens/profile"
+import { ProfileScreen } from "@/presentation/screens/profile/profile"
 
-const ProfileContainer = () => {
+export default function ProfileContainer() {
   const profileOverview = useProfileOverview()
-
   return <ProfileScreen {...profileOverview} />
 }
-
-export default ProfileContainer

@@ -1,14 +1,14 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { sizes, spacing } from "@/constants/theme"
+import { StreakLine } from "@/presentation/components/screens/workout/streak-line"
 import {
   TITLE_FONT_SIZE,
   TITLE_LETTER_SPACING,
   TITLE_LINE_HEIGHT,
-} from "@/constants/workout/week-summary"
-import { StreakLine } from "@/presentation/components/screens/workout/streak-line"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/week-summary"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { sizes, spacing } from "@/shared/theme"
 
 interface WeekSummaryProps {
   eyebrow: string
@@ -16,11 +16,7 @@ interface WeekSummaryProps {
   streakDays?: number
 }
 
-export const WeekSummary = ({
-  eyebrow,
-  title,
-  streakDays,
-}: WeekSummaryProps) => {
+export function WeekSummary({ eyebrow, title, streakDays }: WeekSummaryProps) {
   const {
     theme: { colors },
   } = useUnistyles()

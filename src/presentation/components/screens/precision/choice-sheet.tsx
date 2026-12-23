@@ -1,11 +1,11 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { ChoiceSheetOption } from "@/domain/types/precision"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { OptionCard } from "@/presentation/components/shared/option-card"
 import { PRECISION_COPY } from "@/presentation/copies/screens/precision"
+import { ChoiceSheetOption } from "@/presentation/types/choice-sheet-option"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { OptionCard } from "@/shared/components/option-card"
+import { spacing } from "@/shared/theme"
 
 interface ChoiceSheetProps {
   isVisible: boolean
@@ -18,7 +18,7 @@ interface ChoiceSheetProps {
   onClose: () => void
 }
 
-export const ChoiceSheet = ({
+export function ChoiceSheet({
   isVisible,
   title,
   description,
@@ -27,47 +27,55 @@ export const ChoiceSheet = ({
   isSaving,
   onSelect,
   onClose,
-}: ChoiceSheetProps) => (
-  <BottomSheet
-    isVisible={isVisible}
-    onClose={onClose}
-    title={title}
-    description={description}
-  >
-    <View accessibilityRole="radiogroup" style={styles.options}>
-      {options.map(option => (
-        <OptionCard.Root
-          key={option.value}
-          layout="row"
-          isSelected={value === option.value}
-          onPress={() => onSelect(option.value)}
-          accessibilityLabel={[option.label, option.description]
-            .filter(Boolean)
-            .join(". ")}
-        >
-          <OptionCard.Texts>
-            <OptionCard.Title>{option.label}</OptionCard.Title>
+}: ChoiceSheetProps) {
+  return (
+    <BottomSheet
+      isVisible={isVisible}
+      onClose={onClose}
+      title={title}
+      description={description}
+    >
+      <View accessibilityRole="radiogroup" style={styles.options}>
+        {options.map(option => {
+          return (
+            <OptionCard.Root
+              key={option.value}
+              layout="row"
+              isSelected={value === option.value}
+              onPress={() => {
+                onSelect(option.value)
+              }}
+              accessibilityLabel={[option.label, option.description]
+                .filter(Boolean)
+                .join(". ")}
+            >
+              <OptionCard.Texts>
+                <OptionCard.Title>{option.label}</OptionCard.Title>
 
-            {!!option.description && (
-              <OptionCard.Description>
-                {option.description}
-              </OptionCard.Description>
-            )}
-          </OptionCard.Texts>
-        </OptionCard.Root>
-      ))}
-    </View>
+                {!!option.description && (
+                  <OptionCard.Description>
+                    {option.description}
+                  </OptionCard.Description>
+                )}
+              </OptionCard.Texts>
+            </OptionCard.Root>
+          )
+        })}
+      </View>
 
-    <Button
-      label={PRECISION_COPY.unknown}
-      variant="ghost"
-      isLoading={isSaving}
-      isDisabled={isSaving}
-      onPress={() => onSelect(null)}
-      isFullWidth
-    />
-  </BottomSheet>
-)
+      <Button
+        label={PRECISION_COPY.unknown}
+        variant="ghost"
+        isLoading={isSaving}
+        isDisabled={isSaving}
+        onPress={() => {
+          onSelect(null)
+        }}
+        isFullWidth
+      />
+    </BottomSheet>
+  )
+}
 
 const styles = StyleSheet.create({
   options: {

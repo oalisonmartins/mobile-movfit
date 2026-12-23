@@ -1,8 +1,8 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ROW_MIN_HEIGHT } from "@/constants/recipe-detail/ingredient-list"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { ROW_MIN_HEIGHT } from "@/presentation/constants/recipe-detail/ingredient-list"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 type Ingredient = {
   key: string
@@ -15,7 +15,7 @@ interface IngredientListProps {
   ingredients: Ingredient[]
 }
 
-export const IngredientList = ({ title, ingredients }: IngredientListProps) => {
+export function IngredientList({ title, ingredients }: IngredientListProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -33,26 +33,28 @@ export const IngredientList = ({ title, ingredients }: IngredientListProps) => {
       </Text>
 
       <View style={[styles.card, { backgroundColor: recipes.card }]}>
-        {ingredients.map((ingredient, ingredientIndex) => (
-          <View
-            key={ingredient.key}
-            style={[
-              styles.row,
-              ingredientIndex > 0 && {
-                borderTopWidth: 1,
-                borderTopColor: recipes.divider,
-              },
-            ]}
-          >
-            <Text variant="body" style={styles.name} numberOfLines={2}>
-              {ingredient.name}
-            </Text>
+        {ingredients.map((ingredient, ingredientIndex) => {
+          return (
+            <View
+              key={ingredient.key}
+              style={[
+                styles.row,
+                ingredientIndex > 0 && {
+                  borderTopWidth: 1,
+                  borderTopColor: recipes.divider,
+                },
+              ]}
+            >
+              <Text variant="body" style={styles.name} numberOfLines={2}>
+                {ingredient.name}
+              </Text>
 
-            <Text variant="sm" tone="muted" style={styles.amount}>
-              {ingredient.amountLabel}
-            </Text>
-          </View>
-        ))}
+              <Text variant="sm" tone="muted" style={styles.amount}>
+                {ingredient.amountLabel}
+              </Text>
+            </View>
+          )
+        })}
       </View>
     </View>
   )

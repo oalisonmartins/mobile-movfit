@@ -4,10 +4,10 @@ import {
   ICON_SIZE,
   ICON_TILE_RADIUS,
   ICON_TILE_SIZE,
-} from "@/constants/dashboard/week-summary-link"
-import { radii, sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/dashboard/week-summary-link"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { radii, sizes, spacing } from "@/shared/theme"
 
 interface WeekSummaryLinkProps {
   title: string
@@ -15,11 +15,11 @@ interface WeekSummaryLinkProps {
   onPress: () => void
 }
 
-export const WeekSummaryLink = ({
+export function WeekSummaryLink({
   title,
   description,
   onPress,
-}: WeekSummaryLinkProps) => {
+}: WeekSummaryLinkProps) {
   const {
     theme: { colors, motion },
   } = useUnistyles()
@@ -30,10 +30,9 @@ export const WeekSummaryLink = ({
       onPress={onPress}
       accessibilityRole="link"
       accessibilityLabel={`${title}. ${description}`}
-      style={({ pressed }) => [
-        styles.link,
-        { opacity: pressed ? motion.pressedOpacity : 1 },
-      ]}
+      style={({ pressed }) => {
+        return [styles.link, { opacity: pressed ? motion.pressedOpacity : 1 }]
+      }}
     >
       <View style={styles.iconTile}>
         <Icon name="calendar" size={ICON_SIZE} color={workoutArea.accent} />
@@ -56,25 +55,27 @@ export const WeekSummaryLink = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  link: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    paddingVertical: spacing[3.5],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii["2xl"] + spacing[1],
-    backgroundColor: theme.colors.surface.card,
-  },
-  iconTile: {
-    width: ICON_TILE_SIZE,
-    height: ICON_TILE_SIZE,
-    borderRadius: ICON_TILE_RADIUS,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: theme.colors.area.workout.soft,
-  },
-  texts: {
-    flex: 1,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    link: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+      paddingVertical: spacing[3.5],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii["2xl"] + spacing[1],
+      backgroundColor: theme.colors.surface.card,
+    },
+    iconTile: {
+      width: ICON_TILE_SIZE,
+      height: ICON_TILE_SIZE,
+      borderRadius: ICON_TILE_RADIUS,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: theme.colors.area.workout.soft,
+    },
+    texts: {
+      flex: 1,
+    },
+  }
+})

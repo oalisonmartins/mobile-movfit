@@ -1,9 +1,9 @@
 import { TextInput, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fontSize, fonts, radii, sizes, spacing } from "@/constants/theme"
-import { Button } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
+import { Button } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { fontSize, fonts, radii, sizes, spacing } from "@/shared/theme"
 
 const { weight: COPY } = PROGRESS_COPY
 
@@ -16,14 +16,14 @@ interface RegisterProps {
   onSubmit: () => void
 }
 
-export const Register = ({
+export function Register({
   value,
   unit,
   error,
   isPending,
   onChangeText,
   onSubmit,
-}: RegisterProps) => {
+}: RegisterProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -75,34 +75,36 @@ export const Register = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[1.5],
-  },
-  row: {
-    flexDirection: "row",
-    gap: spacing[2.5],
-  },
-  field: {
-    flex: 1,
-    height: sizes.button.lg,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii.full,
-    borderWidth: 1,
-    backgroundColor: theme.colors.input.background,
-  },
-  input: {
-    flex: 1,
-    minWidth: 0,
-    padding: 0,
-    fontFamily: fonts.medium,
-    fontSize: fontSize.md,
-    color: theme.colors.input.text,
-  },
-  hint: {
-    paddingHorizontal: spacing[2],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[1.5],
+    },
+    row: {
+      flexDirection: "row",
+      gap: spacing[2.5],
+    },
+    field: {
+      flex: 1,
+      height: sizes.button.lg,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii.full,
+      borderWidth: 1,
+      backgroundColor: theme.colors.input.background,
+    },
+    input: {
+      flex: 1,
+      minWidth: 0,
+      padding: 0,
+      fontFamily: fonts.medium,
+      fontSize: fontSize.md,
+      color: theme.colors.input.text,
+    },
+    hint: {
+      paddingHorizontal: spacing[2],
+    },
+  }
+})

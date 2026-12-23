@@ -1,7 +1,7 @@
-import { createContext, useContext } from "react"
+import { createContext } from "react"
 import type { TextStyle } from "react-native"
-import type { MuscleRadarPalette } from "@/domain/types/muscle-radar"
-import { ShareCardVariant } from "@/domain/types/workout-share"
+import { ShareCardVariant } from "@/presentation/types/workout-share"
+import type { MuscleRadarPalette } from "@/shared/types/muscle-radar"
 
 interface ShareCardContextValue {
   variant: ShareCardVariant
@@ -19,13 +19,3 @@ interface ShareCardContextValue {
 export const ShareCardContext = createContext<ShareCardContextValue | null>(
   null,
 )
-
-export const useShareCard = () => {
-  const context = useContext(ShareCardContext)
-
-  if (!context) {
-    throw new Error("useShareCard must be used within WorkoutShareCard.Root")
-  }
-
-  return context
-}

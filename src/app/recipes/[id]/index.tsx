@@ -1,10 +1,7 @@
-import useRecipeDetail from "@/presentation/hooks/screens/use-recipe-detail"
-import { RecipeDetailScreen } from "@/presentation/screens/recipe-detail"
+import { useRecipeDetail } from "@/presentation/hooks/screens/recipes"
+import { RecipeDetailScreen } from "@/presentation/screens/recipes/recipe-detail"
 
-const RecipeDetailContainer = () => {
+export default function RecipeDetailContainer() {
   const recipeDetail = useRecipeDetail()
-
   return <RecipeDetailScreen {...recipeDetail} />
 }
-
-export default RecipeDetailContainer

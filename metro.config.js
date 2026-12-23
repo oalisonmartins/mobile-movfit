@@ -5,7 +5,7 @@ const config = getDefaultConfig(__dirname)
 
 const defaultResolveRequest = config.resolver.resolveRequest
 
-config.resolver.resolveRequest = (context, moduleName, platform) => {
+function resolveRequest(context, moduleName, platform) {
   if (moduleName === "tslib") {
     const tslibPath = require.resolve("tslib", { paths: [path.dirname(context.originModulePath)] })
 
@@ -14,5 +14,7 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
 
   return (defaultResolveRequest ?? context.resolveRequest)(context, moduleName, platform)
 }
+
+config.resolver.resolveRequest = resolveRequest
 
 module.exports = config

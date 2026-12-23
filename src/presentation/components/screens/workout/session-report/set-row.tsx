@@ -1,14 +1,16 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
-import { LABEL_WIDTH } from "@/constants/workout/session-report"
-import type { WorkoutSessionSet } from "@/domain/types/workout-session"
-import { Text } from "@/presentation/components/shared/text"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { findSetTypeOption } from "@/utils/workouts/sessions/find-set-type-option"
-import { formatSetPerformance } from "@/utils/workouts/sessions/format-set-performance"
-import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
-import { useSessionReport } from "./context"
+import {
+  DEFAULT_SET_TYPE_ID,
+  findSetTypeOption,
+} from "@/application/adapters/workout"
+import { formatSetPerformance } from "@/application/helpers/workouts/sessions/format-set-performance"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { LABEL_WIDTH } from "@/presentation/constants/workout/session-report"
+import { getSetTypeColor } from "@/presentation/helpers/workouts/sessions/get-set-type-color"
+import { useSessionReport } from "@/presentation/hooks/components/use-session-report"
+import { Text } from "@/shared/components/text"
+import type { WorkoutSessionSet } from "@/shared/contracts/workout"
 
 interface SetRowProps {
   workoutSet: WorkoutSessionSet
@@ -17,12 +19,12 @@ interface SetRowProps {
   isFirst: boolean
 }
 
-export const SetRow = ({
+export function SetRow({
   workoutSet,
   label,
   isBodyweight,
   isFirst,
-}: SetRowProps) => {
+}: SetRowProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
@@ -40,7 +42,9 @@ export const SetRow = ({
     workoutSet.repsInReserve === null
       ? null
       : `RIR ${workoutSet.repsInReserve}`,
-  ].filter(detail => detail !== null)
+  ].filter(detail => {
+    return detail !== null
+  })
 
   return (
     <View

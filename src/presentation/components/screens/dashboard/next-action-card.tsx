@@ -6,19 +6,19 @@ import {
   ICON_TILE_SIZE,
   TITLE_FONT_SIZE,
   VISUALS,
-} from "@/constants/dashboard/next-action-card"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
-import { NextAction } from "@/domain/types/next-action"
-import { Button } from "@/presentation/components/shared/button"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/dashboard/next-action-card"
 import { TODAY_COPY } from "@/presentation/copies/screens/today"
+import { NextAction } from "@/presentation/types/next-action"
+import { Button } from "@/shared/components/button"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 interface NextActionCardProps {
   nextAction: NextAction
 }
 
-export const NextActionCard = ({ nextAction }: NextActionCardProps) => {
+export function NextActionCard({ nextAction }: NextActionCardProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -70,34 +70,36 @@ export const NextActionCard = ({ nextAction }: NextActionCardProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  section: {
-    gap: spacing[2.5],
-  },
-  card: {
-    gap: spacing[3.5],
-    padding: spacing[4],
-    borderRadius: radii["2xl"] + spacing[1],
-    backgroundColor: theme.colors.surface.card,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-  },
-  iconTile: {
-    width: ICON_TILE_SIZE,
-    height: ICON_TILE_SIZE,
-    borderRadius: ICON_TILE_RADIUS,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  texts: {
-    flex: 1,
-    gap: spacing[0.5],
-  },
-  title: {
-    fontFamily: fonts.extrabold,
-    fontSize: TITLE_FONT_SIZE,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    section: {
+      gap: spacing[2.5],
+    },
+    card: {
+      gap: spacing[3.5],
+      padding: spacing[4],
+      borderRadius: radii["2xl"] + spacing[1],
+      backgroundColor: theme.colors.surface.card,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+    },
+    iconTile: {
+      width: ICON_TILE_SIZE,
+      height: ICON_TILE_SIZE,
+      borderRadius: ICON_TILE_RADIUS,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    texts: {
+      flex: 1,
+      gap: spacing[0.5],
+    },
+    title: {
+      fontFamily: fonts.extrabold,
+      fontSize: TITLE_FONT_SIZE,
+    },
+  }
+})

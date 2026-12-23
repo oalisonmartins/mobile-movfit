@@ -1,11 +1,11 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { CLOCK_LENGTH } from "@/constants/diet-editor/meal-settings-sheet"
-import { spacing } from "@/constants/theme"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { Input } from "@/presentation/components/shared/input"
+import { CLOCK_LENGTH } from "@/presentation/constants/diet-editor/meal-settings-sheet"
 import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { Input } from "@/shared/components/input"
+import { spacing } from "@/shared/theme"
 
 const { mealSettings: COPY } = DIET_EDITOR_COPY
 
@@ -20,7 +20,7 @@ interface MealSettingsSheetProps {
   onClose: () => void
 }
 
-export const MealSettingsSheet = ({
+export function MealSettingsSheet({
   isVisible,
   title,
   time,
@@ -29,31 +29,33 @@ export const MealSettingsSheet = ({
   onSave,
   onRemove,
   onClose,
-}: MealSettingsSheetProps) => (
-  <BottomSheet isVisible={isVisible} onClose={onClose} title={title}>
-    <Input
-      label={COPY.timeLabel}
-      placeholder={COPY.timePlaceholder}
-      keyboardType="number-pad"
-      maxLength={CLOCK_LENGTH}
-      value={time}
-      error={timeError}
-      onChangeText={onChangeTime}
-      onSubmitEditing={onSave}
-    />
-
-    <View style={styles.actions}>
-      <Button label={COPY.save} isFullWidth onPress={onSave} />
-
-      <Button
-        label={COPY.remove}
-        variant="destructiveQuiet"
-        isFullWidth
-        onPress={onRemove}
+}: MealSettingsSheetProps) {
+  return (
+    <BottomSheet isVisible={isVisible} onClose={onClose} title={title}>
+      <Input
+        label={COPY.timeLabel}
+        placeholder={COPY.timePlaceholder}
+        keyboardType="number-pad"
+        maxLength={CLOCK_LENGTH}
+        value={time}
+        error={timeError}
+        onChangeText={onChangeTime}
+        onSubmitEditing={onSave}
       />
-    </View>
-  </BottomSheet>
-)
+
+      <View style={styles.actions}>
+        <Button label={COPY.save} isFullWidth onPress={onSave} />
+
+        <Button
+          label={COPY.remove}
+          variant="destructiveQuiet"
+          isFullWidth
+          onPress={onRemove}
+        />
+      </View>
+    </BottomSheet>
+  )
+}
 
 const styles = StyleSheet.create({
   actions: {

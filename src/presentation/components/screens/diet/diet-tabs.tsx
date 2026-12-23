@@ -1,17 +1,21 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { TAB_FONT_SIZE, TAB_HEIGHT, TABS } from "@/constants/diet/diet-tabs"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { DietTab } from "@/domain/types/diet"
-import { Text } from "@/presentation/components/shared/text"
+import {
+  TAB_FONT_SIZE,
+  TAB_HEIGHT,
+  TABS,
+} from "@/presentation/constants/diet/diet-tabs"
 import { DIET_COPY } from "@/presentation/copies/screens/diet"
+import { Text } from "@/shared/components/text"
+import { DietTab } from "@/shared/contracts/diet"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface DietTabsProps {
   selectedTab: DietTab
   onChange: (tab: DietTab) => void
 }
 
-export const DietTabs = ({ selectedTab, onChange }: DietTabsProps) => {
+export function DietTabs({ selectedTab, onChange }: DietTabsProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -29,7 +33,9 @@ export const DietTabs = ({ selectedTab, onChange }: DietTabsProps) => {
         return (
           <Pressable
             key={tab}
-            onPress={() => onChange(tab)}
+            onPress={() => {
+              onChange(tab)
+            }}
             accessibilityRole="tab"
             accessibilityState={{ selected: isSelected }}
             style={[

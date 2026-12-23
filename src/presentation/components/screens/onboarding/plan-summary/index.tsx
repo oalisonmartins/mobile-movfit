@@ -1,50 +1,50 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import { pickProgress } from "@/application/adapters/nutrition"
+import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/application/adapters/units"
+import { nowInTimezone } from "@/application/helpers/dates/now-in-timezone"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { splitHydrationTarget } from "@/application/helpers/hydration/split-hydration-target"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { useGetHydrationProgress } from "@/application/hooks/data/hydration/use-get-hydration-progress"
+import { useGetNutritionProgress } from "@/application/hooks/data/nutrition/use-get-nutrition-progress"
+import { MacroSplitBar } from "@/presentation/components/macro-split-bar"
 import {
   MACRO_BAR_HEIGHT,
   SYMBOL_HEIGHT,
-} from "@/constants/onboarding/plan-summary"
-import { radii, sizes, spacing } from "@/constants/theme"
-import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
-import { BrandMark } from "@/presentation/components/shared/brand-mark"
-import { ErrorState, Skeleton } from "@/presentation/components/shared/feedback"
-import { MacroSplitBar } from "@/presentation/components/shared/macro-split-bar"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/onboarding/plan-summary"
 import {
   describeWorkoutsPerWeek,
   ONBOARDING_SUMMARY_COPY,
 } from "@/presentation/copies/screens/onboarding"
-import { useHydrationProgress } from "@/presentation/hooks/data/hydration/use-hydration-progress"
-import { useNutritionProgress } from "@/presentation/hooks/data/nutrition/use-nutrition-progress"
-import type { OnboardingSchemaDraft } from "@/presentation/schemas/onboarding"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { splitHydrationTarget } from "@/utils/hydration/split-hydration-target"
-import { formatNumber } from "@/utils/numbers/format-number"
-import { pickProgress } from "@/utils/nutrition/pick-progress"
+import type { DraftOnboardingSchema } from "@/presentation/types/schemas/onboarding"
+import { BrandMark } from "@/shared/components/brand-mark"
+import { ErrorState, Skeleton } from "@/shared/components/feedback"
+import { Text } from "@/shared/components/text"
+import { radii, sizes, spacing } from "@/shared/theme"
 import { MacroLegend } from "./macro-legend"
 import { SummaryRow } from "./summary-row"
 import { ValueWithUnit } from "./value-with-unit"
 import { WeekLetters } from "./week-letters"
 
 interface PlanSummaryProps {
-  draft: OnboardingSchemaDraft
+  draft: DraftOnboardingSchema
 }
 
-export const PlanSummary = ({ draft }: PlanSummaryProps) => {
+export function PlanSummary({ draft }: PlanSummaryProps) {
   const {
     theme: { gradients },
   } = useUnistyles()
   const today = toApiDate(nowInTimezone())
-  const nutrition = useNutritionProgress(today)
-  const hydration = useHydrationProgress(today)
+  const nutrition = useGetNutritionProgress(today)
+  const hydration = useGetHydrationProgress(today)
 
   const { profile, workoutPreference } = draft
   const unitSystem = profile.unitSystem ?? DEFAULT_UNIT_SYSTEM
   const weightUnit = UNIT_LABELS[unitSystem].weight
-  const readTarget = (
-    key: "calories" | "proteins" | "carbohydrates" | "fats",
-  ) => pickProgress(nutrition.data, key)?.target ?? 0
+  function readTarget(key: "calories" | "proteins" | "carbohydrates" | "fats") {
+    return pickProgress(nutrition.data, key)?.target ?? 0
+  }
   const macroGrams = {
     proteins: readTarget("proteins"),
     carbohydrates: readTarget("carbohydrates"),
@@ -176,24 +176,26 @@ export const PlanSummary = ({ draft }: PlanSummaryProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[4],
-  },
-  header: {
-    gap: spacing[2],
-    paddingHorizontal: spacing[1],
-  },
-  title: {
-    paddingTop: spacing[2],
-  },
-  card: {
-    paddingVertical: spacing[0.5],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii["2xl"] + spacing[1],
-    backgroundColor: theme.colors.surface.card,
-  },
-  footer: {
-    paddingHorizontal: spacing[1],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[4],
+    },
+    header: {
+      gap: spacing[2],
+      paddingHorizontal: spacing[1],
+    },
+    title: {
+      paddingTop: spacing[2],
+    },
+    card: {
+      paddingVertical: spacing[0.5],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii["2xl"] + spacing[1],
+      backgroundColor: theme.colors.surface.card,
+    },
+    footer: {
+      paddingHorizontal: spacing[1],
+    },
+  }
+})

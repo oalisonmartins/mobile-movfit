@@ -1,7 +1,6 @@
 import { Plus } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, radii, spacing } from "@/constants/theme"
 import {
   DESCRIPTION_LINE_HEIGHT,
   TILE_BORDER_WIDTH,
@@ -13,20 +12,21 @@ import {
   TILES_WIDTH,
   TITLE_FONT_SIZE,
   TITLE_LINE_HEIGHT,
-} from "@/constants/workout/workout-empty-state"
-import { Button } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/workout-empty-state"
 import { WORKOUT_COPY } from "@/presentation/copies/screens/workout"
+import { Button } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface WorkoutEmptyStateProps {
   onScratch: () => void
   onPlans?: () => void
 }
 
-export const WorkoutEmptyState = ({
+export function WorkoutEmptyState({
   onScratch,
   onPlans,
-}: WorkoutEmptyStateProps) => {
+}: WorkoutEmptyStateProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -39,32 +39,36 @@ export const WorkoutEmptyState = ({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        {TILES.map(tile => (
-          <View
-            key={tile.letter}
-            style={[
-              styles.tile,
-              {
-                left: tile.left,
-                top: tile.top,
-                transform: [{ rotate: `${tile.tilt}deg` }],
-                backgroundColor: tile.isCenter
-                  ? emptyPlan.centerBackground
-                  : emptyPlan.sideBackground,
-                borderColor: tile.isCenter
-                  ? emptyPlan.centerBorder
-                  : emptyPlan.sideBorder,
-              },
-            ]}
-          >
-            <Text
-              style={styles.tileLetter}
-              color={tile.isCenter ? emptyPlan.centerText : emptyPlan.sideText}
+        {TILES.map(tile => {
+          return (
+            <View
+              key={tile.letter}
+              style={[
+                styles.tile,
+                {
+                  left: tile.left,
+                  top: tile.top,
+                  transform: [{ rotate: `${tile.tilt}deg` }],
+                  backgroundColor: tile.isCenter
+                    ? emptyPlan.centerBackground
+                    : emptyPlan.sideBackground,
+                  borderColor: tile.isCenter
+                    ? emptyPlan.centerBorder
+                    : emptyPlan.sideBorder,
+                },
+              ]}
             >
-              {tile.letter}
-            </Text>
-          </View>
-        ))}
+              <Text
+                style={styles.tileLetter}
+                color={
+                  tile.isCenter ? emptyPlan.centerText : emptyPlan.sideText
+                }
+              >
+                {tile.letter}
+              </Text>
+            </View>
+          )
+        })}
       </View>
 
       <View style={styles.texts}>

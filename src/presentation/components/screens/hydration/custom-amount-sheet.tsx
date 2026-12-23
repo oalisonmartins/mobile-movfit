@@ -1,13 +1,13 @@
 import { useState } from "react"
-import { CUSTOM_HYDRATION_AMOUNT_RANGE } from "@/constants/hydration"
-import { AddHydration } from "@/presentation/components/shared/add-hydration"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { UnitInput } from "@/presentation/components/shared/input"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { formatNumber } from "@/utils/numbers/format-number"
-import { parseDecimal } from "@/utils/numbers/parse-decimal"
-import { formatVolume } from "@/utils/units/format-volume"
+import { CUSTOM_HYDRATION_AMOUNT_RANGE } from "@/application/adapters/hydration"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { formatVolume } from "@/application/helpers/units/format-volume"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { AddHydration } from "@/presentation/components/add-hydration"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { UnitInput } from "@/shared/components/input"
+import { parseDecimal } from "@/shared/helpers/parse-decimal"
 
 interface CustomAmountSheetProps {
   isVisible: boolean
@@ -19,7 +19,7 @@ interface CustomAmountSheetProps {
   initialValue?: string
 }
 
-export const CustomAmountSheet = ({
+export function CustomAmountSheet({
   isVisible,
   onClose,
   onSubmit,
@@ -27,13 +27,13 @@ export const CustomAmountSheet = ({
   description = "Quanto você bebeu agora?",
   submitLabel = "Registrar",
   initialValue = "",
-}: CustomAmountSheetProps) => {
+}: CustomAmountSheetProps) {
   const [value, setValue] = useState(initialValue)
   const [error, setError] = useState<string>()
   const { unitSystem, units } = useUnitSystem()
   const isImperial = unitSystem === "IMPERIAL"
 
-  const submit = () => {
+  function submit() {
     const amount = parseDecimal(value)
     const { min, max } = CUSTOM_HYDRATION_AMOUNT_RANGE[unitSystem]
 
@@ -50,7 +50,7 @@ export const CustomAmountSheet = ({
     onSubmit(isImperial ? amount : Math.round(amount))
   }
 
-  const drinkSuggestedAmount = (amount: number) => {
+  function drinkSuggestedAmount(amount: number) {
     setValue(formatNumber(amount, 1))
   }
 

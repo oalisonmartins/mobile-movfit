@@ -1,7 +1,7 @@
-import useProgress from "@/presentation/hooks/screens/use-progress"
-import { ProgressScreen } from "@/presentation/screens/progress"
+import { useProgress } from "@/presentation/hooks/screens/progress"
+import { ProgressScreen } from "@/presentation/screens/progress/progress"
 
-const ProgressContainer = () => {
+export default function ProgressContainer() {
   const {
     chart,
     errorMessage,
@@ -30,5 +30,3 @@ const ProgressContainer = () => {
     />
   )
 }
-
-export default ProgressContainer

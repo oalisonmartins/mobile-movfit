@@ -1,0 +1,3 @@
+export const WEIGHT_REMINDER_TIME_IN_SECONDS = 7 * 3600
+
+export const WEIGHT_REMINDER_INTERVAL_DAYS = 14 as const

@@ -1,32 +1,36 @@
 import { differenceInSeconds, startOfDay } from "date-fns"
 import { useMemo } from "react"
-import { DEFAULT_MEAL_REMINDERS } from "@/constants/notifications/reminders"
-import type { Reminder } from "@/domain/types/reminder"
+import { DEFAULT_MEAL_REMINDERS } from "@/application/constants/notifications/reminders"
+import type { Reminder } from "@/application/contracts/reminder"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { findNearestMealId } from "@/application/helpers/notifications/reminders/find-nearest-meal-id"
+import { useGetActiveDiet } from "@/application/hooks/data/diet/use-get-active-diet"
+import { useGetDietMeals } from "@/application/hooks/data/diet/use-get-diet-meals"
+import { useGetNutritionEntries } from "@/application/hooks/data/nutrition/use-get-nutrition-entries"
+import { useGetNutritionProgress } from "@/application/hooks/data/nutrition/use-get-nutrition-progress"
 import { REMINDERS_COPY } from "@/presentation/copies/notifications/reminders"
-import { useActiveDiet } from "@/presentation/hooks/data/diet/use-active-diet"
-import { useDietMeals } from "@/presentation/hooks/data/diet/use-diet-meals"
-import { useNutritionEntries } from "@/presentation/hooks/data/nutrition/use-nutrition-entries"
-import { useNutritionProgress } from "@/presentation/hooks/data/nutrition/use-nutrition-progress"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { buildMealReminders } from "@/utils/notifications/reminders/build-meal-reminders"
-import { findNearestMealId } from "@/utils/notifications/reminders/find-nearest-meal-id"
+import { buildMealReminders } from "@/presentation/helpers/notifications/reminders/build-meal-reminders"
 import type { RemindersInput } from "./types"
 
 const NO_REMINDERS: Reminder[] = []
 
-const DEFAULT_MEALS = DEFAULT_MEAL_REMINDERS.map(meal => ({
-  ...meal,
-  name: REMINDERS_COPY.meal.defaultNames[meal.id],
-}))
+const DEFAULT_MEALS = DEFAULT_MEAL_REMINDERS.map(meal => {
+  return {
+    ...meal,
+    name: REMINDERS_COPY.meal.defaultNames[meal.id],
+  }
+})
 
-export const useMealReminders = ({ isEnabled, from }: RemindersInput) => {
+export function useMealReminders({ isEnabled, from }: RemindersInput) {
   const today = toApiDate(from)
-  const diet = useActiveDiet()
-  const meals = useDietMeals(diet.data?.id ?? "")
-  const entries = useNutritionEntries(today)
-  const nutrition = useNutritionProgress(today)
+  const diet = useGetActiveDiet()
+  const meals = useGetDietMeals(diet.data?.id ?? "")
+  const entries = useGetNutritionEntries(today)
+  const nutrition = useGetNutritionProgress(today)
 
-  const calories = nutrition.data?.items.find(item => item.key === "calories")
+  const calories = nutrition.data?.items.find(item => {
+    return item.key === "calories"
+  })
   const isCalorieTargetMetToday =
     calories !== undefined &&
     calories.target > 0 &&

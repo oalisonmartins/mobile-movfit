@@ -1,11 +1,15 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { AREA_FROM_OPACITY, CARD_RADIUS } from "@/constants/weight/weight-panel"
 import { PeriodPills } from "@/presentation/components/screens/progress/period-pills"
-import { Chart as ChartPrimitive } from "@/presentation/components/shared/charts"
-import { Text } from "@/presentation/components/shared/text"
+import {
+  AREA_FROM_OPACITY,
+  CARD_RADIUS,
+} from "@/presentation/constants/weight/weight-panel"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
+import { formatTick } from "@/presentation/helpers/charts/format-tick"
+import { Chart as ChartPrimitive } from "@/shared/components/charts"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
 
 type Period<T extends string> = {
   options: readonly { value: T; label: string }[]
@@ -22,14 +26,14 @@ interface ChartProps<T extends string> {
   hint: string | null
 }
 
-export const Chart = <T extends string>({
+export function Chart<T extends string>({
   period,
   labels,
   values,
   accessibilityLabel,
   formatValue,
   hint,
-}: ChartProps<T>) => {
+}: ChartProps<T>) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -48,6 +52,7 @@ export const Chart = <T extends string>({
         </Text>
       ) : (
         <ChartPrimitive.Root
+          formatTick={formatTick}
           labels={labels}
           values={values}
           accessibilityLabel={accessibilityLabel}
@@ -87,17 +92,19 @@ export const Chart = <T extends string>({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  card: {
-    gap: spacing[2.5],
-    paddingTop: spacing[3.5],
-    paddingHorizontal: spacing[3.5],
-    paddingBottom: spacing[2.5],
-    borderRadius: CARD_RADIUS,
-    backgroundColor: theme.colors.surface.card,
-  },
-  hint: {
-    paddingVertical: spacing[6],
-    textAlign: "center",
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    card: {
+      gap: spacing[2.5],
+      paddingTop: spacing[3.5],
+      paddingHorizontal: spacing[3.5],
+      paddingBottom: spacing[2.5],
+      borderRadius: CARD_RADIUS,
+      backgroundColor: theme.colors.surface.card,
+    },
+    hint: {
+      paddingVertical: spacing[6],
+      textAlign: "center",
+    },
+  }
+})

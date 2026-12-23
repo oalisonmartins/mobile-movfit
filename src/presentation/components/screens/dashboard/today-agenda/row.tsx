@@ -6,10 +6,12 @@ import {
   ICON_TILE_RADIUS,
   ICON_TILE_SIZE,
   ROW_MIN_HEIGHT,
-} from "@/constants/dashboard/today-agenda"
-import { type AreaName, spacing } from "@/constants/theme"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/dashboard/today-agenda"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
+import type { AreaName } from "@/shared/types/components/area-glow"
+import type { IconName } from "@/shared/types/icon"
 
 interface RowProps {
   icon: IconName
@@ -21,7 +23,7 @@ interface RowProps {
   onPress?: () => void
 }
 
-export const Row = ({
+export function Row({
   icon,
   area,
   title,
@@ -29,7 +31,7 @@ export const Row = ({
   isFirst = false,
   trailing,
   onPress,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors, motion },
   } = useUnistyles()
@@ -53,10 +55,9 @@ export const Row = ({
         disabled={!onPress}
         accessibilityRole={onPress ? "button" : undefined}
         accessibilityLabel={`${title}. ${description}`}
-        style={({ pressed }) => [
-          styles.main,
-          { opacity: pressed ? motion.pressedOpacity : 1 },
-        ]}
+        style={({ pressed }) => {
+          return [styles.main, { opacity: pressed ? motion.pressedOpacity : 1 }]
+        }}
       >
         <View style={styles.iconTile}>
           <Icon name={icon} size={ICON_SIZE} color={areaColors.accent} />
@@ -76,38 +77,40 @@ export const Row = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  row: {
-    minHeight: ROW_MIN_HEIGHT,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-  },
-  main: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    paddingVertical: spacing[2],
-  },
-  iconTile: {
-    width: ICON_TILE_SIZE,
-    height: ICON_TILE_SIZE,
-    borderRadius: ICON_TILE_RADIUS,
-    alignItems: "center",
-    justifyContent: "center",
-    variants: {
-      area: {
-        today: { backgroundColor: theme.colors.area.today.soft },
-        diet: { backgroundColor: theme.colors.area.diet.soft },
-        hydration: { backgroundColor: theme.colors.area.hydration.soft },
-        workout: { backgroundColor: theme.colors.area.workout.soft },
-        progress: { backgroundColor: theme.colors.area.progress.soft },
-        profile: { backgroundColor: theme.colors.area.profile.soft },
+const styles = StyleSheet.create(theme => {
+  return {
+    row: {
+      minHeight: ROW_MIN_HEIGHT,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+    },
+    main: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+      paddingVertical: spacing[2],
+    },
+    iconTile: {
+      width: ICON_TILE_SIZE,
+      height: ICON_TILE_SIZE,
+      borderRadius: ICON_TILE_RADIUS,
+      alignItems: "center",
+      justifyContent: "center",
+      variants: {
+        area: {
+          today: { backgroundColor: theme.colors.area.today.soft },
+          diet: { backgroundColor: theme.colors.area.diet.soft },
+          hydration: { backgroundColor: theme.colors.area.hydration.soft },
+          workout: { backgroundColor: theme.colors.area.workout.soft },
+          progress: { backgroundColor: theme.colors.area.progress.soft },
+          profile: { backgroundColor: theme.colors.area.profile.soft },
+        },
       },
     },
-  },
-  texts: {
-    flex: 1,
-  },
-}))
+    texts: {
+      flex: 1,
+    },
+  }
+})

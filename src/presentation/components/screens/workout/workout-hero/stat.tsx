@@ -1,6 +1,6 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 
 interface StatProps {
   value: string
@@ -8,7 +8,7 @@ interface StatProps {
   hasDivider?: boolean
 }
 
-export const Stat = ({ value, label, hasDivider = false }: StatProps) => {
+export function Stat({ value, label, hasDivider = false }: StatProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()

@@ -5,11 +5,11 @@ import {
   DETAIL_ICON_SIZE,
   KCAL_FONT_SIZE,
   ROW_MIN_HEIGHT,
-} from "@/constants/diet-editor/meal-block"
-import { fonts, sizes, spacing } from "@/constants/theme"
-import { SortableList } from "@/presentation/components/shared/sortable-list"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-editor/meal-block"
 import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
+import { SortableList } from "@/shared/components/sortable-list"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 interface FoodProps {
   name: string
@@ -22,7 +22,7 @@ interface FoodProps {
   onRemove: () => void
 }
 
-export const Food = ({
+export function Food({
   name,
   amountLabel,
   kcalLabel,
@@ -31,7 +31,7 @@ export const Food = ({
   conflictLabel,
   onToggleLock,
   onRemove,
-}: FoodProps) => {
+}: FoodProps) {
   const {
     theme: { colors },
   } = useUnistyles()

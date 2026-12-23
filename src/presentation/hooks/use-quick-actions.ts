@@ -1,30 +1,34 @@
 import { router } from "expo-router"
 import { useState } from "react"
-import { DASHBOARD_QUICK_HYDRATION_AMOUNTS } from "@/constants/hydration"
-import { toast } from "@/infrastructure/lib/toast"
+import {
+  buildWeekSplit,
+  findWeekSplitDay,
+} from "@/application/adapters/workout"
+import { nowInTimezone } from "@/application/helpers/dates/now-in-timezone"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { formatVolume } from "@/application/helpers/units/format-volume"
+import { findNextWorkoutDay } from "@/application/helpers/workouts/find-next-workout-day"
+import { getYesterdayWeekDay } from "@/application/helpers/workouts/get-yesterday-week-day"
+import { useCreateHydrationEntry } from "@/application/hooks/data/hydration/use-create-hydration-entry"
+import { useGetHydrationProgress } from "@/application/hooks/data/hydration/use-get-hydration-progress"
+import { useGetActiveWorkoutPlan } from "@/application/hooks/data/workout/use-get-active-workout-plan"
+import { useGetWorkoutPlanDays } from "@/application/hooks/data/workout/use-get-workout-plan-days"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { DASHBOARD_QUICK_HYDRATION_AMOUNTS } from "@/presentation/constants/hydration"
 import { QUICK_ACTIONS_COPY } from "@/presentation/copies/screens/quick-actions"
-import { useCreateHydrationEntry } from "@/presentation/hooks/data/hydration/use-create-hydration-entry"
-import { useHydrationProgress } from "@/presentation/hooks/data/hydration/use-hydration-progress"
-import { useActiveWorkoutPlan } from "@/presentation/hooks/data/workout/use-active-workout-plan"
-import { useWorkoutPlanDays } from "@/presentation/hooks/data/workout/use-workout-plan-days"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { formatVolume } from "@/utils/units/format-volume"
-import { buildWeekSplit } from "@/utils/workouts/build-week-split"
-import { findNextWorkoutDay } from "@/utils/workouts/find-next-workout-day"
-import { findWeekSplitDay } from "@/utils/workouts/find-week-split-day"
-import { getYesterdayWeekDay } from "@/utils/workouts/get-yesterday-week-day"
+import { toast } from "@/shared/lib/toast"
 
-const useQuickActions = () => {
+export function useQuickActions() {
   const [isOpen, setIsOpen] = useState(false)
 
   const { unitSystem } = useUnitSystem()
   const today = toApiDate(nowInTimezone())
-  const hydrationProgress = useHydrationProgress(today)
+  const hydrationProgress = useGetHydrationProgress(today)
   const { mutate: createHydrationEntry } = useCreateHydrationEntry()
-  const activeWorkoutPlan = useActiveWorkoutPlan()
-  const workoutPlanDays = useWorkoutPlanDays(activeWorkoutPlan.data?.id ?? "")
+  const activeWorkoutPlan = useGetActiveWorkoutPlan()
+  const workoutPlanDays = useGetWorkoutPlanDays(
+    activeWorkoutPlan.data?.id ?? "",
+  )
 
   const nextWorkoutDay = findNextWorkoutDay(
     workoutPlanDays.data,
@@ -47,28 +51,41 @@ const useQuickActions = () => {
 
   const hydrationAmountOptions = DASHBOARD_QUICK_HYDRATION_AMOUNTS[
     unitSystem
-  ].map(amount => ({ amount, label: `+${formatVolume(amount, unitSystem)}` }))
+  ].map(amount => {
+    return { amount, label: `+${formatVolume(amount, unitSystem)}` }
+  })
 
-  const close = () => setIsOpen(false)
+  function close() {
+    setIsOpen(false)
+  }
 
-  const navigateAfterClosing = (navigate: () => void) => {
+  function navigateAfterClosing(navigate: () => void) {
     close()
     navigate()
   }
 
-  const openFood = () =>
-    navigateAfterClosing(() => router.navigate("/diet/add-food"))
+  function openFood() {
+    navigateAfterClosing(() => {
+      router.navigate("/diets/add-food")
+    })
+  }
 
-  const openWeight = () =>
-    navigateAfterClosing(() => router.navigate("/progress"))
+  function openWeight() {
+    navigateAfterClosing(() => {
+      router.navigate("/progress")
+    })
+  }
 
-  const openCustomHydration = () =>
-    navigateAfterClosing(() => router.push("/hydration"))
+  function openCustomHydration() {
+    navigateAfterClosing(() => {
+      router.push("/hydration")
+    })
+  }
 
-  const openNextWorkout = () =>
+  function openNextWorkout() {
     navigateAfterClosing(() => {
       if (!nextWorkoutDay) {
-        router.navigate("/workout")
+        router.navigate("/workout-plan")
         return
       }
 
@@ -80,25 +97,31 @@ const useQuickActions = () => {
         },
       })
     })
+  }
 
-  const addHydration = (amount: number) => {
+  function addHydration(amount: number) {
     createHydrationEntry(
       { amount },
       {
-        onSuccess: () =>
-          toast.success(
+        onSuccess: () => {
+          return toast.success(
             QUICK_ACTIONS_COPY.hydration.added(
               formatVolume(amount, unitSystem),
             ),
-          ),
-        onError: error => toast.error(error.message),
+          )
+        },
+        onError: error => {
+          return toast.error(error.message)
+        },
       },
     )
   }
 
   return {
     isOpen,
-    open: () => setIsOpen(true),
+    open: () => {
+      setIsOpen(true)
+    },
     close,
     nextWorkoutLetter,
     hydrationSummary,
@@ -110,5 +133,3 @@ const useQuickActions = () => {
     onCustomHydrationPress: openCustomHydration,
   }
 }
-
-export default useQuickActions

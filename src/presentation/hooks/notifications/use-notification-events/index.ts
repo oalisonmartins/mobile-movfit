@@ -1,25 +1,25 @@
 import notifee from "@notifee/react-native"
 import { useEffect } from "react"
 import { AppState } from "react-native"
+import { notificationController } from "@/application/controllers/notification-controller"
 import { showNotificationError } from "@/presentation/hooks/notifications/use-notification-events/show-notification-error"
-import { syncDisplayedNotifications } from "@/utils/notifications/sync-displayed-notifications"
 import { openInitialNotification } from "./open-initial-notification"
 import { openNotificationRoute } from "./open-notification-route"
 
-export const useNotificationEvents = () => {
+export function useNotificationEvents() {
   useEffect(() => {
-    const syncNotifications = async () => {
+    async function syncNotifications() {
       try {
-        await syncDisplayedNotifications()
+        await notificationController.syncDisplayedNotifications()
       } catch {
         showNotificationError()
       }
     }
 
-    const initializeNotifications = async () => {
+    async function initializeNotifications() {
       try {
         await openInitialNotification()
-        await syncDisplayedNotifications()
+        await notificationController.syncDisplayedNotifications()
       } catch {
         showNotificationError()
       }

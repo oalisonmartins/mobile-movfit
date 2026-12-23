@@ -1,32 +1,34 @@
 import type { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { ACTIVITY_OPTIONS } from "@/constants/options"
-import { spacing } from "@/constants/theme"
-import { Field } from "@/presentation/components/shared/input"
-import { OptionCard } from "@/presentation/components/shared/option-card"
+import { ACTIVITY_OPTIONS } from "@/presentation/constants/options"
 import { ONBOARDING_ROUTINE_COPY } from "@/presentation/copies/screens/onboarding"
-import type { ProfileSchemaDraft } from "@/presentation/schemas/onboarding"
+import type { DraftProfileSchema } from "@/presentation/schemas/onboarding"
+import { Field } from "@/shared/components/input"
+import { OptionCard } from "@/shared/components/option-card"
+import { spacing } from "@/shared/theme"
 import { ActivityLevelMeter } from "./activity-level-meter"
 import { RegionCard } from "./region-card"
 
 interface RoutineStepProps {
-  value: ProfileSchemaDraft
-  errors?: Merge<FieldError, FieldErrorsImpl<ProfileSchemaDraft>>
+  value: DraftProfileSchema
+  errors?: Merge<FieldError, FieldErrorsImpl<DraftProfileSchema>>
   hasRegion?: boolean
-  onChange: (value: ProfileSchemaDraft) => void
+  onChange: (value: DraftProfileSchema) => void
 }
 
-export const RoutineStep = ({
+export function RoutineStep({
   value,
   errors,
   hasRegion = true,
   onChange,
-}: RoutineStepProps) => {
-  const setField = <Key extends keyof ProfileSchemaDraft>(
+}: RoutineStepProps) {
+  function setField<Key extends keyof DraftProfileSchema>(
     key: Key,
-    fieldValue: ProfileSchemaDraft[Key],
-  ) => onChange({ ...value, [key]: fieldValue })
+    fieldValue: DraftProfileSchema[Key],
+  ) {
+    onChange({ ...value, [key]: fieldValue })
+  }
 
   return (
     <View style={styles.container}>
@@ -44,7 +46,9 @@ export const RoutineStep = ({
                 key={option.value}
                 layout="row"
                 isSelected={isSelected}
-                onPress={() => setField("activityLevel", option.value)}
+                onPress={() => {
+                  setField("activityLevel", option.value)
+                }}
                 accessibilityLabel={`${option.label}. ${option.description}`}
               >
                 <ActivityLevelMeter level={index} isSelected={isSelected} />
@@ -69,9 +73,15 @@ export const RoutineStep = ({
           timezone={value.timezone ?? ""}
           locale={value.locale ?? ""}
           unitSystem={value.unitSystem}
-          onTimezoneChange={timezone => setField("timezone", timezone)}
-          onLocaleChange={locale => setField("locale", locale)}
-          onUnitSystemChange={unitSystem => setField("unitSystem", unitSystem)}
+          onTimezoneChange={timezone => {
+            setField("timezone", timezone)
+          }}
+          onLocaleChange={locale => {
+            setField("locale", locale)
+          }}
+          onUnitSystemChange={unitSystem => {
+            setField("unitSystem", unitSystem)
+          }}
         />
       )}
     </View>

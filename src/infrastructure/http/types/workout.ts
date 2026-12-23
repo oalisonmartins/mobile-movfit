@@ -1,18 +1,14 @@
+import type { PaginatedResponse } from "@/infrastructure/http/types/pagination"
 import type {
-  EmphasizedMuscle,
-  ExperienceLevel,
-  SessionsDuration,
-  TrainingStyle,
-  WeekDay,
-} from "@/domain/enums/workout"
-import type { PaginatedResponse } from "@/domain/types/pagination"
-import type {
-  SerializedWorkoutPlan,
   WorkoutDay,
+  WorkoutPlan,
   WorkoutPlanStreak,
   WorkoutPreference,
-} from "@/domain/types/workout"
-import type { UpdateWorkoutPlanInput } from "@/domain/types/workout-plan-input"
+} from "@/shared/contracts/workout"
+
+export type SerializedWorkoutPlan = Omit<WorkoutPlan, "createdAt"> & {
+  createdAt: string
+}
 
 export interface WorkoutPlansResponse {
   workoutPlans: SerializedWorkoutPlan[]
@@ -36,24 +32,4 @@ export interface WorkoutPlanStreakResponse {
 
 export interface WorkoutPreferenceResponse {
   workoutPreference: WorkoutPreference
-}
-
-export interface GetWorkoutPlanStreakInput {
-  workoutPlanId: string
-  from?: string
-  to?: string
-}
-
-export interface UpdateWorkoutPreferenceInput {
-  experienceLevel?: ExperienceLevel
-  sessionsDuration?: SessionsDuration
-  availableWeekDays?: WeekDay[]
-  emphasizedMuscles?: EmphasizedMuscle[]
-  trainingStyle?: TrainingStyle | null
-  weeklyCardioMinutes?: number | null
-}
-
-export interface UpdateWorkoutPlanServiceInput {
-  workoutPlanId: string
-  workoutPlan: UpdateWorkoutPlanInput
 }

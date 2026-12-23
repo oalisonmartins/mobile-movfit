@@ -1,10 +1,10 @@
 import { ChevronRight, Sparkles } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { REASON_ICONS } from "@/constants/hydration/hydration-status"
-import { motion, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { REASON_ICONS } from "@/presentation/constants/hydration/hydration-status"
 import { HYDRATION_COPY } from "@/presentation/copies/screens/hydration"
+import { Text } from "@/shared/components/text"
+import { motion, sizes, spacing } from "@/shared/theme"
 
 interface HydrationStatusProps {
   consumedLabel: string
@@ -19,13 +19,13 @@ interface HydrationStatusProps {
   }
 }
 
-export const HydrationStatus = ({
+export function HydrationStatus({
   consumedLabel,
   targetLabel,
   statusLabel,
   isGoalReached,
   reason,
-}: HydrationStatusProps) => {
+}: HydrationStatusProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -57,7 +57,9 @@ export const HydrationStatus = ({
           accessibilityRole="button"
           accessibilityLabel={`${reason.label}. ${HYDRATION_COPY.openBreakdown}`}
           hitSlop={spacing[2]}
-          style={({ pressed }) => [styles.reason, pressed && styles.pressed]}
+          style={({ pressed }) => {
+            return [styles.reason, pressed && styles.pressed]
+          }}
         >
           {reason.isHighlighted && (
             <ReasonIcon size={sizes.icon.xs} color={colors.hydration.ring} />

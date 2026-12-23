@@ -1,9 +1,9 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
-import { Button } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
 import { TODAY_COPY } from "@/presentation/copies/screens/today"
+import { Button } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 import { DoneBadge } from "./done-badge"
 import { Row } from "./row"
 
@@ -30,7 +30,7 @@ interface TodayAgendaProps {
   }
 }
 
-export const TodayAgenda = ({ agenda }: TodayAgendaProps) => {
+export function TodayAgenda({ agenda }: TodayAgendaProps) {
   const { hydration, workout, weight } = agenda
 
   return (
@@ -95,14 +95,16 @@ export const TodayAgenda = ({ agenda }: TodayAgendaProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  section: {
-    gap: spacing[2.5],
-  },
-  card: {
-    paddingVertical: spacing[1],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii["2xl"] + spacing[1],
-    backgroundColor: theme.colors.surface.card,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    section: {
+      gap: spacing[2.5],
+    },
+    card: {
+      paddingVertical: spacing[1],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii["2xl"] + spacing[1],
+      backgroundColor: theme.colors.surface.card,
+    },
+  }
+})

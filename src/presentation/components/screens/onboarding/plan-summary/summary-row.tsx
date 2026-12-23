@@ -6,10 +6,11 @@ import {
   ICON_TILE_SIZE,
   VALUE_FONT_SIZE,
   VALUE_LINE_HEIGHT,
-} from "@/constants/onboarding/plan-summary"
-import { fonts, sizes, spacing, type ToneName } from "@/constants/theme"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/onboarding/plan-summary"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing, type ToneName } from "@/shared/theme"
+import type { IconName } from "@/shared/types/icon"
 
 interface SummaryRowProps {
   children?: ReactNode
@@ -20,14 +21,14 @@ interface SummaryRowProps {
   isFirst?: boolean
 }
 
-export const SummaryRow = ({
+export function SummaryRow({
   children,
   icon,
   tone,
   label,
   value,
   isFirst = false,
-}: SummaryRowProps) => {
+}: SummaryRowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -72,39 +73,41 @@ export const SummaryRow = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  row: {
-    flexDirection: "row",
-    gap: spacing[3],
-    paddingVertical: spacing[3.5],
-  },
-  iconTile: {
-    width: ICON_TILE_SIZE,
-    height: ICON_TILE_SIZE,
-    borderRadius: ICON_TILE_RADIUS,
-    alignItems: "center",
-    justifyContent: "center",
-    variants: {
-      tone: {
-        success: { backgroundColor: theme.colors.tones.success.soft },
-        info: { backgroundColor: theme.colors.tones.info.soft },
-        warning: { backgroundColor: theme.colors.tones.warning.soft },
-        brand: { backgroundColor: theme.colors.tones.brand.soft },
-        neutral: { backgroundColor: theme.colors.tones.neutral.soft },
-        pink: { backgroundColor: theme.colors.tones.pink.soft },
-        danger: { backgroundColor: theme.colors.tones.danger.soft },
+const styles = StyleSheet.create(theme => {
+  return {
+    row: {
+      flexDirection: "row",
+      gap: spacing[3],
+      paddingVertical: spacing[3.5],
+    },
+    iconTile: {
+      width: ICON_TILE_SIZE,
+      height: ICON_TILE_SIZE,
+      borderRadius: ICON_TILE_RADIUS,
+      alignItems: "center",
+      justifyContent: "center",
+      variants: {
+        tone: {
+          success: { backgroundColor: theme.colors.tones.success.soft },
+          info: { backgroundColor: theme.colors.tones.info.soft },
+          warning: { backgroundColor: theme.colors.tones.warning.soft },
+          brand: { backgroundColor: theme.colors.tones.brand.soft },
+          neutral: { backgroundColor: theme.colors.tones.neutral.soft },
+          pink: { backgroundColor: theme.colors.tones.pink.soft },
+          danger: { backgroundColor: theme.colors.tones.danger.soft },
+        },
       },
     },
-  },
-  content: {
-    flex: 1,
-    minWidth: 0,
-    gap: spacing[2],
-  },
-  value: {
-    fontFamily: fonts.extrabold,
-    fontSize: VALUE_FONT_SIZE,
-    lineHeight: VALUE_LINE_HEIGHT,
-    fontVariant: ["tabular-nums"],
-  },
-}))
+    content: {
+      flex: 1,
+      minWidth: 0,
+      gap: spacing[2],
+    },
+    value: {
+      fontFamily: fonts.extrabold,
+      fontSize: VALUE_FONT_SIZE,
+      lineHeight: VALUE_LINE_HEIGHT,
+      fontVariant: ["tabular-nums"],
+    },
+  }
+})

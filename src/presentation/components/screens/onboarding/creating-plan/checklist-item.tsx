@@ -6,10 +6,10 @@ import {
   ITEM_MIN_HEIGHT,
   SPINNER_BORDER_WIDTH,
   STATUS_SIZE,
-} from "@/constants/onboarding/creating-plan"
-import { radii, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/onboarding/creating-plan"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface ChecklistItemProps {
   title: string
@@ -17,11 +17,11 @@ interface ChecklistItemProps {
   isDone: boolean
 }
 
-export const ChecklistItem = ({
+export function ChecklistItem({
   title,
   description,
   isDone,
-}: ChecklistItemProps) => {
+}: ChecklistItemProps) {
   const {
     theme: { colors },
   } = useUnistyles()

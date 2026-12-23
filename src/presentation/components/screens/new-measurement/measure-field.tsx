@@ -4,10 +4,10 @@ import {
   UNIT_FONT_SIZE,
   VALUE_FONT_SIZE,
   VALUE_LETTER_SPACING,
-} from "@/constants/new-measurement/measure-field"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/new-measurement/measure-field"
 import { NEW_MEASUREMENT_COPY } from "@/presentation/copies/screens/new-measurement"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface MeasureFieldProps {
   value: string
@@ -20,7 +20,7 @@ interface MeasureFieldProps {
   onSubmitEditing: () => void
 }
 
-export const MeasureField = ({
+export function MeasureField({
   value,
   placeholder,
   unit,
@@ -29,7 +29,7 @@ export const MeasureField = ({
   accessibilityLabel,
   onChangeText,
   onSubmitEditing,
-}: MeasureFieldProps) => {
+}: MeasureFieldProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -71,31 +71,33 @@ export const MeasureField = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2.5],
-    padding: spacing[5.5],
-    borderRadius: radii["3xl"],
-    borderWidth: 1,
-    backgroundColor: theme.colors.surface.card,
-  },
-  row: {
-    flexDirection: "row",
-    alignItems: "baseline",
-    gap: spacing[2],
-  },
-  input: {
-    minWidth: 120,
-    maxWidth: 200,
-    padding: 0,
-    fontFamily: fonts.extrabold,
-    fontSize: VALUE_FONT_SIZE,
-    letterSpacing: VALUE_LETTER_SPACING,
-    color: theme.colors.text.primary,
-  },
-  unit: {
-    fontFamily: fonts.bold,
-    fontSize: UNIT_FONT_SIZE,
-    color: theme.colors.text.muted,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2.5],
+      padding: spacing[5.5],
+      borderRadius: radii["3xl"],
+      borderWidth: 1,
+      backgroundColor: theme.colors.surface.card,
+    },
+    row: {
+      flexDirection: "row",
+      alignItems: "baseline",
+      gap: spacing[2],
+    },
+    input: {
+      minWidth: 120,
+      maxWidth: 200,
+      padding: 0,
+      fontFamily: fonts.extrabold,
+      fontSize: VALUE_FONT_SIZE,
+      letterSpacing: VALUE_LETTER_SPACING,
+      color: theme.colors.text.primary,
+    },
+    unit: {
+      fontFamily: fonts.bold,
+      fontSize: UNIT_FONT_SIZE,
+      color: theme.colors.text.muted,
+    },
+  }
+})

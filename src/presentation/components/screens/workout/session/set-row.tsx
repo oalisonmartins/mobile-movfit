@@ -7,14 +7,11 @@ import {
 } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import {
-  fontSize,
-  fonts,
-  motion,
-  radii,
-  sizes,
-  spacing,
-} from "@/constants/theme"
+import type { UnitSystem } from "@/application/adapters/profile"
+import { fromKilograms, toKilograms } from "@/application/adapters/units"
+import { findSetTypeOption } from "@/application/adapters/workout"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/application/stores/workout-session"
 import {
   CHECK_BORDER_WIDTH,
   CHEVRON_STROKE_WIDTH,
@@ -25,20 +22,15 @@ import {
   SET_ROW_GAP,
   SET_ROW_HANDLE_WIDTH,
   SET_ROW_LABEL_WIDTH,
-} from "@/constants/workout/session/set-row"
-import type { UnitSystem } from "@/domain/enums/profile"
-import type { WorkoutSessionSet } from "@/domain/types/workout-session"
-import { toast } from "@/infrastructure/lib/toast"
-import { SortableList } from "@/presentation/components/shared/sortable-list"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/set-row"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { useWorkoutSession as useWorkoutSessionStore } from "@/presentation/stores/workout-session"
-import { fromKilograms } from "@/utils/units/from-kilograms"
-import { toKilograms } from "@/utils/units/to-kilograms"
-import { findSetTypeOption } from "@/utils/workouts/sessions/find-set-type-option"
-import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
-import { useWorkoutSession } from "./context"
+import { getSetTypeColor } from "@/presentation/helpers/workouts/sessions/get-set-type-color"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
+import { SortableList } from "@/shared/components/sortable-list"
+import { Text } from "@/shared/components/text"
+import type { WorkoutSessionSet } from "@/shared/contracts/workout"
+import { toast } from "@/shared/lib/toast"
+import { fontSize, fonts, motion, radii, sizes, spacing } from "@/shared/theme"
 import { SetInput } from "./set-input"
 
 const { grid: COPY } = WORKOUT_EXECUTION_COPY
@@ -49,13 +41,17 @@ interface SetRowProps {
   label: string
 }
 
-const toDisplayWeight = (weightInKg: number | null, unitSystem: UnitSystem) =>
-  weightInKg === null ? null : fromKilograms(weightInKg, unitSystem)
+function toDisplayWeight(weightInKg: number | null, unitSystem: UnitSystem) {
+  return weightInKg === null ? null : fromKilograms(weightInKg, unitSystem)
+}
 
-const formatPlaceholder = (value: number | null | undefined) =>
-  value === null || value === undefined ? "—" : String(value).replace(".", ",")
+function formatPlaceholder(value: number | null | undefined) {
+  return value === null || value === undefined
+    ? "—"
+    : String(value).replace(".", ",")
+}
 
-export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
+export function SetRow({ workoutSet, setIndex, label }: SetRowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -68,12 +64,16 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
     nextPendingSetId,
     openSetEditor,
   } = useWorkoutSession()
-  const updateSet = useWorkoutSessionStore(({ actions }) => actions.updateSet)
+  const updateSet = useWorkoutSessionStore(({ actions }) => {
+    return actions.updateSet
+  })
   const { unitSystem, units } = useUnitSystem()
-  const startRest = useWorkoutSessionStore(({ actions }) => actions.startRest)
-  const dismissRestPrompt = useWorkoutSessionStore(
-    ({ actions }) => actions.dismissRestPrompt,
-  )
+  const startRest = useWorkoutSessionStore(({ actions }) => {
+    return actions.startRest
+  })
+  const dismissRestPrompt = useWorkoutSessionStore(({ actions }) => {
+    return actions.dismissRestPrompt
+  })
 
   const run = colors.workout.run
   const set = run.set
@@ -95,11 +95,13 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
       ? null
       : `RIR ${workoutSet.repsInReserve}`,
     workoutSet.notes,
-  ].filter(detail => detail !== null)
+  ].filter(detail => {
+    return detail !== null
+  })
   const hasDetails = details.length > 0
   const canChangeType = !workoutSet.isPlanned
 
-  const toggleCompleted = () => {
+  function toggleCompleted() {
     if (isCompleted) {
       updateSet({
         exerciseIndex,
@@ -134,7 +136,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
     dismissRestPrompt()
   }
 
-  const getCheckColor = () => {
+  function getCheckColor() {
     if (isCompleted) {
       return run.setDone.check
     }
@@ -145,8 +147,9 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
     return set.border
   }
 
-  const openDetails = () =>
+  function openDetails() {
     openSetEditor({ setId: workoutSet.id, mode: "details" })
+  }
 
   return (
     <SortableList.Surface
@@ -169,16 +172,18 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
 
         {canChangeType ? (
           <Pressable
-            onPress={() =>
+            onPress={() => {
               openSetEditor({ setId: workoutSet.id, mode: "type" })
-            }
+            }}
             accessibilityRole="button"
             accessibilityLabel={COPY.describeType(
               label,
               option?.label ?? "",
               true,
             )}
-            style={({ pressed }) => [styles.label, pressed && styles.pressed]}
+            style={({ pressed }) => {
+              return [styles.label, pressed && styles.pressed]
+            }}
           >
             <Text color={typeColor} style={styles.labelText}>
               {label}
@@ -214,7 +219,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
           isDecimal
           isCompleted={isCompleted}
           accessibilityLabel={COPY.describeWeight(label, units.weight)}
-          onCommit={weight =>
+          onCommit={weight => {
             updateSet({
               exerciseIndex,
               setId: workoutSet.id,
@@ -223,7 +228,7 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
                   weight === null ? null : toKilograms(weight, unitSystem),
               },
             })
-          }
+          }}
         />
 
         <SetInput
@@ -231,9 +236,13 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
           placeholder={formatPlaceholder(suggestedReps)}
           isCompleted={isCompleted}
           accessibilityLabel={COPY.describeReps(label)}
-          onCommit={reps =>
-            updateSet({ exerciseIndex, setId: workoutSet.id, patch: { reps } })
-          }
+          onCommit={reps => {
+            updateSet({
+              exerciseIndex,
+              setId: workoutSet.id,
+              patch: { reps },
+            })
+          }}
         />
 
         <Pressable
@@ -241,16 +250,18 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
           accessibilityRole="checkbox"
           accessibilityState={{ checked: isCompleted }}
           accessibilityLabel={COPY.describeComplete(label)}
-          style={({ pressed }) => [
-            styles.check,
-            isCompleted
-              ? { backgroundColor: run.setDone.checkBackground }
-              : {
-                  borderWidth: CHECK_BORDER_WIDTH,
-                  borderColor: isCurrent ? set.currentBorder : set.border,
-                },
-            pressed && styles.pressed,
-          ]}
+          style={({ pressed }) => {
+            return [
+              styles.check,
+              isCompleted
+                ? { backgroundColor: run.setDone.checkBackground }
+                : {
+                    borderWidth: CHECK_BORDER_WIDTH,
+                    borderColor: isCurrent ? set.currentBorder : set.border,
+                  },
+              pressed && styles.pressed,
+            ]
+          }}
         >
           <Check
             size={sizes.icon.md}
@@ -270,7 +281,9 @@ export const SetRow = ({ workoutSet, setIndex, label }: SetRowProps) => {
                 ? COPY.describeEditDetails(label, details.join(", "))
                 : COPY.describeAddDetails(label)
             }
-            style={({ pressed }) => [styles.details, pressed && styles.pressed]}
+            style={({ pressed }) => {
+              return [styles.details, pressed && styles.pressed]
+            }}
           >
             {hasDetails ? (
               <PencilLine size={sizes.icon.xs} color={colors.text.muted} />

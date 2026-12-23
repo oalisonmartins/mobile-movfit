@@ -1,15 +1,15 @@
 import { ActivityIndicator, Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import { RecipeCover } from "@/presentation/components/screens/recipes/recipe-cover"
 import {
   BORDER_WIDTH,
   COVER_SIZE,
   ICON_SIZE,
-} from "@/constants/recipe-editor/cover-picker"
-import { radii, spacing } from "@/constants/theme"
-import { RecipeCover } from "@/presentation/components/screens/recipes/recipe-cover"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/recipe-editor/cover-picker"
 import { RECIPE_EDITOR_COPY } from "@/presentation/copies/screens/recipe-editor"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface CoverPickerProps {
   imageUrl: string | null
@@ -18,18 +18,18 @@ interface CoverPickerProps {
   onPress?: () => void
 }
 
-export const CoverPicker = ({
+export function CoverPicker({
   imageUrl,
   category,
   isUploading = false,
   onPress,
-}: CoverPickerProps) => {
+}: CoverPickerProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { recipes } = colors
 
-  const renderContent = () => {
+  function renderContent() {
     if (isUploading) {
       return <ActivityIndicator color={recipes.coverPickerText} />
     }
@@ -78,7 +78,9 @@ export const CoverPicker = ({
         imageUrl ? RECIPE_EDITOR_COPY.changeCover : RECIPE_EDITOR_COPY.addCover
       }
       accessibilityState={{ busy: isUploading }}
-      style={({ pressed }) => [boxStyle, pressed && styles.pressed]}
+      style={({ pressed }) => {
+        return [boxStyle, pressed && styles.pressed]
+      }}
     >
       {renderContent()}
     </Pressable>

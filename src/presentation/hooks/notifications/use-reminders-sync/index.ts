@@ -1,18 +1,17 @@
 import { TZDate } from "@date-fns/tz"
-import { useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
-import { meOptions } from "@/presentation/hooks/data/user/use-me"
+import { getTimezone } from "@/application/helpers/dates/get-timezone"
+import { useGetUserTimezone } from "@/application/hooks/data/user/use-get-user-timezone"
 import { useNotificationPermissionRequest } from "@/presentation/hooks/notifications/use-notification-permission-request"
 import { useForegroundNow } from "@/presentation/hooks/use-foreground-now"
 import { usePreferences } from "@/presentation/stores/preferences"
-import { getTimezone } from "@/utils/dates/get-timezone"
 import { useHydrationReminders } from "./use-hydration-reminders"
 import { useMealReminders } from "./use-meal-reminders"
 import { useReminderSync } from "./use-reminder-sync"
 import { useWeeklySummaryReminders } from "./use-weekly-summary-reminders"
 import { useWorkoutReminders } from "./use-workout-reminders"
 
-export const useRemindersSync = () => {
+export function useRemindersSync() {
   const {
     state: { notifications },
   } = usePreferences()
@@ -22,15 +21,11 @@ export const useRemindersSync = () => {
     useNotificationPermissionRequest(hasEnabledReminder)
   const isSyncReady = isPermissionRequested || !hasEnabledReminder
 
-  const { data: timezone } = useQuery({
-    ...meOptions(),
-    select: user => user.profile?.timezone,
-  })
+  const { data: timezone } = useGetUserTimezone()
 
-  const from = useMemo(
-    () => new TZDate(foregroundNow, timezone ?? getTimezone()),
-    [foregroundNow, timezone],
-  )
+  const from = useMemo(() => {
+    return new TZDate(foregroundNow, timezone ?? getTimezone())
+  }, [foregroundNow, timezone])
 
   const workoutReminders = useWorkoutReminders({
     isEnabled: notifications.workout,

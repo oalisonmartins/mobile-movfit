@@ -1,4 +1,4 @@
-import type { WorkoutSetType } from "@/domain/types/set-type"
+import type { WorkoutSetType } from "@/shared/contracts/workout"
 
 export interface WorkoutSetTypesResponse {
   workoutSetTypes: WorkoutSetType[]
@@ -6,8 +6,4 @@ export interface WorkoutSetTypesResponse {
 
 export interface WorkoutSetTypeResponse {
   workoutSetType: WorkoutSetType
-}
-
-export interface CreateWorkoutSetTypeInput {
-  name: string
 }

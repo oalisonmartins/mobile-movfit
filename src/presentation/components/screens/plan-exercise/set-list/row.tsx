@@ -1,11 +1,11 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ROW_MIN_HEIGHT } from "@/constants/plan-exercise/set-list"
-import { fonts, motion, sizes, spacing } from "@/constants/theme"
 import { SetTypeBadge } from "@/presentation/components/screens/workout/set-type-badge"
-import { Icon } from "@/presentation/components/shared/icon"
-import { SortableList } from "@/presentation/components/shared/sortable-list"
-import { Text } from "@/presentation/components/shared/text"
+import { ROW_MIN_HEIGHT } from "@/presentation/constants/plan-exercise/set-list"
+import { Icon } from "@/shared/components/icon"
+import { SortableList } from "@/shared/components/sortable-list"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, sizes, spacing } from "@/shared/theme"
 
 interface RowProps {
   index: number
@@ -19,7 +19,7 @@ interface RowProps {
   onPress: () => void
 }
 
-export const Row = ({
+export function Row({
   index,
   typeId,
   badgeLabel,
@@ -29,7 +29,7 @@ export const Row = ({
   reorderLabel,
   isSortable,
   onPress,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -57,7 +57,9 @@ export const Row = ({
           onPress={onPress}
           accessibilityRole="button"
           accessibilityLabel={accessibilityLabel}
-          style={({ pressed }) => [styles.content, pressed && styles.pressed]}
+          style={({ pressed }) => {
+            return [styles.content, pressed && styles.pressed]
+          }}
         >
           <Text variant="sm" style={styles.label} numberOfLines={1}>
             {label}
@@ -80,30 +82,32 @@ export const Row = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    minHeight: ROW_MIN_HEIGHT,
-    backgroundColor: theme.colors.surface.card,
-  },
-  handleSpace: {
-    width: spacing[2],
-  },
-  content: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    alignSelf: "stretch",
-    paddingLeft: spacing[1],
-  },
-  pressed: {
-    opacity: motion.pressedOpacity,
-  },
-  label: {
-    flex: 1,
-    fontFamily: fonts.bold,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2],
+      minHeight: ROW_MIN_HEIGHT,
+      backgroundColor: theme.colors.surface.card,
+    },
+    handleSpace: {
+      width: spacing[2],
+    },
+    content: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2],
+      alignSelf: "stretch",
+      paddingLeft: spacing[1],
+    },
+    pressed: {
+      opacity: motion.pressedOpacity,
+    },
+    label: {
+      flex: 1,
+      fontFamily: fonts.bold,
+    },
+  }
+})

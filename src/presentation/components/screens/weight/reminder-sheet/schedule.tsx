@@ -1,14 +1,14 @@
 import { CalendarDays } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
-import { useWeightReminderSheet } from "./context"
+import { useWeightReminderSheet } from "@/presentation/hooks/components/use-weight-reminder-sheet"
+import { Text } from "@/shared/components/text"
+import { radii, sizes, spacing } from "@/shared/theme"
 
 const { reminderSheet: COPY } = PROGRESS_COPY
 
-export const Schedule = () => {
+export function Schedule() {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -36,26 +36,28 @@ export const Schedule = () => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    paddingVertical: spacing[3.5],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii.tile,
-    backgroundColor: theme.colors.surface.background,
-  },
-  icon: {
-    width: sizes.iconBox.md,
-    height: sizes.iconBox.md,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: radii.lg,
-    backgroundColor: theme.colors.area.progress.soft,
-  },
-  text: {
-    flex: 1,
-    gap: spacing[0.5],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+      paddingVertical: spacing[3.5],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii.tile,
+      backgroundColor: theme.colors.surface.background,
+    },
+    icon: {
+      width: sizes.iconBox.md,
+      height: sizes.iconBox.md,
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: radii.lg,
+      backgroundColor: theme.colors.area.progress.soft,
+    },
+    text: {
+      flex: 1,
+      gap: spacing[0.5],
+    },
+  }
+})

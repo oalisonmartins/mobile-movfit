@@ -1,4 +1,4 @@
-import type { BodyMeasurementSite } from "@/domain/enums/body-measurement"
+import type { BodyMeasurementSite } from "@/application/adapters/body-measurement"
 
 export interface MeasurementComparisonSeries {
   site: BodyMeasurementSite

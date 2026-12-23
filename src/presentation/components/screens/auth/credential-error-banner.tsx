@@ -1,31 +1,31 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ICON_STROKE_WIDTH } from "@/constants/auth/credential-error-banner"
-import { radii, sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+import { ICON_STROKE_WIDTH } from "@/presentation/constants/auth/credential-error-banner"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface CredentialErrorBannerProps {
   message: string
 }
 
-export const CredentialErrorBanner = ({
-  message,
-}: CredentialErrorBannerProps) => {
+export function CredentialErrorBanner({ message }: CredentialErrorBannerProps) {
   const {
-    theme: { colors },
+    theme: { colors, sizes },
   } = useUnistyles()
+
   const { palette } = colors
+  const { icon } = sizes
 
   return (
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="assertive"
-      style={[styles.banner, { backgroundColor: palette.dangerSoft }]}
+      style={styles.banner}
     >
       <Icon
         name="alert"
-        size={sizes.icon.md}
+        size={icon.md}
         color={palette.danger}
         strokeWidth={ICON_STROKE_WIDTH}
       />
@@ -37,16 +37,19 @@ export const CredentialErrorBanner = ({
   )
 }
 
-const styles = StyleSheet.create({
-  banner: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: spacing[2.5],
-    paddingVertical: spacing[3],
-    paddingHorizontal: spacing[3.5],
-    borderRadius: radii.xl,
-  },
-  message: {
-    flex: 1,
-  },
+const styles = StyleSheet.create(theme => {
+  return {
+    banner: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: spacing[2.5],
+      paddingVertical: spacing[3],
+      paddingHorizontal: spacing[3.5],
+      borderRadius: radii.xl,
+      backgroundColor: theme.colors.palette.dangerSoft,
+    },
+    message: {
+      flex: 1,
+    },
+  }
 })

@@ -1,18 +1,18 @@
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator"
 import * as ImagePicker from "expo-image-picker"
 import { useState } from "react"
+import { imageUploadController } from "@/application/controllers/image-upload-controller"
 import {
   COVER_IMAGE_ASPECT,
   COVER_IMAGE_COMPRESSION,
   COVER_IMAGE_CONTENT_TYPE,
   COVER_IMAGE_WIDTH,
-} from "@/constants/image-upload"
-import { ImageUploadError } from "@/infrastructure/http/errors/image-upload-error"
-import { UploadImageService } from "@/infrastructure/http/services/image-upload/upload-image-service"
-import { toast } from "@/infrastructure/lib/toast"
+} from "@/presentation/constants/image-upload"
 import { RECIPE_EDITOR_COPY } from "@/presentation/copies/screens/recipe-editor"
+import { ImageUploadError } from "@/shared/errors/image-upload-error"
+import { toast } from "@/shared/lib/toast"
 
-const prepareCover = async (uri: string) => {
+async function prepareCover(uri: string) {
   const context = ImageManipulator.manipulate(uri)
 
   context.resize({
@@ -29,7 +29,7 @@ const prepareCover = async (uri: string) => {
   return result.uri
 }
 
-const resolveUploadErrorMessage = (error: unknown) => {
+function resolveUploadErrorMessage(error: unknown) {
   if (error instanceof ImageUploadError) {
     return error.reason === "TOO_LARGE"
       ? RECIPE_EDITOR_COPY.coverUpload.tooLarge
@@ -41,10 +41,10 @@ const resolveUploadErrorMessage = (error: unknown) => {
     : RECIPE_EDITOR_COPY.coverUpload.failed
 }
 
-export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
+export function useCoverImagePicker(onUploaded: (url: string) => void) {
   const [isUploading, setIsUploading] = useState(false)
 
-  const pickCover = async () => {
+  async function pickCover() {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
       allowsEditing: true,
@@ -62,7 +62,7 @@ export const useCoverImagePicker = (onUploaded: (url: string) => void) => {
 
     try {
       const uri = await prepareCover(asset.uri)
-      const publicUrl = await new UploadImageService().execute({
+      const publicUrl = await imageUploadController.uploadImage({
         uri,
         contentType: COVER_IMAGE_CONTENT_TYPE,
       })

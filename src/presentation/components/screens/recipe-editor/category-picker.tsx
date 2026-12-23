@@ -1,9 +1,9 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { ChoiceChip } from "@/presentation/components/shared/choice-chip"
-import { Text } from "@/presentation/components/shared/text"
 import { RECIPE_EDITOR_COPY } from "@/presentation/copies/screens/recipe-editor"
+import { ChoiceChip } from "@/shared/components/choice-chip"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
 
 type Option = {
   key: string
@@ -16,32 +16,38 @@ interface CategoryPickerProps {
   onChange: (key: string) => void
 }
 
-export const CategoryPicker = ({
+export function CategoryPicker({
   options,
   selectedKey,
   onChange,
-}: CategoryPickerProps) => (
-  <View style={styles.container}>
-    <Text variant="label" tone="secondary">
-      {RECIPE_EDITOR_COPY.category}
-    </Text>
+}: CategoryPickerProps) {
+  return (
+    <View style={styles.container}>
+      <Text variant="label" tone="secondary">
+        {RECIPE_EDITOR_COPY.category}
+      </Text>
 
-    <View
-      accessibilityRole="radiogroup"
-      accessibilityLabel={RECIPE_EDITOR_COPY.category}
-      style={styles.chips}
-    >
-      {options.map(option => (
-        <ChoiceChip
-          key={option.key}
-          label={option.label}
-          isSelected={option.key === selectedKey}
-          onPress={() => onChange(option.key)}
-        />
-      ))}
+      <View
+        accessibilityRole="radiogroup"
+        accessibilityLabel={RECIPE_EDITOR_COPY.category}
+        style={styles.chips}
+      >
+        {options.map(option => {
+          return (
+            <ChoiceChip
+              key={option.key}
+              label={option.label}
+              isSelected={option.key === selectedKey}
+              onPress={() => {
+                onChange(option.key)
+              }}
+            />
+          )
+        })}
+      </View>
     </View>
-  </View>
-)
+  )
+}
 
 const styles = StyleSheet.create({
   container: {

@@ -8,11 +8,11 @@ interface IconActionProps {
   onPress: () => void
 }
 
-export const IconAction = ({
+export function IconAction({
   icon: Icon,
   accessibilityLabel,
   onPress,
-}: IconActionProps) => {
+}: IconActionProps) {
   const {
     theme: { colors, motion, radii, sizes },
   } = useUnistyles()
@@ -23,17 +23,19 @@ export const IconAction = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => ({
-        width: sizes.button.lg,
-        height: sizes.button.lg,
-        borderRadius: radii.full,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: pressed
-          ? featuredButton.backgroundPressed
-          : featuredButton.background,
-        opacity: pressed ? motion.pressedOpacity : 1,
-      })}
+      style={({ pressed }) => {
+        return {
+          width: sizes.button.lg,
+          height: sizes.button.lg,
+          borderRadius: radii.full,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: pressed
+            ? featuredButton.backgroundPressed
+            : featuredButton.background,
+          opacity: pressed ? motion.pressedOpacity : 1,
+        }
+      }}
     >
       <Icon size={sizes.icon.md} color={featuredButton.text} />
     </Pressable>

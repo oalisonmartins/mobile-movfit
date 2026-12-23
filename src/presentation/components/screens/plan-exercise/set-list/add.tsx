@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react-native"
-import { Button } from "@/presentation/components/shared/button"
+import { Button } from "@/shared/components/button"
 
 interface AddProps {
   label: string
@@ -7,12 +7,14 @@ interface AddProps {
   onPress: () => void
 }
 
-export const Add = ({ label, isDisabled, onPress }: AddProps) => (
-  <Button
-    label={label}
-    icon={Plus}
-    variant="ghost"
-    isDisabled={isDisabled}
-    onPress={onPress}
-  />
-)
+export function Add({ label, isDisabled, onPress }: AddProps) {
+  return (
+    <Button
+      label={label}
+      icon={Plus}
+      variant="ghost"
+      isDisabled={isDisabled}
+      onPress={onPress}
+    />
+  )
+}

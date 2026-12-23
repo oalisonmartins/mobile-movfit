@@ -1,0 +1,64 @@
+import { MIN_PLAN_NAME_LENGTH } from "@/application/adapters/workout"
+import { parseInteger } from "@/shared/helpers/numbers/parse-integer"
+import { getExerciseError } from "./get-exercise-error"
+import { ValidateWorkoutPlanDraftInput } from "./types"
+
+export function validateWorkoutPlanDraft({
+  name,
+  days,
+  maxDays,
+  maxMinutes,
+}: ValidateWorkoutPlanDraftInput) {
+  const errors: Record<string, string> = {}
+  const workoutDays = days.filter(day => {
+    return !day.isRest
+  })
+
+  if (name.trim().length < MIN_PLAN_NAME_LENGTH) {
+    errors.name = "Dê um nome ao plano"
+  }
+
+  if (!workoutDays.length) {
+    errors.days = "Marque ao menos um dia de treino"
+  }
+
+  if (workoutDays.length > maxDays) {
+    errors.days = `Sua preferência permite até ${maxDays} dias de treino por semana (${workoutDays.length} marcados)`
+  }
+
+  days.forEach((day, dayIndex) => {
+    if (day.isRest) {
+      return
+    }
+
+    const minutes = parseInteger(day.minutes)
+
+    if (!day.name.trim()) {
+      errors[`${dayIndex}.name`] = "Dê um nome ao treino"
+    }
+
+    if (minutes <= 0) {
+      errors[`${dayIndex}.minutes`] = "Informe a duração"
+    } else if (maxMinutes && minutes > maxMinutes) {
+      errors[`${dayIndex}.minutes`] = `Máximo de ${maxMinutes} min por sessão`
+    }
+
+    if (!day.exercises.length) {
+      errors[`${dayIndex}.exercises`] =
+        "Adicione ao menos um exercício ou marque como descanso"
+    }
+
+    day.exercises.forEach((exercise, exerciseIndex) => {
+      const exerciseError = getExerciseError(exercise)
+
+      if (exerciseError) {
+        errors[`${dayIndex}.exercises`] =
+          `${exercise.name || `Exercício ${exerciseIndex + 1}`}: ${exerciseError}`
+        errors[`${dayIndex}.${exercise.key}`] =
+          `${exerciseError.charAt(0).toUpperCase()}${exerciseError.slice(1)}`
+      }
+    })
+  })
+
+  return errors
+}

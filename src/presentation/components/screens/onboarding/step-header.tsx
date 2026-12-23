@@ -1,11 +1,11 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
 import {
   describeStepPosition,
   StepCopy,
 } from "@/presentation/copies/screens/onboarding"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
 
 interface StepHeaderProps {
   step?: number
@@ -13,7 +13,7 @@ interface StepHeaderProps {
   copy: StepCopy
 }
 
-export const StepHeader = ({ step, total, copy }: StepHeaderProps) => {
+export function StepHeader({ step, total, copy }: StepHeaderProps) {
   return (
     <View style={styles.container}>
       {!!(step && total) && (

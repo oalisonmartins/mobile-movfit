@@ -1,5 +1,7 @@
-import { useWorkoutHistory as useWorkoutHistoryStore } from "@/presentation/stores/workout-history"
+import { useWorkoutHistory as useWorkoutHistoryStore } from "@/application/stores/workout-history"
 
-export const useWorkoutHistory = () => {
-  return useWorkoutHistoryStore(({ state }) => state.sessions)
+export function useWorkoutHistory() {
+  return useWorkoutHistoryStore(({ state }) => {
+    return state.sessions
+  })
 }

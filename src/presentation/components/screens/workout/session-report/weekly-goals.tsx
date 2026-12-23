@@ -1,29 +1,33 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { MUSCLE_LABELS } from "@/constants/labels"
-import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import type { WorkoutDay } from "@/domain/types/workout"
+import {
+  countValidSetsByMuscle,
+  getDoneSetsByMuscle,
+  getGoalsReachedBySession,
+  WEEKLY_SETS_RANGE,
+} from "@/application/adapters/workout"
+import { getWeeklyGoalProgress } from "@/application/helpers/workouts/get-weekly-goal-progress"
 import { SetPips } from "@/presentation/components/screens/workout/set-pips"
-import { Panel } from "@/presentation/components/shared/panel"
-import { Text } from "@/presentation/components/shared/text"
-import { getDoneSetsByMuscle } from "@/utils/workouts/get-done-sets-by-muscle"
-import { getGoalsReachedBySession } from "@/utils/workouts/get-goals-reached-by-session"
-import { getWeeklyGoalProgress } from "@/utils/workouts/get-weekly-goal-progress"
-import { countValidSetsByMuscle } from "@/utils/workouts/sessions/count-valid-sets-by-muscle"
-import { useSessionReport } from "./context"
+import { MUSCLE_LABELS } from "@/presentation/constants/labels"
+import { useSessionReport } from "@/presentation/hooks/components/use-session-report"
+import { Panel } from "@/shared/components/panel"
+import { Text } from "@/shared/components/text"
+import type { WorkoutDay } from "@/shared/contracts/workout"
 
 interface WeeklyGoalsProps {
   workoutDays: WorkoutDay[]
 }
 
-export const WeeklyGoals = ({ workoutDays }: WeeklyGoalsProps) => {
+export function WeeklyGoals({ workoutDays }: WeeklyGoalsProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()
   const { session, sessions, setTypeOptions } = useSessionReport()
 
   const before = getWeeklyGoalProgress({
-    sessions: sessions.filter(item => item.id !== session.id),
+    sessions: sessions.filter(item => {
+      return item.id !== session.id
+    }),
     workoutDays,
     setTypeOptions,
   })
@@ -32,7 +36,9 @@ export const WeeklyGoals = ({ workoutDays }: WeeklyGoalsProps) => {
     workoutDays,
     setTypeOptions,
   })
-  const rows = before.muscles.filter(row => (gained[row.muscle] ?? 0) > 0)
+  const rows = before.muscles.filter(row => {
+    return (gained[row.muscle] ?? 0) > 0
+  })
   const doneBefore = getDoneSetsByMuscle(before)
   const newGoalsCount = getGoalsReachedBySession({
     doneBefore,

@@ -17,10 +17,13 @@ const WORKOUT_GUIDE_COPY = {
     title: "3 · Progressão",
     description:
       "Bateu o topo da faixa em todas as séries válidas? O próximo treino sugere mais carga.",
-    describeReps: (reps: number) => `${reps} reps`,
+    describeReps: (reps: number) => {
+      return `${reps} reps`
+    },
     next: "no próximo",
-    describeLabel: (increment: string) =>
-      `Exemplo: 8, 9 e 10 repetições, topo da faixa. No próximo treino, mais ${increment}.`,
+    describeLabel: (increment: string) => {
+      return `Exemplo: 8, 9 e 10 repetições, topo da faixa. No próximo treino, mais ${increment}.`
+    },
   },
   confirm: "Entendi",
 } as const

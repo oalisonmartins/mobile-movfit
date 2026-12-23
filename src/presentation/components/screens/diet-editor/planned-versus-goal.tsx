@@ -5,11 +5,11 @@ import {
   BAR_HEIGHT,
   HINT_ICON_SIZE,
   VALUE_FONT_SIZE,
-} from "@/constants/diet-editor/planned-versus-goal"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { PlannedStatus } from "@/domain/types/planned-status"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-editor/planned-versus-goal"
 import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
+import { Text } from "@/shared/components/text"
+import { PlannedStatus } from "@/shared/contracts/diet"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface PlannedVersusGoalProps {
   plannedLabel: string
@@ -20,14 +20,14 @@ interface PlannedVersusGoalProps {
   hint?: string
 }
 
-export const PlannedVersusGoal = ({
+export function PlannedVersusGoal({
   plannedLabel,
   targetLabel,
   progress,
   status,
   statusLabel,
   hint,
-}: PlannedVersusGoalProps) => {
+}: PlannedVersusGoalProps) {
   const {
     theme: { colors },
   } = useUnistyles()

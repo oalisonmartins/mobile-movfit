@@ -1,10 +1,7 @@
-import useWorkoutPlanEditor from "@/presentation/hooks/screens/use-workout-plan-editor"
-import { WorkoutPlanEditorScreen } from "@/presentation/screens/workout-plan-editor"
+import { useWorkoutPlanEditor } from "@/presentation/hooks/screens/workout"
+import { WorkoutPlanEditorScreen } from "@/presentation/screens/workout/workout-plan-editor"
 
-const WorkoutPlanEditorContainer = () => {
+export default function WorkoutPlanEditorContainer() {
   const workoutPlanEditor = useWorkoutPlanEditor()
-
   return <WorkoutPlanEditorScreen {...workoutPlanEditor} />
 }
-
-export default WorkoutPlanEditorContainer

@@ -1,13 +1,13 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 
 interface NoteProps {
   children: ReactNode
 }
 
-export const Note = ({ children }: NoteProps) => {
+export function Note({ children }: NoteProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()

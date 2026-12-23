@@ -7,15 +7,18 @@ const MACRO_TARGET_SUGGESTION_COPY = {
   current: "Atual",
   suggested: "Nova meta",
   caloriesUnit: "kcal",
-  describeComparison: (current: string, suggested: string) =>
-    `De ${current} para ${suggested} kcal por dia`,
+  describeComparison: (current: string, suggested: string) => {
+    return `De ${current} para ${suggested} kcal por dia`
+  },
   observedPace: "Seu ritmo real",
   expectedPace: "Ritmo esperado",
   basedOn: "Com base em",
-  describeIntakeBase: (weighIns: number, loggedDays: number) =>
-    `${weighIns} pesagens e ${loggedDays} dias de alimentação`,
-  describeWeightBase: (weighIns: number, days: number) =>
-    `${weighIns} pesagens em ${days} dias`,
+  describeIntakeBase: (weighIns: number, loggedDays: number) => {
+    return `${weighIns} pesagens e ${loggedDays} dias de alimentação`
+  },
+  describeWeightBase: (weighIns: number, days: number) => {
+    return `${weighIns} pesagens em ${days} dias`
+  },
   note: "Ao aceitar, as porções das suas dietas se ajustam sozinhas. Os alimentos continuam os mesmos.",
   accept: "Usar nova meta",
   keep: "Manter a atual",

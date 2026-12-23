@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { RECIPE_CATEGORIES } from "@/constants/recipe-categories"
+import { RECIPE_CATEGORIES } from "@/application/adapters/recipe"
 import { RECIPE_EDITOR_COPY } from "@/presentation/copies/screens/recipe-editor"
 
 const NAME_MIN_LENGTH = 3

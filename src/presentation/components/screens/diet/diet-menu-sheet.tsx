@@ -1,10 +1,8 @@
 import { Folder, Pause, Pencil, SlidersHorizontal } from "lucide-react-native"
 import { View } from "react-native"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Settings } from "@/presentation/components/shared/settings"
 import { DIET_COPY } from "@/presentation/copies/screens/diet"
-
-const { menu: COPY } = DIET_COPY
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { SettingsRow } from "@/shared/components/settings/settings-row"
 
 interface DietMenuSheetProps {
   isVisible: boolean
@@ -18,7 +16,7 @@ interface DietMenuSheetProps {
   onDismiss?: () => void
 }
 
-export const DietMenuSheet = ({
+export function DietMenuSheet({
   isVisible,
   title,
   description,
@@ -28,43 +26,45 @@ export const DietMenuSheet = ({
   onOpenPreferences,
   onDeactivate,
   onDismiss,
-}: DietMenuSheetProps) => (
-  <BottomSheet
-    isVisible={isVisible}
-    onClose={onClose}
-    onDismiss={onDismiss}
-    title={title}
-    description={description}
-  >
-    <View accessibilityLabel={COPY.label}>
-      <Settings.Row
-        isFirst
-        icon={Pencil}
-        tone="success"
-        label={COPY.edit}
-        onPress={onEdit}
-      />
+}: DietMenuSheetProps) {
+  return (
+    <BottomSheet
+      isVisible={isVisible}
+      onClose={onClose}
+      onDismiss={onDismiss}
+      title={title}
+      description={description}
+    >
+      <View accessibilityLabel={DIET_COPY.menu.label}>
+        <SettingsRow
+          isFirst
+          icon={Pencil}
+          tone="success"
+          label={DIET_COPY.menu.edit}
+          onPress={onEdit}
+        />
 
-      <Settings.Row
-        icon={Folder}
-        tone="success"
-        label={COPY.history}
-        onPress={onOpenHistory}
-      />
+        <SettingsRow
+          icon={Folder}
+          tone="success"
+          label={DIET_COPY.menu.history}
+          onPress={onOpenHistory}
+        />
 
-      <Settings.Row
-        icon={SlidersHorizontal}
-        tone="success"
-        label={COPY.preferences}
-        onPress={onOpenPreferences}
-      />
+        <SettingsRow
+          icon={SlidersHorizontal}
+          tone="success"
+          label={DIET_COPY.menu.preferences}
+          onPress={onOpenPreferences}
+        />
 
-      <Settings.Row
-        icon={Pause}
-        isDestructive
-        label={COPY.deactivate}
-        onPress={onDeactivate}
-      />
-    </View>
-  </BottomSheet>
-)
+        <SettingsRow
+          icon={Pause}
+          isDestructive
+          label={DIET_COPY.menu.deactivate}
+          onPress={onDeactivate}
+        />
+      </View>
+    </BottomSheet>
+  )
+}

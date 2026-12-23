@@ -2,12 +2,12 @@ import { Image } from "expo-image"
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import { isRecipeCategory } from "@/application/adapters/recipe"
 import {
-  isRecipeCategory,
   RECIPE_CATEGORY_VISUALS,
   UNCATEGORIZED_RECIPE_VISUAL,
-} from "@/constants/recipe-categories"
-import { Icon } from "@/presentation/components/shared/icon"
+} from "@/presentation/constants/recipe-category-visuals"
+import { Icon } from "@/shared/components/icon"
 
 interface RecipeCoverProps {
   children?: ReactNode
@@ -17,13 +17,13 @@ interface RecipeCoverProps {
   iconSize: number
 }
 
-export const RecipeCover = ({
+export function RecipeCover({
   children,
   imageUrl,
   category,
   height,
   iconSize,
-}: RecipeCoverProps) => {
+}: RecipeCoverProps) {
   const {
     theme: { colors },
   } = useUnistyles()

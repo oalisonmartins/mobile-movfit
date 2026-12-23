@@ -1,10 +1,7 @@
-import usePreferencesOverview from "@/presentation/hooks/screens/use-preferences-overview"
-import { PreferencesScreen } from "@/presentation/screens/preferences"
+import { usePreferencesOverview } from "@/presentation/hooks/screens/profile"
+import { PreferencesScreen } from "@/presentation/screens/profile/preferences"
 
-const PreferencesContainer = () => {
+export default function PreferencesContainer() {
   const preferencesOverview = usePreferencesOverview()
-
   return <PreferencesScreen {...preferencesOverview} />
 }
-
-export default PreferencesContainer

@@ -1,10 +1,28 @@
-import useForgotPassword from "@/presentation/hooks/screens/use-forgot-password"
-import { ForgotPasswordScreen } from "@/presentation/screens/forgot-password"
+import { useForgotPassword } from "@/presentation/hooks/screens/auth"
+import { ForgotPasswordScreen } from "@/presentation/screens/auth/forgot-password"
 
-const ForgotPasswordContainer = () => {
-  const forgotPassword = useForgotPassword()
+export default function ForgotPasswordContainer() {
+  const {
+    control,
+    backToSignIn,
+    correctEmail,
+    handleSubmit,
+    isSubmitting,
+    resendLink,
+    sendLink,
+    sentEmail,
+  } = useForgotPassword()
 
-  return <ForgotPasswordScreen {...forgotPassword} />
+  return (
+    <ForgotPasswordScreen
+      control={control}
+      backToSignIn={backToSignIn}
+      correctEmail={correctEmail}
+      handleSubmit={handleSubmit}
+      isSubmitting={isSubmitting}
+      resendLink={resendLink}
+      sendLink={sendLink}
+      sentEmail={sentEmail}
+    />
+  )
 }
-
-export default ForgotPasswordContainer

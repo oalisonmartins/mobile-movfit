@@ -1,20 +1,20 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { WEEK_DAY_LABELS } from "@/constants/labels"
-import { fontSize, fonts, spacing } from "@/constants/theme"
 import {
   DAY_HEIGHT,
   DAY_RADIUS,
   SELECTED_BORDER_WIDTH,
-} from "@/constants/weight/reminder-sheet"
-import { WEEK_DAYS } from "@/domain/enums/workout"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/weight/reminder-sheet"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
-import { useWeightReminderSheet } from "./context"
+import { useWeightReminderSheet } from "@/presentation/hooks/components/use-weight-reminder-sheet"
+import { Text } from "@/shared/components/text"
+import { WEEK_DAY_LABELS } from "@/shared/constants/week-day-labels"
+import { WEEK_DAYS } from "@/shared/enums/week-day"
+import { fontSize, fonts, spacing } from "@/shared/theme"
 
 const { reminderSheet: COPY } = PROGRESS_COPY
 
-export const DayPicker = () => {
+export function DayPicker() {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -49,7 +49,9 @@ export const DayPicker = () => {
               accessibilityRole="radio"
               accessibilityLabel={WEEK_DAY_LABELS[weekDay]}
               accessibilityState={{ checked: isSelected }}
-              onPress={() => setWeekDay(weekDay)}
+              onPress={() => {
+                setWeekDay(weekDay)
+              }}
               style={[
                 styles.day,
                 isSelected

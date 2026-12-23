@@ -1,4 +1,4 @@
-import type { MacroTargetMissingData } from "@/domain/enums/macro-target"
+import type { MacroTargetMissingData } from "@/application/adapters/macro-target"
 
 const MACRO_TARGET_COPY = {
   title: "Sua meta",
@@ -26,10 +26,14 @@ const MACRO_TARGET_COPY = {
     maintenanceDescription: "Com sua rotina, passos e treinos",
     pace: "Ritmo esperado",
   },
-  describeKcal: (value: string) => `${value} kcal`,
+  describeKcal: (value: string) => {
+    return `${value} kcal`
+  },
   precision: {
     title: "Precisão da meta",
-    describeLevel: (level: string) => `Precisão ${level.toLowerCase()}`,
+    describeLevel: (level: string) => {
+      return `Precisão ${level.toLowerCase()}`
+    },
     levelDescriptions: {
       LOW: "Calculada com o básico. Conte um pouco mais e ela fica mais certeira.",
       MEDIUM: "Uma boa estimativa. Dá para deixar ainda mais certeira.",
@@ -43,7 +47,9 @@ const MACRO_TARGET_COPY = {
       EVOLUTION_CALIBRATION: "Sua evolução",
     } satisfies Record<MacroTargetMissingData, string>,
     improve: "Deixar mais precisa",
-    describeMissing: (labels: string) => `${labels} · tudo opcional`,
+    describeMissing: (labels: string) => {
+      return `${labels} · tudo opcional`
+    },
   },
   settings: {
     suggestions: "Ajustar pela minha evolução",

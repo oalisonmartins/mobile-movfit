@@ -1,14 +1,14 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { Switch } from "@/presentation/components/shared/input"
-import { Text } from "@/presentation/components/shared/text"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
-import { useWeightReminderSheet } from "./context"
+import { useWeightReminderSheet } from "@/presentation/hooks/components/use-weight-reminder-sheet"
+import { Switch } from "@/shared/components/input"
+import { Text } from "@/shared/components/text"
+import { spacing } from "@/shared/theme"
 
 const { reminderSheet: COPY } = PROGRESS_COPY
 
-export const Header = () => {
+export function Header() {
   const { isEnabled, setIsEnabled } = useWeightReminderSheet()
 
   return (

@@ -1,11 +1,11 @@
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 
 interface ValueWithUnitProps {
   value: string
   unit: string
 }
 
-export const ValueWithUnit = ({ value, unit }: ValueWithUnitProps) => {
+export function ValueWithUnit({ value, unit }: ValueWithUnitProps) {
   return (
     <>
       {value}{" "}

@@ -1,30 +1,30 @@
 import { Check, Flag, X } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, sizes, spacing } from "@/constants/theme"
+import { findRecentExercisePerformances } from "@/application/adapters/workout"
+import { compareExercisePerformance } from "@/application/helpers/workouts/sessions/compare-exercise-performance"
+import type {
+  PerformanceComparison,
+  PerformanceTrend,
+} from "@/application/helpers/workouts/sessions/compare-exercise-performance/types"
+import { formatWorkingSetsSummary } from "@/application/helpers/workouts/sessions/format-working-sets-summary"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/application/stores/workout-session"
 import {
   CURRENT_BORDER_WIDTH,
   INDEX_RADIUS,
   INDEX_SIZE,
   TITLE_FONT_SIZE,
-} from "@/constants/workout/session/session-exercises-sheet"
-import type { WorkoutSessionExercise } from "@/domain/types/workout-session"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button, IconButton } from "@/presentation/components/shared/button"
-import { SortableList } from "@/presentation/components/shared/sortable-list"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/session-exercises-sheet"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
 import { useWorkoutHistory } from "@/presentation/hooks/use-workout-history"
-import { useWorkoutSession as useWorkoutSessionStore } from "@/presentation/stores/workout-session"
-import { compareExercisePerformance } from "@/utils/workouts/sessions/compare-exercise-performance"
-import type {
-  PerformanceComparison,
-  PerformanceTrend,
-} from "@/utils/workouts/sessions/compare-exercise-performance/types"
-import { findRecentExercisePerformances } from "@/utils/workouts/sessions/find-recent-exercise-performances"
-import { formatWorkingSetsSummary } from "@/utils/workouts/sessions/format-working-sets-summary"
-import { useWorkoutSession } from "./context"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button, IconButton } from "@/shared/components/button"
+import { SortableList } from "@/shared/components/sortable-list"
+import { Text } from "@/shared/components/text"
+import type { WorkoutSessionExercise } from "@/shared/contracts/workout"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 const { exercises: COPY, footer: FOOTER_COPY } = WORKOUT_EXECUTION_COPY
 
@@ -37,9 +37,9 @@ interface SessionExercisesSheetProps {
   onFinish: () => void
 }
 
-export const SessionExercisesSheet = ({
+export function SessionExercisesSheet({
   onFinish,
-}: SessionExercisesSheetProps) => {
+}: SessionExercisesSheetProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -52,37 +52,42 @@ export const SessionExercisesSheet = ({
   } = useWorkoutSession()
   const { unitSystem } = useUnitSystem()
   const sessions = useWorkoutHistory()
-  const goToExercise = useWorkoutSessionStore(
-    ({ actions }) => actions.goToExercise,
-  )
-  const moveExercise = useWorkoutSessionStore(
-    ({ actions }) => actions.moveExercise,
-  )
+  const goToExercise = useWorkoutSessionStore(({ actions }) => {
+    return actions.goToExercise
+  })
+  const moveExercise = useWorkoutSessionStore(({ actions }) => {
+    return actions.moveExercise
+  })
 
   const exerciseColors = colors.workout.exercise
   const workingTypeIds = setTypeOptions
-    .filter(option => option.category === "working")
-    .map(option => option.id)
+    .filter(option => {
+      return option.category === "working"
+    })
+    .map(option => {
+      return option.id
+    })
   const trendColors: Record<PerformanceTrend, string> = {
     up: colors.tones.success.ink,
     same: colors.text.muted,
     down: colors.text.secondary,
   }
 
-  const getOverview = (exercise: WorkoutSessionExercise): ExerciseOverview => {
+  function getOverview(exercise: WorkoutSessionExercise): ExerciseOverview {
     const previousSets =
       findRecentExercisePerformances({ sessions, exercise, limit: 1 }).at(0)
         ?.sets ?? []
-    const previousWorkingSets = previousSets.filter(workoutSet =>
-      workingTypeIds.includes(workoutSet.typeId),
-    )
+    const previousWorkingSets = previousSets.filter(workoutSet => {
+      return workingTypeIds.includes(workoutSet.typeId)
+    })
     const comparableSets =
       previousWorkingSets.length > 0 ? previousWorkingSets : previousSets
-    const completedWorkingSets = exercise.sets.filter(
-      workoutSet =>
+    const completedWorkingSets = exercise.sets.filter(workoutSet => {
+      return (
         workoutSet.completedAt !== null &&
-        workingTypeIds.includes(workoutSet.typeId),
-    )
+        workingTypeIds.includes(workoutSet.typeId)
+      )
+    })
 
     return {
       comparison: compareExercisePerformance({
@@ -174,11 +179,15 @@ export const SessionExercisesSheet = ({
         </View>
       )}
 
-      <SortableList.Root onReorder={(from, to) => moveExercise({ from, to })}>
+      <SortableList.Root
+        onReorder={(from, to) => {
+          moveExercise({ from, to })
+        }}
+      >
         {session.exercises.map((exercise, index) => {
-          const completedSetsCount = exercise.sets.filter(
-            workoutSet => workoutSet.completedAt !== null,
-          ).length
+          const completedSetsCount = exercise.sets.filter(workoutSet => {
+            return workoutSet.completedAt !== null
+          }).length
           const isDone =
             exercise.sets.length > 0 &&
             completedSetsCount === exercise.sets.length
@@ -195,7 +204,9 @@ export const SessionExercisesSheet = ({
               : null,
             !lastSummary ? COPY.firstTime : null,
           ]
-            .filter(item => item !== null)
+            .filter(item => {
+              return item !== null
+            })
             .join(" · ")
 
           return (
@@ -234,11 +245,13 @@ export const SessionExercisesSheet = ({
                       ? `${comparison.label}, ${COPY.trends[comparison.trend]}`
                       : null,
                   )}
-                  style={({ pressed }) => [
-                    styles.row,
-                    styles.pressable,
-                    pressed && styles.pressed,
-                  ]}
+                  style={({ pressed }) => {
+                    return [
+                      styles.row,
+                      styles.pressable,
+                      pressed && styles.pressed,
+                    ]
+                  }}
                 >
                   <View
                     style={[

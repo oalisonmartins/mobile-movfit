@@ -2,20 +2,20 @@ import type { ReactNode } from "react"
 import { View, type ViewStyle } from "react-native"
 import Svg, { Defs, Pattern, Rect } from "react-native-svg"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, colors as themeColors } from "@/constants/theme"
 import {
   SHARE_STAGE_HEIGHT,
   STRIPE_SIZE,
-} from "@/constants/workout/share-stage"
-import type { ShareCardVariant } from "@/domain/types/workout-share"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/share-stage"
+import type { ShareCardVariant } from "@/presentation/types/workout-share"
+import { Text } from "@/shared/components/text"
+import { radii, colors as themeColors } from "@/shared/theme"
 
 interface ShareStageProps {
   children: ReactNode
   variant: ShareCardVariant
 }
 
-export const ShareStage = ({ children, variant }: ShareStageProps) => {
+export function ShareStage({ children, variant }: ShareStageProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()

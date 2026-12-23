@@ -1,6 +1,5 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, motion, radii, spacing } from "@/constants/theme"
 import {
   DAY_WIDTH,
   ROW_MIN_HEIGHT,
@@ -8,9 +7,10 @@ import {
   STATUS_ICON_STROKE_WIDTH,
   TILE_BORDER_WIDTH,
   TILE_SIZE,
-} from "@/constants/workout-plan/plan-week"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout-plan/plan-week"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, spacing } from "@/shared/theme"
 
 interface DayProps {
   dayLabel: string
@@ -24,7 +24,7 @@ interface DayProps {
   onPress?: () => void
 }
 
-export const Day = ({
+export function Day({
   dayLabel,
   letter,
   name,
@@ -34,7 +34,7 @@ export const Day = ({
   isFirst,
   accessibilityLabel,
   onPress,
-}: DayProps) => {
+}: DayProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -48,14 +48,16 @@ export const Day = ({
       disabled={!onPress}
       accessibilityRole={onPress ? "button" : "text"}
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.row,
-        !isFirst && {
-          borderTopWidth: 1,
-          borderTopColor: colors.surface.divider,
-        },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.row,
+          !isFirst && {
+            borderTopWidth: 1,
+            borderTopColor: colors.surface.divider,
+          },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <Text
         variant="micro"

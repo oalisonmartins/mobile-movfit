@@ -1,14 +1,14 @@
 import { Pressable } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
 import { HYDRATION_COPY } from "@/presentation/copies/screens/hydration"
+import { Text } from "@/shared/components/text"
 import { styles } from "./styles"
 
 interface OtherProps {
   onPress: () => void
 }
 
-export const Other = ({ onPress }: OtherProps) => {
+export function Other({ onPress }: OtherProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -19,11 +19,13 @@ export const Other = ({ onPress }: OtherProps) => {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={HYDRATION_COPY.otherLabel}
-      style={({ pressed }) => [
-        styles.button,
-        { borderWidth: 1, borderColor: quickAmount.otherBorder },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.button,
+          { borderWidth: 1, borderColor: quickAmount.otherBorder },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <Text style={styles.otherLabel} color={quickAmount.otherText}>
         {HYDRATION_COPY.other}

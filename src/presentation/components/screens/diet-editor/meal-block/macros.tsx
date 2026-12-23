@@ -1,9 +1,9 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { BAR_HEIGHT } from "@/constants/diet-editor/meal-block"
-import type { MealMacroKey } from "@/constants/diets/meal-status"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import type { MealMacroKey } from "@/application/adapters/diet"
+import { BAR_HEIGHT } from "@/presentation/constants/diet-editor/meal-block"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 type Macro = {
   key: MealMacroKey
@@ -17,7 +17,7 @@ interface MacrosProps {
   macros: Macro[]
 }
 
-export const Macros = ({ macros }: MacrosProps) => {
+export function Macros({ macros }: MacrosProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -34,42 +34,44 @@ export const Macros = ({ macros }: MacrosProps) => {
 
   return (
     <View style={styles.container}>
-      {macros.map(macro => (
-        <View
-          key={macro.key}
-          style={styles.macro}
-          accessible
-          accessibilityLabel={`${macro.label}: ${macro.valueLabel}`}
-        >
-          <Text variant="caption" tone="muted">
-            {macro.label}
-          </Text>
-
-          <Text
-            variant="captionStrong"
-            color={macro.isOnTarget ? dietEditor.onTarget : dietEditor.over}
-          >
-            {macro.valueLabel}
-          </Text>
-
+      {macros.map(macro => {
+        return (
           <View
-            style={[
-              styles.track,
-              { backgroundColor: dietEditor.progressTrack },
-            ]}
+            key={macro.key}
+            style={styles.macro}
+            accessible
+            accessibilityLabel={`${macro.label}: ${macro.valueLabel}`}
           >
+            <Text variant="caption" tone="muted">
+              {macro.label}
+            </Text>
+
+            <Text
+              variant="captionStrong"
+              color={macro.isOnTarget ? dietEditor.onTarget : dietEditor.over}
+            >
+              {macro.valueLabel}
+            </Text>
+
             <View
               style={[
-                styles.fill,
-                {
-                  width: `${Math.round(macro.progress * 100)}%`,
-                  backgroundColor: macroColors[macro.key],
-                },
+                styles.track,
+                { backgroundColor: dietEditor.progressTrack },
               ]}
-            />
+            >
+              <View
+                style={[
+                  styles.fill,
+                  {
+                    width: `${Math.round(macro.progress * 100)}%`,
+                    backgroundColor: macroColors[macro.key],
+                  },
+                ]}
+              />
+            </View>
           </View>
-        </View>
-      ))}
+        )
+      })}
     </View>
   )
 }

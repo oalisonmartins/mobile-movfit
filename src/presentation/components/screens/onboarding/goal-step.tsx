@@ -1,20 +1,20 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { GOAL_CHOICES } from "@/constants/onboarding-choices"
-import { spacing } from "@/constants/theme"
-import type { Goal } from "@/domain/enums/profile"
-import { OptionCard } from "@/presentation/components/shared/option-card"
+import type { Goal } from "@/application/adapters/profile"
+import { GOAL_CHOICES } from "@/presentation/constants/onboarding-choices"
 import {
   ONBOARDING_GOAL_COPY,
   ONBOARDING_GOAL_GROUP_LABEL,
 } from "@/presentation/copies/screens/onboarding"
+import { OptionCard } from "@/shared/components/option-card"
+import { spacing } from "@/shared/theme"
 
 interface GoalStepProps {
   value: Goal | undefined
   onChange: (goal: Goal) => void
 }
 
-export const GoalStep = ({ value, onChange }: GoalStepProps) => {
+export function GoalStep({ value, onChange }: GoalStepProps) {
   return (
     <View
       accessibilityRole="radiogroup"
@@ -28,7 +28,9 @@ export const GoalStep = ({ value, onChange }: GoalStepProps) => {
           <View key={choice.goal} style={styles.cell}>
             <OptionCard.Root
               isSelected={value === choice.goal}
-              onPress={() => onChange(choice.goal)}
+              onPress={() => {
+                onChange(choice.goal)
+              }}
               accessibilityLabel={`${copy.title}. ${copy.description}`}
             >
               <OptionCard.IconTile name={choice.icon} tone={choice.tone} />

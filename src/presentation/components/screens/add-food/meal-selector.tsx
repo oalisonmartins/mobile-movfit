@@ -4,10 +4,10 @@ import {
   MAX_FITTING_OPTIONS,
   OPTION_FONT_SIZE,
   OPTION_HEIGHT,
-} from "@/constants/add-food/meal-selector"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/add-food/meal-selector"
 import { ADD_FOOD_COPY } from "@/presentation/copies/screens/add-food"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 type Option = {
   id: string
@@ -20,24 +20,26 @@ interface MealSelectorProps {
   onChange: (id: string) => void
 }
 
-export const MealSelector = ({
+export function MealSelector({
   options,
   selectedId,
   onChange,
-}: MealSelectorProps) => {
+}: MealSelectorProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const { mealSelector } = colors.addFood
   const isScrollable = options.length > MAX_FITTING_OPTIONS
 
-  const renderOption = ({ id, label }: Option) => {
+  function renderOption({ id, label }: Option) {
     const isSelected = id === selectedId
 
     return (
       <Pressable
         key={id}
-        onPress={() => onChange(id)}
+        onPress={() => {
+          onChange(id)
+        }}
         accessibilityRole="radio"
         accessibilityState={{ checked: isSelected }}
         style={[

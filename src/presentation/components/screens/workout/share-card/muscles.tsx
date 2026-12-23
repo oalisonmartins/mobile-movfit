@@ -1,24 +1,21 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import { MuscleRadar } from "@/presentation/components/charts/muscle-radar"
 import {
   COMPACT_RADAR_SIZE,
   RADAR_SIZE,
   SETS_COLUMN_WIDTH,
-} from "@/constants/workout/share-card"
-import type {
-  RadarAxis,
-  RadarAxisExercise,
-} from "@/domain/types/workout-volume"
-import { MuscleRadar } from "@/presentation/components/shared/charts"
-import { Text } from "@/presentation/components/shared/text"
-import { useShareCard } from "./context"
+} from "@/presentation/constants/workout/share-card"
+import { useShareCard } from "@/presentation/hooks/components/use-share-card"
+import { Text } from "@/shared/components/text"
+import type { RadarAxis, RadarAxisExercise } from "@/shared/contracts/workout"
 
 interface MusclesProps {
   axes: RadarAxis[]
   exercises?: RadarAxisExercise[]
 }
 
-export const Muscles = ({ axes, exercises }: MusclesProps) => {
+export function Muscles({ axes, exercises }: MusclesProps) {
   const {
     theme: { spacing },
   } = useUnistyles()
@@ -43,29 +40,31 @@ export const Muscles = ({ axes, exercises }: MusclesProps) => {
 
       {hasExercises && (
         <View style={[styles.list, { gap: spacing[1.5] }]}>
-          {exercises.map(exercise => (
-            <View
-              key={exercise.name}
-              style={[styles.exercise, { gap: spacing[2] }]}
-            >
-              <Text
-                variant="bodyStrong"
-                color={tokens.accent}
-                style={[styles.sets, textStyle]}
+          {exercises.map(exercise => {
+            return (
+              <View
+                key={exercise.name}
+                style={[styles.exercise, { gap: spacing[2] }]}
               >
-                {exercise.sets}×
-              </Text>
+                <Text
+                  variant="bodyStrong"
+                  color={tokens.accent}
+                  style={[styles.sets, textStyle]}
+                >
+                  {exercise.sets}×
+                </Text>
 
-              <Text
-                variant="label"
-                color={tokens.text}
-                numberOfLines={2}
-                style={[styles.name, textStyle]}
-              >
-                {exercise.name}
-              </Text>
-            </View>
-          ))}
+                <Text
+                  variant="label"
+                  color={tokens.text}
+                  numberOfLines={2}
+                  style={[styles.name, textStyle]}
+                >
+                  {exercise.name}
+                </Text>
+              </View>
+            )
+          })}
         </View>
       )}
     </View>

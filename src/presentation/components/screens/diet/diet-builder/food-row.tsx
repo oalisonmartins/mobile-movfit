@@ -1,11 +1,11 @@
 import { X } from "lucide-react-native"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
-import { useUnitSystem } from "@/presentation/hooks/use-unit-system"
-import { formatNumber } from "@/utils/numbers/format-number"
-import { formatFoodAmount } from "@/utils/units/format-food-amount"
-import { fromGrams } from "@/utils/units/from-grams"
+import { fromGrams } from "@/application/adapters/units"
+import { formatNumber } from "@/application/helpers/numbers/format-number"
+import { formatFoodAmount } from "@/application/helpers/units/format-food-amount"
+import { useUnitSystem } from "@/application/hooks/use-unit-system"
+import { Text } from "@/shared/components/text"
 
 interface FoodRowProps {
   name: string
@@ -15,13 +15,13 @@ interface FoodRowProps {
   onRemove?: () => void
 }
 
-export const FoodRow = ({
+export function FoodRow({
   name,
   grams,
   calories,
   isFirst,
   onRemove,
-}: FoodRowProps) => {
+}: FoodRowProps) {
   const {
     theme: { colors, spacing, sizes },
   } = useUnistyles()
@@ -56,10 +56,9 @@ export const FoodRow = ({
           accessibilityRole="button"
           accessibilityLabel={`Remover ${name}`}
           hitSlop={spacing[1.5]}
-          style={({ pressed }) => [
-            styles.remove,
-            { opacity: pressed ? 0.6 : 1 },
-          ]}
+          style={({ pressed }) => {
+            return [styles.remove, { opacity: pressed ? 0.6 : 1 }]
+          }}
         >
           <X size={sizes.icon.sm} color={colors.text.muted} />
         </Pressable>
@@ -68,20 +67,22 @@ export const FoodRow = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderTopColor: theme.colors.meal.divider,
-  },
-  texts: {
-    flex: 1,
-    gap: 2,
-  },
-  remove: {
-    width: 32,
-    height: 32,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      borderTopColor: theme.colors.meal.divider,
+    },
+    texts: {
+      flex: 1,
+      gap: 2,
+    },
+    remove: {
+      width: 32,
+      height: 32,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+  }
+})

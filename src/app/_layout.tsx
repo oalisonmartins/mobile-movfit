@@ -10,14 +10,14 @@ import * as SplashScreen from "expo-splash-screen"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { KeyboardProvider } from "react-native-keyboard-controller"
 import { SafeAreaProvider } from "react-native-safe-area-context"
-import { AppProvider } from "@/presentation/components/shared/app-provider"
-import { RootStack } from "@/presentation/components/shared/layout/root-stack"
+import { RootStack } from "@/presentation/navigation/root-stack"
+import { AppProvider } from "@/presentation/providers/app-provider"
 
-export { ErrorBoundary } from "@/presentation/components/shared/error-boundary"
+export { ErrorBoundary } from "@/shared/components/error-boundary"
 
 SplashScreen.preventAutoHideAsync()
 
-const RootLayout = () => {
+export default function RootLayout() {
   const [isFontsLoaded] = useFonts({
     Inter_500Medium,
     Inter_600SemiBold,
@@ -42,5 +42,3 @@ const RootLayout = () => {
     </GestureHandlerRootView>
   )
 }
-
-export default RootLayout

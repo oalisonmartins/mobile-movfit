@@ -1,13 +1,13 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, motion, sizes, spacing } from "@/constants/theme"
 import {
   DATE_WIDTH,
   DAY_FONT_SIZE,
   ROW_MIN_HEIGHT,
-} from "@/constants/workout-history/session-list"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout-history/session-list"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, sizes, spacing } from "@/shared/theme"
 
 interface RowProps {
   dayNumber: string
@@ -19,7 +19,7 @@ interface RowProps {
   onPress: () => void
 }
 
-export const Row = ({
+export function Row({
   dayNumber,
   weekDay,
   name,
@@ -27,7 +27,7 @@ export const Row = ({
   accessibilityLabel,
   isFirst,
   onPress,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -37,14 +37,16 @@ export const Row = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.row,
-        !isFirst && {
-          borderTopWidth: 1,
-          borderTopColor: colors.surface.divider,
-        },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.row,
+          !isFirst && {
+            borderTopWidth: 1,
+            borderTopColor: colors.surface.divider,
+          },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <View style={styles.date}>
         <Text style={styles.day}>{dayNumber}</Text>

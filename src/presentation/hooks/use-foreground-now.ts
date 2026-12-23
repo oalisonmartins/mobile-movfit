@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
 import { AppState } from "react-native"
 
-export const useForegroundNow = () => {
-  const [foregroundNow, setForegroundNow] = useState(() => new Date())
+export function useForegroundNow() {
+  const [foregroundNow, setForegroundNow] = useState(() => {
+    return new Date()
+  })
 
   useEffect(() => {
     const appStateSubscription = AppState.addEventListener(
@@ -14,7 +16,9 @@ export const useForegroundNow = () => {
       },
     )
 
-    return () => appStateSubscription.remove()
+    return () => {
+      appStateSubscription.remove()
+    }
   }, [])
 
   return foregroundNow

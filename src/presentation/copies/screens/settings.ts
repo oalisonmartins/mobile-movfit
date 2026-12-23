@@ -29,7 +29,9 @@ const SETTINGS_COPY = {
   exportReady: "Seus dados foram exportados.",
   signout: "Sair da conta",
   deleteAccount: "Excluir conta",
-  describeVersion: (version: string) => `Movfit ${version}`,
+  describeVersion: (version: string) => {
+    return `Movfit ${version}`
+  },
   saved: "Configuração salva",
   signoutSheet: {
     title: "Sair da sua conta?",

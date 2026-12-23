@@ -1,11 +1,11 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { BAR_HEIGHT } from "@/constants/diet-detail/diet-summary-card"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { MacroSplitBar } from "@/presentation/components/shared/macro-split-bar"
-import { Text } from "@/presentation/components/shared/text"
-import type { MacroGrams } from "@/utils/nutrition/get-macro-calorie-shares/types"
+import type { MacroGrams } from "@/application/adapters/nutrition"
+import { MacroSplitBar } from "@/presentation/components/macro-split-bar"
+import { BAR_HEIGHT } from "@/presentation/constants/diet-detail/diet-summary-card"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 type Macro = {
   key: string
@@ -26,13 +26,13 @@ interface DietSummaryCardProps {
   gapNote: GapNote | null
 }
 
-export const DietSummaryCard = ({
+export function DietSummaryCard({
   caloriesValue,
   caloriesLabel,
   macroGrams,
   macros,
   gapNote,
-}: DietSummaryCardProps) => {
+}: DietSummaryCardProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -53,15 +53,21 @@ export const DietSummaryCard = ({
       <MacroSplitBar macroGrams={macroGrams} height={BAR_HEIGHT} />
 
       <View style={styles.macros}>
-        {macros.map(macro => (
-          <Text key={macro.key} variant="caption" color={dietDetail.macroLabel}>
-            {`${macro.label} `}
+        {macros.map(macro => {
+          return (
+            <Text
+              key={macro.key}
+              variant="caption"
+              color={dietDetail.macroLabel}
+            >
+              {`${macro.label} `}
 
-            <Text variant="captionStrong" color={dietDetail.macroValue}>
-              {macro.value}
+              <Text variant="captionStrong" color={dietDetail.macroValue}>
+                {macro.value}
+              </Text>
             </Text>
-          </Text>
-        ))}
+          )
+        })}
       </View>
 
       {!!gapNote && (

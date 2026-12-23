@@ -1,4 +1,4 @@
-module.exports = api => {
+function babelConfig(api) {
   api.cache(true)
 
   return {
@@ -6,3 +6,5 @@ module.exports = api => {
     plugins: [["react-native-unistyles/plugin", { root: "src" }]],
   }
 }
+
+module.exports = babelConfig

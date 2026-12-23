@@ -1,7 +1,7 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
 import { TODAY_COPY } from "@/presentation/copies/screens/today"
+import { radii, spacing } from "@/shared/theme"
 import { Goal } from "./goal"
 
 interface DailyGoalsProps {
@@ -27,12 +27,12 @@ interface DailyGoalsProps {
   onTrainPress: () => void
 }
 
-export const DailyGoals = ({
+export function DailyGoals({
   goals,
   onEatPress,
   onDrinkPress,
   onTrainPress,
-}: DailyGoalsProps) => {
+}: DailyGoalsProps) {
   return (
     <View style={styles.card}>
       <Goal
@@ -68,12 +68,14 @@ export const DailyGoals = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  card: {
-    flexDirection: "row",
-    gap: spacing[3.5],
-    padding: spacing[4],
-    borderRadius: radii["2xl"] + spacing[1],
-    backgroundColor: theme.colors.surface.card,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    card: {
+      flexDirection: "row",
+      gap: spacing[3.5],
+      padding: spacing[4],
+      borderRadius: radii["2xl"] + spacing[1],
+      backgroundColor: theme.colors.surface.card,
+    },
+  }
+})

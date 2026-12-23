@@ -1,7 +1,7 @@
-import useToday from "@/presentation/hooks/screens/use-today"
-import { TodayScreen } from "@/presentation/screens/today"
+import { useToday } from "@/presentation/hooks/screens/dashboard"
+import { TodayScreen } from "@/presentation/screens/dashboard/today"
 
-const TodayContainer = () => {
+export default function TodayContainer() {
   const {
     agenda,
     error,
@@ -36,5 +36,3 @@ const TodayContainer = () => {
     />
   )
 }
-
-export default TodayContainer

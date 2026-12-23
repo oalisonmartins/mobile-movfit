@@ -6,9 +6,9 @@ import {
   ACTION_STROKE_WIDTH,
   KCAL_FONT_SIZE,
   ROW_MIN_HEIGHT,
-} from "@/constants/add-food/food-list"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/add-food/food-list"
+import { Text } from "@/shared/components/text"
+import { sizes } from "@/shared/theme"
 
 type Action = {
   tone: "brand" | "outline"
@@ -27,7 +27,7 @@ interface RowProps {
   onPress?: () => void
 }
 
-export const Row = ({
+export function Row({
   name,
   meta,
   kcalLabel,
@@ -35,7 +35,7 @@ export const Row = ({
   accessibilityLabel,
   action,
   onPress,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -54,7 +54,9 @@ export const Row = ({
         disabled={!onPress}
         accessibilityRole={onPress ? "button" : undefined}
         accessibilityLabel={accessibilityLabel}
-        style={({ pressed }) => [styles.content, pressed && styles.pressed]}
+        style={({ pressed }) => {
+          return [styles.content, pressed && styles.pressed]
+        }}
       >
         <View style={styles.texts}>
           <Text variant="bodyLg" style={styles.name} numberOfLines={1}>
@@ -76,13 +78,15 @@ export const Row = ({
         accessibilityLabel={action.accessibilityLabel}
         accessibilityState={{ disabled: action.isDisabled }}
         hitSlop={(sizes.minTouch - ACTION_SIZE) / 2}
-        style={({ pressed }) => [
-          styles.action,
-          isBrand
-            ? { backgroundColor: addFood.brandAction.background }
-            : { borderWidth: 1, borderColor: addFood.outlineAction.border },
-          (pressed || action.isDisabled) && styles.pressed,
-        ]}
+        style={({ pressed }) => {
+          return [
+            styles.action,
+            isBrand
+              ? { backgroundColor: addFood.brandAction.background }
+              : { borderWidth: 1, borderColor: addFood.outlineAction.border },
+            (pressed || action.isDisabled) && styles.pressed,
+          ]
+        }}
       >
         <Plus
           size={sizes.icon.md}
@@ -96,41 +100,43 @@ export const Row = ({
   )
 }
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    minHeight: ROW_MIN_HEIGHT,
-  },
-  content: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    alignSelf: "stretch",
-  },
-  pressed: {
-    opacity: motion.pressedOpacity,
-  },
-  texts: {
-    flex: 1,
-    justifyContent: "center",
-    gap: 1,
-  },
-  name: {
-    fontFamily: fonts.semibold,
-  },
-  kcal: {
-    fontFamily: fonts.extrabold,
-    fontSize: KCAL_FONT_SIZE,
-    fontVariant: ["tabular-nums"],
-  },
-  action: {
-    width: ACTION_SIZE,
-    height: ACTION_SIZE,
-    borderRadius: radii.full,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+const styles = StyleSheet.create(theme => {
+  return {
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.spacing[3],
+      minHeight: ROW_MIN_HEIGHT,
+    },
+    content: {
+      flex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      gap: theme.spacing[3],
+      alignSelf: "stretch",
+    },
+    pressed: {
+      opacity: theme.motion.pressedOpacity,
+    },
+    texts: {
+      flex: 1,
+      justifyContent: "center",
+      gap: 1,
+    },
+    name: {
+      fontFamily: theme.fonts.semibold,
+    },
+    kcal: {
+      fontFamily: theme.fonts.extrabold,
+      fontSize: KCAL_FONT_SIZE,
+      fontVariant: ["tabular-nums"],
+    },
+    action: {
+      width: ACTION_SIZE,
+      height: ACTION_SIZE,
+      borderRadius: theme.radii.full,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+  }
 })

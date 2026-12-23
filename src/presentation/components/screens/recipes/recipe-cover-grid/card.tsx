@@ -5,11 +5,11 @@ import {
   CARD_WIDTH,
   COVER_HEIGHT,
   COVER_ICON_SIZE,
-} from "@/constants/recipes/recipe-cover-grid"
-import { motion, radii, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/recipes/recipe-cover-grid"
 import { RECIPES_COPY } from "@/presentation/copies/screens/recipes"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { motion, radii, spacing } from "@/shared/theme"
 import { RecipeCover } from "../recipe-cover"
 
 interface CardProps {
@@ -22,7 +22,7 @@ interface CardProps {
   onPress: () => void
 }
 
-export const Card = ({
+export function Card({
   name,
   summary,
   imageUrl,
@@ -30,7 +30,7 @@ export const Card = ({
   isInDiet,
   accessibilityLabel,
   onPress,
-}: CardProps) => {
+}: CardProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -41,11 +41,13 @@ export const Card = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.card,
-        { backgroundColor: recipes.card },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.card,
+          { backgroundColor: recipes.card },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <RecipeCover
         imageUrl={imageUrl}

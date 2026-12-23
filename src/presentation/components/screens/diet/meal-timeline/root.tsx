@@ -5,13 +5,13 @@ import {
   LINE_INSET,
   LINE_LEFT,
   LINE_WIDTH,
-} from "@/constants/diet/meal-timeline"
+} from "@/presentation/constants/diet/meal-timeline"
 
 interface RootProps {
   children: ReactNode
 }
 
-export const Root = ({ children }: RootProps) => {
+export function Root({ children }: RootProps) {
   return (
     <View style={styles.container}>
       <View style={styles.line} />
@@ -21,16 +21,18 @@ export const Root = ({ children }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    position: "relative",
-  },
-  line: {
-    position: "absolute",
-    left: LINE_LEFT,
-    top: LINE_INSET,
-    bottom: LINE_INSET,
-    width: LINE_WIDTH,
-    backgroundColor: theme.colors.diet.timeline.line,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      position: "relative",
+    },
+    line: {
+      position: "absolute",
+      left: LINE_LEFT,
+      top: LINE_INSET,
+      bottom: LINE_INSET,
+      width: LINE_WIDTH,
+      backgroundColor: theme.colors.diet.timeline.line,
+    },
+  }
+})

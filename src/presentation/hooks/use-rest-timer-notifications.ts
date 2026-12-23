@@ -1,27 +1,30 @@
 import { useEffect } from "react"
 import { AppState } from "react-native"
-import { useWorkoutSession } from "@/presentation/stores/workout-session"
-import { cancelRestTimerNotifications } from "@/utils/notifications/rest-timer/cancel-rest-timer-notifications"
-import { scheduleRestTimerNotifications } from "@/utils/notifications/rest-timer/schedule-rest-timer-notifications"
+import { notificationController } from "@/application/controllers/notification-controller"
+import { useWorkoutSession } from "@/application/stores/workout-session"
 
-const syncRestTimerNotifications = async (isAppActive: boolean) => {
+async function syncRestTimerNotifications(isAppActive: boolean) {
   const {
     state: { restTimer },
   } = useWorkoutSession.getState()
 
   try {
     if (isAppActive || !restTimer) {
-      await cancelRestTimerNotifications()
+      await notificationController.cancelRestTimerNotifications()
       return
     }
 
-    await scheduleRestTimerNotifications(restTimer.endsAt)
+    await notificationController.scheduleRestTimerNotifications(
+      restTimer.endsAt,
+    )
   } catch {
-    await Promise.allSettled([cancelRestTimerNotifications()])
+    await Promise.allSettled([
+      notificationController.cancelRestTimerNotifications(),
+    ])
   }
 }
 
-export const useRestTimerNotifications = () => {
+export function useRestTimerNotifications() {
   useEffect(() => {
     const appStateSubscription = AppState.addEventListener(
       "change",
@@ -30,6 +33,8 @@ export const useRestTimerNotifications = () => {
       },
     )
 
-    return () => appStateSubscription.remove()
+    return () => {
+      appStateSubscription.remove()
+    }
   }, [])
 }

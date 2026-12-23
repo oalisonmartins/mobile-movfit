@@ -1,30 +1,32 @@
 import type { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { BIOLOGICAL_SEX_OPTIONS } from "@/constants/options"
-import { spacing } from "@/constants/theme"
-import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/constants/units"
-import { Field, Input, UnitInput } from "@/presentation/components/shared/input"
-import { SegmentedControl } from "@/presentation/components/shared/segmented-control"
+import { DEFAULT_UNIT_SYSTEM, UNIT_LABELS } from "@/application/adapters/units"
+import { getAgeFromInputDate } from "@/application/helpers/dates/get-age-from-input-date"
+import { BIOLOGICAL_SEX_OPTIONS } from "@/presentation/constants/options"
 import {
   describeAge,
   ONBOARDING_BODY_COPY,
 } from "@/presentation/copies/screens/onboarding"
-import type { ProfileSchemaDraft } from "@/presentation/schemas/onboarding"
-import { getAgeFromInputDate } from "@/utils/dates/get-age-from-input-date"
-import { maskInputDate } from "@/utils/masks/mask-input-date"
+import type { DraftProfileSchema } from "@/presentation/schemas/onboarding"
+import { Field, Input, UnitInput } from "@/shared/components/input"
+import { SegmentedControl } from "@/shared/components/segmented-control"
+import { maskInputDate } from "@/shared/helpers/masks/mask-input-date"
+import { spacing } from "@/shared/theme"
 
 interface BodyStepProps {
-  value: ProfileSchemaDraft
-  errors?: Merge<FieldError, FieldErrorsImpl<ProfileSchemaDraft>>
-  onChange: (value: ProfileSchemaDraft) => void
+  value: DraftProfileSchema
+  errors?: Merge<FieldError, FieldErrorsImpl<DraftProfileSchema>>
+  onChange: (value: DraftProfileSchema) => void
 }
 
-export const BodyStep = ({ value, errors, onChange }: BodyStepProps) => {
-  const setField = <Key extends keyof ProfileSchemaDraft>(
+export function BodyStep({ value, errors, onChange }: BodyStepProps) {
+  function setField<Key extends keyof DraftProfileSchema>(
     key: Key,
-    fieldValue: ProfileSchemaDraft[Key],
-  ) => onChange({ ...value, [key]: fieldValue })
+    fieldValue: DraftProfileSchema[Key],
+  ) {
+    onChange({ ...value, [key]: fieldValue })
+  }
 
   const units = UNIT_LABELS[value.unitSystem ?? DEFAULT_UNIT_SYSTEM]
   const isImperial = value.unitSystem === "IMPERIAL"
@@ -41,7 +43,9 @@ export const BodyStep = ({ value, errors, onChange }: BodyStepProps) => {
           accessibilityLabel={ONBOARDING_BODY_COPY.biologicalSex}
           options={BIOLOGICAL_SEX_OPTIONS}
           value={value.biologicalSex}
-          onChange={biologicalSex => setField("biologicalSex", biologicalSex)}
+          onChange={biologicalSex => {
+            setField("biologicalSex", biologicalSex)
+          }}
         />
       </Field>
 
@@ -52,9 +56,9 @@ export const BodyStep = ({ value, errors, onChange }: BodyStepProps) => {
         keyboardType="number-pad"
         maxLength={10}
         value={value.birthDate}
-        onChangeText={birthDate =>
+        onChangeText={birthDate => {
           setField("birthDate", maskInputDate(birthDate))
-        }
+        }}
         error={errors?.birthDate?.message}
       />
 
@@ -66,7 +70,9 @@ export const BodyStep = ({ value, errors, onChange }: BodyStepProps) => {
             placeholder={isImperial ? "70" : "178"}
             keyboardType="number-pad"
             value={value.height}
-            onChangeText={height => setField("height", height)}
+            onChangeText={height => {
+              setField("height", height)
+            }}
             error={errors?.height?.message}
           />
         </View>
@@ -77,9 +83,9 @@ export const BodyStep = ({ value, errors, onChange }: BodyStepProps) => {
             unit={units.weight}
             placeholder={isImperial ? "172,8" : "78,4"}
             value={value.currentWeight}
-            onChangeText={currentWeight =>
+            onChangeText={currentWeight => {
               setField("currentWeight", currentWeight)
-            }
+            }}
             error={errors?.currentWeight?.message}
           />
         </View>
@@ -92,7 +98,9 @@ export const BodyStep = ({ value, errors, onChange }: BodyStepProps) => {
         unit={units.weight}
         placeholder={isImperial ? "163" : "74"}
         value={value.targetWeight}
-        onChangeText={targetWeight => setField("targetWeight", targetWeight)}
+        onChangeText={targetWeight => {
+          setField("targetWeight", targetWeight)
+        }}
         error={errors?.targetWeight?.message}
       />
     </View>

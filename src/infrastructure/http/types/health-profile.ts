@@ -1,4 +1,4 @@
-import type { HealthProfile } from "@/domain/types/health-profile"
+import type { HealthProfile } from "@/shared/contracts/health"
 
 export interface HealthProfileResponse {
   healthProfile: HealthProfile

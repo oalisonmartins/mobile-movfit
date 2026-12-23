@@ -1,10 +1,10 @@
-import type { OnboardingQuestionStep } from "@/constants/onboarding"
-import type { Goal } from "@/domain/enums/profile"
+import type { OnboardingQuestionStep } from "@/application/adapters/onboarding"
+import type { Goal } from "@/application/adapters/profile"
 import type {
   ExperienceLevel,
   SessionsDuration,
-  WeekDay,
-} from "@/domain/enums/workout"
+} from "@/application/adapters/workout"
+import type { WeekDay } from "@/shared/enums/week-day"
 
 type StepCopy = {
   title: string
@@ -71,7 +71,9 @@ const ONBOARDING_BODY_COPY = {
   targetWeightHint: "Ajuda a acompanhar sua evolução até lá.",
 } as const
 
-const describeAge = (age: number) => (age === 1 ? "1 ano" : `${age} anos`)
+function describeAge(age: number) {
+  return age === 1 ? "1 ano" : `${age} anos`
+}
 
 const ONBOARDING_ROUTINE_COPY = {
   activityLevel: "Nível de atividade",
@@ -137,17 +139,25 @@ const WORKOUT_WEEK_COPY = {
   chooseAtLeastOne: "Escolha ao menos 1 dia.",
   noRestDay: "Sem dia de descanso: pense em deixar ao menos um.",
   singleWorkout: "1 treino (A).",
-  describeWorkouts: (count: number, lastLetter: string) =>
-    `${count} treinos, de A a ${lastLetter}.`,
-  describeSingleRest: (weekDay: WeekDay) =>
-    `Descanso ${MASCULINE_WEEK_DAYS.includes(weekDay) ? "no" : "na"} ${REST_WEEK_DAY_NAMES[weekDay]}.`,
-  describeRests: (names: string) => `Descanso: ${names}.`,
-  describeWorkoutRange: (count: number, lastLetter: string) =>
-    count === 1 ? "1 treino (A)" : `${count} treinos, de A a ${lastLetter}`,
+  describeWorkouts: (count: number, lastLetter: string) => {
+    return `${count} treinos, de A a ${lastLetter}.`
+  },
+  describeSingleRest: (weekDay: WeekDay) => {
+    return `Descanso ${MASCULINE_WEEK_DAYS.includes(weekDay) ? "no" : "na"} ${REST_WEEK_DAY_NAMES[weekDay]}.`
+  },
+  describeRests: (names: string) => {
+    return `Descanso: ${names}.`
+  },
+  describeWorkoutRange: (count: number, lastLetter: string) => {
+    return count === 1
+      ? "1 treino (A)"
+      : `${count} treinos, de A a ${lastLetter}`
+  },
 } as const
 
-const describeWorkoutDaysCount = (count: number) =>
-  count === 1 ? "1 dia" : `${count} dias`
+function describeWorkoutDaysCount(count: number) {
+  return count === 1 ? "1 dia" : `${count} dias`
+}
 
 const ONBOARDING_FOCUS_COPY = {
   muscles: "Foco muscular",
@@ -158,7 +168,9 @@ const ONBOARDING_FOCUS_COPY = {
   measurementPlaceholder: "0,0",
 } as const
 
-const describeFocusCount = (count: number, max: number) => `${count} de ${max}`
+function describeFocusCount(count: number, max: number) {
+  return `${count} de ${max}`
+}
 
 const ONBOARDING_CREATING_COPY = {
   title: "Montando seu plano",
@@ -184,7 +196,9 @@ const ONBOARDING_SUMMARY_COPY = {
   macroShort: { proteins: "Proteína", carbohydrates: "Carbo", fats: "Gordura" },
 } as const
 
-const describeWorkoutsPerWeek = (count: number) => `${count} por semana`
+function describeWorkoutsPerWeek(count: number) {
+  return `${count} por semana`
+}
 
 const ONBOARDING_ACTIONS_COPY = {
   continue: "Continuar",
@@ -196,8 +210,9 @@ const ONBOARDING_ACTIONS_COPY = {
   invalidFields: "Revise os campos destacados",
 } as const
 
-const describeStepPosition = (step: number, total: number) =>
-  `Passo ${step} de ${total}`
+function describeStepPosition(step: number, total: number) {
+  return `Passo ${step} de ${total}`
+}
 
 export {
   describeAge,

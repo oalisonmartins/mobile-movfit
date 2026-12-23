@@ -5,11 +5,11 @@ import {
   BAR_GAP,
   BAR_HEIGHT,
   REMAINING_LABEL_FONT_SIZE,
-} from "@/constants/diet/calorie-budget"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet/calorie-budget"
 import { DIET_COPY } from "@/presentation/copies/screens/diet"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
 
 interface CalorieBudgetProps {
   dietLabel: string
@@ -23,7 +23,7 @@ interface CalorieBudgetProps {
   onOpenTarget?: () => void
 }
 
-export const CalorieBudget = ({
+export function CalorieBudget({
   dietLabel,
   remainingValue,
   remainingLabel,
@@ -33,7 +33,7 @@ export const CalorieBudget = ({
   dayLabel,
   accessibilityLabel,
   onOpenTarget,
-}: CalorieBudgetProps) => {
+}: CalorieBudgetProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -51,7 +51,9 @@ export const CalorieBudget = ({
         accessibilityRole="button"
         accessibilityLabel={`${dietLabel}. ${DIET_COPY.openTarget}`}
         hitSlop={spacing[2]}
-        style={({ pressed }) => [styles.label, pressed && styles.pressed]}
+        style={({ pressed }) => {
+          return [styles.label, pressed && styles.pressed]
+        }}
       >
         <Icon name="utensils" size={sizes.icon.sm} color={accent} />
 

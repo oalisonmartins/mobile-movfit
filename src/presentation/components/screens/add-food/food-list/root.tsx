@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
+import { radii, sizes, spacing } from "@/shared/theme"
 
 type Action = {
   label: string
@@ -15,7 +15,7 @@ interface RootProps {
   action?: Action
 }
 
-export const Root = ({ children, title, action }: RootProps) => {
+export function Root({ children, title, action }: RootProps) {
   const {
     theme: { colors },
   } = useUnistyles()

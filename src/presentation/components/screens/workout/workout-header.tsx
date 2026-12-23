@@ -1,10 +1,10 @@
 import { Ellipsis, Pencil } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { sizes, spacing } from "@/constants/theme"
-import { IconButton } from "@/presentation/components/shared/button"
-import { Topbar } from "@/presentation/components/shared/topbar"
 import { WORKOUT_COPY } from "@/presentation/copies/screens/workout"
+import { IconButton } from "@/shared/components/button"
+import { Topbar } from "@/shared/components/topbar"
+import { sizes, spacing } from "@/shared/theme"
 
 interface WorkoutHeaderProps {
   initials: string
@@ -14,13 +14,13 @@ interface WorkoutHeaderProps {
   onMore?: () => void
 }
 
-export const WorkoutHeader = ({
+export function WorkoutHeader({
   initials,
   progress,
   onAvatarPress,
   onEdit,
   onMore,
-}: WorkoutHeaderProps) => {
+}: WorkoutHeaderProps) {
   const {
     theme: { colors },
   } = useUnistyles()

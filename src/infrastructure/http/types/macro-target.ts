@@ -1,4 +1,4 @@
-import type { MacroTargetSettings } from "@/domain/types/macro-target"
+import type { MacroTargetSettings } from "@/shared/contracts/macro-target"
 
 export interface MacroTargetSettingsResponse {
   settings: MacroTargetSettings

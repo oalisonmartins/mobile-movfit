@@ -1,6 +1,6 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 import { styles } from "./styles"
 
 interface StatProps {
@@ -9,7 +9,7 @@ interface StatProps {
   isFullWidth?: boolean
 }
 
-export const Stat = ({ label, value, isFullWidth = false }: StatProps) => {
+export function Stat({ label, value, isFullWidth = false }: StatProps) {
   const {
     theme: { spacing },
   } = useUnistyles()

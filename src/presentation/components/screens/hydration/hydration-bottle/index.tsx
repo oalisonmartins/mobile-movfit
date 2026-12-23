@@ -6,7 +6,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { BOTTLE_GOAL_LEVEL } from "@/constants/hydration"
+import { BOTTLE_GOAL_LEVEL } from "@/presentation/constants/hydration"
 import {
   BOTTLE_BORDER_WIDTH,
   BOTTLE_BOTTOM_RADIUS,
@@ -18,8 +18,8 @@ import {
   CAP_RADIUS,
   CAP_WIDTH,
   GOAL_LINE_WIDTH,
-} from "@/constants/hydration/hydration-bottle"
-import { motion } from "@/constants/theme"
+} from "@/presentation/constants/hydration/hydration-bottle"
+import { motion } from "@/shared/theme"
 import { Wave } from "./wave"
 
 interface HydrationBottleProps {
@@ -27,10 +27,10 @@ interface HydrationBottleProps {
   accessibilityLabel: string
 }
 
-export const HydrationBottle = ({
+export function HydrationBottle({
   fillRatio,
   accessibilityLabel,
-}: HydrationBottleProps) => {
+}: HydrationBottleProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -43,7 +43,9 @@ export const HydrationBottle = ({
     })
   }, [fillHeight, fillRatio])
 
-  const fillStyle = useAnimatedStyle(() => ({ height: fillHeight.value }))
+  const fillStyle = useAnimatedStyle(() => {
+    return { height: fillHeight.value }
+  })
 
   return (
     <View

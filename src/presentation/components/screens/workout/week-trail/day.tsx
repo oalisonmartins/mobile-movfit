@@ -1,12 +1,12 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { sizes } from "@/constants/theme"
 import {
   SELECTED_MARK_HEIGHT,
   SELECTED_MARK_WIDTH,
-} from "@/constants/workout/week-trail"
-import type { WeekTrailStatus } from "@/domain/types/workout-volume"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/week-trail"
+import { Text } from "@/shared/components/text"
+import type { WeekTrailStatus } from "@/shared/contracts/workout"
+import { sizes } from "@/shared/theme"
 import { Node } from "./node"
 
 interface DayProps {
@@ -19,7 +19,7 @@ interface DayProps {
   onPress: () => void
 }
 
-export const Day = ({
+export function Day({
   label,
   letter,
   status,
@@ -27,7 +27,7 @@ export const Day = ({
   isSelected,
   accessibilityLabel,
   onPress,
-}: DayProps) => {
+}: DayProps) {
   const {
     theme: { colors, fonts, radii, spacing, motion },
   } = useUnistyles()
@@ -39,10 +39,12 @@ export const Day = ({
       accessibilityRole="tab"
       accessibilityState={{ selected: isSelected }}
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.container,
-        { gap: spacing[2], opacity: pressed ? motion.pressedOpacity : 1 },
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.container,
+          { gap: spacing[2], opacity: pressed ? motion.pressedOpacity : 1 },
+        ]
+      }}
     >
       <Text
         variant="micro"

@@ -1,19 +1,19 @@
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { fonts, spacing } from "@/constants/theme"
 import {
   HEADLINE_FONT_SIZE,
   HEADLINE_LETTER_SPACING,
   HEADLINE_LINE_HEIGHT,
-} from "@/constants/weekly-summary/weekly-headline"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/weekly-summary/weekly-headline"
+import { Text } from "@/shared/components/text"
+import { fonts, spacing } from "@/shared/theme"
 
 interface WeeklyHeadlineProps {
   headline: string
   details: string
 }
 
-export const WeeklyHeadline = ({ headline, details }: WeeklyHeadlineProps) => {
+export function WeeklyHeadline({ headline, details }: WeeklyHeadlineProps) {
   return (
     <View style={styles.container}>
       <Text accessibilityRole="header" style={styles.headline}>

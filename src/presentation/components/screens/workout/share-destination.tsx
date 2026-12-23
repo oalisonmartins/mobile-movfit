@@ -1,9 +1,9 @@
 import type { LucideIcon } from "lucide-react-native"
 import { ActivityIndicator, Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii } from "@/constants/theme"
-import { BUTTON_SIZE } from "@/constants/workout/share-destination"
-import { Text } from "@/presentation/components/shared/text"
+import { BUTTON_SIZE } from "@/presentation/constants/workout/share-destination"
+import { Text } from "@/shared/components/text"
+import { radii } from "@/shared/theme"
 
 interface ShareDestinationProps {
   icon: LucideIcon
@@ -13,13 +13,13 @@ interface ShareDestinationProps {
   onPress: () => void
 }
 
-export const ShareDestination = ({
+export function ShareDestination({
   icon: Icon,
   label,
   isBusy = false,
   isDisabled = false,
   onPress,
-}: ShareDestinationProps) => {
+}: ShareDestinationProps) {
   const {
     theme: { colors, sizes, spacing, motion },
   } = useUnistyles()
@@ -32,10 +32,12 @@ export const ShareDestination = ({
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled: isDisabled, busy: isBusy }}
-      style={({ pressed }) => [
-        styles.container,
-        { gap: spacing[1.5], opacity: pressed ? motion.pressedOpacity : 1 },
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.container,
+          { gap: spacing[1.5], opacity: pressed ? motion.pressedOpacity : 1 },
+        ]
+      }}
     >
       <View style={styles.circle}>
         {isBusy ? (
@@ -52,22 +54,24 @@ export const ShareDestination = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flex: 1,
-    alignItems: "center",
-  },
-  circle: {
-    width: BUTTON_SIZE,
-    height: BUTTON_SIZE,
-    borderWidth: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: theme.colors.shareCard.destination.background,
-    borderColor: theme.colors.shareCard.destination.border,
-    borderRadius: radii.full,
-  },
-  label: {
-    textAlign: "center",
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flex: 1,
+      alignItems: "center",
+    },
+    circle: {
+      width: BUTTON_SIZE,
+      height: BUTTON_SIZE,
+      borderWidth: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: theme.colors.shareCard.destination.background,
+      borderColor: theme.colors.shareCard.destination.border,
+      borderRadius: radii.full,
+    },
+    label: {
+      textAlign: "center",
+    },
+  }
+})

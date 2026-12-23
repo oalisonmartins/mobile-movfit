@@ -1,16 +1,19 @@
 import { Check } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { NODE_SIZE, REST_DOT_SIZE } from "@/constants/workout/week-trail"
-import type { WeekTrailStatus } from "@/domain/types/workout-volume"
-import { Text } from "@/presentation/components/shared/text"
+import {
+  NODE_SIZE,
+  REST_DOT_SIZE,
+} from "@/presentation/constants/workout/week-trail"
+import { Text } from "@/shared/components/text"
+import type { WeekTrailStatus } from "@/shared/contracts/workout"
 
 interface NodeProps {
   status: WeekTrailStatus
   letter: string | null
 }
 
-export const Node = ({ status, letter }: NodeProps) => {
+export function Node({ status, letter }: NodeProps) {
   const {
     theme: { colors, radii, sizes },
   } = useUnistyles()

@@ -6,10 +6,10 @@ import {
   CHECK_SIZE,
   CHECK_STROKE_WIDTH,
   ROW_MIN_HEIGHT,
-} from "@/constants/exercise-picker/picker-list"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/exercise-picker/picker-list"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface RowProps {
   name: string
@@ -21,7 +21,7 @@ interface RowProps {
   onPress: () => void
 }
 
-export const Row = ({
+export function Row({
   name,
   meta,
   isChecked,
@@ -29,12 +29,12 @@ export const Row = ({
   inPlanLabel,
   isFirst,
   onPress,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
 
-  const renderMarker = () => {
+  function renderMarker() {
     if (isInPlan) {
       return (
         <Text variant="caption" tone="muted" style={styles.inPlan}>
@@ -77,14 +77,16 @@ export const Row = ({
       accessibilityRole="checkbox"
       accessibilityLabel={`${name}, ${meta}${isInPlan ? `, ${inPlanLabel}` : ""}`}
       accessibilityState={{ checked: isChecked, disabled: isInPlan }}
-      style={({ pressed }) => [
-        styles.row,
-        !isFirst && {
-          borderTopWidth: 1,
-          borderTopColor: colors.surface.divider,
-        },
-        pressed && { backgroundColor: colors.surface.subtle },
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.row,
+          !isFirst && {
+            borderTopWidth: 1,
+            borderTopColor: colors.surface.divider,
+          },
+          pressed && { backgroundColor: colors.surface.subtle },
+        ]
+      }}
     >
       <View style={styles.texts}>
         <Text

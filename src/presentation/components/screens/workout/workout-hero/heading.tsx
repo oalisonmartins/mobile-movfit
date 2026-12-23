@@ -3,9 +3,9 @@ import { useUnistyles } from "react-native-unistyles"
 import {
   DONE_CHECK_SIZE,
   DONE_CHECK_STROKE_WIDTH,
-} from "@/constants/workout/workout-hero"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/workout-hero"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
 
 interface HeadingProps {
   overline: string
@@ -14,12 +14,12 @@ interface HeadingProps {
   isDone?: boolean
 }
 
-export const Heading = ({
+export function Heading({
   overline,
   title,
   description,
   isDone,
-}: HeadingProps) => {
+}: HeadingProps) {
   const {
     theme: { colors, fonts, spacing },
   } = useUnistyles()

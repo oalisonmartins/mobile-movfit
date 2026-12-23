@@ -7,15 +7,20 @@ const WORKOUT_PLAN_EDITOR_COPY = {
   namePlaceholder: "Ex.: Meu plano",
   defaultName: "Meu plano",
   days: "Dias de treino",
-  describeDaysHint: (count: number) =>
-    `${count} por semana · toque para ligar ou desligar`,
+  describeDaysHint: (count: number) => {
+    return `${count} por semana · toque para ligar ou desligar`
+  },
   daysLabel: "Dias de treino da semana",
   workouts: "Treinos",
-  describeDefaultDayName: (letter: string) => `Treino ${letter}`,
-  describeWorkoutMeta: (day: string, exercises: number, sets: number) =>
-    `${day} · ${exercises} ${exercises === 1 ? "exercício" : "exercícios"} · ${sets} ${sets === 1 ? "série" : "séries"}`,
-  describeWorkoutLabel: (letter: string, name: string, meta: string) =>
-    `Treino ${letter}, ${name}, ${meta}`,
+  describeDefaultDayName: (letter: string) => {
+    return `Treino ${letter}`
+  },
+  describeWorkoutMeta: (day: string, exercises: number, sets: number) => {
+    return `${day} · ${exercises} ${exercises === 1 ? "exercício" : "exercícios"} · ${sets} ${sets === 1 ? "série" : "séries"}`
+  },
+  describeWorkoutLabel: (letter: string, name: string, meta: string) => {
+    return `Treino ${letter}, ${name}, ${meta}`
+  },
   noWorkouts: "Ligue ao menos um dia para montar os treinos.",
   mode: "Modo",
   modeLabel: "Modo do plano",
@@ -35,8 +40,9 @@ const WORKOUT_PLAN_EDITOR_COPY = {
   setTypesError: "Não foi possível carregar os tipos de série. Tente de novo.",
   noActivePlan: "Você não tem um plano de treino ativo para editar",
   day: {
-    describeTitle: (letter: string, day: string) =>
-      `Treino ${letter} · ${day.toLowerCase()}`,
+    describeTitle: (letter: string, day: string) => {
+      return `Treino ${letter} · ${day.toLowerCase()}`
+    },
     restTitle: "Descanso",
     back: "Voltar",
     nameLabel: "Nome do treino",
@@ -47,15 +53,16 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     restDescription:
       "Neste dia não há treino. Mude para dia de treino para montar os exercícios.",
     exercises: "Exercícios",
-    describeSummary: (sets: number, minutes: number) =>
-      `${sets} ${sets === 1 ? "série" : "séries"} · cerca de ${minutes} min`,
+    describeSummary: (sets: number, minutes: number) => {
+      return `${sets} ${sets === 1 ? "série" : "séries"} · cerca de ${minutes} min`
+    },
     describeExerciseMeta: (
       sets: number,
       minimum: string,
       maximum: string,
       repsInReserve: string,
-    ) =>
-      [
+    ) => {
+      return [
         `${sets} ${sets === 1 ? "série" : "séries"}`,
         minimum === maximum
           ? `${minimum} reps`
@@ -63,8 +70,11 @@ const WORKOUT_PLAN_EDITOR_COPY = {
         repsInReserve ? `RIR ${repsInReserve}` : null,
       ]
         .filter(Boolean)
-        .join(" · "),
-    describeReorder: (name: string) => `Reordenar ${name}`,
+        .join(" · ")
+    },
+    describeReorder: (name: string) => {
+      return `Reordenar ${name}`
+    },
     noExercises: "Nenhum exercício ainda.",
     addExercise: "Adicionar exercício",
     done: "Pronto",
@@ -72,13 +82,22 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     suggestionsTitle: "Sugestões para este treino",
     suggestionsDescription:
       "Exercícios para chegar ao volume semanal recomendado para cada músculo.",
-    describeSuggestionReason: (muscle: string, sets: number, target: number) =>
-      `${muscle}: ${sets} de ${target} séries na semana`,
-    describeAddSuggestion: (name: string) => `Adicionar ${name}`,
-    describeRejectSuggestion: (name: string) =>
-      `Rejeitar sugestão ${name} e não sugerir mais`,
-    describeRejected: (name: string) =>
-      `${name} não será mais sugerido. Dá para desfazer nas preferências de treino.`,
+    describeSuggestionReason: (
+      muscle: string,
+      sets: number,
+      target: number,
+    ) => {
+      return `${muscle}: ${sets} de ${target} séries na semana`
+    },
+    describeAddSuggestion: (name: string) => {
+      return `Adicionar ${name}`
+    },
+    describeRejectSuggestion: (name: string) => {
+      return `Rejeitar sugestão ${name} e não sugerir mais`
+    },
+    describeRejected: (name: string) => {
+      return `${name} não será mais sugerido. Dá para desfazer nas preferências de treino.`
+    },
   },
   picker: {
     title: "Adicionar exercício",
@@ -88,24 +107,30 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     filterLabel: "Filtrar por músculo",
     allMuscles: "Todos",
     popular: "Exercícios populares",
-    describeSearchResults: (term: string) => `Resultados para “${term}”`,
-    describeMuscleResults: (muscle: string, count: number) =>
-      `${muscle} · ${count} ${count === 1 ? "exercício" : "exercícios"}`,
+    describeSearchResults: (term: string) => {
+      return `Resultados para “${term}”`
+    },
+    describeMuscleResults: (muscle: string, count: number) => {
+      return `${muscle} · ${count} ${count === 1 ? "exercício" : "exercícios"}`
+    },
     wholeBody: "Corpo todo",
-    describeMeta: (muscle: string, isBodyweight: boolean) =>
-      `${muscle} · ${isBodyweight ? "peso corporal" : "com carga"}`,
+    describeMeta: (muscle: string, isBodyweight: boolean) => {
+      return `${muscle} · ${isBodyweight ? "peso corporal" : "com carga"}`
+    },
     inPlan: "No treino",
     noResults: "Nenhum exercício encontrado",
     noResultsHint: "Tente outro termo ou outro músculo.",
     selectExercises: "Selecione os exercícios",
-    describeSubmit: (count: number) =>
-      `Adicionar ${count} ${count === 1 ? "exercício" : "exercícios"}`,
+    describeSubmit: (count: number) => {
+      return `Adicionar ${count} ${count === 1 ? "exercício" : "exercícios"}`
+    },
   },
   exercise: {
     back: "Voltar",
     remove: "Remover do treino",
-    describeMeta: (muscle: string, loadType: string) =>
-      `${muscle} · ${loadType}`,
+    describeMeta: (muscle: string, loadType: string) => {
+      return `${muscle} · ${loadType}`
+    },
     wholeBody: "Corpo todo",
     loadTypeLabel: "Tipo de carga",
     weighted: "Com carga",
@@ -115,9 +140,12 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     setsCount: "Número de séries",
     setsCountHint: "todas válidas",
     noProgression: "não conta na progressão",
-    describeReorderSet: (label: string) => `Reordenar série ${label}`,
-    describeSetLabel: (label: string, type: string) =>
-      `Série ${label}, ${type}`,
+    describeReorderSet: (label: string) => {
+      return `Reordenar série ${label}`
+    },
+    describeSetLabel: (label: string, type: string) => {
+      return `Série ${label}, ${type}`
+    },
     addSet: "Adicionar série",
     targets: "Metas para as séries válidas",
     reps: "Repetições",
@@ -132,15 +160,19 @@ const WORKOUT_PLAN_EDITOR_COPY = {
     restHint: "entre séries",
     weightIncrement: "Aumento de carga",
     ballastIncrement: "Aumento de lastro",
-    describeWeightIncrementHint: (maxReps: string) =>
-      `quando bater ${maxReps} reps em todas`,
+    describeWeightIncrementHint: (maxReps: string) => {
+      return `quando bater ${maxReps} reps em todas`
+    },
     done: "Pronto",
     missing: "Este exercício não está mais no treino.",
-    describeSetTypeTitle: (label: string) => `Tipo da série ${label}`,
+    describeSetTypeTitle: (label: string) => {
+      return `Tipo da série ${label}`
+    },
     removeSet: "Remover série",
     removeTitle: "Remover do treino?",
-    describeRemoveDescription: (name: string) =>
-      `${name} sai deste treino. Você pode adicionar de novo depois.`,
+    describeRemoveDescription: (name: string) => {
+      return `${name} sai deste treino. Você pode adicionar de novo depois.`
+    },
     removeConfirm: "Remover",
   },
   discard: {

@@ -3,18 +3,27 @@ const DIET_HISTORY_COPY = {
   newDiet: "Nova dieta",
   current: "Em uso",
   activeLabel: "Em uso",
-  describePrevious: (count: number) => `Anteriores · ${count}`,
+  describePrevious: (count: number) => {
+    return `Anteriores · ${count}`
+  },
   defaultDietName: "Dieta sem nome",
-  describeCalories: (calories: string) => `${calories} kcal`,
-  describeMealsCount: (count: number) =>
-    `${count} ${count === 1 ? "refeição" : "refeições"}`,
+  describeCalories: (calories: string) => {
+    return `${calories} kcal`
+  },
+  describeMealsCount: (count: number) => {
+    return `${count} ${count === 1 ? "refeição" : "refeições"}`
+  },
   describeCurrentMeta: (
     meals: string,
     proteins: string,
     carbs: string,
     fats: string,
-  ) => `${meals} · P ${proteins} g · C ${carbs} g · G ${fats} g`,
-  describePreviousMeta: (meals: string, date: string) => `${meals} · ${date}`,
+  ) => {
+    return `${meals} · P ${proteins} g · C ${carbs} g · G ${fats} g`
+  },
+  describePreviousMeta: (meals: string, date: string) => {
+    return `${meals} · ${date}`
+  },
   empty: {
     title: "Nenhuma dieta ainda",
     description:

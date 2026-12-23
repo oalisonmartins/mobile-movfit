@@ -1,10 +1,7 @@
-import useWeeklySummary from "@/presentation/hooks/screens/use-weekly-summary"
-import { WeeklySummaryScreen } from "@/presentation/screens/weekly-summary"
+import { useWeeklySummary } from "@/presentation/hooks/screens/dashboard"
+import { WeeklySummaryScreen } from "@/presentation/screens/dashboard/weekly-summary"
 
-const WeeklySummaryContainer = () => {
+export default function WeeklySummaryContainer() {
   const weeklySummary = useWeeklySummary()
-
   return <WeeklySummaryScreen {...weeklySummary} />
 }
-
-export default WeeklySummaryContainer

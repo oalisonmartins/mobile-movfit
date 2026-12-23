@@ -4,11 +4,11 @@ import {
   HINT_ICON_SIZE,
   TITLE_FONT_SIZE,
   TITLE_LINE_HEIGHT,
-} from "@/constants/dashboard/first-day-checklist"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/dashboard/first-day-checklist"
 import { TODAY_COPY } from "@/presentation/copies/screens/today"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 import { Item } from "./item"
 
 interface FirstDayChecklistProps {
@@ -25,7 +25,7 @@ interface FirstDayChecklistProps {
   }
 }
 
-export const FirstDayChecklist = ({ checklist }: FirstDayChecklistProps) => {
+export function FirstDayChecklist({ checklist }: FirstDayChecklistProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -50,9 +50,9 @@ export const FirstDayChecklist = ({ checklist }: FirstDayChecklistProps) => {
         </Text>
 
         <View>
-          {checklist.items.map(({ key, ...item }, index) => (
-            <Item key={key} isFirst={index === 0} {...item} />
-          ))}
+          {checklist.items.map(({ key, ...item }, index) => {
+            return <Item key={key} isFirst={index === 0} {...item} />
+          })}
         </View>
       </View>
 
@@ -67,34 +67,36 @@ export const FirstDayChecklist = ({ checklist }: FirstDayChecklistProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  card: {
-    gap: spacing[1],
-    paddingTop: spacing[4],
-    paddingHorizontal: spacing[4],
-    paddingBottom: spacing[1.5],
-    borderRadius: radii["2xl"] + spacing[1],
-    overflow: "hidden",
-    backgroundColor: theme.colors.surface.card,
-  },
-  title: {
-    fontFamily: fonts.extrabold,
-    fontSize: TITLE_FONT_SIZE,
-    lineHeight: TITLE_LINE_HEIGHT,
-  },
-  description: {
-    paddingBottom: spacing[2],
-  },
-  hint: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    paddingVertical: spacing[3.5],
-    paddingHorizontal: spacing[4],
-    borderRadius: radii["2xl"] + spacing[1],
-    backgroundColor: theme.colors.surface.card,
-  },
-  hintText: {
-    flex: 1,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    card: {
+      gap: spacing[1],
+      paddingTop: spacing[4],
+      paddingHorizontal: spacing[4],
+      paddingBottom: spacing[1.5],
+      borderRadius: radii["2xl"] + spacing[1],
+      overflow: "hidden",
+      backgroundColor: theme.colors.surface.card,
+    },
+    title: {
+      fontFamily: fonts.extrabold,
+      fontSize: TITLE_FONT_SIZE,
+      lineHeight: TITLE_LINE_HEIGHT,
+    },
+    description: {
+      paddingBottom: spacing[2],
+    },
+    hint: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+      paddingVertical: spacing[3.5],
+      paddingHorizontal: spacing[4],
+      borderRadius: radii["2xl"] + spacing[1],
+      backgroundColor: theme.colors.surface.card,
+    },
+    hintText: {
+      flex: 1,
+    },
+  }
+})

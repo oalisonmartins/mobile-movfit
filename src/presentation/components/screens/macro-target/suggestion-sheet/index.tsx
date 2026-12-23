@@ -1,13 +1,14 @@
 import { Info } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { sizes, spacing } from "@/constants/theme"
-import { SuggestionDetail } from "@/domain/types/macro-target"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { Settings } from "@/presentation/components/shared/settings"
-import { Text } from "@/presentation/components/shared/text"
 import { MACRO_TARGET_SUGGESTION_COPY } from "@/presentation/copies/screens/macro-target-suggestion"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import { SettingsRow } from "@/shared/components/settings/settings-row"
+import { SettingsSection } from "@/shared/components/settings/settings-section"
+import { Text } from "@/shared/components/text"
+import { SuggestionDetail } from "@/shared/contracts/macro-target"
+import { sizes } from "@/shared/theme"
 import { Comparison } from "./comparison"
 
 interface SuggestionSheetProps {
@@ -23,7 +24,7 @@ interface SuggestionSheetProps {
   onClose: () => void
 }
 
-export const SuggestionSheet = ({
+export function SuggestionSheet({
   isVisible,
   reason,
   currentLabel,
@@ -34,10 +35,11 @@ export const SuggestionSheet = ({
   onAccept,
   onKeep,
   onClose,
-}: SuggestionSheetProps) => {
+}: SuggestionSheetProps) {
   const {
     theme: { colors },
   } = useUnistyles()
+
   const isBusy = isAccepting || isKeeping
 
   return (
@@ -49,16 +51,18 @@ export const SuggestionSheet = ({
     >
       <Comparison currentLabel={currentLabel} suggestedLabel={suggestedLabel} />
 
-      <Settings.Section>
-        {details.map((detail, index) => (
-          <Settings.Row
-            key={detail.key}
-            isFirst={index === 0}
-            label={detail.label}
-            value={detail.value}
-          />
-        ))}
-      </Settings.Section>
+      <SettingsSection>
+        {details.map((detail, index) => {
+          return (
+            <SettingsRow
+              key={detail.key}
+              isFirst={index === 0}
+              label={detail.label}
+              value={detail.value}
+            />
+          )
+        })}
+      </SettingsSection>
 
       <View style={styles.note}>
         <Info size={sizes.icon.sm} color={colors.text.muted} />
@@ -91,15 +95,17 @@ export const SuggestionSheet = ({
   )
 }
 
-const styles = StyleSheet.create({
-  note: {
-    flexDirection: "row",
-    gap: spacing[2],
-  },
-  noteText: {
-    flex: 1,
-  },
-  actions: {
-    gap: spacing[2],
-  },
+const styles = StyleSheet.create(theme => {
+  return {
+    note: {
+      flexDirection: "row",
+      gap: theme.spacing[2],
+    },
+    noteText: {
+      flex: 1,
+    },
+    actions: {
+      gap: theme.spacing[2],
+    },
+  }
 })

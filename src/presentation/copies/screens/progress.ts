@@ -24,7 +24,9 @@ const PROGRESS_COPY = {
       SUNDAY: "D",
     },
     frequency: "A cada 2 semanas",
-    describeNext: (dates: string[]) => `Próximos: ${dates.join(" e ")}`,
+    describeNext: (dates: string[]) => {
+      return `Próximos: ${dates.join(" e ")}`
+    },
     save: "Salvar lembrete",
     saved: "Lembrete de pesagem salvo",
     disabled: "Lembrete desativado",
@@ -35,9 +37,12 @@ const PROGRESS_COPY = {
   weight: {
     lastSevenDays: "nos últimos 7 dias",
     noRecentChange: "sem variação nos últimos 7 dias",
-    describeGoal: (goal: string, remaining: string) =>
-      `meta ${goal} (faltam ${remaining})`,
-    describeGoalReached: (goal: string) => `meta ${goal} alcançada`,
+    describeGoal: (goal: string, remaining: string) => {
+      return `meta ${goal} (faltam ${remaining})`
+    },
+    describeGoalReached: (goal: string) => {
+      return `meta ${goal} alcançada`
+    },
     noRecords: "Registre seu peso para começar a acompanhar.",
     periodLabel: "Período",
     periods: [
@@ -45,8 +50,9 @@ const PROGRESS_COPY = {
       { value: "30", label: "30d" },
       { value: "90", label: "90d" },
     ],
-    describeChartLabel: (days: string, current: string) =>
-      `Peso dos últimos ${days} dias, último ${current}`,
+    describeChartLabel: (days: string, current: string) => {
+      return `Peso dos últimos ${days} dias, último ${current}`
+    },
     oneRecordHint:
       "Registre seu peso de novo nos próximos dias para ver a linha da sua evolução.",
     noRecordsInPeriod:
@@ -54,7 +60,9 @@ const PROGRESS_COPY = {
     emptyChart:
       "Seu gráfico aparece aqui a partir do segundo registro de peso.",
     placeholder: "Peso de hoje",
-    describeInputLabel: (unit: string) => `Peso de hoje em ${unit}`,
+    describeInputLabel: (unit: string) => {
+      return `Peso de hoje em ${unit}`
+    },
     register: "Registrar",
     replaceHint: "Registrar de novo hoje substitui o valor.",
     registered: "Peso registrado, suas metas foram recalculadas",
@@ -62,8 +70,9 @@ const PROGRESS_COPY = {
   },
   measurements: {
     title: "Evolução",
-    describeDescription: (unit: string) =>
-      `Quanto cada medida mudou, em ${unit}`,
+    describeDescription: (unit: string) => {
+      return `Quanto cada medida mudou, em ${unit}`
+    },
     periodLabel: "Período",
     periods: [
       { value: "30", label: "30d" },

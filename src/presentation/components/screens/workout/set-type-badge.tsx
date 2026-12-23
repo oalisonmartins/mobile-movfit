@@ -1,10 +1,13 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts } from "@/constants/theme"
-import { BADGE_RADIUS, DIMENSIONS } from "@/constants/workout/set-type-badge"
-import { Text } from "@/presentation/components/shared/text"
-import { getSetTypeBackground } from "@/utils/workouts/sessions/get-set-type-background"
-import { getSetTypeColor } from "@/utils/workouts/sessions/get-set-type-color"
+import {
+  BADGE_RADIUS,
+  DIMENSIONS,
+} from "@/presentation/constants/workout/set-type-badge"
+import { getSetTypeBackground } from "@/presentation/helpers/workouts/sessions/get-set-type-background"
+import { getSetTypeColor } from "@/presentation/helpers/workouts/sessions/get-set-type-color"
+import { Text } from "@/shared/components/text"
+import { fonts } from "@/shared/theme"
 
 interface SetTypeBadgeProps {
   typeId: string
@@ -12,11 +15,11 @@ interface SetTypeBadgeProps {
   size?: keyof typeof DIMENSIONS
 }
 
-export const SetTypeBadge = ({
+export function SetTypeBadge({
   typeId,
   label,
   size = "md",
-}: SetTypeBadgeProps) => {
+}: SetTypeBadgeProps) {
   const {
     theme: { colors },
   } = useUnistyles()

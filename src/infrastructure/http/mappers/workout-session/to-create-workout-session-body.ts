@@ -1,28 +1,34 @@
-import type { WorkoutSessionWithUnitSystem } from "@/infrastructure/http/types/workout-session"
-import { fromKilograms } from "@/utils/units/from-kilograms"
+import type { WorkoutSessionWithUnitSystem } from "@/shared/contracts/repositories/workout-session-repository"
+import { fromKilograms } from "@/shared/helpers/units/from-kilograms"
 
-export const toCreateWorkoutSessionBody = ({
+export function toCreateWorkoutSessionBody({
   session,
   unitSystem,
-}: WorkoutSessionWithUnitSystem) => ({
-  clientId: session.id,
-  workoutDayId: session.workoutDayId,
-  startedAt: session.startedAt,
-  completedAt: session.completedAt,
-  totalRestedTimeInSeconds: Math.round(session.totalRestedTimeInSeconds),
-  exercises: session.exercises.map(exercise => ({
-    workoutExerciseId: exercise.workoutExerciseId,
-    sets: exercise.sets.map(workoutSet => ({
-      typeId: workoutSet.typeId,
-      isPlanned: workoutSet.isPlanned,
-      reps: workoutSet.reps,
-      weight:
-        workoutSet.weightInKg === null
-          ? null
-          : fromKilograms(workoutSet.weightInKg, unitSystem),
-      repsInReserve: workoutSet.repsInReserve,
-      notes: workoutSet.notes,
-      completedAt: workoutSet.completedAt,
-    })),
-  })),
-})
+}: WorkoutSessionWithUnitSystem) {
+  return {
+    clientId: session.id,
+    workoutDayId: session.workoutDayId,
+    startedAt: session.startedAt,
+    completedAt: session.completedAt,
+    totalRestedTimeInSeconds: Math.round(session.totalRestedTimeInSeconds),
+    exercises: session.exercises.map(exercise => {
+      return {
+        workoutExerciseId: exercise.workoutExerciseId,
+        sets: exercise.sets.map(workoutSet => {
+          return {
+            typeId: workoutSet.typeId,
+            isPlanned: workoutSet.isPlanned,
+            reps: workoutSet.reps,
+            weight:
+              workoutSet.weightInKg === null
+                ? null
+                : fromKilograms(workoutSet.weightInKg, unitSystem),
+            repsInReserve: workoutSet.repsInReserve,
+            notes: workoutSet.notes,
+            completedAt: workoutSet.completedAt,
+          }
+        }),
+      }
+    }),
+  }
+}

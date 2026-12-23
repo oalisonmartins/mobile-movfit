@@ -5,9 +5,9 @@ import {
   OUTLINE_HEIGHT,
   TEXT_ACTION_HEIGHT,
   TITLE_FONT_SIZE,
-} from "@/constants/barcode-scanner/scanner-footer"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/barcode-scanner/scanner-footer"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
 
 type Action = {
   key: string
@@ -23,12 +23,12 @@ interface ScannerFooterProps {
   actions: Action[]
 }
 
-export const ScannerFooter = ({
+export function ScannerFooter({
   title,
   description,
   isBusy,
   actions,
-}: ScannerFooterProps) => {
+}: ScannerFooterProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -56,29 +56,33 @@ export const ScannerFooter = ({
       </View>
 
       <View style={styles.actions}>
-        {actions.map(action => (
-          <Pressable
-            key={action.key}
-            onPress={action.onPress}
-            accessibilityRole="button"
-            style={({ pressed }) => [
-              action.variant === "outline"
-                ? [
-                    styles.outline,
-                    {
-                      backgroundColor: scanner.button,
-                      borderColor: scanner.buttonBorder,
-                    },
-                  ]
-                : styles.textAction,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Text variant="bodyStrong" color={scanner.text}>
-              {action.label}
-            </Text>
-          </Pressable>
-        ))}
+        {actions.map(action => {
+          return (
+            <Pressable
+              key={action.key}
+              onPress={action.onPress}
+              accessibilityRole="button"
+              style={({ pressed }) => {
+                return [
+                  action.variant === "outline"
+                    ? [
+                        styles.outline,
+                        {
+                          backgroundColor: scanner.button,
+                          borderColor: scanner.buttonBorder,
+                        },
+                      ]
+                    : styles.textAction,
+                  pressed && styles.pressed,
+                ]
+              }}
+            >
+              <Text variant="bodyStrong" color={scanner.text}>
+                {action.label}
+              </Text>
+            </Pressable>
+          )
+        })}
       </View>
     </View>
   )

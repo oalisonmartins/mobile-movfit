@@ -2,7 +2,7 @@ import type { ConfigContext, ExpoConfig } from "expo/config"
 
 const GOOGLE_IOS_URL_SCHEME = process.env.GOOGLE_IOS_URL_SCHEME
 
-const getGoogleSignInPlugins = (): NonNullable<ExpoConfig["plugins"]> => {
+function getGoogleSignInPlugins(): NonNullable<ExpoConfig["plugins"]> {
   if (!GOOGLE_IOS_URL_SCHEME) {
     return []
   }
@@ -15,9 +15,11 @@ const getGoogleSignInPlugins = (): NonNullable<ExpoConfig["plugins"]> => {
   ]
 }
 
-export default ({ config }: ConfigContext): ExpoConfig => ({
-  ...config,
-  name: config.name ?? "movfit",
-  slug: config.slug ?? "movfit",
-  plugins: [...(config.plugins ?? []), ...getGoogleSignInPlugins()],
-})
+export default function appConfig({ config }: ConfigContext): ExpoConfig {
+  return {
+    ...config,
+    name: config.name ?? "movfit",
+    slug: config.slug ?? "movfit",
+    plugins: [...(config.plugins ?? []), ...getGoogleSignInPlugins()],
+  }
+}

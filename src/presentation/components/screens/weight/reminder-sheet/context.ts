@@ -1,5 +1,5 @@
-import { createContext, use } from "react"
-import type { WeekDay } from "@/domain/enums/workout"
+import { createContext } from "react"
+import type { WeekDay } from "@/shared/enums/week-day"
 
 interface WeightReminderSheetContextData {
   isEnabled: boolean
@@ -12,15 +12,3 @@ interface WeightReminderSheetContextData {
 
 export const WeightReminderSheetContext =
   createContext<WeightReminderSheetContextData | null>(null)
-
-export const useWeightReminderSheet = () => {
-  const context = use(WeightReminderSheetContext)
-
-  if (!context) {
-    throw new Error(
-      "Os componentes do WeightReminderSheet devem ser usados dentro de <WeightReminderSheet.Root>.",
-    )
-  }
-
-  return context
-}

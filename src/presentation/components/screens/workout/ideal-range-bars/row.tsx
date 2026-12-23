@@ -1,14 +1,14 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, radii, spacing } from "@/constants/theme"
+import { WEEKLY_SETS_RANGE } from "@/application/adapters/workout"
 import {
   BAR_HEIGHT,
   IDEAL_RANGE_LABEL_WIDTH,
   IDEAL_RANGE_ROW_HEIGHT,
   IDEAL_RANGE_VALUE_WIDTH,
-} from "@/constants/workout/ideal-range-bars"
-import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/ideal-range-bars"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 import type { IdealRangeMode, IdealRangeRow } from "./types"
 
 interface RowProps {
@@ -18,15 +18,16 @@ interface RowProps {
   onPress?: (row: IdealRangeRow) => void
 }
 
-export const Row = ({ row, mode, scaleMax, onPress }: RowProps) => {
+export function Row({ row, mode, scaleMax, onPress }: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
   const rangeColors = colors.chart.idealRange
   const isWeek = mode === "week"
   const hasReachedRange = isWeek && row.sets >= WEEKLY_SETS_RANGE.min
-  const toWidth = (sets: number) =>
-    `${Math.min(sets / scaleMax, 1) * 100}%` as const
+  function toWidth(sets: number) {
+    return `${Math.min(sets / scaleMax, 1) * 100}%` as const
+  }
   const valueLabel = isWeek
     ? String(row.sets)
     : row.sets > 0
@@ -38,7 +39,13 @@ export const Row = ({ row, mode, scaleMax, onPress }: RowProps) => {
 
   return (
     <Pressable
-      onPress={onPress ? () => onPress(row) : undefined}
+      onPress={
+        onPress
+          ? () => {
+              onPress(row)
+            }
+          : undefined
+      }
       disabled={!onPress}
       accessibilityRole={onPress ? "button" : "text"}
       accessibilityLabel={accessibilityLabel}
@@ -105,41 +112,43 @@ export const Row = ({ row, mode, scaleMax, onPress }: RowProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[1],
-  },
-  detail: {
-    paddingLeft: IDEAL_RANGE_LABEL_WIDTH + spacing[2],
-  },
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    minHeight: IDEAL_RANGE_ROW_HEIGHT,
-  },
-  label: {
-    width: IDEAL_RANGE_LABEL_WIDTH,
-    fontFamily: fonts.semibold,
-  },
-  track: {
-    flex: 1,
-    height: BAR_HEIGHT,
-    borderRadius: radii.xs,
-    overflow: "hidden",
-    backgroundColor: theme.colors.chart.idealRange.track,
-  },
-  fill: {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    left: 0,
-    borderRadius: radii.xs,
-  },
-  value: {
-    width: IDEAL_RANGE_VALUE_WIDTH,
-    textAlign: "right",
-    fontFamily: fonts.extrabold,
-    fontVariant: ["tabular-nums"],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[1],
+    },
+    detail: {
+      paddingLeft: IDEAL_RANGE_LABEL_WIDTH + spacing[2],
+    },
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[2],
+      minHeight: IDEAL_RANGE_ROW_HEIGHT,
+    },
+    label: {
+      width: IDEAL_RANGE_LABEL_WIDTH,
+      fontFamily: fonts.semibold,
+    },
+    track: {
+      flex: 1,
+      height: BAR_HEIGHT,
+      borderRadius: radii.xs,
+      overflow: "hidden",
+      backgroundColor: theme.colors.chart.idealRange.track,
+    },
+    fill: {
+      position: "absolute",
+      top: 0,
+      bottom: 0,
+      left: 0,
+      borderRadius: radii.xs,
+    },
+    value: {
+      width: IDEAL_RANGE_VALUE_WIDTH,
+      textAlign: "right",
+      fontFamily: fonts.extrabold,
+      fontVariant: ["tabular-nums"],
+    },
+  }
+})

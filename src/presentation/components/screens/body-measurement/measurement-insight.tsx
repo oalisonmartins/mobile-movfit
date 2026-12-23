@@ -1,17 +1,17 @@
 import { Info, TrendingUp } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 
 interface MeasurementInsightProps {
   message: string
   hasProgress: boolean
 }
 
-export const MeasurementInsight = ({
+export function MeasurementInsight({
   message,
   hasProgress,
-}: MeasurementInsightProps) => {
+}: MeasurementInsightProps) {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()

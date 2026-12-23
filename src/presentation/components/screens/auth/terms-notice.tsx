@@ -1,5 +1,5 @@
-import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { StyleSheet } from "react-native-unistyles"
+import { Text } from "@/shared/components/text"
 
 interface TermsNoticeProps {
   prefix: string
@@ -9,23 +9,15 @@ interface TermsNoticeProps {
   suffix: string
 }
 
-export const TermsNotice = ({
+export function TermsNotice({
   prefix,
   termsOfUse,
   connector,
   privacyPolicy,
   suffix,
-}: TermsNoticeProps) => {
-  const {
-    theme: { spacing },
-  } = useUnistyles()
-
+}: TermsNoticeProps) {
   return (
-    <Text
-      variant="caption"
-      tone="muted"
-      style={[styles.notice, { paddingHorizontal: spacing[3] }]}
-    >
+    <Text variant="caption" tone="muted" style={styles.notice}>
       {prefix}
 
       <Text variant="captionStrong" tone="secondary">
@@ -43,8 +35,11 @@ export const TermsNotice = ({
   )
 }
 
-const styles = StyleSheet.create({
-  notice: {
-    textAlign: "center",
-  },
+const styles = StyleSheet.create(theme => {
+  return {
+    notice: {
+      textAlign: "center",
+      paddingHorizontal: theme.spacing[3],
+    },
+  }
 })

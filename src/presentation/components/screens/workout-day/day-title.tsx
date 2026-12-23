@@ -1,14 +1,14 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, radii, spacing } from "@/constants/theme"
 import {
   LETTER_FONT_SIZE,
   TILE_SIZE,
   TITLE_FONT_SIZE,
   TITLE_LETTER_SPACING,
   TITLE_LINE_HEIGHT,
-} from "@/constants/workout-day/day-title"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout-day/day-title"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface DayTitleProps {
   letter: string
@@ -16,7 +16,7 @@ interface DayTitleProps {
   meta: string
 }
 
-export const DayTitle = ({ letter, title, meta }: DayTitleProps) => {
+export function DayTitle({ letter, title, meta }: DayTitleProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -46,33 +46,35 @@ export const DayTitle = ({ letter, title, meta }: DayTitleProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3.5],
-  },
-  tile: {
-    width: TILE_SIZE,
-    height: TILE_SIZE,
-    borderRadius: radii.tile,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: theme.colors.area.workout.soft,
-  },
-  letter: {
-    fontFamily: fonts.extrabold,
-    fontSize: LETTER_FONT_SIZE,
-    lineHeight: LETTER_FONT_SIZE + spacing[1],
-  },
-  texts: {
-    flex: 1,
-    gap: spacing[0.5],
-  },
-  title: {
-    fontFamily: fonts.extrabold,
-    fontSize: TITLE_FONT_SIZE,
-    lineHeight: TITLE_LINE_HEIGHT,
-    letterSpacing: TITLE_LETTER_SPACING,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3.5],
+    },
+    tile: {
+      width: TILE_SIZE,
+      height: TILE_SIZE,
+      borderRadius: radii.tile,
+      alignItems: "center",
+      justifyContent: "center",
+      backgroundColor: theme.colors.area.workout.soft,
+    },
+    letter: {
+      fontFamily: fonts.extrabold,
+      fontSize: LETTER_FONT_SIZE,
+      lineHeight: LETTER_FONT_SIZE + spacing[1],
+    },
+    texts: {
+      flex: 1,
+      gap: spacing[0.5],
+    },
+    title: {
+      fontFamily: fonts.extrabold,
+      fontSize: TITLE_FONT_SIZE,
+      lineHeight: TITLE_LINE_HEIGHT,
+      letterSpacing: TITLE_LETTER_SPACING,
+    },
+  }
+})

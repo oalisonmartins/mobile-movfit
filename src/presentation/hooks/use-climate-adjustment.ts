@@ -1,30 +1,36 @@
-import { deviceLocationService } from "@/infrastructure/device/device-location-service"
-import { toast } from "@/infrastructure/lib/toast"
-import { CLIMATE_COPY } from "@/presentation/copies/screens/climate"
 import {
   LocationPermissionDeniedError,
+  locationController,
+} from "@/application/controllers/location-controller"
+import {
   useDisableClimateLocation,
   useEnableClimateLocation,
-} from "@/presentation/hooks/data/profile/use-climate-location"
-import { useProfile } from "@/presentation/hooks/data/profile/use-profile"
-import { useMe } from "@/presentation/hooks/data/user/use-me"
+} from "@/application/hooks/data/profile/use-climate-location"
+import { useGetProfile } from "@/application/hooks/data/profile/use-get-profile"
+import { useGetMe } from "@/application/hooks/data/user/use-get-me"
+import { CLIMATE_COPY } from "@/presentation/copies/screens/climate"
+import { toast } from "@/shared/lib/toast"
 
-export const useClimateAdjustment = () => {
-  const { data: me } = useMe()
-  const profile = useProfile(me.id)
+export function useClimateAdjustment() {
+  const { data: me } = useGetMe()
+  const profile = useGetProfile(me.id)
   const enableClimate = useEnableClimateLocation()
   const disableClimate = useDisableClimateLocation()
   const isPending = enableClimate.isPending || disableClimate.isPending
 
-  const enable = () =>
+  function enable() {
     enableClimate.mutate(undefined, {
-      onSuccess: () => toast.success(CLIMATE_COPY.enabled),
+      onSuccess: () => {
+        return toast.success(CLIMATE_COPY.enabled)
+      },
       onError: error => {
         if (error instanceof LocationPermissionDeniedError) {
           toast.info(CLIMATE_COPY.permissionDenied, {
             action: {
               label: CLIMATE_COPY.openSettings,
-              onClick: deviceLocationService.openSettings,
+              onClick: () => {
+                return locationController.openSettings()
+              },
             },
           })
           return
@@ -33,20 +39,29 @@ export const useClimateAdjustment = () => {
         toast.error(CLIMATE_COPY.error)
       },
     })
+  }
 
-  const disable = () =>
+  function disable() {
     disableClimate.mutate(undefined, {
-      onSuccess: () => toast.success(CLIMATE_COPY.disabled),
-      onError: () => toast.error(CLIMATE_COPY.error),
+      onSuccess: () => {
+        return toast.success(CLIMATE_COPY.disabled)
+      },
+      onError: () => {
+        return toast.error(CLIMATE_COPY.error)
+      },
     })
+  }
 
   return {
     isEnabled: Boolean(profile.data?.locationUpdatedAt),
     isPending,
     onChange: (isEnabled: boolean) => {
-      if (isPending) return
-      if (isEnabled) enable()
-      else disable()
+      if (isPending) {
+        return
+      }
+      if (isEnabled) {
+        enable()
+      } else disable()
     },
   }
 }

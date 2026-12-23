@@ -1,15 +1,15 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { ONBOARDING_QUESTION_STEPS } from "@/constants/onboarding"
-import { SEGMENT_HEIGHT } from "@/constants/onboarding/step-progress"
-import { radii, spacing } from "@/constants/theme"
+import { ONBOARDING_QUESTION_STEPS } from "@/application/adapters/onboarding"
+import { SEGMENT_HEIGHT } from "@/presentation/constants/onboarding/step-progress"
 import { describeStepPosition } from "@/presentation/copies/screens/onboarding"
+import { radii, spacing } from "@/shared/theme"
 
 interface StepProgressProps {
   step: number
 }
 
-export const StepProgress = ({ step }: StepProgressProps) => {
+export function StepProgress({ step }: StepProgressProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -22,20 +22,22 @@ export const StepProgress = ({ step }: StepProgressProps) => {
       accessibilityValue={{ min: 1, max: total, now: step + 1 }}
       style={styles.container}
     >
-      {ONBOARDING_QUESTION_STEPS.map((questionStep, index) => (
-        <View
-          key={questionStep}
-          style={[
-            styles.segment,
-            {
-              backgroundColor:
-                index <= step
-                  ? colors.onboarding.stepDone
-                  : colors.onboarding.stepPending,
-            },
-          ]}
-        />
-      ))}
+      {ONBOARDING_QUESTION_STEPS.map((questionStep, index) => {
+        return (
+          <View
+            key={questionStep}
+            style={[
+              styles.segment,
+              {
+                backgroundColor:
+                  index <= step
+                    ? colors.onboarding.stepDone
+                    : colors.onboarding.stepPending,
+              },
+            ]}
+          />
+        )
+      })}
     </View>
   )
 }

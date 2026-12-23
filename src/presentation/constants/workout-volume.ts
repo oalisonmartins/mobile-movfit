@@ -1,0 +1,1 @@
+export const SESSION_SETS_PIPS_COUNT = 10

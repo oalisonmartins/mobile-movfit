@@ -5,11 +5,9 @@ import {
   SlidersHorizontal,
 } from "lucide-react-native"
 import { View } from "react-native"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Settings } from "@/presentation/components/shared/settings"
 import { WORKOUT_COPY } from "@/presentation/copies/screens/workout"
-
-const { menu: COPY } = WORKOUT_COPY
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { SettingsRow } from "@/shared/components/settings/settings-row"
 
 interface WorkoutPlanMenuSheetProps {
   isVisible: boolean
@@ -22,7 +20,7 @@ interface WorkoutPlanMenuSheetProps {
   onOpenPreferences: () => void
 }
 
-export const WorkoutPlanMenuSheet = ({
+export function WorkoutPlanMenuSheet({
   isVisible,
   title,
   description,
@@ -31,42 +29,44 @@ export const WorkoutPlanMenuSheet = ({
   onOpenHistory,
   onOpenPlans,
   onOpenPreferences,
-}: WorkoutPlanMenuSheetProps) => (
-  <BottomSheet
-    isVisible={isVisible}
-    onClose={onClose}
-    title={title}
-    description={description}
-  >
-    <View accessibilityLabel={COPY.label}>
-      <Settings.Row
-        isFirst
-        icon={ClipboardList}
-        tone="brand"
-        label={COPY.plan}
-        onPress={onOpenPlan}
-      />
+}: WorkoutPlanMenuSheetProps) {
+  return (
+    <BottomSheet
+      isVisible={isVisible}
+      onClose={onClose}
+      title={title}
+      description={description}
+    >
+      <View accessibilityLabel={WORKOUT_COPY.menu.label}>
+        <SettingsRow
+          isFirst
+          icon={ClipboardList}
+          tone="brand"
+          label={WORKOUT_COPY.menu.plan}
+          onPress={onOpenPlan}
+        />
 
-      <Settings.Row
-        icon={History}
-        tone="brand"
-        label={COPY.history}
-        onPress={onOpenHistory}
-      />
+        <SettingsRow
+          icon={History}
+          tone="brand"
+          label={WORKOUT_COPY.menu.history}
+          onPress={onOpenHistory}
+        />
 
-      <Settings.Row
-        icon={Folder}
-        tone="brand"
-        label={COPY.plans}
-        onPress={onOpenPlans}
-      />
+        <SettingsRow
+          icon={Folder}
+          tone="brand"
+          label={WORKOUT_COPY.menu.plans}
+          onPress={onOpenPlans}
+        />
 
-      <Settings.Row
-        icon={SlidersHorizontal}
-        tone="brand"
-        label={COPY.preferences}
-        onPress={onOpenPreferences}
-      />
-    </View>
-  </BottomSheet>
-)
+        <SettingsRow
+          icon={SlidersHorizontal}
+          tone="brand"
+          label={WORKOUT_COPY.menu.preferences}
+          onPress={onOpenPreferences}
+        />
+      </View>
+    </BottomSheet>
+  )
+}

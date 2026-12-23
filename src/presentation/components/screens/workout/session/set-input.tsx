@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react"
 import { TextInput } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fontSize, fonts } from "@/constants/theme"
 import {
   INPUT_HEIGHT,
   INPUT_RADIUS,
   MAX_LENGTH,
-} from "@/constants/workout/session/set-input"
+} from "@/presentation/constants/workout/session/set-input"
+import { fontSize, fonts } from "@/shared/theme"
 
 interface SetInputProps {
   value: number | null
@@ -17,7 +17,7 @@ interface SetInputProps {
   onCommit: (value: number | null) => void
 }
 
-const parseValue = (text: string, isDecimal: boolean) => {
+function parseValue(text: string, isDecimal: boolean) {
   const normalizedText = text.trim().replace(",", ".")
 
   if (normalizedText === "") {
@@ -31,17 +31,18 @@ const parseValue = (text: string, isDecimal: boolean) => {
   return Number.isFinite(parsedValue) && parsedValue >= 0 ? parsedValue : null
 }
 
-const formatValue = (value: number | null) =>
-  value === null ? "" : String(value).replace(".", ",")
+function formatValue(value: number | null) {
+  return value === null ? "" : String(value).replace(".", ",")
+}
 
-export const SetInput = ({
+export function SetInput({
   value,
   placeholder,
   isDecimal = false,
   isCompleted = false,
   accessibilityLabel,
   onCommit,
-}: SetInputProps) => {
+}: SetInputProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -51,14 +52,14 @@ export const SetInput = ({
   const set = colors.workout.run.set
 
   useEffect(() => {
-    setText(currentText =>
-      parseValue(currentText, isDecimal) === value
+    setText(currentText => {
+      return parseValue(currentText, isDecimal) === value
         ? currentText
-        : formatValue(value),
-    )
+        : formatValue(value)
+    })
   }, [value, isDecimal])
 
-  const changeText = (nextText: string) => {
+  function changeText(nextText: string) {
     setText(nextText)
     onCommit(parseValue(nextText, isDecimal))
   }
@@ -76,8 +77,12 @@ export const SetInput = ({
       accessibilityLabel={accessibilityLabel}
       selectionColor={input.selection}
       maxFontSizeMultiplier={1.2}
-      onFocus={() => setIsFocused(true)}
-      onBlur={() => setIsFocused(false)}
+      onFocus={() => {
+        setIsFocused(true)
+      }}
+      onBlur={() => {
+        setIsFocused(false)
+      }}
       style={[
         styles.input,
         {
@@ -89,18 +94,20 @@ export const SetInput = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  input: {
-    flex: 1,
-    height: INPUT_HEIGHT,
-    minWidth: 0,
-    paddingVertical: 0,
-    borderRadius: INPUT_RADIUS,
-    borderWidth: 1.5,
-    fontFamily: fonts.extrabold,
-    fontSize: fontSize.md,
-    textAlign: "center",
-    fontVariant: ["tabular-nums"],
-    backgroundColor: theme.colors.workout.run.set.field,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    input: {
+      flex: 1,
+      height: INPUT_HEIGHT,
+      minWidth: 0,
+      paddingVertical: 0,
+      borderRadius: INPUT_RADIUS,
+      borderWidth: 1.5,
+      fontFamily: fonts.extrabold,
+      fontSize: fontSize.md,
+      textAlign: "center",
+      fontVariant: ["tabular-nums"],
+      backgroundColor: theme.colors.workout.run.set.field,
+    },
+  }
+})

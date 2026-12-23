@@ -5,7 +5,7 @@ import {
   PIP_RADIUS,
   PIP_WIDTH,
   RING_WIDTH,
-} from "@/constants/workout/set-pips"
+} from "@/presentation/constants/workout/set-pips"
 import type { PipState } from "./types"
 
 interface PipProps {
@@ -13,7 +13,7 @@ interface PipProps {
   isGoalMet: boolean
 }
 
-export const Pip = ({ state, isGoalMet }: PipProps) => {
+export function Pip({ state, isGoalMet }: PipProps) {
   const {
     theme: { colors },
   } = useUnistyles()

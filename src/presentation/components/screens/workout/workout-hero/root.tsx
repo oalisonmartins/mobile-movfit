@@ -5,9 +5,9 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles"
 import {
   WATERMARK_ICON_SIZE,
   WATERMARK_LETTER_SIZE,
-} from "@/constants/workout/workout-hero"
-import { Panel } from "@/presentation/components/shared/panel"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/workout-hero"
+import { Panel } from "@/shared/components/panel"
+import { Text } from "@/shared/components/text"
 
 interface RootProps {
   children: ReactNode
@@ -15,7 +15,7 @@ interface RootProps {
   icon?: LucideIcon
 }
 
-export const Root = ({ children, letter, icon: Icon }: RootProps) => {
+export function Root({ children, letter, icon: Icon }: RootProps) {
   const {
     theme: { colors, fonts, spacing },
   } = useUnistyles()

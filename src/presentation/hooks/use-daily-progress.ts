@@ -1,15 +1,15 @@
-import { WEEK_DAYS } from "@/domain/enums/workout"
-import { useHydrationProgress } from "@/presentation/hooks/data/hydration/use-hydration-progress"
-import { useNutritionProgress } from "@/presentation/hooks/data/nutrition/use-nutrition-progress"
-import { useActiveWorkoutPlan } from "@/presentation/hooks/data/workout/use-active-workout-plan"
-import { useWorkoutPlanDays } from "@/presentation/hooks/data/workout/use-workout-plan-days"
+import { pickProgress } from "@/application/adapters/nutrition"
+import { nowInTimezone } from "@/application/helpers/dates/now-in-timezone"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { findWorkoutDay } from "@/application/helpers/workouts/find-workout-day"
+import { getTodayWeekDay } from "@/application/helpers/workouts/get-today-week-day"
+import { useGetHydrationProgress } from "@/application/hooks/data/hydration/use-get-hydration-progress"
+import { useGetNutritionProgress } from "@/application/hooks/data/nutrition/use-get-nutrition-progress"
+import { useGetActiveWorkoutPlan } from "@/application/hooks/data/workout/use-get-active-workout-plan"
+import { useGetWorkoutPlanDays } from "@/application/hooks/data/workout/use-get-workout-plan-days"
 import { useWorkoutStreak } from "@/presentation/hooks/use-workout-streak"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { clampProgress } from "@/utils/numbers/clamp-progress"
-import { pickProgress } from "@/utils/nutrition/pick-progress"
-import { findWorkoutDay } from "@/utils/workouts/find-workout-day"
-import { getTodayWeekDay } from "@/utils/workouts/get-today-week-day"
+import { WEEK_DAYS } from "@/shared/enums/week-day"
+import { clampProgress } from "@/shared/helpers/numbers/clamp-progress"
 
 const CALORIES_GOAL_RATIO = 0.9
 
@@ -25,14 +25,14 @@ export interface DailyProgress {
   hasData: boolean
 }
 
-export const useDailyProgress = (): DailyProgress => {
+export function useDailyProgress(): DailyProgress {
   const today = toApiDate(nowInTimezone())
   const todayWeekDay = getTodayWeekDay()
 
-  const nutrition = useNutritionProgress(today)
-  const hydration = useHydrationProgress(today)
-  const plan = useActiveWorkoutPlan()
-  const planDays = useWorkoutPlanDays(plan.data?.id ?? "")
+  const nutrition = useGetNutritionProgress(today)
+  const hydration = useGetHydrationProgress(today)
+  const plan = useGetActiveWorkoutPlan()
+  const planDays = useGetWorkoutPlanDays(plan.data?.id ?? "")
   const streak = useWorkoutStreak()
 
   const goals: DailyGoal[] = []
@@ -73,11 +73,15 @@ export const useDailyProgress = (): DailyProgress => {
     return { progress: 0, goalsReached: 0, goalsCount: 0, hasData: false }
   }
 
-  const totalProgress = goals.reduce((total, goal) => total + goal.progress, 0)
+  const totalProgress = goals.reduce((total, goal) => {
+    return total + goal.progress
+  }, 0)
 
   return {
     progress: totalProgress / goals.length,
-    goalsReached: goals.filter(goal => goal.isReached).length,
+    goalsReached: goals.filter(goal => {
+      return goal.isReached
+    }).length,
     goalsCount: goals.length,
     hasData: true,
   }

@@ -1,8 +1,8 @@
-import { Button } from "@/presentation/components/shared/button"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
-import { useWeightReminderSheet } from "./context"
+import { useWeightReminderSheet } from "@/presentation/hooks/components/use-weight-reminder-sheet"
+import { Button } from "@/shared/components/button"
 
-export const SubmitButton = () => {
+export function SubmitButton() {
   const { submit } = useWeightReminderSheet()
 
   return (

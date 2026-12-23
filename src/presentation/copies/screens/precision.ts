@@ -58,9 +58,12 @@ const PRECISION_COPY = {
       invalid: "Use um valor entre 0 e 1.500 minutos.",
     },
   },
-  describeMinutes: (minutes: string) => `${minutes} min por semana`,
-  describePace: (label: string, weeklyChange: string) =>
-    `${label} · cerca de ${weeklyChange} por semana`,
+  describeMinutes: (minutes: string) => {
+    return `${minutes} min por semana`
+  },
+  describePace: (label: string, weeklyChange: string) => {
+    return `${label} · cerca de ${weeklyChange} por semana`
+  },
   health: {
     label: "Saúde e gestação",
     informed: "Informado",

@@ -1,7 +1,7 @@
 import { PlusCircle } from "lucide-react-native"
 import { Pressable } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 
 interface AddFoodLinkProps {
   mealName: string
@@ -9,11 +9,11 @@ interface AddFoodLinkProps {
   onPress: () => void
 }
 
-export const AddFoodLink = ({
+export function AddFoodLink({
   mealName,
   label = "Adicionar alimento",
   onPress,
-}: AddFoodLinkProps) => {
+}: AddFoodLinkProps) {
   const {
     theme: { colors, spacing, sizes },
   } = useUnistyles()
@@ -23,14 +23,16 @@ export const AddFoodLink = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${label} em ${mealName}`}
-      style={({ pressed }) => [
-        styles.container,
-        {
-          gap: spacing[1.5],
-          minHeight: sizes.minTouch - 8,
-          opacity: pressed ? 0.7 : 1,
-        },
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.container,
+          {
+            gap: spacing[1.5],
+            minHeight: sizes.minTouch - 8,
+            opacity: pressed ? 0.7 : 1,
+          },
+        ]
+      }}
     >
       <PlusCircle size={sizes.icon.sm} color={colors.meal.addText} />
 

@@ -1,6 +1,6 @@
 import { Pressable } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 import { styles } from "./styles"
 
 interface AmountProps {
@@ -9,7 +9,7 @@ interface AmountProps {
   onPress: () => void
 }
 
-export const Amount = ({ label, accessibilityLabel, onPress }: AmountProps) => {
+export function Amount({ label, accessibilityLabel, onPress }: AmountProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -20,11 +20,13 @@ export const Amount = ({ label, accessibilityLabel, onPress }: AmountProps) => {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.button,
-        { backgroundColor: quickAmount.background },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.button,
+          { backgroundColor: quickAmount.background },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <Text style={styles.amountLabel} color={quickAmount.text}>
         {label}

@@ -1,30 +1,32 @@
 import { StyleSheet } from "react-native-unistyles"
-import { DEFAULT_SET_TYPE_ID } from "@/constants/set-types"
-import { spacing } from "@/constants/theme"
-import type { SetTypeOption } from "@/domain/types/set-type"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { SetTypePicker } from "@/presentation/components/shared/set-type-picker"
-import { Text } from "@/presentation/components/shared/text"
+import { DEFAULT_SET_TYPE_ID } from "@/application/adapters/workout"
+import { useWorkoutSession as useWorkoutSessionStore } from "@/application/stores/workout-session"
+import { SetTypePicker } from "@/presentation/components/set-type-picker"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
-import { useWorkoutSession as useWorkoutSessionStore } from "@/presentation/stores/workout-session"
-import { getSetLabels } from "@/utils/workouts/sessions/get-set-labels"
-import { useWorkoutSession } from "./context"
+import { getSetLabels } from "@/presentation/helpers/workouts/sessions/get-set-labels"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Text } from "@/shared/components/text"
+import type { SetTypeOption } from "@/shared/contracts/workout"
+import { spacing } from "@/shared/theme"
 
 const { setType: COPY } = WORKOUT_EXECUTION_COPY
 
-export const SetTypeSheet = () => {
+export function SetTypeSheet() {
   const { exercise, exerciseIndex, setTypeOptions, setEditor, closeSetEditor } =
     useWorkoutSession()
-  const updateSet = useWorkoutSessionStore(({ actions }) => actions.updateSet)
+  const updateSet = useWorkoutSessionStore(({ actions }) => {
+    return actions.updateSet
+  })
 
   const isVisible = setEditor?.mode === "type"
-  const setIndex = exercise.sets.findIndex(
-    workoutSet => workoutSet.id === setEditor?.setId,
-  )
+  const setIndex = exercise.sets.findIndex(workoutSet => {
+    return workoutSet.id === setEditor?.setId
+  })
   const workoutSet = isVisible ? exercise.sets[setIndex] : undefined
   const label = getSetLabels(exercise.sets, setTypeOptions)[setIndex]
 
-  const selectType = (typeId: string) => {
+  function selectType(typeId: string) {
     if (workoutSet) {
       updateSet({ exerciseIndex, setId: workoutSet.id, patch: { typeId } })
     }
@@ -32,7 +34,7 @@ export const SetTypeSheet = () => {
     closeSetEditor()
   }
 
-  const resetRemovedType = (option: SetTypeOption) => {
+  function resetRemovedType(option: SetTypeOption) {
     if (workoutSet?.typeId === option.id) {
       updateSet({
         exerciseIndex,

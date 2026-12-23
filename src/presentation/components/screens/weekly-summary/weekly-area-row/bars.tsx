@@ -1,6 +1,5 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import type { AreaName } from "@/constants/theme"
 import {
   BAR_GAP,
   BAR_RADIUS,
@@ -8,8 +7,9 @@ import {
   BARS_HEIGHT,
   EMPTY_BAR_OPACITY,
   MIN_BAR_HEIGHT,
-} from "@/constants/weekly-summary/weekly-area-row"
-import type { WeekBar } from "@/utils/dashboard/summarize-week/types"
+} from "@/presentation/constants/weekly-summary/weekly-area-row"
+import type { WeekBar } from "@/presentation/helpers/dashboard/summarize-week/types"
+import type { AreaName } from "@/shared/types/components/area-glow"
 
 interface BarsProps {
   area: AreaName
@@ -17,7 +17,7 @@ interface BarsProps {
   isGoalBars: boolean
 }
 
-export const Bars = ({ area, bars, isGoalBars }: BarsProps) => {
+export function Bars({ area, bars, isGoalBars }: BarsProps) {
   const {
     theme: { colors },
   } = useUnistyles()

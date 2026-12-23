@@ -1,0 +1,44 @@
+import { router, useLocalSearchParams } from "expo-router"
+import {
+  buildWeekSplit,
+  findWeekSplitDay,
+} from "@/application/adapters/workout"
+import { useGetWorkoutPlanDays } from "@/application/hooks/data/workout/use-get-workout-plan-days"
+import { useWorkoutSessionDetail } from "@/presentation/hooks/use-workout-session-detail"
+import { useWorkoutStreak } from "@/presentation/hooks/use-workout-streak"
+
+export function useWorkoutSessionSummary() {
+  const { id: sessionId, isNew } = useLocalSearchParams<{
+    id: string
+    isNew?: string
+  }>()
+  const session = useWorkoutSessionDetail(sessionId)
+  const planDays = useGetWorkoutPlanDays(session?.workoutPlanId ?? "")
+  const streak = useWorkoutStreak()
+  const workoutDays = planDays.data ?? []
+
+  return {
+    session,
+    isNewSession: isNew === "true",
+    workoutDays,
+    letter:
+      findWeekSplitDay(buildWeekSplit(workoutDays), session?.workoutDayId)
+        ?.letter ?? null,
+    streakDays: streak.currentStreakInDays,
+    onBack: router.back,
+    onShare: () => {
+      if (!session) {
+        return
+      }
+
+      router.navigate({
+        pathname: "/workout/session/[id]/share",
+        params: { id: session.id },
+      })
+    },
+  }
+}
+
+export type UseWorkoutSessionSummaryReturn = ReturnType<
+  typeof useWorkoutSessionSummary
+>

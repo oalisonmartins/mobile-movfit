@@ -1,14 +1,14 @@
 import { useEffect } from "react"
+import { nowInTimezone } from "@/application/helpers/dates/now-in-timezone"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { receiveNotificationOnce } from "@/application/helpers/notifications/receive-notification-once"
+import { formatVolume } from "@/application/helpers/units/format-volume"
+import { useGetHydrationProgress } from "@/application/hooks/data/hydration/use-get-hydration-progress"
 import { GOAL_CHANGES_COPY } from "@/presentation/copies/notifications/goal-changes"
-import { useHydrationProgress } from "@/presentation/hooks/data/hydration/use-hydration-progress"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { receiveNotificationOnce } from "@/utils/notifications/receive-notification-once"
-import { formatVolume } from "@/utils/units/format-volume"
 
-export const useClimateHydrationGoalNotification = () => {
+export function useClimateHydrationGoalNotification() {
   const today = toApiDate(nowInTimezone())
-  const progress = useHydrationProgress(today)
+  const progress = useGetHydrationProgress(today)
 
   const climateExtra = progress.data?.goalBreakdown?.climate ?? 0
   const targetConsumption = progress.data?.targetConsumption

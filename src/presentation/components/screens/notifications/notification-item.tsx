@@ -1,16 +1,16 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
+import type { AppNotification } from "@/application/contracts/notification"
 import {
   ICON_SIZE,
   ICON_TILE_RADIUS,
   ICON_TILE_SIZE,
   ICONS,
-} from "@/constants/notifications/notification-item"
-import { radii, spacing } from "@/constants/theme"
-import type { AppNotification } from "@/domain/types/notification"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/notifications/notification-item"
 import { NOTIFICATIONS_COPY } from "@/presentation/copies/screens/notifications"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface NotificationItemProps {
   type: AppNotification["type"]
@@ -21,14 +21,14 @@ interface NotificationItemProps {
   onPress: () => void
 }
 
-export const NotificationItem = ({
+export function NotificationItem({
   type,
   title,
   body,
   time,
   isUnread,
   onPress,
-}: NotificationItemProps) => {
+}: NotificationItemProps) {
   const {
     theme: { colors, motion },
   } = useUnistyles()
@@ -48,15 +48,17 @@ export const NotificationItem = ({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.item,
-        {
-          backgroundColor: isUnread
-            ? notificationColors.unreadCardBackground
-            : notificationColors.cardBackground,
-          opacity: pressed ? motion.pressedOpacity : 1,
-        },
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.item,
+          {
+            backgroundColor: isUnread
+              ? notificationColors.unreadCardBackground
+              : notificationColors.cardBackground,
+            opacity: pressed ? motion.pressedOpacity : 1,
+          },
+        ]
+      }}
     >
       <View
         style={[styles.iconTile, { backgroundColor: typeColors.background }]}

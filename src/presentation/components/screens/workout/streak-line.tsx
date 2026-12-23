@@ -1,13 +1,13 @@
 import { Flame } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
 
 interface StreakLineProps {
   days: number
 }
 
-export const StreakLine = ({ days }: StreakLineProps) => {
+export function StreakLine({ days }: StreakLineProps) {
   const {
     theme: { colors, sizes, spacing },
   } = useUnistyles()

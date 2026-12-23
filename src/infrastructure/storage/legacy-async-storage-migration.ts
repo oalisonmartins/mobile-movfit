@@ -14,12 +14,15 @@ interface MigrateLegacyItemInput {
 
 const pendingMigrations = new Map<string, Promise<string | null>>()
 
-const toMarkerKey = (name: string) => `${MIGRATION_MARKER_PREFIX}${name}`
+function toMarkerKey(name: string) {
+  return `${MIGRATION_MARKER_PREFIX}${name}`
+}
 
-export const hasMigratedLegacyItem = (name: string): boolean =>
-  deviceStorage.getBoolean(toMarkerKey(name)) === true
+export function hasMigratedLegacyItem(name: string): boolean {
+  return deviceStorage.getBoolean(toMarkerKey(name)) === true
+}
 
-const removeCopiedLegacyItem = async (name: string) => {
+async function removeCopiedLegacyItem(name: string) {
   try {
     await AsyncStorage.removeItem(name)
   } catch {
@@ -27,10 +30,10 @@ const removeCopiedLegacyItem = async (name: string) => {
   }
 }
 
-const runMigration = async ({
+async function runMigration({
   name,
   target,
-}: MigrateLegacyItemInput): Promise<string | null> => {
+}: MigrateLegacyItemInput): Promise<string | null> {
   let legacyValue: string | null = null
 
   try {
@@ -54,9 +57,9 @@ const runMigration = async ({
   return legacyValue
 }
 
-export const migrateLegacyItem = (
+export function migrateLegacyItem(
   input: MigrateLegacyItemInput,
-): Promise<string | null> => {
+): Promise<string | null> {
   const pendingMigration = pendingMigrations.get(input.name)
 
   if (pendingMigration) {
@@ -69,6 +72,6 @@ export const migrateLegacyItem = (
   return migration
 }
 
-export const removeLegacyItems = async (names: string[]): Promise<void> => {
+export async function removeLegacyItems(names: string[]): Promise<void> {
   await AsyncStorage.multiRemove(names)
 }

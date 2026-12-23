@@ -1,10 +1,7 @@
-import useRecipeEditor from "@/presentation/hooks/screens/use-recipe-editor"
-import { RecipeEditorScreen } from "@/presentation/screens/recipe-editor"
+import { useRecipeEditor } from "@/presentation/hooks/screens/recipes"
+import { RecipeEditorScreen } from "@/presentation/screens/recipes/recipe-editor"
 
-const NewRecipeContainer = () => {
+export default function NewRecipeContainer() {
   const recipeEditor = useRecipeEditor("new")
-
   return <RecipeEditorScreen {...recipeEditor} />
 }
-
-export default NewRecipeContainer

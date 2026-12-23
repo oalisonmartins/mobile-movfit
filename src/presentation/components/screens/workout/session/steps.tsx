@@ -12,7 +12,7 @@ import {
   STEP_MAX_HEIGHT,
   STEP_MIN_HEIGHT,
   STEP_WIDTH,
-} from "@/constants/workout/session/steps"
+} from "@/presentation/constants/workout/session/steps"
 import { styles } from "./styles"
 
 interface StepsProps {
@@ -20,7 +20,7 @@ interface StepsProps {
   shouldAnimate: boolean
 }
 
-const toStepHeight = (value: number, values: number[]) => {
+function toStepHeight(value: number, values: number[]) {
   const max = Math.max(...values)
 
   if (max <= 0) {
@@ -30,7 +30,7 @@ const toStepHeight = (value: number, values: number[]) => {
   return Math.max(STEP_MIN_HEIGHT, (value / max) * STEP_MAX_HEIGHT)
 }
 
-export const Steps = ({ values, shouldAnimate }: StepsProps) => {
+export function Steps({ values, shouldAnimate }: StepsProps) {
   const {
     theme: { colors, radii, spacing },
   } = useUnistyles()
@@ -44,27 +44,31 @@ export const Steps = ({ values, shouldAnimate }: StepsProps) => {
     })
   }, [shouldAnimate, growth])
 
-  const todayStyle = useAnimatedStyle(() => ({
-    height: todayHeight * growth.value,
-  }))
+  const todayStyle = useAnimatedStyle(() => {
+    return {
+      height: todayHeight * growth.value,
+    }
+  })
 
   return (
     <View
       importantForAccessibility="no-hide-descendants"
       style={[styles.steps, { gap: spacing[0.5], height: STEP_MAX_HEIGHT }]}
     >
-      {values.slice(0, -1).map((value, index) => (
-        <View
-          key={`${String(index)}-${String(value)}`}
-          style={{
-            width: STEP_WIDTH,
-            height: toStepHeight(value, values),
-            borderRadius: radii.xs,
-            backgroundColor: colors.tones.neutral.dot,
-            opacity: PAST_STEP_OPACITY,
-          }}
-        />
-      ))}
+      {values.slice(0, -1).map((value, index) => {
+        return (
+          <View
+            key={`${String(index)}-${String(value)}`}
+            style={{
+              width: STEP_WIDTH,
+              height: toStepHeight(value, values),
+              borderRadius: radii.xs,
+              backgroundColor: colors.tones.neutral.dot,
+              opacity: PAST_STEP_OPACITY,
+            }}
+          />
+        )
+      })}
 
       <Animated.View
         style={[

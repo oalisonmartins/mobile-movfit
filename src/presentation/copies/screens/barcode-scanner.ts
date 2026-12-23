@@ -4,8 +4,9 @@ const BARCODE_SCANNER_COPY = {
   torchOff: "Desligar lanterna",
   frameLabel: "Área de leitura do código de barras",
   title: "Aponte para o código de barras",
-  describeHint: (mealName: string) =>
-    `A leitura é automática. Vamos adicionar ao ${mealName.toLowerCase()}.`,
+  describeHint: (mealName: string) => {
+    return `A leitura é automática. Vamos adicionar ao ${mealName.toLowerCase()}.`
+  },
   hint: "A leitura é automática.",
   searching: "Procurando o produto…",
   notFoundTitle: "Não encontramos este produto",

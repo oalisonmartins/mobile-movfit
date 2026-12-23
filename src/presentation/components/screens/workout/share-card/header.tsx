@@ -1,16 +1,16 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { BRAND_MARK_HEIGHT } from "@/constants/workout/share-card"
-import { BrandMark } from "@/presentation/components/shared/brand-mark"
-import { Text } from "@/presentation/components/shared/text"
-import { useShareCard } from "./context"
+import { BRAND_MARK_HEIGHT } from "@/presentation/constants/workout/share-card"
+import { useShareCard } from "@/presentation/hooks/components/use-share-card"
+import { BrandMark } from "@/shared/components/brand-mark"
+import { Text } from "@/shared/components/text"
 
 interface HeaderProps {
   letter: string | null
   name: string
 }
 
-export const Header = ({ letter, name }: HeaderProps) => {
+export function Header({ letter, name }: HeaderProps) {
   const {
     theme: { spacing },
   } = useUnistyles()

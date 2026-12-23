@@ -1,11 +1,11 @@
 import { View } from "react-native"
 import { useUnistyles } from "react-native-unistyles"
-import type { ToneName } from "@/constants/theme"
-import type { BodyMeasurementSite } from "@/domain/enums/body-measurement"
-import { Delta } from "@/presentation/components/shared/delta"
-import { Text } from "@/presentation/components/shared/text"
-import { formatDecimal } from "@/utils/numbers/format-decimal"
-import { useMeasurementComparison } from "./context"
+import type { BodyMeasurementSite } from "@/application/adapters/body-measurement"
+import { formatDecimal } from "@/application/helpers/numbers/format-decimal"
+import { useMeasurementComparison } from "@/presentation/hooks/components/use-measurement-comparison"
+import { Delta } from "@/shared/components/delta"
+import { Text } from "@/shared/components/text"
+import type { ToneName } from "@/shared/theme"
 import { styles } from "./styles"
 import type { MeasurementComparisonSeries } from "./types"
 
@@ -17,7 +17,7 @@ interface LegendRowProps {
   }) => ToneName
 }
 
-export const LegendRow = ({ item, getTone }: LegendRowProps) => {
+export function LegendRow({ item, getTone }: LegendRowProps) {
   const {
     theme: { radii, spacing },
   } = useUnistyles()
@@ -25,9 +25,14 @@ export const LegendRow = ({ item, getTone }: LegendRowProps) => {
 
   const value = item.values[emphasizedIndex]
   const variation = item.variations[emphasizedIndex]
-  const measuredCount = item.values.filter(value => value !== null).length
+  const measuredCount = item.values.filter(value => {
+    return value !== null
+  }).length
   const isStartingPoint =
-    emphasizedIndex === item.values.findIndex(value => value !== null)
+    emphasizedIndex ===
+    item.values.findIndex(value => {
+      return value !== null
+    })
 
   return (
     <View style={[styles.row, { gap: spacing[2] }]}>
@@ -56,6 +61,7 @@ export const LegendRow = ({ item, getTone }: LegendRowProps) => {
         </Text>
       ) : (
         <Delta
+          formatDecimal={formatDecimal}
           value={variation}
           unit={item.unit}
           tone={getTone({ site: item.site, difference: variation })}

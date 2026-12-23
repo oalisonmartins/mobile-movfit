@@ -5,11 +5,12 @@ import {
   HEADER_MIN_HEIGHT,
   KCAL_FONT_SIZE,
   TIME_FONT_SIZE,
-} from "@/constants/diet-editor/meal-block"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-editor/meal-block"
 import { DIET_EDITOR_COPY } from "@/presentation/copies/screens/diet-editor"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
+import type { IconName } from "@/shared/types/icon"
 
 interface RootProps {
   children: ReactNode
@@ -27,7 +28,7 @@ interface RootProps {
   onOpenSettings: () => void
 }
 
-export const Root = ({
+export function Root({
   children,
   name,
   time,
@@ -38,7 +39,7 @@ export const Root = ({
   fit,
   onToggle,
   onOpenSettings,
-}: RootProps) => {
+}: RootProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -51,7 +52,9 @@ export const Root = ({
           onPress={onOpenSettings}
           accessibilityRole="button"
           accessibilityLabel={DIET_EDITOR_COPY.describeMealSettings(name)}
-          style={({ pressed }) => [styles.title, pressed && styles.pressed]}
+          style={({ pressed }) => {
+            return [styles.title, pressed && styles.pressed]
+          }}
         >
           <Icon name={icon} size={sizes.icon.md} color={dietEditor.mealIcon} />
 
@@ -72,7 +75,9 @@ export const Root = ({
             isExpanded,
           )}
           accessibilityState={{ expanded: isExpanded }}
-          style={({ pressed }) => [styles.toggle, pressed && styles.pressed]}
+          style={({ pressed }) => {
+            return [styles.toggle, pressed && styles.pressed]
+          }}
         >
           <Text tone="muted" style={styles.kcal}>
             {kcalLabel}

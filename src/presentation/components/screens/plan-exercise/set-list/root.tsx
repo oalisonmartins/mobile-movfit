@@ -1,9 +1,9 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
-import { SortableList } from "@/presentation/components/shared/sortable-list"
-import { Text } from "@/presentation/components/shared/text"
+import { SortableList } from "@/shared/components/sortable-list"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface RootProps {
   children: ReactNode
@@ -12,7 +12,7 @@ interface RootProps {
   onReorder: (from: number, to: number) => void
 }
 
-export const Root = ({ children, title, hint, onReorder }: RootProps) => {
+export function Root({ children, title, hint, onReorder }: RootProps) {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -32,21 +32,23 @@ export const Root = ({ children, title, hint, onReorder }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2],
-  },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: spacing[1],
-  },
-  card: {
-    borderRadius: radii["2xl"],
-    paddingLeft: spacing[1],
-    paddingRight: spacing[3],
-    overflow: "hidden",
-    backgroundColor: theme.colors.surface.card,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2],
+    },
+    header: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
+      paddingHorizontal: spacing[1],
+    },
+    card: {
+      borderRadius: radii["2xl"],
+      paddingLeft: spacing[1],
+      paddingRight: spacing[3],
+      overflow: "hidden",
+      backgroundColor: theme.colors.surface.card,
+    },
+  }
+})

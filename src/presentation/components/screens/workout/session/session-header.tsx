@@ -2,18 +2,18 @@ import { List, X } from "lucide-react-native"
 import { View } from "react-native"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
 import {
   SECONDS_IN_MINUTE,
   SEGMENT_HEIGHT,
   TIMER_FONT_SIZE,
-} from "@/constants/workout/session/session-header"
-import { IconButton } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/session-header"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
 import { useElapsedSeconds } from "@/presentation/hooks/use-elapsed-seconds"
-import { formatTimerFromSeconds } from "@/utils/dates/format-timer-from-seconds"
-import { useWorkoutSession } from "./context"
+import { IconButton } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { formatTimerFromSeconds } from "@/shared/helpers/dates/format-timer-from-seconds"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 const { header: COPY } = WORKOUT_EXECUTION_COPY
 
@@ -21,7 +21,7 @@ interface SessionHeaderProps {
   onLeave: () => void
 }
 
-export const SessionHeader = ({ onLeave }: SessionHeaderProps) => {
+export function SessionHeader({ onLeave }: SessionHeaderProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -29,9 +29,11 @@ export const SessionHeader = ({ onLeave }: SessionHeaderProps) => {
   const { session, exerciseIndex, openExerciseList } = useWorkoutSession()
   const elapsedSeconds = useElapsedSeconds(session.startedAt)
   const progress = colors.workout.run.progress
-  const doneExercisesCount = session.exercises.filter(exercise =>
-    exercise.sets.every(workoutSet => workoutSet.completedAt !== null),
-  ).length
+  const doneExercisesCount = session.exercises.filter(exercise => {
+    return exercise.sets.every(workoutSet => {
+      return workoutSet.completedAt !== null
+    })
+  }).length
 
   return (
     <View style={[styles.container, { paddingTop: insets.top + spacing[3] }]}>
@@ -54,9 +56,9 @@ export const SessionHeader = ({ onLeave }: SessionHeaderProps) => {
         style={styles.segments}
       >
         {session.exercises.map((exercise, index) => {
-          const isDone = exercise.sets.every(
-            workoutSet => workoutSet.completedAt !== null,
-          )
+          const isDone = exercise.sets.every(workoutSet => {
+            return workoutSet.completedAt !== null
+          })
           const isFilled = isDone || index === exerciseIndex
 
           return (

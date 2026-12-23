@@ -1,12 +1,12 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, spacing } from "@/constants/theme"
 import {
   NUMBER_FONT_SIZE,
   NUMBER_WIDTH,
   ROW_MIN_HEIGHT,
-} from "@/constants/workout-day/exercise-list"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout-day/exercise-list"
+import { Text } from "@/shared/components/text"
+import { fonts, spacing } from "@/shared/theme"
 
 interface RowProps {
   number: number
@@ -16,13 +16,13 @@ interface RowProps {
   isFirst: boolean
 }
 
-export const Row = ({
+export function Row({
   number,
   name,
   meta,
   accessibilityLabel,
   isFirst,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()

@@ -1,10 +1,13 @@
-import useWelcome from "@/presentation/hooks/screens/use-welcome"
-import { WelcomeScreen } from "@/presentation/screens/welcome"
+import { useWelcome } from "@/presentation/hooks/screens/auth"
+import { WelcomeScreen } from "@/presentation/screens/auth/welcome"
 
-const WelcomeContainer = () => {
-  const welcome = useWelcome()
+export default function WelcomeContainer() {
+  const { openSignInPage, openSignUpPage } = useWelcome()
 
-  return <WelcomeScreen {...welcome} />
+  return (
+    <WelcomeScreen
+      onCreateAccountPress={openSignUpPage}
+      onSignInPress={openSignInPage}
+    />
+  )
 }
-
-export default WelcomeContainer

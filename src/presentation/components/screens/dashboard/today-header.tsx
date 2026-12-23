@@ -6,12 +6,12 @@ import {
   DOT_SIZE,
   GREETING_FONT_SIZE,
   GREETING_LINE_HEIGHT,
-} from "@/constants/dashboard/today-header"
-import { fonts, radii, sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
-import { Topbar } from "@/presentation/components/shared/topbar"
+} from "@/presentation/constants/dashboard/today-header"
 import { TODAY_COPY } from "@/presentation/copies/screens/today"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { Topbar } from "@/shared/components/topbar"
+import { fonts, radii, sizes, spacing } from "@/shared/theme"
 
 interface TodayHeaderProps {
   initials: string
@@ -23,7 +23,7 @@ interface TodayHeaderProps {
   onNotificationsPress: () => void
 }
 
-export const TodayHeader = ({
+export function TodayHeader({
   initials,
   progress,
   dateLabel,
@@ -31,7 +31,7 @@ export const TodayHeader = ({
   unreadNotificationsCount,
   onAvatarPress,
   onNotificationsPress,
-}: TodayHeaderProps) => {
+}: TodayHeaderProps) {
   const {
     theme: { colors, motion },
   } = useUnistyles()
@@ -65,10 +65,9 @@ export const TodayHeader = ({
         accessibilityLabel={TODAY_COPY.notificationsLabel(
           unreadNotificationsCount,
         )}
-        style={({ pressed }) => [
-          styles.bell,
-          { opacity: pressed ? motion.pressedOpacity : 1 },
-        ]}
+        style={({ pressed }) => {
+          return [styles.bell, { opacity: pressed ? motion.pressedOpacity : 1 }]
+        }}
       >
         <Icon name="bell" size={BELL_SIZE} color={colors.text.primary} />
 
@@ -78,35 +77,37 @@ export const TodayHeader = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-  },
-  texts: {
-    flex: 1,
-  },
-  greeting: {
-    fontFamily: fonts.extrabold,
-    fontSize: GREETING_FONT_SIZE,
-    lineHeight: GREETING_LINE_HEIGHT,
-  },
-  bell: {
-    width: sizes.minTouch,
-    height: sizes.minTouch,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  dot: {
-    position: "absolute",
-    top: 8,
-    right: 9,
-    width: DOT_SIZE + DOT_RING * 2,
-    height: DOT_SIZE + DOT_RING * 2,
-    borderRadius: radii.full,
-    borderWidth: DOT_RING,
-    backgroundColor: theme.colors.today.bellDot,
-    borderColor: theme.colors.today.bellDotRing,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[3],
+    },
+    texts: {
+      flex: 1,
+    },
+    greeting: {
+      fontFamily: fonts.extrabold,
+      fontSize: GREETING_FONT_SIZE,
+      lineHeight: GREETING_LINE_HEIGHT,
+    },
+    bell: {
+      width: sizes.minTouch,
+      height: sizes.minTouch,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    dot: {
+      position: "absolute",
+      top: 8,
+      right: 9,
+      width: DOT_SIZE + DOT_RING * 2,
+      height: DOT_SIZE + DOT_RING * 2,
+      borderRadius: radii.full,
+      borderWidth: DOT_RING,
+      backgroundColor: theme.colors.today.bellDot,
+      borderColor: theme.colors.today.bellDotRing,
+    },
+  }
+})

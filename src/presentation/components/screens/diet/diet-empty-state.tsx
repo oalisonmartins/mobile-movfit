@@ -8,12 +8,12 @@ import {
   TIME_WIDTH,
   TITLE_FONT_SIZE,
   TITLE_LINE_HEIGHT,
-} from "@/constants/diet/diet-empty-state"
-import { fonts, sizes, spacing } from "@/constants/theme"
-import { Button } from "@/presentation/components/shared/button"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet/diet-empty-state"
 import { DIET_COPY } from "@/presentation/copies/screens/diet"
+import { Button } from "@/shared/components/button"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 type Slot = {
   name: string
@@ -27,12 +27,12 @@ interface DietEmptyStateProps {
   onOpenHistory?: () => void
 }
 
-export const DietEmptyState = ({
+export function DietEmptyState({
   description,
   slots,
   onCreateDiet,
   onOpenHistory,
-}: DietEmptyStateProps) => {
+}: DietEmptyStateProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -64,19 +64,21 @@ export const DietEmptyState = ({
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        {slots.map(slot => (
-          <View key={`${slot.time}-${slot.name}`} style={styles.slotRow}>
-            <Text style={styles.slotTime} color={placeholder.text}>
-              {slot.time}
-            </Text>
-
-            <View style={[styles.slot, { borderColor: placeholder.border }]}>
-              <Text style={styles.slotName} color={placeholder.text}>
-                {slot.name}
+        {slots.map(slot => {
+          return (
+            <View key={`${slot.time}-${slot.name}`} style={styles.slotRow}>
+              <Text style={styles.slotTime} color={placeholder.text}>
+                {slot.time}
               </Text>
+
+              <View style={[styles.slot, { borderColor: placeholder.border }]}>
+                <Text style={styles.slotName} color={placeholder.text}>
+                  {slot.name}
+                </Text>
+              </View>
             </View>
-          </View>
-        ))}
+          )
+        })}
       </View>
 
       <View style={styles.actions}>

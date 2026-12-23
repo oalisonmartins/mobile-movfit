@@ -1,26 +1,26 @@
 import { useState } from "react"
-import { useActiveDiet } from "@/presentation/hooks/data/diet/use-active-diet"
-import { useDietMeals } from "@/presentation/hooks/data/diet/use-diet-meals"
-import { useNutritionEntries } from "@/presentation/hooks/data/nutrition/use-nutrition-entries"
-import { getSecondsSinceMidnight } from "@/utils/dates/get-seconds-since-midnight"
-import { nowInTimezone } from "@/utils/dates/now-in-timezone"
-import { toApiDate } from "@/utils/dates/to-api-date"
-import { getMealStatuses } from "@/utils/meals/get-meal-statuses"
-import { getConsumedAt } from "@/utils/nutrition/get-consumed-at"
+import { getMealStatuses } from "@/application/adapters/diet"
+import { nowInTimezone } from "@/application/helpers/dates/now-in-timezone"
+import { toApiDate } from "@/application/helpers/dates/to-api-date"
+import { getConsumedAt } from "@/application/helpers/nutrition/get-consumed-at"
+import { useGetActiveDiet } from "@/application/hooks/data/diet/use-get-active-diet"
+import { useGetDietMeals } from "@/application/hooks/data/diet/use-get-diet-meals"
+import { useGetNutritionEntries } from "@/application/hooks/data/nutrition/use-get-nutrition-entries"
+import { getSecondsSinceMidnight } from "@/shared/helpers/dates/get-seconds-since-midnight"
 
 interface Input {
   date?: string
   mealId?: string
 }
 
-export const useLoggingMeal = ({ date: requestedDate, mealId }: Input) => {
+export function useLoggingMeal({ date: requestedDate, mealId }: Input) {
   const now = nowInTimezone()
   const today = toApiDate(now)
   const date = requestedDate ?? today
   const isToday = date === today
-  const diet = useActiveDiet()
-  const dietMeals = useDietMeals(diet.data?.id ?? "")
-  const entries = useNutritionEntries(date)
+  const diet = useGetActiveDiet()
+  const dietMeals = useGetDietMeals(diet.data?.id ?? "")
+  const entries = useGetNutritionEntries(date)
   const [chosenMealId, setChosenMealId] = useState(mealId)
 
   const meals = dietMeals.data ?? []
@@ -31,11 +31,17 @@ export const useLoggingMeal = ({ date: requestedDate, mealId }: Input) => {
     nowInSeconds: getSecondsSinceMidnight(now),
   })
   const suggestedMeal =
-    meals.find(meal => mealStatuses.get(meal.id) === "current") ??
-    meals.find(meal => mealStatuses.get(meal.id) === "next") ??
+    meals.find(meal => {
+      return mealStatuses.get(meal.id) === "current"
+    }) ??
+    meals.find(meal => {
+      return mealStatuses.get(meal.id) === "next"
+    }) ??
     meals[0]
   const selectedMeal =
-    meals.find(meal => meal.id === chosenMealId) ?? suggestedMeal
+    meals.find(meal => {
+      return meal.id === chosenMealId
+    }) ?? suggestedMeal
 
   return {
     date,
@@ -43,13 +49,14 @@ export const useLoggingMeal = ({ date: requestedDate, mealId }: Input) => {
     selectedMeal,
     dietId: diet.data?.id,
     selectMeal: setChosenMealId,
-    getConsumedAt: () =>
-      getConsumedAt({
+    getConsumedAt: () => {
+      return getConsumedAt({
         date,
         isToday,
         scheduledTimeInSeconds: selectedMeal?.scheduledTimeInSeconds,
-      }),
+      })
+    },
   }
 }
 
-export type LoggingMeal = ReturnType<typeof useLoggingMeal>
+export type UseLoggingMealReturn = ReturnType<typeof useLoggingMeal>

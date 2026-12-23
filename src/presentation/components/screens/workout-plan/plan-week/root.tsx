@@ -1,8 +1,8 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface RootProps {
   children: ReactNode
@@ -11,12 +11,12 @@ interface RootProps {
   isCountHighlighted: boolean
 }
 
-export const Root = ({
+export function Root({
   children,
   title,
   countLabel,
   isCountHighlighted,
-}: RootProps) => {
+}: RootProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -43,18 +43,20 @@ export const Root = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  card: {
-    borderRadius: radii["2xl"],
-    paddingTop: spacing[3],
-    paddingBottom: spacing[1.5],
-    paddingHorizontal: spacing[3.5],
-    backgroundColor: theme.colors.surface.card,
-  },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "baseline",
-    paddingBottom: spacing[1],
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    card: {
+      borderRadius: radii["2xl"],
+      paddingTop: spacing[3],
+      paddingBottom: spacing[1.5],
+      paddingHorizontal: spacing[3.5],
+      backgroundColor: theme.colors.surface.card,
+    },
+    header: {
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "baseline",
+      paddingBottom: spacing[1],
+    },
+  }
+})

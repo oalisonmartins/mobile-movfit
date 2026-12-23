@@ -1,4 +1,4 @@
-import type { SplitDayType } from "@/constants/workout-generator"
+import type { SplitDayType } from "@/application/adapters/workout"
 
 const WORKOUT_GENERATION_COPY = {
   title: "Montando seu plano",
@@ -9,8 +9,9 @@ const WORKOUT_GENERATION_COPY = {
     "Distribuindo o volume semanal…",
     "Escolhendo os exercícios…",
   ],
-  describeStep: (current: number, total: number) =>
-    `Etapa ${current} de ${total}`,
+  describeStep: (current: number, total: number) => {
+    return `Etapa ${current} de ${total}`
+  },
   splitDays: {
     FULL_BODY: "Corpo inteiro",
     UPPER: "Superiores",

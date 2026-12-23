@@ -1,10 +1,7 @@
-import useNotifications from "@/presentation/hooks/screens/use-notifications"
-import { NotificationsScreen } from "@/presentation/screens/notifications"
+import { useNotificationsScreen } from "@/presentation/hooks/screens/notifications"
+import { NotificationsScreen } from "@/presentation/screens/notifications/notifications"
 
-const NotificationsContainer = () => {
-  const notifications = useNotifications()
-
+export default function NotificationsContainer() {
+  const notifications = useNotificationsScreen()
   return <NotificationsScreen {...notifications} />
 }
-
-export default NotificationsContainer

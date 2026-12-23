@@ -4,7 +4,9 @@ const TODAY_COPY = {
     eat: "Comer",
     drink: "Beber",
     train: "Treinar",
-    describeTarget: (target: string) => `de ${target}`,
+    describeTarget: (target: string) => {
+      return `de ${target}`
+    },
     workoutDone: "Feito",
     workoutPending: "Hoje",
     restDay: "Descanso",
@@ -15,28 +17,42 @@ const TODAY_COPY = {
   now: "Agora",
   later: "Ainda hoje",
   nextAction: {
-    describeMeal: (name: string, time: string) => `${name}, às ${time}`,
-    describeMealDetails: (foodsCount: number, calories: string) =>
-      `${foodsCount === 1 ? "1 alimento" : `${foodsCount} alimentos`} do plano · ${calories} kcal`,
-    logMeal: (name: string) => `Registrar ${name.toLowerCase()} do plano`,
-    describeWorkout: (letter: string, name: string) =>
-      `Treino ${letter} · ${name}`,
+    describeMeal: (name: string, time: string) => {
+      return `${name}, às ${time}`
+    },
+    describeMealDetails: (foodsCount: number, calories: string) => {
+      return `${foodsCount === 1 ? "1 alimento" : `${foodsCount} alimentos`} do plano · ${calories} kcal`
+    },
+    logMeal: (name: string) => {
+      return `Registrar ${name.toLowerCase()} do plano`
+    },
+    describeWorkout: (letter: string, name: string) => {
+      return `Treino ${letter} · ${name}`
+    },
     workoutDetails: "É dia de treino. Bora?",
     startWorkout: "Ver treino de hoje",
     hydrationTitle: "Hora de beber água",
-    describeHydrationDetails: (remaining: string) =>
-      `Faltam ${remaining} para a meta`,
-    addHydration: (amount: string) => `Beber ${amount}`,
+    describeHydrationDetails: (remaining: string) => {
+      return `Faltam ${remaining} para a meta`
+    },
+    addHydration: (amount: string) => {
+      return `Beber ${amount}`
+    },
     doneTitle: "Tudo em dia",
     doneDetails: "Metas de hoje cumpridas. Aproveite o descanso.",
   },
   agenda: {
     hydration: "Água",
-    describeHydrationRemaining: (remaining: string) =>
-      `Faltam ${remaining} para a meta`,
+    describeHydrationRemaining: (remaining: string) => {
+      return `Faltam ${remaining} para a meta`
+    },
     hydrationDone: "Meta de hoje batida",
-    describeWorkout: (letter: string) => `Treino ${letter}`,
-    describeWorkoutDone: (time: string) => `Concluído às ${time}`,
+    describeWorkout: (letter: string) => {
+      return `Treino ${letter}`
+    },
+    describeWorkoutDone: (time: string) => {
+      return `Concluído às ${time}`
+    },
     workoutPending: "Ainda não feito",
     startWorkout: "Começar",
     weight: "Pesagem",
@@ -45,7 +61,9 @@ const TODAY_COPY = {
     tomorrow: "Amanhã",
   },
   firstDay: {
-    welcome: (name: string) => `Bem-vindo, ${name}`,
+    welcome: (name: string) => {
+      return `Bem-vindo, ${name}`
+    },
     eyebrow: "Seu primeiro dia",
     title: "Três passos para começar",
     description: "Esta lista some quando você terminar.",
@@ -59,12 +77,17 @@ const TODAY_COPY = {
     done: "feito",
     pending: "pendente",
   },
-  mealLogged: (name: string) => `${name} registrado como planejado`,
-  hydrationAdded: (amount: string) => `${amount} registrados`,
-  notificationsLabel: (count: number) =>
-    count === 0
+  mealLogged: (name: string) => {
+    return `${name} registrado como planejado`
+  },
+  hydrationAdded: (amount: string) => {
+    return `${amount} registrados`
+  },
+  notificationsLabel: (count: number) => {
+    return count === 0
       ? "Notificações"
-      : `Notificações, ${count === 1 ? "1 nova" : `${count} novas`}`,
+      : `Notificações, ${count === 1 ? "1 nova" : `${count} novas`}`
+  },
 } as const
 
 export { TODAY_COPY }

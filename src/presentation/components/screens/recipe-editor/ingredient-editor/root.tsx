@@ -1,9 +1,9 @@
 import type { ReactNode } from "react"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
 import { RECIPE_EDITOR_COPY } from "@/presentation/copies/screens/recipe-editor"
+import { Text } from "@/shared/components/text"
+import { radii, spacing } from "@/shared/theme"
 
 interface RootProps {
   children: ReactNode
@@ -12,7 +12,7 @@ interface RootProps {
   footer: ReactNode
 }
 
-export const Root = ({ children, error, isEmpty, footer }: RootProps) => {
+export function Root({ children, error, isEmpty, footer }: RootProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -42,15 +42,17 @@ export const Root = ({ children, error, isEmpty, footer }: RootProps) => {
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2],
-  },
-  card: {
-    borderRadius: radii["2xl"],
-    paddingVertical: spacing[0.5],
-    paddingLeft: spacing[3.5],
-    paddingRight: spacing[1],
-    backgroundColor: theme.colors.recipes.card,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2],
+    },
+    card: {
+      borderRadius: radii["2xl"],
+      paddingVertical: spacing[0.5],
+      paddingLeft: spacing[3.5],
+      paddingRight: spacing[1],
+      backgroundColor: theme.colors.recipes.card,
+    },
+  }
+})

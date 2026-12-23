@@ -1,7 +1,7 @@
-import type { SetTypeOption } from "@/domain/types/set-type"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { Button } from "@/presentation/components/shared/button"
-import { SetTypePicker } from "@/presentation/components/shared/set-type-picker"
+import { SetTypePicker } from "@/presentation/components/set-type-picker"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { Button } from "@/shared/components/button"
+import type { SetTypeOption } from "@/shared/contracts/workout"
 
 interface SetTypeSheetProps {
   isVisible: boolean
@@ -16,7 +16,7 @@ interface SetTypeSheetProps {
   onRemoveSet: () => void
 }
 
-export const SetTypeSheet = ({
+export function SetTypeSheet({
   isVisible,
   title,
   description,
@@ -27,27 +27,29 @@ export const SetTypeSheet = ({
   onSelect,
   onRemoveCustom,
   onRemoveSet,
-}: SetTypeSheetProps) => (
-  <BottomSheet
-    isVisible={isVisible}
-    onClose={onClose}
-    title={title}
-    description={description}
-  >
-    <SetTypePicker
+}: SetTypeSheetProps) {
+  return (
+    <BottomSheet
       isVisible={isVisible}
-      selectedId={selectedId}
-      onSelect={onSelect}
-      onRemoveCustom={onRemoveCustom}
-    />
-
-    {canRemoveSet && (
-      <Button
-        label={removeSetLabel}
-        variant="destructiveQuiet"
-        isFullWidth
-        onPress={onRemoveSet}
+      onClose={onClose}
+      title={title}
+      description={description}
+    >
+      <SetTypePicker
+        isVisible={isVisible}
+        selectedId={selectedId}
+        onSelect={onSelect}
+        onRemoveCustom={onRemoveCustom}
       />
-    )}
-  </BottomSheet>
-)
+
+      {canRemoveSet && (
+        <Button
+          label={removeSetLabel}
+          variant="destructiveQuiet"
+          isFullWidth
+          onPress={onRemoveSet}
+        />
+      )}
+    </BottomSheet>
+  )
+}

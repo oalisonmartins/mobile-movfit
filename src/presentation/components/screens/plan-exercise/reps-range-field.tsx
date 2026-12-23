@@ -4,9 +4,9 @@ import {
   FIELD_HEIGHT,
   FIELD_WIDTH,
   MAX_LENGTH,
-} from "@/constants/plan-exercise/reps-range-field"
-import { fontSize, fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/plan-exercise/reps-range-field"
+import { Text } from "@/shared/components/text"
+import { fontSize, fonts, radii, spacing } from "@/shared/theme"
 
 type Bound = {
   value: string
@@ -21,12 +21,12 @@ interface RepsRangeFieldProps {
   hasError: boolean
 }
 
-export const RepsRangeField = ({
+export function RepsRangeField({
   minimum,
   maximum,
   separator,
   hasError,
-}: RepsRangeFieldProps) => {
+}: RepsRangeFieldProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -39,18 +39,22 @@ export const RepsRangeField = ({
     },
   ]
 
-  const renderField = ({ value, accessibilityLabel, onChangeText }: Bound) => (
-    <TextInput
-      value={value}
-      onChangeText={text => onChangeText(text.replace(/\D/g, ""))}
-      keyboardType="number-pad"
-      maxLength={MAX_LENGTH}
-      selectTextOnFocus
-      accessibilityLabel={accessibilityLabel}
-      selectionColor={colors.input.selection}
-      style={fieldStyle}
-    />
-  )
+  function renderField({ value, accessibilityLabel, onChangeText }: Bound) {
+    return (
+      <TextInput
+        value={value}
+        onChangeText={text => {
+          onChangeText(text.replace(/\D/g, ""))
+        }}
+        keyboardType="number-pad"
+        maxLength={MAX_LENGTH}
+        selectTextOnFocus
+        accessibilityLabel={accessibilityLabel}
+        selectionColor={colors.input.selection}
+        style={fieldStyle}
+      />
+    )
+  }
 
   return (
     <View style={styles.container}>

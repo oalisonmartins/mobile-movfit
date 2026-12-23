@@ -1,15 +1,15 @@
 import { Pressable, TextInput, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { SET_NOTES_MAX_LENGTH } from "@/constants/set-details"
-import { fontSize, fonts, motion, radii, spacing } from "@/constants/theme"
+import { SET_NOTES_MAX_LENGTH } from "@/presentation/constants/set-details"
 import {
   FIELD_RADIUS,
   INPUT_LINE_HEIGHT,
   INPUT_MIN_HEIGHT,
   SUGGESTION_HEIGHT,
-} from "@/constants/workout/session/set-details-sheet"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/set-details-sheet"
 import { WORKOUT_EXECUTION_COPY } from "@/presentation/copies/screens/workout-execution"
+import { Text } from "@/shared/components/text"
+import { fontSize, fonts, motion, radii, spacing } from "@/shared/theme"
 
 const { details: COPY } = WORKOUT_EXECUTION_COPY
 
@@ -19,11 +19,11 @@ interface NoteFieldProps {
   onAddSuggestion: (suggestion: string) => void
 }
 
-export const NoteField = ({
+export function NoteField({
   value,
   onChange,
   onAddSuggestion,
-}: NoteFieldProps) => {
+}: NoteFieldProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -54,77 +54,82 @@ export const NoteField = ({
       </View>
 
       <View style={styles.suggestions}>
-        {COPY.suggestions.map(suggestion => (
-          <Pressable
-            key={suggestion}
-            onPress={() => onAddSuggestion(suggestion)}
-            accessibilityRole="button"
-            style={({ pressed }) => [
-              styles.suggestion,
-              pressed && styles.pressed,
-            ]}
-          >
-            <Text
-              variant="sm"
-              color={details.suggestionText}
-              style={styles.suggestionText}
+        {COPY.suggestions.map(suggestion => {
+          return (
+            <Pressable
+              key={suggestion}
+              onPress={() => {
+                onAddSuggestion(suggestion)
+              }}
+              accessibilityRole="button"
+              style={({ pressed }) => {
+                return [styles.suggestion, pressed && styles.pressed]
+              }}
             >
-              {COPY.describeSuggestion(suggestion)}
-            </Text>
-          </Pressable>
-        ))}
+              <Text
+                variant="sm"
+                color={details.suggestionText}
+                style={styles.suggestionText}
+              >
+                {COPY.describeSuggestion(suggestion)}
+              </Text>
+            </Pressable>
+          )
+        })}
       </View>
     </View>
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    gap: spacing[2],
-  },
-  title: {
-    fontFamily: fonts.extrabold,
-  },
-  field: {
-    gap: spacing[1],
-    paddingTop: spacing[3],
-    paddingBottom: spacing[2],
-    paddingHorizontal: spacing[3.5],
-    borderRadius: FIELD_RADIUS,
-    borderWidth: 1,
-    borderColor: theme.colors.input.border,
-    backgroundColor: theme.colors.input.backgroundSubtle,
-  },
-  input: {
-    minHeight: INPUT_MIN_HEIGHT,
-    padding: 0,
-    fontFamily: fonts.medium,
-    fontSize: fontSize.md,
-    lineHeight: INPUT_LINE_HEIGHT,
-    textAlignVertical: "top",
-    color: theme.colors.input.text,
-  },
-  count: {
-    alignSelf: "flex-end",
-    fontVariant: ["tabular-nums"],
-  },
-  suggestions: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: spacing[1.5],
-  },
-  suggestion: {
-    height: SUGGESTION_HEIGHT,
-    paddingHorizontal: spacing[3],
-    borderRadius: radii.full,
-    borderWidth: 1,
-    justifyContent: "center",
-    borderColor: theme.colors.workout.run.details.suggestionBorder,
-  },
-  suggestionText: {
-    fontFamily: fonts.semibold,
-  },
-  pressed: {
-    opacity: motion.pressedOpacity,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      gap: spacing[2],
+    },
+    title: {
+      fontFamily: fonts.extrabold,
+    },
+    field: {
+      gap: spacing[1],
+      paddingTop: spacing[3],
+      paddingBottom: spacing[2],
+      paddingHorizontal: spacing[3.5],
+      borderRadius: FIELD_RADIUS,
+      borderWidth: 1,
+      borderColor: theme.colors.input.border,
+      backgroundColor: theme.colors.input.backgroundSubtle,
+    },
+    input: {
+      minHeight: INPUT_MIN_HEIGHT,
+      padding: 0,
+      fontFamily: fonts.medium,
+      fontSize: fontSize.md,
+      lineHeight: INPUT_LINE_HEIGHT,
+      textAlignVertical: "top",
+      color: theme.colors.input.text,
+    },
+    count: {
+      alignSelf: "flex-end",
+      fontVariant: ["tabular-nums"],
+    },
+    suggestions: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: spacing[1.5],
+    },
+    suggestion: {
+      height: SUGGESTION_HEIGHT,
+      paddingHorizontal: spacing[3],
+      borderRadius: radii.full,
+      borderWidth: 1,
+      justifyContent: "center",
+      borderColor: theme.colors.workout.run.details.suggestionBorder,
+    },
+    suggestionText: {
+      fontFamily: fonts.semibold,
+    },
+    pressed: {
+      opacity: motion.pressedOpacity,
+    },
+  }
+})

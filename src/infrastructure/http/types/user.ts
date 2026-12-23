@@ -1,9 +1,5 @@
-import type { User } from "@/domain/types/user"
+import type { User } from "@/shared/contracts/user"
 
 export interface UserResponse {
   user: User
-}
-
-export interface ExportUserDataInput {
-  dialogTitle: string
 }

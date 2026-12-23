@@ -1,8 +1,11 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { LABEL_WIDTH, VALUE_WIDTH } from "@/constants/workout/set-pips"
-import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import { Text } from "@/presentation/components/shared/text"
+import { WEEKLY_SETS_RANGE } from "@/application/adapters/workout"
+import {
+  LABEL_WIDTH,
+  VALUE_WIDTH,
+} from "@/presentation/constants/workout/set-pips"
+import { Text } from "@/shared/components/text"
 import { Bar } from "./bar"
 import type { SetPipsVariant } from "./types"
 
@@ -15,16 +18,18 @@ interface RowProps {
   isPlannedOnly?: boolean
 }
 
-const pluralSets = (count: number) => (count === 1 ? "série" : "séries")
+function pluralSets(count: number) {
+  return count === 1 ? "série" : "séries"
+}
 
-export const Row = ({
+export function Row({
   label,
   variant,
   done,
   planned = 0,
   gained = 0,
   isPlannedOnly = false,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()

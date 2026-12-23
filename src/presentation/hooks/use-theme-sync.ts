@@ -2,8 +2,10 @@ import { useEffect } from "react"
 import { UnistylesRuntime } from "react-native-unistyles"
 import { useTheme } from "@/presentation/stores/theme"
 
-export const useThemeSync = () => {
-  const mode = useTheme(({ state }) => state.mode)
+export function useThemeSync() {
+  const mode = useTheme(({ state }) => {
+    return state.mode
+  })
 
   useEffect(() => {
     if (mode === "system") {

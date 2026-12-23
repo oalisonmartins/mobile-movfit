@@ -5,10 +5,11 @@ import {
   ICON_BOX_SIZE,
   KCAL_FONT_SIZE,
   ROW_MIN_HEIGHT,
-} from "@/constants/diet-detail/diet-meal-list"
-import { fonts, motion, radii, sizes, spacing } from "@/constants/theme"
-import { Icon, type IconName } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet-detail/diet-meal-list"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, radii, sizes, spacing } from "@/shared/theme"
+import type { IconName } from "@/shared/types/icon"
 
 type Food = {
   key: string
@@ -27,7 +28,7 @@ interface MealProps {
   isFirst: boolean
 }
 
-export const Meal = ({
+export function Meal({
   name,
   meta,
   caloriesLabel,
@@ -36,7 +37,7 @@ export const Meal = ({
   accessibilityLabel,
   foods,
   isFirst,
-}: MealProps) => {
+}: MealProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -50,11 +51,17 @@ export const Meal = ({
       }
     >
       <Pressable
-        onPress={() => setIsExpanded(expanded => !expanded)}
+        onPress={() => {
+          setIsExpanded(expanded => {
+            return !expanded
+          })
+        }}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
         accessibilityState={{ expanded: isExpanded }}
-        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        style={({ pressed }) => {
+          return [styles.row, pressed && styles.pressed]
+        }}
       >
         <View
           style={[
@@ -96,17 +103,19 @@ export const Meal = ({
 
       {isExpanded && (
         <View style={styles.foods}>
-          {foods.map(food => (
-            <View key={food.key} style={styles.food}>
-              <Text variant="body" numberOfLines={1} style={styles.foodName}>
-                {food.name}
-              </Text>
+          {foods.map(food => {
+            return (
+              <View key={food.key} style={styles.food}>
+                <Text variant="body" numberOfLines={1} style={styles.foodName}>
+                  {food.name}
+                </Text>
 
-              <Text variant="caption" tone="muted">
-                {food.meta}
-              </Text>
-            </View>
-          ))}
+                <Text variant="caption" tone="muted">
+                  {food.meta}
+                </Text>
+              </View>
+            )
+          })}
         </View>
       )}
     </View>

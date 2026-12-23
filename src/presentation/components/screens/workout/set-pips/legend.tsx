@@ -1,15 +1,18 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { MARKER_HEIGHT, MARKER_WIDTH } from "@/constants/workout/set-pips"
-import { WEEKLY_SETS_RANGE } from "@/constants/workout-volume"
-import { Text } from "@/presentation/components/shared/text"
+import { WEEKLY_SETS_RANGE } from "@/application/adapters/workout"
+import {
+  MARKER_HEIGHT,
+  MARKER_WIDTH,
+} from "@/presentation/constants/workout/set-pips"
+import { Text } from "@/shared/components/text"
 import { Pip } from "./pip"
 
 interface LegendProps {
   isPlannedOnly?: boolean
 }
 
-export const Legend = ({ isPlannedOnly = false }: LegendProps) => {
+export function Legend({ isPlannedOnly = false }: LegendProps) {
   const {
     theme: { colors, spacing },
   } = useUnistyles()

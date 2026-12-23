@@ -1,8 +1,8 @@
 import { useEffect } from "react"
-import type { Reminder, ReminderKind } from "@/domain/types/reminder"
-import { toast } from "@/infrastructure/lib/toast"
-import { reminderService } from "@/infrastructure/notifications/reminder-service"
+import type { Reminder, ReminderKind } from "@/application/contracts/reminder"
+import { notificationController } from "@/application/controllers/notification-controller"
 import { REMINDERS_COPY } from "@/presentation/copies/notifications/reminders"
+import { toast } from "@/shared/lib/toast"
 
 interface UseReminderSyncInput {
   kind: ReminderKind
@@ -10,19 +10,19 @@ interface UseReminderSyncInput {
   isReady: boolean
 }
 
-export const useReminderSync = ({
+export function useReminderSync({
   kind,
   reminders,
   isReady,
-}: UseReminderSyncInput) => {
+}: UseReminderSyncInput) {
   useEffect(() => {
     if (!isReady) {
       return
     }
 
-    const syncReminders = async () => {
+    async function syncReminders() {
       try {
-        await reminderService.sync({ kind, reminders })
+        await notificationController.syncReminders({ kind, reminders })
       } catch {
         toast.error(REMINDERS_COPY.scheduleError)
       }

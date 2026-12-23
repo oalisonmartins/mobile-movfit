@@ -1,34 +1,38 @@
 import type { FieldError, FieldErrorsImpl, Merge } from "react-hook-form"
 import { View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { EXPERIENCE_LEVEL_OPTIONS } from "@/constants/options"
-import { spacing } from "@/constants/theme"
-import { SESSIONS_DURATIONS } from "@/domain/enums/workout"
-import { Field } from "@/presentation/components/shared/input"
-import { OptionCard } from "@/presentation/components/shared/option-card"
-import { SegmentedControl } from "@/presentation/components/shared/segmented-control"
-import { WeekDayPicker } from "@/presentation/components/shared/week-day-picker"
+import {
+  SESSIONS_DURATIONS,
+  toggleWeekDay,
+} from "@/application/adapters/workout"
+import { EXPERIENCE_LEVEL_OPTIONS } from "@/presentation/constants/options"
 import {
   describeWorkoutDaysCount,
   EXPERIENCE_LEVEL_HINTS,
   ONBOARDING_WORKOUT_COPY,
   SESSIONS_DURATION_COPY,
 } from "@/presentation/copies/screens/onboarding"
-import type { WorkoutPreferenceSchemaDraft } from "@/presentation/schemas/onboarding"
-import { describeWorkoutWeek } from "@/utils/workouts/describe-workout-week"
-import { toggleWeekDay } from "@/utils/workouts/toggle-week-day"
+import { describeWorkoutWeek } from "@/presentation/helpers/workouts/describe-workout-week"
+import type { DraftWorkoutPreferenceSchema } from "@/presentation/schemas/onboarding"
+import { Field } from "@/shared/components/input"
+import { OptionCard } from "@/shared/components/option-card"
+import { SegmentedControl } from "@/shared/components/segmented-control"
+import { WeekDayPicker } from "@/shared/components/week-day-picker"
+import { spacing } from "@/shared/theme"
 
 interface WorkoutStepProps {
-  value: WorkoutPreferenceSchemaDraft
-  errors?: Merge<FieldError, FieldErrorsImpl<WorkoutPreferenceSchemaDraft>>
-  onChange: (value: WorkoutPreferenceSchemaDraft) => void
+  value: DraftWorkoutPreferenceSchema
+  errors?: Merge<FieldError, FieldErrorsImpl<DraftWorkoutPreferenceSchema>>
+  onChange: (value: DraftWorkoutPreferenceSchema) => void
 }
 
-export const WorkoutStep = ({ value, errors, onChange }: WorkoutStepProps) => {
-  const setField = <Key extends keyof WorkoutPreferenceSchemaDraft>(
+export function WorkoutStep({ value, errors, onChange }: WorkoutStepProps) {
+  function setField<Key extends keyof DraftWorkoutPreferenceSchema>(
     key: Key,
-    fieldValue: WorkoutPreferenceSchemaDraft[Key],
-  ) => onChange({ ...value, [key]: fieldValue })
+    fieldValue: DraftWorkoutPreferenceSchema[Key],
+  ) {
+    onChange({ ...value, [key]: fieldValue })
+  }
 
   return (
     <View style={styles.container}>
@@ -41,9 +45,9 @@ export const WorkoutStep = ({ value, errors, onChange }: WorkoutStepProps) => {
           accessibilityLabel={ONBOARDING_WORKOUT_COPY.experience}
           options={EXPERIENCE_LEVEL_OPTIONS}
           value={value.experienceLevel}
-          onChange={experienceLevel =>
+          onChange={experienceLevel => {
             setField("experienceLevel", experienceLevel)
-          }
+          }}
         />
       </Field>
 
@@ -56,12 +60,12 @@ export const WorkoutStep = ({ value, errors, onChange }: WorkoutStepProps) => {
         <WeekDayPicker
           accessibilityLabel={ONBOARDING_WORKOUT_COPY.weekDaysGroup}
           selectedWeekDays={value.availableWeekDays}
-          onToggle={weekDay =>
+          onToggle={weekDay => {
             setField(
               "availableWeekDays",
               toggleWeekDay(value.availableWeekDays, weekDay),
             )
-          }
+          }}
         />
       </Field>
 
@@ -82,7 +86,9 @@ export const WorkoutStep = ({ value, errors, onChange }: WorkoutStepProps) => {
                 key={sessionsDuration}
                 layout="compact"
                 isSelected={value.sessionsDuration === sessionsDuration}
-                onPress={() => setField("sessionsDuration", sessionsDuration)}
+                onPress={() => {
+                  setField("sessionsDuration", sessionsDuration)
+                }}
                 accessibilityLabel={`${copy.title}, ${copy.description}`}
               >
                 <OptionCard.Title>{copy.title}</OptionCard.Title>

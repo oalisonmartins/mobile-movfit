@@ -1,8 +1,8 @@
 import { ScrollView, View } from "react-native"
 import { StyleSheet } from "react-native-unistyles"
-import { spacing } from "@/constants/theme"
-import { ChoiceChip } from "@/presentation/components/shared/choice-chip"
 import { RECIPES_COPY } from "@/presentation/copies/screens/recipes"
+import { ChoiceChip } from "@/shared/components/choice-chip"
+import { spacing } from "@/shared/theme"
 
 type Option = {
   key: string
@@ -15,31 +15,37 @@ interface RecipeCategoryFilterProps {
   onChange: (key: string) => void
 }
 
-export const RecipeCategoryFilter = ({
+export function RecipeCategoryFilter({
   options,
   selectedKey,
   onChange,
-}: RecipeCategoryFilterProps) => (
-  <View
-    accessibilityRole="radiogroup"
-    accessibilityLabel={RECIPES_COPY.categoryLabel}
-  >
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.content}
+}: RecipeCategoryFilterProps) {
+  return (
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={RECIPES_COPY.categoryLabel}
     >
-      {options.map(option => (
-        <ChoiceChip
-          key={option.key}
-          label={option.label}
-          isSelected={option.key === selectedKey}
-          onPress={() => onChange(option.key)}
-        />
-      ))}
-    </ScrollView>
-  </View>
-)
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+      >
+        {options.map(option => {
+          return (
+            <ChoiceChip
+              key={option.key}
+              label={option.label}
+              isSelected={option.key === selectedKey}
+              onPress={() => {
+                onChange(option.key)
+              }}
+            />
+          )
+        })}
+      </ScrollView>
+    </View>
+  )
+}
 
 const styles = StyleSheet.create({
   content: {

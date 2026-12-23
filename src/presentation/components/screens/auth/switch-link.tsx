@@ -1,7 +1,7 @@
 import { type Href, Link } from "expo-router"
 import { View } from "react-native"
-import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
+import { StyleSheet } from "react-native-unistyles"
+import { Text } from "@/shared/components/text"
 
 interface SwitchLinkProps {
   label: string
@@ -9,13 +9,9 @@ interface SwitchLinkProps {
   href: Href
 }
 
-export const SwitchLink = ({ label, action, href }: SwitchLinkProps) => {
-  const {
-    theme: { spacing },
-  } = useUnistyles()
-
+export function SwitchLink({ label, action, href }: SwitchLinkProps) {
   return (
-    <View style={[styles.container, { gap: spacing[1.5] }]}>
+    <View style={styles.container}>
       <Text variant="body" tone="secondary">
         {label}
       </Text>
@@ -25,7 +21,7 @@ export const SwitchLink = ({ label, action, href }: SwitchLinkProps) => {
           variant="bodyStrong"
           tone="brand"
           accessibilityRole="link"
-          style={{ paddingVertical: spacing[2.5] }}
+          style={styles.action}
         >
           {action}
         </Text>
@@ -34,11 +30,17 @@ export const SwitchLink = ({ label, action, href }: SwitchLinkProps) => {
   )
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: "auto",
-  },
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      marginTop: "auto",
+      gap: theme.spacing[1.5],
+    },
+    action: {
+      paddingVertical: theme.spacing[2.5],
+    },
+  }
 })

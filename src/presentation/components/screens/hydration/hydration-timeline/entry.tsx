@@ -4,10 +4,10 @@ import {
   REMOVE_BUTTON_SIZE,
   ROW_MIN_HEIGHT,
   TIME_WIDTH,
-} from "@/constants/hydration/hydration-timeline"
-import { fonts, sizes, spacing } from "@/constants/theme"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/hydration/hydration-timeline"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 interface EntryProps {
   time: string
@@ -19,7 +19,7 @@ interface EntryProps {
   onEdit: () => void
 }
 
-export const Entry = ({
+export function Entry({
   time,
   amountLabel,
   removeLabel,
@@ -27,7 +27,7 @@ export const Entry = ({
   isFirst,
   onRemove,
   onEdit,
-}: EntryProps) => {
+}: EntryProps) {
   const {
     theme: { colors },
   } = useUnistyles()

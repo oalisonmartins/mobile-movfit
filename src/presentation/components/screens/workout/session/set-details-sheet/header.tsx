@@ -1,15 +1,15 @@
 import { X } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, sizes, spacing } from "@/constants/theme"
 import {
   BADGE_FONT_SIZE,
   BADGE_RADIUS,
   BADGE_SIZE,
   TITLE_FONT_SIZE,
-} from "@/constants/workout/session/set-details-sheet"
-import { IconButton } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/session/set-details-sheet"
+import { IconButton } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 interface HeaderProps {
   label: string
@@ -21,7 +21,7 @@ interface HeaderProps {
   onClose: () => void
 }
 
-export const Header = ({
+export function Header({
   label,
   title,
   description,
@@ -29,7 +29,7 @@ export const Header = ({
   badgeBackground,
   closeLabel,
   onClose,
-}: HeaderProps) => {
+}: HeaderProps) {
   const {
     theme: { colors },
   } = useUnistyles()

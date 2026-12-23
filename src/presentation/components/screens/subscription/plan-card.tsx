@@ -6,11 +6,11 @@ import {
   NAME_FONT_SIZE,
   PRICE_FONT_SIZE,
   PRICE_LETTER_SPACING,
-} from "@/constants/subscription/plan-card"
-import { fonts, sizes, spacing } from "@/constants/theme"
-import { Button } from "@/presentation/components/shared/button"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/subscription/plan-card"
 import { SUBSCRIPTION_COPY } from "@/presentation/copies/screens/subscription"
+import { Button } from "@/shared/components/button"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 interface PlanCardProps {
   name: string
@@ -23,7 +23,7 @@ interface PlanCardProps {
   onSubscribe: () => void
 }
 
-export const PlanCard = ({
+export function PlanCard({
   name,
   badge,
   price,
@@ -32,7 +32,7 @@ export const PlanCard = ({
   isRecommended,
   isCurrent,
   onSubscribe,
-}: PlanCardProps) => {
+}: PlanCardProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -63,19 +63,21 @@ export const PlanCard = ({
       </Text>
 
       <View style={styles.features}>
-        {features.map(feature => (
-          <View key={feature} style={styles.feature}>
-            <Check
-              size={sizes.icon.sm}
-              strokeWidth={2.6}
-              color={colors.plan.default.check}
-            />
+        {features.map(feature => {
+          return (
+            <View key={feature} style={styles.feature}>
+              <Check
+                size={sizes.icon.sm}
+                strokeWidth={2.6}
+                color={colors.plan.default.check}
+              />
 
-            <Text variant="sm" color={tone.title} style={styles.featureText}>
-              {feature}
-            </Text>
-          </View>
-        ))}
+              <Text variant="sm" color={tone.title} style={styles.featureText}>
+                {feature}
+              </Text>
+            </View>
+          )
+        })}
       </View>
 
       <Button

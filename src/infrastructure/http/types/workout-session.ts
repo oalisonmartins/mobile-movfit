@@ -1,5 +1,4 @@
-import type { UnitSystem } from "@/domain/enums/profile"
-import type { WorkoutSession } from "@/domain/types/workout-session"
+import type { UnitSystem } from "@/shared/enums/profile"
 
 export interface RemoteWorkoutSessionSet {
   id: string
@@ -35,11 +34,6 @@ export interface RemoteWorkoutSession {
 export interface WorkoutSessionsResponse {
   unitSystem: UnitSystem
   workoutSessions: RemoteWorkoutSession[]
-}
-
-export interface WorkoutSessionWithUnitSystem {
-  session: WorkoutSession
-  unitSystem: UnitSystem
 }
 
 export interface RemoteWorkoutSessionWithUnitSystem {

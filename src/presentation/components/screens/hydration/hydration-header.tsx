@@ -1,21 +1,21 @@
 import { ChevronLeft, SlidersHorizontal } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { sizes, spacing } from "@/constants/theme"
-import { IconButton } from "@/presentation/components/shared/button"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
 import { HYDRATION_COPY } from "@/presentation/copies/screens/hydration"
+import { IconButton } from "@/shared/components/button"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { sizes, spacing } from "@/shared/theme"
 
 interface HydrationHeaderProps {
   onBack: () => void
   onOpenSettings: () => void
 }
 
-export const HydrationHeader = ({
+export function HydrationHeader({
   onBack,
   onOpenSettings,
-}: HydrationHeaderProps) => {
+}: HydrationHeaderProps) {
   const {
     theme: { colors },
   } = useUnistyles()

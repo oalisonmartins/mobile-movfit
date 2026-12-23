@@ -1,9 +1,9 @@
 import { BookOpen } from "lucide-react-native"
-import { BottomSheet } from "@/presentation/components/shared/bottom-sheet"
-import { EmptyState } from "@/presentation/components/shared/feedback"
-import { useWorkoutSession } from "./context"
+import { useWorkoutSession } from "@/presentation/hooks/components/use-workout-session"
+import { BottomSheet } from "@/shared/components/bottom-sheet"
+import { EmptyState } from "@/shared/components/feedback"
 
-export const GuideSheet = () => {
+export function GuideSheet() {
   const { exercise, isGuideOpen, closeGuide } = useWorkoutSession()
 
   return (

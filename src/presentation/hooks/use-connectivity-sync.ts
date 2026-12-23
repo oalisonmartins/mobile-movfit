@@ -1,17 +1,17 @@
 import { onlineManager } from "@tanstack/react-query"
 import { useEffect } from "react"
-import { connectivityService } from "@/infrastructure/device/connectivity-service"
+import { connectivityController } from "@/application/controllers/connectivity-controller"
 import { useConnectivity } from "@/presentation/stores/connectivity"
 
-export const useConnectivitySync = () => {
-  const setIsOnline = useConnectivity(({ actions }) => actions.setIsOnline)
+export function useConnectivitySync() {
+  const setIsOnline = useConnectivity(({ actions }) => {
+    return actions.setIsOnline
+  })
 
-  useEffect(
-    () =>
-      connectivityService.subscribe(isOnline => {
-        setIsOnline(isOnline)
-        onlineManager.setOnline(isOnline)
-      }),
-    [setIsOnline],
-  )
+  useEffect(() => {
+    return connectivityController.subscribe(isOnline => {
+      setIsOnline(isOnline)
+      onlineManager.setOnline(isOnline)
+    })
+  }, [setIsOnline])
 }

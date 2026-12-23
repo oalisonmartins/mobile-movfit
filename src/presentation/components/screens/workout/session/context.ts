@@ -1,11 +1,11 @@
-import { createContext, useContext } from "react"
-import type { ExerciseProgression } from "@/domain/types/progression"
-import type { SetTypeOption } from "@/domain/types/set-type"
+import { createContext } from "react"
+import type { ExercisePerformance } from "@/application/adapters/workout"
 import type {
+  ExerciseProgression,
+  SetTypeOption,
   WorkoutSession,
   WorkoutSessionExercise,
-} from "@/domain/types/workout-session"
-import type { ExercisePerformance } from "@/utils/workouts/sessions/find-recent-exercise-performances/types"
+} from "@/shared/contracts/workout"
 
 export type SetEditorMode = "type" | "details"
 
@@ -36,13 +36,3 @@ interface WorkoutSessionContextValue {
 
 export const WorkoutSessionContext =
   createContext<WorkoutSessionContextValue | null>(null)
-
-export const useWorkoutSession = () => {
-  const context = useContext(WorkoutSessionContext)
-
-  if (!context) {
-    throw new Error("useWorkoutSession must be used within WorkoutSession.Root")
-  }
-
-  return context
-}

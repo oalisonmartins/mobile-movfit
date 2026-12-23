@@ -1,14 +1,4 @@
-import type { WeightEvolution, WeightLog } from "@/domain/types/weight"
-
-export interface RegisterWeightInput {
-  weight: number
-  date: string
-}
-
-export interface GetWeightEvolutionInput {
-  from?: string
-  to?: string
-}
+import type { WeightEvolution, WeightLog } from "@/shared/contracts/progress"
 
 export interface WeightLogResponse {
   weightLog: WeightLog

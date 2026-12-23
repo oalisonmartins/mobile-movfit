@@ -1,13 +1,13 @@
 import { Pressable, View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { fonts, motion, sizes, spacing } from "@/constants/theme"
 import {
   LETTER_FONT_SIZE,
   LETTER_WIDTH,
   ROW_MIN_HEIGHT,
-} from "@/constants/workout-plan-editor/workout-list"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout-plan-editor/workout-list"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, motion, sizes, spacing } from "@/shared/theme"
 
 interface RowProps {
   letter: string
@@ -19,7 +19,7 @@ interface RowProps {
   onPress: () => void
 }
 
-export const Row = ({
+export function Row({
   letter,
   name,
   meta,
@@ -27,7 +27,7 @@ export const Row = ({
   accessibilityLabel,
   isFirst,
   onPress,
-}: RowProps) => {
+}: RowProps) {
   const {
     theme: { colors },
   } = useUnistyles()
@@ -38,14 +38,16 @@ export const Row = ({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={error}
-      style={({ pressed }) => [
-        styles.row,
-        !isFirst && {
-          borderTopWidth: 1,
-          borderTopColor: colors.surface.divider,
-        },
-        pressed && styles.pressed,
-      ]}
+      style={({ pressed }) => {
+        return [
+          styles.row,
+          !isFirst && {
+            borderTopWidth: 1,
+            borderTopColor: colors.surface.divider,
+          },
+          pressed && styles.pressed,
+        ]
+      }}
     >
       <Text style={styles.letter} color={colors.area.workout.accent}>
         {letter}

@@ -4,9 +4,9 @@ import {
   DOT_SIZE,
   TRACK_HEIGHT,
   VALUE_FONT_SIZE,
-} from "@/constants/diet/macro-row"
-import { fonts, radii, spacing } from "@/constants/theme"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/diet/macro-row"
+import { Text } from "@/shared/components/text"
+import { fonts, radii, spacing } from "@/shared/theme"
 
 interface MacroProps {
   name: string
@@ -17,14 +17,14 @@ interface MacroProps {
   accessibilityLabel: string
 }
 
-export const Macro = ({
+export function Macro({
   name,
   color,
   consumedLabel,
   targetLabel,
   progress,
   accessibilityLabel,
-}: MacroProps) => {
+}: MacroProps) {
   const fillPercent = Math.round(Math.min(Math.max(progress, 0), 1) * 100)
 
   return (
@@ -61,38 +61,40 @@ export const Macro = ({
   )
 }
 
-const styles = StyleSheet.create(theme => ({
-  container: {
-    flex: 1,
-    gap: spacing[1],
-  },
-  name: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[1.5],
-  },
-  dot: {
-    width: DOT_SIZE,
-    height: DOT_SIZE,
-    borderRadius: radii.full,
-  },
-  value: {
-    fontFamily: fonts.extrabold,
-    fontSize: VALUE_FONT_SIZE,
-    fontVariant: ["tabular-nums"],
-  },
-  target: {
-    fontFamily: fonts.semibold,
-    fontSize: VALUE_FONT_SIZE,
-  },
-  track: {
-    height: TRACK_HEIGHT,
-    borderRadius: radii.full,
-    overflow: "hidden",
-    backgroundColor: theme.colors.diet.macroTrack,
-  },
-  fill: {
-    height: TRACK_HEIGHT,
-    borderRadius: radii.full,
-  },
-}))
+const styles = StyleSheet.create(theme => {
+  return {
+    container: {
+      flex: 1,
+      gap: spacing[1],
+    },
+    name: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing[1.5],
+    },
+    dot: {
+      width: DOT_SIZE,
+      height: DOT_SIZE,
+      borderRadius: radii.full,
+    },
+    value: {
+      fontFamily: fonts.extrabold,
+      fontSize: VALUE_FONT_SIZE,
+      fontVariant: ["tabular-nums"],
+    },
+    target: {
+      fontFamily: fonts.semibold,
+      fontSize: VALUE_FONT_SIZE,
+    },
+    track: {
+      height: TRACK_HEIGHT,
+      borderRadius: radii.full,
+      overflow: "hidden",
+      backgroundColor: theme.colors.diet.macroTrack,
+    },
+    fill: {
+      height: TRACK_HEIGHT,
+      borderRadius: radii.full,
+    },
+  }
+})

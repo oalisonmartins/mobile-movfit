@@ -2,15 +2,15 @@ import { Moon, Play, RotateCcw, Share } from "lucide-react-native"
 
 import { StyleSheet } from "react-native-unistyles"
 import { WorkoutHero } from "@/presentation/components/screens/workout/workout-hero"
-import { Button } from "@/presentation/components/shared/button"
 import { WORKOUT_COPY } from "@/presentation/copies/screens/workout"
-import type { WorkoutHeroState } from "@/presentation/hooks/screens/use-workout"
+import type { WorkoutHeroState } from "@/presentation/hooks/screens/workout/use-workout"
+import { Button } from "@/shared/components/button"
 
 interface WorkoutDayHeroProps {
   hero: WorkoutHeroState
 }
 
-export const WorkoutDayHero = ({ hero }: WorkoutDayHeroProps) => {
+export function WorkoutDayHero({ hero }: WorkoutDayHeroProps) {
   if (hero.kind === "inProgress") {
     return (
       <WorkoutHero.Root icon={RotateCcw}>
@@ -73,29 +73,33 @@ export const WorkoutDayHero = ({ hero }: WorkoutDayHeroProps) => {
       />
 
       <WorkoutHero.Stats>
-        {hero.stats.map((stat, statIndex) => (
-          <WorkoutHero.Stat
-            key={stat.key}
-            value={stat.value}
-            label={stat.label}
-            hasDivider={statIndex > 0}
-          />
-        ))}
+        {hero.stats.map((stat, statIndex) => {
+          return (
+            <WorkoutHero.Stat
+              key={stat.key}
+              value={stat.value}
+              label={stat.label}
+              hasDivider={statIndex > 0}
+            />
+          )
+        })}
       </WorkoutHero.Stats>
 
       <WorkoutHero.Actions>
-        {hero.actions.map(action => (
-          <Button
-            key={action.label}
-            label={action.label}
-            icon={action.isPrimary ? Play : undefined}
-            variant={action.isPrimary ? "primary" : "featured"}
-            size="lg"
-            accessibilityLabel={action.accessibilityLabel}
-            style={styles.action}
-            onPress={action.onPress}
-          />
-        ))}
+        {hero.actions.map(action => {
+          return (
+            <Button
+              key={action.label}
+              label={action.label}
+              icon={action.isPrimary ? Play : undefined}
+              variant={action.isPrimary ? "primary" : "featured"}
+              size="lg"
+              accessibilityLabel={action.accessibilityLabel}
+              style={styles.action}
+              onPress={action.onPress}
+            />
+          )
+        })}
 
         {!!hero.onShare && (
           <WorkoutHero.IconAction

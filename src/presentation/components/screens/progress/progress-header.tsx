@@ -1,10 +1,10 @@
 import { Bell, Plus } from "lucide-react-native"
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { sizes, spacing } from "@/constants/theme"
-import { Button, IconButton } from "@/presentation/components/shared/button"
-import { Topbar } from "@/presentation/components/shared/topbar"
 import { PROGRESS_COPY } from "@/presentation/copies/screens/progress"
+import { Button, IconButton } from "@/shared/components/button"
+import { Topbar } from "@/shared/components/topbar"
+import { sizes, spacing } from "@/shared/theme"
 
 interface ProgressHeaderProps {
   initials: string
@@ -14,13 +14,13 @@ interface ProgressHeaderProps {
   onNewMeasurement?: () => void
 }
 
-export const ProgressHeader = ({
+export function ProgressHeader({
   initials,
   progress,
   onAvatarPress,
   onReminder,
   onNewMeasurement,
-}: ProgressHeaderProps) => {
+}: ProgressHeaderProps) {
   const {
     theme: { colors },
   } = useUnistyles()

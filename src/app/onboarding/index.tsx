@@ -1,10 +1,7 @@
-import useOnboarding from "@/presentation/hooks/screens/use-onboarding"
-import { OnboardingScreen } from "@/presentation/screens/onboarding"
+import { useOnboarding } from "@/presentation/hooks/screens/onboarding"
+import { OnboardingScreen } from "@/presentation/screens/onboarding/onboarding"
 
-const OnboardingContainer = () => {
+export default function OnboardingContainer() {
   const onboarding = useOnboarding()
-
   return <OnboardingScreen {...onboarding} />
 }
-
-export default OnboardingContainer

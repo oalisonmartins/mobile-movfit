@@ -1,19 +1,19 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { DEFAULT_SET_TYPE_OPTIONS } from "@/constants/set-types"
-import { fonts, sizes, spacing } from "@/constants/theme"
+import { SetTypeBadge } from "@/presentation/components/screens/workout/set-type-badge"
+import { DEFAULT_SET_TYPE_OPTIONS } from "@/presentation/constants/set-types"
 import {
   ROW_MIN_HEIGHT,
   WORKING_SET_CODE,
-} from "@/constants/workout/workout-guide"
-import { SetTypeBadge } from "@/presentation/components/screens/workout/set-type-badge"
-import { Icon } from "@/presentation/components/shared/icon"
-import { Text } from "@/presentation/components/shared/text"
+} from "@/presentation/constants/workout/workout-guide"
 import { WORKOUT_GUIDE_COPY } from "@/presentation/copies/screens/workout-guide"
+import { Icon } from "@/shared/components/icon"
+import { Text } from "@/shared/components/text"
+import { fonts, sizes, spacing } from "@/shared/theme"
 
 const { setTypes: COPY } = WORKOUT_GUIDE_COPY
 
-export const SetTypes = () => {
+export function SetTypes() {
   const {
     theme: { colors },
   } = useUnistyles()

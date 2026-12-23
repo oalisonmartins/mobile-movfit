@@ -1,7 +1,7 @@
 import { View } from "react-native"
 import { StyleSheet, useUnistyles } from "react-native-unistyles"
-import { Text } from "@/presentation/components/shared/text"
-import { useShareCard } from "./context"
+import { useShareCard } from "@/presentation/hooks/components/use-share-card"
+import { Text } from "@/shared/components/text"
 
 interface StatsProps {
   minutes: string
@@ -10,7 +10,7 @@ interface StatsProps {
   records: number
 }
 
-export const Stats = ({ minutes, sets, volume, records }: StatsProps) => {
+export function Stats({ minutes, sets, volume, records }: StatsProps) {
   const {
     theme: { spacing },
   } = useUnistyles()
@@ -33,21 +33,23 @@ export const Stats = ({ minutes, sets, volume, records }: StatsProps) => {
         },
       ]}
     >
-      {items.map(item => (
-        <View key={item.label} style={{ flex: item.flex }}>
-          <Text
-            variant="sectionTitle"
-            color={tokens.title}
-            style={[styles.value, textStyle]}
-          >
-            {item.value}
-          </Text>
+      {items.map(item => {
+        return (
+          <View key={item.label} style={{ flex: item.flex }}>
+            <Text
+              variant="sectionTitle"
+              color={tokens.title}
+              style={[styles.value, textStyle]}
+            >
+              {item.value}
+            </Text>
 
-          <Text variant="caption" color={tokens.muted} style={textStyle}>
-            {item.label}
-          </Text>
-        </View>
-      ))}
+            <Text variant="caption" color={tokens.muted} style={textStyle}>
+              {item.label}
+            </Text>
+          </View>
+        )
+      })}
 
       <View style={styles.records}>
         <Text
